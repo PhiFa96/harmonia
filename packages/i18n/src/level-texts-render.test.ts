@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import authored from './authored-content.json' with { type: 'json' };
+import levelFive from './messages/level-five-exercise.json' with { type: 'json' };
 import levelFour from './messages/level-four-exercise.json' with { type: 'json' };
 import levelThree from './messages/level-three-exercise.json' with { type: 'json' };
 import { createI18n } from './instance.ts';
@@ -251,5 +252,51 @@ describe('Korrigierte Begriffe und Grammatik in Stufen 1–2', () => {
     for (const i18n of [us, gb])
       expect(i18n.t('glossary:noteName_one_acc' as never)).toBe('note name');
     expect(gb.t('glossary:notes.eighth_other_cap' as never)).toBe('Quavers');
+  });
+});
+
+describe.each([
+  [
+    'de',
+    'Quarte und Sexte',
+    'C-Schlüssel c¹',
+    'Dissonanz',
+    'Takt',
+    'Anfangs- und Zielton bleiben erhalten',
+  ],
+  [
+    'en-US',
+    'fourth and sixth',
+    'C clef places middle C',
+    'dissonance',
+    'measure',
+    'The opening and goal pitches remain',
+  ],
+  [
+    'en-GB',
+    'fourth and sixth',
+    'C clef places middle C',
+    'dissonance',
+    'bar',
+    'The opening and goal pitches remain',
+  ],
+] as const)('Ziel-B-Lerntexte (%s)', (locale, fourth, clef, dissonance, measure, motion) => {
+  const i18n = instance(locale);
+  i18n.addResourceBundle(locale, 'translation', { exercise: levelFive[locale] }, true, true);
+  it('benennt Quartsext und C-Schlüssel-Linie', () => {
+    expect(i18n.t('content.levelFour.units.figuredBass.sixFourBody')).toContain(fourth);
+    expect(i18n.t('exercise.contextHint1_clef-reading')).toContain(clef);
+  });
+  it('benennt die Dissonanz und verwendet den regionalen Taktbegriff', () => {
+    expect(i18n.t('exercise.counterpointRule_consonance')).toContain(dissonance);
+    expect(i18n.t('exercise.contextQuestion_counterpoint-motion')).toContain(measure + ' 1');
+  });
+  it('beschreibt Variation und Modellgrenzen ohne interne Prüfanweisungen', () => {
+    const variation = i18n.t('content.levelFive.units.advancedForms.variationIdentityCaption');
+    expect(variation).toContain(motion);
+    expect(variation).toMatch(/ändert den Rhythmus|changes the rhythm/);
+    const boundary = i18n.t('content.levelFive.units.worldStudy.modelBoundaryBody');
+    expect(boundary).toMatch(/traditionsspezifische Intonation|tradition-specific intonation/);
+    expect(boundary).not.toMatch(DEVELOPER_NOTES);
   });
 });

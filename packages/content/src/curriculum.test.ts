@@ -191,3 +191,28 @@ describe('Voraussetzungen der korrigierten Stufe-1/2-Fähigkeiten', () => {
     );
   });
 });
+
+describe('Direkte Voraussetzungen für Stufen 3–5', () => {
+  it.each([
+    ['chords.l3.sevenths.s1', 'chord.diatonic-triads'],
+    ['chords.l3.sevenths.s1', 'chord.diminished-augmented'],
+    ['chords.l3.sevenths.s1', 'chord.inversions'],
+    ['chords.l3.sevenths.s1', 'interval.simple-qualities'],
+    ['chords.l4.extensions.s1', 'chords.l3.sevenths.s3'],
+    ['chords.l4.extensions.s1', 'interval.simple-compound'],
+    ['satz.l4.voice-leading.s1', 'chord.inversions'],
+    ['satz.l4.voice-leading.s1', 'harmony.l3.cadences.s3'],
+    ['satz.l4.figured-bass.s1', 'satz.l4.voice-leading.s3'],
+    ['satz.l4.figured-bass.s1', 'chord.inversions'],
+    ['satz.l5.writing.bass', 'satz.l4.writing.bass'],
+    ['satz.l5.writing.bass', 'chords.l3.sevenths.s2'],
+    ['satz.l5.writing.soprano', 'satz.l4.writing.soprano'],
+    ['satz.l5.writing.soprano', 'chords.l3.sevenths.s2'],
+    ['satz.l5.writing.functions', 'satz.l4.writing.functions'],
+    ['satz.l5.writing.functions', 'chords.l3.sevenths.s2'],
+  ])('%s setzt %s direkt voraus', (id, prerequisite) => {
+    expect(required(catalogue.skills.find((skill) => skill.id === id)).prerequisites).toContain(
+      prerequisite,
+    );
+  });
+});

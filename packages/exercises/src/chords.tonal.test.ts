@@ -1,7 +1,7 @@
 // Zweites Orakel für vollständige Schreibweise und Oktavlage; tonal bleibt im Test.
-import { formatNoteName, formatPitch } from '@harmonia/theory';
+import { diatonicSevenths, formatNoteName, formatPitch, key, parsePitch } from '@harmonia/theory';
 import type { TriadType } from '@harmonia/theory';
-import { Chord as TonalChord, Note as TonalNote } from 'tonal';
+import { Chord as TonalChord, Note as TonalNote, Scale as TonalScale } from 'tonal';
 import { expect, it } from 'vitest';
 import { chordTargets, createRng, generateChord } from './index.ts';
 
@@ -37,4 +37,24 @@ it('200 geschriebene Dreiklänge in allen Umkehrungen stimmen mit tonal überein
     const expected = rotated.map((name) => TonalNote.transpose(name, shift));
     expect(chordTargets(item).map((pitch) => formatPitch(pitch))).toEqual(expected);
   }
+});
+
+it.each([
+  ['C', 'major'],
+  ['F#', 'major'],
+  ['Eb', 'major'],
+  ['Bb', 'major'],
+  ['A', 'minor'],
+  ['C#', 'minor'],
+  ['F', 'minor'],
+  ['Eb', 'minor'],
+] as const)('vergleicht alle diatonischen Vierklänge in %s %s mit tonal', (tonic, mode) => {
+  const chroma = TonalScale.get(tonic + (mode === 'major' ? ' major' : ' minor')).notes;
+  expect(chroma).toHaveLength(7);
+  const expected = chroma.map((_, degree) =>
+    [0, 2, 4, 6].map((step) => chroma[(degree + step) % 7]),
+  );
+  const actual = diatonicSevenths(key(parsePitch(tonic + '4'), mode), { minorForm: 'natural' });
+  expect(actual.map(({ degree }) => degree)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+  expect(actual.map(({ notes }) => notes.map((note) => formatNoteName(note)))).toEqual(expected);
 });

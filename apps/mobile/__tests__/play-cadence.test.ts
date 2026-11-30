@@ -1,6 +1,7 @@
-import type { AudioEngine, PlayOptions } from '@harmonia/audio';
-import { createRng, generateCadence } from '@harmonia/exercises';
+import { createAudioEngine, type AudioEngine, type PlayOptions } from '@harmonia/audio';
+import { createRng, generateCadence, generateExercise } from '@harmonia/exercises';
 import type { Pitch } from '@harmonia/notation';
+import { FakeContext, FakeTimers } from '../../../packages/audio/src/testing/fake-context';
 import { playCadence } from '@/exercises/play-cadence';
 
 const formatNoteName = (pitch: Pitch) =>
@@ -60,4 +61,22 @@ describe('Kadenz mit Tonika-Bezug', () => {
       expect(voice.stop).toHaveBeenCalledTimes(1);
     });
   });
+});
+
+it('spielt in G-Dur zuerst den Tonika-Dreiklang und danach die Kadenz', () => {
+  const item = generateExercise(
+    { type: 'CADENCE_IDENTIFY', params: { types: ['authentic'], fifths: [1] } },
+    createRng(1),
+  );
+  if (item.type !== 'CADENCE_IDENTIFY') throw new Error('Hörkadenz fehlt');
+  const context = new FakeContext();
+  const audio = createAudioEngine(context, { timers: new FakeTimers() });
+  playCadence(audio, item);
+  const starts = context.oscillators.map(({ startTime }) => startTime);
+  expect(starts.slice(0, 3)).toEqual([0.05, 0.05, 0.05]);
+  expect(starts[3]).toBeCloseTo(1.55);
+  expect(starts[6]).toBeGreaterThan(1.55);
+  for (const [index, expected] of [391.995, 493.883, 587.33].entries()) {
+    expect(context.oscillators[index]?.frequency.events[0]?.value).toBeCloseTo(expected, 2);
+  }
 });
