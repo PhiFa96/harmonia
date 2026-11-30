@@ -132,6 +132,6 @@ Für den vorläufigen Ziel-A-Umfang zuerst die technischen S1- und S2-Befunde be
 2. **T3** – Mit S12-01.02 und S12-09.01 beginnen. S12-04.01–.07 (Aufgabenabdeckung) und S12-10 zum Fachreview M5 geben.
 3. **T4** – Bei P3-12.03/.04 beginnen. P3-12.02/.07 sowie Ghost- und Exportdaten mit Recht klären. Die sechs Auth-UI-Fälle bleiben als eigene Prüfungen im Plan.
 4. **T5** – Bei P3-15.07 und P3-17.02 beginnen. Echte BLE-, Hör-, Aufnahme- und Screenreader-Proben gehören zu M6.
-5. **T6** – Zuerst die A-Befunde gemeinsamer Komponenten, insbesondere P3-24.05 (Notation). Ziel B zur Nachprüfung übergeben. P3-23.08 ist nach der Prüfung geschlossen. P4-02.18 wartet auf zusätzliches Satzmaterial in M5. P3-29.01 ist als eigenes Suchpaket eingeplant. [Ergebnisse und Messreihen](../quality/m2-befunde/triage.md#ziel-b-umsetzung-30112026).
+5. **T6** – Zuerst die A-Befunde gemeinsamer Komponenten, insbesondere P3-24.05 (Notation). Ziel B zur Nachprüfung übergeben. P3-23.08 ist nach der Prüfung geschlossen. P4-02.18 wartet auf zusätzliches Satzmaterial in M5. P3-29.01 ist offen: Die Schwellenmessung scheiterte am Prüfsatz, eine Lösung braucht einen bedeutungsbasierten Suchweg (Architekturfrage). [Ergebnisse und Messreihen](../quality/m2-befunde/triage.md#ziel-b-umsetzung-30112026).
 
 T7 bleibt als eigenes Paket im [Fertigstellungsplan](fertigstellung.md#m2--verbliebene-programmierbefunde-systematisch-schließen). Fach-, Rechts-, Anbieter-, Geräte-, Beta- und Veröffentlichungsabnahmen stehen weiter in den jeweiligen Meilensteinen.

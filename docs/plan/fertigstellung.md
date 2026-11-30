@@ -108,10 +108,13 @@ Technischer Arbeitsstand innerhalb von M2. Die Ziel-A-Pakete zählen 82 Aufgaben
 #### Wissenssuche Relevanzgrenze
 
 Ziel B, P3-29.01. Vier Zulassungsvarianten wurden auf dem Abstimmungssatz gemessen. Keine
-erreicht gleichzeitig 285 Positivfälle und 57 leere Negativfälle. Der
-Tutor verarbeitet eine leere Quellenliste erfolgreich. Offen bleibt die
-Messung eines Dokumentfilters mit anschließender Prüfung am
-unausgewerteten Satz. Derselbe Suchpfad wird bei einer Veröffentlichung
+erreicht gleichzeitig 285 Positivfälle und 57 leere Negativfälle. Die beste
+Grenze mit 285 Positivfällen scheiterte am Prüfsatz und wurde nicht
+übernommen; schon die bestehende Wortsuche findet dort nur 28 von 60
+frei formulierten Themenfragen. Der Tutor verarbeitet eine leere
+Quellenliste erfolgreich. Offen ist eine Architekturfrage: ein
+bedeutungsbasierter Such- oder Zulassungsweg mit neuem Prüfsatz, ohne
+Zusage für ein bestimmtes Paket. Derselbe Suchpfad wird bei einer Veröffentlichung
 der Stufe-1/2-Artikel für Ziel A relevant. [Messreihe](wissensbasis-v2.md#relevanzgrenze-30112026).
 
 ### M3 – Geschäftsentscheidungen und Rechtsgrundlagen abschließen

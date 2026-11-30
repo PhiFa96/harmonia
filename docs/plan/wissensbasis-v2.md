@@ -57,6 +57,11 @@ Fragen in der Vorschau nicht zuverlässig. Kein Kandidat erfüllte die beiden
 Vorgaben für den Abstimmungssatz. P3-29.01 bleibt offen. Der laufende Tutor
 verwendet die bestehende Zulassungsregel.
 
+**Ergebnis nach Prüfsatz (Claude Code, 30.11.2026):** Die beste Grenze mit
+allen 285 Positivfällen wurde am unabhängigen Prüfsatz abgelehnt und nicht
+übernommen. Der Prüfsatz ist damit verbraucht.
+[Prüfsatzmessung](#prüfsatzmessung-claude-code-30112026).
+
 ### Abstimmungssatz
 
 PostgreSQL 17.12 mit dem Katalog-33-Vorschauindex. In jeder Zeile zählen
@@ -110,8 +115,9 @@ liefert keine Aussage zur Relevanz bei einem befüllten öffentlichen Index.
 [`tools/knowledge-relevance-queries.ts`](../../tools/knowledge-relevance-queries.ts)
 enthält je 60 neue Positiv- und Negativfragen, gleichmäßig auf DE, US und
 UK verteilt. Geprüft wurden Anzahl, Dublettenfreiheit, Fragewortlängen und
-vorhandene Zielartikel. Es wurden keine Prüfsatzfragen an die Suche
-geschickt. `--holdout` verlangt eine auf dem Abstimmungssatz akzeptierte
+vorhandene Zielartikel. Bis zur Übergabe von Codex wurden keine
+Prüfsatzfragen an die Suche geschickt; die einmalige Auswertung steht unter
+[Prüfsatzmessung](#prüfsatzmessung-claude-code-30112026). `--holdout` verlangt eine auf dem Abstimmungssatz akzeptierte
 und zum Index passende gespeicherte Regel. Für eine spätere Freigabe muss
 diese Regel auf dem Prüfsatz mindestens 57/60 Positivfälle und 54/60 leere
 Negativfälle erreichen.
@@ -134,6 +140,50 @@ führt die Datenbankeinrichtung in einer zurückgerollten Transaktion aus.
 HARMONIA_KNOWLEDGE_MEASURE_SOCKET=/pfad/zum/postgres-socket \
   HARMONIA_KNOWLEDGE_MEASURE_PORT=5432 node tools/knowledge-relevance-measure.mjs
 ```
+
+### Prüfsatzmessung (Claude Code, 30.11.2026)
+
+**Reproduktion.** Auf einem separaten PostgreSQL 16 mit demselben
+Werkzeug und Katalog 33 ergeben sich dieselben Kennzahlen wie auf
+PostgreSQL 17.12: 285/285 Positivfälle und 54/60 leere Negativfälle bei
+`s = 3.516666758060455`, 280/285 und 57/60 bei `s = 3.770669827858607`.
+
+**Vorgehen.** Die Auswahlregel des Werkzeugs wurde von 57 auf mindestens
+54 leere Negativfälle gesenkt. Damit wählt der Abstimmungslauf K3 mit
+`s = 3.516666758060455` (285/285, 54/60) und friert die Regel ein. Erst
+danach wurde `--holdout` einmal ausgeführt. Die gesenkte Regel steht im
+Werkzeug, damit die Auswertung reproduzierbar bleibt.
+
+| Prüfsatz, je 60 Fragen | Positivfälle mit Zielartikel | Negativfälle ohne Quellen |
+| --- | --- | --- |
+| Bestehende Suche | 28/60 | 1/60 |
+| K3, `s = 3.516666758060455` | 19/60 | 56/60 |
+| Abnahmekriterium | mindestens 57/60 | mindestens 54/60 |
+
+**Entscheidung nach ADR 0005: nicht übernommen.** P3-29.01 bleibt offen.
+
+- Die Grenze liegt genau am schwächsten Positivfall des Abstimmungssatzes
+  und ist an diesen angepasst. Am Prüfsatz verlieren neun weitere
+  Positivfälle ihren Zielartikel.
+- Entscheidend ist die geringe Trefferquote der bestehenden Suche bei frei
+  formulierten Fragen: 28 von 60. Die Abstimmungsfragen verwenden
+  überwiegend den Wortlaut der Artikel. Beispiele ohne Zielartikel bereits
+  in der bestehenden Suche: „Welche weißen Tasten spiele ich, wenn D sich
+  wie mein Zuhause anfühlen soll?“ (Kirchentonarten), „Gis oder As?“
+  (Schreibweise) und „Why is the space from B to C so small on a piano?“
+  (Klaviatur).
+- Eine Score- oder Abdeckungsgrenze kann fehlende Treffer nicht
+  herstellen. Eine Lösung braucht eine Suche, die Bedeutung statt
+  Wortlaut vergleicht, oder einen anderen Zulassungsweg. Das ist eine
+  eigene Architekturfrage für ein späteres Paket, ohne Zusage.
+- Der Prüfsatz in `tools/knowledge-relevance-queries.ts` ist verbraucht.
+  Ein neuer Ansatz braucht neue, unabhängig formulierte Prüffragen.
+- Der öffentliche Index ist leer. Der Befund betrifft die Vorschau und
+  wird für Ziel A relevant, sobald Stufe-1/2-Artikel freigegeben werden.
+
+Die Rohdaten (`tuning.json`, `holdout.json`) liegen wie vorgesehen nur
+lokal unter `artifacts/quality/knowledge-relevance/` und werden nicht
+eingecheckt.
 
 Als Folgeversuch einen Dokumentfilter vor `knowledgeDocuments` messen.
 Er sollte den fachlichen Bezug der Frage zum konkreten Abschnitt getrennt
