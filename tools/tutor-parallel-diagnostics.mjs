@@ -1,0 +1,74 @@
+import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
+const runtimeSignals = {
+  cancelled: /\bWorkerRequestCancelled\b/i,
+  cpu_limit: /\bcpu(?: time)? (?:limit|exceeded|exhausted)\b/i,
+  memory_limit: /\b(?:memory limit|heap out of memory|memory exceeded)\b/i,
+  wall_clock: /\b(?:wall clock|wall-clock|request timed out)\b/i,
+  worker_boot: /\b(?:(?:worker|isolate) boot|boot error|failed to boot)\b/i,
+  worker_limit: /\b(?:worker limit|WORKER_LIMIT)\b/i,
+  connection: /\b(?:connection refused|too many connections|connection closed)\b/i,
+};
+
+const signals = (line) =>
+  Object.entries(runtimeSignals)
+    .filter(([, pattern]) => pattern.test(line))
+    .map(([event]) => event);
+
+export function runtimeLogSummary(log) {
+  const lines = log.split(/\r?\n/);
+  return {
+    lines: lines.length,
+    matching: lines.flatMap((line, index) =>
+      signals(line).map((event) => ({ line: index + 1, event })),
+    ),
+  };
+}
+
+const safeErrors = [
+  'schema',
+  'content',
+  'rate',
+  'storage',
+  'server',
+  'auth',
+  'unavailable',
+  'Internal Server Error',
+  'Service Unavailable',
+  'Bad Gateway',
+  'Gateway Timeout',
+  'WORKER_LIMIT',
+  'WORKER_ERROR',
+  'BOOT_ERROR',
+  'WorkerRequestCancelled',
+];
+
+export function tutorFailureExcerpt(text, headers) {
+  // Inspect only the first 200 characters. Neither arbitrary response text nor header
+  // values are published: a runtime response can contain environment or request details.
+  const excerpt = text.slice(0, 200);
+  const body = safeErrors.filter((message) => {
+    const escaped = JSON.stringify(message);
+    return excerpt.trim() === message || excerpt.includes(escaped);
+  });
+  const mime = headers.get('content-type')?.split(';')[0]?.trim().toLowerCase();
+  const contentType = ['application/json', 'text/plain', 'text/html', 'text/event-stream'].includes(
+    mime,
+  )
+    ? mime
+    : mime
+      ? 'other'
+      : null;
+  const servedBy = headers.get('x-served-by');
+  const edgeRuntime = servedBy && /\bedge[-_]runtime\b/i.test(servedBy);
+  return {
+    contentType,
+    servedBy: edgeRuntime ? 'edge_runtime' : servedBy ? 'other' : null,
+    body: body.length ? body : excerpt.trim() ? ['unclassified'] : [],
+    signals: signals(excerpt),
+  };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  console.log(JSON.stringify(runtimeLogSummary(readFileSync(0, 'utf8'))));

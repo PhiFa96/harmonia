@@ -2,7 +2,9 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { randomUUID, createHash } from 'node:crypto';
+import pg from 'pg';
 import { LOCAL_TUTOR_ATTEMPT_SECRET } from './tutor-attempt-fixture.mjs';
+import { tutorFailureExcerpt } from './tutor-parallel-diagnostics.mjs';
 import {
   DEFAULT_TUTOR_POLICY,
   tutorPolicySchema,
@@ -49,19 +51,24 @@ async function raw(path, { token, admin = false, method = 'POST', body, signal }
   });
 }
 async function call(path, options) {
+  const start = performance.now();
   const response = await raw(path, options),
     text = await response.text();
-  const events = response.headers.get('Content-Type')?.includes('text/event-stream')
-    ? text
-        .split('\n\n')
-        .filter((block) => block.startsWith('event: '))
-        .map((block) => JSON.parse(block.split('\ndata: ')[1]))
-    : [];
+  const unexpected = options?.waveDiagnostics && ![200, 429].includes(response.status);
+  const events =
+    !unexpected && response.headers.get('Content-Type')?.includes('text/event-stream')
+      ? text
+          .split('\n\n')
+          .filter((block) => block.startsWith('event: '))
+          .map((block) => JSON.parse(block.split('\ndata: ')[1]))
+      : [];
   return {
     status: response.status,
     headers: response.headers,
-    data: events.length ? null : text ? JSON.parse(text) : null,
+    data: unexpected || events.length ? null : text ? JSON.parse(text) : null,
     events,
+    ...(options?.waveDiagnostics ? { elapsedMs: Math.round(performance.now() - start) } : {}),
+    ...(unexpected ? { diagnostic: tutorFailureExcerpt(text, response.headers) } : {}),
   };
 }
 const payload = (extra = {}) => ({
@@ -77,6 +84,33 @@ const payload = (extra = {}) => ({
 });
 const send = (token, body) => call(endpoint, { token, body });
 const table = (name, options = {}) => call('/rest/v1/' + name, { method: 'GET', ...options });
+async function waveBudget(userId) {
+  const db = URL.parse(status.DB_URL ?? '');
+  if (
+    db?.protocol !== 'postgresql:' ||
+    db.search ||
+    !['localhost', '127.0.0.1', '[::1]'].includes(db.hostname)
+  )
+    return null;
+  const client = new pg.Client({
+    connectionString: db.href,
+    connectionTimeoutMillis: 1000,
+    query_timeout: 1000,
+  });
+  try {
+    await client.connect();
+    const { rows } = await client.query(
+      'select requests from public.tutor_attempt_limits where user_id = $1',
+      [userId],
+    );
+    const requests = rows[0]?.requests;
+    return Number.isSafeInteger(requests) && requests >= 0 ? requests : null;
+  } catch {
+    return null;
+  } finally {
+    await client.end().catch(() => {});
+  }
+}
 async function configure(changes) {
   const response = await raw('/rest/v1/tutor_policy?id=eq.true', {
     admin: true,
@@ -987,19 +1021,30 @@ try {
       call(endpoint + '?view=attempt', {
         token: a.token,
         body: { source: gradingSource, answer: gradingAnswer },
+        waveDiagnostics: true,
       }),
     ),
   );
-  // Diagnose only: names unexpected status codes/errors without relaxing the expectations.
-  const waveStatuses = JSON.stringify(
-    Object.entries(
-      wave.reduce((counts, r) => {
-        const key = `${r.status}:${r.data?.error ?? r.data?.code ?? ''}`;
-        counts[key] = (counts[key] ?? 0) + 1;
-        return counts;
-      }, {}),
-    ).sort(),
+  const unexpected = wave.flatMap((r) =>
+    r.diagnostic ? [{ status: r.status, elapsedMs: r.elapsedMs, ...r.diagnostic }] : [],
   );
+  const counts = wave.reduce((totals, r) => {
+    totals[r.status] = (totals[r.status] ?? 0) + 1;
+    return totals;
+  }, {});
+  const charged =
+    unexpected.length || process.argv.includes('--wave-diagnostics')
+      ? await waveBudget(a.id)
+      : null;
+  const timings = wave.map((r) => r.elapsedMs).sort((a, b) => a - b);
+  const waveStatuses = JSON.stringify({
+    counts,
+    unexpected,
+    charged,
+    medianMs: timings[Math.floor(timings.length / 2)],
+    maxMs: timings.at(-1),
+  });
+  if (process.argv.includes('--wave-diagnostics')) console.log('Tutor wave: ' + waveStatuses);
   expect(
     wave.filter((r) => r.status === 200).length,
     30,
