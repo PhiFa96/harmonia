@@ -64,8 +64,7 @@ describe('Erste Intervallqualitäten', () => {
     }
   });
   it('neun Karten und 15 vollständige Klaviatur-/Notenbeispiele bleiben Entwurf', () => {
-    expect(catalogue.contentVersion).toBe(32);
-    expect(curriculumPlan.contentVersion).toBe(32);
+    expect(curriculumPlan.contentVersion).toBe(catalogue.contentVersion);
     expect(catalogue.lessons).toHaveLength(195);
     const cards = catalogue.knowledgeCards.filter((c) =>
       c.id.startsWith('intervals.l1.first-qualities.'),

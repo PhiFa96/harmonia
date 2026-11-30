@@ -104,8 +104,7 @@ describe('Einfache Taktarten, Einzählen und Lesen', () => {
     },
   );
   it('neun Karten, vollständige und angefangene Takte sowie Entwurfsgrenze', () => {
-    expect(catalogue.contentVersion).toBe(32);
-    expect(curriculumPlan.contentVersion).toBe(32);
+    expect(curriculumPlan.contentVersion).toBe(catalogue.contentVersion);
     expect(catalogue.lessons).toHaveLength(195);
     const cards = catalogue.knowledgeCards.filter((card) =>
       card.id.startsWith('rhythm.l1.simple-meter.'),

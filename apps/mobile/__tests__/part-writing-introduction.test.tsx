@@ -54,7 +54,7 @@ for (const lesson of catalogue.lessons.filter((entry) => entry.id.includes('.wri
     expect(props?.item).toMatchObject({ type: 'VOICE_LEADING', fifths: 0 });
     expect(props?.reportSource).toMatchObject({
       lessonId: lesson.id,
-      contentVersion: 23,
+      contentVersion: lesson.contentVersion,
       index: 0,
     });
   });

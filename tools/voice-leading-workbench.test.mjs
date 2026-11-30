@@ -12,6 +12,7 @@ import {
 } from './voice-leading/workbench-model.ts';
 import { renderVoiceLeadingReport } from './voice-leading/report.ts';
 import { WORKBENCH_MESSAGES } from './voice-leading/workbench-messages.ts';
+import { REPORT_MESSAGES } from './voice-leading/messages.ts';
 
 const sample = () => structuredClone(STARTER_DRAFT);
 const assets = { fontBase64: 'AA==', fontLicense: 'Own test fixture' };
@@ -176,4 +177,15 @@ test('workbench language variants are complete and bundle offline with a matchin
   }
   await assert.rejects(() => buildWorkbench('fr'));
   await assert.rejects(() => run(['--language', 'de-DE', '--language', 'en-US']));
+});
+
+test('the augmented-interval report uses judgement in British English', () => {
+  assert.match(
+    REPORT_MESSAGES['en-GB'].rules['augmented-melodic-interval'].description,
+    /stylistic judgement\.$/,
+  );
+  assert.match(
+    REPORT_MESSAGES['en-US'].rules['augmented-melodic-interval'].description,
+    /stylistic judgment\.$/,
+  );
 });

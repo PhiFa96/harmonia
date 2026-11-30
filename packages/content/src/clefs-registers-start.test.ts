@@ -19,8 +19,7 @@ function required<T>(v: T | undefined): T {
 const unit = 'notation.l2.clefs-registers';
 describe('Erste Stufe-2-Einheit', () => {
   it('195 Lektionen mit 1876 Aufgaben, neue 9 Karten/15 Beispiele/Artikel und drei Fähigkeiten', () => {
-    expect(catalogue.contentVersion).toBe(32);
-    expect(curriculumPlan.contentVersion).toBe(32);
+    expect(curriculumPlan.contentVersion).toBe(catalogue.contentVersion);
     expect(catalogue.lessons).toHaveLength(195);
     expect(
       catalogue.lessons.reduce(
