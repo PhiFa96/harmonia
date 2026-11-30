@@ -289,8 +289,14 @@ try {
     assert.deepEqual(clock.data.accepted, [valid.id]);
     assert.deepEqual(clock.data.deferred, [future.id]);
     assert.ok(Number.isSafeInteger(clock.data.serverTime));
-    assert.ok(clock.data.rows.some(({ event }) => event.id === valid.id));
-    assert.ok(clock.data.rows.every(({ event }) => event.id !== future.id));
+    // Rows are paged (max. 200); the account already holds earlier events, so read all pages.
+    const clockRows = [...clock.data.rows];
+    for (let page = clock.data; page.more; ) {
+      page = (await sync(a.token, [], page.cursor)).data;
+      clockRows.push(...page.rows);
+    }
+    assert.ok(clockRows.some(({ event }) => event.id === valid.id));
+    assert.ok(clockRows.every(({ event }) => event.id !== future.id));
 
     assert.equal(
       (await request('/rest/v1/xp_ledger?select=client_id', { token: b.token, method: 'GET' })).data
