@@ -64,3 +64,20 @@ Das SDK ist inzwischen auf 1.3.0 (API-Version `2026-10-21`) umgestellt, mit ausd
 Trigrammschwelle 0,25. Zusätzlich berücksichtigt die Rangfolge die Abdeckung einzelner
 Suchbegriffe. Die Dokumentauswahl begrenzt die Anzahl und die Größe der Modellquellen.
 Der [v2-Plan](../plan/wissensbasis-v2.md) beschreibt Suchpfad und Abdeckungsprüfung.
+
+## Nachtrag Relevanzgrenze (30.11.2026)
+
+Die produktive Zulassung bleibt bis zu einer belastbaren Regel bestehen.
+Auf PostgreSQL 17.12 ergaben Mindestabdeckung und längere Präfixe maximal
+44/60 leere Negativfälle bei 285/285 Positivfällen. Ein Mindestscore
+liefert allein oder zusammen mit der Abdeckungsregel bei 57/60 leeren
+Negativfällen höchstens 280/285 Positivfälle. Die für beide Bedingungen
+notwendigen Score-Intervalle überschneiden sich nicht. Der unabhängige
+Prüfsatz bleibt für eine auf den Abstimmungsfragen qualifizierte Regel
+reserviert. [Messwerte und Fehlfälle](../plan/wissensbasis-v2.md#relevanzgrenze-30112026).
+
+Als Nächstes einen Dokumentfilter auf Abschnittsebene prüfen. Aufgabe
+und Fähigkeiten können weiterhin fachlichen Kontext liefern. Der
+bestehende Vertrag unterscheidet den bereitstehenden Suchindex
+(`ready`) vom leeren Dokumentpaket (`empty`). Der Tutor verarbeitet
+diesen Fall mit null Dokumenten, ohne Zitate und mit `no_library_source`.
