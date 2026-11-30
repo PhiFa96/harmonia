@@ -1304,7 +1304,7 @@ Geprüft auf `d024c03` (Codex), übernommen per Fast-forward auf `claude/excitin
   - **Tutor-Eingabelimit:** Alle 1.470 simulierten Dialoge scheiterten mit `input_limit`, weil der Systemprompt das ganze Glossar einbettet und die abgeleiteten Schlüssel aus ADR 0085 ihn über das Limit hoben. Der Prompt erhält jetzt nur die Grundformen (`glossaryResource(locale, { derived: false })`). Er ist byte-identisch zu `main`, die Prompt-Version bleibt deshalb unverändert. Das 64k-Testbudget wurde zurückgenommen.
   - **Neuer Befund, behoben (Ziel A, S1):** Duell-Einladung, Duell-Warteschlange und Freundes-Einladung lieferten 503. `extract(epoch …)*1000` gibt Mikrosekunden als Bruchteil zurück, das öffentliche Schema verlangt ganze Millisekunden. Die Functions normalisieren jetzt über `duelViewFromStatus` und `friendsViewFromStatus`; Regressionen stehen in `duel.test.ts` und `friends.test.ts`, End-to-End-Abdeckung über `tools/test-duels.mjs`.
   - **Testkorrekturen:** In `friends.test.sql` stehen die Settle-Prüfungen jetzt vor `friend_remove`. `test-learning-sync.mjs` liest alle Ergebnisseiten.
-- **Abschluss nach grüner CI (Lauf 312, Head `c055e53`, alle sechs Jobs):** Die 11 Einträge mit ausstehendem Datenbanknachweis sind auf `behoben` gesetzt: P3-06.03, P3-07.03, P3-09.05, P3-09.06, P3-10.06, P3-12.03, P3-12.04, P3-12.08, P3-12.09, P3-13.01 und P3-30.02. Damit sind **80 von 82** Ziel-A-Technikaufgaben geschlossen. Offen bleiben P3-30.04 (Einladungsdomain, M4) und P3-15.02 (Klarheitsgrenze, Messung M6). Für Ziel A sind insgesamt 124 Einträge offen oder noch zu messen (9 S1, 23 S2, 88 S3, 4 S4), fast alle Entscheidungen F/P/R oder Gerätemessungen. Dazu kommen 4 Regressionslücken.
+- **Abschluss nach grüner CI (Lauf 312, Head `c055e53`, alle fünf Jobs):** Die 11 Einträge mit ausstehendem Datenbanknachweis sind auf `behoben` gesetzt: P3-06.03, P3-07.03, P3-09.05, P3-09.06, P3-10.06, P3-12.03, P3-12.04, P3-12.08, P3-12.09, P3-13.01 und P3-30.02. Damit sind **80 von 82** Ziel-A-Technikaufgaben geschlossen. Offen bleiben P3-30.04 (Einladungsdomain, M4) und P3-15.02 (Klarheitsgrenze, Messung M6). Für Ziel A sind insgesamt 124 Einträge offen oder noch zu messen (9 S1, 23 S2, 88 S3, 4 S4), fast alle Entscheidungen F/P/R oder Gerätemessungen. Dazu kommen 4 Regressionslücken.
 
 ## Ziel-B-Umsetzung (30.11.2026)
 
@@ -1417,11 +1417,11 @@ kein Timeoutwert wurde angehoben.
 | `pnpm check:ai` | Bestanden. 10 Funktionen, 463 gebundene Dateien, 21 offene Nachweisfelder für das allgemeine Produkt. |
 | `pnpm check:certificates` | Bestanden. Zwei Entwurfsprofile, 26 offene Voraussetzungen. |
 | `pnpm certificates:test` | 70/70 bestanden. |
-| `pnpm school:test` | CI-Nachweis für die Docker-Fixture ausstehend. Mit einem externen Testadapter und identischen SQL-Fixtures auf PostgreSQL 17.12 90/90 bestanden, einschließlich Widerruf nach POST-Empfang. |
+| `pnpm school:test` | Bestanden in CI ([Lauf 317, Job „Supabase und Profil-Zugriffsschutz“](https://github.com/PhiFa96/harmonia/actions/runs/46478304950/job/142058390191), Head `22fd233`): Docker-Fixture 90/90, `school:test:db --supabase` bestanden. Lokal zuvor mit einem externen Testadapter und identischen SQL-Fixtures auf PostgreSQL 17.12 90/90 bestanden, einschließlich Widerruf nach POST-Empfang. |
 | `pnpm school:test:db` | 152/152 bestanden (PostgreSQL 17 Alpine, pgTAP). |
 | `pnpm voice-leading:test:web` | 24/24 bestanden (Chromium). |
 | `pnpm qa:build && HARMONIA_QA_DIR=artifacts/quality/web-preview pnpm qa:web` | Webexport erfolgreich. Chromium: 76 bestanden, 9 für Produktion oder Auth-Fixtures übersprungen, 1 mit `ENOSPC` beim Schreiben des Screenshots. `pnpm qa:web --last-failed` mit demselben Vorschau-Build: 1/1 bestanden. |
-| `pnpm db:test` und `pnpm db:test:knowledge:v2` | CI-Nachweis ausstehend. Der Supabase-Stack konnte lokal wegen fehlenden Docker-Speicherplatzes nicht gestartet werden. PostgreSQL-Messwerte für die Suche stehen oben. |
+| `pnpm db:test` und `pnpm db:test:knowledge:v2` | Bestanden in CI ([Lauf 317, Job „Supabase und Profil-Zugriffsschutz“](https://github.com/PhiFa96/harmonia/actions/runs/46478304950/job/142058390191), Head `22fd233`): pgTAP `Result: PASS`, Suchabnahme 198/198 Themenfragen. Die Negativsuche ist nur gemessen und nicht als Bedingung geprüft: 0/60 fachfremde Fragen bleiben ohne Quellen. Das bestätigt den offenen Befund P3-29.01. Lokal konnte der Supabase-Stack wegen fehlenden Docker-Speicherplatzes nicht gestartet werden. PostgreSQL-Messwerte für die Suche stehen oben. |
 
 Die 33 SHA-256-Werte aus `quellen.json` stimmen. `git diff --stat aef4e8e --
 'docs/quality/fachpruefung-*'` ist leer. Claude prüft die drei Restbefunde,
@@ -1465,3 +1465,5 @@ Werkzeugtests bestanden. Alle 33 Rohbericht-Hashes stimmen mit
 Stufe-5-Fälle in `level-five.spec.mjs` und `level-five-complete.spec.mjs`
 mit lokalem Chromium. Der Supabase- und Docker-CI-Nachweis folgt im
 Integrationsablauf.
+
+**Abschluss Ziel B (Claude Code, 30.11.2026):** Alle fünf Pflichtjobs sind in Lauf 317 am Head `22fd233` erfolgreich. Damit liegt der Datenbank- und Docker-Nachweis für Ziel B vor. Stand: 44 von 46 Ziel-B-Technikaufgaben geschlossen. P4-02.18 ist bis zu zusätzlichem Satzmaterial in M5 zurückgestellt. P3-29.01 bleibt offen als Folgepaket „Relevanzgrenze der Wissenssuche“.
