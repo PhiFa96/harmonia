@@ -204,7 +204,9 @@ export function ExerciseTask({
                 ? 'exercise.type_PICKUP_IDENTIFY'
                 : isIntervalReadingItem(item)
                   ? `exercise.type_interval_${item.question}`
-                  : `exercise.type_${item.type}`,
+                  : item.type === 'FUNCTION_ANALYSIS' && item.notation === 'function'
+                    ? 'exercise.type_FUNCTION_ANALYSIS_function'
+                    : `exercise.type_${item.type}`,
           )}
         </AppText>
         <MusicText variant="title2">{prompt}</MusicText>

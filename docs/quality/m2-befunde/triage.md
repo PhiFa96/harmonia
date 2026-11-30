@@ -52,7 +52,7 @@ Gruppenzahlen enthalten auch Kontroll- und Stilhinweise. Die Matrix nach Ziel un
 | P3-16 | 2 | 2 behoben |
 | P3-18 | 5 | 2 behoben, 2 offen-fachfrage, 1 vermutung |
 | P3-17 | 8 | 5 behoben, 2 offen-fachfrage, 1 vermutung |
-| P3-23 | 33 | 17 behoben, 2 behoben-ohne-regression, 14 offen-fachfrage |
+| P3-23 | 33 | 18 behoben, 1 behoben-ohne-regression, 14 offen-fachfrage |
 | P3-19 | 2 | 2 behoben |
 | P3-20 | 5 | 2 behoben, 3 offen-fachfrage |
 | P3-21 | 1 | 1 behoben |
@@ -65,7 +65,7 @@ Gruppenzahlen enthalten auch Kontroll- und Stilhinweise. Die Matrix nach Ziel un
 | P3-29 | 5 | 3 behoben, 1 offen-bestätigt, 1 vermutung |
 | P4-01 | 5 | 5 behoben |
 | P4-25 | 8 | 8 offen-fachfrage |
-| P4-02 | 25 | 3 behoben, 1 offen-bestätigt, 17 offen-fachfrage, 4 überholt |
+| P4-02 | 25 | 3 behoben, 17 offen-fachfrage, 1 zurückgestellt, 4 überholt |
 | P4-15 | 7 | 4 behoben, 3 überholt |
 | P4-03 | 8 | 4 behoben, 1 behoben-ohne-regression, 2 keine-aktion, 1 offen-fachfrage |
 | P4-04 | 11 | 7 behoben, 1 keine-aktion, 1 offen-fachfrage, 2 überholt |
@@ -620,7 +620,7 @@ Gruppenzahlen enthalten auch Kontroll- und Stilhinweise. Die Matrix nach Ziel un
 | P3-23.05 | [p3-15#G-07](../fachpruefung-phase-3/p3-15-stufe-3.md#L31) | Rondo-Beispiel zeigt zwei kontrastierende Abschnitte und wiederkehrenden Refrain | behoben | `packages/content/src/catalogue.json:12594` „"id": "forms.l3.designs.card-rondo",“. 1665f77 | `packages/exercises/src/level-review-examples.test.ts:41` „it('hat fünf volle Takte mit wiederkehrendem Refrain und zwei verschiedenen Kontrastteilen', () => {“. `pnpm test` → Exercises 670/670. | B | S2 | E | Refrain- und Kontrastregression beibehalten. |
 | P3-23.06 | [p3-15#G-08](../fachpruefung-phase-3/p3-15-stufe-3.md#L32) | Stufe 3 verwendet geprüfte US-/UK-Terminologie und Glossarverweise | behoben | `levelThree.units.formsDesigns.rondoBody` de `packages/i18n/src/authored-content.json:1315` „Ein Rondo bringt einen wiederkehrenden Refrain zwischen kontrastierenden Abschnitten, etwa A–B–A–C–A. Die Buchstaben stehen für musikalisches Material, nicht automa…“, en-US `packages/i18n/src/authored-content.json:3245` „A rondo places a recurring refrain between contrasting sections, for example A–B–A–C–A. The letters denote musical material, not necessarily equal numbers of $t(glo…“, en-GB `packages/i18n/src/authored-content.json:5175` „A rondo places a recurring refrain between contrasting sections, for example A–B–A–C–A. The letters denote musical material, not necessarily equal numbers of $t(glo…“. d2339ae | `packages/i18n/src/level-texts-render.test.ts:81` „it('Takt und Notenwert kommen aus dem Glossar', () => {“. `pnpm test` → i18n 509/509. | B | S3 | E | Sprachvarianten mit Stichproben der Artikel absichern. |
 | P3-23.07 | [p3-15#G-09](../fachpruefung-phase-3/p3-15-stufe-3.md#L33) | Kadenzterminologie und Übersetzung werden getrennt geführt | offen-fachfrage | `levelThree.units.harmonyCadences.authenticBody` de `packages/i18n/src/authored-content.json:1221` „Der Ganzschluss, auch authentische Schlusswendung genannt, verläuft vereinfacht V–I. Wie stark der Schluss wirkt, hängt zusätzlich von Lage und Melodiestimme ab.“, en-US `packages/i18n/src/authored-content.json:3151` „The simplified authentic cadence moves V–I. How strongly it closes also depends on voicing and melodic line.“, en-GB `packages/i18n/src/authored-content.json:5081` „The simplified authentic cadence moves V–I. How strongly it closes also depends on voicing and melodic line.“. `packages/i18n/src/messages/de.ts:1824` „cadence_authentic: 'Ganzschluss (V–I)',“. 3cc6b18 | Statische Prüfung | B | S3 | F | DE-Bezeichnungen und Aufgabenlabels fachlich abgleichen. |
-| P3-23.08 | [p3-15#G-11](../fachpruefung-phase-3/p3-15-stufe-3.md#L35) | Funktionsaufgaben unterscheiden die Aufforderung nach Funktionszeichen und Stufe | behoben-ohne-regression | `packages/exercises/src/feedback.ts:332` · `packages/exercises/src/feedback.ts:176` „if (item.type === 'FUNCTION_ANALYSIS')“. `packages/exercises/src/harmony-exercises.ts:115` „if (params.notation === 'function' && ambiguousFunctionDegrees(degrees))“ | Laufzeitprobe in DE/US/UK mit gleicher Tonart, Stufe und Seed. Der gemeinsame Prompt berücksichtigt `notation` nicht. Ein Test mit verlangtem Unterschied wäre auf der Basis rot. | B | S2 | E | Erwarteten Prompt je Notation abstimmen und anschließend ändern und testen. |
+| P3-23.08 | [p3-15#G-11](../fachpruefung-phase-3/p3-15-stufe-3.md#L35) | Funktions- und Stufenaufgaben stellen unterschiedliche Fragen | behoben | `packages/exercises/src/feedback.ts:336` wählt die Frage nach Notation. `packages/exercises/src/feedback.ts:685` wählt Hinweis 2. | `packages/exercises/src/feedback.test.ts:235` „fragt in %s nach der gewählten Analyse und verrät die Lösung nicht“. Auf dem Altstand 3/3 rot. `pnpm --filter @harmonia/exercises test src/feedback.test.ts` → 25/25. | B | S2 | E | Regression für denselben Akkord und Seed in DE, US und UK. |
 | P3-23.09 | [p3-15#G-12](../fachpruefung-phase-3/p3-15-stufe-3.md#L36) | Diktatkarte erklärt Tonhöhenkontrolle als Lernhandlung | behoben | `levelThree.units.auralDictation.pitchCheckBody` de `packages/i18n/src/authored-content.json:1271` „Beim Blattsingen und Nachspielen vergleicht die Übung die erkannte Tonhöhe mit dem vorgegebenen Ziel. Ein Hilfston zählt als Hinweis.“, en-US `packages/i18n/src/authored-content.json:3201` „In sight-singing and playback the exercise compares the detected pitch with the given target. A help tone counts as a hint.“, en-GB `packages/i18n/src/authored-content.json:5131` „In sight-singing and playback the exercise compares the detected pitch with the given target. A help tone counts as a hint.“. 1d61801 | `packages/i18n/src/level-texts-render.test.ts:65` „it('enthält keine Entwicklerhinweise', () => {“. `pnpm test` → i18n 509/509. | B | S3 | E | QA-Textwache bei neuen Artikeln beibehalten. |
 | P3-23.10 | [p3-15#G-14](../fachpruefung-phase-3/p3-15-stufe-3.md#L38) | Graph nennt zusätzliche Voraussetzungen für Septakkord-Lektionen | behoben | `packages/content/src/catalogue.json:1674` Voraussetzungen `chord.diatonic-triads`, `chord.diminished-augmented`, `chord.inversions`, `interval.simple-qualities`. 9274081 | `packages/content/src/curriculum.test.ts:195` „Direkte Voraussetzungen für Stufen 3–5“. `pnpm --filter @harmonia/content test src/curriculum.test.ts` → 50/50. | B | S1 | E | Regression im Ziel-B-Nachweis abgedeckt. |
 | P3-23.11 | [p3-15#E-01](../fachpruefung-phase-3/p3-15-stufe-3.md#L44) | UK-Kadenzlabels folgen einer eigenen Sprachvariante | offen-fachfrage | `packages/i18n/src/messages/en-gb.ts:73` „cadence_authentic: 'Perfect cadence (V–I)',“. `packages/i18n/src/messages/en-gb.ts:74` „cadence_half: 'Imperfect cadence (I–V)',“. `levelThree.units.harmonyCadences.halfBody` de `packages/i18n/src/authored-content.json:1227` „Ein Halbschluss endet in diesem Lehrmodell auf V, beispielsweise I–V. Er wirkt im Tonartkontext offen, weil er nicht auf der Tonika ruht.“, en-US `packages/i18n/src/authored-content.json:3157` „A half cadence ends on V in this teaching model, for example I–V. It sounds open within the key because it does not rest on the tonic.“, en-GB `packages/i18n/src/authored-content.json:5087` „A half cadence ends on V in this teaching model, for example I–V. It sounds open within the key because it does not rest on the tonic.“ | Statische Prüfung | B | S3 | F | Angemessenheit von „perfect“, „imperfect“ und „interrupted“ fachlich bestätigen. |
@@ -741,7 +741,7 @@ Gruppenzahlen enthalten auch Kontroll- und Stilhinweise. Die Matrix nach Ziel un
 
 | Unter-ID | Rohbericht#Label | Befund | Status | Beleg im heutigen Stand | Test / Befehl → Ergebnis | Ziel | Schwere | Zust. | Nächster Schritt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P3-29.01 | [p3-19#N1](../fachpruefung-phase-3/p3-19-wissensbasis-v2.md#L16) | Nachfolgemigration ersetzt die Suchfunktion und behält 0,25 als Trigramm-Schwelle | offen-bestätigt | `tools/test-knowledge.mjs:170` · `supabase/migrations/20261020020000_knowledge_search_v2.sql:35` „extensions.word_similarity(heading,left(question,512)))>0.25)“. `supabase/migrations/20261022200000_knowledge_query_coverage.sql:5` „create or replace function public.search_knowledge(“. `supabase/migrations/20261022200000_knowledge_query_coverage.sql:38` „extensions.word_similarity(heading,left(question,512)))>0.25)“ | 60 Negativfragen und Schwellenmessung in PostgreSQL 17. Einzelwerte in der Übergabe und in `docs/plan/wissensbasis-v2.md`. | B | S2 | E | Breite FTS-Zulassung separat analysieren und Negativkatalog mit positiver Abdeckung vergleichen. |
+| P3-29.01 | [p3-19#N1](../fachpruefung-phase-3/p3-19-wissensbasis-v2.md#L16) | Nachfolgemigration ersetzt die Suchfunktion und behält 0,25 als Trigramm-Schwelle | offen-bestätigt | `tools/test-knowledge.mjs:170` · `supabase/migrations/20261020020000_knowledge_search_v2.sql:35` „extensions.word_similarity(heading,left(question,512)))>0.25)“. `supabase/migrations/20261022200000_knowledge_query_coverage.sql:5` „create or replace function public.search_knowledge(“. `supabase/migrations/20261022200000_knowledge_query_coverage.sql:38` „extensions.word_similarity(heading,left(question,512)))>0.25)“ | 60 Negativfragen und Schwellenmessung in PostgreSQL 17. Einzelwerte in der Übergabe und in `docs/plan/wissensbasis-v2.md`. | B | S2 | E | Folgepaket [Wissenssuche Relevanzgrenze](../../plan/fertigstellung.md#wissenssuche-relevanzgrenze). Relevanzgrenze gegen Positiv- und Negativkatalog messen und Tutorverhalten bei leerer Quellenliste prüfen. |
 | P3-29.02 | [p3-19#N2](../fachpruefung-phase-3/p3-19-wissensbasis-v2.md#L27) | CI führt den v2-Suchtest für höhere Stufen aus | behoben | `.github/workflows/ci.yml:364` „run: pnpm db:test:knowledge:v2“. c4405fa | `tools/test-knowledge.mjs:95` „if (!process.argv.includes('--search-only')) {“. PR #165 CI Nr. 302 → Trigramm-Suche mit 198 Fragen grün. | B | S3 | E | CI-Schritt und unabhängigen Abdeckungskorpus pflegen. |
 | P3-29.03 | [p3-19#N3](../fachpruefung-phase-3/p3-19-wissensbasis-v2.md#L31) | Wissensartikel nutzen Sprachvarianten und Glossar | behoben | `levelThree.units.formsDesigns.rondoBody` de `packages/i18n/src/authored-content.json:1315` „Ein Rondo bringt einen wiederkehrenden Refrain zwischen kontrastierenden Abschnitten, etwa A–B–A–C–A. Die Buchstaben stehen für musikalisches Material, nicht automa…“, en-US `packages/i18n/src/authored-content.json:3245` „A rondo places a recurring refrain between contrasting sections, for example A–B–A–C–A. The letters denote musical material, not necessarily equal numbers of $t(glo…“, en-GB `packages/i18n/src/authored-content.json:5175` „A rondo places a recurring refrain between contrasting sections, for example A–B–A–C–A. The letters denote musical material, not necessarily equal numbers of $t(glo…“. `levelFour.units.sonata.expositionCaption` de `packages/i18n/src/authored-content.json:1562` „Ein aufsteigender C-Dur-Dreiklang in Viertelnoten: C–E–G–C“, en-US `packages/i18n/src/authored-content.json:3492` „A rising C-major triad in $t(glossary:notes.quarter_other): C–E–G–C“, en-GB `packages/i18n/src/authored-content.json:5422` „A rising C-major triad in $t(glossary:notes.quarter_other): C–E–G–C“ | `packages/i18n/src/level-texts-render.test.ts:70` „it('verwendet die Schreibweise der gewählten Sprachvariante', () => {“. `pnpm test` → i18n 509/509. | B | S3 | E | Sprachtests und UK-Suchvarianten getrennt pflegen. |
 | P3-29.04 | [p3-19#N6](../fachpruefung-phase-3/p3-19-wissensbasis-v2.md#L50) | Suchweiterentwicklung ist im v2-Plan dokumentiert | behoben | `docs/decisions/0016-wissensbasis-vorab-und-native-zitate.md:51` | Dokumentabgleich mit der Schwelle 0,25 und der Dokumentauswahl in `docs/plan/wissensbasis-v2.md`. | A | S4 | E | Echte Quellenabnahme bleibt ausstehend. |
@@ -793,7 +793,7 @@ Gruppenzahlen enthalten auch Kontroll- und Stilhinweise. Die Matrix nach Ziel un
 | P4-02.15 | [v1-korr#Z5](../fachpruefung-phase-4/p4-10-tonsatz-korrektor.md#L48) | Standardprofil und optionale Melodikregeln sind unterschiedlich | offen-fachfrage | `packages/exercises/src/voice-leading.ts:80` „maxMelodicInterval: 8,“. `packages/theory/src/voice-leading.ts:227` „if (rules['augmented-melodic-interval'] !== undefined) {“ | Statische Prüfung | B | S3 | F | Melodikregeln und Schweregrade in F05 abnehmen. |
 | P4-02.16 | [v1-korr#Z6](../fachpruefung-phase-4/p4-10-tonsatz-korrektor.md#L49) | Vierstimmige Einführungsbeispiele ersetzen das zweinotige Beispiel | überholt | `docs/decisions/0051-vierstimmige-einfuehrung-fuer-satzaufgaben.md:1` „# ADR 0051 – Vierstimmige Einführung für Satzaufgaben“. `packages/i18n/src/authored-content.json:1717` „"caption4": "Eigenes vierstimmiges Beispiel: ein $t(glossary:triad_one) in C-Dur. Sopran und Alt stehen im oberen $t(glossary:staff_one), Tenor und Bass im unteren…“ | Statische Prüfung | B | S3 | F | Didaktische Breite zusammen mit v2 #8 prüfen. |
 | P4-02.17 | [v1-korr#Z7](../fachpruefung-phase-4/p4-10-tonsatz-korrektor.md#L50) | EN-Einführung zeigt Funktionskürzel mit Stufenzeichen | offen-fachfrage | `packages/i18n/src/authored-content.json:3645` „"intro4": "Write four $t(glossary:measure_other) of $t(glossary:notes.whole_other) for soprano, alto, tenor and bass. The $t(glossary:measure_other) are labeled T (…“. `packages/i18n/src/authored-content.json:5575` „"intro4": "Write four $t(glossary:measure_other) of $t(glossary:notes.whole_other) for soprano, alto, tenor and bass. The $t(glossary:measure_other) are labelled T…“ | Statische Prüfung | B | S3 | F | F03-Konvention für beide EN-Varianten abnehmen. |
-| P4-02.18 | [v2-tonsatz#1](../fachpruefung-phase-4-v2/p4-09-p4-10-tonsatz.md#L13) | Satzfehlerwiederholung kann die Variante einer anderen Erstaufgabe wählen | offen-bestätigt | `packages/exercises/src/lesson.ts:285` · `packages/exercises/src/lesson.ts:208` „itemVariantKey(item) !== itemVariantKey(original) &&“. `packages/exercises/src/lesson.ts:209` „(item.type !== 'CHOIR_PART' \|\|“ | Seeds 0–199 über jede falsche Erstaufgabe: 3.600/3.600 Wiederholungen mit Erstaufgaben-Kollision, null freie Kandidaten. Messreihe in der Übergabe. | B | S2 | E | Fachlich über zusätzliche Varianten entscheiden. Historische Seeds und Versionen bei der Umsetzung prüfen. |
+| P4-02.18 | [v2-tonsatz#1](../fachpruefung-phase-4-v2/p4-09-p4-10-tonsatz.md#L13) | Satzfehlerwiederholung kann die Variante einer anderen Erstaufgabe wählen | zurückgestellt | `packages/exercises/src/lesson.ts:285` · `packages/exercises/src/lesson.ts:208` „itemVariantKey(item) !== itemVariantKey(original) &&“. `packages/exercises/src/lesson.ts:209` „(item.type !== 'CHOIR_PART' \|\|“ | Seeds 0–199 über jede falsche Erstaufgabe: 3.600/3.600 Kollisionen, null freie Kandidaten. Fehlerwiederholungen gehen gemäß F11 nicht in die Bestehensquote ein. [Messreihe](#p4-0218--messung-der-wiederholungen). | B | S2 | E | In M5 für Stufen 4–5 zusätzliche eigene Bass- und Progressionsmodelle fachlich prüfen und freigeben. Anschließend Variantenraum, Replay und Versionen erneut prüfen. |
 | P4-02.19 | [v2-tonsatz#4](../fachpruefung-phase-4-v2/p4-09-p4-10-tonsatz.md#L16) | Optionaler Intervallprüfer vergleicht gerichtete und Referenzgröße | offen-fachfrage | `packages/theory/src/voice-leading.ts:232` „if (directed > reference) add('augmented-melodic-interval', at, [voice]);“ | `node artifacts/quality/m2-triage/satz.mts` → C4–Cis4 meldet augmented-melodic-interval. | B | S3 | F | Übermäßige Prime und Vorzeichenwechsel fachlich bewerten. |
 | P4-02.20 | [v2-tonsatz#5](../fachpruefung-phase-4-v2/p4-09-p4-10-tonsatz.md#L17) | Einführungstext hat regionale Formulierungen für die dritte Taktposition | offen-fachfrage | `packages/i18n/src/authored-content.json:3646` „"intro5": "Here the third chord becomes D7 (V7). Root, third and seventh are required; this four-part task profile allows the fifth to be omitted. At the following…“ | Statische Prüfung | B | S3 | F | US/UK-Taktbegriffe im gerenderten Text nachsehen. |
 | P4-02.21 | [v2-tonsatz#6](../fachpruefung-phase-4-v2/p4-09-p4-10-tonsatz.md#L18) | Leittonbenennung im englischen Satzprofil ist sprachfachlich zu prüfen | offen-fachfrage | `packages/i18n/src/authored-content.json:5575` „"intro4": "Write four $t(glossary:measure_other) of $t(glossary:notes.whole_other) for soprano, alto, tenor and bass. The $t(glossary:measure_other) are labelled T…“. `packages/i18n/src/authored-content.json:5576` „"intro5": "Here the third chord becomes D7 (V7). Root, third and seventh are required; this four-part task profile allows the fifth to be omitted. At the following…“ | Statische Prüfung | B | S3 | F | UK-Terminus im Glossar und gerenderten Text abgleichen. |
@@ -1131,9 +1131,9 @@ S = eng begrenzte Änderung oder Regression, M = mehrere Pfade, L = mehrere Komp
 - **T3** – S12-02.13 im Review vom 30.11.2026 behoben. S12-04.01–.07 (Aufgabenabdeckung) und S12-10 zum Fachreview M5 geben.
 - **T4** – Datenbanknachweise in CI ergänzen und die Einladungsdomain in M4 anbinden. P3-12.02/.07 sowie Ghost- und Exportdaten mit Recht klären. Die sechs Auth-UI-Fälle bleiben als eigene Prüfungen im Plan.
 - **T5** – P3-15.02 dokumentiert die zwei wirksamen Klarheitsgrenzen. Echte BLE-, Hör-, Aufnahme- und Screenreader-Proben gehören zu M6.
-- **T6** – Die beiden A-Regressionsfälle für geteilte Notation und Funktionsanalyse sind geprüft. Für B mit der reproduzierten Satzwiederholung und der Zertifikatsprüfung beginnen und die Aufgabenabdeckung zum Fachreview geben.
+- **T6** – Die beiden A-Regressionsfälle für geteilte Notation und Funktionsanalyse sind geprüft. Für Ziel B sind die Ergebnisse und Nachweise im aktuellen Review dokumentiert. Die Satzwiederholung geht als Inhaltsaufgabe in M5.
 
-Die Tabelle „Technisch sofort umsetzbar“ enthält offene Fehler (`offen-bestätigt`) und reine Regressionslücken (`behoben-ohne-regression`, z. B. S12-02.14–.27). Die Schwere bezeichnet bei Letzteren den ursprünglichen Mangel; zu tun ist nur ein Regressionstest. Bei der Umsetzung je Unter-ID den Status prüfen und Fehlerbehebung vor Regressionsnachzug einplanen. Die Ziel-A-Liste enthält 2 der 82 ursprünglichen Technikaufgaben. Von 46 Ziel-B-Aufgaben bleiben 3 für den nächsten Nachweis oder eine Entscheidung offen.
+Die Tabelle „Technisch sofort umsetzbar“ enthält offene Fehler (`offen-bestätigt`) und reine Regressionslücken (`behoben-ohne-regression`, z. B. S12-02.14–.27). Die Schwere bezeichnet bei Letzteren den ursprünglichen Mangel; zu tun ist nur ein Regressionstest. Bei der Umsetzung je Unter-ID den Status prüfen und Fehlerbehebung vor Regressionsnachzug einplanen. Die Ziel-A-Liste enthält 2 der 82 ursprünglichen Technikaufgaben. Von 46 Ziel-B-Aufgaben sind 44 geschlossen. P4-02.18 ist bis M5 zurückgestellt. P3-29.01 geht als eigenes Paket in die weitere Entwicklung.
 
 Gesamtreihenfolge innerhalb jeder Liste ist A vor B und S1 vor S4. Die einzelnen Folgeaufgaben stehen in den verlinkten Unter-ID-Tabellen.
 
@@ -1143,8 +1143,11 @@ Gesamtreihenfolge innerhalb jeder Liste ist A vor B und S1 vor S4. Die einzelnen
 | --- | --- | --- | --- | --- | --- |
 | A | S1 | T4 | M | E | [P3-30.04](#p3-30) |
 | A | S4 | T5 | S | E | [P3-15.02](#p3-15) |
-| B | S2 | T2 | S | E | [P3-29.01](#p3-29) |
-| B | S2 | T6 | L | E | [P3-23.08](#p3-23), [P4-02.18](#p4-02) |
+
+### Ziel-B-Folgeaufgaben
+
+- **P3-29.01** bleibt als [Wissenssuche Relevanzgrenze](../../plan/fertigstellung.md#wissenssuche-relevanzgrenze) offen.
+- **P4-02.18** ist bis zum fachlich freigegebenen zusätzlichen Satzmaterial für M5 zurückgestellt.
 
 ### Wartet auf Entscheidung
 
@@ -1306,7 +1309,7 @@ Geprüft auf `d024c03` (Codex), übernommen per Fast-forward auf `claude/excitin
 ## Ziel-B-Umsetzung (30.11.2026)
 
 Arbeitsbranch `codex/m2-ziel-b-fixes` auf `main@aef4e8e` (Merge #168).
-43 der 46 Ziel-B-Aufgaben sind technisch abgeschlossen. Die Paketüberschriften
+Bei der Codex-Übergabe waren 43 der 46 Ziel-B-Aufgaben technisch abgeschlossen. Die Paketüberschriften
 des Auftrags nennen teils andere Anzahlen. Maßgeblich sind die 46 Unter-IDs
 der Triage. Katalog 33 umfasst die drei korrigierten Satzkarten, zugehörige
 Lektionen und die Stufe-5-Satzeinheit. Die Übungssätze behalten ihre Version.
@@ -1424,3 +1427,41 @@ Die 33 SHA-256-Werte aus `quellen.json` stimmen. `git diff --stat aef4e8e --
 'docs/quality/fachpruefung-*'` ist leer. Claude prüft die drei Restbefunde,
 Texte und Inhaltsversionen, Widerruf und Rechte in den internen Servern und
 eine Stichprobe der Regressionen. PR, CI und Integration folgen durch Claude.
+
+## Review Ziel B durch Claude Code (30.11.2026)
+
+Die fachlichen Entscheidungen aus dem bereitgestellten Review wurden lokal
+auf `codex/m2-ziel-b-fixes` umgesetzt. Damit sind 44 von 46 Aufgaben geschlossen.
+Der Review bestätigt die Zertifikats- und Schulpfade sowie die Texte aus
+Katalog 33. Gültige Mustercodes liefern weiterhin den Status `draft`.
+
+- **P3-23.08** fragt in Funktionsnotation nach der harmonischen Funktion und
+  in Stufennotation nach der Stufe. Die sichtbare Aufgabenüberschrift folgt
+  ebenfalls der Notation. Hinweis 2 erklärt für die Funktionsaufgaben
+  die Zuordnung der fünf Katalogstufen in Worten. DE und en-US verwenden
+  eigene Texte, en-GB erbt den englischen Text. Die drei neuen
+  Regressionsfälle waren auf dem alten Stand rot. Nach dem Fix besteht
+  `feedback.test.ts` alle 25 Fälle. Die Texte liegen in `exercise.*`,
+  daher bleibt die Inhaltsversion bei 33.
+- **P4-02.18** ist bis zu fachlich freigegebenem eigenem Satzmaterial für
+  Stufen 4–5 in M5 zurückgestellt. Die 3.600 geprüften Wiederholungen
+  kollidieren alle mit einer Erstaufgabe. Gemäß F11 wirkt sich das auf die
+  Wiederholungspraxis aus. Die Bestehensquote bezieht sich auf die
+  Erstrunde. [Messreihe](#p4-0218--messung-der-wiederholungen).
+- **P3-29.01** bleibt als [Wissenssuche Relevanzgrenze](../../plan/fertigstellung.md#wissenssuche-relevanzgrenze)
+  offen. Das Folgepaket prüft Suchrang und Mindestabdeckung über beide
+  Suchkataloge sowie das Tutorverhalten bei einer leeren Quellenliste.
+
+Der lokale Gesamtlauf `CI=true VITEST_MAX_WORKERS=1 pnpm test` war
+erfolgreich. 3.995 Pakettests, 830 App-Tests in 108 Suiten und 379
+Werkzeugtests bestanden. Alle 33 Rohbericht-Hashes stimmen mit
+`quellen.json` überein. Der Diff der Rohberichte zu `origin/main` ist leer.
+
+`pnpm check:i18n`, `pnpm --filter @harmonia/exercises test` (703/703),
+`pnpm typecheck`, `NODE_OPTIONS=--max-old-space-size=8192 pnpm lint`,
+`pnpm format:check`, `pnpm check:content`, `pnpm check:curriculum`,
+`pnpm check:ai`, `pnpm check:certificates` und `pnpm certificates:test`
+(70/70) bestanden. Nach dem Vorschau-Webexport bestanden alle sechs
+Stufe-5-Fälle in `level-five.spec.mjs` und `level-five-complete.spec.mjs`
+mit lokalem Chromium. Der Supabase- und Docker-CI-Nachweis folgt im
+Integrationsablauf.

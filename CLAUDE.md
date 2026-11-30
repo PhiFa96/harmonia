@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-**M2/Ziel-B-Technik (30.11.2026)** – `codex/m2-ziel-b-fixes` auf `main@aef4e8e`, 43 von 46 Aufgaben geschlossen. Offen sind P3-23.08 (Funktionsanalyse-Prompt), P4-02.18 (ausgeschöpfte Satzvarianten) und P3-29.01 (fachfremde Suchtreffer). Katalog 33, öffentlich null Lektionen. Schule, Zertifikate und KI bleiben interne Entwürfe. Claude übernimmt die Nachprüfung und CI. [Übergabe](docs/quality/m2-befunde/triage.md#ziel-b-umsetzung-30112026).
+**M2/Ziel-B-Technik (30.11.2026)** – `codex/m2-ziel-b-fixes` auf `main@aef4e8e`, 44 von 46 Aufgaben geschlossen. P3-23.08 unterscheidet Funktions- und Stufenfragen. P4-02.18 wartet auf eigenes Satzmaterial in M5. P3-29.01 bleibt im Folgepaket Wissenssuche Relevanzgrenze offen. Katalog 33, öffentlich null Lektionen. Schule, Zertifikate und KI bleiben interne Entwürfe. Claude übernimmt den PR- und CI-Ablauf. [Review und Nachweise](docs/quality/m2-befunde/triage.md#review-ziel-b-durch-claude-code-30112026).
 
 **M2/T2–T6-Technikfixes (27.11.2026)** – `codex/m2-t2-t6-fixes` auf `61c38c6`. 80 von 82 Ziel-A-Technikaufgaben geschlossen (Review durch Claude Code und grüne CI Lauf 312, PR #168, 30.11.2026); offen nur P3-30.04 (Domain, M4) und P3-15.02 (Messung, M6) in `docs/quality/m2-befunde/triage.md`. ADR 0084 und 0085, Katalog 32, alles `entwurf`, öffentlich null Lektionen. Neue Migrationen `20261128090000`, `20261128091000`, `20261128092000` und `20261128093000` vor den Edge Functions anwenden. M3-Entscheidungen, M4-Einladungsdomain und spätere Fach-/Geräteabnahmen stehen aus.
 

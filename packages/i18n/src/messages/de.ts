@@ -1821,10 +1821,12 @@ export const de = {
       'Kadenzen hören, Stufen bestimmen und kurze Melodien und Rhythmen nach Gehör eingeben.',
     type_CADENCE_IDENTIFY: 'Kadenz erkennen',
     type_FUNCTION_ANALYSIS: 'Stufe bestimmen',
+    type_FUNCTION_ANALYSIS_function: 'Funktion bestimmen',
     type_MELODY_DICTATION: 'Melodiediktat',
     type_RHYTHM_DICTATION: 'Rhythmusdiktat',
     question_CADENCE_IDENTIFY: 'Höre die Akkordfolge in {{key}}. Wie endet sie?',
     question_FUNCTION_ANALYSIS: 'Welche Stufe hat dieser Akkord in {{key}}?',
+    question_FUNCTION_ANALYSIS_function: 'Welche Funktion hat dieser Akkord in {{key}}?',
     question_MELODY_DICTATION:
       'Höre die Melodie und gib {{count}} Töne in der gehörten Reihenfolge ein. Der erste Ton ist C.',
     question_RHYTHM_DICTATION:
@@ -1844,6 +1846,8 @@ export const de = {
       'Bestimme zuerst den $t(glossary:root_one) des Akkords im Notenbild und nenne seinen Namen.',
     harmonyHint2_FUNCTION_ANALYSIS:
       'Zähle von der Tonika der genannten Tonart die Stufen der Tonleiter bis zum Grundton des Akkords; die Tonika ist Stufe I.',
+    harmonyHint2_FUNCTION_ANALYSIS_function:
+      'Zähle vom Grundton der Tonart bis zum $t(glossary:root_one) des Akkords und leite aus seiner Stufe die Funktion ab. Die erste Stufe entspricht der Tonika, die vierte der Subdominante und die fünfte der Dominante. Die zweite Stufe entspricht der Subdominantparallele, die sechste der Tonikaparallele.',
     harmonyHint1_MELODY_DICTATION:
       'Höre die Melodie in kleinen Stücken und achte bei jedem Ton, ob er steigt, fällt oder gleich bleibt.',
     harmonyHint2_MELODY_DICTATION:

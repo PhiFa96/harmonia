@@ -1786,10 +1786,12 @@ export const enUS = {
       'Hear cadences, identify scale degrees, and enter short melodies and rhythms by ear.',
     type_CADENCE_IDENTIFY: 'Identify cadence',
     type_FUNCTION_ANALYSIS: 'Identify scale degree',
+    type_FUNCTION_ANALYSIS_function: 'Identify harmonic function',
     type_MELODY_DICTATION: 'Melodic dictation',
     type_RHYTHM_DICTATION: 'Rhythmic dictation',
     question_CADENCE_IDENTIFY: 'Listen to the chord progression in {{key}}. How does it end?',
     question_FUNCTION_ANALYSIS: 'Which scale degree is this chord in {{key}}?',
+    question_FUNCTION_ANALYSIS_function: 'What harmonic function does this chord have in {{key}}?',
     question_MELODY_DICTATION:
       'Listen to the melody and enter {{count}} notes in the order heard. The first note is C.',
     question_RHYTHM_DICTATION:
@@ -1809,6 +1811,8 @@ export const enUS = {
       'First find the $t(glossary:root_one) of the chord on the staff and name it.',
     harmonyHint2_FUNCTION_ANALYSIS:
       'Count the scale degrees from the tonic of the stated key up to the chord root; the tonic is degree I.',
+    harmonyHint2_FUNCTION_ANALYSIS_function:
+      'Count from the tonic of the key to the $t(glossary:root_one) of the chord, then use that scale degree to find its function. The first degree corresponds to the tonic, the fourth to the subdominant, and the fifth to the dominant. The second degree corresponds to the relative minor of the subdominant, and the sixth to the relative minor of the tonic.',
     harmonyHint1_MELODY_DICTATION:
       'Listen to the melody in small pieces and notice for each note whether it rises, falls or repeats.',
     harmonyHint2_MELODY_DICTATION:

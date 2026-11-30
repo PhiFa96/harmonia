@@ -330,9 +330,13 @@ export function exercisePrompt(item: ExerciseItem, locale: TextLocale): string {
       key: keyName(keyFromFifths(item.fifths), engineLanguage(locale)),
     });
   if (item.type === 'CADENCE_IDENTIFY' || item.type === 'FUNCTION_ANALYSIS')
-    return translate(locale, `exercise.question_${item.type}`, {
-      key: keyName(item.key, engineLanguage(locale)),
-    });
+    return translate(
+      locale,
+      item.type === 'FUNCTION_ANALYSIS' && item.notation === 'function'
+        ? 'exercise.question_FUNCTION_ANALYSIS_function'
+        : `exercise.question_${item.type}`,
+      { key: keyName(item.key, engineLanguage(locale)) },
+    );
   if (isDictationItem(item))
     return translate(locale, `exercise.question_${item.type}`, { count: item.pitches.length });
   if (isVoiceItem(item))
@@ -677,6 +681,8 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
   if (level === 3) return { level, key: 'solution', values: {} };
   if (item.type === 'VOICE_LEADING')
     return { level, key: level === 1 ? 'exercise.satbHint1' : 'exercise.satbHint2', values: {} };
+  if (item.type === 'FUNCTION_ANALYSIS' && item.notation === 'function' && level === 2)
+    return { level, key: 'exercise.harmonyHint2_FUNCTION_ANALYSIS_function', values: {} };
   if (
     item.type === 'CADENCE_IDENTIFY' ||
     item.type === 'FUNCTION_ANALYSIS' ||

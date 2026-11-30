@@ -10,7 +10,7 @@ Technische Nachweise: [M1-Übergabe](integration-m1.md), [lokaler Prüfbericht](
 - **195 interne Lektionen, 200 Fähigkeiten und 66 geplante Einheiten; null öffentlich freigegebene Lektionen.**
 - Fachliche Prüfdurchgänge haben bereits stattgefunden, unter anderem am 16.10., 20.10., 31.10. und 05.11.2026. Offene Quellen-, Konventions-, Sprach- und Produktabnahmen bleiben bestehen; neuere Änderungen brauchen ihre eigene Nachprüfung.
 - **Die acht technischen Entwürfe #151 und #156–#162 sind gemeinsam integriert und von Claude fachlich und per Code-Review geprüft** ([Prüfabschnitt](integration-m1.md#fachliche-und-funktionale-prüfung-durch-claude-code-16112026)); am 16.11.2026 über PR #165 mit allen fünf grünen Pflichtjobs nach `main` übernommen (`688de50`). Sechs optionale Liga-/Rush-Auth-UI-Fälle wurden weiterhin nicht ausgeführt.
-- **M2/T1 ist abgeschlossen:** Die [Einzeltriage](../quality/m2-befunde/triage.md) löst die 71 Registergruppen aus 33 unveränderten Rohberichten und M1-R1–R6 in 454 Einzelfunde und 30 Kontrollhinweise auf. PR #168 hat 80 von 82 Ziel-A-Technikaufgaben geschlossen. Auf `codex/m2-ziel-b-fixes` sind 43 von 46 Ziel-B-Technikaufgaben abgeschlossen. [Ziel-B-Übergabe](../quality/m2-befunde/triage.md#ziel-b-umsetzung-30112026).
+- **M2/T1 ist abgeschlossen:** Die [Einzeltriage](../quality/m2-befunde/triage.md) löst die 71 Registergruppen aus 33 unveränderten Rohberichten und M1-R1–R6 in 454 Einzelfunde und 30 Kontrollhinweise auf. PR #168 hat 80 von 82 Ziel-A-Technikaufgaben geschlossen. Auf `codex/m2-ziel-b-fixes` sind 44 von 46 Ziel-B-Technikaufgaben abgeschlossen. [Ziel-B-Übergabe](../quality/m2-befunde/triage.md#ziel-b-umsetzung-30112026).
 - Coach-Marktplatz und KI-Live-Calls sind noch größere ausstehende Entwicklungsblöcke. Schul- und Zertifikatswerkstätten benötigen zusätzlich eine produktive Integration.
 
 Der zuletzt geprüfte Integrationsstand meldet **151 offene P2-Releasevoraussetzungen**, für Beta iOS/Android jeweils **135**, Web **131**, für die KI-Bereiche allgemein/Schule/Zertifikate **21/22/18** offene Nachweisfelder sowie **26** offene Zertifikatsanforderungen. Diese Zahlen überlappen und enthalten Konfiguration, Nachweise und Laufzeitbedingungen; sie sind keine addierbare Zahl fehlender Programmieraufgaben. Lokale Prüfungen ersetzen die noch fehlenden realen Abnahmen nicht.
@@ -98,12 +98,19 @@ Technischer Arbeitsstand innerhalb von M2. Die Ziel-A-Pakete zählen 82 Aufgaben
 | T5 | Audio, Mikrofon, MIDI, Wiederaufnahme und barrierefreie Eingaben prüfen | 14 von 15 geschlossen | Regressionsbelege für Fehlerpfade; reale Nachweise anschließend in M6 |
 | T6 | Stufen 3–5 und P4-Restfragen gegen tatsächliche Aufgaben prüfen | 2 von 2 geschlossen | Lernzielabgleich, begründetes Regelprofil und eigene Nachprüfung neuer Hinweise/Erklärungen |
 | T7 | Abhängigkeiten und Plattform aktuell halten: Sammelupdate #166 mit Anthropic SDK an allen drei Orten gemeinsam (ADR 0065), Expo-SDK-58-Migration statt Einzelpaket #153, Supabase-CLI 3 (#154) und Audio API 1.0 (#155) als eigene Migrationen | – | Je Paket eigener PR mit fünf grünen Pflichtjobs; nativer Build/Gerätetest für SDK- und Audioänderungen; echter Tutor-API-Aufruf nach SDK-Wechsel. Vor der Storeeinreichung (M7) prüfen, ob das verwendete Expo SDK noch die geforderten iOS-/Android-Zielversionen erfüllt |
-| B1 | Stufen 3–5, Harmonik und Prüfungsmodus | 12 von 13 geschlossen | Prompt-Wechsel für Funktions- und Stufenschreibweise P3-23.08 offen |
-| B2 | Tonsatz und Satzwerkstatt | 3 von 4 geschlossen | Für P4-02.18 braucht es einen fachlich freigegebenen Variantenraum |
+| B1 | Stufen 3–5, Harmonik und Prüfungsmodus | 13 von 13 geschlossen | P3-23.08 fragt in Funktionsnotation nach der harmonischen Funktion und in Stufennotation nach der Stufe |
+| B2 | Tonsatz und Satzwerkstatt | 3 von 4 geschlossen | P4-02.18 bis zu fachlich freigegebenen Bass- und Progressionsmodellen für Stufen 4–5 in M5 zurückgestellt |
 | B3 | Chor und Zeitreise | 12 von 12 geschlossen | Regressionsnachweise für Chor, Zeitreise und native/browserseitige simulierte Zeitzuordnung. Reale Geräteprüfung in M6 |
 | B4 | Schule und Zertifikate | 15 von 15 geschlossen | Schul- und Zertifikatsentwürfe mit lokalen PostgreSQL-, HTTP- und SQLite-Nachweisen. CI-Review ausstehend |
-| B5 | Wissenssuche und KI-Inventar | 1 von 2 geschlossen | Negativkatalog und Schwellenmessung für P3-29.01. Änderungen am FTS-Zulassungspfad stehen aus |
+| B5 | Wissenssuche und KI-Inventar | 1 von 2 geschlossen | Negativkatalog und Schwellenmessung. P3-29.01 geht in das Folgepaket Wissenssuche Relevanzgrenze |
 
+
+#### Wissenssuche Relevanzgrenze
+
+Ziel B, P3-29.01. Eine Relevanzgrenze für die Volltextsuche prüfen, etwa
+Suchrang zusammen mit einer Mindestabdeckung der Frage. Die Ergebnisse
+über den Positiv- und Negativkatalog in DE, US und UK messen und das
+Tutorverhalten bei einer leeren Quellenliste prüfen. [Messreihe](wissensbasis-v2.md#fachfremde-suchfragen-m2-30112026).
 
 ### M3 – Geschäftsentscheidungen und Rechtsgrundlagen abschließen
 
@@ -254,7 +261,7 @@ Ein belastbarer Kalenderplan entsteht nach T1 aus dem bestätigten Restumfang, d
 ## 5. Der unmittelbar nächste Auftrag
 
 1. **Erledigt:** M1-Integration über PR #165 (16.11.2026) und T1-Einzeltriage samt Review (27.11.2026).
-2. **Entwicklung:** T2–T6 sind für Ziel A technisch umgesetzt (80 von 82, [Übergabe](../quality/m2-befunde/triage.md#t2t6-umsetzung-27112026)). Ziel B ist mit 43 von 46 Technikaufgaben zur Prüfung durch Claude vorbereitet. Die drei Restbefunde stehen in der [Übergabe](../quality/m2-befunde/triage.md#ziel-b-umsetzung-30112026). T7 und die sechs Liga-/Rush-Auth-UI-Fälle bleiben eigenständig.
+2. **Entwicklung:** T2–T6 sind für Ziel A technisch umgesetzt (80 von 82, [Übergabe](../quality/m2-befunde/triage.md#t2t6-umsetzung-27112026)). 44 von 46 Ziel-B-Technikaufgaben sind geschlossen. Die Satzwiederholung wartet auf fachlich freigegebenes M5-Material. Die Wissenssuche bekommt ein [eigenes Folgepaket](#wissenssuche-relevanzgrenze). T7 und die sechs Liga-/Rush-Auth-UI-Fälle bleiben eigenständig.
 3. **Claude:** Parallel mit Quellen-/Konventions-/Fachprüfung der Stufen 1–2 beginnen und den getrennten zweiten Durchgang einplanen.
 4. **Phillip mit Beratung:** Betreiber-/Namens-/Preis-/Gebühren-/Altersentscheidungen abschließen, rechtliche Prüfungen beauftragen sowie Anbieter-/Storekonten und die Geräte-/Testpersonenbesetzung vorbereiten.
 5. **Gemeinsam:** Ziel-A-Umfang festhalten und nach T1 daraus den ersten belastbaren Umsetzungs- und Abnahmezeitplan ableiten.
