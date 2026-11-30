@@ -181,6 +181,18 @@ describe('Korrigierte Titel in Stufen 1–2', () => {
       }
     },
   );
+
+  it('beginnt den Einheitentitel Oktaven und Hilfslinien in allen Sprachen groß', () => {
+    // S12-02.13: Der Glossarbegriff steht am Titelanfang und braucht im Englischen die _cap-Form.
+    expect(instance('de').t('content.curriculum.units.notationRegister' as never)).toBe(
+      'Oktaven und Hilfslinien',
+    );
+    for (const locale of ['en-US', 'en-GB'] as const) {
+      expect(instance(locale).t('content.curriculum.units.notationRegister' as never)).toBe(
+        'Octaves and ledger lines',
+      );
+    }
+  });
 });
 
 describe('Korrigierte Begriffe und Grammatik in Stufen 1–2', () => {

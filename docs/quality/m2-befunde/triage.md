@@ -26,7 +26,7 @@ Gruppenzahlen enthalten auch Kontroll- und Stilhinweise. Die Matrix nach Ziel un
 | S12-11 | 2 | 1 offen-fachfrage, 1 vermutung |
 | S12-07 | 11 | 1 offen-bestätigt, 4 offen-fachfrage, 6 vermutung |
 | S12-08 | 13 | 1 behoben, 1 behoben-ohne-regression, 4 keine-aktion, 7 offen-fachfrage |
-| S12-02 | 39 | 26 behoben, 1 behoben-ohne-regression, 12 offen-fachfrage |
+| S12-02 | 39 | 27 behoben, 12 offen-fachfrage |
 | S12-04 | 7 | 7 offen-bestätigt |
 | S12-03 | 1 | 1 offen-fachfrage |
 | S12-12 | 2 | 2 offen-fachfrage |
@@ -344,7 +344,7 @@ Gruppenzahlen enthalten auch Kontroll- und Stilhinweise. Die Matrix nach Ziel un
 | S12-02.10 | [graph-stufe-1#history.source-types](../fachpruefung-stufe-1/graph-stufe-1.md#L54) | Quellentitel nennt Programmzettel | behoben | `packages/i18n/src/authored-content.json:97` | `packages/i18n/src/level-texts-render.test.ts:142` „Titel für sourceTypes in allen drei Sprachen“. `pnpm --filter @harmonia/i18n exec vitest run src/level-texts-render.test.ts` → bestanden. | A | S3 | E | Regression bei Änderungen beibehalten. |
 | S12-02.11 | [graph-stufe-1#history.genre-function](../fachpruefung-stufe-1/graph-stufe-1.md#L58) | Titel nennt musikalische Funktion | behoben | `packages/i18n/src/authored-content.json:100` | `packages/i18n/src/level-texts-render.test.ts:143` „Titel für genreFunction in allen drei Sprachen“. `pnpm --filter @harmonia/i18n exec vitest run src/level-texts-render.test.ts` → bestanden. | A | S3 | E | Regression bei Änderungen beibehalten. |
 | S12-02.12 | [graph-stufe-1#aural.pitch-direction](../fachpruefung-stufe-1/graph-stufe-1.md#L53) | DE-Titel benennt höher, tiefer und gleich | behoben | `packages/i18n/src/authored-content.json:93` | `packages/i18n/src/level-texts-render.test.ts:145` „Titel für hearPitchDirection in allen drei Sprachen“. `pnpm --filter @harmonia/i18n exec vitest run src/level-texts-render.test.ts` → bestanden. | A | S3 | E | Regression bei Änderungen beibehalten. |
-| S12-02.13 | [graph-stufe-1#G8](../fachpruefung-stufe-1/graph-stufe-1.md#L96) | Registertitel beginnt in beiden englischen Varianten groß | behoben-ohne-regression | `packages/i18n/src/authored-content.json:37` | Renderprüfung zeigt „octaves and ledger lines“ in beiden englischen Varianten. | A | S3 | E | Die Vorgabe sieht hier nur einen Regressionstest vor. Der in der Triage behauptete großgeschriebene Titel liegt nicht vor. |
+| S12-02.13 | [graph-stufe-1#G8](../fachpruefung-stufe-1/graph-stufe-1.md#L96) | Registertitel beginnt in beiden englischen Varianten groß | behoben | `curriculum.units.notationRegister` en-US `packages/i18n/src/authored-content.json:1967` „$t(glossary:octave_other_cap) and $t(glossary:ledgerLine_other)“, en-GB `packages/i18n/src/authored-content.json:3897` „$t(glossary:octave_other_cap) and $t(glossary:ledgerLine_other)“. Einheit `notation.l1.register` Version 32 | `packages/i18n/src/level-texts-render.test.ts:185` „it('beginnt den Einheitentitel Oktaven und Hilfslinien in allen Sprachen groß', () => {“. `pnpm --filter @harmonia/i18n exec vitest run src/level-texts-render.test.ts` → 40/40 | A | S3 | E | Regression beibehalten. |
 | S12-02.14 | [graph-stufe-1#rhythm.meter-simple](../fachpruefung-stufe-1/graph-stufe-1.md#L43) | Einfache Taktarten setzen jetzt das Füllen eines Taktes voraus | behoben | `packages/content/src/catalogue.json:1051` | `packages/content/src/curriculum.test.ts:174` „Voraussetzungen für rhythm.meter-simple“. `pnpm --filter @harmonia/content exec vitest run src/curriculum.test.ts` → bestanden. | A | S1 | E | Regression bei Änderungen beibehalten. |
 | S12-02.15 | [graph-stufe-1#rhythm.count-in](../fachpruefung-stufe-1/graph-stufe-1.md#L44) | Einzählen setzt jetzt Taktstriche voraus und US-Titel verwendet Pickup | behoben | `packages/content/src/catalogue.json:1059` | `packages/content/src/curriculum.test.ts:175` „Voraussetzungen für rhythm.count-in“. `pnpm --filter @harmonia/content exec vitest run src/curriculum.test.ts` → bestanden. `packages/i18n/src/level-texts-render.test.ts:150` „Korrigierter Titel“. `pnpm --filter @harmonia/i18n exec vitest run src/level-texts-render.test.ts` → bestanden. | A | S1 | E | Regression bei Änderungen beibehalten. |
 | S12-02.16 | [graph-stufe-1#interval.semitone-distance](../fachpruefung-stufe-1/graph-stufe-1.md#L36) | Notierter Halbtonabstand setzt Lesen im Violinschlüssel voraus | behoben | `packages/content/src/catalogue.json:1099` | `packages/content/src/curriculum.test.ts:176` „Voraussetzungen für interval.semitone-distance“. `pnpm --filter @harmonia/content exec vitest run src/curriculum.test.ts` → bestanden. | A | S1 | E | Regression bei Änderungen beibehalten. |
@@ -1128,7 +1128,7 @@ Gruppenzahlen enthalten auch Kontroll- und Stilhinweise. Die Matrix nach Ziel un
 S = eng begrenzte Änderung oder Regression, M = mehrere Pfade, L = mehrere Komponenten oder eigener Abnahmeumfang. Die Größen sind relative Planungswerte. Für bestätigte Befunde mit F→E, P→E oder R→E beginnt die Umsetzung nach der entsprechenden Entscheidung.
 
 - **T2** – Für P3-06.03 und P3-07.03 den Datenbanknachweis nachziehen. P3-03.01 und P3-04.01 bleiben Kalibrierungsaufgaben. M1-R2.01 und M1-R5.01 brauchen Phillips Entscheidung.
-- **T3** – S12-02.13 offen halten, bis die Korrektur des englischen Registertitels eingeplant ist. S12-04.01–.07 (Aufgabenabdeckung) und S12-10 zum Fachreview M5 geben.
+- **T3** – S12-02.13 im Review vom 30.11.2026 behoben. S12-04.01–.07 (Aufgabenabdeckung) und S12-10 zum Fachreview M5 geben.
 - **T4** – Datenbanknachweise in CI ergänzen und die Einladungsdomain in M4 anbinden. P3-12.02/.07 sowie Ghost- und Exportdaten mit Recht klären. Die sechs Auth-UI-Fälle bleiben als eigene Prüfungen im Plan.
 - **T5** – P3-15.02 dokumentiert die zwei wirksamen Klarheitsgrenzen. Echte BLE-, Hör-, Aufnahme- und Screenreader-Proben gehören zu M6.
 - **T6** – Die beiden A-Regressionsfälle für geteilte Notation und Funktionsanalyse sind geprüft. Für B mit der reproduzierten Satzwiederholung und der Zertifikatsprüfung beginnen und die Aufgabenabdeckung zum Fachreview geben.
@@ -1145,7 +1145,6 @@ Gesamtreihenfolge innerhalb jeder Liste ist A vor B und S1 vor S4. Die einzelnen
 | A | S1 | T4 | M | E | [P3-09.05](#p3-09), [P3-30.04](#p3-30) |
 | A | S2 | T4 | M | E | [P3-12.03](#p3-12), [P3-12.04](#p3-12), [P3-13.01](#p3-13), [P3-30.02](#p3-30) |
 | A | S3 | T2 | M | E | [P3-07.03](#p3-07) |
-| A | S3 | T3 | L | E | [S12-02.13](#s12-02) |
 | A | S3 | T4 | M | E | [P3-09.06](#p3-09), [P3-10.06](#p3-10), [P3-12.08](#p3-12), [P3-12.09](#p3-12) |
 | A | S4 | T5 | S | E | [P3-15.02](#p3-15) |
 | B | S1 | T6 | M | E | [P3-23.10](#p3-23), [P3-23.18](#p3-23), [P4-01.04](#p4-01), [P4-10.03](#p4-10), [P4-10.05](#p4-10), [P4-10.06](#p4-10) |
@@ -1280,7 +1279,7 @@ Die Katalog-Fixtures für ältere Werkzeuge bleiben auf ihrer historischen Versi
 **Offen**
 
 - **T2** – [P3-06.03](#p3-06), [P3-07.03](#p3-07).
-- **T3** – [S12-02.13](#s12-02).
+- **T3** – [S12-02.13](#s12-02), im Review vom 30.11.2026 behoben.
 - **T4** – [P3-09.05](#p3-09), [P3-09.06](#p3-09), [P3-10.06](#p3-10), [P3-12.03](#p3-12), [P3-12.04](#p3-12), [P3-12.08](#p3-12), [P3-12.09](#p3-12), [P3-13.01](#p3-13), [P3-30.02](#p3-30), [P3-30.04](#p3-30).
 - **T5** – [P3-15.02](#p3-15).
 
@@ -1294,3 +1293,14 @@ Migrationsreihenfolge vor den zugehörigen Edge Functions und dem mobilen Update
 Der Opt-in-Sync liefert die neue Antwortform für Clients mit `futureMode: 'defer'`. Der bisherige 422-Vertrag bleibt für ältere Clients gültig. Die HTTPS-Duellroute nutzt zusätzlich `kind=duel`, da beide Linkarten die verifizierbare Route `/friends` verwenden. Die synthetischen Tutor-Transportproben verwenden 64.000 als Prüfbudget, weil der heutige vollständige Werkzeugkatalog die Standardgrenze im lokalen Test erreicht. Das Produktionsbudget und die Tarif-/Produktentscheidung bleiben der späteren Kalibrierung vorbehalten. Die nachgewiesen wirksame absolute Klarheitsgrenze der App von 0,88 bleibt erhalten. Bei S12-02.13 ist die Großschreibung des englischen Registertitels nachzuholen. Eine durchgängige Negativprobe gegen jede historische Fassung wurde nicht ausgeführt. Negativ- und Positivproben liegen für Sync/FSRS, Glossar-Kasus und Satzanfänge, den Antwortpuffer, nativer Mikrofonstart, Rhythmusvorschau und Notationsansage vor.
 
 Claude Code prüft die Migrationen und Serverpfade, die Textänderungen nach ADR 0005 und die Wirksamkeit der Regressionen stichprobenartig. PR, fünf Pflichtjobs und Integration folgen danach. Entscheidungen aus M3, die Betriebs- und Domainarbeit aus M4, Fachprüfung M5 und reale Geräteprüfungen M6 bleiben bei den vorgesehenen Zuständigkeiten.
+
+## Review T2–T6 durch Claude Code (30.11.2026)
+
+Geprüft auf `d024c03` (Codex), übernommen per Fast-forward auf `claude/exciting-keller-csg8tn`.
+
+- **Migrationen:** Alle vier sind additiv, mit RLS, ohne Clientrechte und nur für `service_role` freigegeben; Export, Retention und Auth-Kaskade sind ergänzt. `consume_request_limit` folgt dem Tutor-Limiter (Lock-Familie 4, Scopes per CHECK). `puzzle_answer` prüft die 20-h-Zonensperre unter der bestehenden Rätselsperre und aktualisiert die Zone nur bei tatsächlichem Wechsel. Der Backfill übernimmt die zuletzt verwendete Zone. `friend_status` ist rein lesend; Wochenaufgaben werden weiter über den XP-Trigger `credit_friend_quest` und `friend_quest_settle` nach POST-Aktionen abgeschlossen. `operations_snapshot` ergänzt nur aggregierte Werte.
+- **Serverpfade:** `learning-sync` stellt Zukunftsereignisse nur mit `futureMode: 'defer'` zurück, ohne zu speichern oder `finishedAt` umzuschreiben. Ältere Clients behalten den 422-Vertrag. Der Client sendet das erste nicht zurückgestellte Ereignis und prüft gesendet = `accepted` ∪ `deferred`. Der Tutor lädt den Lernstand nur noch für die beiden Lernstandswerkzeuge. Die 64.000 Eingabetokens stehen ausschließlich in der Testprobe `tools/tutor-smoke.ts`; Produktionsbudget und Tarif sind unverändert.
+- **Texte (ADR 0005):** „den vollständigen Tonnamen“ über `noteName_one_acc`; Kasusformen Tonnamen/Tonnamen/Tonnamens korrekt. Englische Satzanfänge über `_cap`. Neue Meldungen (Uhr, Drosselung, Zone, Widerruf, Teilen mit Status) sind in DE und en-US korrekt und verraten keine Lösung.
+- **Nachgezogen:** S12-02.13. Der englische Einheitentitel nutzt `octave_other_cap`, die Einheit `notation.l1.register` hat Version 32, und es gibt eine Regression in `level-texts-render.test.ts`.
+- **Bewertung offener Punkte:** P3-15.02 bleibt offen. Die Vorgabe, die Klarheitsgrenze auf 0,9 zu vereinheitlichen, beruhte auf einer falschen Annahme; laut Codex ist 0,88 die wirksame Grenze, und eine Änderung würde die Erkennung verändern. Entscheidung nach Messung mit echten Stimmen (M6). P3-30.04 wartet auf die Domain (M4). Die 11 Datenbanknachweise folgen aus der PR-CI.
+- **Stand Ziel A danach:** 69 von 82 Technikaufgaben geschlossen, 13 offen (11 CI-Nachweis, P3-30.04, P3-15.02). Fünf Regressionslücken verbleiben.

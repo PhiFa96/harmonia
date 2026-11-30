@@ -237,7 +237,7 @@ Vor dem Start den Umfang, Zielsprachen, unterstützte Instrumente, Qualitätsma�
 
 **Drei parallele Arbeitsstränge bis Ziel A:**
 
-1. **Technik:** T2–T6 aus der T1-Triage aufnehmen, T7-Abhängigkeiten einplanen, notwendige A-Korrekturen aus M2 umsetzen und Anbieter-/Betriebsintegration aus M4 abnehmen.
+1. **Technik:** Restnachweise aus T2–T6 (CI-Datenbank, Einladungsdomain, Klarheitsgrenze) abschließen, T7-Abhängigkeiten einplanen, notwendige A-Korrekturen aus M2 umsetzen und Anbieter-/Betriebsintegration aus M4 abnehmen.
 2. **Inhalte:** Stufen 1–2 samt Voraussetzungen, Quellen, Fachkonventionen und DE/US/UK-Texten nach M5 abschließen; danach Stufen 3–5 vorbereiten.
 3. **Betreiber und Abnahmen:** M3-Entscheidungen/Rechtsprüfung, Anbieter-/Storekonten, Gerätebesetzung und Testpersonen für M6 organisieren; Store/Support/Betrieb vorbereiten.
 
@@ -248,7 +248,7 @@ Ein belastbarer Kalenderplan entsteht nach T1 aus dem bestätigten Restumfang, d
 ## 5. Der unmittelbar nächste Auftrag
 
 1. **Erledigt:** M1-Integration über PR #165 (16.11.2026) und T1-Einzeltriage samt Review (27.11.2026).
-2. **Entwicklung:** T2–T6 aus der [priorisierten Einzeltriage](../quality/m2-befunde/triage.md#folgepakete) aufnehmen. T2 beginnt mit P3-06.03/.04, T3 mit S12-01.02 und S12-09.01, T4 mit P3-12.03/.04 und T5 mit P3-15.07 sowie P3-17.02. T6 startet mit P3-24.05 für geteilte Notation und P4-02.18 für die Satzwiederholung. Die sechs Liga-/Rush-Auth-UI-Fälle bleiben eigenständig.
+2. **Entwicklung:** T2–T6 sind für Ziel A technisch umgesetzt (69 von 82, [Übergabe](../quality/m2-befunde/triage.md#t2t6-umsetzung-27112026)). Als Nächstes: Datenbanknachweise der 11 offenen Einträge über die PR-CI, danach die Ziel-B-Technikaufgaben (u. a. P4-02.18 Satzwiederholung) und T7. Die sechs Liga-/Rush-Auth-UI-Fälle bleiben eigenständig.
 3. **Claude:** Parallel mit Quellen-/Konventions-/Fachprüfung der Stufen 1–2 beginnen und den getrennten zweiten Durchgang einplanen.
 4. **Phillip mit Beratung:** Betreiber-/Namens-/Preis-/Gebühren-/Altersentscheidungen abschließen, rechtliche Prüfungen beauftragen sowie Anbieter-/Storekonten und die Geräte-/Testpersonenbesetzung vorbereiten.
 5. **Gemeinsam:** Ziel-A-Umfang festhalten und nach T1 daraus den ersten belastbaren Umsetzungs- und Abnahmezeitplan ableiten.

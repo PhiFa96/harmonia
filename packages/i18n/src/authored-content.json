@@ -1964,7 +1964,7 @@
       "units": {
         "notationStaff": "Read the $t(glossary:staff_one)",
         "notationKeyboard": "Keyboard and $t(glossary:accidental_other)",
-        "notationRegister": "$t(glossary:octave_other) and $t(glossary:ledgerLine_other)",
+        "notationRegister": "$t(glossary:octave_other_cap) and $t(glossary:ledgerLine_other)",
         "rhythmPulse": "Pulse, tempo and beats",
         "rhythmValues": "Note values and $t(glossary:rest_other)",
         "rhythmSimpleMeter": "Read and count simple meters",
@@ -3894,7 +3894,7 @@
       "units": {
         "notationStaff": "Read the $t(glossary:staff_one)",
         "notationKeyboard": "Keyboard and $t(glossary:accidental_other)",
-        "notationRegister": "$t(glossary:octave_other) and $t(glossary:ledgerLine_other)",
+        "notationRegister": "$t(glossary:octave_other_cap) and $t(glossary:ledgerLine_other)",
         "rhythmPulse": "Pulse, tempo and beats",
         "rhythmValues": "Note values and $t(glossary:rest_other)",
         "rhythmSimpleMeter": "Read and count simple metres",

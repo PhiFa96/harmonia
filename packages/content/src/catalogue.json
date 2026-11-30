@@ -449,7 +449,7 @@
     },
     {
       "id": "notation.l1.register",
-      "contentVersion": 3,
+      "contentVersion": 32,
       "status": "entwurf",
       "titleKey": "content.curriculum.units.notationRegister",
       "levelId": "notation.level-1"
