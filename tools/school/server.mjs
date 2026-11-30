@@ -7,7 +7,7 @@ import { createAssignmentService } from './assignment-service.mjs';
 import { createServer } from 'node:http';
 import { createSessions } from './sessions.mjs';
 import { createIdentityVerifier } from './auth.mjs';
-import { createIdentitySource } from './identity.mjs';
+import { asSchoolBackend, createIdentitySource } from './identity.mjs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
@@ -16,6 +16,7 @@ import { createSchoolDatabase, seedSchoolFixtures, FIXTURE_ACTORS } from './data
 import { createSchoolService, SchoolError } from './service.mjs';
 
 const c = COLORS.light;
+export const SCHOOL_MAINTENANCE_MS = 60_000;
 const bravura = new URL(
   '../../packages/notation/node_modules/@vexflow-fonts/bravura/bravura.woff2',
   import.meta.url,
@@ -50,6 +51,23 @@ export async function createSchoolServer({
   const assignments = createAssignmentService(pool);
   const quiz = createQuizService(pool);
   const quizStreams = createQuizStreams(quiz, { isSessionActive });
+  let maintenance, pendingMaintenance;
+  const maintain = () => {
+    pendingMaintenance ??= asSchoolBackend(pool, async (client) => {
+      const { rows } = await client.query('select school_draft.purge_expired_records() as counts');
+      return rows[0].counts;
+    })
+      .then((counts) => {
+        maintenance = { at: now(), counts };
+      })
+      .catch(() => {
+        maintenance = { at: now(), error: 'maintenanceFailed' };
+      })
+      .finally(() => {
+        pendingMaintenance = undefined;
+      });
+    return pendingMaintenance;
+  };
   const bundle = await build({
     entryPoints: [new URL('./browser.ts', import.meta.url).pathname],
     absWorkingDir: new URL('../..', import.meta.url).pathname,
@@ -81,7 +99,7 @@ export async function createSchoolServer({
         req.headers.cookie ?? '',
       )?.[1];
       let session = sessions.get(token);
-      if (session && !(await isSessionActive(session))) {
+      if (req.method !== 'POST' && session && !(await isSessionActive(session))) {
         sessions.remove(token);
         res.setHeader(
           'Set-Cookie',
@@ -246,22 +264,29 @@ export async function createSchoolServer({
   });
   server.requestTimeout = 10000;
   server.headersTimeout = 10000;
+  await maintain();
   await new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(port, '127.0.0.1', resolve);
   });
   origin = `http://127.0.0.1:${server.address().port}`;
+  const maintenanceTimer = setInterval(() => void maintain(), SCHOOL_MAINTENANCE_MS);
+  maintenanceTimer.unref();
   return {
     origin,
-    close: () =>
-      new Promise((resolve) => {
+    operations: () => structuredClone({ retention: maintenance }),
+    close: async () => {
+      clearInterval(maintenanceTimer);
+      await pendingMaintenance;
+      return new Promise((resolve) => {
         quizStreams.close();
         server.closeAllConnections();
         server.close(() => {
           sessions.close();
           resolve();
         });
-      }),
+      });
+    },
   };
 }
 

@@ -19,6 +19,9 @@ const fontRoot = new URL(
 );
 const cookieName = 'harmonia_certificate_draft';
 export const CERTIFICATE_MAINTENANCE_MS = 60_000;
+// Provisional local verification limits, following ADR 0084.
+const VERIFY_LIMIT = 30;
+const VERIFY_WINDOW_MS = 60_000;
 const c = COLORS.light;
 const html = `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harmonia</title><style>
 @font-face{font-family:Bravura;src:url('/bravura.woff2') format('woff2');font-display:swap}
@@ -32,6 +35,7 @@ export async function createCertificateServer(options = {}) {
     'now',
     'renderPdf',
     'paymentSimulation',
+    'secureCookies',
   ]);
   const {
     database = ':memory:',
@@ -39,6 +43,7 @@ export async function createCertificateServer(options = {}) {
     now,
     renderPdf = sampleCertificatePdf,
     paymentSimulation = null,
+    secureCookies = false,
   } = options;
   validatePaymentSimulation(paymentSimulation);
   if (
@@ -46,7 +51,8 @@ export async function createCertificateServer(options = {}) {
     port < 0 ||
     port > 65535 ||
     (now !== undefined && typeof now !== 'function') ||
-    typeof renderPdf !== 'function'
+    typeof renderPdf !== 'function' ||
+    typeof secureCookies !== 'boolean'
   )
     throw Error('Invalid certificate server configuration');
   const service = createCertificateService(database, {
@@ -65,6 +71,9 @@ export async function createCertificateServer(options = {}) {
     minify: true,
     legalComments: 'inline',
   });
+  const verifyWindows = new Map();
+  const clock = now ?? Date.now;
+  const cookieAttributes = 'Path=/; HttpOnly; SameSite=Strict' + (secureCookies ? '; Secure' : '');
   let origin;
   const server = createServer(async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
@@ -91,7 +100,7 @@ export async function createCertificateServer(options = {}) {
           if (!session) throw new DraftError('limit', 429);
           res.setHeader(
             'Set-Cookie',
-            `${cookieName}=${session}; Path=/; HttpOnly; SameSite=Strict; Max-Age=604800`,
+            `${cookieName}=${session}; ${cookieAttributes}; Max-Age=604800`,
           );
         }
         return send(200, html, 'text/html; charset=utf-8');
@@ -140,7 +149,21 @@ export async function createCertificateServer(options = {}) {
       }
       if (url.pathname === '/api/answer') return send(200, service.answer(owner, payload));
       if (url.pathname === '/api/finish') return send(200, service.finish(owner, payload));
-      if (url.pathname === '/api/verify') return send(200, service.verify(payload));
+      if (url.pathname === '/api/verify') {
+        const address = req.socket.remoteAddress ?? '';
+        const instant = clock();
+        let window = verifyWindows.get(address);
+        if (!window || window.endsAt <= instant) {
+          window = { endsAt: instant + VERIFY_WINDOW_MS, requests: 0 };
+          verifyWindows.set(address, window);
+        }
+        if (window.requests >= VERIFY_LIMIT) {
+          res.setHeader('Retry-After', String(Math.ceil((window.endsAt - instant) / 1000)));
+          throw new DraftError('limit', 429);
+        }
+        window.requests++;
+        return send(200, service.verify(payload));
+      }
       if (url.pathname === '/api/revoke') return send(200, service.revoke(owner, payload));
       if (url.pathname === '/api/remove') return send(200, service.remove(owner, payload));
       if (url.pathname === '/api/export') {
@@ -153,12 +176,12 @@ export async function createCertificateServer(options = {}) {
       }
       if (url.pathname === '/api/logout') {
         exact(payload, []);
-        res.setHeader('Set-Cookie', `${cookieName}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0`);
+        res.setHeader('Set-Cookie', `${cookieName}=; ${cookieAttributes}; Max-Age=0`);
         return send(200, service.logout(owner));
       }
       if (url.pathname === '/api/erase') {
         exact(payload, []);
-        res.setHeader('Set-Cookie', `${cookieName}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0`);
+        res.setHeader('Set-Cookie', `${cookieName}=; ${cookieAttributes}; Max-Age=0`);
         return send(200, service.erase(owner));
       }
       if (url.pathname === '/api/pdf') {
@@ -190,6 +213,9 @@ export async function createCertificateServer(options = {}) {
   });
   origin = `http://127.0.0.1:${server.address().port}`;
   const maintain = () => {
+    const instant = clock();
+    for (const [address, window] of verifyWindows)
+      if (window.endsAt <= instant) verifyWindows.delete(address);
     try {
       service.maintain();
     } catch {
@@ -235,6 +261,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   const app = await createCertificateServer({
     database: resolve(dir, 'drafts.sqlite'),
     port,
+    secureCookies: process.env.HARMONIA_CERTIFICATES_SECURE_COOKIES === 'true',
     ...paymentOptions,
   });
   console.log(

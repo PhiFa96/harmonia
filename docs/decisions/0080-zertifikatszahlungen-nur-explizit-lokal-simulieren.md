@@ -22,3 +22,7 @@ Die ausdrücklich aktivierte Simulation bleibt vom Sitzungsinhaber bedienbar: Da
 Die neue Codebindung erfordert neue Prüfmappen und Testdurchgänge; alte v1-Daten bleiben als solche exportierbar und löschbar. Ein produktiver Dienst braucht eine gesonderte geprüfte Konten-/Anbieteranbindung mit serverseitiger Zahlungsbestätigung. N3 (Dateihash ist kein Echtheitsbeweis) bleibt eine ausdrücklich dokumentierte Grenze. N4 wird separat bearbeitet; diese Änderung beansprucht keine allgemeine Trennung aller Leser und Schreiber.
 
 Technische P4-Vorarbeit **vor der formalen Phase-4-Freigabe**. Keine Veröffentlichung, echte Zahlung, gültige Zertifikatsausstellung oder Main-Integration. Inhalte bleiben Entwurf; unabhängige Fach-/Quellen-/Sprach-, Rechts-, Anbieter- und reale Geräte-/Screenreaderabnahmen bleiben offen. P4.01 bleibt bis F14 und Klärung der rechtlichen Voraussetzungen zurückgestellt. [Bedienung und Nachweise](../plan/zertifikate-zahlungsgrenze.md).
+
+### Nachtrag vom 30.11.2026
+
+Ein ausgestellter Mustercode bleibt prüfbar, wenn die Werkstatt ohne Zahlungssimulation neu startet. Die Prüfung bindet den Code an den gespeicherten Ausstellungs- und Widerrufsstand sowie an den geprüften Quellstand des Durchgangs. Der erfolgreiche Status heißt im bestehenden Vertrag weiterhin `draft`. Starts, Ausstellungen und private PDF-Belege verwenden weiterhin die vorhandene Zahlungsfreigabe.
