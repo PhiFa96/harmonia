@@ -49,3 +49,93 @@ Trigramm-Zulassungspfad vollständig deaktiviert, und 46 Fragen erhalten
 weiterhin Quellen über die Volltextsuche. Deren Treffer bleiben bei jeder
 niedrigeren Schwelle ebenfalls zulässig. P3-29.01 bleibt offen und die
 Suchfunktion behält 0,25.
+
+## Relevanzgrenze (30.11.2026)
+
+Die Abdeckung und der Suchrang trennen die Themenfragen und fachfremden
+Fragen in der Vorschau nicht zuverlässig. Kein Kandidat erfüllte die beiden
+Vorgaben für den Abstimmungssatz. P3-29.01 bleibt offen. Der laufende Tutor
+verwendet die bestehende Zulassungsregel.
+
+### Abstimmungssatz
+
+PostgreSQL 17.12 mit dem Katalog-33-Vorschauindex. In jeder Zeile zählen
+Positivfälle mit erwartetem Artikel im Dokumentpaket und Negativfragen mit
+leerem Paket. Vorausgesetzt sind 285/285 Positivfälle und mindestens 57/60
+leere Negativfälle.
+
+| Kandidat | Abdeckung `c` | Mindestscore `s` | Positivfälle | Negative ohne Quellen |
+| --- | --- | --- | --- | --- |
+| Bestehende Suche | | | 285/285 | 0/60 |
+| K1 Volltextabdeckung | 0,34 | | 285/285 | 39/60 |
+| K1 Volltextabdeckung | 0,50 | | 285/285 | 39/60 |
+| K1 Volltextabdeckung | 0,67 | | 285/285 | 44/60 |
+| K2 plus Präfix ab vier Zeichen | 0,34 | | 285/285 | 39/60 |
+| K2 plus Präfix ab vier Zeichen | 0,50 | | 285/285 | 39/60 |
+| K2 plus Präfix ab vier Zeichen | 0,67 | | 285/285 | 44/60 |
+| K3 Mindestscore | | 0 | 285/285 | 14/60 |
+| K3 höchste Grenze mit allen Positivfällen | | 3,516667¹ | 285/285 | 54/60 |
+| K3 beste Abdeckung bei mindestens 57 leeren Negativen | | 3,770670¹ | 280/285 | 57/60 |
+| K4 für jedes der drei `c` aus K2 | 0,34 / 0,50 / 0,67 | 3,516667¹ | 285/285 | 54/60 |
+| K4 für jedes der drei `c` aus K2 | 0,34 / 0,50 / 0,67 | 3,770670¹ | 280/285 | 57/60 |
+
+¹ Zur Darstellung gerundet. Für K3 und alle drei K4-Varianten muss
+`s` streng über `3.7688171466191607` liegen, damit wenigstens 57
+Negativfragen leer bleiben. Mindestens eine Positivfrage verliert bereits
+oberhalb von `3.516666758060455` alle Abschnitte ihres Zielartikels.
+Die beste gemessene Grenze mit 57 leeren Negativen war
+`3.770669827858607`. Das Werkzeug prüfte 4.749 Konfigurationen. Exakte
+Treffer und Fähigkeiten bleiben bei K1/K2 unabhängige Zulassungspfade.
+Bei K3/K4 gilt der Mindestscore für Treffertypen ohne Fähigkeitsbezug.
+Trigramm-Ähnlichkeit über 0,25 lässt in den Kandidaten nur bei zusätzlicher
+Lexemabdeckung oder exakter Übereinstimmung zu.
+
+Der öffentliche Index wurde separat mit demselben Katalog geladen. Er
+enthält null freigegebene Abschnitte und liefert für den Abstimmungssatz
+leere Pakete. Das ist ein Nachweis für die leere Veröffentlichung und
+liefert keine Aussage zur Relevanz bei einem befüllten öffentlichen Index.
+
+#### Fehlfälle am besten Punkt mit 57 leeren Negativen
+
+| Sprache | Frage | Erwarteter Artikel | Gelieferte Artikel |
+| --- | --- | --- | --- |
+| DE | Wie schreibe ich gehörten Rhythmus und Tonhöhen auf? | `aural.l3.dictation.article` | `aural.l1.pulse-rhythm.article`, `aural.l2.rhythm-detail.article` |
+| US, UK | What chord progression makes a plagal close? | `harmony.l3.cadences.article` | leer |
+| US, UK | What does the overtone series explain about a pure fifth? | `acoustics.l4.tuning.article` | leer |
+| DE | Wie zähle ich beim Tennis die Punkte? | leer | `rhythm.l2.dotted-tied.article`, `aural.l2.rhythm-detail.article` |
+| US, UK | How does tennis scoring work? | leer | `analysis.l4.score.article`, `aural.l1.pulse-rhythm.article`, `analysis.l5.methods.article` |
+
+### Unabhängiger Prüfsatz
+
+[`tools/knowledge-relevance-queries.ts`](../../tools/knowledge-relevance-queries.ts)
+enthält je 60 neue Positiv- und Negativfragen, gleichmäßig auf DE, US und
+UK verteilt. Geprüft wurden Anzahl, Dublettenfreiheit, Fragewortlängen und
+vorhandene Zielartikel. Es wurden keine Prüfsatzfragen an die Suche
+geschickt. `--holdout` verlangt eine auf dem Abstimmungssatz akzeptierte
+und zum Index passende gespeicherte Regel. Für eine spätere Freigabe muss
+diese Regel auf dem Prüfsatz mindestens 57/60 Positivfälle und 54/60 leere
+Negativfälle erreichen.
+
+### Reproduktion und nächster Versuch
+
+Für das Messwerkzeug eine leere lokale Datenbank `knowledge_relevance`
+im eigenen PostgreSQL-17-Testcluster mit dem Benutzer von `initdb`
+anlegen. Das Werkzeug richtet `pg_trgm` und die benötigten Testrollen
+transaktional ein. Die Spuren und Ergebnisse
+werden unter `artifacts/quality/knowledge-relevance/` gespeichert.
+`tuning-features.jsonl` enthält beide Lanes, Rohmerkmale und die
+ausgewählten Artikel. Die Schlüssel `1` und `4` unter `hits` bezeichnen
+die Mindestlänge der Lexeme für Präfixsuche. `tuning.json` enthält die Grenzwerte, Kennzahlen und
+Fehlfälle für die Score-Grenzen. Das Werkzeug prüft die Rohtreffer und
+Ränge gegen den produktiven SQL-Stand im lokalen Datenbankabbild und
+führt die Datenbankeinrichtung in einer zurückgerollten Transaktion aus.
+
+```bash
+HARMONIA_KNOWLEDGE_MEASURE_SOCKET=/pfad/zum/postgres-socket \
+  HARMONIA_KNOWLEDGE_MEASURE_PORT=5432 node tools/knowledge-relevance-measure.mjs
+```
+
+Als Folgeversuch einen Dokumentfilter vor `knowledgeDocuments` messen.
+Er sollte den fachlichen Bezug der Frage zum konkreten Abschnitt getrennt
+vom Suchrang prüfen und bestätigten Aufgabenkontext weiter berücksichtigen.
+Der vorhandene Hinweis ohne Quellen ist im Tutor und in der App geprüft.

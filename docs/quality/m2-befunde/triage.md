@@ -741,7 +741,7 @@ Gruppenzahlen enthalten auch Kontroll- und Stilhinweise. Die Matrix nach Ziel un
 
 | Unter-ID | Rohbericht#Label | Befund | Status | Beleg im heutigen Stand | Test / Befehl → Ergebnis | Ziel | Schwere | Zust. | Nächster Schritt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P3-29.01 | [p3-19#N1](../fachpruefung-phase-3/p3-19-wissensbasis-v2.md#L16) | Nachfolgemigration ersetzt die Suchfunktion und behält 0,25 als Trigramm-Schwelle | offen-bestätigt | `tools/test-knowledge.mjs:170` · `supabase/migrations/20261020020000_knowledge_search_v2.sql:35` „extensions.word_similarity(heading,left(question,512)))>0.25)“. `supabase/migrations/20261022200000_knowledge_query_coverage.sql:5` „create or replace function public.search_knowledge(“. `supabase/migrations/20261022200000_knowledge_query_coverage.sql:38` „extensions.word_similarity(heading,left(question,512)))>0.25)“ | 60 Negativfragen und Schwellenmessung in PostgreSQL 17. Einzelwerte in der Übergabe und in `docs/plan/wissensbasis-v2.md`. | B | S2 | E | Folgepaket [Wissenssuche Relevanzgrenze](../../plan/fertigstellung.md#wissenssuche-relevanzgrenze). Relevanzgrenze gegen Positiv- und Negativkatalog messen und Tutorverhalten bei leerer Quellenliste prüfen. |
+| P3-29.01 | [p3-19#N1](../fachpruefung-phase-3/p3-19-wissensbasis-v2.md#L16) | Nachfolgemigration ersetzt die Suchfunktion und behält 0,25 als Trigramm-Schwelle | offen-bestätigt | `tools/test-knowledge.mjs:170` · `supabase/migrations/20261020020000_knowledge_search_v2.sql:35` „extensions.word_similarity(heading,left(question,512)))>0.25)“. `supabase/migrations/20261022200000_knowledge_query_coverage.sql:5` „create or replace function public.search_knowledge(“. `supabase/migrations/20261022200000_knowledge_query_coverage.sql:38` „extensions.word_similarity(heading,left(question,512)))>0.25)“ | `tools/knowledge-relevance-measure.mjs` auf PostgreSQL 17.12. Bei 285/285 Positivfällen höchstens 54/60 Negativfälle leer. Bei 57/60 Negativfällen leer höchstens 280/285 Positivfälle. | B | S2 | E | Folgepaket [Wissenssuche Relevanzgrenze](../../plan/fertigstellung.md#wissenssuche-relevanzgrenze). Dokumentfilter im Tutor messen. Unausgewerteten Prüfsatz nach Auswahl einer Regel anwenden. |
 | P3-29.02 | [p3-19#N2](../fachpruefung-phase-3/p3-19-wissensbasis-v2.md#L27) | CI führt den v2-Suchtest für höhere Stufen aus | behoben | `.github/workflows/ci.yml:364` „run: pnpm db:test:knowledge:v2“. c4405fa | `tools/test-knowledge.mjs:95` „if (!process.argv.includes('--search-only')) {“. PR #165 CI Nr. 302 → Trigramm-Suche mit 198 Fragen grün. | B | S3 | E | CI-Schritt und unabhängigen Abdeckungskorpus pflegen. |
 | P3-29.03 | [p3-19#N3](../fachpruefung-phase-3/p3-19-wissensbasis-v2.md#L31) | Wissensartikel nutzen Sprachvarianten und Glossar | behoben | `levelThree.units.formsDesigns.rondoBody` de `packages/i18n/src/authored-content.json:1315` „Ein Rondo bringt einen wiederkehrenden Refrain zwischen kontrastierenden Abschnitten, etwa A–B–A–C–A. Die Buchstaben stehen für musikalisches Material, nicht automa…“, en-US `packages/i18n/src/authored-content.json:3245` „A rondo places a recurring refrain between contrasting sections, for example A–B–A–C–A. The letters denote musical material, not necessarily equal numbers of $t(glo…“, en-GB `packages/i18n/src/authored-content.json:5175` „A rondo places a recurring refrain between contrasting sections, for example A–B–A–C–A. The letters denote musical material, not necessarily equal numbers of $t(glo…“. `levelFour.units.sonata.expositionCaption` de `packages/i18n/src/authored-content.json:1562` „Ein aufsteigender C-Dur-Dreiklang in Viertelnoten: C–E–G–C“, en-US `packages/i18n/src/authored-content.json:3492` „A rising C-major triad in $t(glossary:notes.quarter_other): C–E–G–C“, en-GB `packages/i18n/src/authored-content.json:5422` „A rising C-major triad in $t(glossary:notes.quarter_other): C–E–G–C“ | `packages/i18n/src/level-texts-render.test.ts:70` „it('verwendet die Schreibweise der gewählten Sprachvariante', () => {“. `pnpm test` → i18n 509/509. | B | S3 | E | Sprachtests und UK-Suchvarianten getrennt pflegen. |
 | P3-29.04 | [p3-19#N6](../fachpruefung-phase-3/p3-19-wissensbasis-v2.md#L50) | Suchweiterentwicklung ist im v2-Plan dokumentiert | behoben | `docs/decisions/0016-wissensbasis-vorab-und-native-zitate.md:51` | Dokumentabgleich mit der Schwelle 0,25 und der Dokumentauswahl in `docs/plan/wissensbasis-v2.md`. | A | S4 | E | Echte Quellenabnahme bleibt ausstehend. |
@@ -1548,3 +1548,50 @@ Runtime-Protokollen nur die erwarteten Felder aus.
 Der vollständige Lauf `CI=true VITEST_MAX_WORKERS=1 NODE_OPTIONS=--max-old-space-size=4096 pnpm test`
 bestand mit 3.995 Pakettests in 159 Dateien, 830 App-Tests in 108 Suiten
 und 381 Werkzeugtests (342 und 39 in den beiden Gruppen).
+
+## Relevanzgrenze (30.11.2026)
+
+Arbeitsbranch `codex/knowledge-relevance` auf
+`origin/claude/exciting-keller-csg8tn@0fb9c3f`. PR #169 war beim Start
+offen und `origin/main` stand auf `aef4e8e`. Gemessen mit Node 22.23.3,
+pnpm 10.34.6 und PostgreSQL 17.12 über einen lokalen Unix-Socket.
+Der Vorschauindex hat 1.119 Abschnitte. Der öffentliche Index ist leer.
+
+**P3-29.01 bleibt offen.** Keiner der vier Kandidaten erfüllt auf dem
+Abstimmungssatz gleichzeitig 285/285 Positivfälle und 57/60 leere
+Negativfälle. Bei voller Positivabdeckung liegen maximal 54/60 leere
+Negativfälle vor. Die kleinste gemessene Score-Grenze mit 57/60 leeren
+Negativen (`3.770669827858607`) lässt höchstens 280/285 Positivfälle
+bestehen. Kein Kandidat ging in die Produktion. Die additive
+Migration und die harten CI-Grenzen setzen eine qualifizierte Regel
+voraus. Der unabhängige Satz mit je 60 Fragen wurde nur auf Aufbau und
+Zielartikel geprüft. [Messwerte und Fehlfälle](../../plan/wissensbasis-v2.md#relevanzgrenze-30112026).
+
+Der Leerfall ist in `tools/tutor-smoke.ts` und in der App-Suite
+`tutor.test.tsx` abgesichert. Ein Such-RPC mit `state: 'ready'` und
+einer leeren Trefferliste ergibt ein Bundle mit `state: 'empty'`.
+Der Modellaufruf erhält null Dokumente, endet mit `complete` und
+liefert null Zitate. Der bestehende Hinweis `no_library_source`
+erscheint ohne Quellenbereich. Als Folgeversuch einen Dokumentfilter
+im Tutor prüfen und die unabhängigen Fragen erst nach der Wahl einer
+Regel auswerten. Der bestehende Prompt und die Oberfläche decken den
+Leerfall ab.
+
+### Prüfungen und Übergabe
+
+| Befehl | Ergebnis |
+| --- | --- |
+| `pnpm install --frozen-lockfile` | Bestanden mit Node 22 und pnpm 10.34.6. |
+| `NODE_OPTIONS=--max-old-space-size=8192 pnpm lint` | Paket-Abhängigkeiten in Ordnung. |
+| `pnpm typecheck` | Bestanden. |
+| `pnpm test` | Gesamtlauf nach 3.995 bestandenen Pakettests während der App-Suite unterbrochen. Separater App-Lauf 831/831 in 108 Suiten. Beide Werkzeugtestgruppen separat bestanden, 340/340 und 39/39. |
+| `pnpm format:check` | All matched files use Prettier code style! |
+| `pnpm check:knowledge` | 1.166 Wissensbasis-/SDK-Prüfungen bestanden. |
+| `pnpm check:knowledge:v2` | 33 Artikel, 99 Sprachfassungen und 198 lokalisierte Suchfragen geprüft. |
+| `pnpm check:tutor` | 1.398 Tutor-/SDK-/Engine-Prüfungen mit simuliertem Transport bestanden. |
+| `pnpm check:tutor:catalogue-v2` | 315 Fälle des v2-Katalogs geprüft. |
+| `node tools/knowledge-relevance-measure.mjs` | 4.749 Konfigurationen ausgewertet. Kein Kandidat. Der Aufruf mit `--holdout` verweigert ohne gewählte Regel die Auswertung. |
+| `pnpm db:test`, `pnpm db:test:knowledge`, `pnpm db:test:knowledge:v2`, `pnpm db:test:tutor` | CI-Nachweis ausstehend. Der lokale DB-Aufruf meldete `ECONNREFUSED 127.0.0.1:54322`. Die übrigen Aufrufe meldeten `No such container: supabase_db_harmonia`. |
+
+Der PR-Review prüft die fachliche Zuordnung der unabhängigen Fragen nach
+ADR 0005, deren Trennung vom Abstimmungssatz und die Messmethodik.
