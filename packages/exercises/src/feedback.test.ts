@@ -157,3 +157,64 @@ describe('Hörhinweise', () => {
     }
   });
 });
+
+describe('Lokalisierte Notenansage und Zuordnungshinweis', () => {
+  it.each([
+    ['de', 'Violinschlüssel'],
+    ['en-US', 'Treble clef'],
+    ['en-GB', 'Treble clef'],
+  ] as const)('beginnt die Ansage mit großem Schlüsselnamen in %s', (locale, clef) => {
+    expect(exerciseDescription(named('E4'), locale)).toMatch(new RegExp(`^${clef}\\.`));
+  });
+
+  it('trennt in allen Sprachfassungen Begriff und vollständige Definition', () => {
+    const item = generateExercise(
+      { type: 'MATCH', params: { topics: ['rests'], maxDots: 0, count: 4 } },
+      createRng(8),
+    );
+    for (const [locale, expected] of [
+      [
+        'de',
+        'Beginne mit diesem Paar: ganze Pause – Stille für 1/1 × die Dauer einer ganzen Note.',
+      ],
+      [
+        'en-US',
+        'Begin with this pair: whole rest – Silence for 1/1 × the duration of a whole note.',
+      ],
+      [
+        'en-GB',
+        'Begin with this pair: semibreve rest – Silence for 1/1 × the duration of a semibreve.',
+      ],
+    ] as const) {
+      expect(hintText(item, exerciseHints(item, 2), locale)).toBe(expected);
+    }
+  });
+});
+
+it.each([
+  ['de', 'Verminderte Quarte'],
+  ['en-US', 'Diminished fourth'],
+  ['en-GB', 'Diminished fourth'],
+] as const)('rendert die vollständige Intervallbezeichnung in %s', (locale, expected) => {
+  expect(choiceLabel(interval('Fb4'), 'd4', locale).toLowerCase()).toBe(expected.toLowerCase());
+});
+
+it.each(['de', 'en-US', 'en-GB'] as const)(
+  'beschreibt die Positionen der Funktionsanalyse ohne Lösung in %s',
+  (locale) => {
+    for (const notation of ['roman', 'function'] as const) {
+      const item = generateExercise(
+        { type: 'FUNCTION_ANALYSIS', params: { degrees: [5], notation, fifths: [0] } },
+        createRng(5),
+      );
+      if (item.type !== 'FUNCTION_ANALYSIS') throw new Error('Missing function analysis');
+      const description = exerciseDescription(item, locale);
+      const solution = choiceLabel(item, 'degree:5', locale);
+      expect(description).toContain(locale === 'de' ? 'untersten Linie' : 'bottom line');
+      for (const index of [1, 2, 3])
+        expect(description).toContain((locale === 'de' ? 'Ton ' : 'Note ') + String(index));
+      expect(description).not.toMatch(new RegExp(`\\b${solution}\\b`));
+      expect(description).not.toMatch(/degree:5|\b[GBD]4\b/);
+    }
+  },
+);

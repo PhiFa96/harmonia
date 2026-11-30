@@ -5,6 +5,7 @@ import { catalogue } from '../../../packages/content/src/published.ts';
 import {
   duelRequestSchema,
   duelViewSchema,
+  duelViewFromStatus,
   rateDuelPair,
   rushBankIdentity,
   rushPolicySchema,
@@ -149,7 +150,7 @@ Deno.serve(async (request) => {
         await settleGame(client, raw.game.id);
         raw = rawSchema.parse(await rpc('duel_status'));
       }
-      if (raw.phase !== 'game') return duelViewSchema.parse(raw);
+      if (raw.phase !== 'game') return duelViewFromStatus(raw);
       const g = raw.game,
         p = raw.player;
       const previous = p.ordinal

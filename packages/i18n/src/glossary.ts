@@ -6,7 +6,7 @@
 // Begriffswahl, Quellen und Alternativen: docs/plan/i18n-und-glossar.md
 
 import type { NoteValue } from '@harmonia/theory';
-import { NOTE_VALUES, duration, durationName } from '@harmonia/theory';
+import { NOTE_VALUES, capitalizeFirst, duration, durationName } from '@harmonia/theory';
 
 import type { AppLocale } from './locale.ts';
 
@@ -19,6 +19,9 @@ export interface GlossaryTerm {
   readonly term: string;
   /** Mehrzahl; fehlt bei Begriffen, die in Texten nur in der Einzahl vorkommen. */
   readonly plural?: string;
+  readonly accusative?: string;
+  readonly dative?: string;
+  readonly genitive?: string;
 }
 
 export interface GlossaryEntry {
@@ -484,7 +487,14 @@ export const GLOSSARY = {
   },
   noteName: {
     category: 'pitch',
-    de: { term: 'Tonname', gender: 'm', plural: 'Tonnamen' },
+    de: {
+      term: 'Tonname',
+      gender: 'm',
+      plural: 'Tonnamen',
+      accusative: 'Tonnamen',
+      dative: 'Tonnamen',
+      genitive: 'Tonnamens',
+    },
     en: { term: 'note name', plural: 'note names' },
   },
   octave: {
@@ -820,11 +830,25 @@ function termFor(entry: GlossaryEntry, variant: Variant): GlossaryTerm {
   }
 }
 
-/** i18next-Schlüssel eines Eintrags: Grundform, bei Mehrzahl zusätzlich _one und _other. */
-function keysOf(key: string, term: GlossaryTerm): [string, string][] {
+/**
+ * i18next-Schlüssel eines Eintrags: Grundform, bei Mehrzahl zusätzlich _one und _other.
+ * Abgeleitete Formen (_cap für Satzanfänge, _one_acc/_dat/_gen für deutsche Kasus, ADR 0085)
+ * nur für die App-Ressourcen; der Tutor-Prompt erhält ausschließlich die Grundformen.
+ */
+function keysOf(key: string, term: GlossaryTerm, derived: boolean): [string, string][] {
   const pairs: [string, string][] = [[key, term.term]];
   if (term.plural !== undefined) {
     pairs.push([`${key}_one`, term.term], [`${key}_other`, term.plural]);
+  }
+  if (derived) {
+    pairs.push(
+      [`${key}_cap`, capitalizeFirst(term.term)],
+      [`${key}_one_cap`, capitalizeFirst(term.term)],
+      [`${key}_other_cap`, capitalizeFirst(term.plural ?? term.term)],
+      [`${key}_one_acc`, term.accusative ?? term.term],
+      [`${key}_one_dat`, term.dative ?? term.term],
+      [`${key}_one_gen`, term.genitive ?? term.term],
+    );
   }
   return pairs;
 }
@@ -832,23 +856,29 @@ function keysOf(key: string, term: GlossaryTerm): [string, string][] {
 function section(
   entries: Readonly<Record<string, GlossaryEntry>>,
   variant: Variant,
+  derived: boolean,
 ): Record<string, string> {
   return Object.fromEntries(
     Object.entries(entries)
       // en-GB enthält nur Abweichungen; der Rest kommt über die Rückfallsprache en-US.
       .filter(([, entry]) => variant !== 'enGB' || entry.enGB !== undefined)
-      .flatMap(([key, entry]) => keysOf(key, termFor(entry, variant))),
+      .flatMap(([key, entry]) => keysOf(key, termFor(entry, variant), derived)),
   );
 }
 
-/** Der Namensraum `glossary` für eine Sprache. en-GB enthält nur die britischen Abweichungen. */
+/**
+ * Der Namensraum `glossary` für eine Sprache. en-GB enthält nur die britischen Abweichungen.
+ * `derived: false` liefert nur Grundformen (Tutor-Prompt, begrenzte Eingabegröße).
+ */
 export function glossaryResource(
   locale: AppLocale,
+  options: { readonly derived?: boolean } = {},
 ): Record<string, string | Record<string, string>> {
   const variant: Variant = locale === 'de' ? 'de' : locale === 'en-US' ? 'en' : 'enGB';
+  const derived = options.derived ?? true;
   return {
-    ...section(GLOSSARY, variant),
-    notes: section(noteValueEntries('note'), variant),
-    rests: section(noteValueEntries('rest'), variant),
+    ...section(GLOSSARY, variant, derived),
+    notes: section(noteValueEntries('note'), variant, derived),
+    rests: section(noteValueEntries('rest'), variant, derived),
   };
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { friendsRequestSchema, friendsViewSchema } from './friends.ts';
+import { friendsRequestSchema, friendsViewFromStatus, friendsViewSchema } from './friends.ts';
 
 const id = 'a3080000-0000-4000-8000-000000000001';
 describe('friend API boundary', () => {
@@ -35,5 +35,20 @@ describe('friend API boundary', () => {
       friendsViewSchema.safeParse({ ...view, friends: [{ ...view.friends[0], email: 'x@y.test' }] })
         .success,
     ).toBe(false);
+  });
+});
+
+describe('friend status from PostgreSQL', () => {
+  it('rounds the fractional invitation expiry from extract(epoch …)*1000 (CI #168)', () => {
+    const status = {
+      invite: { token: id, expiresAt: 1764504000123.456 },
+      friends: [],
+      blocked: [],
+      badges: 0,
+      questUsed: false,
+      quest: null,
+    };
+    expect(friendsViewFromStatus(status).invite?.expiresAt).toBe(1764504000123);
+    expect(friendsViewFromStatus({ ...status, invite: null }).invite).toBeNull();
   });
 });

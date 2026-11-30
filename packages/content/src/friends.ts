@@ -2,6 +2,8 @@ import { z } from 'zod';
 
 export const friendsRequestSchema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('invite'), token: z.uuid() }).strict(),
+  z.object({ action: z.literal('revoke') }).strict(),
+  z.object({ action: z.literal('refresh') }).strict(),
   z.object({ action: z.literal('accept'), token: z.uuid() }).strict(),
   z.object({ action: z.literal('remove'), friendId: z.uuid() }).strict(),
   z.object({ action: z.literal('block'), friendId: z.uuid() }).strict(),
@@ -43,3 +45,17 @@ export const friendsViewSchema = z
   })
   .strict();
 export type FriendsView = z.infer<typeof friendsViewSchema>;
+
+/** Whole milliseconds for the invitation expiry; PostgreSQL epoch values carry microseconds. */
+export function friendsViewFromStatus(raw: unknown): FriendsView {
+  if (raw && typeof raw === 'object' && 'invite' in raw) {
+    const value = raw as { invite: { expiresAt?: unknown } | null };
+    const invite = value.invite;
+    if (invite && typeof invite.expiresAt === 'number')
+      return friendsViewSchema.parse({
+        ...value,
+        invite: { ...invite, expiresAt: Math.floor(invite.expiresAt) },
+      });
+  }
+  return friendsViewSchema.parse(raw);
+}

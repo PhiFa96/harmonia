@@ -1,6 +1,6 @@
 # Harmonia – Plan bis zur vollständigen Fertigstellung
 
-Stand **16.11.2026**, fortgeschrieben nach Claudes fachlicher und funktionaler Prüfung des Integrationskandidaten (Codex-Stand `84200b8`, Arbeitsbranch `claude/zen-volta-59qear`); Ausgangsplan vom 14.11.2026 (früher Entwurfs-PR #163, durch diese Datei ersetzt). Dieser Plan umfasst die verbleibende Entwicklung, Inhalte, Entscheidungen, Anbieteranbindung, reale Abnahmen und Veröffentlichung bis einschließlich der heutigen Phase-5-Vision.
+Stand **27.11.2026** (M1 abgeschlossen mit PR #165, M2/T1-Triage durch Codex und Review durch Claude); zuvor fortgeschrieben am 16.11.2026 nach Claudes fachlicher und funktionaler Prüfung des Integrationskandidaten (Codex-Stand `84200b8`, Arbeitsbranch `claude/zen-volta-59qear`); Ausgangsplan vom 14.11.2026 (früher Entwurfs-PR #163, durch diese Datei ersetzt). Dieser Plan umfasst die verbleibende Entwicklung, Inhalte, Entscheidungen, Anbieteranbindung, reale Abnahmen und Veröffentlichung bis einschließlich der heutigen Phase-5-Vision.
 
 Technische Nachweise: [M1-Übergabe](integration-m1.md), [lokaler Prüfbericht](../quality/m1-integration/validation.json) und [Befundregister M2](befundregister.md). Der Plan ändert keine Inhalts-, Fach-, Rechts- oder Produktfreigabe.
 
@@ -9,8 +9,8 @@ Technische Nachweise: [M1-Übergabe](integration-m1.md), [lokaler Prüfbericht](
 - Eine umfangreiche technische Grundlage und interne Entwürfe für die Lernstufen 1–5, Tutor, Tonsatz, Chor, Zeitreise, Schule und Zertifikate.
 - **195 interne Lektionen, 200 Fähigkeiten und 66 geplante Einheiten; null öffentlich freigegebene Lektionen.**
 - Fachliche Prüfdurchgänge haben bereits stattgefunden, unter anderem am 16.10., 20.10., 31.10. und 05.11.2026. Offene Quellen-, Konventions-, Sprach- und Produktabnahmen bleiben bestehen; neuere Änderungen brauchen ihre eigene Nachprüfung.
-- **Die acht technischen Entwürfe #151 und #156–#162 sind gemeinsam integriert und von Claude fachlich und per Code-Review geprüft** ([Prüfabschnitt](integration-m1.md#fachliche-und-funktionale-prüfung-durch-claude-code-16112026)); Übernahme nach `main` über einen regulären PR mit allen fünf Pflichtjobs. Sechs optionale Liga-/Rush-Auth-UI-Fälle wurden weiterhin nicht ausgeführt.
-- **M2 ist begonnen:** 65 Arbeitsgruppen aus 33 unveränderten Rohberichten sowie sechs neue Review-Befunde M1-R1–R6 sind erfasst. Das sind keine 65 bestätigten offenen Fehler. Einige Altbefunde sind bereits behoben; die vollständige Einzeltriage und die daraus folgenden Restkorrekturen stehen aus.
+- **Die acht technischen Entwürfe #151 und #156–#162 sind gemeinsam integriert und von Claude fachlich und per Code-Review geprüft** ([Prüfabschnitt](integration-m1.md#fachliche-und-funktionale-prüfung-durch-claude-code-16112026)); am 16.11.2026 über PR #165 mit allen fünf grünen Pflichtjobs nach `main` übernommen (`688de50`). Sechs optionale Liga-/Rush-Auth-UI-Fälle wurden weiterhin nicht ausgeführt.
+- **M2/T1 ist abgeschlossen:** Die [Einzeltriage](../quality/m2-befunde/triage.md) löst die 71 Registergruppen aus 33 unveränderten Rohberichten und M1-R1–R6 in 454 Einzelfunde und 30 Kontrollhinweise auf. Für Ziel A sind 157 Einträge offen oder noch zu messen (11 S1, 29 S2, 110 S3, 7 S4), dazu 51 Regressionslücken. Die Restkorrekturen T2–T7 stehen aus.
 - Coach-Marktplatz und KI-Live-Calls sind noch größere ausstehende Entwicklungsblöcke. Schul- und Zertifikatswerkstätten benötigen zusätzlich eine produktive Integration.
 
 Der zuletzt geprüfte Integrationsstand meldet **151 offene P2-Releasevoraussetzungen**, für Beta iOS/Android jeweils **135**, Web **131**, für die KI-Bereiche allgemein/Schule/Zertifikate **21/22/18** offene Nachweisfelder sowie **26** offene Zertifikatsanforderungen. Diese Zahlen überlappen und enthalten Konfiguration, Nachweise und Laufzeitbedingungen; sie sind keine addierbare Zahl fehlender Programmieraufgaben. Lokale Prüfungen ersetzen die noch fehlenden realen Abnahmen nicht.
@@ -31,7 +31,7 @@ Die Reihenfolge beschreibt die Abhängigkeiten. M3, die Facharbeit aus M5 und vo
 
 | Meilenstein | Noch zu erreichen | Voraussetzung / Hauptzuständigkeit |
 |---|---|---|
-| M1 | Gemeinsamen Kandidaten über PR, CI und Reviews nach `main` übernehmen | Technisch vorbereitet; Claude Code im bestehenden Freigabeverfahren |
+| M1 | Erledigt am 16.11.2026: gemeinsamer Kandidat über PR #165 nach `main` übernommen | Claude Code im bestehenden Freigabeverfahren |
 | M2 | Einzeltriage abschließen und bestätigte technische Restfehler beheben | Aktueller Gesamtstand; Entwicklung, Fachentscheidungen durch Claude |
 | M3 | Betreiber-, Preis-, Rechts- und Fachentscheidungen mit Nachweisen abschließen | Parallel starten; Phillip, Claude und qualifizierte Beratung nach Bereich |
 | M4 | Echte Anbieter und belastbaren Produktbetrieb herstellen | Betreiber-/Kontenentscheidungen aus M3; Entwicklung und Phillip |
@@ -64,42 +64,44 @@ Die Reihenfolge beschreibt die Abhängigkeiten. M3, die Facharbeit aus M5 und vo
 - [x] Abhängigkeiten #152–#155 prüfen und für diesen Kandidaten begründet zurückstellen. SDK-/Deno-Abgleich, Expo-SDK-Migration, Supabase-CLI 3 und Audio API 1 bleiben eigene Pakete; bei neuen Sicherheits- oder Kompatibilitätsbefunden erneut priorisieren.
 - [x] Fachliche Prüfung (#160–#162) und Code-Review des Gesamt-Diffs durch Claude; kein Blocker, Restbefunde als M1-R1–R6 im Befundregister.
 - [x] Abhängigkeiten erneut entschieden (16.11.2026, Nutzerentscheidung): #152 ist geschlossen und durch das Sammelupdate #164 ersetzt; #164, #153, #154 und #155 bleiben zurückgestellt (T7).
-- [ ] Claude Code erstellt den Integrations-PR mit der [vorbereiteten Beschreibung](../quality/m1-integration/pr-beschreibung.md).
-- [ ] Alle fünf Pflichtjobs am endgültigen gemeinsamen PR-Head abschließen; Befunde beheben und betroffene Prüfungen nachholen.
-- [ ] Den geprüften Kandidaten regulär nach `main` übernehmen, die ursprünglichen Entwürfe nachvollziehbar als integriert/ersetzt abschließen und Branches gemäß Projektverfahren aufräumen.
+- [x] Claude Code erstellt den Integrations-PR mit der [vorbereiteten Beschreibung](../quality/m1-integration/pr-beschreibung.md) (PR #165).
+- [x] Alle fünf Pflichtjobs am endgültigen gemeinsamen PR-Head abschließen (Lauf 302, Head `998db34`).
+- [x] Den geprüften Kandidaten regulär nach `main` übernehmen (16.11.2026, `688de50`); #151/#156–#162 und #163 sind geschlossen. Arbeitsbranches räumt GitHubs automatische Löschung auf.
 - [ ] Bei weiteren Änderungen an Code oder gebundener Zweckbeschreibung die betroffenen Prüfmappen und Abnahmen aktualisieren.
 
 **Fertig, wenn:** Der gemeinsame Kandidat nach erfolgreicher erforderlicher GitHub-CI und den vorgesehenen Reviews über den regulären PR nach `main` übernommen ist; jeder Entwurf samt Tests ist erhalten oder begründet ersetzt. Codex übergibt gemäß `AGENTS.md` den Arbeitsbranch; Claude Code übernimmt den PR-/CI-/Integrationsablauf.
 
 ### M2 – Verbliebene Programmierbefunde systematisch schließen
 
-- [x] Ein gemeinsames [Befundregister](befundregister.md) mit 65 Arbeitsgruppen und einem Verzeichnis der 33 historischen Rohberichte anlegen.
-- [ ] Jeden Altbefund gegen aktuellen Code und die vorhandenen Regressionen prüfen. Einzelfunde als offen, nachweislich behoben, überholt oder begründet zurückgestellt führen; bloße Vermutungen bleiben als solche erkennbar.
-- [ ] Für jeden bestätigten Restbefund Umfang, Zuständigkeit, Abhängigkeiten und betroffenen Zielumfang A/B/C festlegen. Eine Erledigung erhält einen Test-/Codebeleg oder eine ausdrückliche Entscheidung mit Begründung.
+- [x] Ein gemeinsames [Befundregister](befundregister.md) mit 71 ursprünglichen Arbeitsgruppen und einem Verzeichnis der 33 historischen Rohberichte anlegen.
+- [x] Jeden Altbefund gegen aktuellen Code und die vorhandenen Regressionen prüfen. Einzelfunde als offen, nachweislich behoben, überholt oder begründet zurückgestellt führen; bloße Vermutungen bleiben als solche erkennbar. [T1-Einzeltriage](../quality/m2-befunde/triage.md).
+- [x] Für jeden bestätigten Restbefund Umfang, Zuständigkeit, Abhängigkeiten und betroffenen Zielumfang A/B/C festlegen. Eine Erledigung erhält einen Test-/Codebeleg oder eine ausdrückliche Entscheidung mit Begründung. [T1-Einzeltriage](../quality/m2-befunde/triage.md).
 - [ ] Bestätigte Probleme bei adaptiver Auswahl, FSRS-Wiederholungen, Bewertungszuordnung und Rückmeldungen beheben.
 - [ ] Wettbewerb und Social prüfen: Liga-XP, Teilnahmebedingungen, Missbrauchsschutz, Einladungstoken, Alters-/Datenschutzgrenzen und Zeitzonen.
 - [ ] Die sechs optionalen authentifizierten Browserfälle für Liga und Rush mit der dafür vorgesehenen lokalen Anbieter-Fixture ausführen; vor Aktivierung dieser Funktionen zusätzlich reale Konto-/Mehrgeräteabläufe abnehmen.
-- [ ] Audio-/Mikrofon-/MIDI-Randfälle, Gerätewechsel, Eingabebereiche und Rhythmus-Texte schließen.
+- [ ] Die ausstehenden Audio-/MIDI-Nachweise abschließen. Die technische Umsetzung für Mikrofon, MIDI und Rhythmus steht in der [Triage](../quality/m2-befunde/triage.md#t2t6-umsetzung-27112026). P3-15.02 dokumentiert die wirksamen Klarheitsgrenzen. Reale Geräteabnahme folgt in M6.
 - [ ] Harmonik- und Prüfungsaufgaben auf eindeutigen Kontext, sinnvolle Fehlerwiederholung, barrierefreie Bedienung und passende Fähigkeitsziele prüfen; bestätigte Lücken implementieren.
 - [ ] Lernziele der Stufen 3–4 mit den tatsächlichen Aufgaben abgleichen, insbesondere Modi, Formverlauf, Zwischendominanten, Voicings und Hörtraining.
-- [ ] Abhängigkeitspaket T7 umsetzen (zurückgestellte Dependabot-PRs #153/#154/#155/#164).
+- [ ] Abhängigkeitspaket T7 umsetzen (zurückgestellte Dependabot-PRs #153/#154/#155/#166).
 - [ ] Die verbliebenen P4-Fragen prüfen: Chor-Kadenz V→iii, Grenzen nativer Zeitzuordnung, Cantus-Konventionen (Kennzeichnung am Korpus nachgerechnet; Quellenbeleg und phrygische Schlüsse offen) und die neuen Zeitreise-Hilfen (verraten die Lösung nicht; didaktische Abnahme offen). Musikalische Änderungen erst auf begründeter Fachentscheidung aufbauen.
 
 **Fertig, wenn:** Alle bestätigten Fehler behoben und getestet sind; verbleibende Einschränkungen sind ausdrücklich entschieden und für den vorgesehenen Release vertretbar. Historische Berichte werden nicht ungeprüft als aktuelle Fehlerliste übernommen.
 
-Die nächste technische Reihenfolge innerhalb von M2:
+Technischer Arbeitsstand innerhalb von M2. Die Ziel-A-Spalte zählt die 82 Aufgaben aus dem Technikauftrag. Die geplanten Produkt-, Betriebs-, Fach- und Geräteprüfungen stehen in den jeweiligen Meilensteinen.
 
-| Paket | Arbeit | Abschlussnachweis |
-|---|---|---|
-| T1 | Alle 65 Arbeitsgruppen in aktuelle Einzelfunde auflösen und nach A/B/C priorisieren | Vollständige Triage mit Beleg und Verantwortlichkeit; daraus geschätzter Restumfang |
-| T2 | Lernablauf, FSRS, Fähigkeits-/Bewertungszuordnung und Zeitgrenzen prüfen | Reproduktionen und Regressionen; konservative Bewertungsregeln und Lernschritte begründet beurteilt, statt ungeprüft ersetzt |
-| T3 | Lernziel-/Aufgabenabdeckung, Voraussetzungen und Rückmeldungen der Stufen 1–2 schließen | Abgleich je Fähigkeit/Lektion; technische Lücken behoben, Fachfragen an M5 gebunden |
-| T4 | Wettbewerb/Social und die sechs offenen Auth-UI-Fälle abnehmen | Konto-, Rechte-, Teilnahme-, Missbrauchs- und Zeitzonentests; erforderliche Produkt-/Datenschutzentscheidungen dokumentiert |
-| T5 | Audio, Mikrofon, MIDI, Wiederaufnahme und barrierefreie Eingaben prüfen | Regressionsbelege für Fehlerpfade; reale Nachweise anschließend in M6 |
-| T6 | Stufen 3–5 und P4-Restfragen gegen tatsächliche Aufgaben prüfen | Lernzielabgleich, begründetes Regelprofil und eigene Nachprüfung neuer Hinweise/Erklärungen |
-| T7 | Abhängigkeiten und Plattform aktuell halten: Sammelupdate #164 mit Anthropic SDK an allen drei Orten gemeinsam (ADR 0065), Expo-SDK-58-Migration statt Einzelpaket #153, Supabase-CLI 3 (#154) und Audio API 1.0 (#155) als eigene Migrationen | Je Paket eigener PR mit fünf grünen Pflichtjobs; nativer Build/Gerätetest für SDK- und Audioänderungen; echter Tutor-API-Aufruf nach SDK-Wechsel. Vor der Storeeinreichung (M7) prüfen, ob das verwendete Expo SDK noch die geforderten iOS-/Android-Zielversionen erfüllt |
+| Paket | Arbeit | Ziel-A-Technik | Abschlussnachweis |
+|---|---|---|---|
+| T1 | Erledigt am 27.11.2026. 454 Einzelfunde und 30 Kontroll- und Stilhinweise in 77 Gruppen. | – | Ziel A offen oder noch zu messen: 11 S1, 29 S2, 110 S3, 7 S4. Zusätzlich 51 Ziel-A-Regressionslücken. [Einzeltriage](../quality/m2-befunde/triage.md). |
+| T2 | Lernablauf, FSRS, Fähigkeits-/Bewertungszuordnung und Zeitgrenzen prüfen | 10 von 12 geschlossen | Reproduktionen und Regressionen; konservative Bewertungsregeln und Lernschritte begründet beurteilt, statt ungeprüft ersetzt |
+| T3 | Lernziel-/Aufgabenabdeckung, Voraussetzungen und Rückmeldungen der Stufen 1–2 schließen | 37 von 38 geschlossen | Abgleich je Fähigkeit/Lektion; technische Lücken behoben, Fachfragen an M5 gebunden |
+| T4 | Wettbewerb/Social und die sechs offenen Auth-UI-Fälle abnehmen | 5 von 15 geschlossen | Konto-, Rechte-, Teilnahme-, Missbrauchs- und Zeitzonentests; erforderliche Produkt-/Datenschutzentscheidungen dokumentiert |
+| T5 | Audio, Mikrofon, MIDI, Wiederaufnahme und barrierefreie Eingaben prüfen | 14 von 15 geschlossen | Regressionsbelege für Fehlerpfade; reale Nachweise anschließend in M6 |
+| T6 | Stufen 3–5 und P4-Restfragen gegen tatsächliche Aufgaben prüfen | 2 von 2 geschlossen | Lernzielabgleich, begründetes Regelprofil und eigene Nachprüfung neuer Hinweise/Erklärungen |
+| T7 | Abhängigkeiten und Plattform aktuell halten: Sammelupdate #166 mit Anthropic SDK an allen drei Orten gemeinsam (ADR 0065), Expo-SDK-58-Migration statt Einzelpaket #153, Supabase-CLI 3 (#154) und Audio API 1.0 (#155) als eigene Migrationen | – | Je Paket eigener PR mit fünf grünen Pflichtjobs; nativer Build/Gerätetest für SDK- und Audioänderungen; echter Tutor-API-Aufruf nach SDK-Wechsel. Vor der Storeeinreichung (M7) prüfen, ob das verwendete Expo SDK noch die geforderten iOS-/Android-Zielversionen erfüllt |
 
 ### M3 – Geschäftsentscheidungen und Rechtsgrundlagen abschließen
+
+**Vorläufige Nutzerangabe vom 27.11.2026 für Ziel A:** Zur ersten App zählen Stufen 1–2, Kernlernablauf, Tutor und Wissensbasis für diese Stufen sowie Ligen, Rush, Duelle, tägliches Rätsel, Freunde/Quests, Mikrofon, Stimmgerät, Singaufgaben, MIDI und Rhythmus-Übungsmodus. Die formale Umfangsentscheidung folgt in M3.
 
 - [ ] Rechtsform, Betreiberangaben, Name/Marke, Domain und Supportkontakt abschließen: insbesondere F15/F16.
 - [ ] Premium-/Max-Angebotsumfang und Preise F08, Übernahme der Stripe-Gebühren F13 und Coaching-Minderjährigenregel F14 entscheiden. Den allgemeinen Altersrahmen rechtlich bestätigen. Die 15-%-Marktplatzprovision ist bereits beschlossen; F13 betrifft die zusätzlichen Zahlungsgebühren.
@@ -235,7 +237,7 @@ Vor dem Start den Umfang, Zielsprachen, unterstützte Instrumente, Qualitätsma�
 
 **Drei parallele Arbeitsstränge bis Ziel A:**
 
-1. **Technik:** M1 formal abschließen, T1-Triage durchführen, T7-Abhängigkeiten einplanen, notwendige A-Korrekturen aus M2 umsetzen und Anbieter-/Betriebsintegration aus M4 abnehmen.
+1. **Technik:** PR #168 (T1–T6) übernehmen, Restpunkte Einladungsdomain (M4) und Klarheitsgrenze (M6) einplanen, T7-Abhängigkeiten einplanen, notwendige A-Korrekturen aus M2 umsetzen und Anbieter-/Betriebsintegration aus M4 abnehmen.
 2. **Inhalte:** Stufen 1–2 samt Voraussetzungen, Quellen, Fachkonventionen und DE/US/UK-Texten nach M5 abschließen; danach Stufen 3–5 vorbereiten.
 3. **Betreiber und Abnahmen:** M3-Entscheidungen/Rechtsprüfung, Anbieter-/Storekonten, Gerätebesetzung und Testpersonen für M6 organisieren; Store/Support/Betrieb vorbereiten.
 
@@ -245,8 +247,8 @@ Ein belastbarer Kalenderplan entsteht nach T1 aus dem bestätigten Restumfang, d
 
 ## 5. Der unmittelbar nächste Auftrag
 
-1. **Claude Code:** Den geprüften Integrations-PR nach grüner Pflicht-CI regulär übernehmen, #151/#156–#162 als integriert und #163 als ersetzt schließen.
-2. **Entwicklung:** T1, die vollständige Einzeltriage des [Befundregisters](befundregister.md), abschließen; anschließend bestätigte Fehler in der Reihenfolge des vorgesehenen Releaseumfangs beheben. Die sechs offenen Liga-/Rush-Auth-UI-Fälle bleiben als eigene Prüfung sichtbar.
+1. **Erledigt:** M1-Integration über PR #165 (16.11.2026) und T1-Einzeltriage samt Review (27.11.2026).
+2. **Entwicklung:** T2–T6 sind für Ziel A technisch umgesetzt (80 von 82, [Übergabe](../quality/m2-befunde/triage.md#t2t6-umsetzung-27112026)). Als Nächstes die Ziel-B-Technikaufgaben (u. a. P4-02.18 Satzwiederholung) und T7. Die sechs Liga-/Rush-Auth-UI-Fälle bleiben eigenständig.
 3. **Claude:** Parallel mit Quellen-/Konventions-/Fachprüfung der Stufen 1–2 beginnen und den getrennten zweiten Durchgang einplanen.
 4. **Phillip mit Beratung:** Betreiber-/Namens-/Preis-/Gebühren-/Altersentscheidungen abschließen, rechtliche Prüfungen beauftragen sowie Anbieter-/Storekonten und die Geräte-/Testpersonenbesetzung vorbereiten.
 5. **Gemeinsam:** Ziel-A-Umfang festhalten und nach T1 daraus den ersten belastbaren Umsetzungs- und Abnahmezeitplan ableiten.
@@ -263,4 +265,4 @@ Für jedes erledigte Paket werden Code-/Inhaltsstand, durchgeführte Prüfungen,
 - [P2-Abschluss und Einzelabnahmen](p2-abschluss.md), [Abo-/Anbieterabnahmen](abos-revenuecat.md). Die verlinkten Einzelchecklisten bleiben für ihren jeweiligen Umfang maßgeblich.
 - Reproduzierbarer Status: `pnpm p2:status`, `pnpm check:beta`, `pnpm check:ai --scope general` (zusätzlich mit `--scope school` und `--scope certificates`), `pnpm check:certificates`, `pnpm check:content`.
 
-Die technischen Messwerte stammen aus dem nachgewiesenen M1-Kandidaten `f2472a3`. Für diese Fortschreibung wurden dessen Nachweise, das Befundregister, die Phasen-/Entscheidungspläne und der aktuelle GitHub-Stand gelesen; es wurden keine neuen Laufzeitabnahmen behauptet. `main` steht weiterhin auf `ab157e81`, ein offener Integrations-PR für den Arbeitsbranch ist beim Abgleich nicht vorhanden. Diese Fortschreibung ändert ausschließlich die Planung; sie implementiert keine weiteren Produktfunktionen und erteilt keine Inhalts- oder Veröffentlichungsfreigabe.
+Die technischen Messwerte stammen aus dem nachgewiesenen M1-Kandidaten `f2472a3`. Für diese Fortschreibung wurden dessen Nachweise, das Befundregister, die Phasen-/Entscheidungspläne und der aktuelle GitHub-Stand gelesen; es wurden keine neuen Laufzeitabnahmen behauptet. Stand 16.11.2026; seit dem Merge von PR #165 steht `main` auf `688de50`. Diese Fortschreibung ändert ausschließlich die Planung; sie implementiert keine weiteren Produktfunktionen und erteilt keine Inhalts- oder Veröffentlichungsfreigabe.
