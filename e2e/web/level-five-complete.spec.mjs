@@ -2,6 +2,10 @@ import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { onboard, startLesson, audit, noOverflow, copy } from './helpers.mjs';
 import { createI18n } from '../../packages/i18n/src/index.ts';
+// Saved previews bind the current catalogue version; avoid pinning a historical number.
+const catalogueVersion = JSON.parse(
+  readFileSync(new URL('../../packages/content/src/catalogue.json', import.meta.url), 'utf8'),
+).contentVersion;
 
 const authored = JSON.parse(
   readFileSync(new URL('../../packages/i18n/src/authored-content.json', import.meta.url), 'utf8'),
@@ -126,7 +130,7 @@ for (const locale of ['de-DE', 'en-US', 'en-GB'])
         preview = exported.sections.local.levelFivePreview;
       expect(preview.lessonId).toBe('world.l5.context.lesson3');
       expect(preview.engineVersion).toBe(2);
-      expect(preview.catalogueVersion).toBe(31);
+      expect(preview.catalogueVersion).toBe(catalogueVersion);
       expect(preview.answer).toBeTruthy();
       expect(
         exported.sections.local.learning.filter((row) => row.event.kind === 'lesson'),
