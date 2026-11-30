@@ -1523,6 +1523,23 @@ Für diesen Branch steht der GitHub-CI-Nachweis aus. Die nächste fehlerhafte
 Welle kann mit den neuen Protokolldaten und dem Zähler ausgewertet werden.
 Die 33 SHA-256-Werte in `quellen.json` stimmen.
 
+**Nachtrag Claude Code (30.11.2026).** `supabase/config.toml` setzte unter
+`[edge_runtime]` keine `policy`. Laut der Supabase-CLI-Konfigurationsreferenz
+ist der Standard `oneshot` („Recommended for development with hot reload
+support“), `per_worker` ist „Recommended for load testing scenarios“.
+Bei `oneshot` startet die lokale Runtime für jede der 60 parallelen Anfragen
+einen eigenen Worker, der jeweils Function und Katalog neu lädt. Das ist die
+naheliegende Ursache der Antworten `500: Internal Server Error` ohne eigenen
+Fehlercode, aber noch nicht durch Runtime-Logs belegt. Ein Memo um den
+dynamischen Katalogimport würde daran nichts ändern: Deno lädt ein
+importiertes Modul innerhalb eines Workers ohnehin nur einmal.
+Deshalb wurde die lokale Policy auf `per_worker` gesetzt. Das entspricht der
+Wiederverwendung von Workern in gehosteten Functions. Function-Code, Tests,
+Assertions, Budget und Verträge sind unverändert. Nach Änderungen am
+Function-Code muss `db:serve:learning` neu gestartet werden. Nachweis über die
+GitHub-CI von #169; die Diagnose aus diesem Branch bleibt für den Fall
+weiterer Fehler aktiv. M1-R5 (Budgetverbrauch bei Abbrüchen) bleibt offen.
+
 `NODE_OPTIONS=--max-old-space-size=8192 pnpm lint`, `pnpm typecheck`,
 `pnpm check:deno` und `pnpm format:check` bestanden. Der Deno-Nachlauf nutzte
 temporäre Caches, nachdem der erste Lauf durch `ENOSPC` abgebrochen war.
