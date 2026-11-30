@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { midi, analyzeVoiceLeading, parsePitch } from '@harmonia/theory';
+import { midi, analyzeVoiceLeading, parsePitch, formatPitch } from '@harmonia/theory';
 import {
   createRng,
   generateChoir,
@@ -10,6 +10,9 @@ import {
   nextLessonExercise,
   itemVariantKey,
   choirAnswerId,
+  assessChoir,
+  createChoirCollector,
+  CHOIR_BINS,
   ratingBucket,
 } from './index.ts';
 
@@ -164,4 +167,57 @@ describe('new choir music', () => {
       'g2:1:25:CHOIR_PART:{"fifths":0,"piece":"home","voice":"alto"}',
     );
   });
+});
+
+it.each([
+  ['home', 'C3 A2 F3 D3 G2 E3 G2 C3', 'G3 A3 A3 A3 B3 B3 G3 G3'],
+  ['arch', 'C3 F3 A2 E3 D3 F3 G3 C3', 'C4 A3 A3 G3 A3 A3 G3 G3'],
+] as const)('%s retains its revised bass and tenor lines', (piece, bass, tenor) => {
+  const item = generateChoir({ voice: 'bass', piece, fifths: 0, edition: 2 }, createRng(1));
+  const actualBass = item.parts.bass.map((pitch) => formatPitch(pitch)).join(' ');
+  expect(actualBass).toBe(bass);
+  expect(item.parts.tenor.map((pitch) => formatPitch(pitch)).join(' ')).toBe(tenor);
+  expect(actualBass).not.toContain('F3 G2');
+});
+
+it.each([-3, -2, 2, 3])(
+  'grades a whole-take shift of %s octaves at the existing limit',
+  (shift) => {
+    const item = generateChoir(
+      { voice: 'alto', piece: 'home', fifths: 0, edition: 2 },
+      createRng(1),
+    );
+    const answer = choirAnswerId(
+      item.parts.alto.map((pitch) =>
+        Array<number>(CHOIR_BINS).fill(midi(pitch) * 100 + shift * 1200),
+      ),
+    );
+    expect(assessChoir(item, answer)).toMatchObject({
+      valid: true,
+      passed: Math.abs(shift) <= 2,
+      octaveShift: Math.sign(shift) * 2,
+    });
+  },
+);
+
+it.each([
+  [49, 49, true],
+  [49.9, 50, false],
+  [50, 50, false],
+  [50.1, 50, false],
+  [51, 51, false],
+] as const)('scores %s input cents as %s stored cents', (input, rounded, passed) => {
+  const item = generateChoir({ voice: 'alto', piece: 'home', fifths: 0, edition: 2 }, createRng(1));
+  const capture = createChoirCollector(item);
+  const duration = 120 / item.bpm;
+  for (const [index, pitch] of item.parts.alto.entries())
+    for (let bin = 0; bin < CHOIR_BINS; bin++)
+      capture.add(
+        (index + 0.15 + ((bin + 0.5) * 0.7) / CHOIR_BINS) * duration,
+        midi(pitch) * 100 + input,
+      );
+  const assessment = assessChoir(item, capture.answer());
+  expect(assessment.valid).toBe(true);
+  expect(assessment.passed).toBe(passed);
+  expect(assessment.notes.every((note) => note.deviation === rounded)).toBe(true);
 });

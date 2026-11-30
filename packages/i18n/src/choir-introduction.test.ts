@@ -32,6 +32,9 @@ describe.each(['de', 'en-US', 'en-GB'] as const)('choir introduction (%s)', (loc
               : 'treble clef',
         );
         expect(text).not.toMatch(/\$t\(|glossary:|\{\{/);
+        expect(text).not.toMatch(
+          /Entwurfsprofil|Abnahme|echte Geräte|draft profile|real devices|separate validation/i,
+        );
       }
   });
 });
