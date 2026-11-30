@@ -29,7 +29,9 @@ describe('P4.10 internal course integration', () => {
   it('contains six draft lessons across stages 4 and 5, with prerequisites and no public exercises', () => {
     const lessons = catalogue.lessons.filter((l) => l.id.includes('.writing.'));
     expect(lessons).toHaveLength(6);
-    expect(lessons.every((l) => l.status === 'entwurf' && l.contentVersion === 23)).toBe(true);
+    expect(lessons.every((lesson) => lesson.status === 'entwurf')).toBe(true);
+    for (const lesson of lessons.filter(({ unitId }) => unitId === 'satz.l5.writing'))
+      expect(lesson.contentVersion).toBe(catalogue.contentVersion);
     expect(curriculumPlan.units.filter((u) => u.unitId.endsWith('.writing'))).toHaveLength(2);
     expect(
       learningPath(catalogue, [])

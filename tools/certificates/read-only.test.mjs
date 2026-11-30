@@ -13,6 +13,7 @@ import {
   createCertificateTestServer,
 } from './test-fixture.mjs';
 import { CERTIFICATE_MAINTENANCE_MS } from './server.mjs';
+import { SESSION_IDLE_MS } from './sessions.mjs';
 
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 function fixture(t) {
@@ -52,6 +53,20 @@ function mutate(database, sql, args = []) {
     db.close();
   }
 }
+test('maintenance purges idle session records without touching a fresh session', (t) => {
+  const { advance, database, service } = fixture(t);
+  const old = service.issueSession();
+  advance(SESSION_IDLE_MS - 1);
+  const fresh = service.issueSession();
+  advance(1);
+  assert.equal(query(database, 'select owner from certificate_sessions').length, 2);
+  service.maintain();
+  assert.deepEqual(
+    query(database, 'select owner from certificate_sessions').map((row) => row.owner),
+    [hash(fresh)],
+  );
+  assert.ok(old);
+});
 function start(service, owner = 'owner', profile = 'certificate-draft-1') {
   return startFixture(service, owner, { profile, locale: 'de' });
 }
@@ -406,4 +421,23 @@ test('idle maintenance retries a busy database and is stopped with the local ser
   await f.close();
   t.mock.timers.tick(CERTIFICATE_MAINTENANCE_MS);
   assert.equal(warning.mock.callCount(), 1, 'No maintenance may run against the closed store');
+});
+
+test('a corrupt legacy record leaves a current result readable in list and export', (t) => {
+  const { service, database } = fixture(t);
+  const current = completed(service, database);
+  const broken = start(service);
+  assert.notEqual(broken.id, current.id);
+  mutate(database, 'update certificate_drafts set answers=? where id=?', [
+    'invalid JSON',
+    broken.id,
+  ]);
+  const before = snapshot(database);
+  const listed = service.state('owner', 'de').attempts;
+  const exported = service.exportData('owner').attempts;
+  assert.equal(listed.find(({ id }) => id === broken.id).phase, 'outdated');
+  assert.equal(listed.find(({ id }) => id === current.id).phase, 'finished');
+  assert.equal(exported.find(({ id }) => id === broken.id).answers, null);
+  assert.equal(exported.find(({ id }) => id === current.id).result.code, current.result.code);
+  assert.equal(snapshot(database), before);
 });

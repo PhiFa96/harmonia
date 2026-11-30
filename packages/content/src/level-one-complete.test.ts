@@ -84,8 +84,7 @@ describe('Vollständige interne Stufe 1', () => {
     expect(
       catalogue.knowledgeArticles.filter((a) => a.skillIds.some((id) => firstSkills.has(id))),
     ).toHaveLength(13);
-    expect(catalogue.contentVersion).toBe(32);
-    expect(curriculumPlan.contentVersion).toBe(32);
+    expect(curriculumPlan.contentVersion).toBe(catalogue.contentVersion);
     expect(publicCatalogue(catalogue)).toMatchObject({
       lessons: [],
       knowledgeCards: [],

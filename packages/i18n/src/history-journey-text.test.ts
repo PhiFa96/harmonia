@@ -107,3 +107,23 @@ describe('history journey glossary rendering', () => {
     expect(() => partial('medieval')).toThrow('unavailable');
   });
 });
+
+it.each(['de', 'en-US', 'en-GB'] as const)(
+  '%s: no hint contains any complete answer option',
+  (locale) => {
+    const text = createHistoryJourneyText(locale, historyJourneyMessages);
+    const words = (input: string) =>
+      input
+        .normalize('NFKC')
+        .toLocaleLowerCase(locale)
+        .replace(/[^\p{L}\p{N}]+/gu, ' ')
+        .trim();
+    for (const era of ['medieval', 'renaissance', 'baroque', 'classical'] as const) {
+      const story = text(era);
+      for (const kind of ['knowledge', 'listening'] as const)
+        for (const hint of story[`${kind}Hints`])
+          for (const option of story[`${kind}Options`])
+            expect(' ' + words(hint) + ' ').not.toContain(' ' + words(option) + ' ');
+    }
+  },
+);

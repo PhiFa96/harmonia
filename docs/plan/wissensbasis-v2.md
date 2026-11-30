@@ -21,3 +21,31 @@ Die neue Funktion und 1014 Vorschauabschnitte wurden in einem isolierten Postgre
 Ein gefundener Artikel allein belegt noch keine korrekte Tutorantwort. Die 50 neuen Quellenfälle brauchen unabhängige Katalog- und Antwortreviews sowie einen echten Lauf mit geprüftem Anthropic-Modell/Tarif. Jede fachliche oder historische Behauptung muss durch den konkreten zitierten Abschnitt gedeckt sein; ohne geeignete Quelle muss der Tutor die Lücke benennen. Solange alle Artikel Entwürfe sind, bleiben sie nur in der lokalen Vorschau verfügbar. Claude Code übernimmt Fachreview, CI, Migration und PR-Integration; Codex erstellt hier weder PR noch Merge.
 
 Der vollständige v2-Katalog umfasst nach P3.19 **315 Fälle**. Mit zwei synthetischen Varianten in drei Sprachfassungen liefen **1.890/1.890** Dialoge technisch durch. Die Bewertung meldet `reviewed: 0`, `releaseEligible: false` und keine Rollen- oder Kontingentempfehlung. Typprüfung, Lint, Wissensbasis-Smoke, Benchmark-Smoke und der unveränderte P2.18-Katalog bestanden lokal. Diese Zahlen messen keine Qualität echter Tutorantworten.
+
+## Fachfremde Suchfragen (M2, 30.11.2026)
+
+Der Negativkatalog enthält je 20 Fragen auf Deutsch, US- und UK-Englisch. Ohne
+Aufgaben- oder Fähigkeitskontext soll das an den Tutor übergebene Dokumentpaket
+leer bleiben. `pnpm db:test:knowledge:v2` gibt die Quote aus. Mit
+`pnpm db:test:knowledge:v2 --strict-negatives` werden die fehlgeschlagenen Fälle
+mit ihren Artikelkennungen als Testfehler ausgegeben.
+
+Für die Schwellenmessung wurde der aktuelle Vorschauindex in eine separate
+PostgreSQL-17.12-Instanz eingespielt. Pro Messpunkt änderte sich nur die
+Trigramm-Bedingung der aktuellen Suchfunktion. Bewertet wurde das Ergebnis
+von `selectKnowledgeChunks` mit unverändertem Dokumentbudget.
+
+| Trigramm-Schwelle | Ohne Quellen (DE) | Ohne Quellen (US) | Ohne Quellen (UK) | Positivfälle im Dokumentpaket |
+| --- | --- | --- | --- | --- |
+| 0,25 | 0/20 | 0/20 | 0/20 | 285/285 |
+| 0,35 | 2/20 | 5/20 | 4/20 | 285/285 |
+| 0,50 | 4/20 | 5/20 | 5/20 | 285/285 |
+| 0,75 | 4/20 | 5/20 | 5/20 | 285/285 |
+| 1,00 | 4/20 | 5/20 | 5/20 | 285/285 |
+
+Die 285 Positivfälle umfassen 87 ältere und 198 neue Abfragen
+(150 für Stufen 3–4 und 48 für Stufe 5). Bei 1,00 ist der
+Trigramm-Zulassungspfad vollständig deaktiviert, und 46 Fragen erhalten
+weiterhin Quellen über die Volltextsuche. Deren Treffer bleiben bei jeder
+niedrigeren Schwelle ebenfalls zulässig. P3-29.01 bleibt offen und die
+Suchfunktion behält 0,25.

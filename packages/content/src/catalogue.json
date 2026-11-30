@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 32,
+  "contentVersion": 33,
   "areas": [
     {
       "id": "fundament",
@@ -820,7 +820,7 @@
     },
     {
       "id": "satz.l5.writing",
-      "contentVersion": 19,
+      "contentVersion": 33,
       "status": "entwurf",
       "titleKey": "content.partWriting.unit5",
       "levelId": "satz.level-5"
@@ -13614,7 +13614,7 @@
     },
     {
       "id": "satz.l5.writing.bass.card",
-      "contentVersion": 23,
+      "contentVersion": 33,
       "status": "entwurf",
       "titleKey": "content.partWriting.introTitle",
       "skillIds": ["satz.l5.writing.bass"],
@@ -13628,7 +13628,7 @@
     },
     {
       "id": "satz.l5.writing.soprano.card",
-      "contentVersion": 23,
+      "contentVersion": 33,
       "status": "entwurf",
       "titleKey": "content.partWriting.introTitle",
       "skillIds": ["satz.l5.writing.soprano"],
@@ -13642,7 +13642,7 @@
     },
     {
       "id": "satz.l5.writing.functions.card",
-      "contentVersion": 23,
+      "contentVersion": 33,
       "status": "entwurf",
       "titleKey": "content.partWriting.introTitle",
       "skillIds": ["satz.l5.writing.functions"],
@@ -21503,7 +21503,7 @@
     },
     {
       "id": "satz.l5.writing.bass.lesson",
-      "contentVersion": 23,
+      "contentVersion": 33,
       "status": "entwurf",
       "titleKey": "content.partWriting.bass",
       "unitId": "satz.l5.writing",
@@ -21513,7 +21513,7 @@
     },
     {
       "id": "satz.l5.writing.soprano.lesson",
-      "contentVersion": 23,
+      "contentVersion": 33,
       "status": "entwurf",
       "titleKey": "content.partWriting.soprano",
       "unitId": "satz.l5.writing",
@@ -21523,7 +21523,7 @@
     },
     {
       "id": "satz.l5.writing.functions.lesson",
-      "contentVersion": 23,
+      "contentVersion": 33,
       "status": "entwurf",
       "titleKey": "content.partWriting.functions",
       "unitId": "satz.l5.writing",

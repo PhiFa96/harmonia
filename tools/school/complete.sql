@@ -258,10 +258,9 @@ begin
  if not found then raise exception 'forbidden' using errcode='42501';end if;
 end $$;
 -- Draft demonstration policy, not an approved legal retention schedule. No remote job.
-create function school_draft.purge_expired() returns jsonb language plpgsql security definer set search_path='' as $$
+create function school_draft.purge_expired_records() returns jsonb language plpgsql security definer set search_path='' as $$
 declare assignments_count int;quizzes_count int;samples_count int;practice_count int;audit_count int;invites_count int;more int;
 begin
- if not school_draft.license_operator() then raise exception 'forbidden' using errcode='42501';end if;
  delete from school_draft.assignments where coalesce(closed_at,due_at)<clock_timestamp()-interval '30 days';get diagnostics assignments_count=row_count;
  delete from school_draft.quizzes where expires_at<clock_timestamp()-interval '7 days';get diagnostics quizzes_count=row_count;
  delete from school_draft.sample_evidence where at<clock_timestamp()-interval '30 days';get diagnostics samples_count=row_count;
@@ -275,6 +274,11 @@ begin
  delete from school_draft.classes where archived_at<clock_timestamp()-interval '30 days';
  delete from school_draft.license_invoices where ends_at<clock_timestamp()-interval '180 days';
  return jsonb_build_object('assignments',assignments_count,'quizzes',quizzes_count,'samples',samples_count,'practice',practice_count,'invitations',invites_count,'audit',audit_count);
+end $$;
+create function school_draft.purge_expired() returns jsonb language plpgsql security definer set search_path='' as $$
+begin
+ if not school_draft.license_operator() then raise exception 'forbidden' using errcode='42501';end if;
+ return school_draft.purge_expired_records();
 end $$;
 revoke all on all functions in schema school_draft from public;
 grant execute on function school_draft.license_candidates(uuid),school_draft.license_own_requests(),school_draft.license_request(uuid,boolean),school_draft.license_public_seats(),school_draft.transfer_admin(uuid,uuid),school_draft.export_actor(),school_draft.delete_actor(),school_draft.purge_expired() to harmonia_school_actor;

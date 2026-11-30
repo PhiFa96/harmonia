@@ -31,6 +31,18 @@ import { AI_REVIEW_MESSAGES } from '../../packages/i18n/src/ai-act-review.ts';
 const inventory = readInventory(),
   digests = runtimeDigests(inventory),
   now = Date.UTC(2026, 10, 2, 12);
+
+test('ADR 0044 records the number of inventory components and control packages', () => {
+  const adr = readFileSync(
+    new URL('../../docs/decisions/0044-ki-pruefstand-an-code-und-zweck-binden.md', import.meta.url),
+    'utf8',
+  );
+  const documentedNumbers = { zehn: 10, acht: 8 };
+  const counts = /dokumentiert (\w+) Funktionsbereiche und (\w+) Maßnahmenpakete/u.exec(adr);
+  assert.ok(counts);
+  assert.equal(inventory.components.length, documentedNumbers[counts[1]]);
+  assert.equal(inventory.controls.length, documentedNumbers[counts[2]]);
+});
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'harmonia-ai-complete-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));

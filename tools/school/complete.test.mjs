@@ -4,6 +4,8 @@ import { createSchoolDatabase, asActor } from './database.mjs';
 import { quizFixture } from './quiz-fixture.mjs';
 import { createAssignmentService } from './assignment-service.mjs';
 import { createQuizService } from './quiz-service.mjs';
+import { retryUnique } from './limits.mjs';
+import { createSchoolServer, SCHOOL_MAINTENANCE_MS } from './server.mjs';
 
 let database, fixture;
 before(async () => {
@@ -66,9 +68,14 @@ test('D-F2: legacy consent shares neither progress nor results; renewed consent 
 test('D-F3: reports use membership handles and never contain learner account identifiers', async () => {
   const { ids, school, classId } = fixture;
   const report = await school.report(ids.teacherA, classId);
+  const { rows } = await database.pool.query(
+    'select id,alias from school_draft.class_members where class_id=$1 and actor_id=$2',
+    [classId, ids.learnerA],
+  );
   assert.ok(!JSON.stringify(report).includes(ids.learnerA));
-  assert.ok(report.learners[0].member);
-  assert.ok(!Object.hasOwn(report.learners[0], 'actor'));
+  const learner = report.learners.find(({ member }) => member === rows[0].id);
+  assert.equal(learner?.alias, rows[0].alias);
+  assert.deepEqual(Object.keys(learner).sort(), ['alias', 'areas', 'member', 'sharing']);
 });
 test('D-F6: actor-role queries cannot expose quiz mappings or licence event targets', async () => {
   const { ids, classId } = fixture;
@@ -122,7 +129,8 @@ test('D-F7: an administrator cannot silently assign themselves to an existing cl
   );
 });
 test('D-F9: failed code guesses are limited across rolled-back requests', async () => {
-  const { act } = fixture;
+  const { act, ids } = fixture;
+  const quiz = createQuizService(database.pool);
   for (let i = 0; i < 10; i++)
     await assert.rejects(
       act('learnerA', 'join', { code: 'SCHOOL-FFFFFFFFFFFFFFFFFFFFFFFF' }),
@@ -132,6 +140,34 @@ test('D-F9: failed code guesses are limited across rolled-back requests', async 
     act('learnerA', 'join', { code: 'SCHOOL-FFFFFFFFFFFFFFFFFFFFFFFF' }),
     (error) => error.code === 'rateLimited' && error.status === 429,
   );
+  for (let attempt = 0; attempt < 10; attempt++)
+    await assert.rejects(
+      quiz.call(ids.learnerA, 'join', { code: 'FFFFFFFFFF', ranking: false }),
+      /invalidCode/,
+    );
+  await assert.rejects(
+    quiz.call(ids.learnerA, 'join', { code: 'FFFFFFFFFF', ranking: false }),
+    (error) => error.code === 'rateLimited' && error.status === 429,
+  );
+});
+
+test('D-F10: retryUnique recovers from a known collision inside the same transaction', async () => {
+  const db = await database.pool.connect();
+  try {
+    await db.query('begin');
+    await db.query('create temporary table synthetic_keys (id int primary key) on commit drop');
+    await db.query('insert into synthetic_keys values (1)');
+    let candidate = 1;
+    await retryUnique(db, () => db.query('insert into synthetic_keys values ($1)', [candidate++]), [
+      'synthetic_keys_pkey',
+    ]);
+    assert.equal(candidate, 3);
+    const { rows } = await db.query('select id from synthetic_keys order by id');
+    assert.deepEqual(rows, [{ id: 1 }, { id: 2 }]);
+  } finally {
+    await db.query('rollback');
+    db.release();
+  }
 });
 
 test('D-F4: export is scoped, consent history survives leaving, and deletion cascades through issuer records', async () => {
@@ -330,7 +366,6 @@ test('D-F1/D-F11: signed identity sessions cannot switch fixture accounts or out
   assert.equal((await fetch(app.origin + '/api/state', { headers: { cookie } })).status, 401);
 });
 test('D-F11: expired HTTP sessions reclaim capacity; logout and deletion revoke all matching sessions', async (t) => {
-  const { createSchoolServer } = await import('./server.mjs');
   let now = 0;
   const app = await createSchoolServer({
     pool: database.pool,
@@ -370,6 +405,42 @@ test('D-F11: expired HTTP sessions reclaim capacity; logout and deletion revoke 
     (await fetch(app.origin + '/api/state', { headers: { cookie: latest.cookie } })).status,
     401,
   );
+  const active = await open();
+  for (now = 19; now < 40; now += 9)
+    assert.equal(
+      (await fetch(app.origin + '/api/state', { headers: { cookie: active.cookie } })).status,
+      200,
+    );
+  now = 40;
+  assert.equal(
+    (await fetch(app.origin + '/api/state', { headers: { cookie: active.cookie } })).status,
+    401,
+  );
+  assert.equal((await open()).status, 200);
+});
+test('local maintenance runs on startup and reports the next periodic purge', async (t) => {
+  let now = 0;
+  t.mock.timers.enable({ apis: ['setInterval'] });
+  const ageSamples = (actor) =>
+    database.pool.query(
+      "update school_draft.sample_evidence set at=clock_timestamp()-interval '31 days' where actor_id=$1",
+      [actor],
+    );
+  await ageSamples(fixture.ids.learnerA);
+  const app = await createSchoolServer({ pool: database.pool, now: () => now });
+  t.after(() => app.close());
+  assert.equal(app.operations().retention.counts.samples, 3);
+  await ageSamples(fixture.ids.learnerB);
+  now += SCHOOL_MAINTENANCE_MS;
+  t.mock.timers.tick(SCHOOL_MAINTENANCE_MS);
+  for (let attempt = 0; attempt < 20 && app.operations().retention.at !== now; attempt++)
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  assert.equal(app.operations().retention.at, now);
+  assert.equal(app.operations().retention.counts.samples, 3);
+  const { rows } = await database.pool.query(
+    'select count(*)::int as n from school_draft.sample_evidence',
+  );
+  assert.equal(rows[0].n, 3);
 });
 test('D-F4: retention removes old responses and logs while preserving current data and access boundaries', async () => {
   const { createPrivacyService } = await import('./privacy-service.mjs');

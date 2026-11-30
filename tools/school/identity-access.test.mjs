@@ -2,6 +2,7 @@ import test, { before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID, randomBytes } from 'node:crypto';
 import { request } from 'node:http';
+import { channel } from 'node:diagnostics_channel';
 import pg from 'pg';
 import { createSchoolDatabase } from './database.mjs';
 import { quizFixture } from './quiz-fixture.mjs';
@@ -70,6 +71,27 @@ const post = (origin, cookie, path, body = {}) =>
     headers: { cookie, origin, 'content-type': 'application/json' },
     body: JSON.stringify(body),
   });
+
+test('an accepted POST resolves the provider identity once, after receiving the body', async (t) => {
+  let lookups = 0;
+  const pool = {
+    connect: async () => {
+      const client = await database.pool.connect();
+      return {
+        query: (...args) => {
+          if (args[0].includes('school_draft.resolve_identity(')) lookups++;
+          return client.query(...args);
+        },
+        release: () => client.release(),
+      };
+    },
+  };
+  const app = await open(t, { pool });
+  const cookie = await app.login();
+  lookups = 0;
+  assert.equal((await post(app.origin, cookie, 'leave', { class: fixture.classId })).status, 200);
+  assert.equal(lookups, 1);
+});
 
 test('revocation is shared across servers, blocks reads and writes, and preserves another provider session', async (t) => {
   const a = await open(t),
@@ -177,29 +199,19 @@ test(
   'a revocation while a POST body is in flight blocks the eventual mutation',
   { timeout: 10000 },
   async (t) => {
-    let observe = false,
-      admitted;
-    const admission = new Promise((resolve) => {
-      admitted = resolve;
+    const app = await open(t);
+    const cookie = await app.login();
+    const incoming = channel('http.server.request.start');
+    let firstChunk;
+    const bodyInFlight = new Promise((resolve) => {
+      firstChunk = resolve;
     });
-    const pool = {
-      async connect() {
-        const client = await database.pool.connect();
-        return {
-          async query(...args) {
-            const result = await client.query(...args);
-            if (observe && String(args[0]).includes('resolve_identity') && result.rowCount) {
-              observe = false;
-              admitted();
-            }
-            return result;
-          },
-          release: () => client.release(),
-        };
-      },
+    const observe = ({ request: received }) => {
+      if (received.method === 'POST' && received.url === '/api/leave')
+        received.once('data', firstChunk);
     };
-    const app = await open(t, { pool }),
-      cookie = await app.login();
+    incoming.subscribe(observe);
+    t.after(() => incoming.unsubscribe(observe));
     const body = JSON.stringify({ class: fixture.classId });
     const req = request(app.origin + '/api/leave', {
       method: 'POST',
@@ -218,11 +230,8 @@ test(
       });
       req.on('error', reject);
     });
-    observe = true;
     req.write(body.slice(0, 1));
-    // The initial check has actually accepted the live identity, not merely raced
-    // a revocation before the request reached the server.
-    await admission;
+    assert.equal((await bodyInFlight).toString(), body.slice(0, 1));
     await database.pool.query('delete from auth.sessions where id=$1', [subject]);
     req.end(body.slice(1));
     assert.equal(await result, 401);

@@ -107,8 +107,7 @@ describe('Erste Notationseinheit in Stufe 1', () => {
       contentVersion: 1,
     });
     expect(firstLesson.exercises).toHaveLength(10);
-    expect(catalogue.contentVersion).toBe(32);
-    expect(curriculumPlan.contentVersion).toBe(32);
+    expect(curriculumPlan.contentVersion).toBe(catalogue.contentVersion);
     expect(resolveLesson(catalogue, 'unknown.lesson')).toBeUndefined();
   });
 });

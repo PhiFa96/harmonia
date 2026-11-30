@@ -223,6 +223,7 @@ for (const mode of ['solo', 'all'] as const) {
       expect(h.answer).not.toHaveBeenCalled();
       expect(h.open).toHaveBeenCalledTimes(1);
       await h.runner.stop();
+      expect(h.answer).not.toHaveBeenCalled();
     },
   );
 }

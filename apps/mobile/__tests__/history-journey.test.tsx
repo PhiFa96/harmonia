@@ -103,10 +103,10 @@ describe.each(['de', 'en-US', 'en-GB'] as const)('%s: requested solutions', (loc
         expect(screen.getByTestId('history-chosen-answer')).toHaveTextContent(
           i18n.t('historyJourney.selectedAnswer', { answer: selected }),
         );
-        expect(screen.getByRole('button', { name: selected, selected: true })).toBeTruthy();
-        expect(
-          screen.getByRole('button', { name: options[answer] ?? '', selected: false }),
-        ).toBeTruthy();
+        for (const option of options)
+          expect(
+            screen.getByRole('button', { name: option, selected: option === selected }),
+          ).toBeTruthy();
         press('nextRevealed');
         press('back');
         expect(screen.queryByTestId('history-question-feedback')).toBeNull();
@@ -193,7 +193,11 @@ it('keeps four sourced, translated stages as drafts with playable original score
     expect(stop.status).toBe('entwurf');
     const article = catalogue.knowledgeArticles.find((entry) => entry.id === stop.source.articleId);
     expect(article?.status).toBe('entwurf');
+    expect(stop.source.articleId).toBe('history.l2.period-contexts.article');
     expect(article?.sections[stop.source.section]).toBeDefined();
+    expect(stop.source.section).toBe(
+      { medieval: 0, renaissance: 1, baroque: 3, classical: 4 }[stop.id],
+    );
     for (const score of [stop.sceneScore, stop.listeningScore]) {
       const parsed = parseScore(score);
       expect(scoreTimeline(parsed, { bpm: 90 }).tones.length).toBeGreaterThan(0);
@@ -466,7 +470,10 @@ it('keeps the sound models free of parallel fifths and octaves and audibly separ
   const classical = historyStops.find((stop) => stop.id === 'classical');
   if (!classical) throw new Error('Missing classical stop');
   for (const source of [classical.sceneScore, classical.listeningScore]) {
-    const tones = scoreTimeline(parseScore(source), { bpm: 90 }).tones;
+    const score = parseScore(source);
+    const firstMeasure = score.staves[0]?.measures[0];
+    expect(firstMeasure?.voices[0]?.events.at(-1)?.kind).toBe('rest');
+    const tones = scoreTimeline(score, { bpm: 90 }).tones;
     const gaps = tones.filter((tone, index) => {
       const previous = tones[index - 1];
       return (

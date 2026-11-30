@@ -6,6 +6,7 @@ import { DEFAULT_TUTOR_POLICY } from '../packages/content/src/index.ts';
 import { knowledgeQueries } from './knowledge-queries.ts';
 import { upperLevelKnowledgeQueries } from './knowledge-queries-v2.ts';
 import { levelFiveKnowledgeQueries } from './knowledge-queries-level-five.ts';
+import { knowledgeNegativeQueries } from './knowledge-negative-queries.ts';
 import {
   currentKnowledgeSnapshot,
   selectKnowledgeChunks,
@@ -148,6 +149,30 @@ try {
   console.log(
     `Suchabnahme: ${durations.length}/${durations.length} Themenfragen mit passendem Artikel. Lokale REST-/Postgres-Latenz: Median ${durations[middle].toFixed(1)} ms, P95 ${durations[p95].toFixed(1)} ms. Kein KI-Qualitätsmaß.`,
   );
+  if (upperLevel) {
+    const offTopicHits = [];
+    const locales = ['de', 'en-US', 'en-GB'];
+    for (const [index, locale] of locales.entries()) {
+      for (const query of knowledgeNegativeQueries) {
+        const result = await search(query[index], locale);
+        equal(result.status, 200, 'Echte FTS-Abfrage für fachfremde Frage');
+        equal(result.data.state, 'ready', 'Aktueller Suchindex');
+        const bundle = selectKnowledgeChunks(snapshots.preview, locale, result.data.hits);
+        if (bundle.chunks.length)
+          offTopicHits.push({
+            locale,
+            question: query[index],
+            articles: [...new Set(bundle.chunks.map((chunk) => chunk.articleId))],
+          });
+      }
+    }
+    const total = locales.length * knowledgeNegativeQueries.length;
+    console.log(`Negativsuche P3-29.01: ${total - offTopicHits.length}/${total} ohne Quellen.`);
+    // The current search still returns sources for some queries even without trigram admission.
+    // Keep collecting evidence in the normal suite until P3-29.01 has a fix.
+    if (process.argv.includes('--strict-negatives'))
+      equal(offTopicHits, [], 'Keine Quellen für fachfremde Fragen');
+  }
   if (process.argv.includes('--search-only')) process.exit(0);
   equal(
     (await search('Galaxienantriebsleistung')).data.hits.length,

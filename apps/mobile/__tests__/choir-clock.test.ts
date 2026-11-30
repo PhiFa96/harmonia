@@ -45,3 +45,12 @@ it('refuses an invalid initial playback clock before any accompaniment can be sc
   for (const at of [-0.1, NaN, Infinity])
     expect(createChoirClock(0.03125).position(12000, at, true, 'snapshot')).toBeNull();
 });
+
+it('ignores the browser clock origin and calibrates a separate buffered native origin', () => {
+  const browser = createChoirClock(0.03125);
+  const native = createChoirClock(0.03125);
+  expect(browser.position(25000, 1, true, 'snapshot')).toBe(1);
+  expect(native.position(80000, 1, true, 'buffered')).toBe(1);
+  expect(browser.position(25500, 1.7, false, 'snapshot')).toBe(1.7);
+  expect(native.position(80500, 1.7, false, 'buffered')).toBeCloseTo(1.5);
+});

@@ -16,6 +16,7 @@ export function certificateSessions(db, now) {
     );
   }
   return {
+    purge,
     issue() {
       purge();
       if (db.prepare('select count(*) as n from certificate_sessions').get().n >= 5000) return null;

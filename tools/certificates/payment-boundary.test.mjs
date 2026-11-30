@@ -99,7 +99,7 @@ for (const operation of ['settle', 'refund'])
     assert.equal(purchase(f.database, id).status, status);
   });
 
-test('a persisted simulated payment cannot become authority after reopening the default service', (t) => {
+test('an issued sample verifies after restarting without enabling payment or PDF access', (t) => {
   const database = directory(t),
     sourceHash = 'c'.repeat(64);
   let service = createCertificateService(database, {
@@ -114,7 +114,7 @@ test('a persisted simulated payment cannot become authority after reopening the 
   const code = run.result.code;
   service.close();
   service = createCertificateService(database, { now: () => instant, sourceHash });
-  assert.equal(service.verify({ code }).status, 'outdatedCode');
+  assert.equal(service.verify({ code }).status, 'draft');
   assert.throws(() => service.receipt('owner', run.id), /outdated/);
 });
 
@@ -387,4 +387,27 @@ test('a context change after startup immediately disables the already-created si
     },
   );
   assert.equal(result.status, 0, result.stderr);
+});
+
+test('verification has a 30-request window and resets after one minute', async (t) => {
+  let now = instant;
+  const { post } = await server(t, { now: () => now });
+  for (let index = 0; index < 30; index++) {
+    const response = await post('verify', { code: 'missing' });
+    assert.equal(response.status, 200);
+    await response.json();
+  }
+  const limited = await post('verify', { code: 'missing' });
+  assert.equal(limited.status, 429);
+  assert.equal(limited.headers.get('retry-after'), '60');
+  await limited.json();
+  now += 60_000;
+  assert.equal((await post('verify', { code: 'missing' })).status, 200);
+});
+
+test('the HTTPS deployment option marks certificate cookies Secure', async (t) => {
+  const f = await server(t, { secureCookies: true });
+  const response = await fetch(f.app.origin);
+  assert.match(response.headers.get('set-cookie'), /(?:^|; )Secure(?:;|$)/);
+  assert.match((await f.post('logout', {})).headers.get('set-cookie'), /(?:^|; )Secure(?:;|$)/);
 });

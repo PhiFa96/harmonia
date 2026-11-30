@@ -10,8 +10,16 @@ select ok(not has_function_privilege('public','school_draft.resolve_identity(uui
 select ok(not has_function_privilege('harmonia_school_actor','school_draft.resolve_identity(uuid,uuid)','execute'),'No client-side identity resolver');
 select ok(not has_table_privilege('harmonia_school_backend','auth.users','select'),'Backend has no raw Auth account access');
 select ok(not has_table_privilege('harmonia_school_backend','auth.sessions','select'),'Backend has no raw Auth session access');
+select ok(has_function_privilege('harmonia_school_backend','school_draft.purge_expired_records()','execute'),'Backend can run local maintenance');
+select ok(not has_function_privilege('harmonia_school_actor','school_draft.purge_expired_records()','execute'),'Actor cannot bypass operator maintenance');
 select ok(not pg_has_role(rolname,'harmonia_school_backend','SET') and not pg_has_role(rolname,'harmonia_school_grader','SET'),'No backend or grader via API role: '||rolname) from pg_roles where rolname in ('anon','authenticated','authenticator','service_role');
 
+-- The isolated Alpine provider fixture is owned by this test connection.
+do $$ begin
+ if current_database()='school_draft' then
+  alter table auth.sessions add column if not exists session_id uuid;
+ end if;
+end $$;
 set local role harmonia_school_backend;
 select is((select count(*)::int from school_draft.resolve_identity('00000000-0000-4000-8000-000000000006','00000000-0000-4000-8000-000000000006')),1,'Live matching Auth session resolves exactly one school identity');
 select is((select count(*)::int from school_draft.resolve_identity('00000000-0000-4000-8000-000000000006','00000000-0000-4000-8000-000000000007')),0,'A session from another account grants no identity');

@@ -329,6 +329,13 @@ const uk: ReportMessages = {
       description:
         'The written leading note of the supplied tonic sounds in several voices. All participating voices are listed.',
     },
+    'augmented-melodic-interval': {
+      ...en.rules['augmented-melodic-interval'],
+      description: en.rules['augmented-melodic-interval'].description.replace(
+        'judgment',
+        'judgement',
+      ),
+    },
     'seventh-resolution': {
       title: 'Seventh resolution',
       description:

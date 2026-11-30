@@ -218,3 +218,47 @@ it.each(['de', 'en-US', 'en-GB'] as const)(
     }
   },
 );
+
+it.each([
+  ['de', 'Welche Funktion hat dieser Akkord in C-Dur?', 'Welche Stufe hat dieser Akkord in C-Dur?'],
+  [
+    'en-US',
+    'What harmonic function does this chord have in C major?',
+    'Which scale degree is this chord in C major?',
+  ],
+  [
+    'en-GB',
+    'What harmonic function does this chord have in C major?',
+    'Which scale degree is this chord in C major?',
+  ],
+] as const)(
+  'fragt in %s nach der gewählten Analyse und verrät die Lösung nicht',
+  (locale, functionPrompt, romanPrompt) => {
+    const fifths = [0];
+    const degrees = [1, 2, 4, 5, 6] as const;
+    const functional = generateExercise(
+      { type: 'FUNCTION_ANALYSIS', params: { fifths, degrees, notation: 'function' } },
+      createRng(5),
+    );
+    const roman = generateExercise(
+      { type: 'FUNCTION_ANALYSIS', params: { fifths, degrees, notation: 'roman' } },
+      createRng(5),
+    );
+    if (functional.type !== 'FUNCTION_ANALYSIS' || roman.type !== 'FUNCTION_ANALYSIS')
+      throw new Error('Missing function analysis');
+    expect(functional.chord).toEqual(roman.chord);
+    expect(exercisePrompt(functional, locale)).toBe(functionPrompt);
+    expect(exercisePrompt(roman, locale)).toBe(romanPrompt);
+    expect(functionPrompt).not.toMatch(/\b(?:tonika|tonic|subdominant\w*|dominant\w*)\b/i);
+    expect(romanPrompt).not.toMatch(/\b(?:I|II|IV|V|VI)\b/);
+
+    expect(exerciseHints(functional, 1)).toEqual(exerciseHints(roman, 1));
+    const hint = exerciseHints(functional, 2);
+    expect(hint.key).toBe('exercise.harmonyHint2_FUNCTION_ANALYSIS_function');
+    const text = hintText(functional, hint, locale);
+    expect(text).toMatch(/subdominant/i);
+    expect(text).toMatch(/parallel|relative/i);
+    expect(text).not.toMatch(/\b(?:I|II|IV|V|VI|T|S|D|Sp|Tp)\b/i);
+    expect(exerciseHints(roman, 2).key).toBe('exercise.harmonyHint2_FUNCTION_ANALYSIS');
+  },
+);

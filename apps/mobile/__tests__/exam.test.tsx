@@ -1,8 +1,28 @@
 import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, AppState } from 'react-native';
+import type { AppStateStatus } from 'react-native';
+import type * as Content from '@harmonia/content';
+import type * as Exercises from '@harmonia/exercises';
 import { i18n } from '@/i18n';
 import { useSettings } from '@/state/settings';
+
+let mockStartAtHearing = false;
+const mockStopSound = jest.fn();
+jest.mock('@harmonia/content', () => {
+  const original = jest.requireActual<typeof Content>('@harmonia/content');
+  const { isAuralExercise } = jest.requireActual<typeof Exercises>('@harmonia/exercises');
+  return {
+    ...original,
+    createExamRun: (...args: Parameters<typeof original.createExamRun>) => {
+      const run = original.createExamRun(...args);
+      if (!mockStartAtHearing) return run;
+      const firstHearing = run.session.items.findIndex(isAuralExercise);
+      if (firstHearing < 0) throw new Error('Hörfrage fehlt in der Prüfung');
+      return { ...run, session: { ...run.session, index: firstHearing } };
+    },
+  };
+});
 
 jest.mock('expo-localization', () => ({
   getLocales: () => [{ languageCode: 'de', regionCode: 'DE' }],
@@ -14,9 +34,9 @@ jest.mock('@/audio', () => ({
     resume: () => Promise.resolve(),
     stopAll: jest.fn(),
     latency: () => ({ sampleRate: 48000, base: 0.02, output: 0.03 }),
-    playPitch: () => ({ startTime: 0, endTime: 1, stop: jest.fn() }),
-    playChord: () => ({ startTime: 0, endTime: 1, stop: jest.fn() }),
-    playInterval: () => ({ startTime: 0, endTime: 1, stop: jest.fn() }),
+    playPitch: () => ({ startTime: 0, endTime: 10, stop: mockStopSound }),
+    playChord: () => ({ startTime: 0, endTime: 10, stop: mockStopSound }),
+    playInterval: () => ({ startTime: 0, endTime: 10, stop: mockStopSound }),
   }),
 }));
 
@@ -25,6 +45,8 @@ jest.setTimeout(60_000);
 const START = 1_000_000;
 let announce: jest.SpyInstance;
 beforeEach(() => {
+  mockStartAtHearing = false;
+  mockStopSound.mockClear();
   jest.useFakeTimers();
   jest.setSystemTime(START);
   announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation();
@@ -107,5 +129,63 @@ describe('Prüfungsmodus in der App', () => {
     expect(screen.getByText('Prüfungsauswertung')).toBeTruthy();
     expect(screen.getByText(/Die Zeit ist abgelaufen\./)).toBeTruthy();
     expect(announce).toHaveBeenCalledWith(expect.stringMatching(/Zeit ist abgelaufen/));
+  });
+  it('beendet eine aktive Hörfrage bei Zeitablauf und sagt das Ergebnis einmal an', async () => {
+    mockStartAtHearing = true;
+    open();
+    startFirst();
+    await act(async () => {
+      fireEvent.press(screen.getByRole('button', { name: 'Töne anhören' }));
+      await Promise.resolve();
+    });
+    expect(screen.getByRole('button', { name: 'Wiedergabe stoppen' })).toBeTruthy();
+    tick(20 * 60_000 + 1000);
+    expect(screen.queryByTestId('exercise-question')).toBeNull();
+    expect(screen.getByText('Prüfungsauswertung')).toBeTruthy();
+    expect(mockStopSound).toHaveBeenCalledTimes(1);
+    expect(
+      announce.mock.calls.filter(
+        ([message]) => typeof message === 'string' && message.includes('Zeit ist abgelaufen'),
+      ),
+    ).toHaveLength(1);
+  });
+
+  it('behält die Frage nach dem Hintergrundwechsel und berechnet die Restzeit anhand der Uhr', async () => {
+    mockStartAtHearing = true;
+    const listeners = new Set<(state: AppStateStatus) => void>();
+    const subscription = jest
+      .spyOn(AppState, 'addEventListener')
+      .mockImplementation((_, callback) => {
+        listeners.add(callback);
+        return {
+          remove: () => {
+            listeners.delete(callback);
+          },
+        };
+      });
+    try {
+      open();
+      startFirst();
+      const question = screen.getByTestId('exercise-question');
+      await act(async () => {
+        fireEvent.press(screen.getByRole('button', { name: 'Töne anhören' }));
+        await Promise.resolve();
+      });
+      act(() => {
+        for (const listener of listeners) listener('background');
+      });
+      const stopped = mockStopSound.mock.calls.length;
+      expect(stopped).toBe(1);
+      jest.setSystemTime(START + 6 * 60_000);
+      act(() => {
+        for (const listener of listeners) listener('active');
+      });
+      tick(0);
+      expect(screen.getByTestId('exercise-question')).toBe(question);
+      expect(screen.getByText(/13:59|14:00/)).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Noch einmal hören' })).toBeTruthy();
+    } finally {
+      subscription.mockRestore();
+    }
   });
 });

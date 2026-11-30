@@ -25,3 +25,7 @@ select school_draft.set_sharing('20000000-0000-4000-8000-000000000001',true,'sch
 select school_draft.leave_class('20000000-0000-4000-8000-000000000001');
 select ok((school_draft.export_actor()->'sharingEvents')<>'[]'::jsonb,'Owner retains versioned sharing history after leaving');
 reset role;
+select ok(not has_column_privilege('harmonia_school_actor','school_draft.license_events','target','select'),'Audit event targets are unavailable to actors');
+select ok(not has_table_privilege('harmonia_school_actor','school_draft.quiz_answers','update'),'Actors do not have quiz answer write privileges');
+select unalike(lower(pg_get_functiondef('school_draft.assignment_class_read(uuid)'::regprocedure)),'%for update%','The class read path takes no update lock');
+select alike(lower(pg_get_functiondef('school_draft.assignment_class_lock(uuid)'::regprocedure)),'%for update%','The class write path retains its update lock');

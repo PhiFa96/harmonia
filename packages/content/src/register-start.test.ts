@@ -99,8 +99,7 @@ describe('Dritte Notationseinheit: Register und Hilfslinien', () => {
     },
   );
   it('ergänzt acht Karten, dreizehn Beispiele und einen fünfteiligen Artikel; frühere Versionen bleiben erhalten', () => {
-    expect(catalogue.contentVersion).toBe(32);
-    expect(curriculumPlan.contentVersion).toBe(32);
+    expect(curriculumPlan.contentVersion).toBe(catalogue.contentVersion);
     const cards = catalogue.knowledgeCards.filter((card) =>
       card.id.startsWith('notation.l1.register.'),
     );
