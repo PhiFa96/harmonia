@@ -45,7 +45,7 @@
     "db:test:learning": "node tools/test-learning-sync.mjs",
     "db:test:reports": "node tools/test-content-reports.mjs",
     "db:test:motivation": "node tools/test-motivation.mjs && node tools/test-reminder-job.mjs",
-    "check:tutor": "npx -y deno@2.9.6 check --config tools/deno.json tools/tutor-smoke.ts tools/tutor-live.ts supabase/functions/tutor/index.ts && npx -y deno@2.9.6 run --config tools/deno.json --allow-env=ANTHROPIC_CUSTOM_HEADERS tools/tutor-smoke.ts",
+    "check:tutor": "npx -y deno@2.9.6 check --config tools/deno.json tools/tutor-smoke.ts tools/tutor-live.ts supabase/functions/tutor/index.ts && npx -y deno@2.9.6 run --config tools/deno.json --allow-env=ANTHROPIC_CUSTOM_HEADERS,HARMONIA_LOCAL_PREVIEW,SUPABASE_URL tools/tutor-smoke.ts",
     "check:tutor:live": "npx -y deno@2.9.6 run --config tools/deno.json --allow-env=ANTHROPIC_API_KEY,HARMONIA_TUTOR_MODEL,HARMONIA_TUTOR_TARIFF,ANTHROPIC_CUSTOM_HEADERS --allow-net=api.anthropic.com tools/tutor-live.ts",
     "db:test:tutor": "node tools/test-tutor.mjs",
     "db:test:tutor:attempts": "node --test tools/tutor-attempt-rate.test.mjs",

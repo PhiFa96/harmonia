@@ -38,6 +38,10 @@ import {
 } from '../supabase/functions/_shared/tutor-provider.ts';
 import { runTutor } from '../supabase/functions/_shared/tutor-runtime.ts';
 import {
+  currentKnowledgeSnapshot,
+  retrieveKnowledge,
+} from '../supabase/functions/_shared/knowledge.ts';
+import {
   loadLearnerContext,
   summarizeLearner,
 } from '../supabase/functions/_shared/tutor-learner.ts';
@@ -48,6 +52,15 @@ import {
   fixtureUsage,
   localTutorFixtureEnabled,
 } from '../supabase/functions/_shared/tutor-local-fixture.ts';
+
+declare const Deno: {
+  env: {
+    get(key: string): string | undefined;
+    set(key: string, value: string): void;
+    delete(key: string): void;
+  };
+};
+
 let checks = 0;
 function check(value: boolean, label: string) {
   if (!value) throw new Error(label);
@@ -721,6 +734,87 @@ equal(outcome.usage.cacheWrite5mTokens, 600, 'Cache writes across rounds');
 equal(outcome.usage.costNanoUsd, 5_950_000, 'Every round charged once');
 check(outcome.result.text.includes('d4'), 'Tool result reaches continuation');
 equal((await run('fixture:refusal')).result.status, 'refused', 'Refusal logged');
+{
+  const preview = await currentKnowledgeSnapshot('preview');
+  const environment = { HARMONIA_LOCAL_PREVIEW: 'true', SUPABASE_URL: 'http://127.0.0.1:54321' };
+  const { env } = Deno;
+  const previous = Object.keys(environment).map((key) => [key, env.get(key)] as const);
+  const question = { ...request, message: 'Wie lange muss Reis kochen?' };
+  const noHits = {
+    rpc(name: string, args: Record<string, unknown>) {
+      equal(name, 'search_knowledge', 'Empty source lookup uses the search RPC');
+      equal(
+        args,
+        {
+          target_lane: 'preview',
+          expected_snapshot: preview.digest,
+          language: question.locale,
+          question: question.message,
+          skills: [],
+        },
+        'Empty source lookup uses the indexed snapshot',
+      );
+      return Promise.resolve({ data: { state: 'ready', hits: [] }, error: null });
+    },
+  } as unknown as Parameters<typeof retrieveKnowledge>[0];
+  const knowledge = await (async () => {
+    try {
+      for (const [key, value] of Object.entries(environment)) env.set(key, value);
+      return await retrieveKnowledge(noHits, question, null);
+    } finally {
+      for (const [key, value] of previous) {
+        if (value === undefined) env.delete(key);
+        else env.set(key, value);
+      }
+    }
+  })();
+  equal(
+    knowledge,
+    { lane: 'preview', snapshot: preview.digest, state: 'empty', chunks: [] },
+    'Ready RPC with no hits maps to an empty bundle',
+  );
+  const emptyEvents: TutorEvent[] = [];
+  const empty = await runTutor({
+    provider: new AnthropicTutorProvider('no-secret', (url, options) => {
+      if (typeof options?.body !== 'string') throw new Error('Expected the SDK JSON body');
+      const body = JSON.parse(options.body) as {
+        messages: { content: { type: string }[] }[];
+        system: { text?: string }[];
+      };
+      equal(
+        body.messages[0]?.content.map((block) => block.type),
+        ['text'],
+        'No documents reach the provider',
+      );
+      check(
+        body.system.some((block) => block.text?.includes('"documents":0')),
+        'Provider receives the zero document count',
+      );
+      return localTutorFetch(url, options);
+    }),
+    request: question,
+    policy,
+    context: { available: false },
+    history: [],
+    knowledge,
+    signal: new AbortController().signal,
+    emit: (event) => emptyEvents.push(event),
+  });
+  equal(empty.result.status, 'complete', 'Empty library response completes');
+  equal(empty.result.sourceState, 'no_source', 'Empty library has no source state');
+  equal(empty.result.citations, [], 'Empty library has no citations');
+  equal(
+    empty.result.errors,
+    ['no_library_source'],
+    'Only the expected no-source notice is emitted',
+  );
+  check(
+    emptyEvents.some(
+      (event) => event.type === 'knowledge' && event.state === 'empty' && event.count === 0,
+    ),
+    'Empty library emits a zero-count knowledge event',
+  );
+}
 const failure = await run('fixture:error');
 equal(failure.result.status, 'failed', 'Provider error sanitized');
 check(
