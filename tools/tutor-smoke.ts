@@ -70,8 +70,6 @@ const policy: TutorPolicy = {
   ...DEFAULT_TUTOR_POLICY,
   enabled: true,
   model: 'synthetic-test-model',
-  // Exercise transport through the full tool catalogue. The small-budget case is explicit below.
-  maxInputTokens: 64_000,
   tariff,
 };
 const request: TutorRequest = {

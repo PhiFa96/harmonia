@@ -33,14 +33,14 @@ insert into xp_ledger(user_id,client_id,content_version,amount,local_date,source
 select is((select count(*)::integer from friend_quest_awards),2,'Canonical XP atomically awards both badges');
 select is((friend_status('a3080000-0000-4000-8000-000000000001')->'quest'->>'completed')::boolean,true,'Quest is complete for both');
 select is((select count(*)::integer from xp_ledger where user_id='a3080000-0000-4000-8000-000000000002'),0,'Quest does not mint bonus XP');
-select is((friend_remove('a3080000-0000-4000-8000-000000000001','a3080000-0000-4000-8000-000000000002',true)->'friends')::text,'[]','Block hides former friend');
-select is((friend_remove('a3080000-0000-4000-8000-000000000001','a3080000-0000-4000-8000-000000000002',false)->'blocked')::text,'["a3080000-0000-4000-8000-000000000002"]','Plain removal does not lift an existing block');
-select is(friend_pair_active('a3080000-0000-4000-8000-000000000001','a3080000-0000-4000-8000-000000000002'),false,'Blocked pair cannot enter friends board');
-select is((select count(*)::integer from friend_quest_awards),2,'Earned badges survive pair removal');
 update friend_quests set completed_at=null where user_a in ('a3080000-0000-4000-8000-000000000001','a3080000-0000-4000-8000-000000000002');
 select is(friend_status('a3080000-0000-4000-8000-000000000001')->'quest'->>'completed','false','Reading the view does not settle pending credit');
 select lives_ok($$select friend_quest_settle('a3080000-0000-4000-8000-000000000001')$$,'Explicit settlement succeeds');
 select is(friend_status('a3080000-0000-4000-8000-000000000001')->'quest'->>'completed','true','Explicit settlement restores the completed view');
+select is((friend_remove('a3080000-0000-4000-8000-000000000001','a3080000-0000-4000-8000-000000000002',true)->'friends')::text,'[]','Block hides former friend');
+select is((friend_remove('a3080000-0000-4000-8000-000000000001','a3080000-0000-4000-8000-000000000002',false)->'blocked')::text,'["a3080000-0000-4000-8000-000000000002"]','Plain removal does not lift an existing block');
+select is(friend_pair_active('a3080000-0000-4000-8000-000000000001','a3080000-0000-4000-8000-000000000002'),false,'Blocked pair cannot enter friends board');
+select is((select count(*)::integer from friend_quest_awards),2,'Earned badges survive pair removal');
 
 insert into invite_token select 'blocked',(friend_invite_create('a3080000-0000-4000-8000-000000000002',gen_random_uuid())->'invite'->>'token')::uuid;
 select is((select count(*)::integer from invite_token where k='blocked'),1,'Blocked peer can create their own code');

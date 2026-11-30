@@ -144,6 +144,21 @@ describe('Glossar als i18next-Namensraum', () => {
     expect(de['notes']).toMatchObject({ quarter: 'Viertelnote', quarter_other: 'Viertelnoten' });
   });
 
+  it('liefert für den Tutor-Prompt nur Grundformen ohne abgeleitete Schlüssel', () => {
+    // Abgeleitete Kasus-/Satzanfangsformen würden den Prompt über maxInputTokens heben (CI #168).
+    for (const locale of ['de', 'en-US', 'en-GB'] as const) {
+      const base = glossaryResource(locale, { derived: false });
+      const keys = [
+        ...Object.keys(base),
+        ...Object.keys(base['notes'] as object),
+        ...Object.keys(base['rests'] as object),
+      ];
+      expect(keys.some((k) => /_(?:cap|acc|dat|gen)$/.test(k))).toBe(false);
+      expect(glossaryResource(locale)['measure_one_cap']).toBeDefined();
+    }
+    expect(glossaryResource('de', { derived: false })['noteName_one']).toBe('Tonname');
+  });
+
   it('en-GB enthält nur die britischen Abweichungen', () => {
     const { notes, rests, ...terms } = glossaryResource('en-GB');
     const ids = new Set(

@@ -2,22 +2,25 @@ import { glossaryResource } from '../../../packages/i18n/src/glossary.ts';
 import type { TutorRequest } from '../../../packages/content/src/index.ts';
 import { TUTOR_PROMPT_VERSION, TUTOR_TOOL_VERSION } from '../../../packages/content/src/index.ts';
 
+// Base forms only: derived glossary keys (ADR 0085) would push the prompt over maxInputTokens.
+const BASE = { derived: false } as const;
+
 export function tutorSystemPrompt(request: TutorRequest) {
   const glossary =
     request.locale === 'en-GB'
       ? {
-          ...glossaryResource('en-US'),
-          ...glossaryResource('en-GB'),
+          ...glossaryResource('en-US', BASE),
+          ...glossaryResource('en-GB', BASE),
           notes: {
-            ...(glossaryResource('en-US')['notes'] as Record<string, string>),
-            ...(glossaryResource('en-GB')['notes'] as Record<string, string>),
+            ...(glossaryResource('en-US', BASE)['notes'] as Record<string, string>),
+            ...(glossaryResource('en-GB', BASE)['notes'] as Record<string, string>),
           },
           rests: {
-            ...(glossaryResource('en-US')['rests'] as Record<string, string>),
-            ...(glossaryResource('en-GB')['rests'] as Record<string, string>),
+            ...(glossaryResource('en-US', BASE)['rests'] as Record<string, string>),
+            ...(glossaryResource('en-GB', BASE)['rests'] as Record<string, string>),
           },
         }
-      : glossaryResource(request.locale);
+      : glossaryResource(request.locale, BASE);
   return [
     {
       type: 'text' as const,
