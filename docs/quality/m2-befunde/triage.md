@@ -1467,3 +1467,67 @@ mit lokalem Chromium. Der Supabase- und Docker-CI-Nachweis folgt im
 Integrationsablauf.
 
 **Abschluss Ziel B (Claude Code, 30.11.2026):** Alle fünf Pflichtjobs sind in Lauf 317 am Head `22fd233` erfolgreich. Damit liegt der Datenbank- und Docker-Nachweis für Ziel B vor. Stand: 44 von 46 Ziel-B-Technikaufgaben geschlossen. P4-02.18 ist bis zu zusätzlichem Satzmaterial in M5 zurückgestellt. P3-29.01 bleibt offen als Folgepaket „Relevanzgrenze der Wissenssuche“.
+
+### CI-Instabilität Tutor-Paralleltest
+
+`codex/tutor-parallel-stability` basiert auf `0fb9c3f`. Die dokumentierten
+Vorschauwellen hatten in der Reihenfolge HTTP 200/429/500/503 die Verteilungen
+17/19/11/13, 27/30/0/3 und 30/5/25/0. Für den dritten Versuch zeigt das Log
+`Weitere parallele Prüfungen werden gedrosselt [["200:",30],["429:rate",5],["500:Internal Server Error",25]]`.
+Der damalige Test las `error` oder `code` aus dem decodierten Antwortkörper.
+Damit ist für diese 25 Antworten ein generischer JSON-Fehler belegt. Der
+separate PostgreSQL-Paralleltest sowie der HTTP-Test im veröffentlichten Modus
+bestanden im selben Lauf. Die Runtime-Logs für die Vorschauwelle fehlen.
+Weder der Katalogimport noch eine andere Ursache der HTTP-Fehler ist belegt.
+[CI-Lauf 46482933317, Supabase-Job](https://github.com/PhiFa96/harmonia/actions/runs/46482933317/job/142094565519).
+
+Der erfolgreiche Lauf 317 prüfte denselben Code. Der Diff von `22fd233`
+zu `0fb9c3f` betrifft ausschließlich diese Triage.
+[CI-Lauf 46478304950, Supabase-Job](https://github.com/PhiFa96/harmonia/actions/runs/46478304950/job/142058390191).
+
+Bei Fehlern wertet CI die letzten 400 Zeilen der beiden Serverprotokolle und
+jedes Edge-Runtime-Containers aus. Der Schritt meldet feste Ereignisklassen
+mit relativen Zeilennummern, Containerstatus und CLI-Version. `waveStatuses`
+meldet Statusverteilung, Laufzeiten, den nach der Welle per SQL gelesenen
+Budgetzähler und je unerwarteter Antwort die erkannte Fehlerklasse aus den
+ersten 200 Zeichen und normalisierte Header. Bei einem nicht lesbaren Zähler
+steht `null`. Für die Ausgabe gelten feste Wertelisten, damit weder freie
+Antworttexte noch Secrets aus den Protokollen ins CI-Log gelangen.
+Die 60 parallelen Anfragen und alle Assertions bleiben unverändert.
+
+`node tools/test-tutor-waves.mjs` wiederholt den vorhandenen lokalen
+Integrationstest mit dem Vorschau-Server bis zu 20-mal. Mit `--published`
+und dem entsprechend gestarteten Server erfasst es dieselben Messwerte
+im veröffentlichten Modus. Jeder Lauf meldet Statusverteilung, Median,
+Maximum und Budgetstand. Ein Durchlauf, der vor der Welle abbricht,
+beendet die Messreihe mit Fehlerstatus.
+
+Lokal lief Supabase CLI 2.122.0. Beim Standard-Start meldete ECR einen
+Registry-Fehler. Die CLI erreichte GHCR, konnte den Stack bei erschöpftem
+Docker-Speicher (`ENOSPC`) aber nicht aufbauen. `db:serve:learning` und
+`db:test:tutor` brachen wegen des fehlenden Stacks ab. In beiden Modi endete
+auch das Messskript vor der ersten Welle. Es gibt daher lokal keine
+HTTP-Verteilung, Laufzeit-Gegenprobe, Messung unter CPU-Last oder
+Zählerstände zu den 500/503-Antworten. `pnpm db:test:tutor:attempts` scheiterte
+beim Start seiner Docker-Fixture. Dieselben vier Testfälle mit derselben
+Migration bestanden auf einem separaten lokalen PostgreSQL 17.12 mit
+nativem Startadapter (4/4). In derselben Umgebung lieferte die neue
+Diagnoseabfrage nach der SQL-Welle den Wert 30. Eine leere Zeile und eine
+Verbindungsadresse mit Host-Override liefern `null`. Die Trennung belegt
+das SQL-Limit im direkten Test und lässt die HTTP-Ursache offen.
+
+Mit dem bisherigen Beleg bleiben Katalogladepfad, Runtime-Policy und
+Budgetverbrauch unverändert. Ob Infrastrukturabbrüche Einträge in
+`tutor_attempt_limits` verbrauchen, bleibt im Kontext von M1-R5 offen.
+Für diesen Branch steht der GitHub-CI-Nachweis aus. Die nächste fehlerhafte
+Welle kann mit den neuen Protokolldaten und dem Zähler ausgewertet werden.
+Die 33 SHA-256-Werte in `quellen.json` stimmen.
+
+`NODE_OPTIONS=--max-old-space-size=8192 pnpm lint`, `pnpm typecheck`,
+`pnpm check:deno` und `pnpm format:check` bestanden. Der Deno-Nachlauf nutzte
+temporäre Caches, nachdem der erste Lauf durch `ENOSPC` abgebrochen war.
+Beide Diagnosetests bestanden. Der CI-Shell-Schritt gab mit simulierten
+Runtime-Protokollen nur die erwarteten Felder aus.
+Der vollständige Lauf `CI=true VITEST_MAX_WORKERS=1 NODE_OPTIONS=--max-old-space-size=4096 pnpm test`
+bestand mit 3.995 Pakettests in 159 Dateien, 830 App-Tests in 108 Suiten
+und 381 Werkzeugtests (342 und 39 in den beiden Gruppen).
