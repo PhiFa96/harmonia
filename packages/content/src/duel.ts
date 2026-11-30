@@ -61,6 +61,21 @@ export const duelViewSchema = z.discriminatedUnion('phase', [
 ]);
 export type DuelView = z.infer<typeof duelViewSchema>;
 
+/**
+ * PostgreSQL `extract(epoch …)*1000` keeps microseconds as a fraction; the public view
+ * promises whole milliseconds. Normalise before the strict parse (CI #168, test-duels).
+ */
+export function duelViewFromStatus(raw: unknown): DuelView {
+  if (raw && typeof raw === 'object' && 'phase' in raw) {
+    const value = raw as Record<string, unknown>;
+    if (value['phase'] === 'invite' && typeof value['expiresAt'] === 'number')
+      return duelViewSchema.parse({ ...value, expiresAt: Math.floor(value['expiresAt']) });
+    if (value['phase'] === 'queue' && typeof value['joinedAt'] === 'number')
+      return duelViewSchema.parse({ ...value, joinedAt: Math.floor(value['joinedAt']) });
+  }
+  return duelViewSchema.parse(raw);
+}
+
 export interface DuelRatingPlayer extends Glicko2Rating {
   readonly userId: string;
   readonly score: number;

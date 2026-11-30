@@ -1,5 +1,8 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.117.3';
-import { friendsRequestSchema, friendsViewSchema } from '../../../packages/content/src/index.ts';
+import {
+  friendsRequestSchema,
+  friendsViewFromStatus,
+} from '../../../packages/content/src/index.ts';
 import { socialRequestLimit } from '../_shared/social-request-limit.ts';
 import { billingBody } from '../_shared/billing.ts';
 
@@ -82,9 +85,9 @@ Deno.serve(async (request) => {
       if (settled.error) return json(503, { error: 'storage' });
       const refreshed = await client.rpc('friend_status', { actor });
       if (refreshed.error) return json(503, { error: 'storage' });
-      return json(200, friendsViewSchema.parse(refreshed.data));
+      return json(200, friendsViewFromStatus(refreshed.data));
     }
-    return json(200, friendsViewSchema.parse(result.data));
+    return json(200, friendsViewFromStatus(result.data));
   } catch {
     return json(503, { error: 'unavailable' });
   }

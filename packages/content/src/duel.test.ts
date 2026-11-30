@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { duelRequestSchema, duelViewSchema, rateDuelPair } from './duel.ts';
+import { duelRequestSchema, duelViewFromStatus, duelViewSchema, rateDuelPair } from './duel.ts';
 
 const players = [
   { userId: 'a', rating: 1500, deviation: 350, volatility: 0.06, matches: 0, score: 80 },
@@ -35,5 +35,24 @@ describe('duel result', () => {
     expect(
       duelViewSchema.safeParse({ phase: 'queue', joinedAt: 1000, userId: 'other' }).success,
     ).toBe(false);
+  });
+});
+
+describe('duel status from PostgreSQL', () => {
+  it('rounds fractional epoch milliseconds from extract(epoch …)*1000 (CI #168)', () => {
+    const token = 'a3080000-0000-4000-8000-000000000001';
+    expect(() =>
+      duelViewSchema.parse({ phase: 'invite', token, expiresAt: 1764504000123.456 }),
+    ).toThrow();
+    expect(duelViewFromStatus({ phase: 'invite', token, expiresAt: 1764504000123.456 })).toEqual({
+      phase: 'invite',
+      token,
+      expiresAt: 1764504000123,
+    });
+    expect(duelViewFromStatus({ phase: 'queue', joinedAt: 1764504000999.9 })).toEqual({
+      phase: 'queue',
+      joinedAt: 1764504000999,
+    });
+    expect(() => duelViewFromStatus({ phase: 'queue', joinedAt: 1, userId: 'x' })).toThrow();
   });
 });
