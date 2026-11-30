@@ -291,7 +291,7 @@ try {
     assert.ok(Number.isSafeInteger(clock.data.serverTime));
     // Rows are paged (max. 200); the account already holds earlier events, so read all pages.
     const clockRows = [...clock.data.rows];
-    for (let page = clock.data; page.more; ) {
+    for (let page = clock.data; page.more;) {
       page = (await sync(a.token, [], page.cursor)).data;
       clockRows.push(...page.rows);
     }
