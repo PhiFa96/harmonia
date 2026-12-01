@@ -1468,6 +1468,87 @@ Integrationsablauf.
 
 **Abschluss Ziel B (Claude Code, 30.11.2026):** Alle fünf Pflichtjobs sind in Lauf 317 am Head `22fd233` erfolgreich. Damit liegt der Datenbank- und Docker-Nachweis für Ziel B vor. Stand: 44 von 46 Ziel-B-Technikaufgaben geschlossen. P4-02.18 ist bis zu zusätzlichem Satzmaterial in M5 zurückgestellt. P3-29.01 bleibt offen als Folgepaket „Relevanzgrenze der Wissenssuche“.
 
+### CI-Instabilität Tutor-Paralleltest
+
+`codex/tutor-parallel-stability` basiert auf `0fb9c3f`. Die dokumentierten
+Vorschauwellen hatten in der Reihenfolge HTTP 200/429/500/503 die Verteilungen
+17/19/11/13, 27/30/0/3 und 30/5/25/0. Für den dritten Versuch zeigt das Log
+`Weitere parallele Prüfungen werden gedrosselt [["200:",30],["429:rate",5],["500:Internal Server Error",25]]`.
+Der damalige Test las `error` oder `code` aus dem decodierten Antwortkörper.
+Damit ist für diese 25 Antworten ein generischer JSON-Fehler belegt. Der
+separate PostgreSQL-Paralleltest sowie der HTTP-Test im veröffentlichten Modus
+bestanden im selben Lauf. Die Runtime-Logs für die Vorschauwelle fehlen.
+Weder der Katalogimport noch eine andere Ursache der HTTP-Fehler ist belegt.
+[CI-Lauf 46482933317, Supabase-Job](https://github.com/PhiFa96/harmonia/actions/runs/46482933317/job/142094565519).
+
+Der erfolgreiche Lauf 317 prüfte denselben Code. Der Diff von `22fd233`
+zu `0fb9c3f` betrifft ausschließlich diese Triage.
+[CI-Lauf 46478304950, Supabase-Job](https://github.com/PhiFa96/harmonia/actions/runs/46478304950/job/142058390191).
+
+Bei Fehlern wertet CI die letzten 400 Zeilen der beiden Serverprotokolle und
+jedes Edge-Runtime-Containers aus. Der Schritt meldet feste Ereignisklassen
+mit relativen Zeilennummern, Containerstatus und CLI-Version. `waveStatuses`
+meldet Statusverteilung, Laufzeiten, den nach der Welle per SQL gelesenen
+Budgetzähler und je unerwarteter Antwort die erkannte Fehlerklasse aus den
+ersten 200 Zeichen und normalisierte Header. Bei einem nicht lesbaren Zähler
+steht `null`. Für die Ausgabe gelten feste Wertelisten, damit weder freie
+Antworttexte noch Secrets aus den Protokollen ins CI-Log gelangen.
+Die 60 parallelen Anfragen und alle Assertions bleiben unverändert.
+
+`node tools/test-tutor-waves.mjs` wiederholt den vorhandenen lokalen
+Integrationstest mit dem Vorschau-Server bis zu 20-mal. Mit `--published`
+und dem entsprechend gestarteten Server erfasst es dieselben Messwerte
+im veröffentlichten Modus. Jeder Lauf meldet Statusverteilung, Median,
+Maximum und Budgetstand. Ein Durchlauf, der vor der Welle abbricht,
+beendet die Messreihe mit Fehlerstatus.
+
+Lokal lief Supabase CLI 2.122.0. Beim Standard-Start meldete ECR einen
+Registry-Fehler. Die CLI erreichte GHCR, konnte den Stack bei erschöpftem
+Docker-Speicher (`ENOSPC`) aber nicht aufbauen. `db:serve:learning` und
+`db:test:tutor` brachen wegen des fehlenden Stacks ab. In beiden Modi endete
+auch das Messskript vor der ersten Welle. Es gibt daher lokal keine
+HTTP-Verteilung, Laufzeit-Gegenprobe, Messung unter CPU-Last oder
+Zählerstände zu den 500/503-Antworten. `pnpm db:test:tutor:attempts` scheiterte
+beim Start seiner Docker-Fixture. Dieselben vier Testfälle mit derselben
+Migration bestanden auf einem separaten lokalen PostgreSQL 17.12 mit
+nativem Startadapter (4/4). In derselben Umgebung lieferte die neue
+Diagnoseabfrage nach der SQL-Welle den Wert 30. Eine leere Zeile und eine
+Verbindungsadresse mit Host-Override liefern `null`. Die Trennung belegt
+das SQL-Limit im direkten Test und lässt die HTTP-Ursache offen.
+
+Mit dem bisherigen Beleg bleiben Katalogladepfad, Runtime-Policy und
+Budgetverbrauch unverändert. Ob Infrastrukturabbrüche Einträge in
+`tutor_attempt_limits` verbrauchen, bleibt im Kontext von M1-R5 offen.
+Für diesen Branch steht der GitHub-CI-Nachweis aus. Die nächste fehlerhafte
+Welle kann mit den neuen Protokolldaten und dem Zähler ausgewertet werden.
+Die 33 SHA-256-Werte in `quellen.json` stimmen.
+
+**Nachtrag Claude Code (30.11.2026).** `supabase/config.toml` setzte unter
+`[edge_runtime]` keine `policy`. Laut der Supabase-CLI-Konfigurationsreferenz
+ist der Standard `oneshot` („Recommended for development with hot reload
+support“), `per_worker` ist „Recommended for load testing scenarios“.
+Bei `oneshot` startet die lokale Runtime für jede der 60 parallelen Anfragen
+einen eigenen Worker, der jeweils Function und Katalog neu lädt. Das ist die
+naheliegende Ursache der Antworten `500: Internal Server Error` ohne eigenen
+Fehlercode, aber noch nicht durch Runtime-Logs belegt. Ein Memo um den
+dynamischen Katalogimport würde daran nichts ändern: Deno lädt ein
+importiertes Modul innerhalb eines Workers ohnehin nur einmal.
+Deshalb wurde die lokale Policy auf `per_worker` gesetzt. Das entspricht der
+Wiederverwendung von Workern in gehosteten Functions. Function-Code, Tests,
+Assertions, Budget und Verträge sind unverändert. Nach Änderungen am
+Function-Code muss `db:serve:learning` neu gestartet werden. Nachweis über die
+GitHub-CI von #169; die Diagnose aus diesem Branch bleibt für den Fall
+weiterer Fehler aktiv. M1-R5 (Budgetverbrauch bei Abbrüchen) bleibt offen.
+
+`NODE_OPTIONS=--max-old-space-size=8192 pnpm lint`, `pnpm typecheck`,
+`pnpm check:deno` und `pnpm format:check` bestanden. Der Deno-Nachlauf nutzte
+temporäre Caches, nachdem der erste Lauf durch `ENOSPC` abgebrochen war.
+Beide Diagnosetests bestanden. Der CI-Shell-Schritt gab mit simulierten
+Runtime-Protokollen nur die erwarteten Felder aus.
+Der vollständige Lauf `CI=true VITEST_MAX_WORKERS=1 NODE_OPTIONS=--max-old-space-size=4096 pnpm test`
+bestand mit 3.995 Pakettests in 159 Dateien, 830 App-Tests in 108 Suiten
+und 381 Werkzeugtests (342 und 39 in den beiden Gruppen).
+
 ## Relevanzgrenze (30.11.2026)
 
 Arbeitsbranch `codex/knowledge-relevance` auf
@@ -1514,3 +1595,23 @@ Leerfall ab.
 
 Der PR-Review prüft die fachliche Zuordnung der unabhängigen Fragen nach
 ADR 0005, deren Trennung vom Abstimmungssatz und die Messmethodik.
+
+**Review Claude Code (01.12.2026).** Der Branch wurde mit `main@604429e`
+zusammengeführt, also einschließlich #169. Der einzige Konflikt lag in dieser
+Triage. Beide Abschnitte bleiben in zeitlicher Reihenfolge erhalten. Ich habe
+die 20 Positivfragen des unabhängigen Satzes in DE, US und UK fachlich gegen
+ihre Zielartikel geprüft. Die Zuordnungen stimmen, zum Beispiel Terz F–A,
+Quarte D–G, dorisch auf D, Rondo, Reprise und Durchführung sowie
+Phasenverschiebung. Eine deutsche Kontrapunktfrage wurde präzisiert: In
+Note-gegen-Note-Sätzen gilt die Konsonanzregel für jeden Zusammenklang und
+nicht nur auf der betonten Zählzeit. Prüfsatzfragen wurden weiterhin nicht an
+die Suche geschickt. Die 20 Negativfragen enthalten bewusst auch Fragen mit
+Musikbezug wie „Konzertkarten“ und „Kopfhörer“ sowie Wortüberschneidungen
+wie „Spielzeit“ und „play time“. Die Messmethodik trennt Abstimmung und
+Prüfung sauber, weil `--holdout` eine gespeicherte qualifizierte Regel
+verlangt. Die Folgerung, dass kein Kandidat qualifiziert ist, ergibt sich aus
+den disjunkten Score-Intervallen. Die Messung habe ich nicht wiederholt.
+Lokal bestanden `pnpm format:check`, `pnpm typecheck`,
+`NODE_OPTIONS=--max-old-space-size=8192 pnpm lint`, `pnpm check:tutor`
+(1.398), `pnpm check:knowledge` (1.166) und `tutor.test.tsx` (18/18). Die
+Datenbankjobs werden in der GitHub-CI des PR nachgewiesen.

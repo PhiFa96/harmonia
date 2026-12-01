@@ -67,6 +67,10 @@ enabled = false
 
 [edge_runtime]
 enabled = true
+# Default "oneshot" boots a fresh worker per request. Integration tests send
+# 60 parallel tutor requests; "per_worker" reuses workers as hosted Functions
+# do. Restart `db:serve:learning` after changing Function code.
+policy = "per_worker"
 
 [functions.learning-sync]
 verify_jwt = false

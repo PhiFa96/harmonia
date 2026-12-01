@@ -139,7 +139,7 @@ const holdoutPositive = [
   ],
   [
     'counterpoint.l5.species.article',
-    'Warum darf ich in einer Übung mit zwei gleichzeitig klingenden Stimmen nicht jeden Abstand auf der betonten Zählzeit stehen lassen?',
+    'Warum darf ich in einer Übung Note gegen Note nicht jeden beliebigen Abstand zwischen den beiden Stimmen stehen lassen?',
     'Why can’t I leave just any interval between the two lines in a note-against-note exercise?',
     'When I write one note against each note of a given line, how do I know which vertical distances the exercise permits?',
   ],
