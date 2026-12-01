@@ -250,7 +250,7 @@ jobs:
         run: deno run --config supabase/functions/deno.json --allow-env=EXPO_ACCESS_TOKEN tools/push-smoke.ts
 
       - name: Tutor-Werkzeuge, SDK-Streaming und Testtarif ohne echte KI-Kosten prüfen
-        run: deno run --config tools/deno.json --allow-env=ANTHROPIC_CUSTOM_HEADERS tools/tutor-smoke.ts
+        run: deno run --config tools/deno.json --allow-env=ANTHROPIC_CUSTOM_HEADERS,HARMONIA_LOCAL_PREVIEW,SUPABASE_URL tools/tutor-smoke.ts
 
       - name: Wissensabschnitte, native Zitate und versionierte Quellen prüfen
         run: |

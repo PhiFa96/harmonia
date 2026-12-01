@@ -124,6 +124,69 @@ it('zeigt serverseitiges Kontingent und sperrt neue Anfragen bei aufgebrauchtem 
   expect(screen.getByText(/Dein Tageskontingent ist aufgebraucht/)).toBeTruthy();
   expect(stream).not.toHaveBeenCalled();
 });
+it('zeigt eine abgeschlossene Antwort ohne Quellen mit dem vorhandenen Hinweis', async () => {
+  signIn();
+  const question = 'Wie lange muss Reis kochen?';
+  const text = 'Der Reis ist nach etwa 15 Minuten gar.';
+  const defaultJson = json.getMockImplementation() as
+    ((path: string) => Promise<unknown>) | undefined;
+  json.mockImplementation((path: string) => {
+    if (!path.includes('&after=')) return defaultJson?.(path);
+    return Promise.resolve({
+      conversation: {
+        id: useTutor.getState().conversationId,
+        context: scope,
+        created_at: date,
+        updated_at: date,
+      },
+      messages: [
+        { id: 1, role: 'user', content: { text: question }, created_at: date },
+        {
+          id: 2,
+          role: 'assistant',
+          content: {
+            text,
+            examples: [],
+            errors: ['no_library_source'],
+            citations: [],
+            sourceState: 'no_source',
+            status: 'complete',
+          },
+          created_at: date,
+        },
+      ],
+      next: null,
+      older: null,
+    });
+  });
+  stream.mockImplementation(
+    (_request: TutorRequest, _signal: AbortSignal, emit: (event: TutorStreamEvent) => void) => {
+      emit({
+        type: 'knowledge',
+        state: 'empty',
+        count: 0,
+        snapshot: 'a'.repeat(64),
+        preview: true,
+      });
+      emit({ type: 'text', text });
+      emit({ type: 'notice', code: 'no_library_source' });
+      emit({ type: 'done', status: 'complete', replay: false });
+      return Promise.resolve();
+    },
+  );
+  view();
+  await waitFor(() => {
+    expect(screen.getByText('Heute noch 30 von 30 Fragen')).toBeTruthy();
+  });
+  fireEvent.changeText(screen.getByTestId('tutor-question'), question);
+  fireEvent.press(screen.getByText('Frage senden'));
+  await waitFor(() => {
+    expect(useTutor.getState().messages).toHaveLength(2);
+    expect(screen.getByText(i18n.t('tutor.noSource'))).toBeTruthy();
+  });
+  expect(screen.getByText(text)).toBeTruthy();
+  expect(screen.queryByText(i18n.t('tutor.sources'))).toBeNull();
+});
 it('zeigt Teiltext während des Streams und ruft nach Abbruch dieselbe Anfrage erneut ab', async () => {
   signIn();
   let release: (() => void) | undefined;
