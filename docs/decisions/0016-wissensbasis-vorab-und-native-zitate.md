@@ -81,3 +81,15 @@ und Fähigkeiten können weiterhin fachlichen Kontext liefern. Der
 bestehende Vertrag unterscheidet den bereitstehenden Suchindex
 (`ready`) vom leeren Dokumentpaket (`empty`). Der Tutor verarbeitet
 diesen Fall mit null Dokumenten, ohne Zitate und mit `no_library_source`.
+
+## Nachtrag Prüfsatz (30.11.2026)
+
+Die beste Grenze auf dem Abstimmungssatz (285/285 Positivfälle, 54/60
+leere Negativfälle) wurde danach einmal am unabhängigen Prüfsatz gemessen.
+Sie erreichte 19/60 Positivfälle statt mindestens 57/60 und wurde nicht
+übernommen. Die bestehende Suche fand dort nur 28/60 Zielartikel. Der
+Prüfsatz ist damit verbraucht. Der oben vorgeschlagene Dokumentfilter
+auf Abschnittsebene löst dieses Trefferproblem allein nicht. Offen ist
+ein bedeutungsbasierter Such- oder Zulassungsweg mit neuem Prüfsatz, ohne
+Festlegung auf ein Verfahren. Die produktive Zulassung bleibt unverändert.
+[Prüfsatzmessung](../plan/wissensbasis-v2.md#relevanzgrenze-30112026).
