@@ -22,7 +22,7 @@
   "devDependencies": {
     "@harmonia/config": "workspace:*",
     "@harmonia/theory": "workspace:*",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "fast-check": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
