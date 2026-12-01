@@ -206,7 +206,7 @@ export const exerciseSpecSchema = z
             (params) =>
               params.notation !== 'function' ||
               !ambiguousFunctionDegrees(params.degrees ?? [1, 2, 4, 5, 6]),
-            { message: 'Funktionskürzel der gewählten Stufen sind nicht eindeutig' },
+            { error: 'Funktionskürzel der gewählten Stufen sind nicht eindeutig' },
           ),
       })
       .strict(),

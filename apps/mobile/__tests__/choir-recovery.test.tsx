@@ -20,6 +20,7 @@ import { useSettings } from '@/state/settings';
 import type { OnPcmFrame } from '@/microphone/types';
 
 let mockEngine: AudioEngine;
+let context: FakeContext;
 const mockClose = jest.fn(() => Promise.resolve());
 const mockCreateAudio = jest.fn();
 jest.mock('@/audio/choir', () => ({
@@ -69,7 +70,8 @@ function Fixture() {
 }
 beforeEach(() => {
   Object.defineProperty(AppState, 'currentState', { value: 'active', configurable: true });
-  mockEngine = createAudioEngine(new FakeContext(), { timers: new FakeTimers() });
+  context = new FakeContext();
+  mockEngine = createAudioEngine(context, { timers: new FakeTimers() });
   mockCreateAudio.mockReset();
   mockClose.mockClear();
   checked.mockReset();
@@ -107,7 +109,6 @@ for (const locale of ['de', 'en-US', 'en-GB'] as const) {
       i18n.t('exercise.choirCountIn', { beat: 1 }),
     );
     act(() => {
-      const context = mockEngine.context as FakeContext;
       context.currentTime = 0.05 + (4 * 60) / item.bpm + 0.2;
       frame?.(new Float32Array(2048), 48000, (context.currentTime + 0.3) * 1000, 'buffered');
     });
