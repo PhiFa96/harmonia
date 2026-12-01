@@ -122,7 +122,7 @@ Code-Review des gemeinsamen Kandidaten durch Claude Code; Einzelheiten in [integ
 | M1-R3 | `school_draft.resolve_identity` mit unqualifizierten Parameternamen | Triage 30.11.2026 · 1 behoben. [Einzelfunde](../quality/m2-befunde/triage.md#m1-r3). Bisheriger Beleg: Offen, bestätigt (Robustheit). Bei Produktüberführung P4.13 qualifizieren; Ziel B. |
 | M1-R4 | Doppelte Identitätsauflösung je schreibender Schulanfrage | Triage 30.11.2026 · 1 behoben. [Einzelfunde](../quality/m2-befunde/triage.md#m1-r4). Bisheriger Beleg: Offen, bestätigt (Effizienz). Bei Produktüberführung bündeln, Widerrufsgarantie erhalten; Ziel B. |
 | M1-R5 | Tutor-Prüfbudget wird auch für inhaltlich ungültige Anfragen verbraucht | Triage 27.11.2026 · 1 offen-fachfrage. [Einzelfunde](../quality/m2-befunde/triage.md#m1-r5). Bisheriger Beleg: Offen, Produktentscheidung; Ziel A. |
-| M1-R6 | Abhängigkeiten #166 (aktuelles Sammelupdate für 22 Abhängigkeiten, Nachfolger von #164), #153 (Metro 58 bei Expo SDK 57), #154 (Supabase-CLI 3, DB-Job rot), #155 (Audio API 1.0, Lint rot) | Triage 27.11.2026 · 1 zurückgestellt. [Einzelfunde](../quality/m2-befunde/triage.md#m1-r6). Bisheriger Beleg: Zurückgestellt auf Nutzerentscheidung vom 16.11.2026; eigenes Abhängigkeitspaket T7 im [Fertigstellungsplan](fertigstellung.md). |
+| M1-R6 | Abhängigkeiten #171 (24 Minor-/Patch-Updates, ersetzt #166), #153 (Metro 58 / Expo SDK 58), #154 (Supabase-CLI 3), #155 (Audio API 1.0) | 01.12.2026 · T7a technisch umgesetzt, PR ausstehend. [Versionen und lokale Nachweise](../quality/m2-befunde/triage.md#t7a--sammelupdate-minorpatch-01122026). T7b–T7d bleiben im [Fertigstellungsplan](fertigstellung.md) offen. |
 
 ## Nächste ausführbare Pakete
 
