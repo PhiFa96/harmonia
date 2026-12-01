@@ -185,7 +185,13 @@ Die Rohdaten (`tuning.json`, `holdout.json`) liegen wie vorgesehen nur
 lokal unter `artifacts/quality/knowledge-relevance/` und werden nicht
 eingecheckt.
 
-Als Folgeversuch einen Dokumentfilter vor `knowledgeDocuments` messen.
-Er sollte den fachlichen Bezug der Frage zum konkreten Abschnitt getrennt
-vom Suchrang prüfen und bestätigten Aufgabenkontext weiter berücksichtigen.
-Der vorhandene Hinweis ohne Quellen ist im Tutor und in der App geprüft.
+**Nächster Schritt.** Ein Dokumentfilter vor `knowledgeDocuments`, wie
+er vor der Prüfsatzmessung vorgeschlagen wurde, reicht allein nicht aus.
+Er kann nur vorhandene Treffer aussortieren und die geringe Trefferquote
+frei formulierter Fragen (28/60) nicht erhöhen. Offen ist deshalb ein
+bedeutungsbasierter Such- oder Zulassungsweg, gemessen an einem neuen,
+unabhängig formulierten Prüfsatz. Verfahren und gegebenenfalls benötigte
+Anbieter sind noch nicht entschieden (Architekturfrage, ohne Zusage).
+Ein Dokumentfilter kann dabei als zusätzliche Stufe gegen fachfremde
+Treffer weiter sinnvoll sein. Der vorhandene Hinweis ohne Quellen ist im
+Tutor und in der App geprüft.
