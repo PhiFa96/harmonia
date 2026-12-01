@@ -1612,3 +1612,116 @@ ADR 0005, deren Trennung vom Abstimmungssatz und die Messmethodik.
 - Die zwei neuen Regressionstests für eine leere Quellenliste
   (`tools/tutor-smoke.ts`, `apps/mobile/__tests__/tutor.test.tsx`) bleiben
   erhalten. Die 33 SHA-256-Werte in `quellen.json` sind unverändert.
+
+## T7a – Sammelupdate Minor/Patch (01.12.2026)
+
+Ziel A, M1-R6. Branch `codex/t7a-minor-patch` auf `origin/main@1522093`.
+Die lokalen Codeprüfungen liefen auf der ursprünglichen Basis `808d86a`.
+Der Doku-Merge #173 kam während der Prüfung hinzu und ändert ausschließlich
+drei Markdown-Dateien. T7a übernimmt die 24 Zielversionen aus #171 und ersetzt damit auch
+das ältere #166. T7b–T7d bleiben offen. Inhaltsversion 33, alle Inhalte
+`entwurf`, öffentlich null Lektionen. [Dependabot #171](https://github.com/PhiFa96/harmonia/pull/171).
+
+| Paket | Vorher | Jetzt |
+| --- | --- | --- |
+| `@anthropic-ai/sdk` | 1.3.0 | 1.14.0 |
+| `@axe-core/playwright` | 4.14.0 | 4.14.1 |
+| `@playwright/test` | 1.64.1 | 1.65.1 |
+| `ts-fsrs` | 6.0.0 | 6.0.1 |
+| `@revenuecat/purchases-js` | 1.73.2 | 1.79.0 |
+| `@supabase/supabase-js` | 2.118.0 | 2.119.2 |
+| `@tanstack/react-query` | 5.105.0 | 5.108.4 |
+| `expo-asset` | 57.0.20 | 57.0.22 |
+| `expo-constants` | 57.0.22 | 57.0.25 |
+| `expo-dev-client` | 57.0.20 | 57.0.22 |
+| `expo-linking` | 57.0.13 | 57.0.14 |
+| `expo-notifications` | 57.0.24 | 57.0.26 |
+| `expo-router` | 57.0.29 | 57.0.32 |
+| `expo-sharing` | 57.0.24 | 57.0.27 |
+| `expo-updates` | 57.0.26 | 57.0.29 |
+| `zustand` | 5.0.16 | 5.1.0 |
+| `@types/node` | 26.6.6 | 26.6.11 |
+| `eslint` | 10.13.0 | 10.16.0 |
+| `expo` | 57.0.31 | 57.0.34 |
+| `fast-check` | 4.10.2 | 4.11.0 |
+| `globals` | 17.13.0 | 17.14.0 |
+| `prettier` | 3.9.10 | 3.10.1 |
+| `typescript-eslint` | 8.72.1 | 8.74.0 |
+| `vitest` | 5.0.5 | 5.1.2 |
+
+Die Bereiche der Manifeste folgen #171. Beim Auflösen erfüllte
+Supabase JS 2.120.0 bereits den neuen Bereich. Das neu erzeugte Lockfile
+wurde auf die Zielversion 2.119.2 aus #171 aufgelöst und mit
+`pnpm install --frozen-lockfile` geprüft.
+
+### Lint, SDK und FSRS
+
+- Der Chortest hält dieselbe mit `new FakeContext()` erzeugte Instanz fest,
+  die er an die Audio-Engine übergibt. Der Cast entfällt.
+- Die Zod-Verfeinerung setzt `error`. Der Test meldet vor und nach der
+  Änderung genau ein Issue (`custom`, Pfad `params`, identischer deutscher
+  Wortlaut). `message` in `addIssue` und in fachlichen Schemafeldern bleibt
+  Teil der jeweiligen Schnittstelle. Keine Lint-Regel geändert.
+- Anthropic SDK 1.14.0 ist überall einheitlich gepinnt. Die Suche nach
+  dem alten `npm:`-Pin ist leer. Der simulierte Transport prüft die API-Version `2026-10-21`, Bearer-Auth und ausbleibende
+  Trace-Header. Cache-Tokens und Nano-USD-Gesamtbetrag bleiben im Test gleich.
+  [ADR 0065](../../decisions/0065-anthropic-sdk-1-und-api-version-2026-10-21.md#nachtrag-t7a-01122026).
+- `ts-fsrs` 6.0.1 ist in npm und Deno einheitlich gepinnt. Alle 75.000
+  Vergleichsschritte stimmen sowohl im Engine-Vergleich als auch über `scheduleReview` feldgenau überein. Die Kennung bleibt als
+  Referenz der bestehenden Berechnungssemantik bestehen. SQLite und Sync
+  lesen dieselbe Kartenstruktur und benötigen keine Migration.
+  [ADR 0075](../../decisions/0075-ts-fsrs-6-mit-fsrs-6-legacy-schnittstelle.md#nachtrag-t7a-01122026).
+
+### Lokale Prüfungen
+
+Node 22.23.3, pnpm 10.34.6, Deno 2.9.6. Vorbereitete
+[PR-Beschreibung](../t7a/pr-beschreibung.md).
+
+| Befehl | Ergebnis |
+| --- | --- |
+| `pnpm install --frozen-lockfile` | Bestanden, 10 Workspace-Projekte. |
+| `NODE_OPTIONS=--max-old-space-size=8192 pnpm lint` | Bestanden, 0 Lint-Befunde, Paketgraph in Ordnung. |
+| `pnpm typecheck` | Bestanden, 8 Workspace-Pakete sowie `tools` und `supabase/functions`. |
+| `CI=true VITEST_MAX_WORKERS=1 pnpm test` | 3.995 Pakettests in 159 Dateien bestanden. Der Sammelbefehl endete in der App-Suite mit Exit 1. Über den App-Lauf und die gezielten Wiederholungen sind 831 App-Tests in 108 Suiten bestanden. |
+| `pnpm test:tools` | Separater Lauf bestanden, 342/342 und 39/39 in den beiden Gruppen. |
+| `pnpm format:check` | Bestanden mit Prettier 3.10.1. Die Aktualisierung erforderte keine reinen Formatänderungen am Bestand. |
+| `npx expo install --check` | Online `HTTP Proxy Network Error: Forbidden`. Offline erwartet SDK 57.0.34 Metro Runtime `~57.0.19` und SQLite `~57.0.6`. T7a behält gemäß Umfang `@expo/metro-runtime@57.0.18` und `expo-sqlite@57.0.4` mit bestehendem Patch. Der installierte `AccessHandlePoolVFS` setzt `DEFAULT_CAPACITY = 32` und füllt kleinere Pools auf 32 auf. Die Auffüllung auf 32 ist auch im exportierten Produktions-Worker enthalten. Vollständiger SDK-Abgleich ausstehend. |
+| `pnpm check:deno` | Bestanden. FSRS auf 1.876 Aufgaben, 15 Push-Transportprüfungen, 1.408 Tutor-, 1.166 Wissensbasis- und 49 Benchmark-Prüfungen, 37 Billing- und 91 Billing-Transportproben. Account-Proben mit HTTP-Attrappen bestanden. |
+| `pnpm check:tutor:catalogue` | 245 Fälle in 735 Sprachfassungen, 19 Übungstypen, 8 Engine-Werkzeuge. |
+| `pnpm check:tutor:catalogue-v2` | 315 Fälle, darunter 18 Stufe-3/4-Aufgaben, 50 Quellenfragen und zwei Lernprofil-Fixtures. |
+| `pnpm check:content`, `pnpm check:i18n`, `pnpm check:curriculum` | 200 Fähigkeiten in 66 Einheiten, 195 interne und 0 freigegebene Lektionen, Übersetzungen vollständig, Zuordnungen und Diagramme aktuell. |
+| `APP_VARIANT=production pnpm --filter @harmonia/mobile build:web`, `pnpm check:content:bundle` | Export und Schutzprüfung bestanden. 11 JavaScript-Dateien ohne unveröffentlichte Katalog-IDs oder Inhaltstexte. |
+| `pnpm qa:build`, `pnpm qa:web` mit `/usr/bin/chromium` | Gast-Vorschau: 76 bestanden, 1 Performance-Fehler, 9 regulär bedingte Fälle ausgelassen (3 Produktions- und 6 Auth-Fixture-Fälle). 0 Axe-Verstöße. Der isolierte Performance-Nachlauf bestand, damit 77 Gastfälle über beide Läufe. |
+| `pnpm qa:web` mit Produktions-Export (`history-journey`, `choir-production`) | 6/6 in de-DE, en-US und en-GB. Keine Entwürfe auf den öffentlichen Routen, 0 Axe-Verstöße. |
+| `pnpm db:test` | CI-Nachweis ausstehend. `DbConnectError` mit `connect ECONNREFUSED 127.0.0.1:54322`. |
+| `pnpm db:test:knowledge:v2`, `pnpm db:test:tutor`, `pnpm db:test:billing` | CI-Nachweis ausstehend. Jeweils `failed to inspect container health: Error response from daemon: No such container: supabase_db_harmonia`. |
+
+Der erste Gesamttestlauf meldete unter paralleler Build-Last drei
+Vitest-Zeitüberschreitungen im Paket `exercises`. Im Wiederholungslauf auf
+einem separaten CPU-Kern bestanden alle drei Tests mit den unveränderten
+Timeouts. Der App-Lauf meldete 787 bestandene Tests in 106 grünen Suiten,
+ein Zeitlimit von 60 s in `lesson.test.tsx` und `Jest worker ran out of
+memory and crashed` in `level-two-complete.test.tsx`. Beide Suiten wurden
+jeweils mit der CI-Konfiguration (`jest --runInBand`,
+`NODE_OPTIONS=--max-old-space-size=4096`) separat grün, mit 8/8 bzw. 43/43
+Tests. Die Gesamtzahl zählt die bereits grünen Lektionstests einmal.
+
+Der Performance-Test meldete unter paralleler Last beim App-Start
+4.152 ms p95 (Budget 3.000 ms) und beim Öffnen einer Lektion 1.095 ms
+p95 (Budget 1.000 ms). Der isolierte Nachlauf mit demselben Vorschau-Build
+und fünf Messungen bestand mit 1.710 ms bzw. 358 ms p95. Die sechs
+Auth-Fixture-Fälle warten auf den lokalen Supabase-Nachweis.
+
+`pnpm db:start` meldete `Error response from daemon: Get "https://public.ecr.aws/v2/": Forbidden`.
+Beim Ersatz-Pull von `ghcr.io/supabase/edge-runtime:v1.77.8` und
+`ghcr.io/supabase/postgres:17.11.0.006` meldete Docker
+`failed to register layer: no space left on device`. Die parallelen
+Pulls wurden nach diesen Fehlern beendet. Nach der Speicherbereinigung
+scheiterte auch der einzelne Pull des Postgres-Images mit derselben
+Docker-Meldung. Der Stack blieb aus.
+
+### Offene Abnahmen
+
+- Claude Code übernimmt PR, fünf Pflichtjobs und Review. DB-Nachweis und vollständiger Expo-SDK-Abgleich stehen aus.
+- Echter Anthropic-Aufruf sowie Modell- und Kostenabnahme sind mangels Schlüsselbindung offen.
+- Nativer Build und Geräteprüfung auf iOS und Android stehen aus.

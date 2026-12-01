@@ -23,12 +23,18 @@ describe('P3.14 Inhaltsschema', () => {
   });
   it('weist Funktionsaufgaben ab, deren Auswahlknöpfe dasselbe Kürzel zeigen', () => {
     // In Dur tragen V und vii° beide „D“.
-    expect(
-      exerciseSpecSchema.safeParse({
-        type: 'FUNCTION_ANALYSIS',
-        params: { degrees: [5, 7], notation: 'function' },
-      }).success,
-    ).toBe(false);
+    const result = exerciseSpecSchema.safeParse({
+      type: 'FUNCTION_ANALYSIS',
+      params: { degrees: [5, 7], notation: 'function' },
+    });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues).toEqual([
+      {
+        code: 'custom',
+        path: ['params'],
+        message: 'Funktionskürzel der gewählten Stufen sind nicht eindeutig',
+      },
+    ]);
     for (const params of [
       { degrees: [5, 7], notation: 'roman' },
       { degrees: [1, 2, 4, 5, 6], notation: 'function' },

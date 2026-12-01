@@ -43,3 +43,42 @@ Ab 1.0.0 sendet das TypeScript-SDK die API-Version `2026-10-21` statt `2023-06-0
   - `db:test:tutor` läuft nur in der CI.
 - **Offen:** Vor dem ersten Produktiveinsatz `pnpm check:tutor:live` ausschließlich manuell mit sicherer Bindung ausführen. Die echte Kalibrierung des Prompts v5 ist ohnehin offen.
 - **Künftige Upgrades:** Ein weiteres Major-Upgrade braucht wieder eine eigene Abnahme. Dabei sind alle drei Orte (package.json, `npm:`-Specifier, tsconfig-`paths`) gemeinsam zu ändern.
+
+## Nachtrag T7a (01.12.2026)
+
+Root-Manifest und Lockfile, die sieben Dateien mit `npm:`-Importen sowie
+beide TypeScript-`paths` verwenden gemeinsam SDK 1.14.0.
+
+- Der [Changelog 1.4.0–1.14.0](https://github.com/anthropics/anthropic-sdk-typescript/blob/sdk-v1.14.0/CHANGELOG.md)
+  nennt keine als Breaking Change gekennzeichnete Umstellung. Die für den
+  Tutor relevante Verhaltensänderung in 1.9.0 weist ungültige Zeichen in
+  gestreamtem Werkzeug-JSON ab. Gültiges und unvollständiges JSON wird wie
+  zuvor verarbeitet. 1.5.0 und 1.11.0 ändern die SSE-Verarbeitung für bessere
+  Leistung. Die Änderungen an Fehlerklassen und -codes erfordern keine
+  Anpassung der Tutor- oder Batch-Aufrufer.
+- Im Vergleich der veröffentlichten Typdefinitionen sind `Usage`,
+  `MessageDeltaUsage`, `TextCitation` samt Zeichen-, Seiten- und Blockzitaten
+  sowie `StopReason` gleich. Die simulierten Tutor- und Wissensläufe prüfen
+  Streaming, Werkzeugfortsetzungen, Zitate und die Statusabbildung. Der
+  Kostentest behält 400 Cache-Lesetokens, 600 5-Minuten-Schreibtokens und
+  5.950.000 Nano-USD über zwei Runden bei.
+- In 1.9.0 entfällt der alte Beta-Header für `beta.messages.batches`, und
+  1.13.0 ergänzt einen Fehlercode für die Batch-Erstellung und korrigiert
+  Beta-Request-Typen. Die Kalibrierwerkzeuge verwenden `messages.batches`
+  ohne Beta-Header. Der lokale Transporttest baut weiterhin eine Batch-Anfrage
+  und liest die simulierten Ergebnisse.
+- Der Standardheader `anthropic-version: 2026-10-21` und Bearer-Auth sind
+  in beiden Anfragen der simulierten Tutor-Fortsetzung geprüft. 1.12.0
+  korrigiert das Zusammenführen von `ANTHROPIC_CUSTOM_HEADERS` mit
+  `defaultHeaders` bei `Headers`- oder Array-Eingaben. Tutor und Batch-Werkzeug
+  setzen keine solchen Standardheader.
+- `openTelemetry: { propagation: false, traces: false }` bleibt an beiden
+  Client-Konstruktoren wirksam. Der SDK-Quellvergleich zeigt dieselbe
+  Abschaltoption für Spans und Trace-Kontext, keine zusätzlichen Kanäle im
+  verwendeten Messages- und Batch-Client. Der simulierte Tutor-Transport
+  prüft die Abwesenheit von `traceparent`, `tracestate` und `baggage`.
+  SDK-Logging bleibt im Tutor auf `off`.
+
+Ein echter Anthropic-Aufruf mit SDK 1.14.0 und API-Version `2026-10-21`
+sowie die Live-Kosten- und Modellabnahme bleiben offen. In diesem Auftrag
+stand keine Schlüsselbindung zur Verfügung.

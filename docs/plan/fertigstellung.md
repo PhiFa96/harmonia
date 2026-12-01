@@ -82,7 +82,7 @@ Die Reihenfolge beschreibt die Abhängigkeiten. M3, die Facharbeit aus M5 und vo
 - [ ] Die ausstehenden Audio-/MIDI-Nachweise abschließen. Die technische Umsetzung für Mikrofon, MIDI und Rhythmus steht in der [Triage](../quality/m2-befunde/triage.md#t2t6-umsetzung-27112026). P3-15.02 dokumentiert die wirksamen Klarheitsgrenzen. Reale Geräteabnahme folgt in M6.
 - [ ] Harmonik- und Prüfungsaufgaben auf eindeutigen Kontext, sinnvolle Fehlerwiederholung, barrierefreie Bedienung und passende Fähigkeitsziele prüfen; bestätigte Lücken implementieren.
 - [ ] Lernziele der Stufen 3–4 mit den tatsächlichen Aufgaben abgleichen, insbesondere Modi, Formverlauf, Zwischendominanten, Voicings und Hörtraining.
-- [ ] Abhängigkeitspaket T7 umsetzen (zurückgestellte Dependabot-PRs #153/#154/#155/#166).
+- [ ] Abhängigkeitspaket T7 abschließen. T7a technisch umgesetzt, PR ausstehend. T7b–T7d offen.
 - [ ] Die verbliebenen P4-Fragen prüfen: Chor-Kadenz V→iii, Grenzen nativer Zeitzuordnung, Cantus-Konventionen (Kennzeichnung am Korpus nachgerechnet; Quellenbeleg und phrygische Schlüsse offen) und die neuen Zeitreise-Hilfen (verraten die Lösung nicht; didaktische Abnahme offen). Musikalische Änderungen erst auf begründeter Fachentscheidung aufbauen.
 
 **Fertig, wenn:** Alle bestätigten Fehler behoben und getestet sind; verbleibende Einschränkungen sind ausdrücklich entschieden und für den vorgesehenen Release vertretbar. Historische Berichte werden nicht ungeprüft als aktuelle Fehlerliste übernommen.
@@ -97,7 +97,7 @@ Technischer Arbeitsstand innerhalb von M2. Die Ziel-A-Pakete zählen 82 Aufgaben
 | T4 | Wettbewerb/Social und die sechs offenen Auth-UI-Fälle abnehmen | 14 von 15 geschlossen | Konto-, Rechte-, Teilnahme-, Missbrauchs- und Zeitzonentests; erforderliche Produkt-/Datenschutzentscheidungen dokumentiert |
 | T5 | Audio, Mikrofon, MIDI, Wiederaufnahme und barrierefreie Eingaben prüfen | 14 von 15 geschlossen | Regressionsbelege für Fehlerpfade; reale Nachweise anschließend in M6 |
 | T6 | Stufen 3–5 und P4-Restfragen gegen tatsächliche Aufgaben prüfen | 2 von 2 geschlossen | Lernzielabgleich, begründetes Regelprofil und eigene Nachprüfung neuer Hinweise/Erklärungen |
-| T7 | Abhängigkeiten und Plattform aktuell halten: Sammelupdate #166 mit Anthropic SDK an allen drei Orten gemeinsam (ADR 0065), Expo-SDK-58-Migration statt Einzelpaket #153, Supabase-CLI 3 (#154) und Audio API 1.0 (#155) als eigene Migrationen | – | Je Paket eigener PR mit fünf grünen Pflichtjobs; nativer Build/Gerätetest für SDK- und Audioänderungen; echter Tutor-API-Aufruf nach SDK-Wechsel. Vor der Storeeinreichung (M7) prüfen, ob das verwendete Expo SDK noch die geforderten iOS-/Android-Zielversionen erfüllt |
+| T7 | **T7a technisch umgesetzt, PR ausstehend.** [Minor-/Patch-Sammelupdate #171](../quality/m2-befunde/triage.md#t7a--sammelupdate-minorpatch-01122026) ersetzt #166. T7b (Supabase-CLI 3, #154), T7c (Audio API 1.0, #155) und T7d (Expo SDK 58 samt Metro, #153) offen. | – | Je Paket eigener PR mit fünf grünen Pflichtjobs; nativer Build/Gerätetest für SDK- und Audioänderungen; echter Tutor-API-Aufruf nach SDK-Wechsel. Vor der Storeeinreichung (M7) prüfen, ob das verwendete Expo SDK noch die geforderten iOS-/Android-Zielversionen erfüllt |
 | B1 | Stufen 3–5, Harmonik und Prüfungsmodus | 13 von 13 geschlossen | P3-23.08 fragt in Funktionsnotation nach der harmonischen Funktion und in Stufennotation nach der Stufe |
 | B2 | Tonsatz und Satzwerkstatt | 3 von 4 geschlossen | P4-02.18 bis zu fachlich freigegebenen Bass- und Progressionsmodellen für Stufen 4–5 in M5 zurückgestellt |
 | B3 | Chor und Zeitreise | 12 von 12 geschlossen | Regressionsnachweise für Chor, Zeitreise und native/browserseitige simulierte Zeitzuordnung. Reale Geräteprüfung in M6 |
@@ -255,7 +255,7 @@ Vor dem Start den Umfang, Zielsprachen, unterstützte Instrumente, Qualitätsma�
 
 **Drei parallele Arbeitsstränge bis Ziel A:**
 
-1. **Technik:** Ziel-B-Ergebnisse auf `codex/m2-ziel-b-fixes` prüfen, Restpunkte Einladungsdomain (M4) und Klarheitsgrenze (M6) einplanen, T7-Abhängigkeiten einplanen, notwendige A-Korrekturen aus M2 umsetzen und Anbieter-/Betriebsintegration aus M4 abnehmen.
+1. **Technik:** Ziel-B-Ergebnisse auf `codex/m2-ziel-b-fixes` prüfen, Restpunkte Einladungsdomain (M4) und Klarheitsgrenze (M6) einplanen, T7a zur Prüfung übergeben, T7b–T7d einplanen, notwendige A-Korrekturen aus M2 umsetzen und Anbieter-/Betriebsintegration aus M4 abnehmen.
 2. **Inhalte:** Stufen 1–2 samt Voraussetzungen, Quellen, Fachkonventionen und DE/US/UK-Texten nach M5 abschließen; danach Stufen 3–5 vorbereiten.
 3. **Betreiber und Abnahmen:** M3-Entscheidungen/Rechtsprüfung, Anbieter-/Storekonten, Gerätebesetzung und Testpersonen für M6 organisieren; Store/Support/Betrieb vorbereiten.
 
@@ -266,7 +266,7 @@ Ein belastbarer Kalenderplan entsteht nach T1 aus dem bestätigten Restumfang, d
 ## 5. Der unmittelbar nächste Auftrag
 
 1. **Erledigt:** M1-Integration über PR #165 (16.11.2026) und T1-Einzeltriage samt Review (27.11.2026).
-2. **Entwicklung:** T2–T6 sind für Ziel A technisch umgesetzt (80 von 82, [Übergabe](../quality/m2-befunde/triage.md#t2t6-umsetzung-27112026)). 44 von 46 Ziel-B-Technikaufgaben sind geschlossen. Die Satzwiederholung wartet auf fachlich freigegebenes M5-Material. Die Wissenssuche bekommt ein [eigenes Folgepaket](#wissenssuche-relevanzgrenze). T7 und die sechs Liga-/Rush-Auth-UI-Fälle bleiben eigenständig.
+2. **Entwicklung:** T2–T6 sind für Ziel A technisch umgesetzt (80 von 82, [Übergabe](../quality/m2-befunde/triage.md#t2t6-umsetzung-27112026)). 44 von 46 Ziel-B-Technikaufgaben sind geschlossen. Die Satzwiederholung wartet auf fachlich freigegebenes M5-Material. Die Wissenssuche bekommt ein [eigenes Folgepaket](#wissenssuche-relevanzgrenze). T7a ist technisch umgesetzt, PR ausstehend. T7b–T7d und die sechs Liga-/Rush-Auth-UI-Fälle bleiben eigenständig.
 3. **Claude:** Parallel mit Quellen-/Konventions-/Fachprüfung der Stufen 1–2 beginnen und den getrennten zweiten Durchgang einplanen.
 4. **Phillip mit Beratung:** Betreiber-/Namens-/Preis-/Gebühren-/Altersentscheidungen abschließen, rechtliche Prüfungen beauftragen sowie Anbieter-/Storekonten und die Geräte-/Testpersonenbesetzung vorbereiten.
 5. **Gemeinsam:** Ziel-A-Umfang festhalten und nach T1 daraus den ersten belastbaren Umsetzungs- und Abnahmezeitplan ableiten.

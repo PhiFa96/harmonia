@@ -36,3 +36,42 @@ Die 30-Sekunden-Abweichungen betreffen ausschließlich die Note „Schwer“ aus
 - Auswirkung auf den Lernerfolg ist nicht gemessen. Die Zielquote bleibt eine Modellannahme.
 - Rückrechnungen (`pnpm reviews:backfill`) können für betroffene Lernschritte 30 Sekunden frühere Termine ergeben. Das betrifft nur kurzfristige Lernschritte.
 - Die nächste Major-Version oder ein Wechsel auf die neue API braucht wieder eine eigene Abnahme.
+
+## Nachtrag T7a (01.12.2026)
+
+`ts-fsrs` steht in den beiden pnpm-Manifesten und in beiden Deno-Import-Maps
+auf 6.0.1. Die Legacy-Schnittstelle und die drei bestehenden Lint-Ausnahmen
+bleiben erhalten.
+
+Der Vergleich von 6.0.0 (SRS Kit 1.0.0) und 6.0.1 (SRS Kit 1.0.1)
+verwendete dieselben `REVIEW_PARAMETERS` aus `review.ts`. Je Version wurden
+3.000 Verläufe mit je 25 Wiederholungen ab 05.11.2026, 00:00 UTC, von einer
+leeren Karte aus fortgeschrieben. Ein 32-Bit-Zufallsgenerator mit Startwert
+75.000 und Rekurrenz `s = (1664525 × s + 1013904223) mod 2³²` zog pro Schritt
+über `s / 2³²` zuerst die Note 1–4, dann eines von vier Intervallbändern und
+zuletzt die ganzzahligen Sekunden im Band. Die Bänder umfassen 1–59 s,
+60–3.599 s, 3.600–86.399 s und 86.400–5.184.000 s (60 Tage). Das Feld
+`elapsed_days` wurde wie im Produkt aus der UTC-Kalendertagesdifferenz
+berechnet.
+
+**75.000 von 75.000 Schritten waren feldgenau identisch.** Geprüft wurden
+Fälligkeit, Stabilität, Schwierigkeit, Zustand, Lernschritt, Intervalltage,
+Wiederholungen, Lapses, `elapsed_days` und der letzte Wiederholungszeitpunkt.
+Die vier Eingabezustände Neu, Lernen, Wiederholung und Wiederlernen wurden
+3.000, 6.488, 44.971 bzw. 20.541 Mal durchlaufen. Die Noten 1–4 wurden
+18.773, 18.775, 18.725 bzw. 18.727 Mal vergeben.
+
+Die Kennung `fsrs-6/ts-fsrs-6.0.0/v1` bleibt als Versionskennung der
+bisherigen Berechnungssemantik bestehen. Die Versionskomponente benennt
+weiterhin deren Referenzstand. Im aktuellen Code ist `REVIEW_ALGORITHM` ein
+exportierter Bezeichner ohne Verbraucher. Der lokale SQLite-Lesepfad
+(`learning-repository.ts`) validiert Karten, Fähigkeiten und
+Sequenz-/Positionsgrenzen mit `reviewCacheSchema`. Der Client-Sync liest
+`learner_review_snapshot` mit demselben Schema, der Server verarbeitet
+`review_snapshot` über `reviewStateSchema` mit CAS-Revision. Keiner dieser
+Pfade speichert oder prüft die Kennung. Altdaten und bereits berechnete
+Fälligkeiten bleiben gültig. Eine Migration ist nicht nötig.
+
+Beide npm-Releases deklarieren Node ≥24. Der Vergleich lief mit Node
+22.23.3 (Projektbasis 22), der Deno-Smoke läuft in der festgelegten Deno-Version.
+Die Patch-Aktualisierung ändert die deklarierte Node-Anforderung nicht.
