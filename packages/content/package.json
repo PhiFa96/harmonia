@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@harmonia/exercises": "workspace:*",
-    "ts-fsrs": "6.0.0",
+    "ts-fsrs": "6.0.1",
     "zod": "catalog:"
   },
   "devDependencies": {
