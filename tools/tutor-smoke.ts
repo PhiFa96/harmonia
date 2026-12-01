@@ -669,6 +669,12 @@ const spy: typeof fetch = (url, options) => {
   captured.push(typeof options?.body === 'string' ? options.body : '');
   const target = typeof url === 'string' ? url : url instanceof URL ? url.href : url.url;
   check(target === 'https://api.anthropic.com/v1/messages', 'Fixed provider host');
+  const headers = new Headers(options?.headers);
+  equal(headers.get('anthropic-version'), '2026-10-21', 'Pinned Anthropic API version');
+  equal(headers.get('authorization'), 'Bearer no-secret', 'SDK Bearer authentication');
+  for (const header of ['traceparent', 'tracestate', 'baggage']) {
+    equal(headers.get(header), null, `No telemetry propagation through ${header}`);
+  }
   return localTutorFetch(url, options);
 };
 let unrequestedLearnerLoads = 0;
