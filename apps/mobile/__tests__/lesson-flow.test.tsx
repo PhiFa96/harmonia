@@ -104,7 +104,7 @@ describe('P2.12 mit echtem lokalem Lektionsspeicher', () => {
       await fireEvent.press(screen.getByText('Lektion fortsetzen'));
       await Promise.resolve();
     });
-    expect(screen.getByText('Prüfen')).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Prüfen' })).toBeEnabled();
     expect(screen.getByText('Hinweis 2')).toBeTruthy();
     expect(screen.getByTestId(`answer-${expectedAnswer(item)}`)).toBeChecked();
     await persisted();

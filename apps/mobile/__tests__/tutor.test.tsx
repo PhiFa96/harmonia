@@ -120,7 +120,7 @@ it('zeigt serverseitiges Kontingent und sperrt neue Anfragen bei aufgebrauchtem 
     expect(screen.getByText('Heute noch 0 von 30 Fragen')).toBeTruthy();
   });
   await fireEvent.changeText(screen.getByTestId('tutor-question'), 'Eine Frage');
-  expect(screen.getByText('Frage senden')).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Frage senden' })).toBeDisabled();
   expect(screen.getByText(/Dein Tageskontingent ist aufgebraucht/)).toBeTruthy();
   expect(stream).not.toHaveBeenCalled();
 });

@@ -248,7 +248,7 @@ describe('Vollständige Lektion', () => {
     expect(screen.getByText('Im Erstversuch: 7 von 7 richtig.')).toBeTruthy();
     expect(screen.getByText('3 Hörfragen übersprungen; sie zählen nicht als Fehler.')).toBeTruthy();
     await waitFor(() => {
-      expect(screen.getByText('Lektion erneut üben')).toBeEnabled();
+      expect(screen.getByRole('button', { name: 'Lektion erneut üben' })).toBeEnabled();
     });
     await settleAct(async () => {
       await fireEvent.press(screen.getByText('Lektion erneut üben'));
@@ -264,7 +264,7 @@ describe('Vollständige Lektion', () => {
     await waitFor(() => {
       expect(screen.getByText('Speichern erneut versuchen')).toBeTruthy();
     });
-    expect(screen.getByText('Lektion erneut üben')).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Lektion erneut üben' })).toBeDisabled();
     await fireEvent.press(screen.getByText('Speichern erneut versuchen'));
     await waitFor(() => {
       expect(screen.getByText('Ergebnis auf diesem Gerät gespeichert.')).toBeTruthy();

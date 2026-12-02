@@ -89,7 +89,7 @@ describe.each(['de', 'en-US', 'en-GB'] as const)('%s: requested solutions', (loc
         }
         expect(screen.getByText(hints[1] ?? '')).toBeTruthy();
         expect(screen.queryByText(explanation, { exact: false })).toBeNull();
-        expect(screen.getByText(i18n.t('historyJourney.next'))).toBeDisabled();
+        expect(screen.getByRole('button', { name: i18n.t('historyJourney.next') })).toBeDisabled();
         await press('showSolution');
         expect(screen.getByTestId('history-question-feedback')).toHaveTextContent(
           `${i18n.t('historyJourney.revealed', { answer: options[answer] ?? '' })} ${explanation}`,
@@ -97,8 +97,9 @@ describe.each(['de', 'en-US', 'en-GB'] as const)('%s: requested solutions', (loc
         expect(screen.queryByText(i18n.t('historyJourney.correct'), { exact: false })).toBeNull();
         expect(screen.queryByTestId('history-hints')).toBeNull();
         expect(screen.queryByText(i18n.t('historyJourney.skipListening'))).toBeNull();
-        for (const option of options) expect(screen.getByText(option)).toBeDisabled();
-        expect(screen.getByText(i18n.t('historyJourney.check'))).toBeDisabled();
+        for (const option of options)
+          expect(screen.getByRole('button', { name: option })).toBeDisabled();
+        expect(screen.getByRole('button', { name: i18n.t('historyJourney.check') })).toBeDisabled();
         const selected = (kind === 'knowledge' ? wrong[0] : wrong[1]) ?? '';
         expect(screen.getByTestId('history-chosen-answer')).toHaveTextContent(
           i18n.t('historyJourney.selectedAnswer', { answer: selected }),
@@ -112,7 +113,7 @@ describe.each(['de', 'en-US', 'en-GB'] as const)('%s: requested solutions', (loc
         expect(screen.queryByTestId('history-question-feedback')).toBeNull();
         expect(screen.queryByTestId('history-hints')).toBeNull();
         expect(screen.queryByText(i18n.t('historyJourney.nextRevealed'))).toBeNull();
-        expect(screen.getByText(i18n.t('historyJourney.check'))).toBeDisabled();
+        expect(screen.getByRole('button', { name: i18n.t('historyJourney.check') })).toBeDisabled();
         await fireEvent.press(screen.getByText(options[answer] ?? ''));
         await press('check');
         expect(screen.getByTestId('history-question-feedback')).toHaveTextContent(
@@ -140,7 +141,7 @@ for (const stop of historyStops) {
     expect(screen.getByText(i18n.t('historyJourney.fictional'))).toBeTruthy();
     expect(screen.getByText(copy.personaName)).toBeTruthy();
     expect(screen.queryByTestId('history-interview-reply')).toBeNull();
-    expect(screen.getByText('Weiter')).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Weiter' })).toBeDisabled();
     for (const index of [0, 1, 2] as const) {
       await fireEvent.press(screen.getByText(copy.personaPrompts[index] ?? ''));
       expect(screen.getByTestId('history-interview-reply')).toHaveTextContent(
@@ -151,7 +152,7 @@ for (const stop of historyStops) {
           i18n.t('historyJourney.interviewProgress', { count: index + 1, total: 3 }),
         ),
       ).toBeTruthy();
-      expect(screen.getByText('Weiter')).not.toBeDisabled();
+      expect(screen.getByRole('button', { name: 'Weiter' })).not.toBeDisabled();
     }
     await fireEvent.press(screen.getByText(copy.personaPrompts[0] ?? ''));
     expect(
@@ -161,7 +162,7 @@ for (const stop of historyStops) {
     expect(screen.getByText(copy.knowledgePrompt)).toBeTruthy();
     await fireEvent.press(screen.getByText('Zurück'));
     expect(screen.queryByTestId('history-interview-reply')).toBeNull();
-    expect(screen.getByText('Weiter')).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Weiter' })).toBeDisabled();
   });
 }
 
@@ -184,7 +185,7 @@ it('starts a fresh interview after returning to the scene or choosing another st
   await fireEvent.press(screen.getByText('Weiter'));
   expect(screen.getByText(baroque.personaName)).toBeTruthy();
   expect(screen.queryByTestId('history-interview-reply')).toBeNull();
-  expect(screen.getByText('Weiter')).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Weiter' })).toBeDisabled();
 });
 
 it('keeps four sourced, translated stages as drafts with playable original scores', () => {
@@ -275,7 +276,7 @@ it('allows correction, completes a station, and awards no progress', async () =>
   expect(screen.getByText(copy.scene)).toBeTruthy();
   await fireEvent.press(screen.getByText('Weiter'));
   expect(screen.queryByTestId('history-interview-reply')).toBeNull();
-  expect(screen.getByText('Weiter')).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Weiter' })).toBeDisabled();
   await fireEvent.press(screen.getByText(copy.personaPrompts[0] ?? ''));
   expect(screen.getByText(copy.personaReplies[0] ?? '')).toBeTruthy();
   await fireEvent.press(screen.getByText('Weiter'));
@@ -288,7 +289,7 @@ it('allows correction, completes a station, and awards no progress', async () =>
   expect(screen.getByText(copy.knowledgeHints[1] ?? '')).toBeTruthy();
   expect(screen.queryByText(i18n.t('historyJourney.moreHint'))).toBeNull();
   expect(screen.queryByText(copy.knowledgeExplanation, { exact: false })).toBeNull();
-  expect(screen.getByText('Weiter')).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Weiter' })).toBeDisabled();
   await fireEvent.press(screen.getByText(knowledgeAnswer));
   expect(screen.queryByText(/Noch nicht richtig/)).toBeNull();
   expect(screen.getByText(copy.knowledgeHints[1] ?? '')).toBeTruthy();
@@ -304,7 +305,7 @@ it('allows correction, completes a station, and awards no progress', async () =>
   await fireEvent.press(screen.getByText('Antwort prüfen'));
   expect(screen.getByText(copy.listeningHints[0] ?? '', { exact: false })).toBeTruthy();
   expect(screen.queryByText(copy.listeningExplanation, { exact: false })).toBeNull();
-  expect(screen.getByText('Weiter')).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Weiter' })).toBeDisabled();
   await fireEvent.press(screen.getByText(listeningAnswer));
   await fireEvent.press(screen.getByText('Antwort prüfen'));
   expect(screen.getByText(copy.listeningExplanation, { exact: false })).toBeTruthy();
@@ -313,7 +314,7 @@ it('allows correction, completes a station, and awards no progress', async () =>
   await fireEvent.press(screen.getByText('Zurück'));
   expect(screen.queryByText(copy.listeningHints[0] ?? '', { exact: false })).toBeNull();
   expect(screen.queryByText(copy.listeningExplanation, { exact: false })).toBeNull();
-  expect(screen.getByText('Antwort prüfen')).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Antwort prüfen' })).toBeDisabled();
   await fireEvent.press(screen.getByText('Gerade nicht hören – Frage überspringen'));
   expect(screen.getByText(/vergibt keine XP/)).toBeTruthy();
 });
@@ -376,7 +377,7 @@ it('keeps an unheard answer uncheckable after audio failure and allows an explic
   await fireEvent.press(screen.getByText('Weiter'));
   await fireEvent.press(screen.getByText(copy.listeningOptions[stop.listeningAnswer] ?? ''));
   expect(screen.getByRole('alert')).toHaveTextContent(i18n.t('historyJourney.audioError'));
-  expect(screen.getByText('Antwort prüfen')).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Antwort prüfen' })).toBeDisabled();
   expect(screen.queryByText(i18n.t('historyJourney.showSolution'))).toBeNull();
   await fireEvent.press(screen.getByText(i18n.t('historyJourney.skipListening')));
   expect(screen.getByText(i18n.t('historyJourney.complete'))).toBeTruthy();

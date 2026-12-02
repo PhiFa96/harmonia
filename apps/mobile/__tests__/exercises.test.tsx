@@ -132,7 +132,7 @@ describe('Aufgaben-Screen', () => {
       screen.getByRole('button', { name: i18n.t('exercise.hint', { level: 2 }) }),
     );
     await fireEvent.press(screen.getByRole('button', { name: i18n.t('exercise.solution') }));
-    expect(screen.getByText(i18n.t('exercise.solution'))).toBeDisabled();
+    expect(screen.getByRole('button', { name: i18n.t('exercise.solution') })).toBeDisabled();
     expect(screen.queryByText(i18n.t('tutor.aiSolution'))).toBeNull();
     const answer = expectedAnswer(itemAt(state));
     await check(state, answer);
