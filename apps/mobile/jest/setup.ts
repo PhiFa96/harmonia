@@ -5,12 +5,12 @@ jest.mock('expo-font', () => ({
 }));
 
 // Klang: react-native-audio-api bringt eine Attrappe für Jest mit (keine native Audio-Ausgabe im Test).
-// Ihr AudioManager kennt setAudioSessionOptions nicht (Version 0.13.6); hier ergänzt.
+// Die SDK-Attrappe enthält setSystemOptions nicht. Tests prüfen damit die Session-Optionen.
 jest.mock('react-native-audio-api', () => {
   const mock = jest.requireActual<{ AudioManager: object }>('react-native-audio-api/mock');
   return {
     ...mock,
-    AudioManager: Object.assign(mock.AudioManager, { setAudioSessionOptions: jest.fn() }),
+    AudioManager: Object.assign(mock.AudioManager, { setSystemOptions: jest.fn() }),
   };
 });
 

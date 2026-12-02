@@ -50,8 +50,7 @@ export const SYNTH: Instrument = {
 };
 
 /**
- * Plant einen Ton auf der Audio-Uhr. Aufräumen übernimmt der Aufrufer nach `end`: Das Ende-Ereignis
- * heißt im Browser `onended`, in react-native-audio-api `onEnded`, deshalb wird es nicht genutzt.
+ * Plant einen Ton auf der Audio-Uhr. Der Aufrufer räumt anhand von `end` auf.
  */
 export function scheduleTone(
   ctx: AudioContextLike,
