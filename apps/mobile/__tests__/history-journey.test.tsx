@@ -390,9 +390,9 @@ it('reports a failed source lookup and permits retrying without losing the curre
     .mockImplementationOnce((_algorithm, value) =>
       Promise.resolve(createHash('sha256').update(value).digest('hex')),
     );
+  await renderJourney();
   const push = jest.spyOn(router, 'push').mockImplementation(() => undefined);
   try {
-    await renderJourney();
     const copy = createHistoryJourneyText('de', historyJourneyMessages)('classical');
     await fireEvent.press(screen.getByText(copy.title));
     await fireEvent.press(screen.getByText(i18n.t('historyJourney.source')));
@@ -420,9 +420,9 @@ it('ignores a source link that finishes after changing the station', async () =>
       finish = resolve;
     }),
   );
+  await renderJourney();
   const push = jest.spyOn(router, 'push').mockImplementation(() => undefined);
   try {
-    await renderJourney();
     const text = createHistoryJourneyText('de', historyJourneyMessages);
     await fireEvent.press(screen.getByText(text('classical').title));
     await fireEvent.press(screen.getByText(i18n.t('historyJourney.source')));
