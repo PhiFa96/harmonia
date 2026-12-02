@@ -18,7 +18,7 @@ try {
   throw new Error('Zuerst pnpm db:start ausführen.');
 }
 const api = new URL(status.API_URL),
-  mail = new URL(status.INBUCKET_URL ?? 'http://127.0.0.1:54324');
+  mail = new URL(status.MAILPIT_URL ?? 'http://127.0.0.1:54324');
 for (const url of [api, mail])
   assert.ok(
     url.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname),
