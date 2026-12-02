@@ -83,18 +83,17 @@ export async function expandFirstLesson(page, locale) {
   await page.getByRole('button', { name: text.open, exact: true }).click();
 }
 export async function startLesson(page, locale) {
-  const text = copy(locale);
+  const next = page.getByRole('button', { name: copy(locale).intro, exact: true });
+  const start = page.getByRole('button', {
+    name: locale.startsWith('de')
+      ? /^Mit \d+ Aufgaben? starten$/
+      : /^Start \d+ (questions|question)$/,
+  });
+  await next.or(start).first().waitFor();
   for (let i = 0; i < 10; i++) {
-    if (await page.getByRole('button', { name: text.intro, exact: true }).count())
-      await page.getByRole('button', { name: text.intro, exact: true }).click();
-    else break;
+    if (!(await next.count())) break;
+    await next.click();
   }
-  await page
-    .getByRole('button', {
-      name: locale.startsWith('de')
-        ? /^Mit \d+ Aufgaben? starten$/
-        : /^Start \d+ (questions|question)$/,
-    })
-    .click();
+  await start.click();
   await page.getByTestId('exercise-question').waitFor();
 }
