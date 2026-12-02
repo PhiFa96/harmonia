@@ -77,8 +77,8 @@ function required<T>(value: T | undefined): T {
 async function intro(name: string) {
   const lesson = required(lessonPlan(catalogue, `rhythm.l1.values.${name}`));
   for (let i = 1; i < lesson.introduction.length; i++)
-    fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
-  fireEvent.press(
+    await fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
+  await fireEvent.press(
     screen.getByRole('button', { name: `Mit ${String(lesson.exercises.length)} Aufgaben starten` }),
   );
   await settleAct(async () => {
@@ -86,24 +86,24 @@ async function intro(name: string) {
   });
   return createLessonSession(lesson, SEED);
 }
-function answer(item: ExerciseItem, wrong = false) {
+async function answer(item: ExerciseItem, wrong = false) {
   expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
   if (item.type === 'MATCH') {
-    item.facts.forEach((fact, index) => {
-      fireEvent.press(screen.getByTestId(`match-term-${String(index)}`));
-      fireEvent.press(screen.getByTestId(`answer-${knowledgeFactId(fact)}`));
-    });
+    for (const [index, fact] of item.facts.entries()) {
+      await fireEvent.press(screen.getByTestId(`match-term-${String(index)}`));
+      await fireEvent.press(screen.getByTestId(`answer-${knowledgeFactId(fact)}`));
+    }
   } else if (item.type === 'ORDER') {
-    orderedValues(item).forEach((value) => {
-      fireEvent.press(screen.getByTestId(`order-option-${orderValueId(value)}`));
-    });
+    for (const value of orderedValues(item)) {
+      await fireEvent.press(screen.getByTestId(`order-option-${orderValueId(value)}`));
+    }
   } else
-    fireEvent.press(
+    await fireEvent.press(
       screen.getByTestId(
         `answer-${wrong ? required(item.choices.find((v) => v !== expectedAnswer(item))) : expectedAnswer(item)}`,
       ),
     );
-  fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
 }
 describe('Notenwerte und Pausen im Lektionsspieler', () => {
   it.each([
@@ -111,7 +111,7 @@ describe('Notenwerte und Pausen im Lektionsspieler', () => {
     ['rests', 10],
     ['fill', 12],
   ] as const)('%s speichert %s echte Antworten in Version 7', async (name, newCount) => {
-    renderRouter('./src/app', { initialUrl: `/lesson?id=rhythm.l1.values.${name}` });
+    await renderRouter('./src/app', { initialUrl: `/lesson?id=rhythm.l1.values.${name}` });
     const session = await intro(name);
     const count = session.initial.items.length;
     expect(lessonPlan(catalogue, session.lesson.id)?.newCount).toBe(newCount);
@@ -119,9 +119,9 @@ describe('Notenwerte und Pausen im Lektionsspieler', () => {
       if (item.type === 'KNOWLEDGE_MC' && item.presentation)
         expect(screen.getByTestId(item.gap ? 'measure-gap' : 'duration-symbol')).toBeTruthy();
       expect(screen.queryByRole('button', { name: 'Gerade nicht hören' })).toBeNull();
-      answer(item);
+      await answer(item);
       expect(screen.getByText('Richtig!')).toBeTruthy();
-      fireEvent.press(screen.getByTestId('exercise-next'));
+      await fireEvent.press(screen.getByTestId('exercise-next'));
     }
     await waitFor(() => {
       expect(mockSave).toHaveBeenCalledTimes(1);
@@ -138,23 +138,23 @@ describe('Notenwerte und Pausen im Lektionsspieler', () => {
     expect(mockPlay).not.toHaveBeenCalled();
   });
   it('wiederholt eine falsch ergänzte Taktlücke mit neuer Quelle und getrennten Ergebnissen', async () => {
-    renderRouter('./src/app', { initialUrl: '/lesson?id=rhythm.l1.values.fill' });
+    await renderRouter('./src/app', { initialUrl: '/lesson?id=rhythm.l1.values.fill' });
     let session = await intro('fill');
     for (const [index, item] of session.initial.items.entries()) {
       const wrong = index === 4;
-      answer(item, wrong);
+      await answer(item, wrong);
       expect(screen.getByText(wrong ? 'Noch nicht ganz' : 'Richtig!')).toBeTruthy();
-      fireEvent.press(screen.getByTestId('exercise-next'));
+      await fireEvent.press(screen.getByTestId('exercise-next'));
       const value = wrong
         ? required(item.choices.find((v) => v !== expectedAnswer(item)))
         : expectedAnswer(item);
       session = nextLessonExercise(answerLesson(session, value));
     }
-    fireEvent.press(screen.getByRole('button', { name: 'Wiederholung starten' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Wiederholung starten' }));
     const review = required(session.review?.items[0]);
     expect(itemVariantKey(review)).not.toBe(itemVariantKey(required(session.initial.items[4])));
-    answer(review);
-    fireEvent.press(screen.getByTestId('exercise-next'));
+    await answer(review);
+    await fireEvent.press(screen.getByTestId('exercise-next'));
     await waitFor(() => {
       expect(mockSave).toHaveBeenCalledTimes(1);
     });
@@ -166,13 +166,13 @@ describe('Notenwerte und Pausen im Lektionsspieler', () => {
     expect(screen.getByText('In der Wiederholung: 1 von 1 Aufgabe richtig.')).toBeTruthy();
   });
   it('spielt einen ganzen Takt Stille ohne erfundenen Ton und lässt sich stoppen', async () => {
-    renderRouter('./src/app', { initialUrl: '/lesson?id=rhythm.l1.values.rests' });
+    await renderRouter('./src/app', { initialUrl: '/lesson?id=rhythm.l1.values.rests' });
     await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Klangbeispiel' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Klangbeispiel' }));
       await Promise.resolve();
     });
     expect(mockPlay).not.toHaveBeenCalled();
-    fireEvent.press(screen.getByRole('button', { name: 'Wiedergabe stoppen' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Wiedergabe stoppen' }));
     expect(screen.getByRole('button', { name: 'Klangbeispiel' })).toBeTruthy();
   });
 });

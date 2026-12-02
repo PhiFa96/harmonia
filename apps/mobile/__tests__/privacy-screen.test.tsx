@@ -35,38 +35,38 @@ beforeEach(async () => {
   await i18n.changeLanguage('de');
 });
 it('lets guests open privacy and export only after an explicit press', async () => {
-  view();
+  await view();
   expect(screen.getByText('Datenschutz und Daten')).toBeTruthy();
   expect(mockExport).not.toHaveBeenCalled();
   expect(screen.queryByRole('button', { name: 'Kontolöschung öffnen' })).toBeNull();
-  fireEvent.press(screen.getByRole('button', { name: 'Daten herunterladen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Daten herunterladen' }));
   await waitFor(() => {
     expect(mockExport).toHaveBeenCalledTimes(1);
   });
 });
 it('requires a separate confirmation and subscription acknowledgement before deleting', async () => {
   useAuthState.setState({ session: session(owner) });
-  view();
-  fireEvent.press(screen.getByRole('button', { name: 'Kontolöschung öffnen' }));
+  await view();
+  await fireEvent.press(screen.getByRole('button', { name: 'Kontolöschung öffnen' }));
   expect(mockDelete).not.toHaveBeenCalled();
   const button = screen.getByRole('button', { name: 'Konto endgültig löschen' });
   expect(button).toBeDisabled();
-  fireEvent.press(
+  await fireEvent.press(
     screen.getByRole('switch', {
       name: 'Ich weiß, dass die Kontolöschung laufende Abos nicht kündigt.',
     }),
   );
   expect(button).not.toBeDisabled();
-  fireEvent.press(button);
+  await fireEvent.press(button);
   await waitFor(() => {
     expect(mockDelete).toHaveBeenCalledTimes(1);
   });
 });
-it('invalidates the open deletion confirmation when the signed-in account changes', () => {
+it('invalidates the open deletion confirmation when the signed-in account changes', async () => {
   useAuthState.setState({ session: session(owner) });
-  view();
-  fireEvent.press(screen.getByRole('button', { name: 'Kontolöschung öffnen' }));
-  act(() => {
+  await view();
+  await fireEvent.press(screen.getByRole('button', { name: 'Kontolöschung öffnen' }));
+  await act(() => {
     useAuthState.setState({ session: session('00000000-0000-4000-8000-000000000072') });
   });
   expect(screen.queryByRole('button', { name: 'Konto endgültig löschen' })).toBeNull();
@@ -76,15 +76,15 @@ it.each(['en-US', 'en-GB'])(
   'shows the public legal area in %s with missing publications visibly disabled',
   async (locale) => {
     await i18n.changeLanguage(locale);
-    view('legal');
+    await view('legal');
     expect(screen.getByText('Legal information')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Privacy and data' })).toBeTruthy();
   },
 );
-it('keeps exports and account deletion disabled until device storage has initialized', () => {
+it('keeps exports and account deletion disabled until device storage has initialized', async () => {
   useAuthState.setState({ session: session(owner) });
   useDeviceState.setState({ phase: 'loading' });
-  view();
+  await view();
   expect(screen.getByRole('button', { name: 'Daten herunterladen' })).toBeDisabled();
   expect(screen.getByRole('button', { name: 'Kontolöschung öffnen' })).toBeDisabled();
 });
@@ -104,8 +104,8 @@ it('provides an explicit global withdrawal without re-enabling learning reminder
       ? { ...s.data, preferences: { ...s.data.preferences, reminderConsent: true } }
       : null,
   }));
-  view();
-  fireEvent.press(screen.getByRole('switch', { name: 'Systemmitteilungen erlauben' }));
+  await view();
+  await fireEvent.press(screen.getByRole('switch', { name: 'Systemmitteilungen erlauben' }));
   await waitFor(() => {
     expect(usePrivacy.getState().choices.push).toBe(false);
     expect(useMotivation.getState().data?.preferences.reminderConsent).toBe(false);

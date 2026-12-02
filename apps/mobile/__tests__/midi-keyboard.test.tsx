@@ -63,20 +63,20 @@ it('receives an external key with velocity and sustain and stops after leaving',
   };
   mockRequest.mockResolvedValue(access);
   const onPitch = jest.fn();
-  const view = render(
+  const view = await render(
     <SafeAreaProvider initialMetrics={METRICS}>
       <UiProvider scheme="light" reduceMotion haptics={false}>
         <PianoKeyboard onPitch={onPitch} />
       </UiProvider>
     </SafeAreaProvider>,
   );
-  fireEvent.press(screen.getByText('Anpassen'));
-  fireEvent.press(screen.getByText('MIDI-Keyboard'));
-  fireEvent.press(screen.getByText('MIDI verbinden'));
+  await fireEvent.press(screen.getByText('Anpassen'));
+  await fireEvent.press(screen.getByText('MIDI-Keyboard'));
+  await fireEvent.press(screen.getByText('MIDI verbinden'));
   await waitFor(() => {
     expect(port.addEventListener).toHaveBeenCalledWith('midimessage', expect.any(Function));
   });
-  act(() => {
+  await act(() => {
     onMessage?.(message([0x90, 60, 91]));
     onMessage?.(message([0xb0, 64, 127]));
     onMessage?.(message([0x80, 60, 0]));
@@ -85,20 +85,20 @@ it('receives an external key with velocity and sustain and stops after leaving',
   expect(screen.getByText(/Anschlag 91\/127/)).toBeTruthy();
   expect(screen.getByText(/Sustain an/)).toBeTruthy();
   expect(screen.getByTestId('piano-key-60').props['aria-pressed']).toBe(true);
-  act(() => {
+  await act(() => {
     onMessage?.(message([0xb0, 64, 0]));
   });
   expect(screen.getByTestId('piano-key-60').props['aria-pressed']).toBe(false);
-  fireEvent.press(screen.getByText('Other Keyboard'));
+  await fireEvent.press(screen.getByText('Other Keyboard'));
   await waitFor(() => {
     expect(other.addEventListener).toHaveBeenCalledWith('midimessage', expect.any(Function));
   });
   expect(port.removeEventListener).toHaveBeenCalledWith('midimessage', expect.any(Function));
-  act(() => {
+  await act(() => {
     onOtherMessage?.(message([0x90, 62, 55]));
   });
   expect(onPitch).toHaveBeenLastCalledWith({ letter: 'D', alter: 0, octave: 4 });
-  view.unmount();
+  await view.unmount();
   expect(other.removeEventListener).toHaveBeenCalledWith('midimessage', expect.any(Function));
   expect(port.close).toHaveBeenCalledTimes(1);
   expect(other.close).toHaveBeenCalledTimes(1);

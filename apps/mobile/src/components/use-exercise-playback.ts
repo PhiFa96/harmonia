@@ -27,7 +27,9 @@ export function useExercisePlayback(item: ExerciseItem | Score | undefined, bpm 
   const current = useRef(item);
   current.current = item;
   const focused = useRef(true);
-  const appActive = useRef(!['background', 'inactive'].includes(AppState.currentState));
+  const appActive = useRef(
+    AppState.currentState !== 'background' && AppState.currentState !== 'inactive',
+  );
   const request = useRef(0);
   const playback = useRef<Playback | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);

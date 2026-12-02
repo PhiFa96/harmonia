@@ -109,8 +109,8 @@ const lessons = catalogue.lessons.filter((l) => units.includes(l.unitId));
 async function intro(id: string) {
   const lesson = required(lessonPlan(catalogue, id));
   for (let i = 1; i < lesson.introduction.length; i++)
-    fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
-  fireEvent.press(
+    await fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
+  await fireEvent.press(
     screen.getByRole('button', { name: `Mit ${String(lesson.exercises.length)} Aufgaben starten` }),
   );
   await settleAct(async () => {
@@ -124,17 +124,17 @@ async function answer(item: ExerciseItem, wrong = false) {
   if (item.type === 'MATCH') {
     const ids = item.facts.map(knowledgeFactId);
     for (const [i, id] of ids.entries()) {
-      fireEvent.press(screen.getByTestId(`match-term-${String(i)}`));
-      fireEvent.press(
+      await fireEvent.press(screen.getByTestId(`match-term-${String(i)}`));
+      await fireEvent.press(
         screen.getByTestId(`answer-${wrong ? required(ids[(i + 1) % ids.length]) : id}`),
       );
     }
   } else if (item.type === 'ORDER') {
     const ids = orderedValues(item).map(orderValueId);
     for (const id of wrong ? [...ids].reverse() : ids)
-      fireEvent.press(screen.getByTestId(`order-option-${id}`));
+      await fireEvent.press(screen.getByTestId(`order-option-${id}`));
   } else
-    fireEvent.press(
+    await fireEvent.press(
       screen.getByTestId(
         `answer-${wrong ? required(item.choices.find((a) => a !== expectedAnswer(item))) : expectedAnswer(item)}`,
       ),
@@ -142,24 +142,24 @@ async function answer(item: ExerciseItem, wrong = false) {
   if (isAuralExercise(item)) {
     expect(check).toBeDisabled();
     await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Töne anhören' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Töne anhören' }));
       await Promise.resolve();
     });
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Prüfen' })).not.toBeDisabled();
     });
   }
-  fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
 }
 describe('Restliche Stufe 1 im App-Spieler', () => {
   it.each(lessons.map((l) => l.id))(
     '%s lässt sich vollständig beantworten und speichern',
     async (id) => {
-      renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
+      await renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
       const session = await intro(id);
       for (const item of session.initial.items) {
         if (isVoiceItem(item)) {
-          fireEvent.press(
+          await fireEvent.press(
             screen.getByRole('button', { name: 'Diese Mikrofonaufgabe überspringen' }),
           );
           continue;
@@ -172,7 +172,7 @@ describe('Restliche Stufe 1 im App-Spieler', () => {
         expect(screen.getByText('Richtig!')).toBeTruthy();
         if (item.type === 'LISTENING_CHOICE')
           expect(screen.getByTestId('listening-scores')).toBeTruthy();
-        fireEvent.press(screen.getByTestId('exercise-next'));
+        await fireEvent.press(screen.getByTestId('exercise-next'));
       }
       await waitFor(() => {
         expect(mockSave).toHaveBeenCalledTimes(1);
@@ -194,7 +194,7 @@ describe('Restliche Stufe 1 im App-Spieler', () => {
   );
   it('wertet simulierte Mikrofontöne im normalen Lektionslauf und speichert das Ergebnis', async () => {
     const id = 'aural.l1.pitch-intervals.intervals';
-    renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
+    await renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
     const session = await intro(id);
     let captured = 0;
     for (const item of session.initial.items) {
@@ -202,7 +202,7 @@ describe('Restliche Stufe 1 im App-Spieler', () => {
         await answer(item);
       } else {
         await act(async () => {
-          fireEvent.press(
+          await fireEvent.press(
             screen.getByRole('button', {
               name:
                 item.type === 'SIGHT_SING'
@@ -213,7 +213,7 @@ describe('Restliche Stufe 1 im App-Spieler', () => {
           await Promise.resolve();
         });
         await act(async () => {
-          fireEvent.press(screen.getByRole('button', { name: 'Mikrofon starten' }));
+          await fireEvent.press(screen.getByRole('button', { name: 'Mikrofon starten' }));
           await Promise.resolve();
         });
         expect(screen.getByRole('button', { name: 'Mikrofon stoppen' })).toBeTruthy();
@@ -222,7 +222,7 @@ describe('Restliche Stufe 1 im App-Spieler', () => {
         const frequency = 440 * 2 ** ((targetCents / 100 - 69) / 12);
         mockFrequency = frequency;
 
-        act(() => {
+        await act(() => {
           const deliver = required(mockFrame);
           for (let window = 0; window < 6; window++) {
             const pcm = Float32Array.from(
@@ -236,15 +236,15 @@ describe('Restliche Stufe 1 im App-Spieler', () => {
         });
         const captureButton = screen.getByRole('button', { name: 'Diesen Ton übernehmen' });
         expect(captureButton).toBeEnabled();
-        fireEvent.press(captureButton);
+        await fireEvent.press(captureButton);
         expect(screen.getByRole('button', { name: 'Prüfen' })).toBeEnabled();
-        fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
+        await fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
         captured++;
       }
       expect(
         screen.getByText(item.type === 'SIGHT_SING' ? 'Mit Hinweis beantwortet' : 'Richtig!'),
       ).toBeTruthy();
-      fireEvent.press(screen.getByTestId('exercise-next'));
+      await fireEvent.press(screen.getByTestId('exercise-next'));
     }
     expect(captured).toBeGreaterThan(0);
     await waitFor(() => {
@@ -259,9 +259,9 @@ describe('Restliche Stufe 1 im App-Spieler', () => {
   });
   it('Hörpause speichert acht übersprungene Aufgaben und keine falschen Wertungen', async () => {
     const id = 'aural.l1.pulse-rhythm.pulse';
-    renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
+    await renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
     await intro(id);
-    fireEvent.press(screen.getByRole('button', { name: 'Gerade nicht hören' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Gerade nicht hören' }));
     await waitFor(() => {
       expect(mockSave).toHaveBeenCalledTimes(1);
     });
@@ -275,12 +275,12 @@ describe('Restliche Stufe 1 im App-Spieler', () => {
   });
   it('Klangauswahl spielt beide Rhythmusquellen mit ihrer Trennpause und stoppt alle eigenen Stimmen', async () => {
     const id = 'aural.l1.pulse-rhythm.compare';
-    renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
+    await renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
     const session = await intro(id),
       item = required(session.initial.items[0]);
     if (item.type !== 'LISTENING_CHOICE') throw new Error('Hörfrage fehlt');
     await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Töne anhören' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Töne anhören' }));
       await Promise.resolve();
     });
     const plan = listeningTimeline(item);
@@ -290,12 +290,12 @@ describe('Restliche Stufe 1 im App-Spieler', () => {
         tone.pitch,
         { when: 10.05 + tone.onsetSeconds, duration: tone.durationSeconds },
       ]);
-    fireEvent.press(screen.getByRole('button', { name: 'Wiedergabe stoppen' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Wiedergabe stoppen' }));
     expect(mockStops.every((s) => s.mock.calls.length === 1)).toBe(true);
   });
   it('Eine falsche Tonrichtung bekommt eine andere Antwort in der Wiederholung', async () => {
     const id = 'aural.l1.pitch-intervals.direction';
-    renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
+    await renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
     let session = await intro(id);
     for (const [i, item] of session.initial.items.entries()) {
       await answer(item, i === 0);
@@ -307,13 +307,13 @@ describe('Restliche Stufe 1 im App-Spieler', () => {
             : expectedAnswer(item),
         ),
       );
-      fireEvent.press(screen.getByTestId('exercise-next'));
+      await fireEvent.press(screen.getByTestId('exercise-next'));
     }
-    fireEvent.press(screen.getByRole('button', { name: 'Wiederholung starten' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Wiederholung starten' }));
     const review = required(session.review?.items[0]);
     expect(expectedAnswer(review)).not.toBe(expectedAnswer(required(session.initial.items[0])));
     await answer(review);
-    fireEvent.press(screen.getByTestId('exercise-next'));
+    await fireEvent.press(screen.getByTestId('exercise-next'));
     await waitFor(() => {
       expect(mockSave).toHaveBeenCalledTimes(1);
     });

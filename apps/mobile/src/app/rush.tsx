@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { router, useFocusEffect } from 'expo-router';
 import { randomUUID } from 'expo-crypto';
+import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { AppState, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { RUSH_MODES, RUSH_SCOPES } from '@harmonia/content';
@@ -39,8 +40,8 @@ export default function RushScreen() {
   const [feedbackDifficulty, setFeedbackDifficulty] = useState(1);
   const [confirm, setConfirm] = useState(false),
     [clock, setClock] = useState(0);
-  const scroll = useRef<ScrollView>(null),
-    question = useRef<View>(null),
+  const scroll = useRef<ScrollViewInstance>(null),
+    question = useRef<ViewInstance>(null),
     expiry = useRef<string | null>(null);
   const active = run?.state === 'active';
   const load = useCallback(async () => {

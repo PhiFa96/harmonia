@@ -37,16 +37,16 @@ describe('Abspielstatus bei Kadenz- und Diktataufgaben', () => {
     ['Rhythmusdiktat', generateDictation({ level: 1 }, createRng(1), 'RHYTHM_DICTATION')],
   ];
   it.each(items)('%s bleibt bis zum Ende des Klangs im Zustand „Wiedergabe“', async (_, item) => {
-    const { result } = renderHook(() => useExercisePlayback(item));
+    const { result } = await renderHook(() => useExercisePlayback(item));
     await act(async () => {
       await result.current.play();
     });
     expect(result.current.playing).toBe(true);
-    act(() => {
+    await act(() => {
       jest.advanceTimersByTime(1000);
     });
     expect(result.current.playing).toBe(true);
-    act(() => {
+    await act(() => {
       jest.advanceTimersByTime(2100);
     });
     expect(result.current.playing).toBe(false);

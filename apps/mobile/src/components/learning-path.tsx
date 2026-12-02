@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { router } from 'expo-router';
+import type { ViewInstance } from 'react-native';
 import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { LAYOUT, RADIUS, SPACE, TOUCH } from '@harmonia/ui';
 import { AppText, Button, Card, Icon, ProgressBar, useUiTheme } from '@harmonia/ui/native';
@@ -40,7 +41,7 @@ export function LearningPath() {
       (selected === null || u.areaId === selected) &&
       (state.level === null || u.level === state.level),
   );
-  const group = useRef<View>(null),
+  const group = useRef<ViewInstance>(null),
     choices = ['all', ...areas.map((a) => a.id)];
   const prerequisiteButton = (id: string) => {
     const prerequisite = state.path.find((u) => u.id === id);

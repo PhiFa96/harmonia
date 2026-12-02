@@ -21,7 +21,7 @@ import {
 } from '@harmonia/ui/native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { GestureResponderEvent } from 'react-native';
+import type { GestureResponderEvent, ViewInstance, ScrollViewInstance } from 'react-native';
 import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 
@@ -73,8 +73,8 @@ export function PianoKeyboard({
   const [zoom, setZoom] = useState(0);
   const [scrollMode, setScrollMode] = useState(false);
   const [sheet, setSheet] = useState<'settings' | 'labels' | 'range' | 'midi' | null>(null);
-  const canvas = useRef<View>(null);
-  const scroller = useRef<ScrollView>(null);
+  const canvas = useRef<ViewInstance>(null);
+  const scroller = useRef<ScrollViewInstance>(null);
   const scrollX = useRef(0);
   const viewportWidth = useRef(0);
   const range = fixedRange ?? RANGES[rangeName];
@@ -115,7 +115,7 @@ export function PianoKeyboard({
     if (scrollMode || !enabled) return;
     const ids = new Set<string>();
     for (const touch of event.nativeEvent.touches) {
-      const id = `touch:${touch.identifier}`;
+      const id = `touch:${String(touch.identifier)}`;
       ids.add(id);
       changeSource(id, keyboardHit(layout, touch.locationX, touch.locationY)?.midi);
     }

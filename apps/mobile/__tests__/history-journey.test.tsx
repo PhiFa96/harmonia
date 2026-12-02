@@ -45,8 +45,8 @@ jest.mock('@/components/article-example', () => ({
   ArticleExample: () => null,
 }));
 
-function renderJourney() {
-  renderRouter(
+async function renderJourney() {
+  await renderRouter(
     { 'history-journey': HistoryJourneyScreen, index: () => null },
     {
       initialUrl: '/history-journey',
@@ -61,17 +61,17 @@ describe.each(['de', 'en-US', 'en-GB'] as const)('%s: requested solutions', (loc
     async (stop) => {
       useSettings.setState({ locale, noteNaming: 'auto' });
       await i18n.changeLanguage(locale);
-      renderJourney();
+      await renderJourney();
       const copy = createHistoryJourneyText(locale, historyJourneyMessages)(stop.id);
-      const press = (
+      const press = async (
         key: 'next' | 'back' | 'check' | 'moreHint' | 'showSolution' | 'nextRevealed' | 'finish',
       ) => {
-        fireEvent.press(screen.getByText(i18n.t(`historyJourney.${key}`)));
+        await fireEvent.press(screen.getByText(i18n.t(`historyJourney.${key}`)));
       };
-      fireEvent.press(screen.getByText(copy.title));
-      press('next');
-      fireEvent.press(screen.getByText(copy.personaPrompts[0] ?? ''));
-      press('next');
+      await fireEvent.press(screen.getByText(copy.title));
+      await press('next');
+      await fireEvent.press(screen.getByText(copy.personaPrompts[0] ?? ''));
+      await press('next');
       for (const kind of ['knowledge', 'listening'] as const) {
         const answer = kind === 'knowledge' ? stop.knowledgeAnswer : stop.listeningAnswer;
         const options = copy[`${kind}Options`];
@@ -79,18 +79,18 @@ describe.each(['de', 'en-US', 'en-GB'] as const)('%s: requested solutions', (loc
         const explanation = copy[`${kind}Explanation`];
         const wrong = options.filter((_, index) => index !== answer);
         expect(screen.queryByText(i18n.t('historyJourney.showSolution'))).toBeNull();
-        fireEvent.press(screen.getByText(wrong[0] ?? ''));
-        press('check');
+        await fireEvent.press(screen.getByText(wrong[0] ?? ''));
+        await press('check');
         expect(screen.queryByText(i18n.t('historyJourney.showSolution'))).toBeNull();
-        if (kind === 'knowledge') press('moreHint');
+        if (kind === 'knowledge') await press('moreHint');
         else {
-          fireEvent.press(screen.getByText(wrong[1] ?? ''));
-          press('check');
+          await fireEvent.press(screen.getByText(wrong[1] ?? ''));
+          await press('check');
         }
         expect(screen.getByText(hints[1] ?? '')).toBeTruthy();
         expect(screen.queryByText(explanation, { exact: false })).toBeNull();
         expect(screen.getByText(i18n.t('historyJourney.next'))).toBeDisabled();
-        press('showSolution');
+        await press('showSolution');
         expect(screen.getByTestId('history-question-feedback')).toHaveTextContent(
           `${i18n.t('historyJourney.revealed', { answer: options[answer] ?? '' })} ${explanation}`,
         );
@@ -107,23 +107,23 @@ describe.each(['de', 'en-US', 'en-GB'] as const)('%s: requested solutions', (loc
           expect(
             screen.getByRole('button', { name: option, selected: option === selected }),
           ).toBeTruthy();
-        press('nextRevealed');
-        press('back');
+        await press('nextRevealed');
+        await press('back');
         expect(screen.queryByTestId('history-question-feedback')).toBeNull();
         expect(screen.queryByTestId('history-hints')).toBeNull();
         expect(screen.queryByText(i18n.t('historyJourney.nextRevealed'))).toBeNull();
         expect(screen.getByText(i18n.t('historyJourney.check'))).toBeDisabled();
-        fireEvent.press(screen.getByText(options[answer] ?? ''));
-        press('check');
+        await fireEvent.press(screen.getByText(options[answer] ?? ''));
+        await press('check');
         expect(screen.getByTestId('history-question-feedback')).toHaveTextContent(
           `${i18n.t('historyJourney.correct')} ${explanation}`,
         );
         expect(screen.queryByText(i18n.t('historyJourney.showSolution'))).toBeNull();
-        press('next');
+        await press('next');
       }
       expect(screen.getByText(i18n.t('historyJourney.complete'))).toBeTruthy();
-      press('finish');
-      fireEvent.press(screen.getByText(copy.title));
+      await press('finish');
+      await fireEvent.press(screen.getByText(copy.title));
       expect(screen.getByText(copy.scene)).toBeTruthy();
       expect(screen.queryByTestId('history-question-feedback')).toBeNull();
       expect(screen.queryByTestId('history-chosen-answer')).toBeNull();
@@ -132,17 +132,17 @@ describe.each(['de', 'en-US', 'en-GB'] as const)('%s: requested solutions', (loc
 });
 
 for (const stop of historyStops) {
-  it(`${stop.id}: opens three scripted replies and counts each question once`, () => {
-    renderJourney();
+  it(`${stop.id}: opens three scripted replies and counts each question once`, async () => {
+    await renderJourney();
     const copy = createHistoryJourneyText('de', historyJourneyMessages)(stop.id);
-    fireEvent.press(screen.getByText(copy.title));
-    fireEvent.press(screen.getByText('Weiter'));
+    await fireEvent.press(screen.getByText(copy.title));
+    await fireEvent.press(screen.getByText('Weiter'));
     expect(screen.getByText(i18n.t('historyJourney.fictional'))).toBeTruthy();
     expect(screen.getByText(copy.personaName)).toBeTruthy();
     expect(screen.queryByTestId('history-interview-reply')).toBeNull();
     expect(screen.getByText('Weiter')).toBeDisabled();
     for (const index of [0, 1, 2] as const) {
-      fireEvent.press(screen.getByText(copy.personaPrompts[index] ?? ''));
+      await fireEvent.press(screen.getByText(copy.personaPrompts[index] ?? ''));
       expect(screen.getByTestId('history-interview-reply')).toHaveTextContent(
         copy.personaReplies[index] ?? '',
       );
@@ -153,35 +153,35 @@ for (const stop of historyStops) {
       ).toBeTruthy();
       expect(screen.getByText('Weiter')).not.toBeDisabled();
     }
-    fireEvent.press(screen.getByText(copy.personaPrompts[0] ?? ''));
+    await fireEvent.press(screen.getByText(copy.personaPrompts[0] ?? ''));
     expect(
       screen.getByText(i18n.t('historyJourney.interviewProgress', { count: 3, total: 3 })),
     ).toBeTruthy();
-    fireEvent.press(screen.getByText('Weiter'));
+    await fireEvent.press(screen.getByText('Weiter'));
     expect(screen.getByText(copy.knowledgePrompt)).toBeTruthy();
-    fireEvent.press(screen.getByText('Zurück'));
+    await fireEvent.press(screen.getByText('Zurück'));
     expect(screen.queryByTestId('history-interview-reply')).toBeNull();
     expect(screen.getByText('Weiter')).toBeDisabled();
   });
 }
 
-it('starts a fresh interview after returning to the scene or choosing another stop', () => {
-  renderJourney();
+it('starts a fresh interview after returning to the scene or choosing another stop', async () => {
+  await renderJourney();
   const medieval = createHistoryJourneyText('de', historyJourneyMessages)('medieval');
   const baroque = createHistoryJourneyText('de', historyJourneyMessages)('baroque');
-  fireEvent.press(screen.getByText(medieval.title));
-  fireEvent.press(screen.getByText('Weiter'));
-  fireEvent.press(screen.getByText(medieval.personaPrompts[2] ?? ''));
-  fireEvent.press(screen.getByText('Zurück'));
-  fireEvent.press(screen.getByText('Weiter'));
+  await fireEvent.press(screen.getByText(medieval.title));
+  await fireEvent.press(screen.getByText('Weiter'));
+  await fireEvent.press(screen.getByText(medieval.personaPrompts[2] ?? ''));
+  await fireEvent.press(screen.getByText('Zurück'));
+  await fireEvent.press(screen.getByText('Weiter'));
   expect(screen.queryByTestId('history-interview-reply')).toBeNull();
   expect(
     screen.getByText(i18n.t('historyJourney.interviewProgress', { count: 0, total: 3 })),
   ).toBeTruthy();
-  fireEvent.press(screen.getByText('Zurück'));
-  fireEvent.press(screen.getByText('Zurück'));
-  fireEvent.press(screen.getByText(baroque.title));
-  fireEvent.press(screen.getByText('Weiter'));
+  await fireEvent.press(screen.getByText('Zurück'));
+  await fireEvent.press(screen.getByText('Zurück'));
+  await fireEvent.press(screen.getByText(baroque.title));
+  await fireEvent.press(screen.getByText('Weiter'));
   expect(screen.getByText(baroque.personaName)).toBeTruthy();
   expect(screen.queryByTestId('history-interview-reply')).toBeNull();
   expect(screen.getByText('Weiter')).toBeDisabled();
@@ -255,9 +255,9 @@ it('opens the exact versioned source section in both languages', async () => {
   }
 });
 
-it('allows correction, completes a station, and awards no progress', () => {
+it('allows correction, completes a station, and awards no progress', async () => {
   void i18n.changeLanguage('de');
-  renderRouter(
+  await renderRouter(
     { 'history-journey': HistoryJourneyScreen, index: () => null },
     {
       initialUrl: '/history-journey',
@@ -271,88 +271,91 @@ it('allows correction, completes a station, and awards no progress', () => {
   const knowledgeAnswer = copy.knowledgeOptions[stop.knowledgeAnswer];
   const listeningAnswer = copy.listeningOptions[stop.listeningAnswer];
   if (!wrongOption || !knowledgeAnswer || !listeningAnswer) throw new Error('Missing options');
-  fireEvent.press(screen.getByText(copy.title));
+  await fireEvent.press(screen.getByText(copy.title));
   expect(screen.getByText(copy.scene)).toBeTruthy();
-  fireEvent.press(screen.getByText('Weiter'));
+  await fireEvent.press(screen.getByText('Weiter'));
   expect(screen.queryByTestId('history-interview-reply')).toBeNull();
   expect(screen.getByText('Weiter')).toBeDisabled();
-  fireEvent.press(screen.getByText(copy.personaPrompts[0] ?? ''));
+  await fireEvent.press(screen.getByText(copy.personaPrompts[0] ?? ''));
   expect(screen.getByText(copy.personaReplies[0] ?? '')).toBeTruthy();
-  fireEvent.press(screen.getByText('Weiter'));
-  fireEvent.press(screen.getByText(wrongOption));
-  fireEvent.press(screen.getByText('Antwort prüfen'));
+  await fireEvent.press(screen.getByText('Weiter'));
+  await fireEvent.press(screen.getByText(wrongOption));
+  await fireEvent.press(screen.getByText('Antwort prüfen'));
   expect(screen.getByText(/Noch nicht richtig/)).toBeTruthy();
   expect(screen.getByText(copy.knowledgeHints[0] ?? '', { exact: false })).toBeTruthy();
   expect(screen.queryByText(copy.knowledgeHints[1] ?? '')).toBeNull();
-  fireEvent.press(screen.getByText(i18n.t('historyJourney.moreHint')));
+  await fireEvent.press(screen.getByText(i18n.t('historyJourney.moreHint')));
   expect(screen.getByText(copy.knowledgeHints[1] ?? '')).toBeTruthy();
   expect(screen.queryByText(i18n.t('historyJourney.moreHint'))).toBeNull();
   expect(screen.queryByText(copy.knowledgeExplanation, { exact: false })).toBeNull();
   expect(screen.getByText('Weiter')).toBeDisabled();
-  fireEvent.press(screen.getByText(knowledgeAnswer));
+  await fireEvent.press(screen.getByText(knowledgeAnswer));
   expect(screen.queryByText(/Noch nicht richtig/)).toBeNull();
   expect(screen.getByText(copy.knowledgeHints[1] ?? '')).toBeTruthy();
-  fireEvent.press(screen.getByText('Antwort prüfen'));
+  await fireEvent.press(screen.getByText('Antwort prüfen'));
   expect(screen.getByText(copy.knowledgeExplanation, { exact: false })).toBeTruthy();
   expect(screen.queryByTestId('history-hints')).toBeNull();
-  fireEvent.press(screen.getByText('Weiter'));
+  await fireEvent.press(screen.getByText('Weiter'));
   expect(screen.getByText(copy.listeningPrompt)).toBeTruthy();
   expect(screen.queryByTestId('history-hints')).toBeNull();
   const wrongListening = copy.listeningOptions[1];
   if (!wrongListening) throw new Error('Missing listening distractor');
-  fireEvent.press(screen.getByText(wrongListening));
-  fireEvent.press(screen.getByText('Antwort prüfen'));
+  await fireEvent.press(screen.getByText(wrongListening));
+  await fireEvent.press(screen.getByText('Antwort prüfen'));
   expect(screen.getByText(copy.listeningHints[0] ?? '', { exact: false })).toBeTruthy();
   expect(screen.queryByText(copy.listeningExplanation, { exact: false })).toBeNull();
   expect(screen.getByText('Weiter')).toBeDisabled();
-  fireEvent.press(screen.getByText(listeningAnswer));
-  fireEvent.press(screen.getByText('Antwort prüfen'));
+  await fireEvent.press(screen.getByText(listeningAnswer));
+  await fireEvent.press(screen.getByText('Antwort prüfen'));
   expect(screen.getByText(copy.listeningExplanation, { exact: false })).toBeTruthy();
-  fireEvent.press(screen.getByText('Weiter'));
+  await fireEvent.press(screen.getByText('Weiter'));
   expect(screen.getByText(/vergibt keine XP/)).toBeTruthy();
-  fireEvent.press(screen.getByText('Zurück'));
+  await fireEvent.press(screen.getByText('Zurück'));
   expect(screen.queryByText(copy.listeningHints[0] ?? '', { exact: false })).toBeNull();
   expect(screen.queryByText(copy.listeningExplanation, { exact: false })).toBeNull();
   expect(screen.getByText('Antwort prüfen')).toBeDisabled();
-  fireEvent.press(screen.getByText('Gerade nicht hören – Frage überspringen'));
+  await fireEvent.press(screen.getByText('Gerade nicht hören – Frage überspringen'));
   expect(screen.getByText(/vergibt keine XP/)).toBeTruthy();
 });
 
-it.each(historyStops)('$id: advances the hints after two different incorrect answers', (stop) => {
-  renderJourney();
-  const copy = createHistoryJourneyText('de', historyJourneyMessages)(stop.id);
-  fireEvent.press(screen.getByText(copy.title));
-  fireEvent.press(screen.getByText('Weiter'));
-  fireEvent.press(screen.getByText(copy.personaPrompts[0] ?? ''));
-  fireEvent.press(screen.getByText('Weiter'));
-  for (const [stage, answer, options, hints] of [
-    ['knowledge', stop.knowledgeAnswer, copy.knowledgeOptions, copy.knowledgeHints],
-    ['listening', stop.listeningAnswer, copy.listeningOptions, copy.listeningHints],
-  ] as const) {
-    expect(screen.queryByTestId('history-hints')).toBeNull();
-    const wrong = options.filter((_, index) => index !== answer);
-    for (let index = 0; index < wrong.length; index++) {
-      fireEvent.press(screen.getByText(wrong[index] ?? ''));
-      fireEvent.press(screen.getByText('Antwort prüfen'));
-      expect(screen.getByText(hints[0] ?? '')).toBeTruthy();
-      if (index === 0) expect(screen.queryByText(hints[1] ?? '')).toBeNull();
-      else expect(screen.getByText(hints[1] ?? '')).toBeTruthy();
+it.each(historyStops)(
+  '$id: advances the hints after two different incorrect answers',
+  async (stop) => {
+    await renderJourney();
+    const copy = createHistoryJourneyText('de', historyJourneyMessages)(stop.id);
+    await fireEvent.press(screen.getByText(copy.title));
+    await fireEvent.press(screen.getByText('Weiter'));
+    await fireEvent.press(screen.getByText(copy.personaPrompts[0] ?? ''));
+    await fireEvent.press(screen.getByText('Weiter'));
+    for (const [stage, answer, options, hints] of [
+      ['knowledge', stop.knowledgeAnswer, copy.knowledgeOptions, copy.knowledgeHints],
+      ['listening', stop.listeningAnswer, copy.listeningOptions, copy.listeningHints],
+    ] as const) {
+      expect(screen.queryByTestId('history-hints')).toBeNull();
+      const wrong = options.filter((_, index) => index !== answer);
+      for (let index = 0; index < wrong.length; index++) {
+        await fireEvent.press(screen.getByText(wrong[index] ?? ''));
+        await fireEvent.press(screen.getByText('Antwort prüfen'));
+        expect(screen.getByText(hints[0] ?? '')).toBeTruthy();
+        if (index === 0) expect(screen.queryByText(hints[1] ?? '')).toBeNull();
+        else expect(screen.getByText(hints[1] ?? '')).toBeTruthy();
+      }
+      await fireEvent.press(screen.getByText(options[answer] ?? ''));
+      await fireEvent.press(screen.getByText('Antwort prüfen'));
+      expect(screen.queryByTestId('history-hints')).toBeNull();
+      expect(
+        screen.getByText(
+          stage === 'knowledge' ? copy.knowledgeExplanation : copy.listeningExplanation,
+          { exact: false },
+        ),
+      ).toBeTruthy();
+      await fireEvent.press(screen.getByText('Weiter'));
     }
-    fireEvent.press(screen.getByText(options[answer] ?? ''));
-    fireEvent.press(screen.getByText('Antwort prüfen'));
-    expect(screen.queryByTestId('history-hints')).toBeNull();
-    expect(
-      screen.getByText(
-        stage === 'knowledge' ? copy.knowledgeExplanation : copy.listeningExplanation,
-        { exact: false },
-      ),
-    ).toBeTruthy();
-    fireEvent.press(screen.getByText('Weiter'));
-  }
-  expect(screen.getByText(i18n.t('historyJourney.complete'))).toBeTruthy();
-});
+    expect(screen.getByText(i18n.t('historyJourney.complete'))).toBeTruthy();
+  },
+);
 
-it('keeps an unheard answer uncheckable after audio failure and allows an explicit skip', () => {
+it('keeps an unheard answer uncheckable after audio failure and allows an explicit skip', async () => {
   jest.mocked(useExercisePlayback).mockReturnValue({
     playing: false,
     heard: false,
@@ -363,19 +366,19 @@ it('keeps an unheard answer uncheckable after audio failure and allows an explic
   const stop = historyStops[0];
   if (!stop) throw Error('Missing stop');
   const copy = createHistoryJourneyText('de', historyJourneyMessages)(stop.id);
-  renderJourney();
-  fireEvent.press(screen.getByText(copy.title));
-  fireEvent.press(screen.getByText('Weiter'));
-  fireEvent.press(screen.getByText(copy.personaPrompts[0] ?? ''));
-  fireEvent.press(screen.getByText('Weiter'));
-  fireEvent.press(screen.getByText(copy.knowledgeOptions[stop.knowledgeAnswer] ?? ''));
-  fireEvent.press(screen.getByText('Antwort prüfen'));
-  fireEvent.press(screen.getByText('Weiter'));
-  fireEvent.press(screen.getByText(copy.listeningOptions[stop.listeningAnswer] ?? ''));
+  await renderJourney();
+  await fireEvent.press(screen.getByText(copy.title));
+  await fireEvent.press(screen.getByText('Weiter'));
+  await fireEvent.press(screen.getByText(copy.personaPrompts[0] ?? ''));
+  await fireEvent.press(screen.getByText('Weiter'));
+  await fireEvent.press(screen.getByText(copy.knowledgeOptions[stop.knowledgeAnswer] ?? ''));
+  await fireEvent.press(screen.getByText('Antwort prüfen'));
+  await fireEvent.press(screen.getByText('Weiter'));
+  await fireEvent.press(screen.getByText(copy.listeningOptions[stop.listeningAnswer] ?? ''));
   expect(screen.getByRole('alert')).toHaveTextContent(i18n.t('historyJourney.audioError'));
   expect(screen.getByText('Antwort prüfen')).toBeDisabled();
   expect(screen.queryByText(i18n.t('historyJourney.showSolution'))).toBeNull();
-  fireEvent.press(screen.getByText(i18n.t('historyJourney.skipListening')));
+  await fireEvent.press(screen.getByText(i18n.t('historyJourney.skipListening')));
   expect(screen.getByText(i18n.t('historyJourney.complete'))).toBeTruthy();
 });
 
@@ -388,15 +391,15 @@ it('reports a failed source lookup and permits retrying without losing the curre
     );
   const push = jest.spyOn(router, 'push').mockImplementation(() => undefined);
   try {
-    renderJourney();
+    await renderJourney();
     const copy = createHistoryJourneyText('de', historyJourneyMessages)('classical');
-    fireEvent.press(screen.getByText(copy.title));
-    fireEvent.press(screen.getByText(i18n.t('historyJourney.source')));
+    await fireEvent.press(screen.getByText(copy.title));
+    await fireEvent.press(screen.getByText(i18n.t('historyJourney.source')));
     await waitFor(() => {
       expect(screen.getByRole('alert')).toHaveTextContent(i18n.t('historyJourney.sourceError'));
     });
     expect(screen.getByText(copy.scene)).toBeTruthy();
-    fireEvent.press(screen.getByText(i18n.t('historyJourney.source')));
+    await fireEvent.press(screen.getByText(i18n.t('historyJourney.source')));
     await waitFor(() => {
       expect(push).toHaveBeenCalled();
     });
@@ -418,12 +421,12 @@ it('ignores a source link that finishes after changing the station', async () =>
   );
   const push = jest.spyOn(router, 'push').mockImplementation(() => undefined);
   try {
-    renderJourney();
+    await renderJourney();
     const text = createHistoryJourneyText('de', historyJourneyMessages);
-    fireEvent.press(screen.getByText(text('classical').title));
-    fireEvent.press(screen.getByText(i18n.t('historyJourney.source')));
-    fireEvent.press(screen.getByText('Zurück'));
-    fireEvent.press(screen.getByText(text('medieval').title));
+    await fireEvent.press(screen.getByText(text('classical').title));
+    await fireEvent.press(screen.getByText(i18n.t('historyJourney.source')));
+    await fireEvent.press(screen.getByText('Zurück'));
+    await fireEvent.press(screen.getByText(text('medieval').title));
     await act(() => {
       finish('a'.repeat(64));
       return Promise.resolve();

@@ -63,32 +63,32 @@ beforeEach(async () => {
     notificationError: false,
   });
 });
-it('offers guests an account without invented ranks', () => {
+it('offers guests an account without invented ranks', async () => {
   useAuthState.setState({ session: null });
-  renderRouter({ index: FixtureScreen });
+  await renderRouter({ index: FixtureScreen });
   expect(screen.getByRole('button', { name: 'Anmelden oder Konto erstellen' })).toBeTruthy();
   expect(screen.queryByText(/Platz 1/)).toBeNull();
 });
 it('shows an own real ranking, provisional movement and an acknowledgeable result', async () => {
-  renderRouter({ index: FixtureScreen });
+  await renderRouter({ index: FixtureScreen });
   expect(screen.getByText('Platz 1 · Lernperson 2 · 250 XP')).toBeTruthy();
   expect(screen.getByText('Platz 2 · Du · 140 XP')).toBeTruthy();
   expect(screen.getByText('Voraussichtlicher Aufstiegsplatz')).toBeTruthy();
   expect(screen.getByText('Voraussichtlicher Abstiegsplatz')).toBeTruthy();
   expect(screen.getByText('Aufgestiegen in die Liga mf · mezzo forte.')).toBeTruthy();
-  fireEvent.press(screen.getByRole('button', { name: 'Als gelesen markieren' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Als gelesen markieren' }));
   await waitFor(() => {
     expect(acknowledgeLeagueResult).toHaveBeenCalledWith('2026-10-05');
   });
 });
-it('hides another account snapshot immediately and labels stale own data', () => {
+it('hides another account snapshot immediately and labels stale own data', async () => {
   useAuthState.setState({ session: { user: { id: 'other' } } as Session });
-  const app = renderRouter({ index: FixtureScreen });
+  const app = await renderRouter({ index: FixtureScreen });
   expect(screen.queryByText(/140 XP/)).toBeNull();
-  app.unmount();
+  await app.unmount();
   useAuthState.setState({ session: { user: { id: 'own' } } as Session });
   useLeagues.setState({ error: true });
-  renderRouter({ index: FixtureScreen });
+  await renderRouter({ index: FixtureScreen });
   expect(screen.getByText(/Diese Rangliste stammt vom letzten Abruf/)).toBeTruthy();
   expect(screen.getByText('Platz 2 · Du · 140 XP')).toBeTruthy();
 });
@@ -96,7 +96,7 @@ it.each(['de', 'en-US', 'en-GB'])(
   'uses correct Italian dynamics and localized explanations in %s',
   async (locale) => {
     await i18n.changeLanguage(locale);
-    renderRouter({ index: FixtureScreen });
+    await renderRouter({ index: FixtureScreen });
     expect(screen.getByText('fff · fortississimo')).toBeTruthy();
     expect(screen.getByText('pp · pianissimo')).toBeTruthy();
     expect(screen.getByText(locale === 'de' ? 'äußerst laut' : 'extremely loud')).toBeTruthy();

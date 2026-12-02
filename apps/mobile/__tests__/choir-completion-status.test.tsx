@@ -75,7 +75,7 @@ for (const locale of ['de', 'en-US', 'en-GB'] as const)
   it(`${locale}: explains the missing singing criterion even at 100 percent and displays successful singing`, async () => {
     await i18n.changeLanguage(locale);
     const failed = lessonProgress(completed(false).session);
-    const app = render(
+    const app = await render(
       <UiProvider scheme="light">
         <LessonCompletionStatus progress={failed} minimumChoirCorrect={1} />
       </UiProvider>,
@@ -86,7 +86,7 @@ for (const locale of ['de', 'en-US', 'en-GB'] as const)
     expect(screen.getByText(i18n.t('path.choirProgress', { count: 0 }))).toBeTruthy();
     expect(screen.queryByText(i18n.t('path.passed', { correct: 5, total: 5 }))).toBeNull();
     const passed = lessonProgress(completed(true).session);
-    app.rerender(
+    await app.rerender(
       <UiProvider scheme="light">
         <LessonCompletionStatus progress={passed} minimumChoirCorrect={1} />
       </UiProvider>,
@@ -143,9 +143,9 @@ it.each([false, true])(
       path: learningPath(catalogue, prerequisites),
       drafts: { [id]: draft },
     });
-    renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
+    await renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
     await act(async () => {
-      fireEvent.press(screen.getByText(i18n.t('flow.resume')));
+      await fireEvent.press(screen.getByText(i18n.t('flow.resume')));
       await Promise.resolve();
     });
     await waitFor(() => {

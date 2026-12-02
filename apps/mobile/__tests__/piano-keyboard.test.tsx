@@ -45,8 +45,8 @@ function ui(props: Partial<Parameters<typeof PianoKeyboard>[0]> = {}) {
 }
 
 /** Native Mehrfachberührung: alle Koordinaten beziehen sich auf die leere Trefferfläche. */
-function touches(event: string, points: readonly { id: string; x: number; y: number }[]) {
-  fireEvent(screen.getByTestId('piano-touch-surface'), event, {
+async function touches(event: string, points: readonly { id: string; x: number; y: number }[]) {
+  await fireEvent(screen.getByTestId('piano-touch-surface'), event, {
     nativeEvent: {
       touches: points.map(({ id, x, y }) => ({ identifier: id, locationX: x, locationY: y })),
     },
@@ -64,74 +64,74 @@ afterEach(() => {
 });
 
 describe('Bildschirm-Klaviatur', () => {
-  it('zwei Finger klingen gleichzeitig; Loslassen eines Fingers stoppt nur dessen Stimme', () => {
+  it('zwei Finger klingen gleichzeitig; Loslassen eines Fingers stoppt nur dessen Stimme', async () => {
     const onPitch = jest.fn();
-    render(ui({ onPitch }));
-    touches('responderGrant', [{ id: '1', x: 200, y: 170 }]);
-    touches('responderStart', [
+    await render(ui({ onPitch }));
+    await touches('responderGrant', [{ id: '1', x: 200, y: 170 }]);
+    await touches('responderStart', [
       { id: '1', x: 200, y: 170 },
       { id: '2', x: 360, y: 170 },
     ]);
     expect(onPitch.mock.calls.map(([pitch]) => pitch as Pitch)).toEqual([E4, G4]);
     expect(mockResume).toHaveBeenCalledTimes(2);
     expect(mockVoices[0]?.stop).not.toHaveBeenCalled();
-    touches('responderEnd', [{ id: '2', x: 360, y: 170 }]);
+    await touches('responderEnd', [{ id: '2', x: 360, y: 170 }]);
     expect(mockVoices[0]?.stop).toHaveBeenCalledTimes(1);
     expect(mockVoices[1]?.stop).not.toHaveBeenCalled();
-    touches('responderRelease', []);
+    await touches('responderRelease', []);
     expect(mockVoices[1]?.stop).toHaveBeenCalledTimes(1);
   });
 
-  it('zwei Finger auf derselben Taste teilen eine Stimme bis der letzte loslässt', () => {
-    render(ui());
-    touches('responderGrant', [
+  it('zwei Finger auf derselben Taste teilen eine Stimme bis der letzte loslässt', async () => {
+    await render(ui());
+    await touches('responderGrant', [
       { id: '1', x: 20, y: 170 },
       { id: '2', x: 30, y: 170 },
     ]);
     expect(mockVoices).toHaveLength(1);
-    touches('responderEnd', [{ id: '2', x: 30, y: 170 }]);
+    await touches('responderEnd', [{ id: '2', x: 30, y: 170 }]);
     expect(mockVoices[0]?.stop).not.toHaveBeenCalled();
-    touches('responderRelease', []);
+    await touches('responderRelease', []);
     expect(mockVoices[0]?.stop).toHaveBeenCalledTimes(1);
   });
 
-  it('Glissando wechselt Töne, Verlassen und Abbruch hinterlassen keinen gehaltenen Ton', () => {
-    render(ui());
-    touches('responderGrant', [{ id: '1', x: 20, y: 170 }]);
-    touches('responderMove', [{ id: '1', x: 200, y: 170 }]);
+  it('Glissando wechselt Töne, Verlassen und Abbruch hinterlassen keinen gehaltenen Ton', async () => {
+    await render(ui());
+    await touches('responderGrant', [{ id: '1', x: 20, y: 170 }]);
+    await touches('responderMove', [{ id: '1', x: 200, y: 170 }]);
     expect(mockVoices.map((voice) => voice.pitch)).toEqual([C4, E4]);
     expect(mockVoices[0]?.stop).toHaveBeenCalledTimes(1);
-    touches('responderMove', [{ id: '1', x: -10, y: 170 }]);
+    await touches('responderMove', [{ id: '1', x: -10, y: 170 }]);
     expect(mockVoices[1]?.stop).toHaveBeenCalledTimes(1);
-    touches('responderMove', [{ id: '1', x: 200, y: 170 }]);
-    fireEvent(screen.getByTestId('piano-touch-surface'), 'responderTerminate');
+    await touches('responderMove', [{ id: '1', x: 200, y: 170 }]);
+    await fireEvent(screen.getByTestId('piano-touch-surface'), 'responderTerminate');
     expect(mockVoices[2]?.stop).toHaveBeenCalledTimes(1);
   });
 
-  it('schwarze Taste spielt Cis und sagt beide Namen; Beschriftung ändert keine Tonhöhen', () => {
+  it('schwarze Taste spielt Cis und sagt beide Namen; Beschriftung ändert keine Tonhöhen', async () => {
     const onPitch = jest.fn();
-    render(ui({ onPitch }));
+    await render(ui({ onPitch }));
     expect(screen.getByLabelText('eingestrichenes cis oder eingestrichenes des')).toBeTruthy();
-    touches('responderGrant', [{ id: '1', x: 70, y: 30 }]);
+    await touches('responderGrant', [{ id: '1', x: 70, y: 30 }]);
     expect(onPitch).toHaveBeenLastCalledWith({ letter: 'C', alter: 1, octave: 4 });
-    touches('responderRelease', []);
-    fireEvent.press(screen.getByText('Anpassen'));
-    fireEvent.press(screen.getByText('Tonnamen'));
-    fireEvent.press(screen.getByText('International (B/B♭)'));
+    await touches('responderRelease', []);
+    await fireEvent.press(screen.getByText('Anpassen'));
+    await fireEvent.press(screen.getByText('Tonnamen'));
+    await fireEvent.press(screen.getByText('International (B/B♭)'));
     expect(screen.getByText('B4', { includeHiddenElements: true })).toBeTruthy();
-    touches('responderGrant', [{ id: '1', x: 70, y: 30 }]);
+    await touches('responderGrant', [{ id: '1', x: 70, y: 30 }]);
     expect(onPitch).toHaveBeenLastCalledWith({ letter: 'C', alter: 1, octave: 4 });
-    fireEvent.press(screen.getByText('Anpassen'));
-    fireEvent.press(screen.getByText('Tonnamen'));
-    fireEvent.press(screen.getByText('Keine Beschriftung'));
+    await fireEvent.press(screen.getByText('Anpassen'));
+    await fireEvent.press(screen.getByText('Tonnamen'));
+    await fireEvent.press(screen.getByText('Keine Beschriftung'));
     expect(screen.queryByText('B4', { includeHiddenElements: true })).toBeNull();
     expect(screen.getByLabelText('eingestrichenes cis oder eingestrichenes des')).toBeTruthy();
   });
 
-  it('Übung kann Des vorgeben; Lösung und Fehler sind auch als Ansage unterscheidbar', () => {
+  it('Übung kann Des vorgeben; Lösung und Fehler sind auch als Ansage unterscheidbar', async () => {
     const des = { letter: 'D', alter: -1, octave: 4 } as const;
     const onPitch = jest.fn();
-    render(
+    await render(
       ui({
         onPitch,
         spellPitch: () => des,
@@ -146,51 +146,51 @@ describe('Bildschirm-Klaviatur', () => {
       screen.getByLabelText('eingestrichenes cis oder eingestrichenes des, falsch'),
     ).toBeTruthy();
     expect(screen.getByLabelText('eingestrichenes e, richtig')).toBeTruthy();
-    touches('responderGrant', [{ id: '1', x: 70, y: 30 }]);
+    await touches('responderGrant', [{ id: '1', x: 70, y: 30 }]);
     expect(onPitch).toHaveBeenLastCalledWith(des);
   });
 
-  it('Verschieben beendet Töne und überlässt die Geste dem ScrollView', () => {
-    render(ui());
-    touches('responderGrant', [{ id: '1', x: 20, y: 170 }]);
-    fireEvent.press(screen.getByText('Verschieben'));
+  it('Verschieben beendet Töne und überlässt die Geste dem ScrollView', async () => {
+    await render(ui());
+    await touches('responderGrant', [{ id: '1', x: 20, y: 170 }]);
+    await fireEvent.press(screen.getByText('Verschieben'));
     expect(mockVoices[0]?.stop).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId('piano-touch-surface').props['pointerEvents']).toBe('none');
     expect(screen.getByText('Spielen')).toBeTruthy();
-    fireEvent.press(screen.getByText('Spielen'));
+    await fireEvent.press(screen.getByText('Spielen'));
     expect(screen.getByTestId('piano-touch-surface').props['pointerEvents']).toBe('auto');
   });
 
-  it('Zoom und neuer Tonumfang stoppen gehaltene Töne, alle 88 Tasten sind erreichbar', () => {
-    render(ui());
-    touches('responderGrant', [{ id: '1', x: 20, y: 170 }]);
-    fireEvent.press(screen.getByText('Anpassen'));
-    fireEvent.press(screen.getByText('+'));
+  it('Zoom und neuer Tonumfang stoppen gehaltene Töne, alle 88 Tasten sind erreichbar', async () => {
+    await render(ui());
+    await touches('responderGrant', [{ id: '1', x: 20, y: 170 }]);
+    await fireEvent.press(screen.getByText('Anpassen'));
+    await fireEvent.press(screen.getByText('+'));
     expect(mockVoices[0]?.stop).toHaveBeenCalledTimes(1);
-    fireEvent.press(screen.getByText('Tonumfang'));
-    fireEvent.press(screen.getByText('Ganzes Klavier (A₂–c⁵)'));
+    await fireEvent.press(screen.getByText('Tonumfang'));
+    await fireEvent.press(screen.getByText('Ganzes Klavier (A₂–c⁵)'));
     expect(screen.getByTestId('piano-key-21')).toBeTruthy();
     expect(screen.getByTestId('piano-key-108')).toBeTruthy();
   });
 
-  it('Screenreader-Aktivierung spielt kurz; deaktivierte oder unmontierte Klaviatur stoppt sofort', () => {
-    const view = render(ui());
-    fireEvent.press(screen.getByLabelText('eingestrichenes c'));
+  it('Screenreader-Aktivierung spielt kurz; deaktivierte oder unmontierte Klaviatur stoppt sofort', async () => {
+    const view = await render(ui());
+    await fireEvent.press(screen.getByLabelText('eingestrichenes c'));
     expect(mockVoices[0]?.pitch).toEqual(C4);
-    act(() => {
+    await act(() => {
       jest.advanceTimersByTime(400);
     });
     expect(mockVoices[0]?.stop).toHaveBeenCalledTimes(1);
-    touches('responderGrant', [{ id: '1', x: 200, y: 170 }]);
-    view.rerender(ui({ enabled: false }));
+    await touches('responderGrant', [{ id: '1', x: 200, y: 170 }]);
+    await view.rerender(ui({ enabled: false }));
     expect(mockVoices[1]?.stop).toHaveBeenCalledTimes(1);
-    view.rerender(ui());
-    touches('responderGrant', [{ id: '1', x: 200, y: 170 }]);
-    view.unmount();
+    await view.rerender(ui());
+    await touches('responderGrant', [{ id: '1', x: 200, y: 170 }]);
+    await view.unmount();
     expect(mockVoices[2]?.stop).toHaveBeenCalledTimes(1);
   });
 
-  it('Wechsel in den Hintergrund beendet gehaltene Töne', () => {
+  it('Wechsel in den Hintergrund beendet gehaltene Töne', async () => {
     let onState: ((state: AppStateStatus) => void) | undefined;
     const subscribe = jest
       .spyOn(AppState, 'addEventListener')
@@ -198,9 +198,9 @@ describe('Bildschirm-Klaviatur', () => {
         onState = callback;
         return { remove: jest.fn() };
       });
-    render(ui());
-    touches('responderGrant', [{ id: '1', x: 20, y: 170 }]);
-    act(() => {
+    await render(ui());
+    await touches('responderGrant', [{ id: '1', x: 20, y: 170 }]);
+    await act(() => {
       onState?.('background');
     });
     expect(mockVoices[0]?.stop).toHaveBeenCalledTimes(1);

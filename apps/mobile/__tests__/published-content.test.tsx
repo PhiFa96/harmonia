@@ -28,16 +28,16 @@ beforeEach(() => {
   void i18n.changeLanguage('de');
 });
 
-it('zeigt bei leerem öffentlichen Katalog keine Entwurfslektion und lädt keine Ergebnisse dafür', () => {
-  renderRouter('./src/app', { initialUrl: '/' });
+it('zeigt bei leerem öffentlichen Katalog keine Entwurfslektion und lädt keine Ergebnisse dafür', async () => {
+  await renderRouter('./src/app', { initialUrl: '/' });
   expect(
     screen.getByText('Neue Lektionen werden vorbereitet. Du kannst schon frei üben.'),
   ).toBeTruthy();
   expect(screen.queryByText('Lektion ansehen')).toBeNull();
   expect(mockRepository).not.toHaveBeenCalled();
 });
-it('ein direkter Einstufungslink verwendet im öffentlichen Build keine Entwurfsaufgaben', () => {
-  renderRouter('./src/app', { initialUrl: '/placement' });
+it('ein direkter Einstufungslink verwendet im öffentlichen Build keine Entwurfsaufgaben', async () => {
+  await renderRouter('./src/app', { initialUrl: '/placement' });
   expect(
     screen.getByText(/Der Einstufungstest braucht fachlich freigegebene Kursaufgaben/),
   ).toBeTruthy();
@@ -45,23 +45,23 @@ it('ein direkter Einstufungslink verwendet im öffentlichen Build keine Entwurfs
   expect(screen.queryByTestId('exercise-question')).toBeNull();
 });
 
-it('ein direkter Lektionslink umgeht die Freigabe nicht; Rückweg und Englisch funktionieren', () => {
+it('ein direkter Lektionslink umgeht die Freigabe nicht; Rückweg und Englisch funktionieren', async () => {
   useSettings.setState({ locale: 'en-US' });
-  const router = renderRouter('./src/app', { initialUrl: '/lesson' });
+  const router = await renderRouter('./src/app', { initialUrl: '/lesson' });
   expect(
     screen.getByText('New lessons are being prepared. You can already practice freely.'),
   ).toBeTruthy();
   expect(screen.queryByText(/Introduction 1/)).toBeNull();
   expect(screen.queryByText('Start 10 questions')).toBeNull();
-  fireEvent.press(screen.getByText('Back to learning'));
+  await fireEvent.press(screen.getByText('Back to learning'));
   expect(router.getPathname()).toBe('/');
   expect(mockRepository).not.toHaveBeenCalled();
 });
 
 it.each(['anchor', 'positions', 'reading'])(
   'ein Direktlink zur neuen %s-Lektion lädt im öffentlichen Build keinen Entwurf oder Verlauf',
-  (name) => {
-    renderRouter('./src/app', { initialUrl: `/lesson?id=notation.l1.staff.${name}` });
+  async (name) => {
+    await renderRouter('./src/app', { initialUrl: `/lesson?id=notation.l1.staff.${name}` });
     expect(
       screen.getByText('Neue Lektionen werden vorbereitet. Du kannst schon frei üben.'),
     ).toBeTruthy();
@@ -72,8 +72,8 @@ it.each(['anchor', 'positions', 'reading'])(
 
 it.each(['keys', 'steps', 'accidentals'])(
   'die interne Klaviaturlektion %s samt Beispiel ist im öffentlichen Katalog nicht erreichbar',
-  (name) => {
-    renderRouter('./src/app', { initialUrl: `/lesson?id=notation.l1.keyboard.${name}` });
+  async (name) => {
+    await renderRouter('./src/app', { initialUrl: `/lesson?id=notation.l1.keyboard.${name}` });
     expect(
       screen.getByText('Neue Lektionen werden vorbereitet. Du kannst schon frei üben.'),
     ).toBeTruthy();
@@ -85,8 +85,8 @@ it.each(['keys', 'steps', 'accidentals'])(
 
 it.each(['octaves', 'ledger', 'match'])(
   'die interne Registerlektion %s ist im öffentlichen Katalog nicht erreichbar',
-  (name) => {
-    renderRouter('./src/app', { initialUrl: `/lesson?id=notation.l1.register.${name}` });
+  async (name) => {
+    await renderRouter('./src/app', { initialUrl: `/lesson?id=notation.l1.register.${name}` });
     expect(
       screen.getByText('Neue Lektionen werden vorbereitet. Du kannst schon frei üben.'),
     ).toBeTruthy();
@@ -98,8 +98,8 @@ it.each(['octaves', 'ledger', 'match'])(
 
 it.each(['steady', 'tempo', 'groups'])(
   'die interne Pulslektion %s samt Klangbeispiel ist öffentlich nicht erreichbar',
-  (name) => {
-    renderRouter('./src/app', { initialUrl: `/lesson?id=rhythm.l1.pulse.${name}` });
+  async (name) => {
+    await renderRouter('./src/app', { initialUrl: `/lesson?id=rhythm.l1.pulse.${name}` });
     expect(
       screen.getByText('Neue Lektionen werden vorbereitet. Du kannst schon frei üben.'),
     ).toBeTruthy();
@@ -110,8 +110,8 @@ it.each(['steady', 'tempo', 'groups'])(
 
 it.each(['notes', 'rests', 'fill'])(
   'die interne Notenwertlektion %s samt Klangbeispiel ist öffentlich nicht erreichbar',
-  (name) => {
-    renderRouter('./src/app', { initialUrl: `/lesson?id=rhythm.l1.values.${name}` });
+  async (name) => {
+    await renderRouter('./src/app', { initialUrl: `/lesson?id=rhythm.l1.values.${name}` });
     expect(
       screen.getByText('Neue Lektionen werden vorbereitet. Du kannst schon frei üben.'),
     ).toBeTruthy();

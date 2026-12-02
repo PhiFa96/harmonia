@@ -10,7 +10,7 @@ jest.mock('@/access/state', () => ({
 }));
 it('waits for device storage and restarts for an explicit temporary session', async () => {
   useDeviceState.setState({ phase: 'loading', storage: 'saved' });
-  const app = render(<AccessLifecycle />);
+  const app = await render(<AccessLifecycle />);
   expect(mockInitialize).not.toHaveBeenCalled();
   await act(async () => {
     useDeviceState.setState({ phase: 'ready' });
@@ -22,5 +22,5 @@ it('waits for device storage and restarts for an explicit temporary session', as
     await Promise.resolve();
   });
   expect(mockInitialize).toHaveBeenCalledTimes(2);
-  app.unmount();
+  await app.unmount();
 });

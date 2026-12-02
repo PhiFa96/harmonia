@@ -1,0 +1,59 @@
+diff --git a/web/wa-sqlite/AccessHandlePoolVFS.js b/web/wa-sqlite/AccessHandlePoolVFS.js
+index 56eac32034b81251a54e1e244a1eae15bae38a30..0a4b4a3b47b174d187f671f7536a593f3a4e7c4b 100644
+--- a/web/wa-sqlite/AccessHandlePoolVFS.js
++++ b/web/wa-sqlite/AccessHandlePoolVFS.js
+@@ -22,7 +22,8 @@ const PERSISTENT_FILE_TYPES =
+   VFS.SQLITE_OPEN_SUPER_JOURNAL |
+   VFS.SQLITE_OPEN_WAL;
+ 
+-const DEFAULT_CAPACITY = 6;
++// Harmonia opens eight databases; reserve space for concurrent rollback journals.
++const DEFAULT_CAPACITY = 32;
+ 
+ /**
+  * This VFS uses the updated Access Handle API with all synchronous methods
+@@ -239,8 +240,8 @@ export class AccessHandlePoolVFS extends FacadeVFS {
+       this.#directoryHandle = handle;
+ 
+       await this.#acquireAccessHandles();
+-      if (this.getCapacity() === 0) {
+-        await this.addCapacity(DEFAULT_CAPACITY);
++      if (this.getCapacity() < DEFAULT_CAPACITY) {
++        await this.addCapacity(DEFAULT_CAPACITY - this.getCapacity());
+       }
+     }
+     return true;
+diff --git a/web/wa-sqlite/sqlite-api.js b/web/wa-sqlite/sqlite-api.js
+index 7c1a69ea9eca9ca655808f709336c96a3d053fa1..4ba017166dcf79b09baa31741d7208b6d2f79fb9 100644
+--- a/web/wa-sqlite/sqlite-api.js
++++ b/web/wa-sqlite/sqlite-api.js
+@@ -599,19 +599,24 @@ export function Factory(Module) {
+     const f = Module.cwrap(fname, ...decl('snnn:n'), { async });
+     return async function (zFilename, flags, zVfs) {
+       flags = flags || SQLite.SQLITE_OPEN_CREATE | SQLite.SQLITE_OPEN_READWRITE;
+-      zVfs = createUTF8(zVfs);
++      // Opens share a worker and may overlap across the await in retry().
++      // Give each open its own 32-bit output slot for the database pointer.
++      const databaseOut = Module._malloc(4);
++      if (!databaseOut) throw new Error('Unable to allocate SQLite database pointer');
++      let vfsPointer = 0;
+       try {
+-        // Allow retry operations.
+-        const rc = await retry(() => f(zFilename, tmpPtr[0], flags, zVfs));
++        vfsPointer = createUTF8(zVfs);
++        const rc = await retry(() => f(zFilename, databaseOut, flags, vfsPointer));
+ 
+-        const db = Module.getValue(tmpPtr[0], '*');
++        const db = Module.getValue(databaseOut, '*');
+         databases.add(db);
+ 
+         Module.ccall('RegisterExtensionFunctions', 'void', ['number'], [db]);
+         check(fname, rc);
+         return db;
+       } finally {
+-        Module._sqlite3_free(zVfs);
++        Module._sqlite3_free(vfsPointer);
++        Module._free(databaseOut);
+       }
+     };
+   })();

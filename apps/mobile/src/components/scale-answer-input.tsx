@@ -27,6 +27,7 @@ import { AppText, Button, Card, Icon, useUiTheme } from '@harmonia/ui/native';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useMusicLocale } from '@/i18n';
 import { AccidentalBar } from './accidental-bar';
@@ -56,8 +57,8 @@ export function ScaleAnswerInput({ item, answer, result, showSolution, onSelect 
     }, []),
   );
   const enabled = focused && !result;
-  const scroller = useRef<ScrollView>(null),
-    group = useRef<View>(null),
+  const scroller = useRef<ScrollViewInstance>(null),
+    group = useRef<ViewInstance>(null),
     viewport = useRef(0),
     drag = useRef<Score | null>(null);
   const pitches = scaleAnswerPitches(item, answer) ?? scaleAnswerPitches(item, null) ?? [];

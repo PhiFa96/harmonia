@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
-import { router, Stack, useFocusEffect, useNavigation } from 'expo-router';
-import { usePreventRemove } from 'expo-router/react-navigation';
+import { router, Stack, useFocusEffect, usePreventRemove } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import {
   answerExam,
@@ -39,11 +39,10 @@ export default function ExamScreen() {
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [paused, setPaused] = useState(false);
   const [leaving, setLeaving] = useState(false);
-  const navigation = useNavigation();
-  const exitAction = useRef<Parameters<typeof navigation.dispatch>[0] | null>(null);
-  const scroll = useRef<ScrollView>(null);
-  const question = useRef<View>(null);
-  const resultHeading = useRef<View>(null);
+  const repeatExit = useRef<(() => void) | null>(null);
+  const scroll = useRef<ScrollViewInstance>(null);
+  const question = useRef<ViewInstance>(null);
+  const resultHeading = useRef<ViewInstance>(null);
   const templates = availableExamTemplates(catalogue, examTemplates);
   const item = run ? currentItem(run.session) : undefined;
   const index = run?.session.index;
@@ -74,8 +73,8 @@ export default function ExamScreen() {
 
   // Zurück-Geste, Android-Zurücktaste, Tab- und Browserwechsel verwerfen einen laufenden Durchgang
   // nicht ohne Rückfrage (wie in der Lektion). Nach dem Ende gibt es nichts mehr zu schützen.
-  usePreventRemove(!!active && !leaving, ({ data }) => {
-    exitAction.current = data.action;
+  usePreventRemove(!!active && !leaving, ({ repeat }) => {
+    repeatExit.current = repeat;
     setPaused(true);
   });
   useEffect(() => {
@@ -86,7 +85,7 @@ export default function ExamScreen() {
       if (leaving || window.location.href === href) return;
       event.stopImmediatePropagation();
       window.history.pushState(historyState, '', href);
-      exitAction.current = null;
+      repeatExit.current = null;
       setPaused(true);
     };
     window.addEventListener('popstate', onPop, true);
@@ -96,10 +95,12 @@ export default function ExamScreen() {
   }, [active, leaving]);
   useEffect(() => {
     if (!leaving) return;
-    if (exitAction.current) navigation.dispatch(exitAction.current);
+    const repeat = repeatExit.current;
+    repeatExit.current = null;
+    if (repeat) repeat();
     else if (router.canGoBack()) router.back();
     else router.replace('/');
-  }, [leaving, navigation]);
+  }, [leaving]);
 
   const remaining = run && active ? run.deadlineAt - now : undefined;
   const warning =
@@ -261,7 +262,7 @@ export default function ExamScreen() {
                 label={t('exam.leaveContinue')}
                 onPress={() => {
                   setPaused(false);
-                  exitAction.current = null;
+                  repeatExit.current = null;
                 }}
               />
               <Button

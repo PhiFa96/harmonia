@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { ScrollViewInstance } from 'react-native';
 import { AppState, Platform, ScrollView, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -145,7 +146,7 @@ export function ChoirAnswerInput({
     }
   };
   const busy = ['requesting', 'checking', 'countIn', 'singing', 'preview'].includes(state.phase);
-  const scoreScroll = useRef<ScrollView>(null);
+  const scoreScroll = useRef<ScrollViewInstance>(null);
   const [scoreWidth, setScoreWidth] = useState(300);
   const solo = useMemo(() => choirScore(item, item.params.voice), [item]);
   const bounds = useMemo(() => eventBounds(layoutScore(solo)), [solo]);

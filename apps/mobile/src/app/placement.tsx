@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Stack, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback } from 'react';
+import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { LAYOUT, SPACE } from '@harmonia/ui';
 import { AppText, Button, Card } from '@harmonia/ui/native';
@@ -60,8 +61,8 @@ function OwnedPlacementScreen() {
     text = useContentText(),
     router = useRouter(),
     store = usePlacementState();
-  const scroll = useRef<ScrollView>(null),
-    question = useRef<View>(null);
+  const scroll = useRef<ScrollViewInstance>(null),
+    question = useRef<ViewInstance>(null);
   useEffect(() => {
     void initializePlacement();
   }, []);

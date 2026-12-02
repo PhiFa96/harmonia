@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { ScrollView, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -25,8 +26,8 @@ function LevelFivePreview({ owner, memory }: { readonly owner: string; readonly 
     text = useContentText();
   const flow = useLevelFivePreview(owner, memory),
     lessons = levelFiveDraftLessons();
-  const scroll = useRef<ScrollView>(null),
-    question = useRef<View>(null);
+  const scroll = useRef<ScrollViewInstance>(null),
+    question = useRef<ViewInstance>(null);
   const top = () => scroll.current?.scrollTo({ y: 0, animated: false });
   const content = flow.opened && !flow.problem ? flow.state?.lesson : null;
   const lesson = content ? flow.state?.session : null;

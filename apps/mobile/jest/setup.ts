@@ -14,6 +14,12 @@ jest.mock('react-native-audio-api', () => {
   };
 });
 
+// Reanimated 4.7 lädt auch für seine Jest-Attrappe die native CSS-Initialisierung.
+// Unter Jest steht die native CSS-Ereignisschnittstelle nicht zur Verfügung.
+jest.mock('react-native-reanimated/src/initializers', () => ({
+  initializeReanimatedModule: () => undefined,
+}));
+
 // Animationen: Reanimated bringt eine Attrappe mit (Werte werden sofort gesetzt, Layout-Animationen entfallen).
 // Die Test-Bibliothek von expo-router setzt dieselbe Attrappe; hier für Tests ohne Router.
 jest.mock('react-native-reanimated', () =>

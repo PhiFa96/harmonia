@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
+import type { ViewInstance } from 'react-native';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   interpolateColor,
@@ -67,7 +68,7 @@ interface ToggleWebControl {
 }
 
 export function useWebSwitchInput(
-  control: RefObject<View | null>,
+  control: RefObject<ViewInstance | null>,
   options: { readonly enabled: boolean; readonly activate: () => void },
 ) {
   const current = useRef(options);
@@ -98,7 +99,7 @@ export function useWebSwitchInput(
 
 export function Toggle({ value, onValueChange, label, disabled = false }: ToggleProps) {
   const haptics = useHaptics();
-  const control = useRef<View>(null);
+  const control = useRef<ViewInstance>(null);
   useWebSwitchInput(control, {
     enabled: !disabled,
     activate: () => {

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { TextInputInstance } from 'react-native';
 import { Platform, StyleSheet, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { RADIUS, SPACE, TOUCH, TYPOGRAPHY } from '@harmonia/ui';
@@ -40,7 +41,7 @@ export function EmailSignIn({
     [remaining, setRemaining] = useState(0);
   const mounted = useRef(true),
     request = useRef(false),
-    input = useRef<TextInput>(null);
+    input = useRef<TextInputInstance>(null);
   useEffect(() => {
     mounted.current = true;
     return () => {

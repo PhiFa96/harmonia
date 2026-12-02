@@ -23,8 +23,8 @@ jest.mock('@/components/exercise-task', () => ({
   ExerciseTask: (props: TaskProps) => mockTask(props),
 }));
 
-function open() {
-  renderRouter(
+async function open() {
+  await renderRouter(
     { choir: ChoirScreen, index: () => null },
     {
       initialUrl: '/choir',
@@ -41,20 +41,20 @@ beforeEach(() => {
 });
 
 for (const lesson of catalogue.lessons.filter((entry) => entry.unitId === 'aural.l4.choir')) {
-  it(`${lesson.id}: shows both complete solo examples before opening the selected voice`, () => {
-    open();
-    fireEvent.press(screen.getByTestId(`choir-start-${lesson.id}`));
+  it(`${lesson.id}: shows both complete solo examples before opening the selected voice`, async () => {
+    await open();
+    await fireEvent.press(screen.getByTestId(`choir-start-${lesson.id}`));
     expect(screen.queryByText(i18n.t('path.choirRule', { percent: 80 }))).toBeNull();
     expect(screen.getAllByRole('img')).toHaveLength(8);
     expect(mockTask).not.toHaveBeenCalled();
-    fireEvent.press(screen.getByText(i18n.t('lesson.example')));
+    await fireEvent.press(screen.getByText(i18n.t('lesson.example')));
     expect(mockPlay).toHaveBeenCalledTimes(1);
-    fireEvent.press(screen.getByRole('button', { name: /„Kleiner Bogen“:/ }));
+    await fireEvent.press(screen.getByRole('button', { name: /„Kleiner Bogen“:/ }));
     expect(mockStop).toHaveBeenCalled();
     expect(screen.getAllByRole('img')).toHaveLength(8);
-    fireEvent.press(screen.getByText(i18n.t('lesson.example')));
+    await fireEvent.press(screen.getByText(i18n.t('lesson.example')));
     expect(mockPlay).toHaveBeenCalledTimes(2);
-    fireEvent.press(screen.getByText(i18n.t('lesson.start', { count: 2 })));
+    await fireEvent.press(screen.getByText(i18n.t('lesson.start', { count: 2 })));
     expect(screen.queryByTestId('lesson-example-scroll')).toBeNull();
     const props = mockTask.mock.calls[0]?.[0];
     expect(props?.item).toMatchObject({
@@ -66,7 +66,7 @@ for (const lesson of catalogue.lessons.filter((entry) => entry.unitId === 'aural
       contentVersion: 29,
       index: 0,
     });
-    act(() => props?.onSkipVoice?.());
+    await act(() => props?.onSkipVoice?.());
     expect(mockTask.mock.calls.at(-1)?.[0].item).toMatchObject({
       type: 'CHOIR_PART',
       params: { voice: lesson.id.split('.')[3], piece: 'arch', fifths: 2 },
@@ -78,13 +78,13 @@ for (const lesson of catalogue.lessons.filter((entry) => entry.unitId === 'aural
   });
 }
 
-it('leaves the introduction without opening a microphone task and resets the selected example', () => {
-  open();
-  fireEvent.press(screen.getByTestId('choir-start-aural.l4.choir.tenor.lesson'));
-  fireEvent.press(screen.getByRole('button', { name: /„Kleiner Bogen“:/ }));
-  fireEvent.press(screen.getByText(i18n.t('lesson.home')));
+it('leaves the introduction without opening a microphone task and resets the selected example', async () => {
+  await open();
+  await fireEvent.press(screen.getByTestId('choir-start-aural.l4.choir.tenor.lesson'));
+  await fireEvent.press(screen.getByRole('button', { name: /„Kleiner Bogen“:/ }));
+  await fireEvent.press(screen.getByText(i18n.t('lesson.home')));
   expect(mockTask).not.toHaveBeenCalled();
-  fireEvent.press(screen.getByTestId('choir-start-aural.l4.choir.bass.lesson'));
+  await fireEvent.press(screen.getByTestId('choir-start-aural.l4.choir.bass.lesson'));
   expect(
     screen.getByRole('button', { name: /„Heimweg“:/ }).props['accessibilityState'],
   ).toMatchObject({

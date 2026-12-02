@@ -38,40 +38,42 @@ function required<T>(value: T | undefined): T {
   return value;
 }
 async function start() {
-  renderRouter('./src/app', { initialUrl: '/practice' });
-  fireEvent.press(screen.getByRole('button', { name: 'Wissen, Zuordnen und Reihenfolgen üben' }));
+  await renderRouter('./src/app', { initialUrl: '/practice' });
+  await fireEvent.press(
+    screen.getByRole('button', { name: 'Wissen, Zuordnen und Reihenfolgen üben' }),
+  );
   await settleAct(async () => {
     await Promise.resolve();
   });
 }
-function fill(item: ExerciseItem) {
+async function fill(item: ExerciseItem) {
   if (item.type === 'KNOWLEDGE_MC')
-    fireEvent.press(screen.getByTestId(`answer-${expectedAnswer(item)}`));
+    await fireEvent.press(screen.getByTestId(`answer-${expectedAnswer(item)}`));
   else if (item.type === 'MATCH')
     for (const [index, fact] of item.facts.entries()) {
-      fireEvent.press(screen.getByTestId(`match-term-${String(index)}`));
-      fireEvent.press(screen.getByTestId(`answer-${knowledgeFactId(fact)}`));
+      await fireEvent.press(screen.getByTestId(`match-term-${String(index)}`));
+      await fireEvent.press(screen.getByTestId(`answer-${knowledgeFactId(fact)}`));
     }
   else if (item.type === 'ORDER')
     for (const value of orderedValues(item))
-      fireEvent.press(screen.getByTestId(`order-option-${orderValueId(value)}`));
+      await fireEvent.press(screen.getByTestId(`order-option-${orderValueId(value)}`));
   else throw new Error('Wissensaufgabe erwartet');
 }
 async function toMatch(): Promise<MatchItem> {
   await start();
   const items = createKnowledgeSession(SEED).items;
-  fill(required(items[0]));
-  fireEvent.press(screen.getByText('Prüfen'));
-  fireEvent.press(screen.getByText('Weiter'));
+  await fill(required(items[0]));
+  await fireEvent.press(screen.getByText('Prüfen'));
+  await fireEvent.press(screen.getByText('Weiter'));
   const item = required(items[1]);
   if (item.type !== 'MATCH') throw new Error('Zuordnung fehlt');
   return item;
 }
 async function toOrder(): Promise<OrderItem> {
   const match = await toMatch();
-  fill(match);
-  fireEvent.press(screen.getByText('Prüfen'));
-  fireEvent.press(screen.getByText('Weiter'));
+  await fill(match);
+  await fireEvent.press(screen.getByText('Prüfen'));
+  await fireEvent.press(screen.getByText('Weiter'));
   const item = required(createKnowledgeSession(SEED).items[2]);
   if (item.type !== 'ORDER') throw new Error('Reihenfolge fehlt');
   return item;
@@ -84,18 +86,18 @@ describe('Wissensfragen in der App', () => {
       expect(screen.getByText(`Aufgabe ${String(index + 1)} von 9`)).toBeTruthy();
       expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
       expect(screen.queryByRole('img')).toBeNull();
-      fill(item);
+      await fill(item);
       expect(screen.getByRole('button', { name: 'Prüfen' })).not.toBeDisabled();
-      fireEvent.press(screen.getByText('Prüfen'));
+      await fireEvent.press(screen.getByText('Prüfen'));
       expect(screen.getByText('Richtig!')).toBeTruthy();
       expect(screen.queryByRole('button', { name: 'Noch einmal hören' })).toBeNull();
-      fireEvent.press(screen.getByText(index === 8 ? 'Ergebnis ansehen' : 'Weiter'));
+      await fireEvent.press(screen.getByText(index === 8 ? 'Ergebnis ansehen' : 'Weiter'));
     }
     expect(screen.getByText('9 von 9 Antworten richtig.')).toBeTruthy();
     expect(screen.getByText('9 Antworten ohne Hinweis richtig.')).toBeTruthy();
     expect(mockAudio).not.toHaveBeenCalled();
     await settleAct(async () => {
-      fireEvent.press(screen.getByText('Neuen Übungssatz starten'));
+      await fireEvent.press(screen.getByText('Neuen Übungssatz starten'));
       await Promise.resolve();
     });
     expect(screen.getByText('Aufgabe 1 von 9')).toBeTruthy();
@@ -104,26 +106,26 @@ describe('Wissensfragen in der App', () => {
   it('jede Erklärung kann nur einmal zugeordnet werden; Umordnen löst die alte Verbindung und Löschen entfernt nur die gewählte', async () => {
     const item = await toMatch(),
       first = knowledgeFactId(required(item.facts[0]));
-    fireEvent.press(screen.getByTestId(`answer-${first}`));
+    await fireEvent.press(screen.getByTestId(`answer-${first}`));
     expect(screen.getByText('1 von 3 Begriffen zugeordnet.')).toBeTruthy();
-    fireEvent.press(screen.getByTestId('match-term-1'));
-    fireEvent.press(screen.getByTestId(`answer-${first}`));
+    await fireEvent.press(screen.getByTestId('match-term-1'));
+    await fireEvent.press(screen.getByTestId(`answer-${first}`));
     expect(screen.getByText('1 von 3 Begriffen zugeordnet.')).toBeTruthy();
     expect(screen.getByTestId('match-term-0')).toHaveAccessibleName(/noch nicht zugeordnet/);
     expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
-    fireEvent.press(screen.getByText('Zuordnung löschen'));
+    await fireEvent.press(screen.getByText('Zuordnung löschen'));
     expect(screen.getByText('0 von 3 Begriffen zugeordnet.')).toBeTruthy();
-    fill(item);
+    await fill(item);
     expect(screen.getByRole('button', { name: 'Prüfen' })).not.toBeDisabled();
   });
   it('vertauschte Zuordnung wird pro Paar markiert und die erste Wertung sperrt alle Begriffe', async () => {
     const item = await toMatch(),
       ids = item.facts.map(knowledgeFactId);
     for (const [index, id] of [required(ids[1]), required(ids[0]), required(ids[2])].entries()) {
-      fireEvent.press(screen.getByTestId(`match-term-${String(index)}`));
-      fireEvent.press(screen.getByTestId(`answer-${id}`));
+      await fireEvent.press(screen.getByTestId(`match-term-${String(index)}`));
+      await fireEvent.press(screen.getByTestId(`answer-${id}`));
     }
-    fireEvent.press(screen.getByText('Prüfen'));
+    await fireEvent.press(screen.getByText('Prüfen'));
     expect(screen.getByText('Noch nicht ganz')).toBeTruthy();
     expect(screen.getByTestId('match-term-0')).toHaveAccessibleName(/, falsch$/);
     expect(screen.getByTestId('match-term-2')).toHaveAccessibleName(/, richtig$/);
@@ -135,68 +137,69 @@ describe('Wissensfragen in der App', () => {
   it('Reihenfolge verlangt alle Angaben; Verschieben und Entfernen ändern nur den ungewerteten Entwurf', async () => {
     const item = await toOrder(),
       sorted = orderedValues(item).map(orderValueId);
-    fireEvent.press(screen.getByTestId(`order-option-${required(sorted[0])}`));
+    await fireEvent.press(screen.getByTestId(`order-option-${required(sorted[0])}`));
     expect(screen.getByTestId(`order-option-${required(sorted[0])}`)).toBeDisabled();
     expect(screen.getByTestId('order-up-0')).toHaveTextContent('Nach oben');
     expect(screen.getByTestId('order-up-0')).toHaveAccessibleName(
       `${choiceLabel(item, required(sorted[0]), 'de')} nach oben`,
     );
     expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
-    fireEvent.press(screen.getByTestId(`order-option-${required(sorted[1])}`));
-    fireEvent.press(screen.getByTestId('order-down-0'));
+    await fireEvent.press(screen.getByTestId(`order-option-${required(sorted[1])}`));
+    await fireEvent.press(screen.getByTestId('order-down-0'));
     expect(
       screen.getByText(`Position 1: ${choiceLabel(item, required(sorted[1]), 'de')}`),
     ).toBeTruthy();
-    fireEvent.press(screen.getByTestId('order-up-1'));
+    await fireEvent.press(screen.getByTestId('order-up-1'));
     expect(
       screen.getByText(`Position 1: ${choiceLabel(item, required(sorted[0]), 'de')}`),
     ).toBeTruthy();
-    fireEvent.press(screen.getByTestId('order-remove-1'));
+    await fireEvent.press(screen.getByTestId('order-remove-1'));
     expect(screen.getByTestId(`order-option-${required(sorted[1])}`)).not.toBeDisabled();
-    for (const id of sorted.slice(1)) fireEvent.press(screen.getByTestId(`order-option-${id}`));
+    for (const id of sorted.slice(1))
+      await fireEvent.press(screen.getByTestId(`order-option-${id}`));
     expect(screen.getByRole('button', { name: 'Prüfen' })).not.toBeDisabled();
-    fireEvent.press(screen.getByText('Prüfen'));
+    await fireEvent.press(screen.getByText('Prüfen'));
     expect(screen.getByText('Richtig!')).toBeTruthy();
   });
   it('eine falsche Reihenfolge bleibt nach Prüfen gesperrt und zeigt Positionsfehler als Text', async () => {
     const item = await toOrder(),
       sorted = orderedValues(item).map(orderValueId);
     for (const id of [...sorted].reverse())
-      fireEvent.press(screen.getByTestId(`order-option-${id}`));
-    fireEvent.press(screen.getByText('Prüfen'));
+      await fireEvent.press(screen.getByTestId(`order-option-${id}`));
+    await fireEvent.press(screen.getByText('Prüfen'));
     expect(screen.getByText('Noch nicht ganz')).toBeTruthy();
     expect(screen.getAllByText('falsch')).toHaveLength(4);
     for (let index = 0; index < 4; index++)
       for (const action of ['up', 'down', 'remove'])
         expect(screen.getByTestId(`order-${action}-${String(index)}`)).toBeDisabled();
-    fireEvent.press(screen.getByTestId('order-up-1'));
+    await fireEvent.press(screen.getByTestId('order-up-1'));
     expect(screen.queryByText('Prüfen')).toBeNull();
   });
   it('Hinweise 1 und 2 grenzen ein; erst Hinweis 3 erklärt alle Lösungen und bleibt als Hilfe gezählt', async () => {
     await start();
     const first = required(createKnowledgeSession(SEED).items[0]);
-    fireEvent.press(screen.getByText('Hinweis 1'));
+    await fireEvent.press(screen.getByText('Hinweis 1'));
     expect(screen.getByText(/Vergleiche die Folge der Halbtonschritte/)).toBeTruthy();
-    fireEvent.press(screen.getByText('Hinweis 2'));
+    await fireEvent.press(screen.getByText('Hinweis 2'));
     expect(screen.getByText(/Grenze deine Auswahl/)).toBeTruthy();
-    fireEvent.press(screen.getByText('Lösung erklären'));
+    await fireEvent.press(screen.getByText('Lösung erklären'));
     expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
-    fill(first);
-    fireEvent.press(screen.getByText('Prüfen'));
+    await fill(first);
+    await fireEvent.press(screen.getByText('Prüfen'));
     expect(screen.getByText('Mit Hinweis beantwortet')).toBeTruthy();
     expect(mockAudio).not.toHaveBeenCalled();
   });
   it('Wissensfehler wechseln zum nächsten Typ; die nächste Zuordnung beginnt ohne alte Verbindungen', async () => {
     await start();
     const first = required(createKnowledgeSession(SEED).items[0]);
-    fireEvent.press(
+    await fireEvent.press(
       screen.getByTestId(
         `answer-${required(first.choices.find((id) => id !== expectedAnswer(first)))}`,
       ),
     );
-    fireEvent.press(screen.getByText('Prüfen'));
+    await fireEvent.press(screen.getByText('Prüfen'));
     expect(screen.getByText('Noch nicht ganz')).toBeTruthy();
-    fireEvent.press(screen.getByText('Weiter'));
+    await fireEvent.press(screen.getByText('Weiter'));
     expect(screen.getByText('0 von 3 Begriffen zugeordnet.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
   });
@@ -207,21 +210,21 @@ describe('Wissensfragen in der App', () => {
     'Bezeichnungen und Notenwerte in %s sind vollständig',
     async (locale, label, value) => {
       useSettings.setState({ locale });
-      renderRouter('./src/app', { initialUrl: '/practice' });
+      await renderRouter('./src/app', { initialUrl: '/practice' });
       await settleAct(async () => {
-        fireEvent.press(screen.getByRole('button', { name: label }));
+        await fireEvent.press(screen.getByRole('button', { name: label }));
         await Promise.resolve();
       });
       const items = createKnowledgeSession(SEED).items;
       for (const item of items.slice(0, 2)) {
-        fill(item);
-        fireEvent.press(screen.getByText('Check'));
-        fireEvent.press(screen.getByText('Continue'));
+        await fill(item);
+        await fireEvent.press(screen.getByText('Check'));
+        await fireEvent.press(screen.getByText('Continue'));
       }
       expect(screen.getByText('Question 3 of 9')).toBeTruthy();
       expect(screen.getByRole('button', { name: value })).toBeTruthy();
-      fireEvent.press(screen.getByText('Hint 1'));
-      fireEvent.press(screen.getByText('Hint 2'));
+      await fireEvent.press(screen.getByText('Hint 1'));
+      await fireEvent.press(screen.getByText('Hint 2'));
       expect(screen.queryByText(/exercise\.|glossary:|\{\{|\$t\(/)).toBeNull();
     },
   );

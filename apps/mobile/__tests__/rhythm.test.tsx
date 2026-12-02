@@ -82,39 +82,39 @@ function required<T>(value: T | undefined): T {
   return value;
 }
 async function start() {
-  const router = renderRouter('./src/app', { initialUrl: '/practice' });
-  fireEvent.press(screen.getByRole('button', { name: 'Rhythmus und Taktgliederung üben' }));
+  const router = await renderRouter('./src/app', { initialUrl: '/practice' });
+  await fireEvent.press(screen.getByRole('button', { name: 'Rhythmus und Taktgliederung üben' }));
   await settleAct(async () => {
     await Promise.resolve();
   });
   return router;
 }
-function advance(time: number) {
+async function advance(time: number) {
   mockNow = time;
-  act(() => {
+  await act(() => {
     jest.advanceTimersByTime(30);
   });
 }
 async function begin(item: RhythmItem) {
   const offset = mockPlay.mock.calls.length;
-  await act(() => {
-    fireEvent.press(screen.getByRole('button', { name: 'Einzählen und aufnehmen' }));
+  await act(async () => {
+    await fireEvent.press(screen.getByRole('button', { name: 'Einzählen und aufnehmen' }));
     return Promise.resolve();
   });
   return required(mockPlay.mock.calls[offset]?.[1].when) + (rhythmBeatCount(item) * 60) / item.bpm;
 }
 async function take(item: RhythmItem, mode: 'correct' | 'extra' | 'empty' = 'correct') {
   const beginAt = await begin(item);
-  advance(beginAt + 0.05);
+  await advance(beginAt + 0.05);
   if (mode !== 'empty')
     for (const time of rhythmOnsets(item)) {
-      advance(beginAt + time / 1000 + 0.05);
-      fireEvent(screen.getByTestId('rhythm-tap-pad'), 'pressIn');
+      await advance(beginAt + time / 1000 + 0.05);
+      await fireEvent(screen.getByTestId('rhythm-tap-pad'), 'pressIn');
       if (mode === 'extra' && time === rhythmOnsets(item)[0])
-        fireEvent(screen.getByTestId('rhythm-tap-pad'), 'pressIn');
+        await fireEvent(screen.getByTestId('rhythm-tap-pad'), 'pressIn');
     }
   expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
-  advance(beginAt + rhythmMeasureMs(item) / 1000 + 0.051);
+  await advance(beginAt + rhythmMeasureMs(item) / 1000 + 0.051);
   return beginAt;
 }
 function first(): RhythmItem {
@@ -126,8 +126,8 @@ describe('Rhythmusaufnahme und Taktgliederung in der App', () => {
   it('übt langsamer in Schleifen ohne Antwort und prüft danach im Originaltempo', async () => {
     await start();
     const item = first();
-    fireEvent.press(screen.getByTestId('rhythm-mode-practice'));
-    fireEvent.press(screen.getByText('Langsamer −5'));
+    await fireEvent.press(screen.getByTestId('rhythm-mode-practice'));
+    await fireEvent.press(screen.getByText('Langsamer −5'));
     const practiceBpm = item.bpm - 5;
     expect(screen.getByText(new RegExp(`${String(practiceBpm)} BPM`))).toBeTruthy();
     expect(screen.getByTestId('rhythm-practice-tempo').props['aria-live']).toBe('polite');
@@ -136,63 +136,63 @@ describe('Rhythmusaufnahme und Taktgliederung in der App', () => {
       'aria-label',
       i18n.t('exercise.rhythmMode'),
     );
-    fireEvent.press(screen.getByText('Metronom: Durchgehend'));
-    fireEvent.press(screen.getByText('Aus'));
-    await act(() => {
-      fireEvent.press(screen.getByText('Übung starten'));
+    await fireEvent.press(screen.getByText('Metronom: Durchgehend'));
+    await fireEvent.press(screen.getByText('Aus'));
+    await act(async () => {
+      await fireEvent.press(screen.getByText('Übung starten'));
       return Promise.resolve();
     });
     expect(mockPlay).not.toHaveBeenCalled();
     const source = { ...item, bpm: practiceBpm },
       beginAt = mockNow + 0.35 + (rhythmBeatCount(item) * 60) / practiceBpm;
     for (const time of rhythmOnsets(source)) {
-      advance(beginAt + time / 1000 + 0.05);
-      fireEvent(screen.getByTestId('rhythm-tap-pad'), 'pressIn');
+      await advance(beginAt + time / 1000 + 0.05);
+      await fireEvent(screen.getByTestId('rhythm-tap-pad'), 'pressIn');
     }
-    advance(beginAt + rhythmMeasureMs(source) / 1000 + 0.051);
+    await advance(beginAt + rhythmMeasureMs(source) / 1000 + 0.051);
     expect(screen.getByText(/Runde 1:.*0 zusätzliche Anschläge\. Ohne Wertung/)).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
     expect(screen.getByText(/Einzählen: 1 von/)).toBeTruthy();
-    fireEvent.press(screen.getByText('Übung stoppen'));
+    await fireEvent.press(screen.getByText('Übung stoppen'));
     expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
-    fireEvent.press(screen.getByTestId('rhythm-mode-test'));
+    await fireEvent.press(screen.getByTestId('rhythm-mode-test'));
     await take(item);
     const clicks = mockPlay.mock.calls.filter((call) => call[0].octave >= 5);
     expect((clicks[1]?.[1].when ?? 0) - (clicks[0]?.[1].when ?? 0)).toBeCloseTo(60 / item.bpm);
-    fireEvent.press(screen.getByText('Prüfen'));
+    await fireEvent.press(screen.getByText('Prüfen'));
     expect(screen.getByText('Mit Hinweis beantwortet')).toBeTruthy();
   });
   it('kann einen einzelnen Übungsdurchlauf nur einzählen und danach lautlos üben', async () => {
     await start();
     const item = first();
-    fireEvent.press(screen.getByTestId('rhythm-mode-practice'));
-    fireEvent.press(screen.getByText('Schleife an'));
-    fireEvent.press(screen.getByText('Metronom: Durchgehend'));
-    fireEvent.press(screen.getByText('Nur Einzählen'));
-    await act(() => {
-      fireEvent.press(screen.getByText('Übung starten'));
+    await fireEvent.press(screen.getByTestId('rhythm-mode-practice'));
+    await fireEvent.press(screen.getByText('Schleife an'));
+    await fireEvent.press(screen.getByText('Metronom: Durchgehend'));
+    await fireEvent.press(screen.getByText('Nur Einzählen'));
+    await act(async () => {
+      await fireEvent.press(screen.getByText('Übung starten'));
       return Promise.resolve();
     });
     expect(mockPlay).toHaveBeenCalledTimes(rhythmBeatCount(item));
     const beginAt = 10.35 + (rhythmBeatCount(item) * 60) / item.bpm;
-    advance(beginAt + rhythmMeasureMs(item) / 1000 + 0.051);
+    await advance(beginAt + rhythmMeasureMs(item) / 1000 + 0.051);
     expect(screen.getByText(/Runde 1:.*Ohne Wertung/)).toBeTruthy();
     expect(
       screen.getByText('Übungsrunde beendet. Du kannst erneut üben oder zur Prüfung wechseln.'),
     ).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
-    fireEvent.press(screen.getByText('Metronom: Nur Einzählen'));
-    fireEvent.press(screen.getByText('Aus'));
-    act(() => {
+    await fireEvent.press(screen.getByText('Metronom: Nur Einzählen'));
+    await fireEvent.press(screen.getByText('Aus'));
+    await act(() => {
       useSettings.setState({ sound: false });
     });
-    await act(() => {
-      fireEvent.press(screen.getByText('Übung starten'));
+    await act(async () => {
+      await fireEvent.press(screen.getByText('Übung starten'));
       return Promise.resolve();
     });
     expect(mockPlay).toHaveBeenCalledTimes(rhythmBeatCount(item));
     expect(screen.getByText(/Einzählen: 1 von/)).toBeTruthy();
-    fireEvent.press(screen.getByText('Übung stoppen'));
+    await fireEvent.press(screen.getByText('Übung stoppen'));
   });
   it('sechs Aufgaben lassen sich mit Audio-Uhr und Latenzbezug korrekt abschließen; Neustart leert die Aufnahme', async () => {
     await start();
@@ -204,11 +204,11 @@ describe('Rhythmusaufnahme und Taktgliederung in der App', () => {
       if (item.type === 'RHYTHM_TAP') {
         await take(item);
         expect(screen.getByText(/Gemeldete Audio-Verzögerung: 50 ms/)).toBeTruthy();
-      } else fireEvent.press(screen.getByTestId(`answer-${expectedAnswer(item)}`));
-      fireEvent.press(screen.getByText('Prüfen'));
+      } else await fireEvent.press(screen.getByTestId(`answer-${expectedAnswer(item)}`));
+      await fireEvent.press(screen.getByText('Prüfen'));
       expect(screen.getByText('Richtig!')).toBeTruthy();
       if (item.type === 'RHYTHM_TAP') expect(screen.getByTestId('rhythm-tap-pad')).toBeDisabled();
-      fireEvent.press(screen.getByText(index === 5 ? 'Ergebnis ansehen' : 'Weiter'));
+      await fireEvent.press(screen.getByText(index === 5 ? 'Ergebnis ansehen' : 'Weiter'));
     }
     expect(screen.getByText('6 von 6 Antworten richtig.')).toBeTruthy();
     expect(screen.getByText('6 Antworten ohne Hinweis richtig.')).toBeTruthy();
@@ -217,7 +217,7 @@ describe('Rhythmusaufnahme und Taktgliederung in der App', () => {
     });
     expect(mockStopAll).not.toHaveBeenCalled();
     await settleAct(async () => {
-      fireEvent.press(screen.getByText('Neuen Übungssatz starten'));
+      await fireEvent.press(screen.getByText('Neuen Übungssatz starten'));
       await Promise.resolve();
     });
     expect(screen.getByText('0 Anschläge aufgenommen.')).toBeTruthy();
@@ -228,16 +228,16 @@ describe('Rhythmusaufnahme und Taktgliederung in der App', () => {
     const item = first(),
       beginAt = await begin(item);
     expect(screen.getByText(/Einzählen: 1 von/)).toBeTruthy();
-    fireEvent(screen.getByTestId('rhythm-tap-pad'), 'pressIn');
+    await fireEvent(screen.getByTestId('rhythm-tap-pad'), 'pressIn');
     expect(screen.getByText('0 Anschläge aufgenommen.')).toBeTruthy();
-    advance(beginAt + 0.05);
+    await advance(beginAt + 0.05);
     expect(screen.getByTestId('rhythm-tap-pad')).not.toBeDisabled();
-    fireEvent(screen.getByTestId('rhythm-tap-pad'), 'accessibilityAction', {
+    await fireEvent(screen.getByTestId('rhythm-tap-pad'), 'accessibilityAction', {
       nativeEvent: { actionName: 'activate' },
     });
     expect(screen.getByText('1 Anschlag aufgenommen.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
-    fireEvent.press(screen.getByText('Aufnahme abbrechen'));
+    await fireEvent.press(screen.getByText('Aufnahme abbrechen'));
     expect(screen.getByText('0 Anschläge aufgenommen.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
     expect(mockPlay.mock.calls.length).toBe(rhythmBeatCount(item) * 2);
@@ -249,7 +249,7 @@ describe('Rhythmusaufnahme und Taktgliederung in der App', () => {
     await start();
     const item = first();
     await take(item, 'extra');
-    fireEvent.press(screen.getByText('Prüfen'));
+    await fireEvent.press(screen.getByText('Prüfen'));
     expect(screen.getByText('Noch nicht ganz')).toBeTruthy();
     expect(screen.getByText(/Zusätzliche Anschläge:/)).toBeTruthy();
     expect(screen.getByTestId('rhythm-tap-pad')).toBeDisabled();
@@ -260,12 +260,12 @@ describe('Rhythmusaufnahme und Taktgliederung in der App', () => {
     await start();
     await take(first(), 'empty');
     expect(screen.getByRole('button', { name: 'Prüfen' })).not.toBeDisabled();
-    fireEvent.press(screen.getByText('Neu aufnehmen'));
+    await fireEvent.press(screen.getByText('Neu aufnehmen'));
     await act(() => Promise.resolve());
     expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
-    fireEvent.press(screen.getByText('Aufnahme abbrechen'));
+    await fireEvent.press(screen.getByText('Aufnahme abbrechen'));
     await take(first(), 'empty');
-    fireEvent.press(screen.getByText('Prüfen'));
+    await fireEvent.press(screen.getByText('Prüfen'));
     expect(screen.getByText('Noch nicht ganz')).toBeTruthy();
     expect(screen.getAllByText('fehlt oder außerhalb der Toleranz').length).toBe(
       rhythmOnsets(first()).length,
@@ -274,12 +274,12 @@ describe('Rhythmusaufnahme und Taktgliederung in der App', () => {
   it('Hinweis 3 bietet ein Klangbeispiel; es enthält Pausen und korrekte Einsätze und wird als Hilfe gewertet', async () => {
     await start();
     const item = first();
-    fireEvent.press(screen.getByText('Hinweis 1'));
-    fireEvent.press(screen.getByText('Hinweis 2'));
+    await fireEvent.press(screen.getByText('Hinweis 1'));
+    await fireEvent.press(screen.getByText('Hinweis 2'));
     expect(screen.queryByText('Rhythmus als Beispiel anhören')).toBeNull();
-    fireEvent.press(screen.getByText('Lösung erklären'));
-    await act(() => {
-      fireEvent.press(screen.getByText('Rhythmus als Beispiel anhören'));
+    await fireEvent.press(screen.getByText('Lösung erklären'));
+    await act(async () => {
+      await fireEvent.press(screen.getByText('Rhythmus als Beispiel anhören'));
       return Promise.resolve();
     });
     const targets = mockPlay.mock.calls.filter((call) => call[0].octave === 4),
@@ -292,20 +292,20 @@ describe('Rhythmusaufnahme und Taktgliederung in der App', () => {
     );
     expect(targets).toHaveLength(rhythmOnsets(item).length);
     await take(item);
-    fireEvent.press(screen.getByText('Prüfen'));
+    await fireEvent.press(screen.getByText('Prüfen'));
     expect(screen.getByText('Mit Hinweis beantwortet')).toBeTruthy();
     expect(mockStopAll).not.toHaveBeenCalled();
   });
   it('plant das Klangbeispiel im gewählten Übungstempo', async () => {
     await start();
     const item = first();
-    fireEvent.press(screen.getByTestId('rhythm-mode-practice'));
-    fireEvent.press(screen.getByText('Langsamer −5'));
-    fireEvent.press(screen.getByText('Hinweis 1'));
-    fireEvent.press(screen.getByText('Hinweis 2'));
-    fireEvent.press(screen.getByText('Lösung erklären'));
-    await act(() => {
-      fireEvent.press(screen.getByText('Rhythmus als Beispiel anhören'));
+    await fireEvent.press(screen.getByTestId('rhythm-mode-practice'));
+    await fireEvent.press(screen.getByText('Langsamer −5'));
+    await fireEvent.press(screen.getByText('Hinweis 1'));
+    await fireEvent.press(screen.getByText('Hinweis 2'));
+    await fireEvent.press(screen.getByText('Lösung erklären'));
+    await act(async () => {
+      await fireEvent.press(screen.getByText('Rhythmus als Beispiel anhören'));
       return Promise.resolve();
     });
     const clickTimes = mockPlay.mock.calls
@@ -316,28 +316,28 @@ describe('Rhythmusaufnahme und Taktgliederung in der App', () => {
 
   it('verwirft einen Übungsdurchlauf im Hintergrund und zeigt erneute Audiofehler an', async () => {
     await start();
-    fireEvent.press(screen.getByTestId('rhythm-mode-practice'));
+    await fireEvent.press(screen.getByTestId('rhythm-mode-practice'));
     const startButton = () => screen.getByText('Übung starten');
-    await act(() => {
-      fireEvent.press(startButton());
+    await act(async () => {
+      await fireEvent.press(startButton());
       return Promise.resolve();
     });
     expect(mockStops.length).toBeGreaterThan(0);
-    act(() => {
+    await act(() => {
       mockStateListeners.forEach((listener) => {
         listener('background');
       });
     });
     for (const stop of mockStops) expect(stop).toHaveBeenCalledTimes(1);
     expect(startButton()).toBeTruthy();
-    act(() => {
+    await act(() => {
       mockStateListeners.forEach((listener) => {
         listener('active');
       });
     });
     mockResume.mockRejectedValueOnce(new Error('Audio unavailable'));
-    await act(() => {
-      fireEvent.press(startButton());
+    await act(async () => {
+      await fireEvent.press(startButton());
       return Promise.resolve();
     });
     expect(screen.getByText(/Der Klang konnte nicht gestartet werden/)).toBeTruthy();
@@ -345,13 +345,13 @@ describe('Rhythmusaufnahme und Taktgliederung in der App', () => {
   });
   it('Hör-Pause überspringt drei Aufnahmeaufgaben; die drei Taktfragen bleiben', async () => {
     await start();
-    fireEvent.press(screen.getByText('Gerade nicht hören'));
+    await fireEvent.press(screen.getByText('Gerade nicht hören'));
     for (const [index, item] of createRhythmSession(SEED)
       .items.filter((item) => item.type === 'METER_IDENTIFY')
       .entries()) {
-      fireEvent.press(screen.getByTestId(`answer-${expectedAnswer(item)}`));
-      fireEvent.press(screen.getByText('Prüfen'));
-      fireEvent.press(screen.getByText(index === 2 ? 'Ergebnis ansehen' : 'Weiter'));
+      await fireEvent.press(screen.getByTestId(`answer-${expectedAnswer(item)}`));
+      await fireEvent.press(screen.getByText('Prüfen'));
+      await fireEvent.press(screen.getByText(index === 2 ? 'Ergebnis ansehen' : 'Weiter'));
     }
     expect(screen.getByText('3 von 3 Antworten richtig.')).toBeTruthy();
     expect(screen.getByText('3 Hörfragen übersprungen; sie zählen nicht als Fehler.')).toBeTruthy();
@@ -366,23 +366,23 @@ describe('Rhythmusaufnahme und Taktgliederung in der App', () => {
         }),
     );
     await start();
-    fireEvent.press(screen.getByText('Einzählen und aufnehmen'));
-    fireEvent.press(screen.getByText('Aufnahme abbrechen'));
+    await fireEvent.press(screen.getByText('Einzählen und aufnehmen'));
+    await fireEvent.press(screen.getByText('Aufnahme abbrechen'));
     await act(() => {
       resume?.();
       return Promise.resolve();
     });
     expect(mockPlay).not.toHaveBeenCalled();
-    fireEvent.press(screen.getByText('Einzählen und aufnehmen'));
-    fireEvent.press(screen.getByText('Profil'));
+    await fireEvent.press(screen.getByText('Einzählen und aufnehmen'));
+    await fireEvent.press(screen.getByText('Profil'));
     await act(() => {
       resume?.();
       return Promise.resolve();
     });
     expect(mockPlay).not.toHaveBeenCalled();
-    fireEvent.press(screen.getByText('Üben'));
-    fireEvent.press(screen.getByText('Einzählen und aufnehmen'));
-    fireEvent.press(screen.getByText('Gerade nicht hören'));
+    await fireEvent.press(screen.getByText('Üben'));
+    await fireEvent.press(screen.getByText('Einzählen und aufnehmen'));
+    await fireEvent.press(screen.getByText('Gerade nicht hören'));
     await act(() => {
       resume?.();
       return Promise.resolve();
@@ -392,7 +392,7 @@ describe('Rhythmusaufnahme und Taktgliederung in der App', () => {
   it('Hintergrund verwirft einen laufenden Take und stoppt ausschließlich seine vorgeplanten Stimmen', async () => {
     await start();
     await begin(first());
-    act(() => {
+    await act(() => {
       mockStateListeners.forEach((listener) => {
         listener('background');
       });
@@ -407,8 +407,8 @@ describe('Rhythmusaufnahme und Taktgliederung in der App', () => {
   it('teilweise fehlgeschlagene Planung stoppt angelegte Stimmen; Audiofehler erzeugt keine Antwort', async () => {
     await start();
     mockFailAt = 3;
-    await act(() => {
-      fireEvent.press(screen.getByText('Einzählen und aufnehmen'));
+    await act(async () => {
+      await fireEvent.press(screen.getByText('Einzählen und aufnehmen'));
       return Promise.resolve();
     });
     expect(screen.getByText(/Der Klang konnte nicht gestartet werden/)).toBeTruthy();
@@ -417,7 +417,7 @@ describe('Rhythmusaufnahme und Taktgliederung in der App', () => {
       expect(stop).toHaveBeenCalledTimes(1);
     });
     expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
-    fireEvent.press(screen.getByText('Gerade nicht hören'));
+    await fireEvent.press(screen.getByText('Gerade nicht hören'));
     expect(screen.getByText('Aufgabe 2 von 6')).toBeTruthy();
   });
   it.each([
@@ -427,15 +427,15 @@ describe('Rhythmusaufnahme und Taktgliederung in der App', () => {
     'Bezeichnungen und Notenwerte in %s sind vollständig',
     async (locale, label, note) => {
       useSettings.setState({ locale });
-      renderRouter('./src/app', { initialUrl: '/practice' });
+      await renderRouter('./src/app', { initialUrl: '/practice' });
       await settleAct(async () => {
-        fireEvent.press(screen.getByRole('button', { name: label }));
+        await fireEvent.press(screen.getByRole('button', { name: label }));
         await Promise.resolve();
       });
       expect(screen.getByText('Question 1 of 6')).toBeTruthy();
       expect(screen.getByTestId('exercise-question').props['aria-label']).toContain(note);
-      fireEvent.press(screen.getByText('Hint 1'));
-      fireEvent.press(screen.getByText('Hint 2'));
+      await fireEvent.press(screen.getByText('Hint 1'));
+      await fireEvent.press(screen.getByText('Hint 2'));
       expect(screen.queryByText(/exercise\.|glossary:|\{\{|\$t\(/)).toBeNull();
     },
   );

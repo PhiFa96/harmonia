@@ -47,26 +47,26 @@ beforeEach(async () => {
     status: { remaining: 1, limit: 1, resetAt: Date.now() + 86400000, run: null },
   });
 });
-it('offers guests an account and no invented score', () => {
+it('offers guests an account and no invented score', async () => {
   useAuthState.setState({ session: null });
-  renderRouter({ index: Fixture });
+  await renderRouter({ index: Fixture });
   expect(screen.getByRole('button', { name: 'Zum Konto' })).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Lauf starten' })).toBeNull();
 });
 it('shows a live server run without hints and requires explicit abandonment', async () => {
   useRush.setState({ run });
-  renderRouter({ index: Fixture });
+  await renderRouter({ index: Fixture });
   expect(screen.getByTestId('rush-clock')).toBeTruthy();
   expect(screen.queryByText('Hinweis 1')).toBeNull();
-  fireEvent.press(screen.getByRole('button', { name: 'Lauf beenden' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Lauf beenden' }));
   expect(screen.getByRole('button', { name: 'Weiterspielen' })).toBeTruthy();
   expect(endRush).not.toHaveBeenCalled();
-  fireEvent.press(screen.getByRole('button', { name: 'Lauf abbrechen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Lauf abbrechen' }));
   await waitFor(() => {
     expect(endRush).toHaveBeenCalledWith(run.id, true);
   });
 });
-it('shows confirmed rewards separately from a lesson pass', () => {
+it('shows confirmed rewards separately from a lesson pass', async () => {
   useRush.setState({
     run: {
       ...run,
@@ -80,14 +80,14 @@ it('shows confirmed rewards separately from a lesson pass', () => {
     },
     status: { remaining: 0, limit: 1, resetAt: Date.now() + 86400000, run: null },
   });
-  renderRouter({ index: Fixture });
+  await renderRouter({ index: Fixture });
   expect(screen.getByText('2 XP wurden gutgeschrieben.')).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Lauf starten' })).toBeDisabled();
   expect(screen.getByRole('button', { name: 'Abos ansehen' })).toBeTruthy();
 });
-it('hides another account’s active run immediately', () => {
+it('hides another account’s active run immediately', async () => {
   useRush.setState({ owner: 'other', run });
-  renderRouter({ index: Fixture });
+  await renderRouter({ index: Fixture });
   expect(screen.queryByTestId('rush-clock')).toBeNull();
 });
 it('accepts a first answer during a refresh and then disables controls until confirmation', async () => {
@@ -99,12 +99,12 @@ it('accepts a first answer during a refresh and then disables controls until con
       }),
   );
   useRush.setState({ run, loading: true });
-  renderRouter({ index: Fixture });
+  await renderRouter({ index: Fixture });
   const answer = screen.getAllByRole('radio')[0];
   if (!answer) throw new Error('Expected an answer option');
   expect(answer).toBeEnabled();
-  fireEvent.press(answer);
-  fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
+  await fireEvent.press(answer);
+  await fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
   expect(answerRush).toHaveBeenCalledTimes(1);
   for (const radio of screen.getAllByRole('radio')) expect(radio).toBeDisabled();
   expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
@@ -115,7 +115,7 @@ it('accepts a first answer during a refresh and then disables controls until con
 });
 it.each(['en-US', 'en-GB'] as const)('uses natural English labels in %s', async (locale) => {
   await i18n.changeLanguage(locale);
-  renderRouter({ index: Fixture });
+  await renderRouter({ index: Fixture });
   expect(screen.getByRole('button', { name: 'Survival' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'All time' })).toBeTruthy();
   expect(screen.getByText('Theory Rush')).toBeTruthy();

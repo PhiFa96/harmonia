@@ -12,6 +12,7 @@ import { RADIUS, SPACE, TOUCH } from '@harmonia/ui';
 import { AppText, Button, Card, MusicText, useUiTheme } from '@harmonia/ui/native';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { ViewInstance } from 'react-native';
 import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useMusicLocale } from '@/i18n';
 import { useWebChoiceInput } from './use-web-choice-input';
@@ -28,7 +29,7 @@ export function SignatureAnswerInput({ item, answer, result, showSolution, onSel
     locale = useMusicLocale(),
     { colors } = useUiTheme();
   const [alter, setAlter] = useState<1 | -1>(1);
-  const group = useRef<View>(null);
+  const group = useRef<ViewInstance>(null);
   useWebChoiceInput(group, {
     choices: ['1', '-1'],
     enabled: !result,

@@ -80,8 +80,8 @@ const unit = 'notation.l2.clefs-registers';
 async function intro(id: string) {
   const lesson = required(lessonPlan(catalogue, id));
   for (let i = 1; i < lesson.introduction.length; i++)
-    fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
-  fireEvent.press(
+    await fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
+  await fireEvent.press(
     screen.getByRole('button', { name: `Mit ${String(lesson.exercises.length)} Aufgaben starten` }),
   );
   await settleAct(async () => {
@@ -89,7 +89,7 @@ async function intro(id: string) {
   });
   return createLessonSession(lesson, SEED);
 }
-function answer(item: ExerciseItem, wrong = false) {
+async function answer(item: ExerciseItem, wrong = false) {
   expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
   if (item.type === 'KEY_FIND') {
     // Eingemischte Wiederholungsaufgaben früherer Lektionen (z. B. pitch-match) zeigen kein großes System.
@@ -98,31 +98,31 @@ function answer(item: ExerciseItem, wrong = false) {
         screen.getByTestId('grand-staff-example', { includeHiddenElements: true }),
       ).toBeTruthy();
     const target = Number(expectedAnswer(item).slice(4));
-    fireEvent.press(
+    await fireEvent.press(
       screen.getByTestId(`piano-key-${String(wrong ? (target === 60 ? 59 : 60) : target)}`),
     );
   } else {
     if (item.type === 'NOTE_NAME' && item.presentation === 'octave-name')
       expect(screen.queryByTestId('grand-staff-example')).toBeNull();
-    fireEvent.press(
+    await fireEvent.press(
       screen.getByTestId(
         `answer-${wrong ? required(item.choices.find((a) => a !== expectedAnswer(item))) : expectedAnswer(item)}`,
       ),
     );
   }
-  fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
 }
 describe('Bassschlüssel und Oktavnamen im App-Spieler', () => {
   it.each(['bass', 'grand', 'names'])(
     '%s: vollständig bearbeiten und als Version 12 speichern',
     async (name) => {
       const id = unit + '.' + name;
-      renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
+      await renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
       const session = await intro(id);
       for (const item of session.initial.items) {
-        answer(item);
+        await answer(item);
         expect(screen.getByText('Richtig!')).toBeTruthy();
-        fireEvent.press(screen.getByTestId('exercise-next'));
+        await fireEvent.press(screen.getByTestId('exercise-next'));
       }
       await waitFor(() => {
         expect(mockSave).toHaveBeenCalledTimes(1);
@@ -137,33 +137,33 @@ describe('Bassschlüssel und Oktavnamen im App-Spieler', () => {
     },
   );
   it('mittleres c aus beiden Schlüsseln spielt jeweils nur einen Ton', async () => {
-    renderRouter('./src/app', { initialUrl: `/lesson?id=${unit}.grand` });
-    fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
+    await renderRouter('./src/app', { initialUrl: `/lesson?id=${unit}.grand` });
+    await fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
     for (const caption of [
       'c¹ = C4 im Violinschlüssel',
       'c¹ = C4 im Bassschlüssel: dieselbe Taste',
     ]) {
       if (caption.includes('Bassschlüssel:'))
-        fireEvent.press(screen.getByRole('button', { name: caption }));
+        await fireEvent.press(screen.getByRole('button', { name: caption }));
       expect(
         screen.getByTestId('grand-staff-example', { includeHiddenElements: true }),
       ).toBeTruthy();
       mockPlay.mockClear();
       await act(async () => {
-        fireEvent.press(screen.getByRole('button', { name: 'Klangbeispiel' }));
+        await fireEvent.press(screen.getByRole('button', { name: 'Klangbeispiel' }));
         await Promise.resolve();
       });
       expect(mockPlay).toHaveBeenCalledTimes(1);
       expect(mockPlay.mock.calls[0]?.[0]).toEqual({ letter: 'C', alter: 0, octave: 4 });
-      fireEvent.press(screen.getByRole('button', { name: 'Wiedergabe stoppen' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Wiedergabe stoppen' }));
     }
   });
   it('falsche Oktavantwort erhält eine neue Quellhöhe und getrennte Wiederholungsstatistik', async () => {
     const id = unit + '.names';
-    renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
+    await renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
     let session = await intro(id);
     for (const [i, item] of session.initial.items.entries()) {
-      answer(item, i === 0);
+      await answer(item, i === 0);
       session = nextLessonExercise(
         answerLesson(
           session,
@@ -172,11 +172,11 @@ describe('Bassschlüssel und Oktavnamen im App-Spieler', () => {
             : expectedAnswer(item),
         ),
       );
-      fireEvent.press(screen.getByTestId('exercise-next'));
+      await fireEvent.press(screen.getByTestId('exercise-next'));
     }
-    fireEvent.press(screen.getByRole('button', { name: 'Wiederholung starten' }));
-    answer(required(session.review?.items[0]));
-    fireEvent.press(screen.getByTestId('exercise-next'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Wiederholung starten' }));
+    await answer(required(session.review?.items[0]));
+    await fireEvent.press(screen.getByTestId('exercise-next'));
     await waitFor(() => {
       expect(mockSave).toHaveBeenCalledTimes(1);
     });

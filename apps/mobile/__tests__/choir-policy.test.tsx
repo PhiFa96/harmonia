@@ -19,7 +19,7 @@ for (const locale of ['de', 'en-US', 'en-GB'] as const)
       { voice: 'tenor', piece: 'home', fifths: 0, edition: 2 },
       createRng(1),
     );
-    const app = render(
+    const app = await render(
       <UiProvider scheme="light">
         <ChoirAnswerInput item={tenor} answer={null} onSelect={jest.fn()} />
       </UiProvider>,
@@ -41,7 +41,7 @@ for (const locale of ['de', 'en-US', 'en-GB'] as const)
       { voice: 'soprano', piece: 'home', fifths: 0, edition: 2 },
       createRng(1),
     );
-    app.rerender(
+    await app.rerender(
       <UiProvider scheme="light">
         <ChoirAnswerInput item={soprano} answer={null} onSelect={jest.fn()} />
       </UiProvider>,

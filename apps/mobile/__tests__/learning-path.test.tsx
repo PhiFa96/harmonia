@@ -50,7 +50,7 @@ describe('Lernpfad und gesicherte Lektionszugänge', () => {
         expanded: ['aural.l4.choir'],
         memory: true,
       });
-      renderRouter('./src/app', { initialUrl: '/' });
+      await renderRouter('./src/app', { initialUrl: '/' });
       const prerequisite = catalogue.units.find((unit) => unit.id === 'scales.l2.key-reading');
       if (!prerequisite) throw Error('Missing key reading unit');
       const label = i18n.t('path.prerequisite', { title: title(prerequisite.titleKey) });
@@ -63,7 +63,7 @@ describe('Lernpfad und gesicherte Lektionszugänge', () => {
         ).toBeDisabled();
         expect(row.getByRole('button', { name: label })).toBeTruthy();
       }
-      fireEvent.press(
+      await fireEvent.press(
         within(screen.getByTestId('path-lesson-aural.l4.choir.soprano.lesson')).getByRole(
           'button',
           { name: label },
@@ -71,7 +71,7 @@ describe('Lernpfad und gesicherte Lektionszugänge', () => {
       );
       expect(useLearningState.getState()).toMatchObject({ areaId: 'area.scales', level: 2 });
       expect(useLearningState.getState().expanded).toContain(prerequisite.id);
-      fireEvent.press(
+      await fireEvent.press(
         screen.getByRole('button', {
           name: i18n.t('lesson.openNamed', {
             title: title('content.signatureReading.lessonTitle'),
@@ -79,19 +79,21 @@ describe('Lernpfad und gesicherte Lektionszugänge', () => {
         }),
       );
       expect(screen.getByTestId('lesson-example-scroll')).toBeTruthy();
-      fireEvent.press(screen.getByText(i18n.t('lesson.introNext')));
-      fireEvent.press(screen.getByText(i18n.t('lesson.introNext')));
+      await fireEvent.press(screen.getByText(i18n.t('lesson.introNext')));
+      await fireEvent.press(screen.getByText(i18n.t('lesson.introNext')));
       const plan = lessonPlan(catalogue, 'scales.l2.key-reading.lesson');
       if (!plan) throw Error('Missing key reading plan');
       expect(plan.newCount).toBe(10);
-      fireEvent.press(screen.getByText(i18n.t('lesson.start', { count: plan.exercises.length })));
+      await fireEvent.press(
+        screen.getByText(i18n.t('lesson.start', { count: plan.exercises.length })),
+      );
       await waitFor(() => {
         expect(screen.getAllByTestId(/^answer-tonality:major:/)).toHaveLength(4);
       });
       expect(screen.queryByTestId('choir-trainer')).toBeNull();
     },
   );
-  it('ein direkter Sopran-Link umgeht fehlendes Vorzeichenlesen nicht', () => {
+  it('ein direkter Sopran-Link umgeht fehlendes Vorzeichenlesen nicht', async () => {
     const progress = catalogue.lessons
       .filter((lesson) => !['aural.l4.choir', 'scales.l2.key-reading'].includes(lesson.unitId))
       .map((lesson) => ({
@@ -102,12 +104,12 @@ describe('Lernpfad und gesicherte Lektionszugänge', () => {
         total: 10,
       }));
     useLearningState.setState({ path: learningPath(catalogue, progress) });
-    renderRouter('./src/app', { initialUrl: '/lesson?id=aural.l4.choir.soprano.lesson' });
+    await renderRouter('./src/app', { initialUrl: '/lesson?id=aural.l4.choir.soprano.lesson' });
     expect(screen.getByRole('alert')).toHaveTextContent(i18n.t('path.independentLessonLocked'));
     expect(screen.queryByTestId('lesson-example-scroll')).toBeNull();
   });
-  it('zeigt Status, die verbindliche Regel und gesperrte weitere Lektionen', () => {
-    renderRouter('./src/app', { initialUrl: '/' });
+  it('zeigt Status, die verbindliche Regel und gesperrte weitere Lektionen', async () => {
+    await renderRouter('./src/app', { initialUrl: '/' });
     expect(screen.getByText('Dein Lernpfad')).toBeTruthy();
     expect(screen.getByText(/mindestens 80 % richtige Erstversuchsantworten/)).toBeTruthy();
     const unit = useLearningState
@@ -115,7 +117,7 @@ describe('Lernpfad und gesicherte Lektionszugänge', () => {
       .path.find((u) => u.status === 'open' && u.lessons.length > 1);
     if (!unit) throw new Error('Einheit fehlt');
     const card = within(screen.getByTestId(`lesson-group-${unit.id}`));
-    fireEvent.press(
+    await fireEvent.press(
       card.getByRole('button', { name: `Lektionen in ${title(unit.titleKey)} anzeigen` }),
     );
     const first = unit.lessons[0],
@@ -124,23 +126,23 @@ describe('Lernpfad und gesicherte Lektionszugänge', () => {
     expect(card.getByRole('button', { name: `${title(first.titleKey)} öffnen` })).toBeEnabled();
     expect(card.getByRole('button', { name: `${title(second.titleKey)} öffnen` })).toBeDisabled();
   });
-  it('ein direkter Link umgeht die Freischaltung nicht', () => {
+  it('ein direkter Link umgeht die Freischaltung nicht', async () => {
     const locked = useLearningState
       .getState()
       .path.flatMap((u) => u.lessons)
       .find((l) => l.status === 'locked');
     if (!locked) throw new Error('Lektion fehlt');
-    renderRouter('./src/app', { initialUrl: `/lesson?id=${locked.id}` });
+    await renderRouter('./src/app', { initialUrl: `/lesson?id=${locked.id}` });
     expect(screen.getByText(/Diese Lektion ist noch gesperrt/)).toBeTruthy();
     expect(screen.queryByText(/^Aufgabe 1 von/)).toBeNull();
   });
-  it('Kontowechsel und Ladephase zeigen keine fremde oder noch ungeprüfte Lektion', () => {
+  it('Kontowechsel und Ladephase zeigen keine fremde oder noch ungeprüfte Lektion', async () => {
     useLearningState.setState({ scope: 'another-account' });
-    renderRouter('./src/app', { initialUrl: '/lesson' });
+    await renderRouter('./src/app', { initialUrl: '/lesson' });
     expect(screen.getByText('Lernpfad wird geladen …')).toBeTruthy();
     expect(screen.queryByText(/^Einführung 1 von/)).toBeNull();
   });
-  it('getestete Einheiten sind ohne Abschlussgutschrift freiwillig erreichbar', () => {
+  it('getestete Einheiten sind ohne Abschlussgutschrift freiwillig erreichbar', async () => {
     useLearningState.setState({
       path: learningPath(
         catalogue,
@@ -150,60 +152,64 @@ describe('Lernpfad und gesicherte Lektionszugänge', () => {
     });
     const lesson = catalogue.lessons.find((l) => l.id.startsWith('notation.l2'));
     if (!lesson) throw new Error('Lektion fehlt');
-    renderRouter('./src/app', { initialUrl: `/lesson?id=${lesson.id}` });
+    await renderRouter('./src/app', { initialUrl: `/lesson?id=${lesson.id}` });
     expect(screen.queryByText(/Diese Lektion ist noch gesperrt/)).toBeNull();
     expect(screen.getByText(/^Einführung 1 von/)).toBeTruthy();
   });
-  it('wechselt Bereiche und Stufen und erhält die Auswahl im Zustand', () => {
-    renderRouter('./src/app', { initialUrl: '/' });
-    fireEvent.press(screen.getByTestId('path-area-area.rhythm'));
+  it('wechselt Bereiche und Stufen und erhält die Auswahl im Zustand', async () => {
+    await renderRouter('./src/app', { initialUrl: '/' });
+    await fireEvent.press(screen.getByTestId('path-area-area.rhythm'));
     expect(useLearningState.getState().areaId).toBe('area.rhythm');
     expect(screen.queryByTestId('lesson-group-notation.l1.staff')).toBeNull();
-    fireEvent.press(screen.getByRole('button', { name: 'Stufe 2' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Stufe 2' }));
     expect(useLearningState.getState().level).toBe(2);
-    fireEvent.press(screen.getByTestId('path-area-all'));
+    await fireEvent.press(screen.getByTestId('path-area-all'));
     expect(useLearningState.getState().level).toBeNull();
   });
-  it('zeigt die internen Stufe-3-Einheiten und ihre gesperrten Lektionen', () => {
-    renderRouter('./src/app', { initialUrl: '/' });
-    fireEvent.press(screen.getByRole('button', { name: 'Stufe 3' }));
+  it('zeigt die internen Stufe-3-Einheiten und ihre gesperrten Lektionen', async () => {
+    await renderRouter('./src/app', { initialUrl: '/' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Stufe 3' }));
     expect(useLearningState.getState().level).toBe(3);
     const unit = within(screen.getByTestId('lesson-group-scales.l3.modes'));
     expect(unit.getByText('Modale Tonleitern')).toBeTruthy();
-    fireEvent.press(unit.getByRole('button', { name: 'Lektionen in Modale Tonleitern anzeigen' }));
+    await fireEvent.press(
+      unit.getByRole('button', { name: 'Lektionen in Modale Tonleitern anzeigen' }),
+    );
     expect(unit.getByRole('button', { name: 'Begriffe und Beispiele öffnen' })).toBeDisabled();
-    fireEvent.press(screen.getByTestId('path-area-area.jazzpop'));
+    await fireEvent.press(screen.getByTestId('path-area-area.jazzpop'));
     expect(screen.getByTestId('lesson-group-jazzpop.l3.harmony')).toBeTruthy();
   });
-  it('zeigt die internen Stufe-4-Einheiten nur als gesperrte Entwürfe', () => {
-    renderRouter('./src/app', { initialUrl: '/' });
-    fireEvent.press(screen.getByRole('button', { name: 'Stufe 4' }));
+  it('zeigt die internen Stufe-4-Einheiten nur als gesperrte Entwürfe', async () => {
+    await renderRouter('./src/app', { initialUrl: '/' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Stufe 4' }));
     expect(useLearningState.getState().level).toBe(4);
     const unit = within(screen.getByTestId('lesson-group-satz.l4.voice-leading'));
     expect(unit.getByText('Vierstimmiger Satz')).toBeTruthy();
-    fireEvent.press(unit.getByRole('button', { name: 'Lektionen in Vierstimmiger Satz anzeigen' }));
+    await fireEvent.press(
+      unit.getByRole('button', { name: 'Lektionen in Vierstimmiger Satz anzeigen' }),
+    );
     expect(unit.getByRole('button', { name: 'Begriffe verstehen öffnen' })).toBeDisabled();
   });
-  it('bietet bei Speicherfehler Wiederholung oder ausdrücklich temporäres Lernen', () => {
+  it('bietet bei Speicherfehler Wiederholung oder ausdrücklich temporäres Lernen', async () => {
     useLearningState.setState({ phase: 'error' });
-    renderRouter('./src/app', { initialUrl: '/' });
+    await renderRouter('./src/app', { initialUrl: '/' });
     expect(screen.getByText(/Der Lernpfad konnte nicht geladen werden/)).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Erneut versuchen' })).toBeTruthy();
-    fireEvent.press(screen.getByRole('button', { name: 'Nur für diese Sitzung starten' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Nur für diese Sitzung starten' }));
     expect(useLearningState.getState().memory).toBe(true);
     expect(
       screen.getAllByText(/Nach dem Schließen sind sie nicht gespeichert/).length,
     ).toBeGreaterThan(0);
   });
-  it('verwendet englische Texte für Status und Bestehensregel', () => {
+  it('verwendet englische Texte für Status und Bestehensregel', async () => {
     useSettings.setState({ locale: 'en-US' });
-    renderRouter('./src/app', { initialUrl: '/' });
+    await renderRouter('./src/app', { initialUrl: '/' });
     expect(screen.getByText('Your learning path')).toBeTruthy();
     expect(screen.getByText(/at least 80% correct first-attempt answers/)).toBeTruthy();
   });
   it.each(['de', 'en-US', 'en-GB'] as const)(
     '%s: öffnet Bass direkt ohne bestandene andere Chorstimmen',
-    (locale) => {
+    async (locale) => {
       useSettings.setState({ locale });
       const progress = catalogue.lessons
         .filter((lesson) => lesson.unitId !== 'aural.l4.choir')
@@ -221,7 +227,7 @@ describe('Lernpfad und gesicherte Lektionszugänge', () => {
         expanded: ['aural.l4.choir'],
         memory: true,
       });
-      renderRouter('./src/app', { initialUrl: '/' });
+      await renderRouter('./src/app', { initialUrl: '/' });
       expect(screen.getByText(i18n.t('path.independentLessons'))).toBeTruthy();
       for (const voice of ['soprano', 'alto', 'tenor', 'bass']) {
         const row = within(screen.getByTestId(`path-lesson-aural.l4.choir.${voice}.lesson`));
@@ -233,7 +239,7 @@ describe('Lernpfad und gesicherte Lektionszugänge', () => {
           }),
         ).toBeEnabled();
       }
-      fireEvent.press(
+      await fireEvent.press(
         within(screen.getByTestId('path-lesson-aural.l4.choir.bass.lesson')).getByRole('button', {
           name: i18n.t('lesson.openNamed', { title: title('content.choir.bass') }),
         }),
@@ -243,7 +249,7 @@ describe('Lernpfad und gesicherte Lektionszugänge', () => {
       expect(screen.queryByText(i18n.t('path.independentLessonLocked'))).toBeNull();
     },
   );
-  it('zeigt fehlendes Basslesen nur bei Tenor und Bass und verlinkt die richtige Grundlage', () => {
+  it('zeigt fehlendes Basslesen nur bei Tenor und Bass und verlinkt die richtige Grundlage', async () => {
     const progress = catalogue.lessons
       .filter(
         (lesson) => !['aural.l4.choir', 'notation.l2.clefs-registers'].includes(lesson.unitId),
@@ -261,7 +267,7 @@ describe('Lernpfad und gesicherte Lektionszugänge', () => {
       areaId: 'area.aural',
       expanded: ['aural.l4.choir'],
     });
-    renderRouter('./src/app', { initialUrl: '/' });
+    await renderRouter('./src/app', { initialUrl: '/' });
     const soprano = within(screen.getByTestId('path-lesson-aural.l4.choir.soprano.lesson'));
     const bass = within(screen.getByTestId('path-lesson-aural.l4.choir.bass.lesson'));
     expect(
@@ -278,13 +284,13 @@ describe('Lernpfad und gesicherte Lektionszugänge', () => {
     if (!prerequisite) throw Error('Missing bass reading unit');
     const label = i18n.t('path.prerequisite', { title: title(prerequisite.titleKey) });
     expect(soprano.queryByRole('button', { name: label })).toBeNull();
-    fireEvent.press(bass.getByRole('button', { name: label }));
+    await fireEvent.press(bass.getByRole('button', { name: label }));
     expect(useLearningState.getState().areaId).toBe('area.notation');
     expect(useLearningState.getState().level).toBe(2);
     expect(useLearningState.getState().expanded).toContain(prerequisite.id);
   });
-  it('erklärt beim direkten gesperrten Chor-Link die eigenen Voraussetzungen', () => {
-    renderRouter('./src/app', { initialUrl: '/lesson?id=aural.l4.choir.bass.lesson' });
+  it('erklärt beim direkten gesperrten Chor-Link die eigenen Voraussetzungen', async () => {
+    await renderRouter('./src/app', { initialUrl: '/lesson?id=aural.l4.choir.bass.lesson' });
     expect(screen.getByText(i18n.t('path.independentLessonLocked'))).toBeTruthy();
     expect(screen.queryByTestId('lesson-example-scroll')).toBeNull();
   });
@@ -292,6 +298,6 @@ describe('Lernpfad und gesicherte Lektionszugänge', () => {
 
 it('zeigt bei zurückgestelltem Sync den Hinweis zur Gerätezeit an', async () => {
   useLearningState.setState({ sync: 'clock' });
-  renderRouter('./src/app', { initialUrl: '/' });
+  await renderRouter('./src/app', { initialUrl: '/' });
   expect(await screen.findByText(/Uhrzeit dieses Geräts/)).toHaveProp('aria-live', 'polite');
 });

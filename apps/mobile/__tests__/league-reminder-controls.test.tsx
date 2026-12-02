@@ -21,12 +21,12 @@ it('turning off learning reminders leaves global permission for other categories
     choices: { push: true, analytics: false, marketing: false },
   });
   const consent = jest.spyOn(privacy, 'setPrivacyConsent');
-  render(
+  await render(
     <UiProvider scheme="light">
       <ReminderControls />
     </UiProvider>,
   );
-  fireEvent.press(screen.getByRole('switch', { name: 'Lernerinnerungen aktivieren' }));
+  await fireEvent.press(screen.getByRole('switch', { name: 'Lernerinnerungen aktivieren' }));
   await waitFor(() => {
     expect(useMotivation.getState().data?.preferences.reminderConsent).toBe(false);
   });

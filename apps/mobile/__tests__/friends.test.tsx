@@ -43,8 +43,8 @@ beforeEach(async () => {
     },
   });
 });
-it('benennt Aktionen je Person, damit Screenreader sie unterscheiden können', () => {
-  renderRouter({ index: Fixture });
+it('benennt Aktionen je Person, damit Screenreader sie unterscheiden können', async () => {
+  await renderRouter({ index: Fixture });
   for (const name of [
     'Freund 1 entfernen',
     'Freund 2 entfernen',
@@ -61,15 +61,15 @@ it('benennt Aktionen je Person, damit Screenreader sie unterscheiden können', (
 it('meldet Erfolg und Misserfolg des Teilens als Status', async () => {
   const share = jest.spyOn(Share, 'share');
   try {
-    share.mockResolvedValueOnce({ action: 'sharedAction' });
-    renderRouter({ index: Fixture });
+    share.mockResolvedValueOnce({ action: 'sharedAction', activityType: undefined });
+    await renderRouter({ index: Fixture });
     expect(screen.queryByText('Einladung wurde geteilt oder kopiert.')).toBeNull();
-    fireEvent.press(screen.getByRole('button', { name: 'Link teilen oder kopieren' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Link teilen oder kopieren' }));
     await waitFor(() => {
       expect(screen.getByText('Einladung wurde geteilt oder kopiert.')).toBeTruthy();
     });
     share.mockRejectedValueOnce(new Error('denied'));
-    fireEvent.press(screen.getByRole('button', { name: 'Link teilen oder kopieren' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Link teilen oder kopieren' }));
     await waitFor(() => {
       expect(screen.getByText('Teilen oder Kopieren hat nicht geklappt.')).toBeTruthy();
     });
@@ -79,12 +79,12 @@ it('meldet Erfolg und Misserfolg des Teilens als Status', async () => {
   }
 });
 
-it('öffnet eine Einladung mit vorausgefülltem Code und wartet auf die Bestätigung', () => {
+it('öffnet eine Einladung mit vorausgefülltem Code und wartet auf die Bestätigung', async () => {
   const token = 'b3080000-0000-4000-8000-000000000002';
-  renderRouter({ friends: Fixture }, { initialUrl: '/friends?invite=' + token });
+  await renderRouter({ friends: Fixture }, { initialUrl: '/friends?invite=' + token });
   expect(screen.getByDisplayValue(token)).toBeTruthy();
   expect(changeFriends).not.toHaveBeenCalled();
-  fireEvent.press(screen.getByRole('button', { name: 'Einladung annehmen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Einladung annehmen' }));
   expect(changeFriends).toHaveBeenCalledWith({ action: 'accept', token });
 });
 
@@ -94,11 +94,11 @@ it('widerruft erst nach Bestätigung und zeigt die mögliche Rotation an', async
     if (view) useFriends.setState({ view: { ...view, invite: null } });
     return Promise.resolve();
   });
-  renderRouter({ index: Fixture });
-  fireEvent.press(screen.getByRole('button', { name: 'Einladung zurückziehen' }));
+  await renderRouter({ index: Fixture });
+  await fireEvent.press(screen.getByRole('button', { name: 'Einladung zurückziehen' }));
   expect(changeFriends).not.toHaveBeenCalled();
   expect(screen.getByText('Diese Einladung zurückziehen?')).toBeTruthy();
-  fireEvent.press(screen.getByRole('button', { name: i18n.t('friends.confirm') }));
+  await fireEvent.press(screen.getByRole('button', { name: i18n.t('friends.confirm') }));
   expect(changeFriends).toHaveBeenCalledWith({ action: 'revoke' });
   expect(await screen.findByText('Einladung zurückgezogen.')).toBeTruthy();
   expect(screen.getByRole('button', { name: i18n.t('friends.createInvite') })).toBeEnabled();
@@ -109,7 +109,7 @@ it.each([
   ['en-US', 'Learning streak: 1 day · League tier: 0', 'Learning streak: 5 days · League tier: 2'],
 ])('rendert Singular und Plural in %s', async (locale, one, many) => {
   await i18n.changeLanguage(locale);
-  renderRouter({ index: Fixture });
+  await renderRouter({ index: Fixture });
   expect(screen.getByText(one)).toBeTruthy();
   expect(screen.getByText(many)).toBeTruthy();
 });

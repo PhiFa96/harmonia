@@ -45,14 +45,14 @@ beforeEach(async () => {
   useSettings.setState({ locale: 'de' });
   await i18n.changeLanguage('de');
 });
-it('routes offers to the legally gated paywall without purchasing', () => {
-  const app = view();
+it('routes offers to the legally gated paywall without purchasing', async () => {
+  const app = await view();
   expect(mockBuy).not.toHaveBeenCalled();
-  fireEvent.press(screen.getByRole('button', { name: 'Abos vergleichen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Abos vergleichen' }));
   expect(app.getPathname()).toBe('/paywall');
   expect(mockBuy).not.toHaveBeenCalled();
 });
-it('offers account login to guests and hides purchase and restore', () => {
+it('offers account login to guests and hides purchase and restore', async () => {
   mockState = {
     ...initial(),
     actor: null,
@@ -61,18 +61,18 @@ it('offers account login to guests and hides purchase and restore', () => {
     status: null,
     customer: null,
   };
-  view();
+  await view();
   expect(screen.getByRole('button', { name: 'Zum Konto' })).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Käufe wiederherstellen' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'Premium monatlich abonnieren' })).toBeNull();
 });
-it('does not offer purchases before setup', () => {
+it('does not offer purchases before setup', async () => {
   mockState = { ...initial(), phase: 'unconfigured', offers: [], status: null };
-  view();
+  await view();
   expect(screen.getByText('Abonnements sind hier noch nicht für Käufe eingerichtet.')).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Premium monatlich abonnieren' })).toBeNull();
 });
-it('shows cancellation expiry and links management instead of another purchase', () => {
+it('shows cancellation expiry and links management instead of another purchase', async () => {
   mockState.customer = {
     active: true,
     managementUrl: 'https://billing.revenuecat.com/manage/local-test',
@@ -88,19 +88,19 @@ it('shows cancellation expiry and links management instead of another purchase',
       billing_issue: false,
     },
   ];
-  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
-  view();
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+  await view();
   expect(screen.getByText(/Gekündigt\. Zugang bis/)).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Premium monatlich abonnieren' })).toBeNull();
-  fireEvent.press(screen.getByRole('button', { name: 'Abo verwalten oder kündigen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Abo verwalten oder kündigen' }));
   expect(open).toHaveBeenCalledWith(mockState.customer.managementUrl);
   open.mockRestore();
 });
-it('pending confirmation prevents another purchase while allowing refresh', () => {
+it('pending confirmation prevents another purchase while allowing refresh', async () => {
   mockState.notice = 'pending';
-  view();
+  await view();
   expect(screen.queryByRole('button', { name: 'Premium monatlich abonnieren' })).toBeNull();
-  fireEvent.press(screen.getByRole('button', { name: 'Status aktualisieren' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Status aktualisieren' }));
   expect(mockRefresh).toHaveBeenCalledTimes(1);
 });
 it.each([
@@ -110,17 +110,17 @@ it.each([
   useSettings.setState({ locale });
   await i18n.changeLanguage(locale);
   mockState.notice = 'canceled';
-  view();
+  await view();
   expect(screen.getByText(wording)).toBeTruthy();
   expect(screen.queryByText('9,99 € per month')).toBeNull();
 });
-it('busy purchase disables restore and refresh', () => {
+it('busy purchase disables restore and refresh', async () => {
   mockState.busy = true;
-  view();
+  await view();
   expect(screen.getByRole('button', { name: 'Käufe wiederherstellen' })).toBeDisabled();
   expect(screen.getByRole('button', { name: 'Status aktualisieren' })).toBeDisabled();
 });
-it('billing issues are not displayed as customer cancellation', () => {
+it('billing issues are not displayed as customer cancellation', async () => {
   mockState.status = {
     configured: true,
     simulation: true,
@@ -135,7 +135,7 @@ it('billing issues are not displayed as customer cancellation', () => {
       },
     ],
   };
-  view();
+  await view();
   expect(
     screen.getByText('Es gibt ein Zahlungsproblem. Prüfe die Zahlung in der Abo-Verwaltung.'),
   ).toBeTruthy();

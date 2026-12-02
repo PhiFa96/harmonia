@@ -61,10 +61,10 @@ afterEach(() => {
   clock.mockRestore();
 });
 async function start() {
-  const router = renderRouter('./src/app', { initialUrl: '/lesson' });
-  fireEvent.press(screen.getByText('Nächste Einführungskarte'));
-  fireEvent.press(screen.getByText('Nächste Einführungskarte'));
-  fireEvent.press(screen.getByText('Mit 10 Aufgaben starten'));
+  const router = await renderRouter('./src/app', { initialUrl: '/lesson' });
+  await fireEvent.press(screen.getByText('Nächste Einführungskarte'));
+  await fireEvent.press(screen.getByText('Nächste Einführungskarte'));
+  await fireEvent.press(screen.getByText('Mit 10 Aufgaben starten'));
   await settleAct(async () => {
     await Promise.resolve();
   });
@@ -77,28 +77,28 @@ async function answer(state: LessonSession, correct = true) {
   const item = itemOf(state);
   if (item.type === 'INTERVAL_IDENTIFY_AURAL')
     await act(async () => {
-      fireEvent.press(screen.getByText('Töne anhören'));
+      await fireEvent.press(screen.getByText('Töne anhören'));
       await Promise.resolve();
     });
   const choice = correct
     ? expectedAnswer(item)
     : required(item.choices.find((value) => value !== expectedAnswer(item)));
-  fireEvent.press(screen.getByTestId(`answer-${choice}`));
-  fireEvent.press(screen.getByText('Prüfen'));
+  await fireEvent.press(screen.getByTestId(`answer-${choice}`));
+  await fireEvent.press(screen.getByText('Prüfen'));
   return answerLesson(state, choice);
 }
-function next(state: LessonSession) {
-  fireEvent.press(screen.getByTestId('exercise-next'));
+async function next(state: LessonSession) {
+  await fireEvent.press(screen.getByTestId('exercise-next'));
   return nextLessonExercise(state);
 }
 async function finish(state: LessonSession, wrong: readonly number[] = []) {
   while (state.phase === 'initial')
-    state = next(await answer(state, !wrong.includes(state.initial.index)));
+    state = await next(await answer(state, !wrong.includes(state.initial.index)));
   if (state.phase === 'review-intro') {
-    fireEvent.press(screen.getByText('Wiederholung starten'));
+    await fireEvent.press(screen.getByText('Wiederholung starten'));
     state = startLessonReview(state);
   }
-  while (state.phase === 'review') state = next(await answer(state));
+  while (state.phase === 'review') state = await next(await answer(state));
   return state;
 }
 // Der erste Test rendert den ganzen Router kalt (alle Routen, Inhalte, Notation): mit 2 Workern in der
@@ -106,26 +106,26 @@ async function finish(state: LessonSession, wrong: readonly number[] = []) {
 
 describe('Vollständige Lektion', () => {
   it('öffnet aus Lernen die Einführung; Klang startet nur ausdrücklich und stoppt beim Kartenwechsel', async () => {
-    const router = renderRouter('./src/app', { initialUrl: '/' });
-    fireEvent.press(screen.getByText('Lektion ansehen'));
+    const router = await renderRouter('./src/app', { initialUrl: '/' });
+    await fireEvent.press(screen.getByText('Lektion ansehen'));
     expect(router.getPathname()).toBe('/lesson');
     expect(screen.getByText('Einführung 1 von 3')).toBeTruthy();
     expect(mockPlay).not.toHaveBeenCalled();
     await act(async () => {
-      fireEvent.press(screen.getByText('Klangbeispiel'));
+      await fireEvent.press(screen.getByText('Klangbeispiel'));
       await Promise.resolve();
     });
     expect(mockPlay).toHaveBeenCalledWith(
       { letter: 'G', alter: 0, octave: 4 },
       { when: 0.05, duration: 8 / 3 },
     );
-    fireEvent.press(screen.getByText('Nächste Einführungskarte'));
+    await fireEvent.press(screen.getByText('Nächste Einführungskarte'));
     expect(mockStop).toHaveBeenCalled();
     expect(screen.getByText('Einführung 2 von 3')).toBeTruthy();
     expect(screen.getByText('Kleine Terz: c¹–es¹')).toBeTruthy();
-    fireEvent.press(screen.getByText('Große Terz: c¹–e¹'));
+    await fireEvent.press(screen.getByText('Große Terz: c¹–e¹'));
     await act(async () => {
-      fireEvent.press(screen.getByText('Klangbeispiel'));
+      await fireEvent.press(screen.getByText('Klangbeispiel'));
       await Promise.resolve();
     });
     expect(mockPlay.mock.calls.slice(-2).map((call) => call[0])).toEqual([
@@ -138,9 +138,9 @@ describe('Vollständige Lektion', () => {
       state = createLessonSession(firstLesson, SEED),
       item = itemOf(state);
     const wrong = required(item.choices.find((choice) => choice !== expectedAnswer(item)));
-    fireEvent.press(screen.getByTestId(`answer-${wrong}`));
-    fireEvent.press(screen.getByText('Prüfen'));
-    fireEvent.press(screen.getByText('Warum? Mit KI erklären'));
+    await fireEvent.press(screen.getByTestId(`answer-${wrong}`));
+    await fireEvent.press(screen.getByText('Prüfen'));
+    await fireEvent.press(screen.getByText('Warum? Mit KI erklären'));
     expect(router.getPathname()).toBe('/tutor-task');
     expect(useTutor.getState().scope).toMatchObject({
       mode: 'explain',
@@ -159,7 +159,7 @@ describe('Vollständige Lektion', () => {
     });
     expect(screen.getByText(/Melde dich mit deinem Konto/)).toBeTruthy();
     expect(screen.getByTestId('tutor-original-score')).toBeTruthy();
-    act(() => {
+    await act(() => {
       navigation.back();
     });
     expect(router.getPathname()).toBe('/lesson');
@@ -171,28 +171,28 @@ describe('Vollständige Lektion', () => {
   it('KI-Hinweise bewahren die Stufe; feste Lösung bleibt verfügbar und KI-Lösung benötigt eine geprüfte Antwort', async () => {
     await start();
     expect(screen.queryByText('KI-Hinweis 1 ergänzen')).toBeNull();
-    fireEvent.press(screen.getByText('Hinweis 1'));
-    fireEvent.press(screen.getByText('KI-Hinweis 1 ergänzen'));
+    await fireEvent.press(screen.getByText('Hinweis 1'));
+    await fireEvent.press(screen.getByText('KI-Hinweis 1 ergänzen'));
     expect(useTutor.getState().scope).toMatchObject({
       mode: 'hint',
       hintLevel: 1,
       context: { checked: false, answer: null },
     });
-    act(() => {
+    await act(() => {
       navigation.back();
     });
-    fireEvent.press(screen.getByText('Hinweis 2'));
-    fireEvent.press(screen.getByText('KI-Hinweis 2 ergänzen'));
+    await fireEvent.press(screen.getByText('Hinweis 2'));
+    await fireEvent.press(screen.getByText('KI-Hinweis 2 ergänzen'));
     expect(useTutor.getState().scope).toMatchObject({ mode: 'hint', hintLevel: 2 });
-    act(() => {
+    await act(() => {
       navigation.back();
     });
-    fireEvent.press(screen.getByText('Lösung erklären'));
+    await fireEvent.press(screen.getByText('Lösung erklären'));
     expect(screen.queryByText('Lösung mit KI erklären')).toBeNull();
     const checkedAnswer = expectedAnswer(itemOf(createLessonSession(firstLesson, SEED)));
-    fireEvent.press(screen.getByTestId(`answer-${checkedAnswer}`));
-    fireEvent.press(screen.getByText('Prüfen'));
-    fireEvent.press(screen.getByText('Lösung mit KI erklären'));
+    await fireEvent.press(screen.getByTestId(`answer-${checkedAnswer}`));
+    await fireEvent.press(screen.getByText('Prüfen'));
+    await fireEvent.press(screen.getByText('Lösung mit KI erklären'));
     expect(useTutor.getState().scope).toMatchObject({
       mode: 'solution',
       hintLevel: null,
@@ -220,7 +220,7 @@ describe('Vollständige Lektion', () => {
   it('zeigt neue Varianten für Fehler, zählt beide Runden getrennt und behält Hinweise', async () => {
     await start();
     let state = createLessonSession(firstLesson, SEED);
-    fireEvent.press(screen.getByText('Hinweis 1'));
+    await fireEvent.press(screen.getByText('Hinweis 1'));
     state = revealLessonHint(state);
     state = await finish(state, [0, 2]);
     expect(state.reviewOrigins).toEqual([0, 2]);
@@ -240,9 +240,9 @@ describe('Vollständige Lektion', () => {
   it('Hör-Pause überspringt drei Hörfragen, zählt sieben Antworten und setzt sich im neuen Durchgang zurück', async () => {
     await start();
     let state = createLessonSession(firstLesson, SEED);
-    state = next(await answer(state));
-    state = next(await answer(state));
-    fireEvent.press(screen.getByText('Gerade nicht hören'));
+    state = await next(await answer(state));
+    state = await next(await answer(state));
+    await fireEvent.press(screen.getByText('Gerade nicht hören'));
     state = skipLessonAural(state);
     await finish(state);
     expect(screen.getByText('Im Erstversuch: 7 von 7 richtig.')).toBeTruthy();
@@ -251,7 +251,7 @@ describe('Vollständige Lektion', () => {
       expect(screen.getByText('Lektion erneut üben')).toBeEnabled();
     });
     await settleAct(async () => {
-      fireEvent.press(screen.getByText('Lektion erneut üben'));
+      await fireEvent.press(screen.getByText('Lektion erneut üben'));
       await Promise.resolve();
     });
     expect(screen.getByText('Aufgabe 1 von 10')).toBeTruthy();
@@ -265,19 +265,19 @@ describe('Vollständige Lektion', () => {
       expect(screen.getByText('Speichern erneut versuchen')).toBeTruthy();
     });
     expect(screen.getByText('Lektion erneut üben')).toBeDisabled();
-    fireEvent.press(screen.getByText('Speichern erneut versuchen'));
+    await fireEvent.press(screen.getByText('Speichern erneut versuchen'));
     await waitFor(() => {
       expect(screen.getByText('Ergebnis auf diesem Gerät gespeichert.')).toBeTruthy();
     });
     expect(mockSave).toHaveBeenCalledTimes(2);
     expect(required(mockSave.mock.calls[1])[0]).toBe(required(mockSave.mock.calls[0])[0]);
   });
-  it('zeigt englische Einführung und UK-Halbtonbegriffe', () => {
+  it('zeigt englische Einführung und UK-Halbtonbegriffe', async () => {
     useSettings.setState({ locale: 'en-GB' });
-    renderRouter('./src/app', { initialUrl: '/lesson' });
+    await renderRouter('./src/app', { initialUrl: '/lesson' });
     expect(screen.getByText('Introduction 1 of 3')).toBeTruthy();
     expect(screen.getByText(/A stave has five lines.*one semitone/)).toBeTruthy();
-    fireEvent.press(screen.getByText('Next introduction card'));
+    await fireEvent.press(screen.getByText('Next introduction card'));
     expect(screen.getByText(/Minor and major thirds.*semitones/)).toBeTruthy();
   });
 });

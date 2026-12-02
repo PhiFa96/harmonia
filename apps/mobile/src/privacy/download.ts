@@ -24,7 +24,7 @@ export async function downloadPrivateFile(text: string, name: string) {
   cleanPrivateExports();
   const file = new File(Paths.cache, name);
   file.create({ overwrite: true });
-  file.write(text);
+  file.writeSync(text);
   try {
     await shareAsync(file.uri, { mimeType: 'application/json', UTI: 'public.json' });
   } finally {

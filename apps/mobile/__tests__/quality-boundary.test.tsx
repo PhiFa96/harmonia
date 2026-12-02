@@ -12,24 +12,24 @@ it('keeps saved data and hides the raw render error until a deliberate retry', a
   const data = useDeviceState.getState().data,
     retry = jest.fn(() => Promise.resolve());
   expect(data).not.toBeNull();
-  render(<ErrorBoundary error={new Error('secret-account@example.invalid')} retry={retry} />);
+  await render(<ErrorBoundary error={new Error('secret-account@example.invalid')} retry={retry} />);
   expect(screen.getByText('Hier ist etwas schiefgelaufen.')).toBeTruthy();
   expect(screen.queryByText(/secret-account/)).toBeNull();
   expect(retry).not.toHaveBeenCalled();
-  fireEvent.press(screen.getByRole('button', { name: 'Erneut versuchen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Erneut versuchen' }));
   await waitFor(() => {
     expect(retry).toHaveBeenCalledTimes(1);
   });
   expect(useDeviceState.getState().data).toBe(data);
 });
 it('shows a safe retry failure instead of leaking the rejected error', async () => {
-  render(
+  await render(
     <ErrorBoundary
       error={new Error('private')}
       retry={() => Promise.reject(new Error('internal token'))}
     />,
   );
-  fireEvent.press(screen.getByRole('button', { name: 'Erneut versuchen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Erneut versuchen' }));
   await waitFor(() => {
     expect(screen.getByRole('alert')).toBeTruthy();
   });

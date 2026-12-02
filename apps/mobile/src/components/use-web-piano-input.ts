@@ -3,7 +3,7 @@ import type { KeyboardLayout } from '@harmonia/notation';
 import { KEYBOARD_SHORTCUTS, keyboardHit } from '@harmonia/notation';
 import type { RefObject } from 'react';
 import { useEffect, useRef } from 'react';
-import type { View } from 'react-native';
+import type { ViewInstance } from 'react-native';
 import { Platform } from 'react-native';
 
 interface WebPianoInput {
@@ -13,7 +13,7 @@ interface WebPianoInput {
   readonly scrollMode: boolean;
   readonly layout: KeyboardLayout;
 }
-export function useWebPianoInput(canvas: RefObject<View | null>, state: WebPianoInput) {
+export function useWebPianoInput(canvas: RefObject<ViewInstance | null>, state: WebPianoInput) {
   const input = useRef(state);
   input.current = state;
   useEffect(() => {

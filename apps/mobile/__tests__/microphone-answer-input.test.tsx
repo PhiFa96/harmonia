@@ -89,9 +89,9 @@ beforeEach(async () => {
 
 it('meldet verweigerten Zugriff und speichert keine Antwort', async () => {
   jest.mocked(startMicrophone).mockRejectedValue(new MicrophoneError('permission'));
-  renderRouter({ index: Fixture });
+  await renderRouter({ index: Fixture });
   expect(startMicrophone).not.toHaveBeenCalled();
-  fireEvent.press(screen.getByRole('button', { name: 'Mikrofon starten' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Mikrofon starten' }));
   await waitFor(() => {
     expect(screen.getByRole('alert')).toHaveTextContent(/verweigert/);
   });
@@ -105,15 +105,15 @@ it('übernimmt einen stabilen Ton in Cent und stoppt das Mikrofon', async () => 
     sample = onSamples;
     return Promise.resolve({ stop });
   });
-  renderRouter({ index: Fixture });
-  fireEvent.press(screen.getByRole('button', { name: 'Mikrofon starten' }));
+  await renderRouter({ index: Fixture });
+  await fireEvent.press(screen.getByRole('button', { name: 'Mikrofon starten' }));
   await waitFor(() => {
     expect(screen.getByRole('button', { name: 'Mikrofon stoppen' })).toBeTruthy();
   });
-  act(() => {
+  await act(() => {
     sample?.(new Float32Array(2048), 48000, 100);
   });
-  fireEvent.press(screen.getByRole('button', { name: 'Diesen Ton übernehmen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Diesen Ton übernehmen' }));
   expect(onSelect).toHaveBeenLastCalledWith('voice:6412');
   await waitFor(() => {
     expect(stop).toHaveBeenCalledTimes(1);
@@ -131,37 +131,37 @@ it('erfasst drei neue Töne nach Neuaufnahme und stoppt beim Verlassen ohne weit
     sample = onSamples;
     return Promise.resolve({ stop });
   });
-  renderRouter({ index: Multiple, away: () => null });
+  await renderRouter({ index: Multiple, away: () => null });
   const start = async () => {
-    fireEvent.press(screen.getByRole('button', { name: 'Mikrofon starten' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Mikrofon starten' }));
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Mikrofon stoppen' })).toBeTruthy();
     });
   };
-  const capture = (pitch: number, at: number) => {
+  const capture = async (pitch: number, at: number) => {
     mockMidi = pitch;
-    act(() => sample?.(new Float32Array(2048), 48000, at));
-    fireEvent.press(screen.getByRole('button', { name: 'Diesen Ton übernehmen' }));
+    await act(() => sample?.(new Float32Array(2048), 48000, at));
+    await fireEvent.press(screen.getByRole('button', { name: 'Diesen Ton übernehmen' }));
   };
   await start();
-  capture(60, 100);
-  fireEvent.press(screen.getByRole('button', { name: 'Töne neu aufnehmen' }));
+  await capture(60, 100);
+  await fireEvent.press(screen.getByRole('button', { name: 'Töne neu aufnehmen' }));
   expect(onSelect).toHaveBeenLastCalledWith(null);
-  capture(62, 200);
-  capture(65, 300);
+  await capture(62, 200);
+  await capture(65, 300);
   expect(onSelect).toHaveBeenLastCalledWith(null);
-  capture(69, 400);
+  await capture(69, 400);
   expect(onSelect).toHaveBeenLastCalledWith('voice:6212,6512,6912');
   await waitFor(() => {
     expect(stop).toHaveBeenCalledTimes(1);
   });
   await start();
-  act(() => {
+  await act(() => {
     router.push('/away');
   });
   await waitFor(() => {
     expect(stop).toHaveBeenCalledTimes(2);
   });
-  act(() => sample?.(new Float32Array(2048), 48000, 500));
+  await act(() => sample?.(new Float32Array(2048), 48000, 500));
   expect(onSelect).toHaveBeenLastCalledWith('voice:6212,6512,6912');
 });

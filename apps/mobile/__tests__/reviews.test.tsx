@@ -55,27 +55,27 @@ beforeEach(async () => {
     rows: [{ event, sequence: null, position: 1, pending: false }],
   });
 });
-it('never renders another account snapshot during a delayed scope change', () => {
+it('never renders another account snapshot during a delayed scope change', async () => {
   learning.useLearningState.setState({
     reviews: { ...state, throughSequence: 5, throughPosition: 0 },
     rows: [],
   });
-  const hook = renderHook(useReviews);
+  const hook = await renderHook(useReviews);
   expect(hook.result.current).toEqual(state);
-  act(() => {
+  await act(() => {
     learning.useLearningState.setState({ scope: 'someone-else' });
   });
   expect(hook.result.current).toEqual(emptyReviewState());
 });
 it('reveals the card only after recall and stores a single rating without XP', async () => {
-  const app = renderRouter('./src/app', { initialUrl: '/review' });
+  const app = await renderRouter('./src/app', { initialUrl: '/review' });
   expect(screen.getByText('Fällige Wissenskarten')).toBeTruthy();
-  fireEvent.press(required(screen.getAllByRole('button', { name: /^Karte öffnen:/ })[0]));
+  await fireEvent.press(required(screen.getAllByRole('button', { name: /^Karte öffnen:/ })[0]));
   expect(app.getPathname()).toBe('/card-review');
   expect(screen.queryByText('Wie gut konntest du dich erinnern?')).toBeNull();
-  fireEvent.press(screen.getByRole('button', { name: 'Erklärung aufdecken' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Erklärung aufdecken' }));
   expect(screen.getByText('Wie gut konntest du dich erinnern?')).toBeTruthy();
-  fireEvent.press(screen.getByRole('button', { name: 'Gewusst' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Gewusst' }));
   await waitFor(() => {
     expect(screen.getByText('Wiederholung gespeichert.')).toBeTruthy();
   });
@@ -88,19 +88,19 @@ it('reveals the card only after recall and stores a single rating without XP', a
   expect(screen.getByText(/Nächste Wiederholung:/)).toBeTruthy();
 });
 it('opens due skills with the shared paused lesson flow and canonical references', async () => {
-  const app = renderRouter('./src/app', { initialUrl: '/review' });
-  fireEvent.press(screen.getByRole('button', { name: 'Fähigkeiten wiederholen' }));
+  const app = await renderRouter('./src/app', { initialUrl: '/review' });
+  await fireEvent.press(screen.getByRole('button', { name: 'Fähigkeiten wiederholen' }));
   expect(app.getPathname()).toBe('/lesson');
   expect(screen.getByText('Fällige Fähigkeiten')).toBeTruthy();
   const start = screen.getByRole('button', { name: /Mit \d+ Aufgaben starten/ });
-  fireEvent.press(start);
+  await fireEvent.press(start);
   await waitFor(() => {
     expect(screen.getByTestId('exercise-question')).toBeTruthy();
   });
   const draft = learning.useLearningState.getState().drafts[REVIEW_LESSON_ID];
   expect(draft?.planKey.startsWith('["review:1"')).toBe(true);
   expect(screen.queryByText(/Neue Aufgaben/)).toBeNull();
-  act(() => {
+  await act(() => {
     learning.useLearningState.setState({
       drafts: {},
       rows: [],
@@ -116,9 +116,9 @@ it('opens due skills with the shared paused lesson flow and canonical references
   });
   expect(screen.getByTestId('exercise-question')).toBeTruthy();
 });
-it('shows an empty state without inventing cards for a new learner', () => {
+it('shows an empty state without inventing cards for a new learner', async () => {
   learning.useLearningState.setState({ rows: [] });
-  renderRouter('./src/app', { initialUrl: '/review' });
+  await renderRouter('./src/app', { initialUrl: '/review' });
   expect(screen.getByText(/Nach deinen ersten Lektionen/)).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Fähigkeiten wiederholen' })).toBeNull();
 });
@@ -129,16 +129,16 @@ it('behält eine fehlgeschlagene Einschätzung mit derselben ID für den erneute
     .mockClear()
     .mockRejectedValueOnce(new Error('Disk full'));
   try {
-    renderRouter('./src/app', { initialUrl: '/review' });
-    fireEvent.press(required(screen.getAllByRole('button', { name: /^Karte öffnen:/ })[0]));
-    fireEvent.press(screen.getByRole('button', { name: 'Erklärung aufdecken' }));
-    fireEvent.press(screen.getByRole('button', { name: 'Mit Mühe gewusst' }));
+    await renderRouter('./src/app', { initialUrl: '/review' });
+    await fireEvent.press(required(screen.getAllByRole('button', { name: /^Karte öffnen:/ })[0]));
+    await fireEvent.press(screen.getByRole('button', { name: 'Erklärung aufdecken' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Mit Mühe gewusst' }));
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Erneut speichern' })).toBeTruthy();
     });
     const original = spy.mock.calls[0]?.[0];
     expect(original).toMatchObject({ kind: 'card-review', rating: 2 });
-    fireEvent.press(screen.getByRole('button', { name: 'Erneut speichern' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Erneut speichern' }));
     await waitFor(() => {
       expect(screen.getByText('Wiederholung gespeichert.')).toBeTruthy();
     });

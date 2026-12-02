@@ -31,6 +31,7 @@ import { AppText, Button, Card } from '@harmonia/ui/native';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
 import { ExerciseTask } from '@/components/exercise-task';
@@ -55,8 +56,8 @@ export default function PracticeScreen() {
     'reading' | 'pitch' | 'tonality' | 'chords' | 'rhythm' | 'knowledge' | 'harmony'
   >('reading');
   const run = useRef(0);
-  const scroll = useRef<ScrollView>(null);
-  const question = useRef<View>(null);
+  const scroll = useRef<ScrollViewInstance>(null);
+  const question = useRef<ViewInstance>(null);
   const item = session ? currentItem(session) : undefined;
   const index = session?.index;
   const prompt = item ? exercisePrompt(item, locale) : '';

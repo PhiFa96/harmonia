@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { ScrollView } from 'react-native';
-import type { View } from 'react-native';
+import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { catalogue } from '@harmonia/content/catalogue';
@@ -35,8 +35,8 @@ export default function ChoirScreen() {
     session: ExerciseSession;
   } | null>(null);
   const [answer, setAnswer] = useState<string | null>(null);
-  const scroll = useRef<ScrollView>(null),
-    question = useRef<View>(null);
+  const scroll = useRef<ScrollViewInstance>(null),
+    question = useRef<ViewInstance>(null);
   const item = active && currentItem(active.session);
   return (
     <ScrollView
