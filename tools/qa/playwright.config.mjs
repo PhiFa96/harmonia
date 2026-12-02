@@ -1,5 +1,6 @@
 import { defineConfig } from '@playwright/test';
 import { resolve, sep } from 'node:path';
+const localAuth = process.env.HARMONIA_QA_LOCAL_AUTH === '1';
 const evidenceRoot = new URL('../../artifacts/quality/', import.meta.url).pathname;
 const outputDir = resolve(process.env.HARMONIA_QA_OUTPUT ?? resolve(evidenceRoot, 'playwright'));
 const fixtureDir = resolve(process.env.HARMONIA_QA_DIR ?? 'apps/mobile/dist');
@@ -28,12 +29,22 @@ export default defineConfig({
   workers: 1,
   reporter: process.env.GITHUB_ACTIONS === 'true' ? [['list'], ['github']] : [['list']],
   outputDir,
+  globalTeardown: localAuth ? './check-local-auth-cleanup.mjs' : undefined,
   use: {
     baseURL,
     locale: 'de-DE',
     timezoneId: 'Europe/Berlin',
-    trace: 'retain-on-failure',
-    screenshot: 'only-on-failure',
+    trace: localAuth
+      ? {
+          // DOM snapshots also capture network headers and Auth response bodies.
+          mode: 'retain-on-failure',
+          snapshots: false,
+          screenshots: false,
+          sources: false,
+          attachments: false,
+        }
+      : 'retain-on-failure',
+    screenshot: localAuth ? 'off' : 'only-on-failure',
     launchOptions: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
       ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH }
       : {},

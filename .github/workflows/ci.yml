@@ -357,6 +357,28 @@ jobs:
       - name: Motivation, Schutzkäufe, Zeitzonen und ersetzten Push-Versand prüfen
         run: pnpm db:test:motivation
 
+      - name: Chromium für Web-E2E installieren
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Liga und Rush im Browser mit lokaler Anmeldung prüfen
+        id: local-auth-browser
+        env:
+          HARMONIA_QA_LOCAL_AUTH: '1'
+          HARMONIA_QA_DIR: artifacts/quality/local-auth-export
+          HARMONIA_QA_OUTPUT: artifacts/quality/local-auth-playwright
+        run: |
+          time node tools/qa/export-local-auth.mjs --output "$HARMONIA_QA_DIR"
+          time pnpm qa:web leagues-auth.spec.mjs rush-auth.spec.mjs
+
+      - name: Aktionsprotokolle der fehlgeschlagenen Auth-Browserfälle aufbewahren
+        if: failure() && steps.local-auth-browser.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: local-auth-browser-traces
+          path: artifacts/quality/local-auth-playwright/**/trace.zip
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Tutor-SSE, Verlauf, Antwortmeldungen, Abo, Budgets und Löschung lokal prüfen
         run: pnpm db:test:tutor:attempts && pnpm db:test:tutor
 

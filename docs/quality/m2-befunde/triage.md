@@ -1129,7 +1129,7 @@ S = eng begrenzte Änderung oder Regression, M = mehrere Pfade, L = mehrere Komp
 
 - **T2** – Für P3-06.03 und P3-07.03 den Datenbanknachweis nachziehen. P3-03.01 und P3-04.01 bleiben Kalibrierungsaufgaben. M1-R2.01 und M1-R5.01 brauchen Phillips Entscheidung.
 - **T3** – S12-02.13 im Review vom 30.11.2026 behoben. S12-04.01–.07 (Aufgabenabdeckung) und S12-10 zum Fachreview M5 geben.
-- **T4** – Datenbanknachweise in CI ergänzen und die Einladungsdomain in M4 anbinden. P3-12.02/.07 sowie Ghost- und Exportdaten mit Recht klären. Die sechs Auth-UI-Fälle bleiben als eigene Prüfungen im Plan.
+- **T4** – Datenbanknachweise in CI ergänzen und die Einladungsdomain in M4 anbinden. P3-12.02/.07 sowie Ghost- und Exportdaten mit Recht klären. Die sechs Auth-Browserfälle sind in [T4b](#t4b--ligarush-mit-anmeldung-02122026) lokal geprüft.
 - **T5** – P3-15.02 dokumentiert die zwei wirksamen Klarheitsgrenzen. Echte BLE-, Hör-, Aufnahme- und Screenreader-Proben gehören zu M6.
 - **T6** – Die beiden A-Regressionsfälle für geteilte Notation und Funktionsanalyse sind geprüft. Für Ziel B sind die Ergebnisse und Nachweise im aktuellen Review dokumentiert. Die Satzwiederholung geht als Inhaltsaufgabe in M5.
 
@@ -2200,3 +2200,69 @@ Die Zurück-Tests für Lektion und Prüfung verwenden im App-Nachlauf das Profil
 ### Offene Abnahme
 
 M6 umfasst iOS-Build und native Geräteabnahme, einschließlich iOS-Szenenwechsel, Audio, MIDI und Kauf-/Wiederherstellungsablauf. Für Android ist die CNG-/Autolinking-Stufe belegt. Native Kompilierung und Ausführung auf Referenzgeräten stehen aus. Purchases 11.0.0 ist im Android-Projekt aufgelöst. Die GitHub-Pflichtjobs und der Review folgen mit Claudes PR.
+
+## T4b – Liga/Rush mit Anmeldung (02.12.2026)
+
+Basis `main@8d46a5bd72d2f4e3a60a450861f64e711f319c41` nach #180. `git log` bestätigte `2ef0861` für den Liga-Spec und `6dc4365` für den Rush-Spec als jeweils letzte Änderung. Die sechs Basisfälle bestanden auf dem laufenden lokalen Stack in 62,7 s. Ohne `HARMONIA_QA_LOCAL_AUTH=1` werden sie übersprungen. Die Prüfung mit aktiviertem Flag belegt, dass Texte, Selektoren und Router-API der Basis weiterhin passen.
+
+Supabase CLI 3.5.0 meldete `API_URL`, `DB_URL`, `ANON_KEY` und `SERVICE_ROLE_KEY` im JSON-Status. `supabase_db_harmonia` war im laufenden Projekt der tatsächliche DB-Container. Die Browser-Fixtures verwenden die geprüfte Loopback-Adresse in `DB_URL` direkt über `pg`. GoTrue erstellt die Wegwerfkonten und stellt über den Password-Grant echte Sitzungen aus. Der Browser lädt sie beim regulären Start aus dem Supabase-Sitzungsspeicher. Ein Fall registriert seine Konten vor der Erstellung und räumt sie auch bei Fehlern auf. Abhängige Rush-Daten und Liga-Mitgliedschaften folgen per Auth-Löschkaskade. Der Aufräumschritt entfernt passende GoTrue-Audit-Einträge und ausschließlich neu entstandene Kohorten ohne Mitglieder.
+
+### Fälle und Befunde
+
+| Fall | Basis | Nachweis auf T4b |
+| --- | --- | --- |
+| Liga de-DE · 375 px · hell | Grün | Eigen-XP, anonymer Mitlernender, verborgener Anzeigename, UTC-Wochenwechsel, Web-Hinweis und erneuter erfolgreicher RPC nach Offline-Fehler |
+| Liga en-US · 1280 px · hell | Grün | Dieselben Nachweise im Desktop-Layout und mit englischer Oberfläche |
+| Liga en-GB · 375 px · dunkel · reduzierte Bewegung | Grün | Dieselben Nachweise im dunklen Layout mit reduzierter Bewegung |
+| Rush de-DE · drei Minuten | Grün | Start und Antworten per Edge bestätigt, nach Reload Aufgabe 3, nach Abbruch dieselbe bestätigte Lauf-ID und Aufgabe, 2 XP und 20 Punkte |
+| Rush en-US · fünf Minuten | Grün | Dieselben Verifikations- und Bestenlisten-Nachweise für den Fünf-Minuten-Modus |
+| Rush en-GB · Survival | Grün | Dieselben Verifikations- und Bestenlisten-Nachweise für Survival bei 375 px, dunklem Layout und reduzierter Bewegung |
+
+Die Fallanpassungen betreffen Fixture-Lebensdauer, Wiederverbindungsassertions und CI-Ausführung. Bei den sechs Fällen wurde kein Produktfehler reproduziert. Der Aufruf meldet weiterhin axe- und Overflow-Verstöße als Testfehler und verwendet die bestehenden Testzeitgrenzen.
+
+### Reproduktion
+
+`pnpm db:start` und anschließend `pnpm db:serve:learning --tutor-test --billing-test` in einem eigenen Prozess. Die Vorschau aktiviert die lokalen Entwürfe. Der veröffentlichte Modus ist eine getrennte DB-Prüfung.
+
+```sh
+export HARMONIA_QA_DIR=artifacts/quality/local-auth-export
+export HARMONIA_QA_OUTPUT=artifacts/quality/local-auth-playwright
+node tools/qa/export-local-auth.mjs --output "$HARMONIA_QA_DIR"
+HARMONIA_QA_LOCAL_AUTH=1 pnpm qa:web leagues-auth.spec.mjs rush-auth.spec.mjs
+```
+
+Cloud lokal mit Node 22.23.5, pnpm 10.34.6, Playwright 1.65.1 und dem installierten Chromium 151.0.7922.173. Der Playwright-CDN-Download war in dieser Cloud gesperrt. Docker konnte den Standard-Postgres im GHCR-Fallback nicht entpacken. Lokal liefen die offiziellen Slim-Images und die direkte Loopback-Healthprobe für Auth und Realtime aus T7b. Der Pflichtjob verwendet weiter die bisherige Standard-Image-Konfiguration. [T7b-Startbefund](#befund-migration_failed)
+
+### Laufzeiten und Bereinigung
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Erster Lauf des angepassten Fixtures | 6/6 in 73,9 s |
+| Drei Wiederholungen mit zusätzlicher Serverassertion | 6/6 in 70,8 s, 6/6 in 68,2 s und 6/6 in 68,3 s |
+| Folgeabfrage an PostgreSQL | Nach jedem der drei Läufe je 0 Fixture-Konten, Kohorten, Liga-Mitgliedschaften, Rush-Läufe, Rush-Antworten und Fixture-Audit-Einträge |
+| Absichtlicher Fehler am Ende je eines Liga- und Rush-Falls | 2/2 erwartete Fehler mit zwei Aktions-Traces. Je 0 verbliebene Fixture-Daten. Beide ZIPs enthielten leere Netzwerkdateien und keine Treffer für JWTs, private CLI-Schlüssel, Fixture-E-Mails oder -Passwörter |
+| Lokaler Auth-Export | 72,5 s beim ersten Build. In 125 Dateien keine privaten CLI-Werte gefunden |
+| Vergleichsmessung Chromium-Installation | Je 17 s im Web-Job von PR #180 und im anschließenden Main-Lauf |
+
+Der geschätzte Mehraufwand des Pflichtjobs beträgt rund **2 min 40 s** aus 72,5 s Export, bis zu 70,8 s Browserlauf und 17 s Chromium-Installation. Der vollständige DB-Job in PR #180 dauerte 7 min 26 s. Die geschätzte Gesamtdauer liegt damit bei rund 10 min. Die GitHub-Messung am T4b-PR-Head steht aus. [CI-Lauf 342](https://github.com/PhiFa96/harmonia/actions/runs/46920368199)
+
+Der DB-Job von PR #180 war grün. Der anschließende Lauf 343 auf `main@8d46a5b` brach beim Supabase-Start mit `unclassified_startup_failure` ab. `20261128093000_friend_quest_reads.sql` ist dort die zuletzt gestartete Migration. Die Annotation enthält keine fehlgeschlagene Migration und keine SQLSTATE-Klasse. [DB-Job im Main-Lauf 343](https://github.com/PhiFa96/harmonia/actions/runs/46925818871/job/143620199286)
+
+### Lokale Datenbank- und Codeprüfungen
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `pnpm db:reset`, `pnpm db:lint`, `pnpm db:test` | 51 Migrationen, 0 Lintbefunde in 3 Schemas, 629/629 pgTAP-Tests in 24 Dateien |
+| `pnpm school:test:db --supabase`, `pnpm school:test` | 156/156 pgTAP- und 90/90 separate Schulprüfungen |
+| `db:test:api`, `db:test:profile`, `db:test:email` | Auth und REST mit zwei Konten, Profiltrennung und zwei E-Mail-Code-Szenarien bestanden |
+| `knowledge:sync` und `knowledge:sync --preview` | Indexversion 33, 0 öffentliche und 1.119 interne Abschnitte aus 63 Artikeln |
+| Veröffentlichte Functions mit `--published --tutor-test --billing-test` | Sync, Zugriff, Meldungen, Tutor und Wissen bestanden. Darunter 46 Zugriffs-, 295 Tutor- und 214 Wissensprüfungen |
+| `db:test:learning`, `db:test:leagues`, `db:test:rush`, `db:test:duels` | 226 Offline-Versuche, 75 Liga-API- und 54 Benachrichtigungsprüfungen, 110 Rush-Prüfungen. Duelle erfassen die gleichzeitige Antwort genau einmal |
+| `db:test:ratings`, `db:test:reviews`, `db:test:reports`, `db:test:motivation` | 76 Ratings, 40 Reviews, Meldungen mit sieben freien Quellen, acht Motivationsnachweise und 17 Push-Job-Prüfungen |
+| `db:test:tutor:attempts`, `db:test:tutor` | 4/4 PostgreSQL-Nachweistests und 295/295 Tutor-API-Prüfungen in der Vorschau. Die 60er-Welle lieferte 30 HTTP 200 und 30 HTTP 429 |
+| `db:test:knowledge`, `db:test:knowledge:v2` | 244 API-Prüfungen und 198/198 positive Suchfragen. Der offene P3-29.01-Gegentest meldete separat 0/60 ohne Quellen |
+| `db:test:billing`, `db:test:access`, `db:test:privacy`, `db:test:analytics` | 81 Billing-, 48 Zugriffs-, 133 Datenschutz- und 76 Analytics-Prüfungen |
+| Lint, Typen und Format | `NODE_OPTIONS=--max-old-space-size=8192 pnpm lint`, `pnpm typecheck` und `pnpm format:check` bestanden |
+| Workflow und Inhalt | `actionlint` 1.7.11 und `pnpm check:content` bestanden. 195 interne, 0 freigegebene Lektionen |
+
+Die M6/M8-Abnahme mit realen Konten und Geräten bleibt offen. Einladungsdomain P3-30.04 bleibt in M4. [Vorbereitete PR-Beschreibung](../t4b/pr-beschreibung.md)
