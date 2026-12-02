@@ -95,7 +95,7 @@ Gruppenzahlen enthalten auch Kontroll- und Stilhinweise. Die Matrix nach Ziel un
 | M1-R3 | 1 | 1 behoben |
 | M1-R4 | 1 | 1 behoben |
 | M1-R5 | 1 | 1 offen-fachfrage |
-| M1-R6 | 1 | 1 zurückgestellt |
+| M1-R6 | 1 | 1 umgesetzt, PR/CI ausstehend |
 
 | Ziel | S1 | S2 | S3 | S4 | Summe |
 | --- | --- | --- | --- | --- | --- |
@@ -1090,7 +1090,7 @@ Gruppenzahlen enthalten auch Kontroll- und Stilhinweise. Die Matrix nach Ziel un
 
 | Unter-ID | Rohbericht#Label | Befund | Status | Beleg im heutigen Stand | Test / Befehl → Ergebnis | Ziel | Schwere | Zust. | Nächster Schritt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M1-R6.01 | [register#M1-R6](https://github.com/PhiFa96/harmonia/blob/688de50ebaf9cc0c91d6abdbdb2a518103b50a01/docs/plan/befundregister.md#L125) | Sammelupdate #166 und Plattformupdates bleiben in T7 | zurückgestellt | `docs/plan/fertigstellung.md:85` „- [ ] Abhängigkeitspaket T7 umsetzen (zurückgestellte Dependabot-PRs #153/#154/#155/#166).“. [Sammelupdate #166](https://github.com/PhiFa96/harmonia/pull/166) | Quellenabgleich | B | S4 | P→E | Isoliert in T7 aufnehmen, sobald Plattform-, SDK- und CI-Abhängigkeiten geklärt sind. |
+| M1-R6.01 | [Register](../../plan/befundregister.md#L125) | Abhängigkeitspaket T7 mit getrennten SDK- und Plattformprüfungen | umgesetzt, T7d-PR/CI ausstehend | T7a #175, T7b #176, T7c #179. T7d aktualisiert Expo und Metro für #153. | [T7d-Prüfungen](#t7d--expo-sdk-58-02122026) | B | S4 | P→E | Claude übernimmt T7d-PR und CI. Native Abnahme in M6 offen. |
 
 ## Neue Gruppen
 
@@ -2085,3 +2085,118 @@ Der erste parallele Paketlauf traf in zwei Übungstests auf `TestTimeoutError: T
 Die Erstfehler in Chromium 151.0.7922.173 waren `choir-clock` en-GB mit `Sing note 8 / 8` beim Ablauf der 25-s-Erwartung, `level-five` en-GB mit `Test timeout of 180000ms exceeded`, das Startbudget mit P95 4.799,75 ms bei 3.000 ms Grenze sowie `reviews` en-GB mit `Test timeout of 90000ms exceeded` bei deaktivierter Antwort. Der Browserfall mit synthetischem Chorgesang bestand mit Einzelergebnissen, Wiederholung, Stopp und Navigation. Die App- und Browser-Testgrenzen blieben bestehen.
 
 Die Android- und iOS-Ordner gehören zum CNG-Ausgabeformat und bleiben außerhalb des Branches.
+
+## T7d – Expo SDK 58 (02.12.2026)
+
+Branch `codex/t7d-expo-sdk-58` auf `origin/main@3f8aa50f737a9376f499e3ef736dff129b5d36d4` (T7c, #179). Expo 58.1.0 ersetzt SDK 57.0.34. React Native ist auf 0.88.1, Metro Runtime auf 58.0.17. npm führte am 02.12.2026 das am 26.11.2026 veröffentlichte Expo 58.1.0 als `latest` und 57.0.34 als `sdk-57`. Der Katalog steht auf Version 33. Alle 195 Lektionen tragen `entwurf`, der Produktionskatalog enthält 0 Lektionen. P4.01 ist zurückgestellt. [npm-Tags](https://registry.npmjs.org/-/package/expo/dist-tags) · [SDK-58-Paket mit bundledNativeModules.json](https://registry.npmjs.org/expo/-/expo-58.1.0.tgz) · [Dependabot #153](https://github.com/PhiFa96/harmonia/pull/153) · [PR-Beschreibung](../t7d/pr-beschreibung.md).
+
+### Gelesene Release- und Upgrade-Hinweise
+
+| Bereich | Befund und Umsetzung |
+| --- | --- |
+| Expo SDK 58 und React Native 0.87 | Die RN-Deklarationen verwenden standardmäßig die strikte öffentliche API. Refs erhalten `ViewInstance`, `ScrollViewInstance` und `TextInputInstance`. Die vorhandenen AppState-Abfragen akzeptieren die jetzt deklarierte Startphase `null` beziehungsweise `undefined`. Node 22.23.3 erfüllt die neue Untergrenze 22.13 für Node 22. [Expo-Changelog](https://expo.dev/changelog/sdk-58) · [Expo-58-Upgrade](https://expo.dev/blog/how-to-upgrade-to-sdk-58) · [React Native 0.87](https://reactnative.dev/blog/2026/08/11/react-native-0.87) |
+| React Native 0.88 | React 19.3 und die neue RN-Ereignisvermittlung kommen über die Expo-Matrix. Die vorhandenen RN- und Web-Interaktionen werden mit App- und Browserfällen geprüft. [React Native 0.88](https://reactnative.dev/blog/2026/10/19/react-native-0.88) · [Release 0.88.0](https://github.com/facebook/react-native/releases/tag/v0.88.0) |
+| Router und Metro | `usePreventRemove` kommt aus `expo-router`. Lektion und Prüfung halten `repeat()` bis zur bestätigten Navigation vor. Der SDK-58-Hook registriert für geschützte Routen im Browser zusätzlich `beforeunload`. Der neue Guard-Fallback führte einen Gast unter `/` zum Chor-Trainer. Die zwei Onboarding-Guards setzen jetzt `redirectTo` für Onboarding und Lernpfad ausdrücklich. Tabs verwenden weiter `expo-router/js-tabs`. `web.output = 'single'` hält den Single-Page-Export trotz neuem Router-Standard `server` fest. Gesture Handler 3.3 folgt der SDK-Matrix und wird in Harmonia über den Router verwendet. [Router-Migration 57 → 58](https://docs.expo.dev/router/migrate/sdk-57-to-58/) |
+| App-Tests | Router 58 verlangt React Native Testing Library 14. `renderRouter`, Rendern, Ereignisse und Act-Aufrufe werden als Promises abgewartet. Test Renderer 1.3 bedient React 19.3. Sperrstatus-Checks fragen das Bedienelement nach Rolle und Name ab. RNTL 14 liest den Status direkt am gefundenen Element, weshalb der Aufruf über den untergeordneten Text den Status der Schaltfläche verfehlte. Router 58 bindet die Methoden von `router` während des Renderns. Die Zeitreise-Tests installieren ihren `push`-Spy nach dieser Bindung. Reanimated 4.7 lädt auch in seiner Jest-Attrappe die native CSS-Initialisierung, die unter Jest keine CSS-Ereignisschnittstelle hat. Das Test-Setup ersetzt diese Initialisierung und verwendet weiter die offizielle Reanimated-Attrappe. [RNTL-14-Migration](https://callstack.github.io/react-native-testing-library/docs/guides/migration-v14) · [Router-Migration 57 → 58](https://docs.expo.dev/router/migrate/sdk-57-to-58/) |
+| FileSystem, SQLite, Benachrichtigungen | Der Export privater Dateien verwendet `File.writeSync` für das bestehende Schreiben vor dem Teilen. SQLite verwendet lokales SQLite und OPFS. Der entfernte libSQL-Pfad wird nicht verwendet. Der bestehende App-Handler bestimmt Banner und Liste für Benachrichtigungen ausdrücklich. [Expo SDK 58](https://expo.dev/changelog/sdk-58) |
+| Native Generierung | SDK 58 führt u. a. iOS-Szenen per CNG, die iOS-27-Orientierungsänderungen und Android AGP 9 ein. Der generierte Android-Release aktiviert R8. Varianten werden über `APP_VARIANT` gewählt, wie vor der SDK-58-Angleichung von `NODE_ENV`. Native Projekte werden per CNG erzeugt. [Expo SDK 58](https://expo.dev/changelog/sdk-58) · [Expo-SDK-Upgradeablauf](https://docs.expo.dev/workflow/upgrading-expo-sdk-walkthrough/) |
+
+Die SDK-Matrix lieferte die gemeinsamen Paketversionen. `npx expo install --fix` in einem Wegwerfcheckout und der Online-Check endeten mit `HTTP Proxy Network Error: Forbidden`. Der Offline-Check meldete `Dependencies are up to date` unter dem bekannten CLI-Hinweis zur Offline-Validierung. `@expo/dom-webview` wird wegen des optionalen LogBox-Peers auf 58.0.2 aufgelöst. Die Worklets-0.13.0-Metadaten deklarieren `@babel/generator` und `@babel/traverse`; die alte pnpm-Paketerweiterung entfällt. [Expo-58-Matrix](https://registry.npmjs.org/expo/-/expo-58.1.0.tgz) · [Worklets-Manifest](https://registry.npmjs.org/react-native-worklets/0.13.0).
+
+### Paketversionen
+
+Die Tabelle zeigt die Manifestvorgaben. Metro Runtime, FileSystem und Sharing bleiben exakt gepinnt. SQLite erhält einen exakten Pin, damit Installation und Patch gemeinsam aktualisiert werden.
+
+| Paket | SDK 57 | SDK 58 |
+| --- | --- | --- |
+| `@expo/metro-runtime` | `57.0.18` | `58.0.17` |
+| `@motiz88/react-native-midi` | `0.0.6` | `0.0.6` |
+| `@react-native/jest-preset` | `0.86.3` | `0.88.1` |
+| `@testing-library/react-native` | `^13.3.3` | `^14.1.1` |
+| `@types/react` | `~19.2.2` | `~19.3.0` |
+| `expo` | `~57.0.34` | `~58.1.0` |
+| `expo-asset` | `~57.0.22` | `~58.0.21` |
+| `expo-constants` | `~57.0.25` | `~58.0.16` |
+| `expo-crypto` | `~57.0.4` | `~58.0.9` |
+| `expo-dev-client` | `~57.0.22` | `~58.0.22` |
+| `expo-device` | `~57.0.2` | `~58.0.5` |
+| `expo-file-system` | `57.0.7` | `58.0.15` |
+| `expo-font` | `~57.0.4` | `~58.0.12` |
+| `expo-haptics` | `~57.0.3` | `~58.0.8` |
+| `expo-linking` | `~57.0.14` | `~58.0.17` |
+| `expo-localization` | `~57.0.2` | `~58.0.5` |
+| `expo-network` | `~57.0.3` | `~58.0.6` |
+| `expo-notifications` | `~57.0.26` | `~58.1.10` |
+| `expo-router` | `~57.0.32` | `~58.0.33` |
+| `expo-secure-store` | `~57.0.4` | `~58.0.3` |
+| `expo-sharing` | `57.0.27` | `58.0.24` |
+| `expo-sqlite` | `~57.0.4` | `58.0.18` |
+| `expo-status-bar` | `~57.0.1` | `~58.0.5` |
+| `expo-system-ui` | `~57.0.4` | `~58.0.7` |
+| `expo-updates` | `~57.0.29` | `~58.0.23` |
+| `expo-web-browser` | `~57.0.3` | `~58.1.0` |
+| `jest-expo` | `~57.0.6` | `~58.0.16` |
+| `react` | `19.2.3` | `19.3.0` |
+| `react-dom` | `19.2.3` | `19.3.0` |
+| `react-native` | `0.86.3` | `0.88.1` |
+| `react-native-audio-api` | `1.0.2` | `1.0.2` |
+| `react-native-gesture-handler` | `~2.32.0` | `~3.3.0` |
+| `react-native-purchases` | `11.0.0` | `11.0.0` |
+| `react-native-reanimated` | `4.5.1` | `4.7.1` |
+| `react-native-safe-area-context` | `~5.7.0` | `~5.11.1` |
+| `react-native-screens` | `~4.26.0` | `~4.30.1` |
+| `react-native-svg` | `15.15.4` | `15.16.0` |
+| `react-native-url-polyfill` | `^4.0.0` | `^4.0.0` |
+| `react-native-web` | `~0.21.4` | `~0.21.4` |
+| `react-native-worklets` | `0.10.1` | `0.13.0` |
+| `react-test-renderer` | `19.2.3` | `–` |
+| `test-renderer` | `–` | `^1.3.1` |
+
+### SQLite, MIDI und native Module
+
+Die acht SQLite-Dateien sind in den acht `openDatabaseAsync`-Aufrufen der App belegt. Es sind Zugriff, Gerät, Lernstand, Lektionen, Motivation, Datenschutz, Meldungen und Einstellungen. `expo-sqlite@58.0.18` liefert sechs OPFS-Plätze und erweitert allein leere Pools. Der neu erzeugte pnpm-Patch behält 32 Plätze und füllt vorhandene kleinere Pools auf. Der Produktions-Worker enthält `getCapacity()<32` und `addCapacity(32-this.getCapacity())`. [SQLite-Patch](../../../patches/expo-sqlite@58.0.18.patch).
+
+Mit dem Kapazitätspatch allein öffnete der Worker in Chromium acht Dateien parallel, lieferte aber beim Abfragen der ersten Datenbank dreimal `Error code 1: no such table: check_pool`. Dieselbe Datenbank war beim sequenziellen Öffnen lesbar. In `sqlite3.open_v2` überschrieb ein paralleler Aufruf nach `await retry(...)` die gemeinsame Ausgabeadresse für den Datenbankzeiger. Der gemeinsame Speicherplatz steht auch im historischen 57.0.4-Quelltext. Reproduziert wurde der Fehler am SDK-58-Export. Der Patch reserviert einen eigenen 32-Bit-Ausgabeslot pro Aufruf und gibt ihn im `finally` frei. Der Browserfall öffnet alle acht Datenbanken gleichzeitig, misst den Pool von 6 auf 32, liest eine Bestandszeile und prüft acht gleichzeitig offene Transaktionen mit `journal_mode = DELETE` und getrenntem Rollback. [Browserfall](../../../e2e/web/sqlite-opfs.spec.mjs).
+
+Der MIDI-Patch lässt sich unverändert auf den Original-Tarball 0.0.6 anwenden und ist in der installierten Version aktiv. Das unveränderte Original setzt `Looper.myLooper()!!` voraus. Der Patch nutzt den Main-Looper und schließt native Ports explizit, wenn die logische MIDI-Verbindung endet. Android-CNG löste Audio API 1.0.2 und Purchases 11.0.0 in 9 RN-Autolinking-Einträgen und MIDI 0.0.6 in 35 Expo-Autolinking-Einträgen auf. [MIDI-Patch](../../../patches/@motiz88__react-native-midi@0.0.6.patch) · [MIDI-Original](https://registry.npmjs.org/@motiz88/react-native-midi/-/react-native-midi-0.0.6.tgz).
+
+### Prüfungen für T7d
+
+Linux mit Node 22.23.3, pnpm 10.34.6 und Chromium 151.0.7922.173. Die Web-CI-Suiten verwenden `/usr/bin/chromium` und laufen nacheinander. Für die isolierte Schul-Datenbank wurde `postgres:17-alpine` geladen. Bei 35 MiB freiem Speicher wurde der Projekt-Paketcache bereinigt. Drei ungenutzte Cache-Images aus den früheren Supabase-Projektprüfungen (Storage, Edge Runtime, Kong) wurden nach `docker system df` gezielt entfernt. Die beiden Supabase-Projektvolumes sind vorhanden.
+
+| Prüfung | Lokaler Nachweis |
+| --- | --- |
+| `pnpm install --frozen-lockfile` | Bestanden, 10 Workspace-Projekte. |
+| `NODE_OPTIONS=--max-old-space-size=8192 pnpm lint`, `pnpm format:check` | Bestanden. ESLint und Paketgraph sind grün. Prettier bestätigt alle erfassten Dateien. |
+| `pnpm typecheck` | Bestanden für 8 Workspace-Pakete mit TypeScript-Prüfung einschließlich App sowie die Typ-Projekte `tools` und `supabase/functions`. |
+| Schlussprüfung der letzten Teständerungen | App-Typprüfung und ESLint/Prettier für die betroffenen Jest- und Playwright-Dateien bestanden. |
+| `CI=true VITEST_MAX_WORKERS=1 pnpm test` | 3.995/3.995 Vitest-Tests in 159 Dateien (Theory 892, UI 14, Audio 50, i18n 568, Notation 252, Exercises 703, Content 1.516). Der erste App-Sammellauf wurde nach Zeitüberschreitungen in `lesson-flow` und `exam` mit Exit 130 beendet. Die App-Wiederholung und die separaten Werkzeugtests stehen in den eigenen Tabellenzeilen. |
+| `CI=true pnpm --filter @harmonia/mobile test` | 105/108 Suiten und 786/788 ausgeführte Tests bestanden (529,8 s). Lektion und Zeitreise trafen auf die oben beschriebenen RNTL-/Router-Testanpassungen. `level-two-complete` endete vor dem Ergebnis mit `Jest worker ran out of memory and crashed`. |
+| App-Nachlauf | 79/79 Tests in fünf Suiten in 57,5 s für Lektion, Lektionsspeicher, Zeitreise, Übung und Tutor. `level-two-complete` bestand separat mit 43/43 in 283,4 s (`jest --runInBand`, `NODE_OPTIONS=--max-old-space-size=4096`). Damit sind 831/831 App-Tests in 108 Suiten über die Läufe hinweg belegt. |
+| `pnpm test:tools` | Bestanden, 346/346 und 39/39 in den beiden Werkzeuggruppen. |
+| Expo-Versionsabgleich | SDK-58.1.0-Matrix und `EXPO_OFFLINE=1 npx expo install --check` stimmen mit der Installation überein. Online meldet der Proxy `HTTP Proxy Network Error: Forbidden`. |
+| `pnpm check:i18n`, `pnpm check:content` | Bestanden. Übersetzungen vollständig. 200 Fähigkeiten in 66 geplanten Einheiten, 195 interne und 0 freigegebene Lektionen. |
+| `pnpm check:deno` | Bestanden, darunter 15 Push-, 1.408 Tutor- und 1.166 Wissensbasisprüfungen, 49 Benchmark-Prüfungen, 37 Billing-Proben und 91 Billing-Transportprüfungen. Transport und Anbieter waren simuliert. |
+| `APP_VARIANT=production pnpm --filter @harmonia/mobile build:web`, `pnpm preview:web`, `pnpm check:content:bundle` | Bestanden. Vorschau per Loopback mit HTTP 200, COOP `same-origin` und COEP `require-corp`. 50 JavaScript-Dateien ohne unveröffentlichte Katalog-IDs oder Inhaltstexte. |
+| `pnpm qa:bundle` am Produktions-Export | Bestanden. JavaScript 6.079.765 Byte roh und 1.506.761 Byte gzip. Audio 686.098 Byte. |
+| Produktions-Worker im Chromium | 1/1 SQLite-Browserfall. Pool 6 → 32, acht parallele Öffnungen, acht getrennte Rollbacks, die Bestandszeile bleibt erhalten. |
+| `pnpm qa:build` | Bestanden. Separater lokaler Gast-Export. |
+| `pnpm qa:web`, erster vollständiger Lauf | 87 Fälle in 27,9 min. 69 bestanden, 9 fehlgeschlagen, 9 durch die bestehende Produktions-/Auth-Fixture-Bedingung ausgelassen. Start P95 1.574,40 ms, Lektionsöffnung P95 615,27 ms (je fünf Messungen). Synthetischer Chorgesang mit Einzelnotenwertung, Wiederholung, Stopp und Navigation bestanden. Der SQLite-Fall bestand in 1,5 s. |
+| `pnpm qa:web --last-failed` | 9/9 bestanden in 4,1 min. Damit 78/78 Gastfälle über beide Läufe. |
+| Produktions-Browserfälle | 4/4 bestanden in 19,9 s. Drei öffentliche Chor-Einstiege (DE/en-US/en-GB) geben keine Entwürfe aus. Der SQLite-Gegencheck am Produktions-Worker ist grün. Die sechs Auth-Fixture-Fälle gehören weiterhin zum separaten Liga-/Rush-Paket. |
+| Tabs, Audio-Test und Browser-Zurück | Drei Abläufe bestanden. Wechsel auf Üben und Profil über die Tab-Leiste. Ton, Abtastrate, Klavier-Sample und Stopp auf der Audio-Testseite. Zwei Browser-Zurückversuche in einer aktiven Lektion, einmal dieselbe Aufgabe fortgesetzt und einmal bestätigt zum Lernpfad zurückgekehrt. |
+| `pnpm voice-leading:test:web` | 24/24 bestanden in 42,0 s. |
+| `pnpm school:test:web` | 23/23 bestanden in 1,8 min mit isoliertem PostgreSQL 17. |
+| `pnpm certificates:test:web` | 25/25 bestanden in 1,2 min. |
+| `pnpm beta:test:web` | 5/5 bestanden in 9,4 s mit lokalen Testdaten. |
+| `npx expo prebuild --platform android --no-install` und Autolinking | Bestanden in einem temporären Checkout ohne native Quellordner. 9 React-Native- und 35 Expo-Autolinking-Einträge. `newArchEnabled=true`, `android.enableMinifyInReleaseBuilds=true`. |
+
+Im ersten Browserlauf teilten sich Playwright, Jest und die statischen Prüfungen eine Cloud-Umgebung mit zwei CPU-Kernen. Die adaptive Probe en-US erreichte das gespeicherte Ergebnis und lief anschließend in die 90-s-Grenze. Der Chor-Zeitlauf zeigte in de-DE einen leeren Abschlussstatus innerhalb der 25-s-Erwartung und in en-US/en-GB vier statt acht bestandene Noten. Der de-DE-Stillelauf meldete einen unvollständigen Mitschnitt. Der isolierte Nachlauf bestand in 23,4 s (adaptiv), 24,6/29,9/26,5 s (Chor-Zeitläufe) und 48,8 s (Stille). Das spricht für Last im Erstlauf.
+
+Der Abschlussfall und die drei Qualitätsfälle trafen auf dieselbe Wartefolge. Direkt nach der Routennavigation sah der Testhelfer noch keine Einführungskarte und wartete anschließend auf die Startschaltfläche. Die Screenshots zeigten bereits die erste Einführungskarte. Der Helfer wartet jetzt auf die sichtbare Einführungskarte oder auf die Startschaltfläche. Diese vier Fälle bestanden danach in 27,3 s und 20,8/21,0/20,9 s. Assertions und Zeitgrenzen sind beibehalten. [Testhelfer](../../../e2e/web/helpers.mjs).
+
+Die Zurück-Tests für Lektion und Prüfung verwenden im App-Nachlauf das Profil als vorherigen Stack-Eintrag. Der komplette Lernpfad mit dem Vorschau-Katalog hatte im ersten Lauf mit gleichzeitigem Chromium- und Jest-Betrieb mehrere Tests an die 60-s-Grenze gebracht. Beide Suiten bestanden mit der leichteren Startroute und der ursprünglichen Zeitgrenze. Der Stufe-2-Worker traf mit dem Standard-Heap von rund 2 GiB auf V8s `Ineffective mark-compacts near heap limit`. Seine 43 Fälle bestanden im eigenen Prozess mit 4 GiB Heap.
+
+### Offene Abnahme
+
+M6 umfasst iOS-Build und native Geräteabnahme, einschließlich iOS-Szenenwechsel, Audio, MIDI und Kauf-/Wiederherstellungsablauf. Für Android ist die CNG-/Autolinking-Stufe belegt. Native Kompilierung und Ausführung auf Referenzgeräten stehen aus. Purchases 11.0.0 ist im Android-Projekt aufgelöst. Die GitHub-Pflichtjobs und der Review folgen mit Claudes PR.

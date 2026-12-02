@@ -44,3 +44,7 @@ Bausteine, die wir dafür vorsehen (jeweils im Prototyp zu bestätigen):
 - Die Audio-Latenz bleibt das größte technische Risiko. Ein früher Spike misst sie auf allen drei Plattformen.
 - Supabase basiert auf Standard-Postgres. Ein späterer Wechsel des Anbieters bleibt möglich.
 - Lizenzen aller Bibliotheken und Fonts vor der Einbindung prüfen.
+
+## Nachtrag T7d (02.12.2026)
+
+Harmonia verwendet Expo SDK 58.1.0 mit React Native 0.88.1 und React 19.3.0. Expo Router behält den Webexport als Single-Page-App über `web.output = 'single'`. Web-SQLite nutzt weiterhin OPFS mit 32 Plätzen und füllt kleinere Pools auf. Der Patch gibt parallelen Öffnungen eigene Wasm-Ausgabeadressen, damit acht lokale Datenbanken samt Rollback-Journalen getrennt bleiben. Android-CNG generiert die New Architecture und aktiviert R8 für Release-Builds. Android-CNG und Autolinking sind geprüft. Native Builds und Geräteabnahme bleiben in M6 offen. [Upgrade und Nachweise](../quality/m2-befunde/triage.md#t7d--expo-sdk-58-02122026).
