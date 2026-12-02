@@ -1725,3 +1725,145 @@ Docker-Meldung. Der Stack blieb aus.
 - Claude Code übernimmt PR, fünf Pflichtjobs und Review. DB-Nachweis und vollständiger Expo-SDK-Abgleich stehen aus.
 - Echter Anthropic-Aufruf sowie Modell- und Kostenabnahme sind mangels Schlüsselbindung offen.
 - Nativer Build und Geräteprüfung auf iOS und Android stehen aus.
+
+## T7b – Supabase-CLI 3 (02.12.2026)
+
+Ziel A, M1-R6. Branch `codex/t7b-supabase-cli-3` auf `origin/main@94b4531`
+nach T7a (#175). `supabase` geht von 2.122.0 auf exakt **3.5.0** in Manifest
+und Lockfile. npm führt 3.5.0 als aktuelle stabile Version, während 3.6.0
+erst als Beta vorliegt. #154 verwendete 3.4.0. Inhaltsversion 33, alle
+Inhalte `entwurf`, öffentlich null Lektionen.
+
+### Changelog und Konfiguration
+
+| Bereich | Befund für Harmonia |
+| --- | --- |
+| CLI-Ziel und TOML | v3 verwendet bei `db reset`, `db lint` und `test db` das lokale Ziel als Standard. Die deprecated `--local`-Flags entfallen, Optionen und Exit-Gates bleiben. `--remote` wäre eine eigene explizite Zielwahl. Optionen, Shell und .env haben Vorrang vor TOML. Seit 3.4 erzeugt `init` JSONC. Das bestehende TOML ist weiterhin unterstützt. `local_smtp` ersetzt das in v3 entfernte `inbucket` bereits. Der E-Mail-Test liest aus dem CLI-Status `MAILPIT_URL` und prüft weiter Loopback. |
+| Auth | `auth.email.enabled = true` ist derselbe Provider-Schalter wie das deprecated `auth.email.enable_signup = true`. `[auth] enable_signup = true` erlaubt weiterhin Neuanmeldungen und ist ein eigener Schlüssel. |
+| Migrationen und Rechte | Der bestehende Docker-Start initialisiert frische Volumes, führt die Plattform-Einrichtung samt API-Rechtebegrenzung und gegebenenfalls Rollen-Seed vor den sortierten Projektmigrationen aus und führt anschließend den konfigurierten Daten-Seed aus. Der Repo-Seed ist deaktiviert. Statements werden mit dem Historieneintrag im letzten Batch ausgeführt. Explizite Transaktionen und nicht im Batch ausführbare Statements haben eigene Ausführungspfade. 3.1 ergänzt einen Hinweis zu `LOCK TABLE`, 3.5 korrigiert die Zuordnung gemischt langer Versionspräfixe. Alle 51 Projektdateien haben 14-stellige, eindeutige Versionen. 3.2 korrigiert Rollenrechte im experimentellen Stack. Harmonia nutzt den bestehenden Docker-Startpfad. |
+| Postgres und Images | PG 13 entfiel in 3.2, PG 14 in 3.5. 3.5 verweigert vorhandene Volumes einer anderen Hauptversion. `major_version = 17` bleibt unterstützt. Die Standard-Images wechseln von Postgres `17.11.0.006` auf `17.12.0.006`, Auth `v2.197.0` auf `v2.199.0`, REST `v16.5` auf `v16.6`, Realtime `v2.147.1` auf `v2.181.0` und Edge Runtime `v1.77.8` auf `v1.80.0`. Kong `2.8.1`, Mailpit `v1.31.3` und Standard-pg_prove `3.36` bleiben. |
+| Edge Runtime | `start` und `functions serve` lesen weiterhin `[edge_runtime].policy`; der Serve-Pfad baut daraus `--policy=per_worker`. Die vorhandenen `deno.json`-Import-Maps bleiben unterstützt. 3.1 ändert lokales CORS für `/functions/v1`. 3.3 ergänzt die Stack-Auswahl und 3.5 schützt das Stack-Netz beim Serve/Reset. |
+| Reset, Lint, pgTAP | Der lokale Reset nutzt weiterhin das Bootstrap-/Migrationsverfahren. `db lint` behält die Schwellwerte `--level warning --fail-on warning`. `test db` verwendet weiterhin `pg_prove` und propagiert das Ergebnis. Die drei Befehle brauchen einen laufenden lokalen Stack. |
+| Registry | Standard-Images mit leerem Override verwenden weiterhin ECR Public, GHCR und Docker Hub. In 3.5 haben Slim-Refs zusätzlich einen offiziellen ECR-Spiegel mit gleichem Digest. CI behält die in ADR 0062 belegte Standard-Variante. |
+| Start und Diagnose | `tools/start-local-supabase.mjs` kann unverändert `pnpm exec supabase start` starten und danach die E-Mail-Vorlage verifizieren. Der CI-Start setzt `SUPABASE_DEBUG=1` ausschließlich für den privaten Startlog. Bei einem Fehler bleiben nur feste Diagnosefelder im öffentlichen CI-Protokoll. |
+
+Quellen [v3.0.0](https://github.com/supabase/cli/releases/tag/v3.0.0) ·
+[v3.1.0](https://github.com/supabase/cli/releases/tag/v3.1.0) ·
+[v3.2.0](https://github.com/supabase/cli/releases/tag/v3.2.0) ·
+[v3.3.0](https://github.com/supabase/cli/releases/tag/v3.3.0) ·
+[v3.4.0](https://github.com/supabase/cli/releases/tag/v3.4.0) ·
+[v3.5.0](https://github.com/supabase/cli/releases/tag/v3.5.0) ·
+[Provider-Alias im CLI-Quellcode](https://github.com/supabase/cli/blob/v3.5.0/packages/config/src/core/lib/cli-config/provider-signup.ts).
+
+### Befund `migration_failed`
+
+Die Annotationen des DB-Jobs auf #154 melden `migration_failed` und
+`20261128093000_friend_quest_reads.sql` als zuletzt gestartete Datei.
+Sie enthalten keinen SQLSTATE. Der bisherige Diagnoseausdruck konnte auch
+ein späteres `ERROR:` derselben Startausgabe als Migrationsfehler einordnen.
+Die Annotation belegt daher weder den fehlgeschlagenen SQL-Befehl noch
+den Fehlort. [DB-Job von #154](https://github.com/PhiFa96/harmonia/actions/runs/46656749979/job/142675185379#step:6:14).
+
+Die erweiterte Diagnose meldet einen fehlgeschlagenen Dateinamen aus der
+Liste der 51 versionierten Migrationen bei einer Migrationsfehler-Markierung
+oder einem PostgreSQL-Statementfehler im passenden Ausgabeblock. Sie gibt
+ausschließlich anerkannte zweistellige SQLSTATE-Klassen aus. Nach Beginn von
+Seed oder Dienststart gilt die letzte Migration nur als zuletzt gestartet.
+Ein CI-Lauf muss den Fehler auf dem vorbereiteten Branch einordnen.
+Die 51 vorhandenen Migrationen bleiben als Historie erhalten. Ohne konkreten
+SQL-Fehler gibt es keine Grundlage für eine additive SQL-Korrektur.
+
+Lokal lief die Standard-Variante aus der CI zunächst in
+`Get "https://public.ecr.aws/v2/": Forbidden` und beim GHCR-Fallback in
+`failed to register layer: no space left on device`. `docker system df`
+zeigte vor Beginn 0 Images, Container, Volumes und Build-Caches. Die
+Bereinigung entfernte nur Images aus diesem Lauf.
+
+Beim anschließenden offiziellen Slim-Start scheiterte die Schema-Initialisierung
+vor den Projektmigrationen. Der private Debug-Lauf belegt für die eingebaute
+GoTrue-Migration `20260302000000_add_passkeys.up.sql` den
+SQLSTATE `53100` (`could not create file: No space left on device`). Die
+geschützte Diagnose meldete `database_schema_setup_failed`,
+`docker_storage_exhausted` und die SQLSTATE-Klasse `53`.
+
+Nach Entfernen des zusätzlichen, in diesem Lauf geladenen Alpine-Testimages
+trug CLI 3.5.0 **51 von 51 Projektmigrationen** in die Historie ein
+(`51|20261128093000`). Die Slim-Probes für Auth und Realtime scheiterten danach
+mit `wget: server returned error: HTTP/1.1 403 Forbidden`. Beide prüften
+containerintern `127.0.0.1`. Ein temporärer Wrapper setzte nur bei diesen
+zwei identischen Loopback-Probes `wget -Y off`. Damit bestanden die
+Healthchecks und die Vorlagenprüfung. Der Test behielt dieselben URLs,
+Assertions und Netzwerkregeln für externe Ziele. Der Wrapper gehört nicht
+zum Branch. Die Cloud-Ergebnisse belegen weder ein gescheitertes Projekt-SQL
+noch die Ursache des roten Standard-Image-Jobs von #154.
+
+### Lokale Prüfungen
+
+Node 22.23.3, pnpm 10.34.6, CLI 3.5.0. Frozen-Lockfile-Installation
+für alle 10 Workspace-Projekte sowie vollständiger Lint mit 8.192 MiB und
+Typprüfung sowie `pnpm format:check` bestanden. `pnpm test:tools` bestand mit **345/345** und
+**39/39**, darunter **8/8** Diagnoseproben. `pnpm exec supabase config validate`
+meldet 0 Fehler und 0 Warnungen. Vor der Umstellung zeigte die Validierung
+genau eine Deprecation für `auth.email.enable_signup`. Beim anschließenden
+lokalen Start und den DB-Kommandos wurde keine weitere Deprecation erfasst.
+
+Die Reihenfolge des Jobs „Supabase und Profil-Zugriffsschutz“ ist hier
+aus `.github/workflows/ci.yml` übernommen. Lokal wurde der separate
+Docker-Test `school:test` nach dem Stack eingeplant, um sein zusätzliches
+Postgres-Image vom Hauptstack zu trennen.
+
+| CI-Schritt | Lokales Ergebnis |
+| --- | --- |
+| Checkout, pnpm- und Node-Setup, `pnpm install --frozen-lockfile` | Installiert aus exakt gepinntem Lockfile auf Branch-Basis `94b4531`. |
+| `pnpm db:start` mit privater Diagnose | Standard-Images in der Cloud blockiert, CI-Nachweis ausstehend. Lokaler Slim-Start mit zwei explizit direkten Loopback-Probes einschließlich E-Mail-Vorlagenprüfung bestanden. |
+| `pnpm db:reset` | Bestanden, 51 Projektmigrationen aus leerer Datenbank, Daten-Seed aus. Der laufende Server meldete PostgreSQL 17.12. |
+| `pnpm db:lint` | Bestanden, 0 Ergebnisse in 3 Schemas (`extensions`, `private`, `public`). |
+| `pnpm db:test` | Bestanden, 629 pgTAP-Tests in 24 Dateien. |
+| `pnpm school:test:db --supabase` und `pnpm school:test` | Bestanden, 156 Schul-pgTAP-Tests im Supabase-Stack und 90/90 separate Schul-Tests nach `db:stop`. |
+| `pnpm db:test:api` | Bestanden, Auth/REST mit zwei Konten, RLS und Löschkaskade. |
+| `pnpm db:test:profile` | Bestanden, Profilinitialisierung, parallele Änderungen, Kontentrennung und Löschung. |
+| `pnpm db:test:email` | Bestanden, lokaler E-Mail-Code in zwei Kontoszenarien. |
+| `pnpm knowledge:sync` und `pnpm knowledge:sync --preview` | Bestanden, 0 öffentliche und 1.119 interne Abschnitte aus 63 Artikeln, Version 33. |
+| `node tools/serve-local-learning.mjs --published --tutor-test --billing-test`, dann `node tools/test-{learning-sync,access,content-reports,tutor,knowledge}.mjs --published` | Alle fünf Prüfungen bestanden. Unter anderem 46 Zugriffs-, 295 Tutor- und 214 Wissensbasis-Prüfungen. |
+| `pnpm db:serve:learning --tutor-test --billing-test` | Vorschau-Serve über denselben Node-Einstieg gestartet. Die laufende Edge Runtime verwendete `per_worker`. |
+| `pnpm db:test:learning` | Bestanden, 226 Offline-Versuche und zwei Geräte. |
+| `pnpm db:test:rush` und `pnpm db:test:duels` | Bestanden, 110 Rush-Prüfungen. Gleichzeitige Duell-Antwort wurde genau einmal erfasst. |
+| `pnpm db:test:ratings` | 76/76 bestanden. |
+| `pnpm db:test:reviews` | 40/40 bestanden. |
+| `pnpm db:test:reports` | Bestanden, sieben freie Quellen, Konflikte, RLS und zwei Konten. |
+| `pnpm db:test:motivation` | Bestanden, acht echte Nachweise und 17 Push-Job-Prüfungen mit ersetztem Versand. |
+| `pnpm db:test:tutor:attempts` und `pnpm db:test:tutor` | Bestanden, 4 isolierte PostgreSQL-Nachweistests und 295 Tutor-API-Prüfungen mit simuliertem Modelltransport. |
+| `pnpm db:test:knowledge` | 244/244 bestanden, darunter 87/87 positive Suchfragen. |
+| `pnpm db:test:knowledge:v2` | Bestanden, 198/198 positive Suchfragen. Der Lauf meldet separat die bestehende Negativmessung P3-29.01. |
+| `pnpm db:test:billing` | 81/81 bestanden, ohne Anbieteraufrufe. |
+| `pnpm db:test:access` | 48/48 bestanden. |
+| `pnpm db:test:privacy` | 133/133 bestanden. |
+| `pnpm db:test:analytics` | 76/76 bestanden. |
+| Edge-Diagnose bei Fehler, danach `pnpm db:stop` | Geschützte Startdiagnosen an den lokalen Fehlstarts geprüft. `db:stop` bestand, 0 laufende Container. |
+
+Der Workflow reagiert auf Pull Requests und Pushes nach `main`. Claude Code
+übernimmt PR und CI. Auf dem PR ist der gesamte Job mit Standard-Images
+als CI-Nachweis ausstehend. Bei einem neuen Startfehler die geschützten
+Meldungen für Fehlerklasse, bestätigten Migrationsnamen und SQLSTATE-Klasse
+auswerten. [Vorbereitete PR-Beschreibung](../t7b/pr-beschreibung.md).
+
+### Tutor-Paralleltest in der Vorschau
+
+Zehn sequenzielle Aufrufe von `node tools/test-tutor-waves.mjs`, insgesamt
+200 Wellen mit je 60 Anfragen. Die Integrationsproben setzen und
+restaurieren eine gemeinsame lokale Test-Policy. Die Tabelle protokolliert ausschließlich beobachtete
+HTTP-Status und den Exitcode des unveränderten Skripts.
+
+| Aufruf | Wellen | HTTP 200 | HTTP 429 | HTTP 500 | HTTP 503 | Exit |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 20 | 564 | 540 | 96 | 0 | 1 |
+| 2 | 20 | 600 | 600 | 0 | 0 | 0 |
+| 3 | 20 | 600 | 600 | 0 | 0 | 0 |
+| 4 | 20 | 600 | 600 | 0 | 0 | 0 |
+| 5 | 20 | 575 | 570 | 44 | 11 | 1 |
+| 6 | 20 | 596 | 599 | 1 | 4 | 1 |
+| 7 | 20 | 600 | 600 | 0 | 0 | 0 |
+| 8 | 20 | 600 | 600 | 0 | 0 | 0 |
+| 9 | 20 | 600 | 574 | 26 | 0 | 1 |
+| 10 | 20 | 600 | 575 | 25 | 0 | 1 |
+| **Gesamt** | **200** | **5935** | **5858** | **192** | **15** | 5/10 mit Exit 0 |

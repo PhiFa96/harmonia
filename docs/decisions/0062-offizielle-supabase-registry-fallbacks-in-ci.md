@@ -31,3 +31,22 @@ Dies ist technische Vorbereitung für die bestehenden internen P4-Entwürfe **vo
 ## GitHub-Nachweis vom 27.10.2026
 
 [Lauf 244](https://github.com/PhiFa96/harmonia/actions/runs/40372773850) für Head `e4736f9187f14f22081ac822d33e49630eb8ffdc` hat alle fünf Jobs erfolgreich abgeschlossen, einschließlich Supabase-Start, Migrationen, SQL-Lint, pgTAP und sämtlicher nachfolgenden Datenbank-/API-Prüfungen. PR #130 bleibt Entwurf und ungemergt. Die roten Vorgängerversuche gelten weiterhin nicht als bestanden.
+
+## Nachtrag T7b (02.12.2026)
+
+Supabase CLI 3.5.0 verwendet für Standard-Images denselben Fallback
+ECR Public → GHCR → Docker Hub. Downloadfähige Pfade ergänzen bei Slim-Images
+jetzt einen offiziellen ECR-Public-Spiegel mit identischem Digest. Die CI
+behält `SUPABASE_USE_SLIM_IMAGES=0` und den leeren Registry-Override
+aus der nachgewiesenen Standard-Konfiguration. Der vorhandene Start-Wrapper
+und die Healthchecks gelten weiter. [Registry-Resolver 3.5.0](https://github.com/supabase/cli/blob/v3.5.0/apps/cli/src/command-internal/docker-registry.ts).
+
+Die geschützte Startdiagnose unterscheidet den bestätigten fehlgeschlagenen
+Dateinamen von der zuletzt gestarteten Projektmigration. Sie veröffentlicht
+nur Dateien aus dem Repository, feste Diagnoseklassen und zweistellige
+SQLSTATE-Klassen aus der Positivliste. Der Schritt setzt `SUPABASE_DEBUG=1` nur für den Start und leitet beide
+Streams in die private Runner-Datei. Der Debug-Lauf ist nötig, damit
+die CLI auch Fehler ihrer einmaligen Schema-Setup-Container erfasst.
+Der DB-Job auf dem T7b-PR muss den Start mit den Standard-Images und die
+Folgetests nachweisen.
+[Prüfstatus und CI-Schritte](../quality/m2-befunde/triage.md#t7b--supabase-cli-3-02122026).

@@ -36,7 +36,7 @@ enable_anonymous_sign_ins = false
 minimum_password_length = 12
 
 [auth.email]
-enable_signup = true
+enabled = true
 double_confirm_changes = true
 # Auch lokal echte Bestätigung prüfen; E-Mails bleiben im lokalen Mailpit.
 enable_confirmations = true
