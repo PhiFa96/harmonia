@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+**M2/T-Flake (02.12.2026)** – `codex/tutor-wave-root-cause` auf `main@b9655c2` (#176). Lokal stammen die Tutor-500 von am CPU-Softlimit ausgemusterten Workern, die leeren 503 von abgebrochenen Runtime-Verbindungen. Die erste Abbruchstelle bleibt offen. Der Branch liefert eine geschützte Diagnose und die M1-R5-Budgetmessung. Claude übernimmt PR und wiederholte Supabase-CI. [Ursache, Messungen und Übergabe](docs/quality/m2-befunde/triage.md#tutor-paralleltest--ursache-02122026).
+
 **M2/T7b (02.12.2026)** – `codex/t7b-supabase-cli-3` auf `main@94b4531` (T7a via #175). Supabase CLI 3.5.0, Postgres-Hauptversion 17, Edge-Policy `per_worker`. Der CI-Startbericht unterscheidet letzte und fehlgeschlagene Migrationen und gibt nur erlaubte SQLSTATE-Klassen aus. PR, DB-CI und Fehlerursache aus #154 stehen aus. [Übergabe und Nachweise](docs/quality/m2-befunde/triage.md#t7b--supabase-cli-3-02122026).
 
 **M2/T7a (01.12.2026)** – `codex/t7a-minor-patch` auf `main@1522093` (Doku-Merge #173). Anthropic SDK 1.14.0 in Manifest, Lockfile, Deno-Specifiern und tsconfig-`paths` (ADR 0065). `ts-fsrs` 6.0.1 an allen vier Stellen, 75.000/75.000 Vergleichsschritte identisch, Algorithmuskennung bleibt (ADR 0075). PR, DB-CI, echter Anthropic-Aufruf sowie native Builds und Geräteabnahme stehen aus. Die Expo-Offlineprüfung meldet die beiden beibehaltenen Pins für Metro Runtime und SQLite. [Übergabe und Nachweise](docs/quality/m2-befunde/triage.md#t7a--sammelupdate-minorpatch-01122026).
