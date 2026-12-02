@@ -52,8 +52,8 @@ function required<T>(value: T | undefined): T {
 async function intro(name: string) {
   const content = required(lessonPlan(catalogue, `notation.l1.keyboard.${name}`));
   for (let index = 1; index < content.introduction.length; index++)
-    fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
-  fireEvent.press(
+    await fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
+  await fireEvent.press(
     screen.getByRole('button', {
       name: `Mit ${String(content.exercises.length)} Aufgaben starten`,
     }),
@@ -63,20 +63,20 @@ async function intro(name: string) {
   });
   return createLessonSession(content, SEED);
 }
-function answer(item: ExerciseItem) {
+async function answer(item: ExerciseItem) {
   const value = expectedAnswer(item);
-  fireEvent.press(
+  await fireEvent.press(
     screen.getByTestId(
       item.type === 'KEY_FIND' ? `piano-key-${value.slice(4)}` : `answer-${value}`,
     ),
   );
-  fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
-  fireEvent.press(screen.getByTestId('exercise-next'));
+  await fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
+  await fireEvent.press(screen.getByTestId('exercise-next'));
 }
 describe('Klaviaturlektionen im vorhandenen Spieler', () => {
   it('zeigt die neue Einheit und öffnet ihre richtige Einführung mit stiller Klaviaturabbildung', async () => {
-    renderRouter('./src/app', { initialUrl: '/' });
-    fireEvent.press(screen.getByRole('button', { name: 'Die weißen Tasten finden öffnen' }));
+    await renderRouter('./src/app', { initialUrl: '/' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Die weißen Tasten finden öffnen' }));
     expect(screen.getByText('Einführung 1 von 3')).toBeTruthy();
     expect(screen.getByTestId('keyboard-example')).toHaveAccessibleName(/c¹, f¹/);
     expect(screen.getByText('Punkte markieren die Tasten des Notenbeispiels.')).toBeTruthy();
@@ -92,11 +92,11 @@ describe('Klaviaturlektionen im vorhandenen Spieler', () => {
   ] as const)(
     '%s speichert alle %s Aufgaben unter ihrer eigenen ID und Version 4',
     async (name, newCount) => {
-      renderRouter('./src/app', { initialUrl: `/lesson?id=notation.l1.keyboard.${name}` });
+      await renderRouter('./src/app', { initialUrl: `/lesson?id=notation.l1.keyboard.${name}` });
       const state = await intro(name);
       const count = state.initial.items.length;
       expect(lessonPlan(catalogue, state.lesson.id)?.newCount).toBe(newCount);
-      for (const item of state.initial.items) answer(item);
+      for (const item of state.initial.items) await answer(item);
       await waitFor(() => {
         expect(mockSave).toHaveBeenCalledTimes(1);
       });
@@ -112,27 +112,27 @@ describe('Klaviaturlektionen im vorhandenen Spieler', () => {
     },
   );
   it('fragt Namen ohne Notenbild oder Oktave und hält zwölf Tasten fest; Anpassen öffnet keinen größeren Tonbereich', async () => {
-    renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.keyboard.keys' });
+    await renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.keyboard.keys' });
     const state = await intro('keys');
     expect(screen.getByTestId('exercise-question')).not.toHaveTextContent(/[0-9¹²³⁴⁵]|Oktav/);
     expect(screen.queryAllByRole('img')).toHaveLength(0);
     for (let number = 60; number <= 71; number++)
       expect(screen.getByTestId(`piano-key-${String(number)}`)).toBeTruthy();
     expect(screen.queryByTestId('piano-key-72')).toBeNull();
-    fireEvent.press(screen.getByRole('button', { name: 'Anpassen' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Anpassen' }));
     expect(screen.getByText('Ausschnitt: c¹–h¹')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Tonumfang' })).toBeNull();
-    fireEvent.press(screen.getByRole('button', { name: 'Schließen' }));
-    answer(required(state.initial.items[0]));
+    await fireEvent.press(screen.getByRole('button', { name: 'Schließen' }));
+    await answer(required(state.initial.items[0]));
     expect(screen.getByText('Aufgabe 2 von 8')).toBeTruthy();
   });
   it('wechselt zwischen Kreuz, Be und Auflösung; Notenbild, Klang und markierte Tasten verwenden das gewählte Beispiel', async () => {
-    renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.keyboard.accidentals' });
-    fireEvent.press(screen.getByRole('button', { name: 'Gis–G: die Erhöhung auflösen' }));
+    await renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.keyboard.accidentals' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Gis–G: die Erhöhung auflösen' }));
     expect(screen.getByTestId('keyboard-example')).toHaveAccessibleName(/gis¹, g¹/);
     expect(mockPlay).not.toHaveBeenCalled();
     await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Klangbeispiel' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Klangbeispiel' }));
       await Promise.resolve();
     });
     expect(mockPlay).toHaveBeenCalledTimes(2);
@@ -140,7 +140,7 @@ describe('Klaviaturlektionen im vorhandenen Spieler', () => {
       { letter: 'G', alter: 1, octave: 4 },
       { letter: 'G', alter: 0, octave: 4 },
     ]);
-    fireEvent.press(screen.getByRole('button', { name: 'A–As: eine Taste nach links' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'A–As: eine Taste nach links' }));
     expect(mockStop).toHaveBeenCalledTimes(2);
     expect(screen.getByTestId('keyboard-example')).toHaveAccessibleName(/a¹, as¹/);
   });
@@ -149,9 +149,9 @@ describe('Klaviaturlektionen im vorhandenen Spieler', () => {
     ['en-GB', 'C–C♯–D: two separate semitones'],
   ] as const)(
     '%s verwendet die eigenen Fachbegriffe auch in Klaviaturbeschriftungen',
-    (locale, caption) => {
+    async (locale, caption) => {
       useSettings.setState({ locale });
-      renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.keyboard.steps' });
+      await renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.keyboard.steps' });
       expect(screen.getByText(caption)).toBeTruthy();
       expect(screen.getByTestId('keyboard-example')).toHaveAccessibleName(/C4, C♯4, D4/);
       expect(screen.queryByText(/\$t\(|content\.|glossary:/)).toBeNull();

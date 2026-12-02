@@ -1,6 +1,7 @@
 import { SPACE } from '@harmonia/ui';
 import { AppText, BottomSheet, Icon, useHaptics, useUiTheme } from '@harmonia/ui/native';
 import { useTranslation } from 'react-i18next';
+import type { ViewInstance } from 'react-native';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useRef } from 'react';
 import { useWebChoiceInput } from './use-web-choice-input';
@@ -52,7 +53,7 @@ function OptionRows<T extends string>({
 }: Omit<OptionSheetProps<T>, 'visible'>) {
   const { colors } = useUiTheme();
   const haptics = useHaptics();
-  const group = useRef<View>(null);
+  const group = useRef<ViewInstance>(null);
   const select = (value: string) => {
     const option = options.find((entry) => entry.value === value);
     if (!option) return;

@@ -57,9 +57,9 @@ function renderKeyboard(props: Partial<ComponentProps<typeof PianoKeyboard>>, on
 
 async function connect(access: unknown) {
   mockRequest.mockResolvedValue(access);
-  fireEvent.press(screen.getByText('Anpassen'));
-  fireEvent.press(screen.getByText('MIDI-Keyboard'));
-  fireEvent.press(screen.getByText('MIDI verbinden'));
+  await fireEvent.press(screen.getByText('Anpassen'));
+  await fireEvent.press(screen.getByText('MIDI-Keyboard'));
+  await fireEvent.press(screen.getByText('MIDI verbinden'));
   await waitFor(() => {
     expect(screen.getByTestId('midi-status')).toBeTruthy();
   });
@@ -81,7 +81,7 @@ describe('MIDI-Eingang an der Klaviatur', () => {
       removeEventListener: jest.fn(),
     };
     const onPitch = jest.fn();
-    renderKeyboard({}, onPitch);
+    await renderKeyboard({}, onPitch);
     await connect(access);
     await waitFor(() => {
       expect(first.addEventListener).toHaveBeenCalledWith('midimessage', expect.any(Function));
@@ -90,21 +90,21 @@ describe('MIDI-Eingang an der Klaviatur', () => {
     // Gerät wird ausgesteckt und kommt mit anderer ID und neuem Port-Objekt zurück.
     first.close.mockRejectedValueOnce(new Error('Port already disconnected'));
     first.state = 'disconnected';
-    const fire = () => {
-      act(() => {
+    const fire = async () => {
+      await act(() => {
         statechange.forEach((callback) => {
           callback();
         });
       });
     };
-    fire();
+    await fire();
     const second = createPort('dev-2-port-0', 'Test Keyboard');
     access.inputs = new Map([[second.id, second]]);
-    fire();
+    await fire();
     await waitFor(() => {
       expect(second.addEventListener).toHaveBeenCalledWith('midimessage', expect.any(Function));
     });
-    act(() => {
+    await act(() => {
       second.listeners.at(-1)?.(message([0x90, 64, 80]));
     });
     expect(first.close).toHaveBeenCalledTimes(1);
@@ -119,13 +119,13 @@ describe('MIDI-Eingang an der Klaviatur', () => {
       removeEventListener: jest.fn(),
     };
     const onPitch = jest.fn();
-    renderKeyboard({ fixedRange: { first: 60, last: 71 } }, onPitch);
+    await renderKeyboard({ fixedRange: { first: 60, last: 71 } }, onPitch);
     await connect(access);
     await waitFor(() => {
       expect(port.addEventListener).toHaveBeenCalledWith('midimessage', expect.any(Function));
     });
-    const send = (data: number[]) => {
-      act(() => {
+    const send = async (data: number[]) => {
+      await act(() => {
         port.listeners.at(-1)?.(message(data));
       });
     };
@@ -135,13 +135,13 @@ describe('MIDI-Eingang an der Klaviatur', () => {
       [0xa0, 62, 85],
       [0xd0, 85],
     ])
-      send(data);
+      await send(data);
     expect(onPitch).toHaveBeenCalledTimes(0);
-    send([0x90, 36, 90]);
-    send([0x80, 36, 0]);
+    await send([0x90, 36, 90]);
+    await send([0x80, 36, 0]);
     expect(onPitch).not.toHaveBeenCalled();
     expect(screen.getByText(/außerhalb des angezeigten Ausschnitts/)).toBeTruthy();
-    send([0x90, 62, 90]);
+    await send([0x90, 62, 90]);
     expect(onPitch).toHaveBeenCalledTimes(1);
     expect(onPitch).toHaveBeenCalledWith({ letter: 'D', alter: 0, octave: 4 });
     expect(screen.queryByText(/außerhalb des angezeigten Ausschnitts/)).toBeNull();

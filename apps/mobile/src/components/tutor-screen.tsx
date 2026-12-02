@@ -9,6 +9,7 @@ import { AppText, BottomSheet, Button, Card, MusicText, useUiTheme } from '@harm
 import { Stack, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { ScrollViewInstance } from 'react-native';
 import {
   AppState,
   KeyboardAvoidingView,
@@ -85,7 +86,7 @@ export function TutorScreen({ task = false }: { readonly task?: boolean }) {
   const [deleting, setDeleting] = useState<{ owner: string; id: string } | null>(null),
     [deleteBusy, setDeleteBusy] = useState(false),
     [deleteError, setDeleteError] = useState(false);
-  const scroll = useRef<ScrollView>(null),
+  const scroll = useRef<ScrollViewInstance>(null),
     follow = useRef(true);
   const question = draft.owner === actor ? draft.text : '';
   useEffect(() => {

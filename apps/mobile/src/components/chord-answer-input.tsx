@@ -19,6 +19,7 @@ import { AppText, Button, Card, Icon, MusicText, useUiTheme } from '@harmonia/ui
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { ViewInstance } from 'react-native';
 import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useMusicLocale } from '@/i18n';
 import { AccidentalBar } from './accidental-bar';
@@ -48,7 +49,7 @@ export function ChordAnswerInput({ item, answer, result, showSolution, onSelect 
     }, []),
   );
   const enabled = focused && !result,
-    group = useRef<View>(null),
+    group = useRef<ViewInstance>(null),
     drag = useRef<Score | null>(null);
   const pitches = chordAnswerPitches(item, answer) ?? [item.bass, null, null],
     statuses = chordAnswerStatuses(item, answer);

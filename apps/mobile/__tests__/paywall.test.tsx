@@ -65,28 +65,28 @@ afterEach(() => {
   Reflect.deleteProperty(process.env, 'EXPO_PUBLIC_LEGAL_RELEASE_APPROVED');
   for (const name of vars) Reflect.deleteProperty(process.env, name);
 });
-it('uses store prices per period and only buys after an explicit choice', () => {
-  view();
+it('uses store prices per period and only buys after an explicit choice', async () => {
+  await view();
   expect(screen.getByText('9,99 € pro Monat')).toBeTruthy();
   expect(screen.queryByText('99,00 € pro Jahr')).toBeNull();
   expect(mockBuy).not.toHaveBeenCalled();
-  fireEvent.press(screen.getByRole('button', { name: 'Jährlich' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Jährlich' }));
   expect(screen.getByText('99,00 € pro Jahr')).toBeTruthy();
-  fireEvent.press(screen.getByRole('button', { name: 'Premium jährlich abonnieren' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Premium jährlich abonnieren' }));
   expect(mockBuy).toHaveBeenCalledWith('p:y', 'de');
 });
-it('disables checkout with missing legal bindings or closed policy', () => {
+it('disables checkout with missing legal bindings or closed policy', async () => {
   Reflect.deleteProperty(process.env, 'EXPO_PUBLIC_LEGAL_TERMS_EN');
-  view();
+  await view();
   expect(screen.getByRole('button', { name: 'Premium monatlich abonnieren' })).toBeDisabled();
   expect(mockBuy).not.toHaveBeenCalled();
 });
-it('closed server policy also blocks the purchase despite valid legal links', () => {
+it('closed server policy also blocks the purchase despite valid legal links', async () => {
   useAccess.setState({ status: guestAccessStatus(DEFAULT_ACCESS_POLICY, null, Date.now()) });
-  view();
+  await view();
   expect(screen.getByRole('button', { name: 'Premium monatlich abonnieren' })).toBeDisabled();
 });
-it('onboarding can be skipped without purchase or account', () => {
+it('onboarding can be skipped without purchase or account', async () => {
   mockState = {
     ...mockState,
     actor: null,
@@ -95,8 +95,8 @@ it('onboarding can be skipped without purchase or account', () => {
     status: null,
     customer: null,
   };
-  const app = view('onboarding');
-  fireEvent.press(screen.getByRole('button', { name: 'Gratis weiterlernen' }));
+  const app = await view('onboarding');
+  await fireEvent.press(screen.getByRole('button', { name: 'Gratis weiterlernen' }));
   expect(app.getPathname()).toBe('/');
   expect(mockBuy).not.toHaveBeenCalled();
 });
@@ -105,7 +105,7 @@ it.each(['de', 'en-US', 'en-GB'] as const)(
   async (locale) => {
     useSettings.setState({ locale });
     await i18n.changeLanguage(locale);
-    view('limit');
+    await view('limit');
     expect(screen.getByText(i18n.t('paywall.compare'))).toBeTruthy();
     expect(screen.getByText(i18n.t('paywall.reason_limit'))).toBeTruthy();
     expect(screen.getByRole('button', { name: i18n.t('paywall.privacy') })).toBeTruthy();

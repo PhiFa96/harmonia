@@ -30,10 +30,14 @@ function pointFor(score: Score, pitch: Parameters<typeof staffY>[0]) {
   return scene.toPixels((slot.x1 + slot.x2) / 2, staffY(pitch, 'treble'));
 }
 
-function tap(x: number, y: number): void {
+async function tap(x: number, y: number): Promise<void> {
   const input = screen.getByTestId('score-input');
-  fireEvent(input, 'responderGrant', { nativeEvent: { locationX: x, locationY: y, pageY: y } });
-  fireEvent(input, 'responderRelease', { nativeEvent: { locationX: x, locationY: y, pageY: y } });
+  await fireEvent(input, 'responderGrant', {
+    nativeEvent: { locationX: x, locationY: y, pageY: y },
+  });
+  await fireEvent(input, 'responderRelease', {
+    nativeEvent: { locationX: x, locationY: y, pageY: y },
+  });
 }
 
 const E4 = { letter: 'E', alter: 0, octave: 4 } as const;
@@ -44,93 +48,95 @@ beforeEach(() => {
 });
 
 describe('Intervall eingeben', () => {
-  it('Klaviatur setzt die Note ins Notenbild, markiert Fehler und Lösung und übernimmt sie zurück ins Notenbild', () => {
-    renderRouter('./src/app', { initialUrl: '/note-input' });
-    fireEvent.press(screen.getByText('Klaviatur'));
+  it('Klaviatur setzt die Note ins Notenbild, markiert Fehler und Lösung und übernimmt sie zurück ins Notenbild', async () => {
+    await renderRouter('./src/app', { initialUrl: '/note-input' });
+    await fireEvent.press(screen.getByText('Klaviatur'));
     const input = screen.getByTestId('piano-touch-surface');
-    fireEvent(input, 'responderGrant', {
+    await fireEvent(input, 'responderGrant', {
       nativeEvent: { touches: [{ identifier: '1', locationX: 20, locationY: 170 }] },
     });
-    fireEvent(input, 'responderRelease', { nativeEvent: { touches: [] } });
+    await fireEvent(input, 'responderRelease', { nativeEvent: { touches: [] } });
     expect(screen.getByText('Gesetzt: Ganze Note, eingestrichenes c')).toBeTruthy();
-    fireEvent.press(screen.getByText('Prüfen'));
+    await fireEvent.press(screen.getByText('Prüfen'));
     expect(screen.getByLabelText('eingestrichenes c, falsch')).toBeTruthy();
     expect(screen.getByLabelText('eingestrichenes e, richtig')).toBeTruthy();
-    fireEvent(input, 'responderGrant', {
+    await fireEvent(input, 'responderGrant', {
       nativeEvent: { touches: [{ identifier: '1', locationX: 200, locationY: 170 }] },
     });
-    fireEvent(input, 'responderRelease', { nativeEvent: { touches: [] } });
+    await fireEvent(input, 'responderRelease', { nativeEvent: { touches: [] } });
     expect(screen.queryByText('Noch nicht richtig. Versuch es noch einmal.')).toBeNull();
-    fireEvent.press(screen.getByText('Prüfen'));
+    await fireEvent.press(screen.getByText('Prüfen'));
     expect(screen.getByText('Richtig, das ist die große Terz.')).toBeTruthy();
-    fireEvent.press(screen.getByText('Notenbild'));
+    await fireEvent.press(screen.getByText('Notenbild'));
     expect(screen.queryByTestId('piano-canvas')).toBeNull();
     expect(screen.getByText('Gesetzt: Ganze Note, eingestrichenes e')).toBeTruthy();
   });
-  it('Tippen setzt die Note, Prüfen bewertet mit Farbe, Symbol und Text', () => {
-    renderRouter('./src/app', { initialUrl: '/note-input' });
+  it('Tippen setzt die Note, Prüfen bewertet mit Farbe, Symbol und Text', async () => {
+    await renderRouter('./src/app', { initialUrl: '/note-input' });
     expect(screen.getByText('Noch keine Note gesetzt.')).toBeTruthy();
     const { x, y } = pointFor(start, E4);
-    tap(x, y);
+    await tap(x, y);
     expect(screen.getByText('Gesetzt: Ganze Note, eingestrichenes e')).toBeTruthy();
     expect(screen.getByLabelText('Ganze Note, eingestrichenes e, ausgewählt')).toBeTruthy();
-    fireEvent.press(screen.getByText('Prüfen'));
+    await fireEvent.press(screen.getByText('Prüfen'));
     expect(screen.getByText('Richtig, das ist die große Terz.')).toBeTruthy();
     expect(screen.getByLabelText('Ganze Note, eingestrichenes e, richtig')).toBeTruthy();
   });
 
-  it('Vorzeichen-Leiste ändert die Note; falsche Antwort wird markiert', () => {
-    renderRouter('./src/app', { initialUrl: '/note-input' });
+  it('Vorzeichen-Leiste ändert die Note; falsche Antwort wird markiert', async () => {
+    await renderRouter('./src/app', { initialUrl: '/note-input' });
     const { x, y } = pointFor(start, E4);
-    tap(x, y);
-    fireEvent.press(screen.getByLabelText('b'));
+    await tap(x, y);
+    await fireEvent.press(screen.getByLabelText('b'));
     expect(screen.getByText('Gesetzt: Ganze Note, eingestrichenes es')).toBeTruthy();
-    fireEvent.press(screen.getByText('Prüfen'));
+    await fireEvent.press(screen.getByText('Prüfen'));
     expect(screen.getByText('Noch nicht richtig. Versuch es noch einmal.')).toBeTruthy();
     expect(screen.getByLabelText('Ganze Note, eingestrichenes es, falsch')).toBeTruthy();
   });
 
-  it('Ziehen verschiebt die Note schrittweise (relativ zum Startpunkt)', () => {
-    renderRouter('./src/app', { initialUrl: '/note-input' });
+  it('Ziehen verschiebt die Note schrittweise (relativ zum Startpunkt)', async () => {
+    await renderRouter('./src/app', { initialUrl: '/note-input' });
     const { x, y } = pointFor(start, E4);
-    tap(x, y);
+    await tap(x, y);
     const input = screen.getByTestId('score-input');
     // Gegriffen wird dort, wo vorher die Pause stand (die ganze Note steht jetzt am Taktanfang)
-    fireEvent(input, 'responderGrant', { nativeEvent: { locationX: x, locationY: y, pageY: 500 } });
+    await fireEvent(input, 'responderGrant', {
+      nativeEvent: { locationX: x, locationY: y, pageY: 500 },
+    });
     // Eine Notenlinie nach oben = zwei Schritte: e¹ → g¹
-    fireEvent(input, 'responderMove', { nativeEvent: { pageY: 500 - STAFF_SPACE } });
+    await fireEvent(input, 'responderMove', { nativeEvent: { pageY: 500 - STAFF_SPACE } });
     expect(screen.getByText('Gesetzt: Ganze Note, eingestrichenes g')).toBeTruthy();
-    fireEvent(input, 'responderMove', { nativeEvent: { pageY: 500 + STAFF_SPACE / 2 } });
+    await fireEvent(input, 'responderMove', { nativeEvent: { pageY: 500 + STAFF_SPACE / 2 } });
     expect(screen.getByText('Gesetzt: Ganze Note, eingestrichenes d')).toBeTruthy();
-    fireEvent(input, 'responderRelease', { nativeEvent: { pageY: 500 + STAFF_SPACE / 2 } });
+    await fireEvent(input, 'responderRelease', { nativeEvent: { pageY: 500 + STAFF_SPACE / 2 } });
     expect(screen.getByText('Gesetzt: Ganze Note, eingestrichenes d')).toBeTruthy();
   });
 
-  it('Screenreader: ohne gesetzte Note startet das Verstellen beim vorgegebenen c¹', () => {
-    renderRouter('./src/app', { initialUrl: '/note-input' });
+  it('Screenreader: ohne gesetzte Note startet das Verstellen beim vorgegebenen c¹', async () => {
+    await renderRouter('./src/app', { initialUrl: '/note-input' });
     const slot = screen.getByLabelText('Ganze Pause');
     expect(slot.props['accessibilityRole']).toBe('adjustable');
-    fireEvent(slot, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+    await fireEvent(slot, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
     expect(screen.getByText('Gesetzt: Ganze Note, eingestrichenes d')).toBeTruthy();
   });
 
-  it('Screenreader: Note als anpassbares Element höher und tiefer stellen', () => {
-    renderRouter('./src/app', { initialUrl: '/note-input' });
+  it('Screenreader: Note als anpassbares Element höher und tiefer stellen', async () => {
+    await renderRouter('./src/app', { initialUrl: '/note-input' });
     const { x, y } = pointFor(start, E4);
-    tap(x, y);
+    await tap(x, y);
     const note = screen.getByLabelText('Ganze Note, eingestrichenes e, ausgewählt');
     expect(note.props['accessibilityRole']).toBe('adjustable');
-    fireEvent(note, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+    await fireEvent(note, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
     expect(screen.getByText('Gesetzt: Ganze Note, eingestrichenes f')).toBeTruthy();
   });
 
-  it('Löschen entfernt die Note; Tippen in den ersten Takt ändert nichts', () => {
-    renderRouter('./src/app', { initialUrl: '/note-input' });
+  it('Löschen entfernt die Note; Tippen in den ersten Takt ändert nichts', async () => {
+    await renderRouter('./src/app', { initialUrl: '/note-input' });
     const { x, y } = pointFor(start, E4);
-    tap(x, y);
-    fireEvent.press(screen.getByText('Löschen'));
+    await tap(x, y);
+    await fireEvent.press(screen.getByText('Löschen'));
     expect(screen.getByText('Noch keine Note gesetzt.')).toBeTruthy();
-    tap(40, y);
+    await tap(40, y);
     expect(screen.getByText('Noch keine Note gesetzt.')).toBeTruthy();
   });
 });

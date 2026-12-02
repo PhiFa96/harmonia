@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import type { ViewInstance } from 'react-native';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { RADIUS, SPACE, TOUCH } from '@harmonia/ui';
 import { AppText, Icon, useHaptics, useUiTheme } from '@harmonia/ui/native';
@@ -24,7 +25,7 @@ export function OnboardingChoices<T extends string | number>({
 }) {
   const { colors } = useUiTheme(),
     haptics = useHaptics(),
-    group = useRef<View>(null);
+    group = useRef<ViewInstance>(null);
   const select = (value: T) => {
     haptics.tap();
     onSelect(value);

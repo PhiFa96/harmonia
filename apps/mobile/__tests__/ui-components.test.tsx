@@ -51,7 +51,9 @@ function renderUi(
 
 /** Zusammengeführter Stil eines Elements */
 function styleOf(element: { props: Record<string, unknown> }): Record<string, unknown> {
-  return StyleSheet.flatten(element.props['style'] as never);
+  const style = StyleSheet.flatten(element.props['style'] as Record<string, unknown>);
+  if (!style) throw new Error('Element ohne Stil');
+  return style;
 }
 
 beforeEach(() => {
@@ -59,27 +61,27 @@ beforeEach(() => {
 });
 
 describe('Button', () => {
-  it('ist ein beschrifteter Knopf mit mindestens 48 pt Höhe; Antippen gibt leichte Haptik', () => {
+  it('ist ein beschrifteter Knopf mit mindestens 48 pt Höhe; Antippen gibt leichte Haptik', async () => {
     const onPress = jest.fn();
-    renderUi(<Button label="Prüfen" onPress={onPress} size="medium" />);
+    await renderUi(<Button label="Prüfen" onPress={onPress} size="medium" />);
     const button = screen.getByRole('button', { name: 'Prüfen' });
     expect(Number(styleOf(button)['minHeight'])).toBeGreaterThanOrEqual(TOUCH.min);
-    fireEvent(button, 'pressIn');
-    fireEvent.press(button);
+    await fireEvent(button, 'pressIn');
+    await fireEvent.press(button);
     expect(onPress).toHaveBeenCalledTimes(1);
     expect(Haptics.impactAsync).toHaveBeenCalledWith(Haptics.ImpactFeedbackStyle.Light);
   });
 
-  it('gesperrt: meldet sich als gesperrt und löst nichts aus', () => {
+  it('gesperrt: meldet sich als gesperrt und löst nichts aus', async () => {
     const onPress = jest.fn();
-    renderUi(<Button label="Prüfen" onPress={onPress} disabled />);
+    await renderUi(<Button label="Prüfen" onPress={onPress} disabled />);
     const button = screen.getByRole('button', { name: 'Prüfen', disabled: true });
-    fireEvent.press(button);
+    await fireEvent.press(button);
     expect(onPress).not.toHaveBeenCalled();
   });
 
-  it('Farben aus den Tokens, hell und dunkel', () => {
-    render(
+  it('Farben aus den Tokens, hell und dunkel', async () => {
+    await render(
       <SafeAreaProvider initialMetrics={METRICS}>
         <UiProvider scheme="light">
           <Button label="Hell" variant="success" />
@@ -97,16 +99,16 @@ describe('Button', () => {
     );
   });
 
-  it('ohne Haptik, wenn sie abgeschaltet ist', () => {
-    renderUi(<Button label="Prüfen" onPress={jest.fn()} />, { haptics: false });
-    fireEvent(screen.getByRole('button'), 'pressIn');
+  it('ohne Haptik, wenn sie abgeschaltet ist', async () => {
+    await renderUi(<Button label="Prüfen" onPress={jest.fn()} />, { haptics: false });
+    await fireEvent(screen.getByRole('button'), 'pressIn');
     expect(Haptics.impactAsync).not.toHaveBeenCalled();
   });
 });
 
 describe('Text', () => {
-  it('Titelstufen sind Überschriften, Fließtext nicht', () => {
-    renderUi(
+  it('Titelstufen sind Überschriften, Fließtext nicht', async () => {
+    await renderUi(
       <>
         <AppText variant="title1">Titel</AppText>
         <AppText>Fließtext</AppText>
@@ -116,8 +118,8 @@ describe('Text', () => {
     expect(screen.queryByRole('heading', { name: 'Fließtext' })).toBeNull();
   });
 
-  it('Vorzeichen im Text kommen aus der Vorzeichen-Schrift; der Screenreader liest den Originaltext', () => {
-    renderUi(<MusicText>F♯ und G♭, C𝄪 und D𝄫</MusicText>);
+  it('Vorzeichen im Text kommen aus der Vorzeichen-Schrift; der Screenreader liest den Originaltext', async () => {
+    await renderUi(<MusicText>F♯ und G♭, C𝄪 und D𝄫</MusicText>);
     expect(screen.getByLabelText('F♯ und G♭, C𝄪 und D𝄫')).toBeTruthy();
     const glyphs = screen.getAllByText(/^(♯|♭|\uE263|♭♭)$/u);
     expect(glyphs.map((glyph) => glyph.props['children'] as string)).toEqual([
@@ -136,43 +138,47 @@ describe('Text', () => {
     ]);
   });
 
-  it('Farbrolle „leise“ nutzt die Token-Farbe', () => {
-    renderUi(<AppText tone="muted">Hinweis</AppText>);
+  it('Farbrolle „leise“ nutzt die Token-Farbe', async () => {
+    await renderUi(<AppText tone="muted">Hinweis</AppText>);
     expect(styleOf(screen.getByText('Hinweis'))['color']).toBe(COLORS.light.textMuted);
   });
 });
 
 describe('Toggle und ListItem', () => {
-  it('Schalter: Rolle switch, Zustand, Ziel mindestens 48 pt', () => {
+  it('Schalter: Rolle switch, Zustand, Ziel mindestens 48 pt', async () => {
     const onValueChange = jest.fn();
-    renderUi(<Toggle value={false} onValueChange={onValueChange} label="Vibration" />);
+    await renderUi(<Toggle value={false} onValueChange={onValueChange} label="Vibration" />);
     const toggle = screen.getByRole('switch', { name: 'Vibration', checked: false });
     const slop = toggle.props['hitSlop'] as { top: number; bottom: number };
     expect(32 + slop.top + slop.bottom).toBeGreaterThanOrEqual(TOUCH.min);
-    fireEvent.press(toggle);
+    await fireEvent.press(toggle);
     expect(onValueChange).toHaveBeenCalledWith(true);
   });
 
-  it('Listenzeile mit Schalter ist selbst der Schalter (ein Ziel)', () => {
+  it('Listenzeile mit Schalter ist selbst der Schalter (ein Ziel)', async () => {
     const onValueChange = jest.fn();
-    renderUi(<ListItem label="Bewegung reduzieren" toggle={{ value: true, onValueChange }} last />);
+    await renderUi(
+      <ListItem label="Bewegung reduzieren" toggle={{ value: true, onValueChange }} last />,
+    );
     const row = screen.getByRole('switch', { name: 'Bewegung reduzieren', checked: true });
     expect(screen.getAllByRole('switch')).toHaveLength(1);
-    fireEvent.press(row);
+    await fireEvent.press(row);
     expect(onValueChange).toHaveBeenCalledWith(false);
   });
 
-  it('Listenzeile mit Wert nennt Beschriftung und Wert', () => {
+  it('Listenzeile mit Wert nennt Beschriftung und Wert', async () => {
     const onPress = jest.fn();
-    renderUi(<ListItem label="Sprache" value="Deutsch" onPress={onPress} />);
-    fireEvent.press(screen.getByRole('button', { name: 'Sprache, Deutsch' }));
+    await renderUi(<ListItem label="Sprache" value="Deutsch" onPress={onPress} />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Sprache, Deutsch' }));
     expect(onPress).toHaveBeenCalled();
   });
 });
 
 describe('ProgressBar', () => {
-  it('meldet Wert und Text für den Screenreader', () => {
-    renderUi(<ProgressBar value={0.6} label="Fortschritt der Lektion" valueText="6 von 10" />);
+  it('meldet Wert und Text für den Screenreader', async () => {
+    await renderUi(
+      <ProgressBar value={0.6} label="Fortschritt der Lektion" valueText="6 von 10" />,
+    );
     expect(
       screen.getByRole('progressbar', {
         name: 'Fortschritt der Lektion',
@@ -181,16 +187,16 @@ describe('ProgressBar', () => {
     ).toBeTruthy();
   });
 
-  it('begrenzt Werte außerhalb von 0 bis 1', () => {
-    renderUi(<ProgressBar value={1.4} label="Fortschritt" />);
+  it('begrenzt Werte außerhalb von 0 bis 1', async () => {
+    await renderUi(<ProgressBar value={1.4} label="Fortschritt" />);
     expect(screen.getByRole('progressbar', { value: { now: 100 } })).toBeTruthy();
   });
 });
 
 describe('FeedbackBanner', () => {
-  it('richtig: Text, Live-Region, Erfolgs-Haptik und Ansage (iOS)', () => {
+  it('richtig: Text, Live-Region, Erfolgs-Haptik und Ansage (iOS)', async () => {
     const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility');
-    renderUi(
+    await renderUi(
       <FeedbackBanner kind="correct" title="Richtig!" message="c¹–e¹ ist eine große Terz." />,
     );
     expect(screen.getByRole('heading', { name: 'Richtig!' })).toBeTruthy();
@@ -201,9 +207,9 @@ describe('FeedbackBanner', () => {
     expect(announce).toHaveBeenCalledWith('Richtig!. c¹–e¹ ist eine große Terz.');
   });
 
-  it('falsch: Warn-Haptik (sanfter als Fehler), Titel in Falsch-Farbe, Anhören-Knopf', () => {
+  it('falsch: Warn-Haptik (sanfter als Fehler), Titel in Falsch-Farbe, Anhören-Knopf', async () => {
     const onReplay = jest.fn();
-    renderUi(
+    await renderUi(
       <FeedbackBanner
         kind="wrong"
         title="Noch nicht ganz"
@@ -216,27 +222,27 @@ describe('FeedbackBanner', () => {
       Haptics.NotificationFeedbackType.Warning,
     );
     expect(styleOf(screen.getByText('Noch nicht ganz'))['color']).toBe(COLORS.light.danger);
-    fireEvent.press(screen.getByRole('button', { name: 'Noch mal anhören' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Noch mal anhören' }));
     expect(onReplay).toHaveBeenCalled();
   });
 });
 
 describe('BottomSheet', () => {
-  it('zeigt Titel und Schließen-Knopf; Schließen meldet sich', () => {
+  it('zeigt Titel und Schließen-Knopf; Schließen meldet sich', async () => {
     const onClose = jest.fn();
-    renderUi(
+    await renderUi(
       <BottomSheet visible onClose={onClose} title="Erscheinungsbild" closeLabel="Schließen">
         <Text>Inhalt</Text>
       </BottomSheet>,
     );
     expect(screen.getByRole('heading', { name: 'Erscheinungsbild' })).toBeTruthy();
     expect(screen.getByText('Inhalt')).toBeTruthy();
-    fireEvent.press(screen.getByRole('button', { name: 'Schließen' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Schließen' }));
     expect(onClose).toHaveBeenCalled();
   });
 
-  it('geschlossen: kein Inhalt', () => {
-    renderUi(
+  it('geschlossen: kein Inhalt', async () => {
+    await renderUi(
       <BottomSheet
         visible={false}
         onClose={jest.fn()}
@@ -256,8 +262,8 @@ describe('Theme', () => {
     return <Text>{`${String(reduceMotion)} ${colors.background}`}</Text>;
   }
 
-  it('Karte im Dunkelmodus: dunkle Fläche, Linie statt Schatten', () => {
-    renderUi(
+  it('Karte im Dunkelmodus: dunkle Fläche, Linie statt Schatten', async () => {
+    await renderUi(
       <Card testID="card">
         <Text>x</Text>
       </Card>,
@@ -269,20 +275,20 @@ describe('Theme', () => {
     expect(style['borderColor']).toBe(COLORS.dark.border);
   });
 
-  it('„Bewegung reduzieren“ folgt der App-Einstellung', () => {
-    renderUi(<Probe />, { reduceMotion: true });
+  it('„Bewegung reduzieren“ folgt der App-Einstellung', async () => {
+    await renderUi(<Probe />, { reduceMotion: true });
     expect(screen.getByText(`true ${COLORS.light.background}`)).toBeTruthy();
   });
 
   it('„Bewegung reduzieren“ folgt auch der Systemeinstellung', async () => {
     jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(true);
-    renderUi(<Probe />);
+    await renderUi(<Probe />);
     expect(await screen.findByText(`true ${COLORS.light.background}`)).toBeTruthy();
   });
 
-  it('ohne UiProvider: verständlicher Fehler', () => {
+  it('ohne UiProvider: verständlicher Fehler', async () => {
     jest.spyOn(console, 'error').mockImplementation(() => undefined);
-    expect(() => render(<Probe />)).toThrow('UiProvider');
+    await expect(render(<Probe />)).rejects.toThrow('UiProvider');
   });
 });
 

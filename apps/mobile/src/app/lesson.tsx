@@ -25,10 +25,10 @@ import {
 } from '@harmonia/exercises';
 import { LAYOUT, SPACE } from '@harmonia/ui';
 import { AppText, Button, Card, Icon, useUiTheme } from '@harmonia/ui/native';
-import { router, Stack, useFocusEffect, useLocalSearchParams, useNavigation } from 'expo-router';
-import { usePreventRemove } from 'expo-router/react-navigation';
+import { router, Stack, useFocusEffect, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { ExerciseTask } from '@/components/exercise-task';
 import { LessonIntroduction } from '@/components/lesson-introduction';
@@ -186,14 +186,13 @@ function LessonPlayer({
     : contentText(content.titleKey);
   const lesson = flow.session;
   const answer = flow.draft.answer;
-  const navigation = useNavigation();
   const [paused, setPaused] = useState(false);
   const [exitError, setExitError] = useState(false);
   const [leaving, setLeaving] = useState(false);
-  const exitAction = useRef<Parameters<typeof navigation.dispatch>[0] | null>(null);
+  const repeatExit = useRef<(() => void) | null>(null);
   const learning = useLearningState();
-  const scroll = useRef<ScrollView>(null);
-  const question = useRef<View>(null);
+  const scroll = useRef<ScrollViewInstance>(null);
+  const question = useRef<ViewInstance>(null);
   const session = lesson ? activeLessonSession(lesson) : undefined;
   const item = session ? currentItem(session) : undefined;
   const summary = lesson ? lessonSummary(lesson) : undefined;
@@ -210,8 +209,8 @@ function LessonPlayer({
         lesson?.phase === 'complete' &&
         (storage.status === 'saved' || storage.status === 'memory')
       ),
-    ({ data }) => {
-      exitAction.current = data.action;
+    ({ repeat }) => {
+      repeatExit.current = repeat;
       setPaused(true);
     },
   );
@@ -231,7 +230,7 @@ function LessonPlayer({
         return;
       event.stopImmediatePropagation();
       window.history.pushState(historyState, '', href);
-      exitAction.current = null;
+      repeatExit.current = null;
       setPaused(true);
     };
     window.addEventListener('popstate', onPop, true);
@@ -241,9 +240,11 @@ function LessonPlayer({
   }, [leaving, lesson?.phase, storage.status]);
   useEffect(() => {
     if (!leaving) return;
-    if (exitAction.current) navigation.dispatch(exitAction.current);
+    const repeat = repeatExit.current;
+    repeatExit.current = null;
+    if (repeat) repeat();
     else router.dismissTo(practice ? '/practice' : '/');
-  }, [leaving, navigation, practice]);
+  }, [leaving, practice]);
   useEffect(() => {
     if (storage.status === 'saved' || storage.status === 'memory')
       void flow.clear().catch(() => {
@@ -355,7 +356,7 @@ function LessonPlayer({
                   label={t('flow.continueHere')}
                   onPress={() => {
                     setPaused(false);
-                    exitAction.current = null;
+                    repeatExit.current = null;
                   }}
                 />
                 <Button

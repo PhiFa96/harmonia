@@ -27,7 +27,7 @@ beforeEach(async () => {
   useAuthState.setState({ session: { user: { id: 'duel-ui' }, access_token: 'token' } as Session });
   clearDuel();
 });
-it('labels a recording explicitly and keeps an old account game hidden', () => {
+it('labels a recording explicitly and keeps an old account game hidden', async () => {
   useDuel.setState({
     view: {
       phase: 'game',
@@ -47,18 +47,18 @@ it('labels a recording explicitly and keeps an old account game hidden', () => {
       last: null,
     },
   });
-  renderRouter({ index: Fixture });
+  await renderRouter({ index: Fixture });
   expect(screen.getByText('Ghost-Duell')).toBeTruthy();
   expect(screen.getByText(/Aufzeichnung eines echten Rush-Laufs/)).toBeTruthy();
   expect(screen.getByText('Dieses Duell zählt nicht für das Rating.')).toBeTruthy();
-  act(() => {
+  await act(() => {
     useDuel.setState({ owner: 'another-account' });
   });
   expect(screen.queryByText('Ghost-Duell')).toBeNull();
 });
-it('offers an account instead of a fictional duel to a guest', () => {
+it('offers an account instead of a fictional duel to a guest', async () => {
   useAuthState.setState({ session: null });
-  renderRouter({ index: Fixture });
+  await renderRouter({ index: Fixture });
   expect(screen.getByRole('button', { name: 'Zum Konto' })).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Live-Duell suchen' })).toBeNull();
 });
@@ -73,12 +73,12 @@ function Friends() {
 
 it('füllt einen Einladungslink vor und nimmt ihn nur auf ausdrückliche Aktion an', async () => {
   const token = 'c3060000-0000-4000-8000-000000000002';
-  renderRouter(
+  await renderRouter(
     { duel: Fixture, friends: Friends },
     { initialUrl: '/friends?kind=duel&invite=' + token },
   );
   expect(await screen.findByDisplayValue(token)).toBeTruthy();
   expect(acceptDuel).not.toHaveBeenCalled();
-  fireEvent.press(screen.getByRole('button', { name: 'Einladung annehmen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Einladung annehmen' }));
   expect(acceptDuel).toHaveBeenCalledWith(token);
 });

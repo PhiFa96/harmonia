@@ -57,8 +57,8 @@ function required<T>(value: T | undefined): T {
 async function intro(name: string) {
   const content = required(lessonPlan(catalogue, `notation.l1.register.${name}`));
   for (let index = 1; index < content.introduction.length; index++)
-    fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
-  fireEvent.press(
+    await fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
+  await fireEvent.press(
     screen.getByRole('button', {
       name: `Mit ${String(content.exercises.length)} Aufgaben starten`,
     }),
@@ -68,20 +68,20 @@ async function intro(name: string) {
   });
   return createLessonSession(content, SEED);
 }
-function answer(item: ExerciseItem, value = expectedAnswer(item)) {
-  fireEvent.press(
+async function answer(item: ExerciseItem, value = expectedAnswer(item)) {
+  await fireEvent.press(
     screen.getByTestId(
       item.type === 'KEY_FIND' ? `piano-key-${value.slice(4)}` : `answer-${value}`,
     ),
   );
-  fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
 }
 describe('Oktavlagen und Hilfslinien im Spieler', () => {
   it('öffnet die neue Einheit; der breite beschriftete Ausschnitt ist still und erhält einen Scrollhinweis', async () => {
-    renderRouter('./src/app', { initialUrl: '/' });
-    fireEvent.press(screen.getByRole('button', { name: 'Oktavlagen unterscheiden öffnen' }));
+    await renderRouter('./src/app', { initialUrl: '/' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Oktavlagen unterscheiden öffnen' }));
     expect(screen.getByTestId('keyboard-example')).toHaveAccessibleName(/e¹, e²/);
-    fireEvent(screen.getByTestId('keyboard-example'), 'layout', {
+    await fireEvent(screen.getByTestId('keyboard-example'), 'layout', {
       nativeEvent: { layout: { width: 320 } },
     });
     expect(
@@ -101,13 +101,13 @@ describe('Oktavlagen und Hilfslinien im Spieler', () => {
   ] as const)(
     '%s speichert alle %s Antworten mit eigener ID und Version %s',
     async (name, newCount, version) => {
-      renderRouter('./src/app', { initialUrl: `/lesson?id=notation.l1.register.${name}` });
+      await renderRouter('./src/app', { initialUrl: `/lesson?id=notation.l1.register.${name}` });
       const state = await intro(name);
       const count = state.initial.items.length;
       expect(lessonPlan(catalogue, state.lesson.id)?.newCount).toBe(newCount);
       for (const item of state.initial.items) {
-        answer(item);
-        fireEvent.press(screen.getByTestId('exercise-next'));
+        await answer(item);
+        await fireEvent.press(screen.getByTestId('exercise-next'));
       }
       await waitFor(() => {
         expect(mockSave).toHaveBeenCalledTimes(1);
@@ -122,27 +122,27 @@ describe('Oktavlagen und Hilfslinien im Spieler', () => {
     },
   );
   it('weist denselben Buchstaben in anderer Lage zurück und speichert 7/8 plus eine neue richtige Wiederholung', async () => {
-    renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.register.octaves' });
+    await renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.register.octaves' });
     let simulated = await intro('octaves');
     const first = required(simulated.initial.items[0]);
     const correct = expectedAnswer(first);
     const wrong = required(
       first.choices.find((value) => value.startsWith(correct.charAt(0)) && value !== correct),
     );
-    answer(first, wrong);
+    await answer(first, wrong);
     expect(screen.getByText('Noch nicht ganz')).toBeTruthy();
-    fireEvent.press(screen.getByTestId('exercise-next'));
+    await fireEvent.press(screen.getByTestId('exercise-next'));
     simulated = nextLessonExercise(answerLesson(simulated, wrong));
     for (const item of simulated.initial.items.slice(1)) {
-      answer(item);
-      fireEvent.press(screen.getByTestId('exercise-next'));
+      await answer(item);
+      await fireEvent.press(screen.getByTestId('exercise-next'));
       simulated = nextLessonExercise(answerLesson(simulated, expectedAnswer(item)));
     }
-    fireEvent.press(screen.getByRole('button', { name: 'Wiederholung starten' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Wiederholung starten' }));
     const review = required(required(simulated.review).items[0]);
     expect(expectedAnswer(review)).not.toBe(correct);
-    answer(review);
-    fireEvent.press(screen.getByTestId('exercise-next'));
+    await answer(review);
+    await fireEvent.press(screen.getByTestId('exercise-next'));
     await waitFor(() => {
       expect(mockSave).toHaveBeenCalledTimes(1);
     });
@@ -154,7 +154,7 @@ describe('Oktavlagen und Hilfslinien im Spieler', () => {
     });
   });
   it('zeigt bei der Tastenfrage das Notenbild ohne vorgegebenen Namen; eine falsche Oktave bleibt falsch', async () => {
-    renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.register.match' });
+    await renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.register.match' });
     const state = await intro('match'),
       item = required(state.initial.items[0]);
     expect(screen.getByTestId('exercise-question')).not.toHaveTextContent(/[0-9¹²³⁴⁵]/);
@@ -164,35 +164,37 @@ describe('Oktavlagen und Hilfslinien im Spieler', () => {
       expect(screen.getByTestId(`piano-key-${String(number)}`)).toBeTruthy();
     expect(screen.queryByTestId('piano-key-56')).toBeNull();
     expect(screen.queryByTestId('piano-key-85')).toBeNull();
-    fireEvent.press(screen.getByRole('button', { name: 'Anpassen' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Anpassen' }));
     expect(screen.getByText('Ausschnitt: a–c³')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Tonumfang' })).toBeNull();
-    fireEvent.press(screen.getByRole('button', { name: 'Schließen' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Schließen' }));
     const target = Number(expectedAnswer(item).slice(4));
-    answer(item, `key:${String(target <= 72 ? target + 12 : target - 12)}`);
+    await answer(item, `key:${String(target <= 72 ? target + 12 : target - 12)}`);
     expect(screen.getByText('Noch nicht ganz')).toBeTruthy();
     expect(screen.queryByText('Richtig!')).toBeNull();
   });
   it('wechselt das vollständige Beispiel und stoppt seine beiden Stimmen', async () => {
-    renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.register.octaves' });
+    await renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.register.octaves' });
     await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Klangbeispiel' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Klangbeispiel' }));
       await Promise.resolve();
     });
     expect(mockPlay.mock.calls.map(([pitch]) => pitch)).toEqual([
       { letter: 'E', alter: 0, octave: 4 },
       { letter: 'E', alter: 0, octave: 5 },
     ]);
-    fireEvent.press(screen.getByRole('button', { name: 'g¹ und g²: international G4 und G5' }));
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'g¹ und g²: international G4 und G5' }),
+    );
     expect(mockStop).toHaveBeenCalledTimes(2);
     expect(screen.getByTestId('keyboard-example')).toHaveAccessibleName(/g¹, g²/);
   });
   it.each([
     ['en-US', 'quarter notes'],
     ['en-GB', 'crotchets'],
-  ] as const)('%s zeigt vollständige Namen und die eigene Tempoeinheit', (locale, value) => {
+  ] as const)('%s zeigt vollständige Namen und die eigene Tempoeinheit', async (locale, value) => {
     useSettings.setState({ locale });
-    renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.register.octaves' });
+    await renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.register.octaves' });
     expect(screen.getByTestId('keyboard-example')).toHaveAccessibleName(/E4, E5/);
     expect(screen.getByText(`Sound example: 90 ${value} per minute.`)).toBeTruthy();
     expect(screen.queryByText(/\$t\(|glossary:|content\./)).toBeNull();

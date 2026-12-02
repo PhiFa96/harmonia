@@ -73,8 +73,8 @@ function required<T>(value: T | undefined): T {
 async function intro(name: string) {
   const lesson = required(lessonPlan(catalogue, `rhythm.l1.simple-meter.${name}`));
   for (let index = 1; index < lesson.introduction.length; index++)
-    fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
-  fireEvent.press(
+    await fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
+  await fireEvent.press(
     screen.getByRole('button', { name: `Mit ${String(lesson.exercises.length)} Aufgaben starten` }),
   );
   await settleAct(async () => {
@@ -82,9 +82,9 @@ async function intro(name: string) {
   });
   return createLessonSession(lesson, SEED);
 }
-function advance(time: number) {
+async function advance(time: number) {
   mockNow = time;
-  act(() => {
+  await act(() => {
     jest.advanceTimersByTime(30);
   });
 }
@@ -93,7 +93,7 @@ async function answer(item: ExerciseItem, wrong = false) {
     const rhythm = item;
     const before = mockPlay.mock.calls.length;
     await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Einzählen und aufnehmen' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Einzählen und aufnehmen' }));
       await Promise.resolve();
     });
     const start =
@@ -101,18 +101,18 @@ async function answer(item: ExerciseItem, wrong = false) {
     expect(mockPlay.mock.calls.length - before).toBe(rhythmBeatCount(rhythm) * 2);
     expect(screen.getByTestId('rhythm-tap-pad')).toBeDisabled();
     for (const time of rhythmOnsets(rhythm)) {
-      advance(start + time / 1000 + 0.05);
-      fireEvent(screen.getByTestId('rhythm-tap-pad'), 'pressIn');
+      await advance(start + time / 1000 + 0.05);
+      await fireEvent(screen.getByTestId('rhythm-tap-pad'), 'pressIn');
     }
-    advance(start + rhythmMeasureMs(rhythm) / 1000 + 0.051);
+    await advance(start + rhythmMeasureMs(rhythm) / 1000 + 0.051);
   } else {
-    fireEvent.press(
+    await fireEvent.press(
       screen.getByTestId(
         `answer-${wrong ? required(item.choices.find((id) => id !== expectedAnswer(item))) : expectedAnswer(item)}`,
       ),
     );
   }
-  fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
 }
 describe('Einfache Takte im Lektionsspieler', () => {
   it.each([
@@ -122,14 +122,14 @@ describe('Einfache Takte im Lektionsspieler', () => {
   ] as const)(
     '%s speichert %s Antworten mit einem vollständigen Einzähltakt',
     async (name, newCount) => {
-      renderRouter('./src/app', { initialUrl: `/lesson?id=rhythm.l1.simple-meter.${name}` });
+      await renderRouter('./src/app', { initialUrl: `/lesson?id=rhythm.l1.simple-meter.${name}` });
       const session = await intro(name);
       const count = session.initial.items.length;
       expect(lessonPlan(catalogue, session.lesson.id)?.newCount).toBe(newCount);
       for (const item of session.initial.items) {
         await answer(item);
         expect(screen.getByText('Richtig!')).toBeTruthy();
-        fireEvent.press(screen.getByTestId('exercise-next'));
+        await fireEvent.press(screen.getByTestId('exercise-next'));
       }
       await waitFor(() => {
         expect(mockSave).toHaveBeenCalledTimes(1);
@@ -146,7 +146,7 @@ describe('Einfache Takte im Lektionsspieler', () => {
     },
   );
   it('zeigt die Auftaktfrage, bewertet einen Fehler und stellt in der Wiederholung die Gegenantwort', async () => {
-    renderRouter('./src/app', { initialUrl: '/lesson?id=rhythm.l1.simple-meter.count-in' });
+    await renderRouter('./src/app', { initialUrl: '/lesson?id=rhythm.l1.simple-meter.count-in' });
     let session = await intro('count-in');
     const wrongIndex = session.initial.items.findIndex(
       (item) => item.type === 'METER_IDENTIFY' && item.presentation === 'pickup',
@@ -164,9 +164,9 @@ describe('Einfache Takte im Lektionsspieler', () => {
         ? required(item.choices.find((id) => id !== expectedAnswer(item)))
         : expectedAnswer(item);
       session = nextLessonExercise(answerLesson(session, chosen));
-      fireEvent.press(screen.getByTestId('exercise-next'));
+      await fireEvent.press(screen.getByTestId('exercise-next'));
     }
-    fireEvent.press(screen.getByRole('button', { name: 'Wiederholung starten' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Wiederholung starten' }));
     const review = required(session.review?.items[0]);
     expect(itemVariantKey(review)).not.toBe(
       itemVariantKey(required(session.initial.items[wrongIndex])),
@@ -175,7 +175,7 @@ describe('Einfache Takte im Lektionsspieler', () => {
       expectedAnswer(required(session.initial.items[wrongIndex])),
     );
     await answer(review);
-    fireEvent.press(screen.getByTestId('exercise-next'));
+    await fireEvent.press(screen.getByTestId('exercise-next'));
     await waitFor(() => {
       expect(mockSave).toHaveBeenCalledTimes(1);
     });

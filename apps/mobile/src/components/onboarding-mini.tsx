@@ -1,7 +1,7 @@
 import type { Playback } from '@harmonia/audio';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { RefObject } from 'react';
-import type { ScrollView, View } from 'react-native';
+import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { AppState } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { AppText, Button, Card } from '@harmonia/ui/native';
@@ -17,18 +17,20 @@ export function OnboardingMini({
   scroll,
 }: {
   readonly data: OnboardingData;
-  readonly scroll: RefObject<ScrollView | null>;
+  readonly scroll: RefObject<ScrollViewInstance | null>;
 }) {
   const { t } = useTranslation(),
     session = useMemo(() => miniSession(data), [data.mini]),
     item = session.items[0],
-    question = useRef<View>(null),
+    question = useRef<ViewInstance>(null),
     playback = useRef<Playback | null>(null),
     mounted = useRef(true),
     generation = useRef(0);
   const [playing, setPlaying] = useState(false),
     [audioError, setAudioError] = useState(false);
-  const active = useRef(!['background', 'inactive'].includes(AppState.currentState));
+  const active = useRef(
+    AppState.currentState !== 'background' && AppState.currentState !== 'inactive',
+  );
   useEffect(() => {
     mounted.current = true;
     const subscription = AppState.addEventListener('change', (state) => {

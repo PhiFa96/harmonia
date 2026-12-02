@@ -29,7 +29,7 @@ beforeEach(async () => {
 it.each([
   [true, '🟩 · gelöst'],
   [false, '⬜ · nicht gelöst'],
-] as const)('writes the puzzle result in words (correct=%s)', (correct, shareStatus) => {
+] as const)('writes the puzzle result in words (correct=%s)', async (correct, shareStatus) => {
   const day = lessonDay(Date.now(), deviceTimeZone() || 'UTC');
   useDailyPuzzle.setState({
     owner: 'puzzle-ui',
@@ -44,13 +44,13 @@ it.each([
       question: null,
     },
   });
-  renderRouter({ index: Fixture });
+  await renderRouter({ index: Fixture });
   if (correct) expect(screen.getByText('Richtig gelöst!')).toBeTruthy();
   expect(screen.getByText(`Harmonia-Rätsel ${day} ${shareStatus} · Serie: 3`)).toBeTruthy();
   expect(screen.queryByText('Ein Versuch für das heutige Rätsel')).toBeNull();
 });
-it('requires an account', () => {
+it('requires an account', async () => {
   useAuthState.setState({ session: null });
-  renderRouter({ index: Fixture });
+  await renderRouter({ index: Fixture });
   expect(screen.getByRole('button', { name: 'Zum Konto' })).toBeTruthy();
 });

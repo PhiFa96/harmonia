@@ -74,22 +74,22 @@ beforeEach(() => {
   jest.mocked(sendEmailCode).mockReset().mockResolvedValue(undefined);
   jest.mocked(verifyEmailCode).mockReset().mockResolvedValue(mockSession);
 });
-function next() {
-  fireEvent.press(screen.getByTestId('setup-next'));
+async function next() {
+  await fireEvent.press(screen.getByTestId('setup-next'));
 }
-function toMini() {
-  next();
-  fireEvent.press(screen.getByTestId('setup-choice-ensemble'));
-  next();
-  fireEvent.press(screen.getByTestId('setup-choice-new'));
-  next();
-  fireEvent.press(screen.getByTestId('setup-choice-requested'));
-  next();
-  fireEvent.press(screen.getByTestId('setup-choice-30'));
-  next();
-  next();
+async function toMini() {
+  await next();
+  await fireEvent.press(screen.getByTestId('setup-choice-ensemble'));
+  await next();
+  await fireEvent.press(screen.getByTestId('setup-choice-new'));
+  await next();
+  await fireEvent.press(screen.getByTestId('setup-choice-requested'));
+  await next();
+  await fireEvent.press(screen.getByTestId('setup-choice-30'));
+  await next();
+  await next();
 }
-function solve(wrong = false) {
+async function solve(wrong = false) {
   const data = useDeviceState.getState().data;
   if (!data) throw new Error('Daten fehlen');
   const item = miniSession(data).items[0];
@@ -97,25 +97,27 @@ function solve(wrong = false) {
   const answer = wrong
     ? item.choices.find((v) => v !== expectedAnswer(item))
     : expectedAnswer(item);
-  fireEvent.press(screen.getByTestId('answer-' + String(answer)));
-  fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
-  fireEvent.press(screen.getByTestId('exercise-next'));
+  await fireEvent.press(screen.getByTestId('answer-' + String(answer)));
+  await fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
+  await fireEvent.press(screen.getByTestId('exercise-next'));
 }
 
 describe('Onboarding auf echten App-Routen', () => {
   it('schützt den ersten Start und direkte Lektionslinks; führt vor jedem Konto zur Mini-Aufgabe und speichert einen Gaststart', async () => {
-    const router = renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.staff.lines' });
+    const router = await renderRouter('./src/app', {
+      initialUrl: '/lesson?id=notation.l1.staff.lines',
+    });
     await screen.findByText('Musik beginnt mit dir.');
     expect(router.getPathname()).toBe('/onboarding');
-    toMini();
+    await toMini();
     expect(screen.getByText('Deine erste kleine Aufgabe')).toBeTruthy();
     expect(screen.queryByTestId('email-address')).toBeNull();
     expect(mockResume).not.toHaveBeenCalled();
-    solve(true);
+    await solve(true);
     expect(screen.getByText('Dein Lernen bleibt deins.')).toBeTruthy();
     expect(screen.getByTestId('setup-next')).toBeDisabled();
-    fireEvent.press(screen.getByRole('switch', { name: 'Ich bin mindestens 16 Jahre alt' }));
-    next();
+    await fireEvent.press(screen.getByRole('switch', { name: 'Ich bin mindestens 16 Jahre alt' }));
+    await next();
     await waitFor(() => {
       expect(useDeviceState.getState().completed).toBe(true);
     });
@@ -127,35 +129,35 @@ describe('Onboarding auf echten App-Routen', () => {
     });
     expect(jest.mocked(sendEmailCode)).not.toHaveBeenCalled();
   });
-  it('Sprache wechselt sofort, Zurück erhält Angaben und verweigerte Einwilligung setzt keine Erinnerung', () => {
-    renderRouter('./src/app', { initialUrl: '/onboarding' });
-    fireEvent.press(screen.getByTestId('setup-choice-en-GB'));
+  it('Sprache wechselt sofort, Zurück erhält Angaben und verweigerte Einwilligung setzt keine Erinnerung', async () => {
+    await renderRouter('./src/app', { initialUrl: '/onboarding' });
+    await fireEvent.press(screen.getByTestId('setup-choice-en-GB'));
     expect(screen.getByText('Music starts with you.')).toBeTruthy();
-    next();
-    fireEvent.press(screen.getByTestId('setup-choice-hobby'));
-    next();
-    fireEvent.press(screen.getByRole('button', { name: 'Back' }));
+    await next();
+    await fireEvent.press(screen.getByTestId('setup-choice-hobby'));
+    await next();
+    await fireEvent.press(screen.getByRole('button', { name: 'Back' }));
     expect(screen.getByRole('radio', { name: 'Music as a hobby', checked: true })).toBeTruthy();
     expect(useDeviceState.getState().data?.reminderConsent).toBe(false);
   });
   it('Audio braucht eine ausdrückliche Aktion, spielt dieselben zwei Quelltöne und stoppt beim Weitergehen', async () => {
-    renderRouter('./src/app', { initialUrl: '/onboarding' });
-    toMini();
-    fireEvent.press(screen.getByRole('button', { name: 'Klang starten' }));
+    await renderRouter('./src/app', { initialUrl: '/onboarding' });
+    await toMini();
+    await fireEvent.press(screen.getByRole('button', { name: 'Klang starten' }));
     await waitFor(() => {
       expect(mockPlay).toHaveBeenCalledTimes(2);
     });
     expect(mockResume).toHaveBeenCalledTimes(1);
-    solve();
+    await solve();
     expect(mockStop).toHaveBeenCalled();
   });
   it('Audiofehler lässt die visuelle erste Aufgabe lösbar', async () => {
     mockResume.mockRejectedValueOnce(new Error('blocked'));
-    renderRouter('./src/app', { initialUrl: '/onboarding' });
-    toMini();
-    fireEvent.press(screen.getByRole('button', { name: 'Klang starten' }));
+    await renderRouter('./src/app', { initialUrl: '/onboarding' });
+    await toMini();
+    await fireEvent.press(screen.getByRole('button', { name: 'Klang starten' }));
     await screen.findByText(/Der Klang konnte nicht gestartet werden/);
-    solve();
+    await solve();
     expect(screen.getByText('Dein Lernen bleibt deins.')).toBeTruthy();
   });
   it('ein verspätetes Audio-resume startet nach dem Verlassen keine Töne', async () => {
@@ -164,10 +166,10 @@ describe('Onboarding auf echten App-Routen', () => {
       release = resolve;
     });
     mockResume.mockReturnValueOnce(pending);
-    renderRouter('./src/app', { initialUrl: '/onboarding' });
-    toMini();
-    fireEvent.press(screen.getByRole('button', { name: 'Klang starten' }));
-    fireEvent.press(screen.getByRole('button', { name: 'Zurück' }));
+    await renderRouter('./src/app', { initialUrl: '/onboarding' });
+    await toMini();
+    await fireEvent.press(screen.getByRole('button', { name: 'Klang starten' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Zurück' }));
     await act(async () => {
       if (!release) throw new Error('Resume fehlt');
       release();
@@ -177,44 +179,44 @@ describe('Onboarding auf echten App-Routen', () => {
   });
   it('ein fehlgeschlagener Abschluss bleibt auf der Seite und ist ohne verlorene Antwort wiederholbar', async () => {
     mockSave.mockRejectedValueOnce(new Error('full'));
-    renderRouter('./src/app', { initialUrl: '/onboarding' });
-    toMini();
-    solve();
-    fireEvent.press(screen.getByRole('switch', { name: 'Ich bin mindestens 16 Jahre alt' }));
-    next();
+    await renderRouter('./src/app', { initialUrl: '/onboarding' });
+    await toMini();
+    await solve();
+    await fireEvent.press(screen.getByRole('switch', { name: 'Ich bin mindestens 16 Jahre alt' }));
+    await next();
     await waitFor(() => {
       expect(useDeviceState.getState().storage).toBe('error');
     });
     expect(useDeviceState.getState().completed).toBe(false);
-    next();
+    await next();
     await waitFor(() => {
       expect(useDeviceState.getState().completed).toBe(true);
     });
     expect(mockSave).toHaveBeenCalledTimes(2);
   });
   it('E-Mail erst nach Altersbestätigung; falscher Code bleibt korrigierbar, bestätigte ID wird gespeichert', async () => {
-    renderRouter('./src/app', { initialUrl: '/onboarding' });
-    toMini();
-    solve();
-    fireEvent.press(screen.getByTestId('setup-choice-email'));
-    fireEvent.changeText(screen.getByTestId('email-address'), 'learner@example.invalid');
+    await renderRouter('./src/app', { initialUrl: '/onboarding' });
+    await toMini();
+    await solve();
+    await fireEvent.press(screen.getByTestId('setup-choice-email'));
+    await fireEvent.changeText(screen.getByTestId('email-address'), 'learner@example.invalid');
     expect(screen.getByRole('button', { name: 'Code senden' })).toBeDisabled();
-    fireEvent.press(screen.getByRole('switch', { name: 'Ich bin mindestens 16 Jahre alt' }));
-    fireEvent.press(screen.getByRole('button', { name: 'Code senden' }));
+    await fireEvent.press(screen.getByRole('switch', { name: 'Ich bin mindestens 16 Jahre alt' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Code senden' }));
     await screen.findByTestId('email-code');
     expect(sendEmailCode).toHaveBeenCalledWith('learner@example.invalid', 'de');
     expect(useDeviceState.getState().completed).toBe(false);
     jest.mocked(verifyEmailCode).mockRejectedValueOnce(new Error('wrong'));
-    fireEvent.changeText(screen.getByTestId('email-code'), '111111');
-    fireEvent.press(screen.getByRole('button', { name: 'Adresse bestätigen' }));
+    await fireEvent.changeText(screen.getByTestId('email-code'), '111111');
+    await fireEvent.press(screen.getByRole('button', { name: 'Adresse bestätigen' }));
     await screen.findByText(/Der Code ist ungültig/);
     expect(useDeviceState.getState().data?.accountId).toBeNull();
-    fireEvent.changeText(screen.getByTestId('email-code'), '123456');
-    fireEvent.press(screen.getByRole('button', { name: 'Adresse bestätigen' }));
+    await fireEvent.changeText(screen.getByTestId('email-code'), '123456');
+    await fireEvent.press(screen.getByRole('button', { name: 'Adresse bestätigen' }));
     await waitFor(() => {
       expect(useDeviceState.getState().data?.accountId).toBe(mockSession.user.id);
     });
-    next();
+    await next();
     await waitFor(() => {
       expect(useDeviceState.getState().completed).toBe(true);
     });
@@ -236,11 +238,11 @@ describe('Onboarding auf echten App-Routen', () => {
         ? { ...state.data, preferences: { ...state.data.preferences, reminderConsent: true } }
         : null,
     }));
-    const router = renderRouter('./src/app', { initialUrl: '/profile' });
-    fireEvent.press(screen.getByRole('button', { name: 'Lernziele anpassen' }));
+    const router = await renderRouter('./src/app', { initialUrl: '/profile' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Lernziele anpassen' }));
     expect(router.getPathname()).toBe('/preferences');
-    fireEvent.press(screen.getByTestId('setup-choice-50'));
-    fireEvent.press(screen.getByRole('switch', { name: 'Lernerinnerungen aktivieren' }));
+    await fireEvent.press(screen.getByTestId('setup-choice-50'));
+    await fireEvent.press(screen.getByRole('switch', { name: 'Lernerinnerungen aktivieren' }));
     expect(useDeviceState.getState().data).toMatchObject({
       dailyGoal: 50,
       reminderConsent: false,
@@ -250,10 +252,10 @@ describe('Onboarding auf echten App-Routen', () => {
       await Promise.resolve();
     });
   });
-  it('ein Ladefehler hat einen ausdrücklichen Sitzungsmodus statt einer stillen erfolgreichen Speicherung', () => {
+  it('ein Ladefehler hat einen ausdrücklichen Sitzungsmodus statt einer stillen erfolgreichen Speicherung', async () => {
     useDeviceState.setState({ phase: 'error' });
-    renderRouter('./src/app', { initialUrl: '/' });
-    fireEvent.press(screen.getByRole('button', { name: 'Nur für diese Sitzung starten' }));
+    await renderRouter('./src/app', { initialUrl: '/' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Nur für diese Sitzung starten' }));
     expect(useDeviceState.getState().storage).toBe('memory');
     expect(screen.getByText(/Nach dem Schließen sind sie nicht gespeichert/)).toBeTruthy();
   });

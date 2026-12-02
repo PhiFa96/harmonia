@@ -2,6 +2,7 @@ import { inviteLink as shareableInvite } from '@/social/invite-link';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { randomUUID } from 'expo-crypto';
+import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { AppState, Platform, ScrollView, Share, StyleSheet, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { answerSession, createRng, createSession, generateExercise } from '@harmonia/exercises';
@@ -51,8 +52,8 @@ export default function DuelScreen() {
   const submittingAnswer = submittedQuestion !== null && submittedQuestion === questionKey;
   const [feedback, setFeedback] = useState<ExerciseSession | null>(null);
   const [clock, setClock] = useState(Date.now());
-  const scroll = useRef<ScrollView>(null),
-    question = useRef<View>(null);
+  const scroll = useRef<ScrollViewInstance>(null),
+    question = useRef<ViewInstance>(null);
   useFocusEffect(
     useCallback(() => {
       if (actor) void refreshDuel();

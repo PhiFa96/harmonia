@@ -4,6 +4,7 @@ import { RADIUS, SPACE, TOUCH } from '@harmonia/ui';
 import { Icon, MusicText, useHaptics, useUiTheme } from '@harmonia/ui/native';
 import { useTranslation } from 'react-i18next';
 import { useRef } from 'react';
+import type { ViewInstance } from 'react-native';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useLocale } from '@/i18n';
 import { useWebChoiceInput } from './use-web-choice-input';
@@ -25,7 +26,7 @@ export function ExerciseChoices({
   const locale = useLocale();
   const { colors } = useUiTheme();
   const haptics = useHaptics();
-  const group = useRef<View>(null);
+  const group = useRef<ViewInstance>(null);
   const select = (value: string) => {
     haptics.tap();
     onSelect(value);

@@ -75,7 +75,7 @@ function open(href: string) {
 }
 it('öffnet die genaue Quelle, markiert Vorschau und zeigt ursprüngliche Beispiele', async () => {
   const source = target();
-  open(source.href);
+  await open(source.href);
   await waitFor(() => {
     expect(screen.getByText(source.title)).toBeTruthy();
   });
@@ -86,18 +86,18 @@ it('öffnet die genaue Quelle, markiert Vorschau und zeigt ursprüngliche Beispi
   if (source.article.sections[0]?.examples.length) {
     const button = screen.getAllByText('Klangbeispiel')[0];
     if (!button) throw new Error('Example button');
-    fireEvent.press(button);
+    await fireEvent.press(button);
     expect(mockPlay).toHaveBeenCalledTimes(1);
   }
   const other = source.article.sections[1];
   if (!other) throw new Error('Other section');
-  fireEvent.press(screen.getByText(source.text(other.headingKey)));
+  await fireEvent.press(screen.getByText(source.text(other.headingKey)));
   expect(screen.getByText(source.text(other.bodyKey))).toBeTruthy();
   expect(screen.queryByText('Zitierter Abschnitt')).toBeNull();
 });
 it('bewahrt britische Quellensprache bei deutscher Oberfläche', async () => {
   const source = target('rhythm.l1.values.article', 'en-GB', 1);
-  open(source.href);
+  await open(source.href);
   await waitFor(() => {
     expect(screen.getByText(source.title)).toBeTruthy();
   });
@@ -117,18 +117,18 @@ it.each([
   const [key, value] = change.split('=');
   if (!key || !value) throw new Error('Change fixture');
   href.searchParams.set(key, value);
-  open(href.pathname + href.search);
+  await open(href.pathname + href.search);
   await waitFor(() => {
     expect(screen.getByText(/Diese Quelle ist in dieser App-Version nicht verfügbar/)).toBeTruthy();
   });
   expect(screen.queryByText('Zitierter Abschnitt')).toBeNull();
-  fireEvent.press(screen.getByText('Quelle erneut prüfen'));
+  await fireEvent.press(screen.getByText('Quelle erneut prüfen'));
   await waitFor(() => {
     expect(screen.getByText(/Diese Quelle ist in dieser App-Version nicht verfügbar/)).toBeTruthy();
   });
 });
 it('lehnt mehrfache Versionsparameter ab', async () => {
-  open(target().href + '&version=3');
+  await open(target().href + '&version=3');
   await waitFor(() => {
     expect(screen.getByText(/Diese Quelle ist in dieser App-Version nicht verfügbar/)).toBeTruthy();
   });

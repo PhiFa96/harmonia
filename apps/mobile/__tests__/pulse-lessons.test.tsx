@@ -76,8 +76,8 @@ function required<T>(value: T | undefined): T {
 async function intro(name: string) {
   const lesson = required(lessonPlan(catalogue, `rhythm.l1.pulse.${name}`));
   for (let index = 1; index < lesson.introduction.length; index++)
-    fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
-  fireEvent.press(
+    await fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
+  await fireEvent.press(
     screen.getByRole('button', { name: `Mit ${String(lesson.exercises.length)} Aufgaben starten` }),
   );
   await settleAct(async () => {
@@ -85,16 +85,16 @@ async function intro(name: string) {
   });
   return createLessonSession(lesson, SEED);
 }
-function advance(time: number) {
+async function advance(time: number) {
   mockNow = time;
-  act(() => {
+  await act(() => {
     jest.advanceTimersByTime(30);
   });
 }
 async function take(item: RhythmItem, extra = false) {
   const before = mockPlay.mock.calls.length;
   await act(async () => {
-    fireEvent.press(screen.getByRole('button', { name: 'Einzählen und aufnehmen' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Einzählen und aufnehmen' }));
     await Promise.resolve();
   });
   const when = required(mockPlay.mock.calls[before]?.[1].when),
@@ -103,12 +103,12 @@ async function take(item: RhythmItem, extra = false) {
   expect(screen.getByTestId('rhythm-tap-pad')).toBeDisabled();
   expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
   for (const time of rhythmOnsets(item)) {
-    advance(start + time / 1000 + 0.05);
-    fireEvent(screen.getByTestId('rhythm-tap-pad'), 'pressIn');
-    if (extra && time === 0) fireEvent(screen.getByTestId('rhythm-tap-pad'), 'pressIn');
+    await advance(start + time / 1000 + 0.05);
+    await fireEvent(screen.getByTestId('rhythm-tap-pad'), 'pressIn');
+    if (extra && time === 0) await fireEvent(screen.getByTestId('rhythm-tap-pad'), 'pressIn');
   }
   expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
-  advance(start + rhythmMeasureMs(item) / 1000 + 0.051);
+  await advance(start + rhythmMeasureMs(item) / 1000 + 0.051);
   expect(screen.getByRole('button', { name: 'Prüfen' })).toBeEnabled();
 }
 async function answer(item: ExerciseItem, extra = false) {
@@ -118,13 +118,15 @@ async function answer(item: ExerciseItem, extra = false) {
     );
     expect(screen.queryByTestId('lesson-example-scroll')).toBeNull();
     await take(item, extra);
-  } else fireEvent.press(screen.getByTestId(`answer-${expectedAnswer(item)}`));
-  fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
+  } else await fireEvent.press(screen.getByTestId(`answer-${expectedAnswer(item)}`));
+  await fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
 }
 describe('Pulslektionen mit Audio-Uhr im Spieler', () => {
   it('öffnet die neue Einheit ohne Klang oder Notenbild', async () => {
-    renderRouter('./src/app', { initialUrl: '/' });
-    fireEvent.press(screen.getByRole('button', { name: 'Einen gleichmäßigen Puls halten öffnen' }));
+    await renderRouter('./src/app', { initialUrl: '/' });
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Einen gleichmäßigen Puls halten öffnen' }),
+    );
     expect(screen.getByTestId('pulse-example')).toHaveAccessibleName(
       /4 gleichmäßige Zählpositionen bei 72/,
     );
@@ -141,14 +143,14 @@ describe('Pulslektionen mit Audio-Uhr im Spieler', () => {
   ] as const)(
     '%s speichert %s echte Antworten und Rohzeiten mit Version 6',
     async (name, newCount) => {
-      renderRouter('./src/app', { initialUrl: `/lesson?id=rhythm.l1.pulse.${name}` });
+      await renderRouter('./src/app', { initialUrl: `/lesson?id=rhythm.l1.pulse.${name}` });
       const session = await intro(name);
       const count = session.initial.items.length;
       expect(lessonPlan(catalogue, session.lesson.id)?.newCount).toBe(newCount);
       for (const item of session.initial.items) {
         await answer(item);
         expect(screen.getByText('Richtig!')).toBeTruthy();
-        fireEvent.press(screen.getByTestId('exercise-next'));
+        await fireEvent.press(screen.getByTestId('exercise-next'));
       }
       await waitFor(() => {
         expect(mockSave).toHaveBeenCalledTimes(1);
@@ -170,7 +172,7 @@ describe('Pulslektionen mit Audio-Uhr im Spieler', () => {
     },
   );
   it('wertet einen zusätzlichen Anschlag falsch und speichert die andere Gruppengröße in der Wiederholung', async () => {
-    renderRouter('./src/app', { initialUrl: '/lesson?id=rhythm.l1.pulse.steady' });
+    await renderRouter('./src/app', { initialUrl: '/lesson?id=rhythm.l1.pulse.steady' });
     let session = await intro('steady');
     for (const [index, item] of session.initial.items.entries()) {
       const extra = index === 4;
@@ -179,16 +181,16 @@ describe('Pulslektionen mit Audio-Uhr im Spieler', () => {
       const times = item.type === 'RHYTHM_TAP' ? rhythmOnsets(item) : [];
       const value = extra ? `taps:0,${times.join(',')}` : expectedAnswer(item);
       session = nextLessonExercise(answerLesson(session, value));
-      fireEvent.press(screen.getByTestId('exercise-next'));
+      await fireEvent.press(screen.getByTestId('exercise-next'));
     }
-    fireEvent.press(screen.getByRole('button', { name: 'Wiederholung starten' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Wiederholung starten' }));
     const review = required(session.review?.items[0]),
       original = required(session.initial.items[4]);
     if (review.type !== 'RHYTHM_TAP' || original.type !== 'RHYTHM_TAP')
       throw new Error('Puls fehlt');
     expect(rhythmBeatCount(review)).not.toBe(rhythmBeatCount(original));
     await answer(review);
-    fireEvent.press(screen.getByTestId('exercise-next'));
+    await fireEvent.press(screen.getByTestId('exercise-next'));
     await waitFor(() => {
       expect(mockSave).toHaveBeenCalledTimes(1);
     });
@@ -200,16 +202,16 @@ describe('Pulslektionen mit Audio-Uhr im Spieler', () => {
     expect(screen.getByText('In der Wiederholung: 1 von 1 Aufgabe richtig.')).toBeTruthy();
   });
   it('überspringt alle Tippaufgaben ohne Hörmöglichkeit und wertet nur die Begriffsfragen', async () => {
-    renderRouter('./src/app', { initialUrl: '/lesson?id=rhythm.l1.pulse.tempo' });
+    await renderRouter('./src/app', { initialUrl: '/lesson?id=rhythm.l1.pulse.tempo' });
     const session = await intro('tempo');
     const skipped = session.initial.items.filter((item) => item.type === 'RHYTHM_TAP').length;
     for (const item of session.initial.items) {
       if (item.type === 'RHYTHM_TAP') {
         if (screen.queryByRole('button', { name: 'Gerade nicht hören' }))
-          fireEvent.press(screen.getByRole('button', { name: 'Gerade nicht hören' }));
+          await fireEvent.press(screen.getByRole('button', { name: 'Gerade nicht hören' }));
       } else {
         await answer(item);
-        fireEvent.press(screen.getByTestId('exercise-next'));
+        await fireEvent.press(screen.getByTestId('exercise-next'));
       }
     }
     await waitFor(() => {
@@ -223,9 +225,9 @@ describe('Pulslektionen mit Audio-Uhr im Spieler', () => {
     expect(mockPlay).not.toHaveBeenCalled();
   });
   it('spielt genau zwei Gruppen mit richtigem Abstand und stoppt alle eigenen Klicks beim Wechsel', async () => {
-    renderRouter('./src/app', { initialUrl: '/lesson?id=rhythm.l1.pulse.tempo' });
+    await renderRouter('./src/app', { initialUrl: '/lesson?id=rhythm.l1.pulse.tempo' });
     await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Klangbeispiel' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Klangbeispiel' }));
       await Promise.resolve();
     });
     expect(mockPlay.mock.calls.map(([, options]) => options.when)).toEqual([
@@ -241,12 +243,12 @@ describe('Pulslektionen mit Audio-Uhr im Spieler', () => {
       'G',
       'G',
     ]);
-    fireEvent.press(
+    await fireEvent.press(
       screen.getByRole('button', { name: '120 BPM: eine halbe Sekunde zwischen Klicks' }),
     );
     expect(mockStops.every((stop) => stop.mock.calls.length === 1)).toBe(true);
     await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Klangbeispiel' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Klangbeispiel' }));
       await Promise.resolve();
     });
     expect(mockPlay.mock.calls.slice(8).map(([, options]) => options.when)).toEqual([
@@ -255,9 +257,9 @@ describe('Pulslektionen mit Audio-Uhr im Spieler', () => {
   });
   it.each(['en-US', 'en-GB'] as const)(
     '%s erklärt Tempo mit Beats statt einem unbekannten Notenwert',
-    (locale) => {
+    async (locale) => {
       useSettings.setState({ locale });
-      renderRouter('./src/app', { initialUrl: '/lesson?id=rhythm.l1.pulse.tempo' });
+      await renderRouter('./src/app', { initialUrl: '/lesson?id=rhythm.l1.pulse.tempo' });
       expect(screen.getByText('Sound example: 60 beats per minute, two beat groups.')).toBeTruthy();
       expect(screen.getByTestId('pulse-example')).toHaveAccessibleName(
         /4 evenly spaced counting positions at 60/,

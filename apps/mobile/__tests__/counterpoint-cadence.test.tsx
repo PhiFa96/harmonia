@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import type { ScrollView, View } from 'react-native';
+import type { ScrollViewInstance, ViewInstance } from 'react-native';
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import { createRng, generateContext, createSession, answerSession } from '@harmonia/exercises';
 import type { ContextItem } from '@harmonia/exercises';
@@ -17,8 +17,8 @@ jest.mock('@/audio', () => ({
 function Fixture({ item }: { item: ContextItem }) {
   const [answer, setAnswer] = useState<string | null>(null),
     [session, setSession] = useState(() => createSession([item])),
-    question = useRef<View>(null),
-    scroll = useRef<ScrollView>(null);
+    question = useRef<ViewInstance>(null),
+    scroll = useRef<ScrollViewInstance>(null);
   return (
     <UiProvider scheme="light">
       <ExerciseTask
@@ -62,17 +62,17 @@ for (const locale of ['de', 'en-US', 'en-GB'] as const)
           ...generateContext({ topics: ['counterpoint-check'] }, createRng(0)),
           source: { kind: 'score' as const, score: parseScore(score) },
         };
-      renderRouter({ index: () => <Fixture item={item} /> });
+      await renderRouter({ index: () => <Fixture item={item} /> });
       expect(screen.getByText(/7→1.+2→1/)).toBeTruthy();
       expect(screen.queryByText(/Cantus: /)).toBeNull();
       expect(screen.getByRole('button', { name: i18n.t('practice.check') })).toBeDisabled();
       // A wrong user answer must still receive the source's actual cadence explanation.
-      fireEvent.press(
+      await fireEvent.press(
         screen.getByTestId(
           kind === 'ascending-semitone' ? 'answer-boolean:no' : 'answer-boolean:yes',
         ),
       );
-      fireEvent.press(screen.getByRole('button', { name: i18n.t('practice.check') }));
+      await fireEvent.press(screen.getByRole('button', { name: i18n.t('practice.check') }));
       const notes =
         locale === 'de'
           ? kind === 'ascending-semitone'

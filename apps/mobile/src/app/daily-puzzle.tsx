@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { router, Stack, useFocusEffect } from 'expo-router';
+import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { AppState, Platform, ScrollView, Share, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { createRng, createSession, generateExercise } from '@harmonia/exercises';
@@ -17,8 +18,8 @@ export default function DailyPuzzleScreen() {
   const state = useDailyPuzzle();
   const [answer, setAnswer] = useState<string | null>(null);
   const [clock, setClock] = useState(Date.now());
-  const scroll = useRef<ScrollView>(null),
-    question = useRef<View>(null);
+  const scroll = useRef<ScrollViewInstance>(null),
+    question = useRef<ViewInstance>(null);
   const timeZone = deviceTimeZone() || 'UTC';
   const lastZone = useRef(timeZone);
   const view =

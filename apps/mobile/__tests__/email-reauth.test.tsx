@@ -36,15 +36,15 @@ function view(onVerified: (actor: string) => void) {
 }
 it('requires an actual new OTP ceremony despite an existing session', async () => {
   const verified = jest.fn();
-  view(verified);
+  await view(verified);
   expect(screen.getByTestId('email-address')).toHaveProp('editable', false);
-  fireEvent.press(screen.getByRole('button', { name: 'Code senden' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Code senden' }));
   await waitFor(() => {
     expect(mockSend).toHaveBeenCalledWith('own@example.test', 'de', true);
   });
   expect(verified).not.toHaveBeenCalled();
-  fireEvent.changeText(screen.getByTestId('email-code'), '123456');
-  fireEvent.press(screen.getByRole('button', { name: 'Adresse bestätigen' }));
+  await fireEvent.changeText(screen.getByTestId('email-code'), '123456');
+  await fireEvent.press(screen.getByRole('button', { name: 'Adresse bestätigen' }));
   await waitFor(() => {
     expect(verified).toHaveBeenCalledWith(owner);
   });
@@ -54,11 +54,11 @@ it('rejects a verified session for another account during deletion reauthenticat
     Promise.resolve(session('70000000-0000-4000-8000-000000000002')),
   );
   const verified = jest.fn();
-  view(verified);
-  fireEvent.press(screen.getByRole('button', { name: 'Code senden' }));
+  await view(verified);
+  await fireEvent.press(screen.getByRole('button', { name: 'Code senden' }));
   await screen.findByTestId('email-code');
-  fireEvent.changeText(screen.getByTestId('email-code'), '123456');
-  fireEvent.press(screen.getByRole('button', { name: 'Adresse bestätigen' }));
+  await fireEvent.changeText(screen.getByTestId('email-code'), '123456');
+  await fireEvent.press(screen.getByRole('button', { name: 'Adresse bestätigen' }));
   await waitFor(() => {
     expect(mockSignOut).toHaveBeenCalled();
   });

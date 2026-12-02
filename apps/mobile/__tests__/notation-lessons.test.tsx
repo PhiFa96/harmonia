@@ -61,8 +61,8 @@ function content(name: string) {
 async function intro(name: string) {
   const lesson = content(name);
   for (let index = 1; index < lesson.introduction.length; index++)
-    fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
-  fireEvent.press(
+    await fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
+  await fireEvent.press(
     screen.getByRole('button', { name: `Mit ${String(lesson.exercises.length)} Aufgaben starten` }),
   );
   await settleAct(async () => {
@@ -73,18 +73,18 @@ async function intro(name: string) {
 async function finish(name: string) {
   const session = await intro(name);
   for (const item of session.initial.items) {
-    fireEvent.press(screen.getByTestId(`answer-${expectedAnswer(item)}`));
-    fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
-    fireEvent.press(screen.getByTestId('exercise-next'));
+    await fireEvent.press(screen.getByTestId(`answer-${expectedAnswer(item)}`));
+    await fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
+    await fireEvent.press(screen.getByTestId('exercise-next'));
   }
 }
 describe('Auswahl und Wiedergabe der Notationslektionen', () => {
   it('zeigt drei aufsteigende Umfänge und öffnet ausdrücklich die ausgewählte Lektion', async () => {
-    renderRouter('./src/app', { initialUrl: '/' });
+    await renderRouter('./src/app', { initialUrl: '/' });
     const unit = within(screen.getByTestId('lesson-group-notation.l1.staff'));
     for (const count of [8, 12, 14])
       expect(unit.getByText(`${String(count)} Aufgaben`)).toBeTruthy();
-    fireEvent.press(screen.getByRole('button', { name: 'Linien und Zwischenräume öffnen' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Linien und Zwischenräume öffnen' }));
     expect(screen.getByText('Einführung 1 von 2')).toBeTruthy();
     expect(screen.getByText('Töne auf den Linien')).toBeTruthy();
     expect(screen.queryByText('Fünf Linien, vier Zwischenräume')).toBeNull();
@@ -102,7 +102,7 @@ describe('Auswahl und Wiedergabe der Notationslektionen', () => {
     async (name, newCount) => {
       const count = content(name).exercises.length;
       expect(content(name).newCount).toBe(newCount);
-      renderRouter('./src/app', { initialUrl: `/lesson?id=notation.l1.staff.${name}` });
+      await renderRouter('./src/app', { initialUrl: `/lesson?id=notation.l1.staff.${name}` });
       await finish(name);
       await waitFor(() => {
         expect(mockSave).toHaveBeenCalledTimes(1);
@@ -120,12 +120,12 @@ describe('Auswahl und Wiedergabe der Notationslektionen', () => {
     },
   );
   it('setzt bei einer geänderten Lektions-ID Aufgabe, Antwort und Einführung zurück', async () => {
-    renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.staff.anchor' });
+    await renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.staff.anchor' });
     const state = await intro('anchor'),
       first = required(state.initial.items[0]);
-    fireEvent.press(screen.getByTestId(`answer-${expectedAnswer(first)}`));
-    fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
-    act(() => {
+    await fireEvent.press(screen.getByTestId(`answer-${expectedAnswer(first)}`));
+    await fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
+    await act(() => {
       navigation.setParams({ id: 'notation.l1.staff.positions' });
     });
     expect(screen.getByText('Einführung 1 von 2')).toBeTruthy();
@@ -140,7 +140,7 @@ describe('Auswahl und Wiedergabe der Notationslektionen', () => {
       'notation.l1.staff.positions',
     );
   });
-  it('weist unbekannte, leere und doppelte IDs zurück, statt still die erste Lektion zu starten', () => {
+  it('weist unbekannte, leere und doppelte IDs zurück, statt still die erste Lektion zu starten', async () => {
     for (const id of [
       '',
       'unknown.lesson',
@@ -148,7 +148,7 @@ describe('Auswahl und Wiedergabe der Notationslektionen', () => {
     ])
       expect(selectedLesson(id)).toBeUndefined();
     expect(selectedLesson(undefined)?.id).toBe('fundament.reading-and-listening.1');
-    renderRouter('./src/app', { initialUrl: '/lesson?id=unknown.lesson' });
+    await renderRouter('./src/app', { initialUrl: '/lesson?id=unknown.lesson' });
     expect(
       screen.getByText('Neue Lektionen werden vorbereitet. Du kannst schon frei üben.'),
     ).toBeTruthy();
@@ -157,12 +157,12 @@ describe('Auswahl und Wiedergabe der Notationslektionen', () => {
     expect(mockLatest).not.toHaveBeenCalled();
   });
   it('spielt vier Nachbartöne vollständig; der Aufgabenstart stoppt nur die eigenen Stimmen', async () => {
-    renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.staff.anchor' });
-    fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
-    fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
+    await renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.staff.anchor' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
     expect(mockPlay).not.toHaveBeenCalled();
     await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Klangbeispiel' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Klangbeispiel' }));
       await Promise.resolve();
     });
     expect(mockPlay).toHaveBeenCalledTimes(4);
@@ -173,7 +173,7 @@ describe('Auswahl und Wiedergabe der Notationslektionen', () => {
       'B',
     ]);
     await settleAct(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Mit 8 Aufgaben starten' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Mit 8 Aufgaben starten' }));
       await Promise.resolve();
     });
     expect(mockStop).toHaveBeenCalledTimes(4);
@@ -189,12 +189,12 @@ describe('Auswahl und Wiedergabe der Notationslektionen', () => {
           release = resolve;
         }),
     );
-    renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.staff.anchor' });
+    await renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.staff.anchor' });
     await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Klangbeispiel' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Klangbeispiel' }));
       await Promise.resolve();
     });
-    fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
     await act(async () => {
       release();
       await Promise.resolve();
@@ -202,7 +202,7 @@ describe('Auswahl und Wiedergabe der Notationslektionen', () => {
     expect(mockPlay).not.toHaveBeenCalled();
     expect(screen.getByText('G als Orientierung')).toBeTruthy();
   });
-  it('ordnet bestandene Versuche dem eigenen Lernpfad zu und nutzt keine globale letzte Zusammenfassung', () => {
+  it('ordnet bestandene Versuche dem eigenen Lernpfad zu und nutzt keine globale letzte Zusammenfassung', async () => {
     const id = 'notation.l1.staff.anchor';
     const version = catalogue.lessons.find((l) => l.id === id)?.contentVersion ?? 1;
     useLearningState.setState({
@@ -210,7 +210,7 @@ describe('Auswahl und Wiedergabe der Notationslektionen', () => {
         { lessonId: id, contentVersion: version, passed: true, eligibleCorrect: 8, total: 8 },
       ]),
     });
-    renderRouter('./src/app', { initialUrl: '/' });
+    await renderRouter('./src/app', { initialUrl: '/' });
     const unit = within(screen.getByTestId('lesson-group-notation.l1.staff'));
     expect(unit.getAllByText('Bestanden')).toHaveLength(1);
     expect(unit.getAllByText('1 von 3 Lektionen bestanden').length).toBeGreaterThan(0);
@@ -220,13 +220,16 @@ describe('Auswahl und Wiedergabe der Notationslektionen', () => {
   it.each([
     ['en-US', 'A staff'],
     ['en-GB', 'A stave'],
-  ] as const)('%s: eigene Einführung, Glossar und internationale Tonnamen', (locale, start) => {
-    useSettings.setState({ locale });
-    renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.staff.anchor' });
-    expect(screen.getByText('Introduction 1 of 3')).toBeTruthy();
-    expect(screen.getByText(new RegExp(`^${start} has five lines`))).toBeTruthy();
-    fireEvent.press(screen.getByRole('button', { name: 'Next introduction card' }));
-    expect(screen.getByText(/natural notes are C, D, E, F, G, A, B/)).toBeTruthy();
-    expect(screen.queryByText(/\$t\(|content\.|glossary:/)).toBeNull();
-  });
+  ] as const)(
+    '%s: eigene Einführung, Glossar und internationale Tonnamen',
+    async (locale, start) => {
+      useSettings.setState({ locale });
+      await renderRouter('./src/app', { initialUrl: '/lesson?id=notation.l1.staff.anchor' });
+      expect(screen.getByText('Introduction 1 of 3')).toBeTruthy();
+      expect(screen.getByText(new RegExp(`^${start} has five lines`))).toBeTruthy();
+      await fireEvent.press(screen.getByRole('button', { name: 'Next introduction card' }));
+      expect(screen.getByText(/natural notes are C, D, E, F, G, A, B/)).toBeTruthy();
+      expect(screen.queryByText(/\$t\(|content\.|glossary:/)).toBeNull();
+    },
+  );
 });

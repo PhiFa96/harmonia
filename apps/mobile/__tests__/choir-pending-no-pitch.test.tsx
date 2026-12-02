@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import type { ScrollView, View } from 'react-native';
+import type { ScrollViewInstance, ViewInstance } from 'react-native';
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import {
   answerSession,
@@ -39,8 +39,8 @@ function Fixture({ mode }: { mode: 'pending' | 'sparse' | 'graded' }) {
     return mode === 'graded' ? answerSession(initial, silent) : initial;
   });
   observed = session;
-  const scroll = useRef<ScrollView>(null),
-    question = useRef<View>(null);
+  const scroll = useRef<ScrollViewInstance>(null),
+    question = useRef<ViewInstance>(null);
   const current = currentItem(session);
   if (!current) throw Error('Missing current choir item');
   return (
@@ -86,25 +86,25 @@ beforeEach(() => {
 for (const locale of ['de', 'en-US', 'en-GB'] as const) {
   it(`${locale}: clears a pending empty take without answering or skipping; skip requires a press`, async () => {
     await i18n.changeLanguage(locale);
-    renderRouter({ index: () => <Fixture mode="pending" /> });
+    await renderRouter({ index: () => <Fixture mode="pending" /> });
     expect(screen.getByRole('button', { name: i18n.t('practice.check') })).toBeDisabled();
     expect(screen.getByText(i18n.t('exercise.choirNoPitchTake'))).toBeTruthy();
     expect(selected.mock.calls).toEqual([[null]]);
     expect(observed).toMatchObject({ index: 0, records: [], skipped: [] });
     expect(checked).not.toHaveBeenCalled();
     expect(startMicrophone).not.toHaveBeenCalled();
-    fireEvent.press(screen.getByRole('button', { name: i18n.t('exercise.choirHeadphones') }));
+    await fireEvent.press(screen.getByRole('button', { name: i18n.t('exercise.choirHeadphones') }));
     expect(screen.getByRole('button', { name: i18n.t('exercise.choirRetry') })).toBeEnabled();
-    fireEvent.press(screen.getByRole('button', { name: i18n.t('voice.skip') }));
+    await fireEvent.press(screen.getByRole('button', { name: i18n.t('voice.skip') }));
     expect(observed).toMatchObject({ index: 1, records: [], skipped: [0] });
   });
 
   it(`${locale}: keeps a sparse pending take checkable and grades it with the existing rules`, async () => {
     await i18n.changeLanguage(locale);
-    renderRouter({ index: () => <Fixture mode="sparse" /> });
+    await renderRouter({ index: () => <Fixture mode="sparse" /> });
     expect(screen.queryByText(i18n.t('exercise.choirNoPitchTake'))).toBeNull();
     expect(selected).not.toHaveBeenCalled();
-    fireEvent.press(screen.getByRole('button', { name: i18n.t('practice.check') }));
+    await fireEvent.press(screen.getByRole('button', { name: i18n.t('practice.check') }));
     expect(checked.mock.calls).toEqual([[sparse]]);
     expect(observed.records).toHaveLength(1);
     expect(observed.result).toMatchObject({ validAnswer: true, correct: false });
@@ -112,7 +112,7 @@ for (const locale of ['de', 'en-US', 'en-GB'] as const) {
 
   it(`${locale}: retains an already graded historic empty answer and its feedback`, async () => {
     await i18n.changeLanguage(locale);
-    renderRouter({ index: () => <Fixture mode="graded" /> });
+    await renderRouter({ index: () => <Fixture mode="graded" /> });
     expect(screen.queryByText(i18n.t('exercise.choirNoPitchTake'))).toBeNull();
     expect(screen.getByTestId('choir-results')).toBeTruthy();
     expect(selected).not.toHaveBeenCalled();

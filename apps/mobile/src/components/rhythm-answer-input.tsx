@@ -9,6 +9,7 @@ import { RADIUS, SPACE, TOUCH } from '@harmonia/ui';
 import { AppText, Button, Card, Icon, useUiTheme } from '@harmonia/ui/native';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { ViewInstance } from 'react-native';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import type { RhythmMetronome } from '@/exercises/play-rhythm';
 import { OptionSheet } from './option-sheet';
@@ -38,7 +39,7 @@ export function RhythmAnswerInput({
 }: Props) {
   const { t } = useTranslation(),
     { colors } = useUiTheme(),
-    pad = useRef<View>(null);
+    pad = useRef<ViewInstance>(null);
   const [mode, setMode] = useState<'practice' | 'test'>('test'),
     [tempo, setTempo] = useState(item.bpm),
     [loop, setLoop] = useState(true),

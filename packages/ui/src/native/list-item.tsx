@@ -3,6 +3,7 @@
 
 import type { ReactNode } from 'react';
 import { useRef } from 'react';
+import type { ViewInstance } from 'react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { RADIUS, SPACE } from '../tokens.ts';
@@ -39,7 +40,7 @@ export function ListItem({
 }: ListItemProps) {
   const { colors } = useUiTheme();
   const haptics = useHaptics();
-  const switchControl = useRef<View>(null);
+  const switchControl = useRef<ViewInstance>(null);
   useWebSwitchInput(switchControl, {
     enabled: toggle !== undefined,
     activate: () => {

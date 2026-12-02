@@ -26,7 +26,7 @@ for (const locale of ['de', 'en-US', 'en-GB'] as const) {
     expect(report.octaveShift).toBe(1);
     const note = report.notes[0];
     if (!note) throw new Error('Note fixture missing');
-    render(
+    await render(
       <UiProvider scheme="light">
         <ChoirNoteFeedback note={note} pitch="F#4" />
       </UiProvider>,
@@ -79,7 +79,7 @@ for (const locale of ['de', 'en-US', 'en-GB'] as const) {
     );
     const note = report.notes[0];
     if (!note) throw new Error('Note fixture missing');
-    render(
+    await render(
       <UiProvider scheme="light">
         <ChoirNoteFeedback note={note} pitch="F#4" />
       </UiProvider>,

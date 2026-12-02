@@ -99,8 +99,8 @@ const lessons = catalogue.lessons.filter((l) => l.contentVersion === 13);
 async function intro(id: string) {
   const lesson = required(lessonPlan(catalogue, id));
   for (let i = 1; i < lesson.introduction.length; i++)
-    fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
-  fireEvent.press(
+    await fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
+  await fireEvent.press(
     screen.getByRole('button', { name: `Mit ${String(lesson.exercises.length)} Aufgaben starten` }),
   );
   await settleAct(async () => {
@@ -108,7 +108,13 @@ async function intro(id: string) {
   });
   return createLessonSession(lesson, SEED);
 }
-function tap(score: Score, clef: 'treble' | 'bass', measure: number, event: number, pitch: Pitch) {
+async function tap(
+  score: Score,
+  clef: 'treble' | 'bass',
+  measure: number,
+  event: number,
+  pitch: Pitch,
+) {
   const layout = layoutScore(score),
     scene = svgScene(layout, { scale: 14, padding: 1, highlights: [], extent: INPUT_EXTENT });
   const bounds = required(
@@ -116,8 +122,12 @@ function tap(score: Score, clef: 'treble' | 'bass', measure: number, event: numb
   );
   const { x, y } = scene.toPixels((bounds.x1 + bounds.x2) / 2, staffY(pitch, clef));
   const input = screen.getByTestId('score-input');
-  fireEvent(input, 'responderGrant', { nativeEvent: { locationX: x, locationY: y, pageY: y } });
-  fireEvent(input, 'responderRelease', { nativeEvent: { locationX: x, locationY: y, pageY: y } });
+  await fireEvent(input, 'responderGrant', {
+    nativeEvent: { locationX: x, locationY: y, pageY: y },
+  });
+  await fireEvent(input, 'responderRelease', {
+    nativeEvent: { locationX: x, locationY: y, pageY: y },
+  });
 }
 const names: Readonly<Record<number, string>> = {
   '-2': 'Doppel-b',
@@ -126,26 +136,26 @@ const names: Readonly<Record<number, string>> = {
   1: 'Kreuz',
   2: 'Doppelkreuz',
 };
-function alter(pitch: Pitch) {
-  fireEvent.press(screen.getByRole('radio', { name: required(names[pitch.alter]) }));
+async function alter(pitch: Pitch) {
+  await fireEvent.press(screen.getByRole('radio', { name: required(names[pitch.alter]) }));
 }
 async function answer(item: ExerciseItem) {
   expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
   if (item.type === 'KEY_FIND') {
-    fireEvent.press(screen.getByTestId(`piano-key-${expectedAnswer(item).slice(4)}`));
+    await fireEvent.press(screen.getByTestId(`piano-key-${expectedAnswer(item).slice(4)}`));
   } else if (item.type === 'SCALE_BUILD') {
     const pitches: (Pitch | null)[] = [item.tonic, ...Array<null>(7).fill(null)];
     for (const [offset, pitch] of scalePitches(item).slice(1).entries()) {
       const index = offset + 1,
         slot = scaleSlot(index);
-      tap(
+      await tap(
         scaleAnswerScore(item, scaleAnswerId(pitches)),
         item.clef,
         slot.measure,
         slot.event,
         pitch,
       );
-      alter(pitch);
+      await alter(pitch);
       pitches[index] = pitch;
     }
   } else if (item.type === 'CHORD_BUILD') {
@@ -153,53 +163,53 @@ async function answer(item: ExerciseItem) {
       targets = chordTargets(item);
     for (const index of [1, 2] as const) {
       const pitch = required(targets[index]);
-      fireEvent.press(screen.getByTestId(`chord-tone-${String(index + 1)}`));
-      tap(chordEditScore(item, chordAnswerId(pitches), index), item.clef, 1, 0, pitch);
-      alter(pitch);
+      await fireEvent.press(screen.getByTestId(`chord-tone-${String(index + 1)}`));
+      await tap(chordEditScore(item, chordAnswerId(pitches), index), item.clef, 1, 0, pitch);
+      await alter(pitch);
       pitches[index] = pitch;
     }
   } else if (item.type === 'NOTE_PLACE' || item.type === 'INTERVAL_BUILD') {
     const pitch = inputTarget(item),
       slot = inputSlot(item);
-    tap(item.score, item.clef, slot.measure, slot.event, pitch);
-    alter(pitch);
+    await tap(item.score, item.clef, slot.measure, slot.event, pitch);
+    await alter(pitch);
   } else if (item.type === 'RHYTHM_TAP') {
     const before = mockPlay.mock.calls.length;
     await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Einzählen und aufnehmen' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Einzählen und aufnehmen' }));
       await Promise.resolve();
     });
     const when = required(mockPlay.mock.calls[before]?.[1].when),
       start = when + (rhythmBeatCount(item) * 60) / item.bpm;
     for (const onset of rhythmOnsets(item)) {
       mockNow = start + onset / 1000 + 0.05;
-      act(() => {
+      await act(() => {
         jest.advanceTimersByTime(30);
       });
-      fireEvent(screen.getByTestId('rhythm-tap-pad'), 'pressIn');
+      await fireEvent(screen.getByTestId('rhythm-tap-pad'), 'pressIn');
     }
     mockNow = start + rhythmMeasureMs(item) / 1000 + 0.051;
-    act(() => {
+    await act(() => {
       jest.advanceTimersByTime(30);
     });
-  } else fireEvent.press(screen.getByTestId(`answer-${expectedAnswer(item)}`));
+  } else await fireEvent.press(screen.getByTestId(`answer-${expectedAnswer(item)}`));
   if (isAuralExercise(item) && item.type !== 'RHYTHM_TAP')
     await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Töne anhören' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Töne anhören' }));
       await Promise.resolve();
     });
-  fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
 }
 describe('Alle übrigen Stufe-2-Lektionen im App-Spieler', () => {
   it.each(lessons.map((l) => l.id))(
     '%s vollständig bedienen und als Version 13 speichern',
     async (id) => {
-      renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
+      await renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
       const session = await intro(id);
       for (const item of session.initial.items) {
         await answer(item);
         expect(screen.getByText('Richtig!')).toBeTruthy();
-        fireEvent.press(screen.getByTestId('exercise-next'));
+        await fireEvent.press(screen.getByTestId('exercise-next'));
       }
       await waitFor(() => {
         expect(mockSave).toHaveBeenCalledTimes(1);

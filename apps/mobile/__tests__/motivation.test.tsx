@@ -25,13 +25,13 @@ function confirmed() {
   data.serverEvidenceKey = '[]';
   useMotivation.setState({ data, phase: 'ready', scope: 'guest' });
 }
-it('zeigt den aktuellen Tagesfortschritt kompakt im Lernpfad und die erklärten Schutzregeln im Profil', () => {
+it('zeigt den aktuellen Tagesfortschritt kompakt im Lernpfad und die erklärten Schutzregeln im Profil', async () => {
   confirmed();
-  const app = renderRouter('./src/app', { initialUrl: '/' });
+  const app = await renderRouter('./src/app', { initialUrl: '/' });
   expect(screen.getByText('30 von 20 XP')).toBeTruthy();
   expect(screen.getByText('2 Lerntage in Folge')).toBeTruthy();
   expect(screen.getByText('9 Münzen')).toBeTruthy();
-  fireEvent.press(screen.getByRole('button', { name: 'Serie und Streak-Schutz ansehen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Serie und Streak-Schutz ansehen' }));
   expect(app.getPathname()).toBe('/profile');
   expect(screen.getByText('Tagesziel erreicht. Gut geübt!')).toBeTruthy();
   expect(screen.getByText(/Schutz bewahrt eine bestehende Serie/)).toBeTruthy();
@@ -40,26 +40,26 @@ it('zeigt den aktuellen Tagesfortschritt kompakt im Lernpfad und die erklärten 
 it('übernimmt ein geändertes Tagesziel und erklärt Web-Erinnerungen ohne Systemanfrage', async () => {
   confirmed();
   useMotivation.setState({ permission: 'unsupported' });
-  const app = renderRouter('./src/app', { initialUrl: '/preferences' });
-  fireEvent.press(screen.getByTestId('setup-choice-50'));
+  const app = await renderRouter('./src/app', { initialUrl: '/preferences' });
+  await fireEvent.press(screen.getByTestId('setup-choice-50'));
   await waitFor(() => {
     expect(useMotivation.getState().data?.preferences.dailyGoal).toBe(50);
   });
   expect(screen.getByText(/Web-Push folgt später/)).toBeTruthy();
-  fireEvent.press(screen.getByRole('switch', { name: 'Lernerinnerungen aktivieren' }));
+  await fireEvent.press(screen.getByRole('switch', { name: 'Lernerinnerungen aktivieren' }));
   await screen.findByTestId('setup-choice-19:00');
-  fireEvent.press(screen.getByTestId('setup-choice-19:00'));
+  await fireEvent.press(screen.getByTestId('setup-choice-19:00'));
   await waitFor(() => {
     expect(useMotivation.getState().data?.preferences.reminderTime).toBe('19:00');
   });
-  fireEvent.press(screen.getByText('Zurück zum Profil'));
+  await fireEvent.press(screen.getByText('Zurück zum Profil'));
   expect(app.getPathname()).toBe('/profile');
   expect(screen.getByText('30 von 50 XP')).toBeTruthy();
   expect(screen.getByText('Noch 20 XP bis zum Tagesziel.')).toBeTruthy();
 });
 it('verbirgt fremde Kontowerte während eines Konto-Wechsels und zeigt Fehler ohne einen falschen Nullstand', async () => {
   confirmed();
-  renderRouter('./src/app', { initialUrl: '/profile' });
+  await renderRouter('./src/app', { initialUrl: '/profile' });
   await act(async () => {
     useMotivation.setState({ scope: 'other', phase: 'loading', data: null });
     await Promise.resolve();

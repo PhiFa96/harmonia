@@ -30,9 +30,9 @@ beforeEach(async () => {
 });
 it('shows the limit before an exercise and routes to the defined paywall', async () => {
   authorize.mockResolvedValue(grant(false));
-  const app = view();
+  const app = await view();
   await act(async () => {
-    fireEvent.press(screen.getByText('Übungssatz starten'));
+    await fireEvent.press(screen.getByText('Übungssatz starten'));
     await Promise.resolve();
   });
   expect(app.getPathname()).toBe('/paywall');
@@ -46,9 +46,9 @@ it('deduplicates double taps while access is pending, then starts canonical task
       resolve = value;
     }),
   );
-  view();
-  fireEvent.press(screen.getByText('Übungssatz starten'));
-  fireEvent.press(screen.getByText('Übungssatz starten'));
+  await view();
+  await fireEvent.press(screen.getByText('Übungssatz starten'));
+  await fireEvent.press(screen.getByText('Übungssatz starten'));
   expect(authorize).toHaveBeenCalledTimes(1);
   expect(screen.getAllByText('Zugang wird geprüft …')).toBeTruthy();
   expect(screen.queryByText('Aufgabe 1 von 9')).toBeNull();
@@ -60,9 +60,9 @@ it('deduplicates double taps while access is pending, then starts canonical task
 });
 it('offers retry without starting or upselling a network error', async () => {
   authorize.mockRejectedValue(new Error('network'));
-  const app = view();
+  const app = await view();
   await act(async () => {
-    fireEvent.press(screen.getByText('Übungssatz starten'));
+    await fireEvent.press(screen.getByText('Übungssatz starten'));
     await Promise.resolve();
   });
   expect(app.getPathname()).toBe('/practice');

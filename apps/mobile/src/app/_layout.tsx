@@ -111,10 +111,10 @@ export default function RootLayout() {
               </View>
             ) : (
               <Stack screenOptions={{ headerShown: false }}>
-                <Stack.Protected guard={!device.completed}>
+                <Stack.Protected guard={!device.completed} redirectTo="/">
                   <Stack.Screen name="onboarding" />
                 </Stack.Protected>
-                <Stack.Protected guard={device.completed}>
+                <Stack.Protected guard={device.completed} redirectTo="/onboarding">
                   <Stack.Screen name="(tabs)" />
                   <Stack.Screen name="lesson" />
                   <Stack.Screen name="rush" />

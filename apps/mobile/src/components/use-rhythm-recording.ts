@@ -57,7 +57,7 @@ export function useRhythmRecording(
     round = useRef(0);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null),
     focused = useRef(true),
-    active = useRef(!['background', 'inactive'].includes(AppState.currentState));
+    active = useRef(AppState.currentState !== 'background' && AppState.currentState !== 'inactive');
   const props = useRef({ item, locked, onSelect, options, onPracticeStart });
   props.current = { item, locked, onSelect, options, onPracticeStart };
   const dispose = useCallback(() => {

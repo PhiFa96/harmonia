@@ -7,26 +7,19 @@ allowBuilds:
   esbuild: true
   unrs-resolver: false
 
-# Der Worklets-Babel-Plugin importiert diese Pakete, deklariert sie aber nicht.
-packageExtensions:
-  react-native-worklets@0.10.1:
-    dependencies:
-      '@babel/generator': 7.29.8
-      '@babel/traverse': 7.29.8
-
 # Gemeinsame Versionen für alle Pakete (Einbindung über "catalog:")
 catalog:
   '@eslint/js': ^10.0.1
-  # App (Expo SDK 57): Versionen wie von `expo install` für SDK 57 vorgegeben
-  '@types/react': ~19.2.2
-  expo: ~57.0.34
-  react: 19.2.3
-  react-dom: 19.2.3
-  react-native: 0.86.3
-  react-native-svg: 15.15.4
-  react-native-reanimated: 4.5.1
-  react-native-safe-area-context: ~5.7.0
-  expo-haptics: ~57.0.3
+  # App (Expo SDK 58): Versionen wie von `expo install` für SDK 58 vorgegeben
+  '@types/react': ~19.3.0
+  expo: ~58.1.0
+  react: 19.3.0
+  react-dom: 19.3.0
+  react-native: 0.88.1
+  react-native-svg: 15.16.0
+  react-native-reanimated: 4.7.1
+  react-native-safe-area-context: ~5.11.1
+  expo-haptics: ~58.0.8
   react-native-web: ~0.21.4
   # Notenfont Bravura (SIL OFL 1.1) mit SMuFL-Metadaten
   '@vexflow-fonts/bravura': 1.0.2
@@ -47,14 +40,16 @@ catalog:
   vitest: ^5.1.2
   zod: ^4.6.7
 
-# Unterpakete von tonal, deren Release vom 28.09.2026 auf fehlende Dateien verweist ("main": dist/index.js).
-# Betrifft nur das Test-Orakel. Entfernen, sobald tonal die Paketierung repariert hat.
 overrides:
+  # Expo 58 LogBox benötigt den optionalen DOM-WebView-Peer aus SDK 58.
+  '@expo/dom-webview': 58.0.2
+  # Unterpakete von tonal, deren Release vom 28.09.2026 auf fehlende Dateien verweist ("main": dist/index.js).
+  # Betrifft nur das Test-Orakel. Entfernen, sobald tonal die Paketierung repariert hat.
   '@tonaljs/pitch-distance': 5.0.5
   '@tonaljs/pitch-interval': 6.1.0
   '@tonaljs/pitch-note': 6.1.0
 
-# Fünf Web-Datenbanken benötigen Platz für gleichzeitige Rollback-Journale (ADR 0014).
+# Acht Web-Datenbanken benötigen Platz für gleichzeitige Rollback-Journale (ADR 0014).
 patchedDependencies:
   '@motiz88/react-native-midi@0.0.6': patches/@motiz88__react-native-midi@0.0.6.patch
-  expo-sqlite@57.0.4: patches/expo-sqlite@57.0.4.patch
+  expo-sqlite@58.0.18: patches/expo-sqlite@58.0.18.patch

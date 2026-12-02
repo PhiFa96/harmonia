@@ -15,6 +15,7 @@ import { RADIUS, SPACE, TOUCH } from '@harmonia/ui';
 import { AppText, Button, Card, Icon, MusicText, useUiTheme } from '@harmonia/ui/native';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { ViewInstance } from 'react-native';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useMusicLocale } from '@/i18n';
 import { ExerciseChoices } from './exercise-choices';
@@ -31,7 +32,7 @@ export function MatchAnswerInput({ item, answer, result, onSelect }: Props<Match
     locale = useMusicLocale(),
     { colors } = useUiTheme();
   const [selected, setSelected] = useState(0),
-    group = useRef<View>(null);
+    group = useRef<ViewInstance>(null);
   const values = matchAnswerValues(item, answer ?? '') ?? item.facts.map(() => null),
     ids = item.facts.map(knowledgeFactId);
   const statuses = result ? knowledgeStatuses(item, answer ?? '') : undefined;

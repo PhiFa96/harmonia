@@ -26,26 +26,26 @@ beforeEach(() => {
 });
 
 it('speichert vor Anzeige, setzt nach Neuladen fort und behält Einführungsposition', async () => {
-  const first = renderHook(() => useLevelFivePreview('preview-owner', false));
+  const first = await renderHook(() => useLevelFivePreview('preview-owner', false));
   await waitFor(() => {
     expect(first.result.current.busy).toBe(false);
   });
   await act(() => first.result.current.start(id));
   await act(() => first.result.current.change({ type: 'card', index: 1 }));
-  first.unmount();
-  const second = renderHook(() => useLevelFivePreview('preview-owner', false));
+  await first.unmount();
+  const second = await renderHook(() => useLevelFivePreview('preview-owner', false));
   await waitFor(() => {
     expect(second.result.current.state?.draft.introCard).toBe(1);
   });
   expect(second.result.current.opened).toBe(false);
-  act(() => {
+  await act(() => {
     second.result.current.resume();
   });
   await act(() => second.result.current.change({ type: 'start' }));
   expect(second.result.current.state?.session?.initial.index).toBe(0);
 });
 it('erhält den letzten bestätigten Stand bei Schreibfehler und lädt einen verlorenen ACK nach', async () => {
-  const hook = renderHook(() => useLevelFivePreview('preview-error', false));
+  const hook = await renderHook(() => useLevelFivePreview('preview-error', false));
   await waitFor(() => {
     expect(hook.result.current.busy).toBe(false);
   });
@@ -62,7 +62,7 @@ it('erhält den letzten bestätigten Stand bei Schreibfehler und lädt einen ver
   expect(hook.result.current.state?.draft.started).toBe(true);
 });
 it('hält Konflikte und beschädigte Quellen an und ermöglicht gezieltes Verwerfen', async () => {
-  const hook = renderHook(() => useLevelFivePreview('preview-conflict', false));
+  const hook = await renderHook(() => useLevelFivePreview('preview-conflict', false));
   await waitFor(() => {
     expect(hook.result.current.busy).toBe(false);
   });
@@ -80,7 +80,7 @@ it('bindet verzögertes Schreiben an den ursprünglichen Besitzer und verhindert
   const pending = new Promise<void>((resolve) => {
     release = resolve;
   });
-  const first = renderHook(() => useLevelFivePreview('preview-a', false));
+  const first = await renderHook(() => useLevelFivePreview('preview-a', false));
   await waitFor(() => {
     expect(first.result.current.busy).toBe(false);
   });
@@ -91,13 +91,13 @@ it('bindet verzögertes Schreiben an den ursprünglichen Besitzer und verhindert
     return compare(...args);
   });
   let saving: Promise<void>;
-  act(() => {
+  await act(() => {
     saving = first.result.current.start(id);
   });
   await act(() => first.result.current.start(id));
   expect(mockCompare).toHaveBeenCalledTimes(1);
-  first.unmount();
-  const second = renderHook(() => useLevelFivePreview('preview-b', false));
+  await first.unmount();
+  const second = await renderHook(() => useLevelFivePreview('preview-b', false));
   await waitFor(() => {
     expect(second.result.current.busy).toBe(false);
   });

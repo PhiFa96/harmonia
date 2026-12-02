@@ -22,7 +22,7 @@ beforeEach(() => {
 
 describe('Grundnavigation', () => {
   it('zeigt die drei Tabs in der Gerätesprache', async () => {
-    renderRouter('./src/app', { initialUrl: '/' });
+    await renderRouter('./src/app', { initialUrl: '/' });
     await act(async () => {
       await Promise.resolve();
     });
@@ -31,25 +31,25 @@ describe('Grundnavigation', () => {
     expect(screen.getByText('Profil')).toBeTruthy();
   });
 
-  it('wechselt zu Profil und schaltet die Sprache zur Laufzeit um', () => {
-    const router = renderRouter('./src/app', { initialUrl: '/profile' });
+  it('wechselt zu Profil und schaltet die Sprache zur Laufzeit um', async () => {
+    const router = await renderRouter('./src/app', { initialUrl: '/profile' });
     expect(router.getPathname()).toBe('/profile');
     // Sprache wählt man in einem Blatt von unten; die Zeile nennt den aktuellen Wert
-    fireEvent.press(screen.getByRole('button', { name: 'Sprache, Wie das Gerät' }));
-    fireEvent.press(screen.getByRole('radio', { name: 'English (US)' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Sprache, Wie das Gerät' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'English (US)' }));
     expect(screen.getAllByText('Profile').length).toBeGreaterThan(0);
     expect(screen.getByText('Learn')).toBeTruthy();
     expect(screen.getByText('Licenses')).toBeTruthy();
-    fireEvent.press(screen.getByRole('button', { name: 'Language, English (US)' }));
-    fireEvent.press(screen.getByRole('radio', { name: 'English (UK)' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Language, English (US)' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'English (UK)' }));
     expect(screen.getByText('Licences')).toBeTruthy();
-    fireEvent.press(screen.getByRole('button', { name: 'Language, English (UK)' }));
-    fireEvent.press(screen.getByRole('radio', { name: 'Same as device' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Language, English (UK)' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Same as device' }));
     expect(screen.getByText('Lizenzen')).toBeTruthy();
   });
 
   it('nennt die Lizenz des Notenfonts', async () => {
-    renderRouter('./src/app', { initialUrl: '/profile' });
+    await renderRouter('./src/app', { initialUrl: '/profile' });
     await act(async () => {
       await Promise.resolve();
     });
@@ -60,7 +60,7 @@ describe('Grundnavigation', () => {
 describe('Englisch: US- und UK-Begriffe', () => {
   it('Gerät in Australien: britische Begriffe in Text und Notenbild', async () => {
     setDevice('en', 'AU');
-    renderRouter('./src/app', { initialUrl: '/' });
+    await renderRouter('./src/app', { initialUrl: '/' });
     await act(async () => {
       await Promise.resolve();
     });
@@ -70,7 +70,7 @@ describe('Englisch: US- und UK-Begriffe', () => {
 
   it('Gerät in den USA: amerikanische Begriffe', async () => {
     setDevice('en', 'US');
-    renderRouter('./src/app', { initialUrl: '/' });
+    await renderRouter('./src/app', { initialUrl: '/' });
     await act(async () => {
       await Promise.resolve();
     });
@@ -81,7 +81,7 @@ describe('Englisch: US- und UK-Begriffe', () => {
 
 describe('Notenbild', () => {
   it('jede Note ist für Screenreader beschriftet (Deutsch)', async () => {
-    renderRouter('./src/app', { initialUrl: '/' });
+    await renderRouter('./src/app', { initialUrl: '/' });
     await act(async () => {
       await Promise.resolve();
     });
@@ -93,7 +93,7 @@ describe('Notenbild', () => {
 
   it('Beschriftung folgt der gewählten Sprache', async () => {
     useSettings.setState({ locale: 'en-US' });
-    renderRouter('./src/app', { initialUrl: '/' });
+    await renderRouter('./src/app', { initialUrl: '/' });
     await act(async () => {
       await Promise.resolve();
     });

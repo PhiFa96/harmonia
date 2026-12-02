@@ -14,6 +14,7 @@ import {
   useUiTheme,
 } from '@harmonia/ui/native';
 import { useEffect, useRef, useState } from 'react';
+import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import {
   AccessibilityInfo,
   BackHandler,
@@ -54,8 +55,8 @@ export default function OnboardingScreen() {
     state = useDeviceState(),
     settings = useSettings(),
     data = state.data;
-  const scroll = useRef<ScrollView>(null),
-    heading = useRef<View>(null),
+  const scroll = useRef<ScrollViewInstance>(null),
+    heading = useRef<ViewInstance>(null),
     [finishError, setFinishError] = useState(false);
   const step = data?.step === 'complete' ? 'account' : (data?.step ?? 'language');
   const title = t(`onboarding.${step}Title`);

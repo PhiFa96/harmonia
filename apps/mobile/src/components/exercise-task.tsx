@@ -38,6 +38,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useMusicLocale } from '@/i18n';
 import { useSettings } from '@/state/settings';
@@ -66,8 +67,8 @@ interface Props {
   readonly onReportOpen?: () => void;
   readonly item: ExerciseItem;
   readonly answer: string | null;
-  readonly question: RefObject<View | null>;
-  readonly scroll: RefObject<ScrollView | null>;
+  readonly question: RefObject<ViewInstance | null>;
+  readonly scroll: RefObject<ScrollViewInstance | null>;
   readonly progressText: string;
   readonly progressLabel: string;
   readonly progressValue?: number;
@@ -130,7 +131,7 @@ export function ExerciseTask({
     );
     router.push('/tutor-task');
   };
-  const feedbackRegion = useRef<View>(null);
+  const feedbackRegion = useRef<ViewInstance>(null);
   const [scoreWidth, setScoreWidth] = useState(0);
   const semitoneRange = useMemo(
     () =>

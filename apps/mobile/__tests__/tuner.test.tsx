@@ -51,10 +51,10 @@ beforeEach(async () => {
 
 it('asks for the microphone only after pressing Start and explains a denial', async () => {
   jest.mocked(startMicrophone).mockRejectedValue(new MicrophoneError('permission'));
-  renderRouter({ index: Fixture });
+  await renderRouter({ index: Fixture });
   expect(startMicrophone).not.toHaveBeenCalled();
   expect(screen.getByText(/weder gespeichert noch hochgeladen/)).toBeTruthy();
-  fireEvent.press(screen.getByRole('button', { name: 'Mikrofon starten' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Mikrofon starten' }));
   await waitFor(() => {
     expect(screen.getByRole('alert')).toHaveTextContent(/Mikrofonzugriff verweigert/);
   });
@@ -64,12 +64,12 @@ it('asks for the microphone only after pressing Start and explains a denial', as
 it('stops an active session on request', async () => {
   const stop = jest.fn(() => Promise.resolve());
   jest.mocked(startMicrophone).mockResolvedValue({ stop });
-  renderRouter({ index: Fixture });
-  fireEvent.press(screen.getByRole('button', { name: 'Mikrofon starten' }));
+  await renderRouter({ index: Fixture });
+  await fireEvent.press(screen.getByRole('button', { name: 'Mikrofon starten' }));
   await waitFor(() => {
     expect(screen.getByRole('button', { name: 'Mikrofon stoppen' })).toBeTruthy();
   });
-  fireEvent.press(screen.getByRole('button', { name: 'Mikrofon stoppen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Mikrofon stoppen' }));
   await waitFor(() => {
     expect(stop).toHaveBeenCalledTimes(1);
   });
@@ -85,18 +85,18 @@ it('waits for recorder shutdown before starting again', async () => {
       }),
   );
   jest.mocked(startMicrophone).mockResolvedValue({ stop });
-  renderRouter({ index: Fixture });
-  fireEvent.press(screen.getByRole('button', { name: 'Mikrofon starten' }));
+  await renderRouter({ index: Fixture });
+  await fireEvent.press(screen.getByRole('button', { name: 'Mikrofon starten' }));
   await waitFor(() => {
     expect(screen.getByRole('button', { name: 'Mikrofon stoppen' })).toBeTruthy();
   });
-  fireEvent.press(screen.getByRole('button', { name: 'Mikrofon stoppen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Mikrofon stoppen' }));
   await waitFor(() => {
     expect(stop).toHaveBeenCalledTimes(1);
   });
-  fireEvent.press(screen.getByRole('button', { name: 'Mikrofon starten' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Mikrofon starten' }));
   expect(startMicrophone).toHaveBeenCalledTimes(1);
-  act(() => {
+  await act(() => {
     releaseStop?.();
   });
   await waitFor(() => {

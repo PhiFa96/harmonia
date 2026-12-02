@@ -1,11 +1,11 @@
 import type { RefObject } from 'react';
 import { useEffect, useRef } from 'react';
-import type { View } from 'react-native';
+import type { ViewInstance } from 'react-native';
 import { Platform } from 'react-native';
 
 /** RN Web aktiviert role=radio nicht mit Leertaste. Eine fokussierte Gruppe folgt daher der Radio-Bedienung. */
 export function useWebChoiceInput(
-  group: RefObject<View | null>,
+  group: RefObject<ViewInstance | null>,
   options: {
     readonly choices: readonly string[];
     readonly enabled: boolean;

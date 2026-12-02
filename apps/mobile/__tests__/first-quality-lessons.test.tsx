@@ -74,8 +74,8 @@ function required<T>(value: T | undefined): T {
 async function intro(name: string) {
   const lesson = required(lessonPlan(catalogue, `intervals.l1.first-qualities.${name}`));
   for (let i = 1; i < lesson.introduction.length; i++)
-    fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
-  fireEvent.press(
+    await fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
+  await fireEvent.press(
     screen.getByRole('button', { name: `Mit ${String(lesson.exercises.length)} Aufgaben starten` }),
   );
   await settleAct(async () => {
@@ -83,18 +83,18 @@ async function intro(name: string) {
   });
   return createLessonSession(lesson, SEED);
 }
-function answer(item: ExerciseItem, wrong = false) {
+async function answer(item: ExerciseItem, wrong = false) {
   expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
   if (item.type === 'KEY_FIND') {
-    fireEvent.press(screen.getByTestId(`piano-key-${expectedAnswer(item).slice(4)}`));
+    await fireEvent.press(screen.getByTestId(`piano-key-${expectedAnswer(item).slice(4)}`));
   } else {
-    fireEvent.press(
+    await fireEvent.press(
       screen.getByTestId(
         `answer-${wrong ? required(item.choices.find((id) => id !== expectedAnswer(item))) : expectedAnswer(item)}`,
       ),
     );
   }
-  fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
 }
 describe('Erste Intervallqualitäten im Lektionsspieler', () => {
   it.each([
@@ -102,7 +102,9 @@ describe('Erste Intervallqualitäten im Lektionsspieler', () => {
     ['thirds', 10],
     ['perfect', 12],
   ] as const)('%s speichert %s echte visuelle Antworten in Version 10', async (name, newCount) => {
-    renderRouter('./src/app', { initialUrl: `/lesson?id=intervals.l1.first-qualities.${name}` });
+    await renderRouter('./src/app', {
+      initialUrl: `/lesson?id=intervals.l1.first-qualities.${name}`,
+    });
     const session = await intro(name);
     const count = session.initial.items.length;
     expect(lessonPlan(catalogue, session.lesson.id)?.newCount).toBe(newCount);
@@ -111,9 +113,9 @@ describe('Erste Intervallqualitäten im Lektionsspieler', () => {
       if (isIntervalReadingItem(item) && item.question === 'semitones')
         expect(screen.getByTestId('interval-semitone-keyboard')).toBeTruthy();
       else expect(screen.queryByTestId('interval-semitone-keyboard')).toBeNull();
-      answer(item);
+      await answer(item);
       expect(screen.getByText('Richtig!')).toBeTruthy();
-      fireEvent.press(screen.getByTestId('exercise-next'));
+      await fireEvent.press(screen.getByTestId('exercise-next'));
     }
     await waitFor(() => {
       expect(mockSave).toHaveBeenCalledTimes(1);
@@ -132,7 +134,9 @@ describe('Erste Intervallqualitäten im Lektionsspieler', () => {
     );
   });
   it('wiederholt eine falsche Terzqualität mit einer anderen fachlichen Antwort', async () => {
-    renderRouter('./src/app', { initialUrl: '/lesson?id=intervals.l1.first-qualities.thirds' });
+    await renderRouter('./src/app', {
+      initialUrl: '/lesson?id=intervals.l1.first-qualities.thirds',
+    });
     let session = await intro('thirds');
     const plan = required(lessonPlan(catalogue, session.lesson.id));
     const wrongIndex = required(
@@ -142,14 +146,14 @@ describe('Erste Intervallqualitäten im Lektionsspieler', () => {
       const wrong = index === wrongIndex;
       if (index === wrongIndex)
         expect(screen.getByText('Intervallqualität bestimmen')).toBeTruthy();
-      answer(item, wrong);
+      await answer(item, wrong);
       const chosen = wrong
         ? required(item.choices.find((id) => id !== expectedAnswer(item)))
         : expectedAnswer(item);
       session = nextLessonExercise(answerLesson(session, chosen));
-      fireEvent.press(screen.getByTestId('exercise-next'));
+      await fireEvent.press(screen.getByTestId('exercise-next'));
     }
-    fireEvent.press(screen.getByRole('button', { name: 'Wiederholung starten' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Wiederholung starten' }));
     const review = required(session.review?.items[0]);
     expect(itemVariantKey(review)).not.toBe(
       itemVariantKey(required(session.initial.items[wrongIndex])),
@@ -157,8 +161,8 @@ describe('Erste Intervallqualitäten im Lektionsspieler', () => {
     expect(expectedAnswer(review)).not.toBe(
       expectedAnswer(required(session.initial.items[wrongIndex])),
     );
-    answer(review);
-    fireEvent.press(screen.getByTestId('exercise-next'));
+    await answer(review);
+    await fireEvent.press(screen.getByTestId('exercise-next'));
     await waitFor(() => {
       expect(mockSave).toHaveBeenCalledTimes(1);
     });
@@ -169,9 +173,11 @@ describe('Erste Intervallqualitäten im Lektionsspieler', () => {
     });
   });
   it('spielt die zwei notierten Halben bei Viertel = 90 und stoppt sie beim Kartenwechsel', async () => {
-    renderRouter('./src/app', { initialUrl: '/lesson?id=intervals.l1.first-qualities.distance' });
+    await renderRouter('./src/app', {
+      initialUrl: '/lesson?id=intervals.l1.first-qualities.distance',
+    });
     await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Klangbeispiel' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Klangbeispiel' }));
       await Promise.resolve();
     });
     expect(mockPlay.mock.calls.map(([p]) => p.letter)).toEqual(['E', 'F']);
@@ -180,7 +186,7 @@ describe('Erste Intervallqualitäten im Lektionsspieler', () => {
     expect(
       mockPlay.mock.calls.every(([, options]) => Math.abs(options.duration - 4 / 3) < 1e-8),
     ).toBe(true);
-    fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Nächste Einführungskarte' }));
     expect(mockStops.every((stop) => stop.mock.calls.length === 1)).toBe(true);
   });
 });

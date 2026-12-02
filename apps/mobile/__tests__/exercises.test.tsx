@@ -65,9 +65,9 @@ afterEach(() => {
 });
 
 async function start() {
-  const router = renderRouter('./src/app', { initialUrl: '/practice' });
+  const router = await renderRouter('./src/app', { initialUrl: '/practice' });
   expect(screen.getByText('Musik lesen und hören')).toBeTruthy();
-  fireEvent.press(screen.getByText('Übungssatz starten'));
+  await fireEvent.press(screen.getByText('Übungssatz starten'));
   await settleAct(async () => {
     await Promise.resolve();
   });
@@ -78,28 +78,28 @@ function itemAt(session: ExerciseSession): ExerciseItem {
   if (!item) throw new Error('Aufgabe fehlt');
   return item;
 }
-function check(session: ExerciseSession, answer = expectedAnswer(itemAt(session))) {
-  fireEvent.press(screen.getByTestId(`answer-${answer}`));
-  fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
+async function check(session: ExerciseSession, answer = expectedAnswer(itemAt(session))) {
+  await fireEvent.press(screen.getByTestId(`answer-${answer}`));
+  await fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
   return answerSession(session, answer);
 }
-function next(session: ExerciseSession) {
+async function next(session: ExerciseSession) {
   const advanced = nextExercise(session);
-  fireEvent.press(
+  await fireEvent.press(
     screen.getByRole('button', {
       name: currentItem(advanced) ? 'Weiter' : 'Ergebnis ansehen',
     }),
   );
   return advanced;
 }
-function reachHearing() {
+async function reachHearing() {
   let state = createPracticeSession(SEED);
-  state = next(check(state));
-  state = next(check(state));
+  state = await next(await check(state));
+  state = await next(await check(state));
   expect(itemAt(state).type).toBe('INTERVAL_IDENTIFY_AURAL');
   return state;
 }
-function tapStaff(
+async function tapStaff(
   item: PitchInputItem,
   pitch: Pitch,
   score: Score = item.score,
@@ -111,8 +111,12 @@ function tapStaff(
   if (!slot) throw new Error('Eingabeplatz fehlt');
   const { x, y } = scene.toPixels((slot.x1 + slot.x2) / 2, staffY(pitch, item.clef));
   const input = screen.getByTestId('score-input');
-  fireEvent(input, 'responderGrant', { nativeEvent: { locationX: x, locationY: y, pageY: y } });
-  fireEvent(input, 'responderRelease', { nativeEvent: { locationX: x, locationY: y, pageY: y } });
+  await fireEvent(input, 'responderGrant', {
+    nativeEvent: { locationX: x, locationY: y, pageY: y },
+  });
+  await fireEvent(input, 'responderRelease', {
+    nativeEvent: { locationX: x, locationY: y, pageY: y },
+  });
 }
 
 describe('Aufgaben-Screen', () => {
@@ -120,15 +124,19 @@ describe('Aufgaben-Screen', () => {
     await start();
     const state = createPracticeSession(SEED);
     expect(screen.queryByText(i18n.t('tutor.aiSolution'))).toBeNull();
-    fireEvent.press(screen.getByRole('button', { name: i18n.t('exercise.hint', { level: 1 }) }));
+    await fireEvent.press(
+      screen.getByRole('button', { name: i18n.t('exercise.hint', { level: 1 }) }),
+    );
     expect(screen.getByText(i18n.t('tutor.aiHint', { level: 1 }))).toBeTruthy();
-    fireEvent.press(screen.getByRole('button', { name: i18n.t('exercise.hint', { level: 2 }) }));
-    fireEvent.press(screen.getByRole('button', { name: i18n.t('exercise.solution') }));
-    expect(screen.getByText(i18n.t('exercise.solution'))).toBeDisabled();
+    await fireEvent.press(
+      screen.getByRole('button', { name: i18n.t('exercise.hint', { level: 2 }) }),
+    );
+    await fireEvent.press(screen.getByRole('button', { name: i18n.t('exercise.solution') }));
+    expect(screen.getByRole('button', { name: i18n.t('exercise.solution') })).toBeDisabled();
     expect(screen.queryByText(i18n.t('tutor.aiSolution'))).toBeNull();
     const answer = expectedAnswer(itemAt(state));
-    check(state, answer);
-    fireEvent.press(screen.getByText(i18n.t('tutor.aiSolution')));
+    await check(state, answer);
+    await fireEvent.press(screen.getByText(i18n.t('tutor.aiSolution')));
     expect(useTutor.getState().scope).toMatchObject({
       mode: 'solution',
       context: { answer, checked: true, source: { kind: 'practice', index: 0 } },
@@ -141,7 +149,7 @@ describe('Aufgaben-Screen', () => {
     expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
     const wrong = item.choices.find((value) => value !== expectedAnswer(item));
     if (!wrong) throw new Error('Falsche Option fehlt');
-    check(state, wrong);
+    await check(state, wrong);
     expect(screen.getByText('Noch nicht ganz')).toBeTruthy();
     expect(
       screen.getByRole('radio', { name: `${choiceLabel(item, wrong, 'de')}, falsch` }),
@@ -152,7 +160,7 @@ describe('Aufgaben-Screen', () => {
       }),
     ).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Prüfen' })).toBeNull();
-    fireEvent.press(screen.getByText('Weiter'));
+    await fireEvent.press(screen.getByText('Weiter'));
     expect(screen.getByText('Aufgabe 2 von 9')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
   });
@@ -162,35 +170,35 @@ describe('Aufgaben-Screen', () => {
     const item = itemAt(createPracticeSession(SEED));
     expect(screen.getAllByRole('img')).toHaveLength(1);
     expect(screen.getByRole('img').props['aria-label']).toMatch(/untersten Linie/);
-    fireEvent.press(screen.getByText('Hinweis 1'));
+    await fireEvent.press(screen.getByText('Hinweis 1'));
     expect(screen.getByText('Dein Hinweis')).toBeTruthy();
-    fireEvent.press(screen.getByText('Hinweis 2'));
-    fireEvent.press(screen.getByText('Lösung erklären'));
+    await fireEvent.press(screen.getByText('Hinweis 2'));
+    await fireEvent.press(screen.getByText('Lösung erklären'));
     expect(screen.getByRole('button', { name: 'Lösung erklären' })).toBeDisabled();
     expect(
       screen.getByText(
         new RegExp(`Die Note heißt ${choiceLabel(item, expectedAnswer(item), 'de')}`),
       ),
     ).toBeTruthy();
-    check(createPracticeSession(SEED));
+    await check(createPracticeSession(SEED));
     expect(screen.getByText('Mit Hinweis beantwortet')).toBeTruthy();
   });
 
   it('Hörfrage zeigt vor der Bewertung kein Notenbild und braucht eine ausdrücklich gestartete Wiedergabe', async () => {
     await start();
-    const state = reachHearing();
+    const state = await reachHearing();
     expect(screen.queryByRole('img')).toBeNull();
     expect(mockPlay).not.toHaveBeenCalled();
-    fireEvent.press(screen.getByTestId(`answer-${expectedAnswer(itemAt(state))}`));
+    await fireEvent.press(screen.getByTestId(`answer-${expectedAnswer(itemAt(state))}`));
     expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
-    await act(() => {
-      fireEvent.press(screen.getByText('Töne anhören'));
+    await act(async () => {
+      await fireEvent.press(screen.getByText('Töne anhören'));
       return Promise.resolve();
     });
     const item = itemAt(state);
     if (item.type !== 'INTERVAL_IDENTIFY_AURAL') throw new Error('Hörfrage fehlt');
     expect(mockPlay).toHaveBeenLastCalledWith(item.from, item.to, 'melodic', { duration: 0.8 });
-    fireEvent.press(screen.getByText('Prüfen'));
+    await fireEvent.press(screen.getByText('Prüfen'));
     expect(mockStops[0]).toHaveBeenCalledTimes(1);
     expect(screen.getByText('Richtig!')).toBeTruthy();
     expect(screen.getByRole('img')).toBeTruthy();
@@ -198,21 +206,21 @@ describe('Aufgaben-Screen', () => {
 
   it('Gerade nicht hören beendet den Klang und überspringt alle weiteren Hörfragen des Satzes', async () => {
     await start();
-    let state = reachHearing();
-    await act(() => {
-      fireEvent.press(screen.getByText('Töne anhören'));
+    let state = await reachHearing();
+    await act(async () => {
+      await fireEvent.press(screen.getByText('Töne anhören'));
       return Promise.resolve();
     });
-    fireEvent.press(screen.getByText('Gerade nicht hören'));
+    await fireEvent.press(screen.getByText('Gerade nicht hören'));
     state = skipAuralExercises(state);
     expect(mockStops[0]).toHaveBeenCalledTimes(1);
     expect(screen.getByText('Aufgabe 4 von 9')).toBeTruthy();
     expect(screen.getByText(/Hörfragen werden in diesem Übungssatz übersprungen/)).toBeTruthy();
-    while (currentItem(state)) state = next(check(state));
+    while (currentItem(state)) state = await next(await check(state));
     expect(screen.getByText('6 von 6 Antworten richtig.')).toBeTruthy();
     expect(screen.getByText('3 Hörfragen übersprungen; sie zählen nicht als Fehler.')).toBeTruthy();
     await settleAct(async () => {
-      fireEvent.press(screen.getByText('Neuen Übungssatz starten'));
+      await fireEvent.press(screen.getByText('Neuen Übungssatz starten'));
       await Promise.resolve();
     });
     expect(screen.getByText('Aufgabe 1 von 9')).toBeTruthy();
@@ -222,14 +230,14 @@ describe('Aufgaben-Screen', () => {
   it('ein kompletter gemischter Satz zeigt ein Ergebnis und trennt Hilfen von selbständig richtigen Antworten', async () => {
     await start();
     let state = createPracticeSession(SEED);
-    fireEvent.press(screen.getByText('Hinweis 1'));
+    await fireEvent.press(screen.getByText('Hinweis 1'));
     while (currentItem(state)) {
       if (itemAt(state).type === 'INTERVAL_IDENTIFY_AURAL')
-        await act(() => {
-          fireEvent.press(screen.getByText('Töne anhören'));
+        await act(async () => {
+          await fireEvent.press(screen.getByText('Töne anhören'));
           return Promise.resolve();
         });
-      state = next(check(state));
+      state = await next(await check(state));
     }
     expect(screen.getByText('Übungssatz beendet')).toBeTruthy();
     expect(screen.getByText('9 von 9 Antworten richtig.')).toBeTruthy();
@@ -246,9 +254,9 @@ describe('Aufgaben-Screen', () => {
         }),
     );
     await start();
-    reachHearing();
-    fireEvent.press(screen.getByText('Töne anhören'));
-    fireEvent.press(screen.getByText('Gerade nicht hören'));
+    await reachHearing();
+    await fireEvent.press(screen.getByText('Töne anhören'));
+    await fireEvent.press(screen.getByText('Gerade nicht hören'));
     await act(() => {
       resume?.();
       return Promise.resolve();
@@ -260,13 +268,13 @@ describe('Aufgaben-Screen', () => {
   it('Audio-Fehler bleibt bedienbar und zeigt den Weg zum Überspringen', async () => {
     mockResume.mockRejectedValue(new Error('no audio'));
     await start();
-    reachHearing();
-    await act(() => {
-      fireEvent.press(screen.getByText('Töne anhören'));
+    await reachHearing();
+    await act(async () => {
+      await fireEvent.press(screen.getByText('Töne anhören'));
       return Promise.resolve();
     });
     expect(screen.getByText(/Der Klang konnte nicht gestartet werden/)).toBeTruthy();
-    fireEvent.press(screen.getByText('Gerade nicht hören'));
+    await fireEvent.press(screen.getByText('Gerade nicht hören'));
     expect(screen.getByText('Aufgabe 4 von 9')).toBeTruthy();
   });
 
@@ -280,23 +288,23 @@ describe('Aufgaben-Screen', () => {
       });
     try {
       await start();
-      reachHearing();
-      await act(() => {
-        fireEvent.press(screen.getByText('Töne anhören'));
+      await reachHearing();
+      await act(async () => {
+        await fireEvent.press(screen.getByText('Töne anhören'));
         return Promise.resolve();
       });
-      act(() => {
+      await act(() => {
         onState?.('background');
       });
       expect(mockStops[0]).toHaveBeenCalledTimes(1);
-      act(() => {
+      await act(() => {
         onState?.('active');
       });
-      await act(() => {
-        fireEvent.press(screen.getByText('Noch einmal hören'));
+      await act(async () => {
+        await fireEvent.press(screen.getByText('Noch einmal hören'));
         return Promise.resolve();
       });
-      fireEvent.press(screen.getByText('Profil'));
+      await fireEvent.press(screen.getByText('Profil'));
       expect(mockStops[1]).toHaveBeenCalledTimes(1);
     } finally {
       subscription.mockRestore();
@@ -312,9 +320,9 @@ describe('Aufgaben-Screen', () => {
         }),
     );
     await start();
-    reachHearing();
-    fireEvent.press(screen.getByText('Töne anhören'));
-    fireEvent.press(screen.getByText('Profil'));
+    await reachHearing();
+    await fireEvent.press(screen.getByText('Töne anhören'));
+    await fireEvent.press(screen.getByText('Profil'));
     await act(() => {
       resume?.();
       return Promise.resolve();
@@ -322,19 +330,19 @@ describe('Aufgaben-Screen', () => {
     expect(mockPlay).not.toHaveBeenCalled();
   });
 
-  it('Klaviatur-Demo bleibt über die Einführung erreichbar', () => {
-    const router = renderRouter('./src/app', { initialUrl: '/practice' });
-    fireEvent.press(screen.getByText('Noten und Klaviatur ausprobieren'));
+  it('Klaviatur-Demo bleibt über die Einführung erreichbar', async () => {
+    const router = await renderRouter('./src/app', { initialUrl: '/practice' });
+    await fireEvent.press(screen.getByText('Noten und Klaviatur ausprobieren'));
     expect(router.getPathname()).toBe('/note-input');
-    fireEvent.press(screen.getByText('Klaviatur'));
+    await fireEvent.press(screen.getByText('Klaviatur'));
     expect(screen.getByTestId('piano-canvas')).toBeTruthy();
   });
 
   it('Englisch bleibt beim Start und während der Aufgabe vollständig übersetzt', async () => {
     useSettings.setState({ locale: 'en-GB' });
-    renderRouter('./src/app', { initialUrl: '/practice' });
+    await renderRouter('./src/app', { initialUrl: '/practice' });
     await settleAct(async () => {
-      fireEvent.press(screen.getByText('Start practice set'));
+      await fireEvent.press(screen.getByText('Start practice set'));
       await Promise.resolve();
     });
     expect(screen.getByText('Question 1 of 9')).toBeTruthy();
@@ -347,9 +355,11 @@ describe('Aufgaben-Screen', () => {
   });
 
   it('neun Eingabeaufgaben lassen sich setzen, prüfen und abschließen; nächste Aufgabe beginnt leer', async () => {
-    renderRouter('./src/app', { initialUrl: '/practice' });
+    await renderRouter('./src/app', { initialUrl: '/practice' });
     await settleAct(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Noten und Intervalle selbst eingeben' }));
+      await fireEvent.press(
+        screen.getByRole('button', { name: 'Noten und Intervalle selbst eingeben' }),
+      );
       await Promise.resolve();
     });
     let state = createPitchInputSession(SEED);
@@ -359,13 +369,13 @@ describe('Aufgaben-Screen', () => {
       expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
       expect(screen.queryByText('So sieht die Lösung aus')).toBeNull();
       if (item.type === 'KEY_FIND')
-        fireEvent.press(screen.getByTestId(`piano-key-${String(keyboardMidi(item.pitch))}`));
+        await fireEvent.press(screen.getByTestId(`piano-key-${String(keyboardMidi(item.pitch))}`));
       else {
         if (item.type === 'INTERVAL_BUILD') {
-          tapStaff(item, item.from, item.score, 0);
+          await tapStaff(item, item.from, item.score, 0);
           expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
         }
-        tapStaff(item, inputTarget(item));
+        await tapStaff(item, inputTarget(item));
         const names: Readonly<Record<number, string>> = {
           '-2': 'Doppel-b',
           '-1': 'b',
@@ -375,9 +385,9 @@ describe('Aufgaben-Screen', () => {
         };
         const name = names[inputTarget(item).alter];
         if (!name) throw new Error('Vorzeichenname fehlt');
-        fireEvent.press(screen.getByRole('radio', { name }));
+        await fireEvent.press(screen.getByRole('radio', { name }));
       }
-      fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
       expect(screen.getByText('Richtig!')).toBeTruthy();
       if (item.type === 'KEY_FIND')
         expect(screen.getByTestId(`piano-key-${String(keyboardMidi(item.pitch))}`)).toBeDisabled();
@@ -387,12 +397,12 @@ describe('Aufgaben-Screen', () => {
         expect(screen.getByRole('radio', { name: 'Kreuz' })).toBeDisabled();
         expect(screen.getByText('So sieht die Lösung aus')).toBeTruthy();
       }
-      state = next(answerSession(state, expectedAnswer(item)));
+      state = await next(answerSession(state, expectedAnswer(item)));
     }
     expect(screen.getByText('9 von 9 Antworten richtig.')).toBeTruthy();
     expect(screen.getByText('9 Antworten ohne Hinweis richtig.')).toBeTruthy();
     await settleAct(async () => {
-      fireEvent.press(screen.getByText('Neuen Übungssatz starten'));
+      await fireEvent.press(screen.getByText('Neuen Übungssatz starten'));
       await Promise.resolve();
     });
     expect(screen.getByText('Noten setzen')).toBeTruthy();
@@ -400,9 +410,11 @@ describe('Aufgaben-Screen', () => {
   });
 
   it('freie Eingabe löscht die Antwort, erklärt erst mit Hinweis 3 die Lösung und sperrt die erste Wertung', async () => {
-    renderRouter('./src/app', { initialUrl: '/practice' });
+    await renderRouter('./src/app', { initialUrl: '/practice' });
     await settleAct(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Noten und Intervalle selbst eingeben' }));
+      await fireEvent.press(
+        screen.getByRole('button', { name: 'Noten und Intervalle selbst eingeben' }),
+      );
       await Promise.resolve();
     });
     const item = itemAt(createPitchInputSession(SEED));
@@ -412,49 +424,53 @@ describe('Aufgaben-Screen', () => {
       alter: 0,
       octave: 4,
     };
-    tapStaff(item, wrong);
-    fireEvent.press(screen.getByText('Löschen'));
+    await tapStaff(item, wrong);
+    await fireEvent.press(screen.getByText('Löschen'));
     expect(screen.getByText('Noch keine Note gesetzt.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
-    fireEvent.press(screen.getByText('Hinweis 1'));
-    fireEvent.press(screen.getByText('Hinweis 2'));
+    await fireEvent.press(screen.getByText('Hinweis 1'));
+    await fireEvent.press(screen.getByText('Hinweis 2'));
     expect(screen.queryByText('So sieht die Lösung aus')).toBeNull();
-    fireEvent.press(screen.getByText('Lösung erklären'));
+    await fireEvent.press(screen.getByText('Lösung erklären'));
     expect(screen.getByText('So sieht die Lösung aus')).toBeTruthy();
-    tapStaff(item, wrong);
-    fireEvent.press(screen.getByText('Prüfen'));
+    await tapStaff(item, wrong);
+    await fireEvent.press(screen.getByText('Prüfen'));
     expect(screen.getByText('Noch nicht ganz')).toBeTruthy();
     expect(screen.getByText('Mit Hinweis beantwortet')).toBeTruthy();
     expect(screen.queryByTestId('score-input')).toBeNull();
-    fireEvent.press(screen.getByText('Weiter'));
+    await fireEvent.press(screen.getByText('Weiter'));
     expect(screen.getByText('Tasten finden')).toBeTruthy();
     expect(screen.queryByText('So sieht die Lösung aus')).toBeNull();
   });
 
   it('Screenreader kann eine freie Antwort aus der Pause aufbauen und Vorzeichen ändern', async () => {
-    renderRouter('./src/app', { initialUrl: '/practice' });
+    await renderRouter('./src/app', { initialUrl: '/practice' });
     await settleAct(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Noten und Intervalle selbst eingeben' }));
+      await fireEvent.press(
+        screen.getByRole('button', { name: 'Noten und Intervalle selbst eingeben' }),
+      );
       await Promise.resolve();
     });
     const rest = screen.getByLabelText('Ganze Pause');
     expect(rest.props['accessibilityRole']).toBe('adjustable');
-    fireEvent(rest, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+    await fireEvent(rest, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
     expect(screen.getByRole('button', { name: 'Prüfen' })).not.toBeDisabled();
-    fireEvent.press(screen.getByRole('radio', { name: 'b' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'b' }));
     expect(screen.getByRole('radio', { name: 'b' })).toBeChecked();
   });
 
   it('UK-Eingabeaufgaben und ihre Hinweise verwenden vollständig übersetzte Texte', async () => {
     useSettings.setState({ locale: 'en-GB' });
-    renderRouter('./src/app', { initialUrl: '/practice' });
+    await renderRouter('./src/app', { initialUrl: '/practice' });
     await settleAct(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Enter notes and build intervals' }));
+      await fireEvent.press(
+        screen.getByRole('button', { name: 'Enter notes and build intervals' }),
+      );
       await Promise.resolve();
     });
     expect(screen.getByText('Place notes')).toBeTruthy();
     expect(screen.getByText(/Write .* on the empty staff/)).toBeTruthy();
-    fireEvent.press(screen.getByText('Hint 1'));
+    await fireEvent.press(screen.getByText('Hint 1'));
     expect(screen.getByText('Your hint')).toBeTruthy();
     expect(screen.queryByText('Noten setzen')).toBeNull();
   });

@@ -5,6 +5,7 @@ import { useHaptics, useUiTheme } from '@harmonia/ui/native';
 import { useTranslation } from 'react-i18next';
 import { useRef } from 'react';
 import { useWebChoiceInput } from './use-web-choice-input';
+import type { ViewInstance } from 'react-native';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Text as SvgText } from 'react-native-svg';
 
@@ -50,7 +51,7 @@ export function AccidentalBar({ value, onChange, disabled: locked = false }: Acc
   const { colors } = useUiTheme();
   const haptics = useHaptics();
   const disabled = value === undefined || locked;
-  const group = useRef<View>(null);
+  const group = useRef<ViewInstance>(null);
   const choose = (alter: number) => {
     haptics.tap();
     onChange(alter);
