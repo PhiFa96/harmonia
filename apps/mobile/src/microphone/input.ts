@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { AudioManager, AudioRecorder } from 'react-native-audio-api';
 import { PitchFramer } from '@harmonia/audio/pitch-detection';
 import { MicrophoneError } from './types';
@@ -16,10 +17,9 @@ export async function startMicrophone(
   let closing: Promise<void> | undefined;
   const isStopped = (): boolean => stopped;
   const restorePlayback = () => {
-    AudioManager.setAudioSessionOptions({
-      iosCategory: 'playback',
-      iosMode: 'default',
-      iosOptions: ['mixWithOthers'],
+    if (Platform.OS !== 'ios') return;
+    AudioManager.setSystemOptions({
+      ios: { category: 'playback', mode: 'default', options: ['mixWithOthers'] },
     });
   };
   const stop = () => {
@@ -37,11 +37,15 @@ export async function startMicrophone(
     return closing;
   };
   try {
-    AudioManager.setAudioSessionOptions({
-      iosCategory: 'playAndRecord',
-      iosMode: 'measurement',
-      iosOptions: options.headphones ? ['mixWithOthers'] : ['defaultToSpeaker', 'mixWithOthers'],
-    });
+    if (Platform.OS === 'ios') {
+      AudioManager.setSystemOptions({
+        ios: {
+          category: 'playAndRecord',
+          mode: 'measurement',
+          options: options.headphones ? ['mixWithOthers'] : ['defaultToSpeaker', 'mixWithOthers'],
+        },
+      });
+    }
     recorder = new AudioRecorder();
     const framer = new PitchFramer();
     recorder.onError(() => {
@@ -56,7 +60,7 @@ export async function startMicrophone(
         framer.push(
           event.buffer.getChannelData(0),
           event.buffer.sampleRate,
-          // Pinned SDK 0.13.6 emits the first sample's counter, while PitchFramer takes an end.
+          // SDK 1.0.2 emits the first sample's counter. PitchFramer takes the block end (ADR 0081).
           (event.when + event.buffer.length / event.buffer.sampleRate) * 1000,
           (samples, rate, atMs) => {
             onFrame(samples, rate, atMs, 'buffered');

@@ -28,13 +28,11 @@ describe('Audio-Test', () => {
   });
 
   it('iOS: Audio-Session für ausdrücklich gestartete Wiedergabe (F12)', async () => {
-    const setOptions = jest.spyOn(AudioManager, 'setAudioSessionOptions');
+    const setOptions = jest.spyOn(AudioManager, 'setSystemOptions');
     renderRouter('./src/app', { initialUrl: '/audio-test' });
     fireEvent(screen.getByText('Ton a¹'), 'pressIn');
     expect(setOptions).toHaveBeenCalledWith({
-      iosCategory: 'playback',
-      iosMode: 'default',
-      iosOptions: ['mixWithOthers'],
+      ios: { category: 'playback', mode: 'default', options: ['mixWithOthers'] },
     });
     await screen.findByText('Klavier bereit.');
   });

@@ -1,3 +1,4 @@
+import type { AudioManager } from 'react-native-audio-api';
 import { AudioRecorder } from 'react-native-audio-api';
 import { startMicrophone } from '@/microphone/input';
 import type { OnPcmFrame } from '@/microphone/types';
@@ -24,11 +25,12 @@ const mockRecorder = {
   clearOnAudioReady: jest.fn(),
   clearOnError: jest.fn(),
 };
-const mockOptions = jest.fn();
+type SessionOptions = Parameters<typeof AudioManager.setSystemOptions>[0];
+const mockOptions = jest.fn<undefined, [SessionOptions]>();
 jest.mock('react-native-audio-api', () => ({
   AudioManager: {
     requestRecordingPermissions: () => Promise.resolve('Granted'),
-    setAudioSessionOptions: (options: unknown) => {
+    setSystemOptions: (options: SessionOptions) => {
       mockOptions(options);
     },
   },
@@ -43,6 +45,9 @@ it('an SDK interruption releases recording and restores playback before late cal
   const frame = jest.fn<ReturnType<OnPcmFrame>, Parameters<OnPcmFrame>>(),
     error = jest.fn(),
     session = await startMicrophone(frame, error, { headphones: true });
+  expect(mockOptions).toHaveBeenLastCalledWith({
+    ios: { category: 'playAndRecord', mode: 'measurement', options: ['mixWithOthers'] },
+  });
   const packet: Packet = {
     buffer: {
       numberOfChannels: 1,
@@ -64,9 +69,7 @@ it('an SDK interruption releases recording and restores playback before late cal
   expect(mockRecorder.stop).toHaveBeenCalledTimes(1);
   expect(mockRecorder.clearOnAudioReady).toHaveBeenCalledTimes(1);
   expect(mockOptions).toHaveBeenLastCalledWith({
-    iosCategory: 'playback',
-    iosMode: 'default',
-    iosOptions: ['mixWithOthers'],
+    ios: { category: 'playback', mode: 'default', options: ['mixWithOthers'] },
   });
 });
 it('an error while start is pending cannot return an apparently live session', async () => {
@@ -92,16 +95,16 @@ it('every stop waits for the same native shutdown before restoring playback', as
     second = session.stop();
   expect(first).toBe(second);
   expect(mockOptions).toHaveBeenLastCalledWith({
-    iosCategory: 'playAndRecord',
-    iosMode: 'measurement',
-    iosOptions: ['defaultToSpeaker', 'mixWithOthers'],
+    ios: {
+      category: 'playAndRecord',
+      mode: 'measurement',
+      options: ['defaultToSpeaker', 'mixWithOthers'],
+    },
   });
   release?.();
   await Promise.all([first, second]);
   expect(mockOptions).toHaveBeenLastCalledWith({
-    iosCategory: 'playback',
-    iosMode: 'default',
-    iosOptions: ['mixWithOthers'],
+    ios: { category: 'playback', mode: 'default', options: ['mixWithOthers'] },
   });
 });
 
@@ -136,7 +139,8 @@ it('restores playback and rejects when the recorder constructor throws', async (
     throw failure;
   });
   await expect(startMicrophone(jest.fn(), jest.fn())).rejects.toBe(failure);
-  expect(
-    mockOptions.mock.calls.map(([options]: [{ iosCategory: string }]) => options.iosCategory),
-  ).toEqual(['playAndRecord', 'playback']);
+  expect(mockOptions.mock.calls.map(([options]) => options.ios?.category)).toEqual([
+    'playAndRecord',
+    'playback',
+  ]);
 });
