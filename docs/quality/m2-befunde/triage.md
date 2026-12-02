@@ -2086,6 +2086,23 @@ Die Erstfehler in Chromium 151.0.7922.173 waren `choir-clock` en-GB mit `Sing no
 
 Die Android- und iOS-Ordner gehören zum CNG-Ausgabeformat und bleiben außerhalb des Branches.
 
+## W1 – Wissenssuche nach Bedeutung (02.12.2026)
+
+P3-29.01 bleibt offen. Arbeitsbranch `codex/w1-knowledge-semantic-study`, Basis `main@8d46a5bd72d2f4e3a60a450861f64e711f319c41` nach #180. #181 war bei Start offen und ging während W1 als `3a4337a` in `main` ein. 120 neu formulierte Positivfragen (81 für Stufe 1–2) und 60 Negativfragen (36 nahe Fehlgänger) bilden den Abstimmungssatz. DE/en-US/en-GB führen je 40 Positiv- und 20 Negativfragen. Der Vorschauindex hat 63 Artikel und 1.119 Abschnitte bei Katalog 33. Der öffentliche Index ist leer.
+
+| Variante | Zielartikel | Leere Negativpakete | p95 lokal |
+| --- | ---: | ---: | ---: |
+| Wortsuche | 49/120 | 0/60 | 59,37 ms |
+| V1 mit kuratierten Aliasen aus Fähigkeiten und Glossar | 52/120 | 0/60 | 117,53 ms |
+| V3 Rangfusion mit V1, Schwelle 0,66 | 8/120 | 60/60 | 168,77 ms |
+| V4 simulierte Werkzeugwahl | 1/120 | 16/60 | 0,27 ms reine Fixture-Mechanik |
+
+Der lokale Abstimmungslauf dauerte 60,89 s. Kein V3-Rasterpunkt erfüllte die Abnahmekriterien. Der schwächste vorhandene Zielkandidat unterschreitet 0,66 um 0,45167. Für 27 Positivfragen fehlt der Zielartikel bereits in der Kandidatenunion. Der E5- und der Edge-GTE-Download waren mit HTTP 403 gesperrt. `pgvector` 0.8.2 im separaten PostgreSQL 17.12 sortierte drei synthetische Cosinusvektoren korrekt und räumte Probe und Extension per Rollback auf. DE-, US-, UK-Trefferquoten und Ressourcenmessungen für V2 fehlen. V5 bleibt Gegenstand von M3.
+
+Der Regelabdruck bindet Snapshot, Aliasquellen und Messcode. Der Aufruf `--holdout <Datei>` fordert die zuvor eingefrorene Regel, reserviert den einmaligen Durchlauf vor der ersten Frage und prüft 95 % Positivtreffer / 90 % leere Negativpakete insgesamt sowie 90 % / 85 % pro Sprache. Drei Negativproben verwarfen einen Abstimmungsdoppelgänger, eine fehlende und eine veränderte Regel vor der Auswertung. Claudes unabhängiger Prüfsatz steht aus. [Entscheidungsvorlage und vollständige Falltabellen](../../plan/wissenssuche-semantik.md) · [ADR-Entwurf 0086](../../decisions/0086-wissenssuche-nach-bedeutung.md) · [PR-Beschreibung](../w1/pr-beschreibung.md)
+
+`pnpm lint` mit 8.192 MiB, `pnpm typecheck`, `pnpm format:check`, `pnpm check:content` und `pnpm check:i18n` bestanden. `pnpm test:tools` meldete 346/346 und 39/39 bestandene Tests. Der Inhaltscheck meldete 195 interne und 0 freigegebene Lektionen.
+
 ## T7d – Expo SDK 58 (02.12.2026)
 
 Branch `codex/t7d-expo-sdk-58` auf `origin/main@3f8aa50f737a9376f499e3ef736dff129b5d36d4` (T7c, #179). Expo 58.1.0 ersetzt SDK 57.0.34. React Native ist auf 0.88.1, Metro Runtime auf 58.0.17. npm führte am 02.12.2026 das am 26.11.2026 veröffentlichte Expo 58.1.0 als `latest` und 57.0.34 als `sdk-57`. Der Katalog steht auf Version 33. Alle 195 Lektionen tragen `entwurf`, der Produktionskatalog enthält 0 Lektionen. P4.01 ist zurückgestellt. [npm-Tags](https://registry.npmjs.org/-/package/expo/dist-tags) · [SDK-58-Paket mit bundledNativeModules.json](https://registry.npmjs.org/expo/-/expo-58.1.0.tgz) · [Dependabot #153](https://github.com/PhiFa96/harmonia/pull/153) · [PR-Beschreibung](../t7d/pr-beschreibung.md).
