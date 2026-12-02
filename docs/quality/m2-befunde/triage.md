@@ -1801,7 +1801,7 @@ noch die Ursache des roten Standard-Image-Jobs von #154.
 
 Node 22.23.3, pnpm 10.34.6, CLI 3.5.0. Frozen-Lockfile-Installation
 für alle 10 Workspace-Projekte sowie vollständiger Lint mit 8.192 MiB und
-Typprüfung bestanden. `pnpm test:tools` bestand mit **345/345** und
+Typprüfung sowie `pnpm format:check` bestanden. `pnpm test:tools` bestand mit **345/345** und
 **39/39**, darunter **8/8** Diagnoseproben. `pnpm exec supabase config validate`
 meldet 0 Fehler und 0 Warnungen. Vor der Umstellung zeigte die Validierung
 genau eine Deprecation für `auth.email.enable_signup`. Beim anschließenden
@@ -1816,16 +1816,16 @@ Postgres-Image vom Hauptstack zu trennen.
 | --- | --- |
 | Checkout, pnpm- und Node-Setup, `pnpm install --frozen-lockfile` | Installiert aus exakt gepinntem Lockfile auf Branch-Basis `94b4531`. |
 | `pnpm db:start` mit privater Diagnose | Standard-Images in der Cloud blockiert, CI-Nachweis ausstehend. Lokaler Slim-Start mit zwei explizit direkten Loopback-Probes einschließlich E-Mail-Vorlagenprüfung bestanden. |
-| `pnpm db:reset` | Bestanden, 51 Projektmigrationen aus leerer Datenbank, Daten-Seed aus. |
+| `pnpm db:reset` | Bestanden, 51 Projektmigrationen aus leerer Datenbank, Daten-Seed aus. Der laufende Server meldete PostgreSQL 17.12. |
 | `pnpm db:lint` | Bestanden, 0 Ergebnisse in 3 Schemas (`extensions`, `private`, `public`). |
 | `pnpm db:test` | Bestanden, 629 pgTAP-Tests in 24 Dateien. |
-| `pnpm school:test:db --supabase` und `pnpm school:test` | Schul-pgTAP im Supabase-Stack bestanden, 156 Tests. Der separate Schul-HTTP-Lauf folgt nach dem Stack. |
+| `pnpm school:test:db --supabase` und `pnpm school:test` | Bestanden, 156 Schul-pgTAP-Tests im Supabase-Stack und 90/90 separate Schul-Tests nach `db:stop`. |
 | `pnpm db:test:api` | Bestanden, Auth/REST mit zwei Konten, RLS und Löschkaskade. |
 | `pnpm db:test:profile` | Bestanden, Profilinitialisierung, parallele Änderungen, Kontentrennung und Löschung. |
 | `pnpm db:test:email` | Bestanden, lokaler E-Mail-Code in zwei Kontoszenarien. |
 | `pnpm knowledge:sync` und `pnpm knowledge:sync --preview` | Bestanden, 0 öffentliche und 1.119 interne Abschnitte aus 63 Artikeln, Version 33. |
 | `node tools/serve-local-learning.mjs --published --tutor-test --billing-test`, dann `node tools/test-{learning-sync,access,content-reports,tutor,knowledge}.mjs --published` | Alle fünf Prüfungen bestanden. Unter anderem 46 Zugriffs-, 295 Tutor- und 214 Wissensbasis-Prüfungen. |
-| `pnpm db:serve:learning --tutor-test --billing-test` | Vorschau-Serve über denselben Node-Einstieg gestartet. |
+| `pnpm db:serve:learning --tutor-test --billing-test` | Vorschau-Serve über denselben Node-Einstieg gestartet. Die laufende Edge Runtime verwendete `per_worker`. |
 | `pnpm db:test:learning` | Bestanden, 226 Offline-Versuche und zwei Geräte. |
 | `pnpm db:test:rush` und `pnpm db:test:duels` | Bestanden, 110 Rush-Prüfungen. Gleichzeitige Duell-Antwort wurde genau einmal erfasst. |
 | `pnpm db:test:ratings` | 76/76 bestanden. |
@@ -1839,7 +1839,7 @@ Postgres-Image vom Hauptstack zu trennen.
 | `pnpm db:test:access` | 48/48 bestanden. |
 | `pnpm db:test:privacy` | 133/133 bestanden. |
 | `pnpm db:test:analytics` | 76/76 bestanden. |
-| Edge-Diagnose bei Fehler, danach `pnpm db:stop` | Geschützte Startdiagnosen an den lokalen Fehlstarts geprüft. |
+| Edge-Diagnose bei Fehler, danach `pnpm db:stop` | Geschützte Startdiagnosen an den lokalen Fehlstarts geprüft. `db:stop` bestand, 0 laufende Container. |
 
 Der Workflow reagiert auf Pull Requests und Pushes nach `main`. Claude Code
 übernimmt PR und CI. Auf dem PR ist der gesamte Job mit Standard-Images
@@ -1847,6 +1847,23 @@ als CI-Nachweis ausstehend. Bei einem neuen Startfehler die geschützten
 Meldungen für Fehlerklasse, bestätigten Migrationsnamen und SQLSTATE-Klasse
 auswerten. [Vorbereitete PR-Beschreibung](../t7b/pr-beschreibung.md).
 
-Der separate Vorschau-Lauf mit `node tools/test-tutor-waves.mjs` läuft noch.
-Das unveränderte Skript führt je Aufruf 20 Wellen mit jeweils 60 Anfragen
-aus. Die zehn vollständigen Aufrufe werden nacheinander protokolliert.
+### Tutor-Paralleltest in der Vorschau
+
+Zehn sequenzielle Aufrufe von `node tools/test-tutor-waves.mjs`, insgesamt
+200 Wellen mit je 60 Anfragen. Die Integrationsproben setzen und
+restaurieren eine gemeinsame lokale Test-Policy. Die Tabelle protokolliert ausschließlich beobachtete
+HTTP-Status und den Exitcode des unveränderten Skripts.
+
+| Aufruf | Wellen | HTTP 200 | HTTP 429 | HTTP 500 | HTTP 503 | Exit |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 20 | 564 | 540 | 96 | 0 | 1 |
+| 2 | 20 | 600 | 600 | 0 | 0 | 0 |
+| 3 | 20 | 600 | 600 | 0 | 0 | 0 |
+| 4 | 20 | 600 | 600 | 0 | 0 | 0 |
+| 5 | 20 | 575 | 570 | 44 | 11 | 1 |
+| 6 | 20 | 596 | 599 | 1 | 4 | 1 |
+| 7 | 20 | 600 | 600 | 0 | 0 | 0 |
+| 8 | 20 | 600 | 600 | 0 | 0 | 0 |
+| 9 | 20 | 600 | 574 | 26 | 0 | 1 |
+| 10 | 20 | 600 | 575 | 25 | 0 | 1 |
+| **Gesamt** | **200** | **5935** | **5858** | **192** | **15** | 5/10 mit Exit 0 |

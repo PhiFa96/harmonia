@@ -13,7 +13,9 @@ T7b, M2, Ziel A (M1-R6). Ersetzt #154. Basis `origin/main@94b4531` nach T7a (#17
 
 - [x] `pnpm lint`
 - [x] `pnpm typecheck`
-- [x] `pnpm test:tools` (345 und 39 Tests), Frozen-Lockfile-Installation und Konfigurationsprüfung.
+- [x] `pnpm test:tools` (345 und 39 Tests), Frozen-Lockfile-Installation, Format- und Konfigurationsprüfung.
+- [x] Lokaler Slim-Stack mit ausschließlich temporärer Loopback-Probeanpassung. 51/51 Migrationen, 629 pgTAP-Tests, 156 Schul-pgTAP- und 90 separate Schul-Tests sowie alle lokalen DB-API-Checks des Jobs.
+- [x] Zehn Vorschau-Aufrufe mit insgesamt 200 Tutor-Wellen. Statusverteilung und fünf Exitcodes ungleich 0 sind in der Prüftabelle festgehalten.
 - [ ] Geräte/Plattformen (kein App-Code betroffen)
 
 [Prüftabelle und offener DB-Nachweis](https://github.com/PhiFa96/harmonia/blob/codex/t7b-supabase-cli-3/docs/quality/m2-befunde/triage.md#t7b--supabase-cli-3-02122026).
