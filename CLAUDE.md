@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+**M2/T7c (02.12.2026)** – `codex/t7c-audio-api-1` auf `main@efc101d` (#178). Audio API 1.0.2 für Expo 57 und RN 0.86.3. Session-Optionen laufen über `setSystemOptions`. Der Recorder meldet weiter den Zeitpunkt des ersten Samples (ADR 0081). Android-CNG und Autolinking lokal geprüft. Native Geräteabnahme folgt in M6. [Übergabe und Nachweise](docs/quality/m2-befunde/triage.md#t7c--audio-api-1x-02122026).
+
 **M2/T-Flake-2 (02.12.2026)** – Für CLI 3.5.0 ist kein unterstützter CPU-Limitschalter belegt. Supabase dokumentiert 2 s CPU je gehostetem Worker und das Retirement, veröffentlicht aber keinen Softwert. Die generische lokale Reproduktion liefert acht `WorkerAlreadyRetired`-500. Phillip reicht den vorbereiteten Upstream-Bericht ein. [Quellen, Messungen und Übergabe](docs/quality/m2-befunde/triage.md#t-flake-2--runtime-grenzen-02122026).
 
 **M2/T-Flake (02.12.2026)** – `codex/tutor-wave-root-cause` auf `main@b9655c2` (#176). Lokal stammen die Tutor-500 von am CPU-Softlimit ausgemusterten Workern, die leeren 503 von abgebrochenen Runtime-Verbindungen. Die erste Abbruchstelle bleibt offen. Der Branch liefert eine geschützte Diagnose und die M1-R5-Budgetmessung. Claude übernimmt PR und wiederholte Supabase-CI. [Ursache, Messungen und Übergabe](docs/quality/m2-befunde/triage.md#tutor-paralleltest--ursache-02122026).

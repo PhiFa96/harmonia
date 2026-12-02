@@ -72,3 +72,9 @@ Messverfahren: [audio-latenz-messen.md](../plan/audio-latenz-messen.md).
 - Development Builds sind nötig (natives Modul, nicht in Expo Go).
 - Klang ist im Paket `@harmonia/audio` ohne Gerät testbar (Attrappe mit eigener Uhr). Plattformfehler zeigt aber erst der Test im Browser bzw. auf dem Gerät. Ein Beispiel aus P1.16: `setInterval` braucht im Browser `window` als `this`.
 - Der Spike-Klang (Oszillator mit Hüllkurve) wird in P1.17 durch einen Klavier-Sampler ersetzt. Die Schnittstelle bleibt.
+
+## Nachtrag T7c (02.12.2026)
+
+Die App pinnt `react-native-audio-api` 1.0.2 auf Expo SDK 57 und React Native 0.86.3. Die iOS-Wiedergabe und -Aufnahme übergeben ihre Session-Optionen an `AudioManager.setSystemOptions({ ios: … })`. Android erhält dadurch keine Kommunikationsmodus-Vorgabe. Die App liest die Latenz weiter nur im Browser und nutzt dafür die öffentlichen `AudioContext.baseLatency`- und `outputLatency`-Getter der SDK-Hülle.
+
+Die CNG-Konfiguration wurde mit dem 1.0.2-Plugin überprüft. Die App fordert `RECORD_AUDIO` und den iOS-Mikrofontext an. Android erzeugt weder den Audio-Vordergrunddienst noch dessen Berechtigungen. Die iOS-Introspektion enthält keinen Audio-Hintergrundmodus. Kompilierung und Geräteabnahme werden in der Triage ausgewiesen. [T7c-Prüfungen](../quality/m2-befunde/triage.md#t7c--audio-api-1x-02122026).
