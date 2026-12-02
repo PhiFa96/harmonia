@@ -4,6 +4,11 @@ import { pathToFileURL } from 'node:url';
 const runtimeSignals = {
   cancelled: /\bWorkerRequestCancelled\b/i,
   cpu_limit: /\bcpu(?: time)? (?:limit|exceeded|exhausted)\b/i,
+  cpu_soft_limit: /\bCPU time soft limit reached\b/i,
+  cpu_hard_limit: /\bCPU time hard limit reached\b/i,
+  worker_retired: /\b(?:WorkerAlreadyRetired|worker has already retired)\b/i,
+  response_aborted: /\bconnection aborted \(uri:/i,
+  request_body_aborted: /\buser body write aborted\b/i,
   memory_limit: /\b(?:memory limit|heap out of memory|memory exceeded)\b/i,
   wall_clock: /\b(?:wall clock|wall-clock|request timed out)\b/i,
   worker_boot: /\b(?:(?:worker|isolate) boot|boot error|failed to boot)\b/i,

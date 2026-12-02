@@ -44,3 +44,6 @@ coverage/
 
 # Internal AI Act evidence packs; never public app output
 /artifacts/ai-act/
+
+# Private tutor load-test traces and container logs.
+/artifacts/tutor-wave/

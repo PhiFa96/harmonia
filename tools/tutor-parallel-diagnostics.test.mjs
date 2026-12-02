@@ -33,3 +33,21 @@ test('unexpected responses report only known messages and approved header catego
   );
   assert.deepEqual(tutorFailureExcerpt('', new Headers()).body, []);
 });
+
+test('worker retirement and connection aborts are reported as fixed runtime classes', () => {
+  const summary = runtimeLogSummary(
+    'CPU time soft limit reached: isolate: private-isolate\n' +
+      'CPU time hard limit reached: isolate: private-isolate\n' +
+      '[functions] worker error WorkerAlreadyRetired: private-detail\n' +
+      'connection aborted (uri: "/tutor?view=attempt&private-parameter")\n' +
+      'error in user worker connection: user body write aborted',
+  );
+  assert.deepEqual(summary.matching, [
+    { line: 1, event: 'cpu_soft_limit' },
+    { line: 2, event: 'cpu_hard_limit' },
+    { line: 3, event: 'worker_retired' },
+    { line: 4, event: 'response_aborted' },
+    { line: 5, event: 'request_body_aborted' },
+  ]);
+  assert.ok(!JSON.stringify(summary).includes('private-'));
+});

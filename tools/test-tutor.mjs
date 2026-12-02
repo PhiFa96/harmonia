@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { randomUUID, createHash } from 'node:crypto';
+import { appendFileSync, mkdirSync } from 'node:fs';
 import pg from 'pg';
 import { LOCAL_TUTOR_ATTEMPT_SECRET } from './tutor-attempt-fixture.mjs';
 import { tutorFailureExcerpt } from './tutor-parallel-diagnostics.mjs';
@@ -38,12 +39,15 @@ const expect = (value, expected, label) => {
   checks++;
 };
 const endpoint = '/functions/v1/tutor';
-async function raw(path, { token, admin = false, method = 'POST', body, signal } = {}) {
+const waveTrace = process.env.HARMONIA_TUTOR_WAVE_TRACE === '1';
+const waveArtifacts = new URL('../artifacts/tutor-wave/', import.meta.url);
+async function raw(path, { token, admin = false, method = 'POST', body, signal, probe } = {}) {
   return fetch(new URL(path, api), {
     method,
     headers: {
       apikey: admin ? status.SERVICE_ROLE_KEY : status.ANON_KEY,
       Authorization: `Bearer ${token ?? (admin ? status.SERVICE_ROLE_KEY : status.ANON_KEY)}`,
+      ...(probe ? { 'X-Harmonia-Wave-Id': probe } : {}),
       'Content-Type': 'application/json',
     },
     ...(body === undefined ? {} : { body: typeof body === 'string' ? body : JSON.stringify(body) }),
@@ -84,6 +88,14 @@ const payload = (extra = {}) => ({
 });
 const send = (token, body) => call(endpoint, { token, body });
 const table = (name, options = {}) => call('/rest/v1/' + name, { method: 'GET', ...options });
+function saveWaveTrace(wave, entries, counts, charged) {
+  mkdirSync(waveArtifacts, { recursive: true, mode: 0o700 });
+  appendFileSync(
+    new URL('requests.ndjson', waveArtifacts),
+    JSON.stringify({ wave, entries, counts, charged }) + '\n',
+    { mode: 0o600 },
+  );
+}
 async function waveBudget(userId) {
   const db = URL.parse(status.DB_URL ?? '');
   if (
@@ -1016,14 +1028,27 @@ try {
   const gradingAnswer = expectedAnswer(resolveReportSource(catalogue, gradingSource).item);
   const beforeRate = await usage(a);
   await raw(`/rest/v1/tutor_attempt_limits?user_id=eq.${a.id}`, { admin: true, method: 'DELETE' });
+  const traceWaveId = waveTrace ? randomUUID() : null;
+  const traceEntries = [];
   const wave = await Promise.all(
-    Array.from({ length: 60 }, () =>
-      call(endpoint + '?view=attempt', {
+    Array.from({ length: 60 }, async (_, index) => {
+      const probe = traceWaveId ? `${traceWaveId}-${index}` : null;
+      const sentAt = probe ? Date.now() : null;
+      const response = await call(endpoint + '?view=attempt', {
         token: a.token,
         body: { source: gradingSource, answer: gradingAnswer },
         waveDiagnostics: true,
-      }),
-    ),
+        probe,
+      });
+      if (probe)
+        traceEntries.push({
+          probe,
+          sentAt,
+          receivedAt: Date.now(),
+          status: response.status,
+        });
+      return response;
+    }),
   );
   const unexpected = wave.flatMap((r) =>
     r.diagnostic ? [{ status: r.status, elapsedMs: r.elapsedMs, ...r.diagnostic }] : [],
@@ -1033,9 +1058,10 @@ try {
     return totals;
   }, {});
   const charged =
-    unexpected.length || process.argv.includes('--wave-diagnostics')
+    waveTrace || unexpected.length || process.argv.includes('--wave-diagnostics')
       ? await waveBudget(a.id)
       : null;
+  if (traceWaveId) saveWaveTrace(traceWaveId, traceEntries, counts, charged);
   const timings = wave.map((r) => r.elapsedMs).sort((a, b) => a - b);
   const waveStatuses = JSON.stringify({
     counts,

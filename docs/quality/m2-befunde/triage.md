@@ -1867,3 +1867,107 @@ HTTP-Status und den Exitcode des unveränderten Skripts.
 | 9 | 20 | 600 | 574 | 26 | 0 | 1 |
 | 10 | 20 | 600 | 575 | 25 | 0 | 1 |
 | **Gesamt** | **200** | **5935** | **5858** | **192** | **15** | 5/10 mit Exit 0 |
+
+## Tutor-Paralleltest – Ursache (02.12.2026)
+
+M2, Ziel A. Branch `codex/tutor-wave-root-cause` auf `origin/main@b9655c2` nach #176. Die Welle schickt 60 zeitgleiche Nachweis-POSTs für ein Konto. Erwartet sind genau 30 HTTP 200 und 30 HTTP 429 bei 30 Aufrufen pro 60 Sekunden. [ADR 0077](../../decisions/0077-tutor-nachweise-mit-eigenem-schluessel-und-pruefbudget.md).
+
+### Reproduktion
+
+Supabase CLI 3.5.0, Edge Runtime v1.80.0, Kong 2.8.1 und `per_worker`. Der lokale Stack lief mit den offiziellen Slim-Images und der temporären direkten Loopback-Healthprobe aus T7b. Vor dem Start wurde `docker system df` geprüft. Für den Start wurde nur das separate PostgreSQL-Alpine-Image der Harmonia-Datenbanktests freigegeben. Die Vorschau wurde mit `pnpm db:serve:learning --tutor-test` gestartet. Gemessen wurde mit `HARMONIA_TUTOR_WAVE_TRACE=1 node tools/test-tutor-waves.mjs`.
+
+Die optionale Testmessung sendet eine zufällige Kennung je Anfrage in `X-Harmonia-Wave-Id`. Eine temporäre Kong-Logregel im lokalen Container verwendete `$msec`, `$http_x_harmonia_wave_id`, `$status` und `$upstream_status`. Die Service-Logs wurden mit `docker logs --timestamps` erfasst. Damit lassen sich Anfragen direkt mit Kong verbinden. Edge Runtime, GoTrue, PostgREST und PostgreSQL wurden über dasselbe Zeitfenster zugeordnet. Die beiden ersten Versuche mit einer zusätzlichen Query-Option ergaben je 60 HTTP 400, da die Route nur `view` zulässt. Sie sind aus der Messreihe ausgeschlossen. Seitdem lief die Korrelation allein über den Header. Rohdaten liegen privat im ignorierten Verzeichnis `artifacts/tutor-wave/`.
+
+| Vorschau vor einer Behebung | Aufrufe mit Exit 1 / gesamt | Wellen mit 500/503 / gesamt | HTTP 200 | HTTP 429 | HTTP 500 | HTTP 503 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| T7b, Messung vor T-Flake | 5 / 10 | 6 / 200 | 5.935 | 5.858 | 192 | 15 |
+| T-Flake, Aufruf 1 (abzüglich 2 ungültiger Wellen) | 1 / 1 | 2 / 18 | 534 | 503 | 40 | 3 |
+| T-Flake, Aufruf 2 | 1 / 1 | 1 / 20 | 600 | 596 | 4 | 0 |
+| **T-Flake gesamt** | **2 / 2** | **3 / 38 (7,89 %)** | **1.134** | **1.099** | **44** | **3** |
+
+47 von 2.280 regulären T-Flake-Anfragen (2,06 %) endeten mit HTTP 500 oder 503. In T7b waren es 207 von 12.000 (1,73 %).
+
+### Zuordnung der drei reproduzierten Fehlerwellen
+
+Die Nummern zählen die regulären Wellen ab der ersten Messung per Header. Kong lieferte in jeder dieser Wellen für alle 60 Anfragen eine zuordenbare Zeile. Die Fenster zwischen dem ersten Sende- und letzten Antwortzeitpunkt am 02.12.2026 lagen bei 10:47:40.596–10:47:42.457 UTC (Welle 5), 10:50:42.813–10:50:44.559 UTC (Welle 17) und 10:51:13.672–10:51:14.014 UTC (Welle 19).
+
+| Vorschauwelle | 200 | 429 | 500 | 503 | Kong / Upstream für Serverfehler | `WorkerAlreadyRetired` | CPU soft / hard | Edge-Verbindungsabbruch | HTTP 200 GoTrue `/user` / Budget-RPC | Budget gebucht |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 5 | 27 | 0 | 33 | 0 | 33 × 500/500 | 33 | 1 / 0 | 0 | 27 / 27 | 27 |
+| 17 | 27 | 23 | 7 | 3 | 7 × 500/500, 3 × 503/503 | 7 | 1 / 0 | 3 | 53 / 53 | 30 |
+| 19 | 30 | 26 | 4 | 0 | 4 × 500/500 | 4 | 1 / 0 | 0 | 56 / 56 | 30 |
+
+In jeder fehlerhaften Welle lag die CPU-Softlimit-Meldung vor dem ersten `WorkerAlreadyRetired`, mit 40, 51 und 45 ms Abstand. In Welle 17 folgten die drei Verbindungsabbrüche 180–183 ms nach der Softlimit-Meldung.
+
+Die historischen T7b-Logs enthalten 192 `WorkerAlreadyRetired`, 190 CPU-Softlimit-Meldungen und 15 Abbrüche für `/tutor?view=attempt`, bei 0 CPU-Hardlimit-Meldungen. Die 15 Abbrüche lagen zeitlich in der Nähe von Retirement- und CPU-Softlimit-Meldungen. Die historischen Logs erlauben keine Korrelation per Anfrage. Lauf 46657524295 unter CLI 2.122 und `per_worker` ist der frühere CI-Beleg aus dem Auftrag. Die dort gemeldeten 8 HTTP 200, 38 HTTP 500 und 14 HTTP 503 stammen aus einer Welle. Der erneute CI-Versuch war grün. [CI-Lauf #173](https://github.com/PhiFa96/harmonia/actions/runs/46657524295).
+
+### Hypothesen und Ursache
+
+| Hypothese | Befund |
+| --- | --- |
+| H1 · Unbehandelte Ausnahme vor `prepareTutorAttempt` im Function-Code | Für die erfassten 500 ausgeschlossen. Der Worker-Pool gibt bei gesetztem Retirement-Flag `WorkerAlreadyRetired` zurück, bevor er den POST der Function zuweist. Die Mengen von Auth- und RPC-Aufrufen entsprechen pro Welle den Anfragen abzüglich der 500. Die erfassten leeren 503 kommen aus dem Verbindungszweig der Runtime. Behandelte Function-Fehler benutzen JSON. |
+| H2 · Drosselung oder Verbindungsgrenze in Kong oder GoTrue | Für die erfassten Serverfehler ausgeschlossen. Kong leitete alle 47 upstream empfangenen Status unverändert weiter. Die beobachteten `/user`-Antworten lauten durchgehend HTTP 200, ohne Auth-Drosselung. |
+| H3 · Edge Runtime unter `per_worker` | Bestätigt. Für die 500 wurde wiederholt ein bereits am CPU-Softlimit ausgemusterter Worker ausgewählt. Die 503 entstehen, wenn der Verbindungs-Token beim Antwortversand bereits abgebrochen ist. Welcher interne Pfad die drei Tokens zuerst abbrach, bleibt offen. In diesen Fenstern traten weder CPU-Hardlimit- noch Speicherlimit-Meldungen auf. |
+| H4 · Erschöpfte Verbindungen in PostgREST oder PostgreSQL | Für die erfassten Serverfehler ausgeschlossen. 136 Aufrufe des Budget-RPCs erhielten HTTP 200. Die REST- und DB-Fenster enthielten keine Hinweise auf erschöpfte Pools, darunter kein `PGRST003` und kein SQLSTATE `53300`. Die Function behandelt einen fehlgeschlagenen RPC mit JSON-503. |
+
+**HTTP 500.** Der `per_worker`-Supervisor zählt kumulative CPU-Zeit pro Worker und markiert ihn am Softlimit zur Ausmusterung. Die lokale CLI setzt 1.000 ms für das Softlimit und 2.000 ms für das Hardlimit. Erreicht ein POST den Pool nach der Markierung, lehnt der Pool den Versand vor dem Handler ab. Die CLI wiederholt `WorkerAlreadyRetired` nur für Anfragen ohne Body. Der Nachweis-POST hat einen Body und landet im generischen 500-Fehlerpfad. [Runtime-Supervisor](https://github.com/supabase/edge-runtime/blob/v1.80.0/crates/base/src/worker/supervisor/strategy_per_worker.rs#L371) · [Runtime-Pool](https://github.com/supabase/edge-runtime/blob/v1.80.0/crates/base/src/worker/pool.rs#L627) · [CLI-Limits](https://github.com/supabase/cli/blob/v3.5.0/apps/cli/src/shared/functions/serve.main.ts#L518) · [CLI-Dispatch](https://github.com/supabase/cli/blob/v3.5.0/apps/cli/src/shared/functions/serve.main.ts#L549) · [CLI-500-Fehlerpfad](https://github.com/supabase/cli/blob/v3.5.0/apps/cli/src/shared/functions/serve.main.ts#L203).
+
+**HTTP 503.** Bei einem bereits abgebrochenen Verbindungstoken schreibt der Runtime-Server `connection aborted` und erzeugt eine leere HTTP-503-Antwort. Die drei Meldungen passen zur Route, dem Zeitfenster und den drei weitergeleiteten HTTP 503. Die zeitliche Nähe zum Softlimit belegt keine Identität der ausgemusterten Worker und der drei abgebrochenen Verbindungen. [Runtime-Server](https://github.com/supabase/edge-runtime/blob/v1.80.0/crates/base/src/server.rs#L238).
+
+### Stand der Behebung und nächster Nachweis
+
+Supabase dokumentiert auch für gehostete Worker ein hartes Limit von 2 Sekunden tatsächlicher CPU-Zeit pro Worker. Der lokale Softwert und die Dispatch-Implementierung der gehosteten Plattform lassen sich daraus nicht ableiten. Der Branch ergänzt ausschließlich Testmessung und geschützte CI-Diagnose. Die Diagnose gibt für CPU-Softlimit, CPU-Hardlimit, Worker-Retirement und Abbrüche feste Klassen mit Zeilennummern aus. Der Regressionstest prüft die Klassifikation mit synthetischen Logzeilen und belegt, dass Rohinhalte aus diesen Zeilen nicht erscheinen. [Supabase Edge Function Limits](https://supabase.com/docs/guides/functions/limits).
+
+Claude übernimmt den PR und mehrere Läufe des Supabase-Jobs mit den Standard-Images. Bei erneutem 500 die Kombination `worker_retired` und `cpu_soft_limit` prüfen und den reproduzierbaren Dispatch-Fall an Supabase weitergeben. Ein Upstream-Fix kann einen Nachweis-POST auf einen frischen Worker umleiten, wenn der Pool garantiert, dass der erste Versand vor dem Handler abgelehnt wurde und der Body noch unverbraucht vorliegt. Für die 503 im nächsten lokalen Diagnoselauf das Worker-Lebensende in `op_net_accept`, den Abbruch im Verbindungsdienst und `CancelOnDrop` mit temporären festen Ereignisklassen versehen. Pro Testkennung den ersten Abbruch mit `worker_id`, Budget-RPC und Antwortbeginn abgleichen. So lässt sich unterscheiden, ob die Ausmusterung, das Verbindungsende oder ein späterer Antwortabbruch zuerst eintritt. Ein HTTP 503 allein bietet keine sichere Grundlage, einen möglicherweise bereits gebuchten POST zu wiederholen. [Runtime-Verbindungstoken](https://github.com/supabase/edge-runtime/blob/v1.80.0/ext/runtime/ops/net.rs#L198) · [Runtime-Server](https://github.com/supabase/edge-runtime/blob/v1.80.0/crates/base/src/server.rs#L85).
+
+Die Nachabnahme mit 20 Vorschauaufrufen à 20 Wellen und 5 veröffentlichten Aufrufen à 20 Wellen bleibt bis zu einer Ursachenbehebung ausstehend. Die 30/30-Assertion ist weiterhin ein Abnahmekriterium. [Vorbereitete PR-Beschreibung](../tutor-wave/pr-beschreibung.md).
+
+### M1-R5 – Verbrauch bei fehlgeschlagenen Anfragen
+
+`prepareTutorAttempt` ruft `consume_tutor_attempt` nach den ersten Geltungsprüfungen und vor der Inhaltsprüfung auf. `waveBudget` liest den Zähler nach der Welle aus der lokalen DB. Jede Welle startet mit einem frischen Budget. [Service-Reihenfolge](../../../supabase/functions/_shared/tutor-attempt-service.ts#L36).
+
+| Stichprobe | Antwortverteilung | Buchungen | Buchungen ohne HTTP 200 |
+| --- | --- | ---: | ---: |
+| Vorschau 5 | 27 × 200, 33 × 500 | 27 | 0 |
+| Vorschau 17 | 27 × 200, 23 × 429, 7 × 500, 3 × 503 | 30 | 3 |
+| Vorschau 19 | 30 × 200, 26 × 429, 4 × 500 | 30 | 0 |
+| T7b, Aufruf 5 / Welle 2 | 5 × 200, 44 × 500, 11 × 503 | 16 | 11 |
+| T7b, Aufruf 6 / Welle 12 | 26 × 200, 29 × 429, 1 × 500, 4 × 503 | 30 | 4 |
+
+Bei 500 vor dem Dispatch fällt keine Buchung an. In allen drei gemessenen Wellen mit 503 entspricht der Überschuss an Buchungen genau der Anzahl der 503. Der Wellenzähler weist keine einzelne Buchung einer Anfrage zu. Die Daten belegen, dass die Welle Budget verbrauchen kann, selbst wenn erfolgreiche Antworten ausbleiben.
+
+| Option für Phillip | Vorteil | Nachteil |
+| --- | --- | --- |
+| Buchung vor der Inhaltsprüfung beibehalten | Begrenzt Prüfaufwand früh und behält die atomare Quote. | Ungültige Eingaben und Abbrüche nach der Buchung können Plätze verbrauchen. |
+| Erst nach erfolgreicher Inhaltsprüfung buchen | Inhaltlich ungültige Anfragen verbrauchen kein Budget. | Die Inhaltsprüfung braucht ein eigenes Lastlimit. Verbindungsabbrüche nach der Buchung bleiben möglich. |
+| Bei nachweisbarem Fehler vor Ausstellung des Nachweises idempotent zurückbuchen | Gibt Plätze bei eindeutigem Fehler zurück. | Erfordert eindeutige Buchungs-ID und transaktionssichere Rückbuchung. Bei einem verlorenen Antwortpaket kann der Nachweis bereits ausgestellt worden sein. |
+
+Die Produktentscheidung bleibt bei Phillip. Der Branch enthält keine Änderung an der Buchungsreihenfolge.
+
+### Prüfungen auf dem Branch
+
+Node 22.23.3, pnpm 10.34.6, Supabase CLI 3.5.0.
+
+| Prüfung | Lokaler Nachweis |
+| --- | --- |
+| `pnpm install --frozen-lockfile` | Bestanden, 10 Workspace-Projekte. |
+| `NODE_OPTIONS=--max-old-space-size=8192 pnpm lint`, `pnpm typecheck`, `pnpm format:check` | Bestanden. |
+| `pnpm test:tools` | 346/346 und 39/39 bestanden, darunter 3/3 für die geschützte Runtime-Diagnose. |
+| `pnpm check:tutor` | Deno-Typprüfung und 1.408 Tutor-/SDK-/Engine-Prüfungen mit simuliertem Modelltransport bestanden. |
+| `pnpm db:start` | Slim-Start mit direkter Loopback-Probe bestanden. Auf dem laufenden Stack hat `pnpm db:start` die beiden lokalen E-Mail-Vorlagen nochmals erfolgreich geprüft. |
+| `pnpm db:reset`, `pnpm db:lint`, `pnpm db:test` | Bestanden: 51 Migrationen, 0 Lintbefunde in 3 Schemas, 629/629 pgTAP-Tests in 24 Dateien. |
+| `pnpm school:test:db --supabase`, `pnpm school:test` | 156/156 Schul-pgTAP-Tests und 90/90 separate Schulprüfungen in der isolierten PostgreSQL-Instanz nach `db:stop` bestanden. |
+| `db:test:api`, `db:test:profile`, `db:test:email` | Bestanden. Auth/REST mit zwei Konten, Profiltrennung und zwei E-Mail-Code-Szenarien. |
+| `knowledge:sync` und `knowledge:sync --preview` | Bestanden. Version 33, 0 öffentliche und 1.119 interne Abschnitte aus 63 Artikeln. |
+| Veröffentlichte Function-API (`--published --tutor-test --billing-test`) | `test-learning-sync`, `test-access`, `test-content-reports`, `test-tutor` und `test-knowledge` mit `--published` bestanden. Darunter 46 Zugriffs-, 295 Tutor- und 214 Wissensprüfungen. |
+| Vorschau-Serve (`--tutor-test --billing-test`) und `pnpm db:test:learning` | Serve und 226 Offline-Versuche mit zwei Geräten bestanden. |
+| `pnpm db:test:rush`, `pnpm db:test:duels` | 110 Rush-Prüfungen bestanden. Gleichzeitige Duell-Antwort wurde genau einmal erfasst. |
+| `pnpm db:test:ratings`, `pnpm db:test:reviews`, `pnpm db:test:reports` | 76/76 Ratings, 40/40 Reviews, Meldungen mit sieben freien Quellen und zwei Konten bestanden. |
+| `pnpm db:test:motivation` | Bestanden, einschließlich 17 Push-Job-Prüfungen mit ersetztem Versand. |
+| `pnpm db:test:tutor:attempts`, `pnpm db:test:tutor` | 4/4 isolierte PostgreSQL-Nachweistests und 295/295 lokale Tutor-API-Prüfungen in der Vorschau bestanden. Der isolierte DB-Paralleltest liefert genau 30 Zulassungen und 30 Ablehnungen. Die API-Variante mit 20 Wiederholungen reproduzierte den Flake. |
+| `pnpm db:test:knowledge`, `pnpm db:test:knowledge:v2` | 244/244 API-Prüfungen und 198/198 positive Suchfragen bestanden. Die P3-29.01-Negativmessung ergab 0/60 ohne Quellen. |
+| `pnpm db:test:billing`, `pnpm db:test:access` | 81/81 Billing- und 48/48 Zugriffsprüfungen bestanden. |
+| `pnpm db:test:privacy`, `pnpm db:test:analytics` | 133/133 Datenschutz- und 76/76 Analytics-Prüfungen bestanden. |
+| `pnpm db:stop` | Bestanden, 0 laufende Supabase-Container. |
+
+CI-Nachweis ausstehend für den aktuellen Branch mit Standard-Images, einschließlich der Wiederholung des Supabase-Jobs. Die lokale Prüfung nutzte die Slim-Variante aus T7b wegen der dort belegten Cloud-Blocker für Standard-Images (`public.ecr.aws: Forbidden` und `failed to register layer: no space left on device` am GHCR-Fallback). Eine Aussage zur gehosteten Runtime erfordert einen getrennten Nachweis. [T7b-Startbefund](#befund-migration_failed).
