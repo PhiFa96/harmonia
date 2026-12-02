@@ -1971,3 +1971,72 @@ Node 22.23.3, pnpm 10.34.6, Supabase CLI 3.5.0.
 | `pnpm db:stop` | Bestanden, 0 laufende Supabase-Container. |
 
 CI-Nachweis ausstehend für den aktuellen Branch mit Standard-Images, einschließlich der Wiederholung des Supabase-Jobs. Die lokale Prüfung nutzte die Slim-Variante aus T7b wegen der dort belegten Cloud-Blocker für Standard-Images (`public.ecr.aws: Forbidden` und `failed to register layer: no space left on device` am GHCR-Fallback). Eine Aussage zur gehosteten Runtime erfordert einen getrennten Nachweis. [T7b-Startbefund](#befund-migration_failed).
+
+## T-Flake-2 – Runtime-Grenzen (02.12.2026)
+
+M2, Ziel A. Getesteter Ausgangsstand ist der Head von #177 (`691484c`). Die Ermittlung ergänzt den Befund aus [T-Flake](#tutor-paralleltest--ursache-02122026).
+
+### Gehostete und lokale Grenzen
+
+Supabase nennt als CPU-Maximum „2s (Amount of actual time spent on the CPU per worker - does not include async I/O.)“. Das Worker-Wall-Clock-Limit beträgt 150 s im Free-Tarif und 400 s in bezahlten Tarifen. Der Request-Idle-Timeout von 150 s ist eine eigene Grenze. Abruf am 02.12.2026. [Edge Functions limits](https://supabase.com/docs/guides/functions/limits#runtime-limits).
+
+Die Knowledge Base beschreibt das Softlimit qualitativ. Beim Retirement gilt „It won’t take on any new requests“. Ausstehende Arbeit läuft bis zum CPU-Hardlimit oder zum Wall-Clock-Limit weiter. Neue Anfragen gehen an einen neuen Isolate. Die geprüften Quellen nennen keinen numerischen Hosted-Softwert und beschreiben keinen POST-Replay-Pfad für das Rennen zwischen Auswahl und Versand. Abruf am 02.12.2026. [Function Limit Troubleshooting](https://supabase.com/kb/troubleshooting/edge-function-limits).
+
+| Grenze oder Verhalten | CLI 3.5.0 mit Docker | Gehostete Functions |
+| --- | --- | --- |
+| CPU-Softlimit | 1.000 ms kumulative CPU-Zeit pro Worker. Der `per_worker`-Supervisor markiert den Worker als ausgemustert. | Retirement am Softlimit dokumentiert. Zahlenwert unbekannt. |
+| CPU-Hardlimit | 2.000 ms pro Worker. | 2.000 ms tatsächliche CPU-Zeit pro Worker. |
+| Worker-Wall-Clock-Limit | 400 s Standard. Der Inspector-Pfad setzt eine interne Variable auf `0`. | 150 s Free, 400 s bezahlt. |
+| Dispatch bei Retirement | `WorkerAlreadyRetired` vor Handler-Dispatch. Die CLI erstellt einmal einen frischen Worker für Anfragen ohne Body. | Neue Anfragen gehen an frische Isolates. Verhalten im Auswahl-/Dispatch-Rennen für einen POST nicht dokumentiert. |
+
+Die Dateien `start` und `functions serve` rufen für den normalen Docker-Pfad denselben Container-Starter auf. Das `[edge_runtime]`-Schema enthält `enabled`, `policy`, `inspector_port`, `deno_version` und `secrets`. Es definiert keine CPU-, Wall-Clock- oder Retirement-Schwelle. Die CLI-Flags beider Befehle bieten dafür ebenfalls keinen Schalter. `--env-file` sowie Edge-Secrets geben Werte an den Runtime-Container bzw. den Funktionscode weiter. Der Bootstrap bezieht beide CPU-Werte aus Konstanten. `SUPABASE_INTERNAL_WALLCLOCK_LIMIT_SEC` ist ausdrücklich als intern registriert und liefert keine CPU-Konfiguration. Quellen am 02.12.2026 geprüft. [CLI-Konfiguration](https://supabase.com/docs/guides/local-development/cli/config#edge-functions-config) · [Schema v3.5.0](https://github.com/supabase/cli/blob/v3.5.0/apps/cli/schemas/config/v1.json#L3618) · [Startpfad](https://github.com/supabase/cli/blob/v3.5.0/apps/cli/src/commands/start/services/edge-runtime.service.ts#L96) · [Flags `start`](https://github.com/supabase/cli/blob/v3.5.0/apps/cli/src/commands/start/start.command.ts) · [Flags `functions serve`](https://github.com/supabase/cli/blob/v3.5.0/apps/cli/src/commands/functions/serve/serve.command.ts#L35) · [Interne Variable](https://github.com/supabase/cli/blob/v3.5.0/apps/cli/src/config/cli-config-key-annotations.ts#L332) · [Inspector-Sonderpfad](https://github.com/supabase/cli/blob/v3.5.0/apps/cli/src/shared/functions/serve.ts#L1661) · [Bootstrap-Defaults](https://github.com/supabase/cli/blob/v3.5.0/apps/cli/src/shared/functions/serve.main.ts#L485).
+
+**Entscheidung:** Die lokalen Grenzen bleiben bei den offiziellen CLI-Standards. Für eine Angleichung fehlen ein dokumentierter Hosted-Softwert und eine unterstützte Einstellung. `per_worker` bleibt die Testpolicy. Aus der Recherche folgt keine neue Konfigurations- oder Architekturentscheidung für ein ADR.
+
+### Releases und Zuständigkeit
+
+Am 02.12.2026 war CLI 3.5.0 die stabile npm-Version. Der Docker-Bootstrap in `v3.6.0-beta.4` und `v4.0.0-next.78` prüft weiterhin `req.body === null` vor der Wiederholung. Die experimentellen Stack-Bootstraps dieser Tags prüfen dasselbe. Für Edge Runtime war v1.80.0 der neueste Tag. Der Vergleich mit `main` hatte zum Abrufzeitpunkt null zusätzliche Commits. Es gibt damit kein belegtes Update, das JSON-POSTs nach `WorkerAlreadyRetired` erneut zuweist. [npm-Versionskanäle](https://registry.npmjs.org/-/package/supabase/dist-tags) · [CLI-Vergleich](https://github.com/supabase/cli/compare/v3.5.0...v3.6.0-beta.4) · [CLI v3.6.0-beta.4](https://github.com/supabase/cli/blob/v3.6.0-beta.4/apps/cli/src/shared/functions/serve.main.ts#L555) · [CLI v4.0.0-next.78](https://github.com/supabase/cli/blob/v4.0.0-next.78/apps/cli/src/shared/functions/serve.main.ts#L555) · [Edge-Runtime-Vergleich](https://github.com/supabase/edge-runtime/compare/v1.80.0...main).
+
+CLI-PR #6759 schloss #6675 mit der Wiederholung für Anfragen ohne Body und ließ den Body-Fall ausdrücklich offen. Der CLI-Regressionstest erwartet dafür noch HTTP 500. Edge-Runtime-Issue #742 und der offene PR #755 betreffen das frühzeitige Beenden eines `UserWorker.fetch` bei unterbrochenen Body-Streams. Selbst ein beendeter Fetch stellt den bereits weitergereichten Body für einen erneuten Versand nicht automatisch bereit. #790 beschreibt einen anderen Fall mit bereits ausgeführtem Handler und abgeschnittener Request-Übertragung. Eine Verbindung zu den beobachteten Tutor-503 ist offen. [CLI #6675](https://github.com/supabase/cli/issues/6675) · [CLI #6759](https://github.com/supabase/cli/pull/6759) · [CLI-Regressionstest](https://github.com/supabase/cli/blob/v3.5.0/apps/cli/src/shared/functions/serve-main-bundler.integration.test.ts#L388) · [Edge Runtime #742](https://github.com/supabase/edge-runtime/issues/742) · [Edge Runtime #755](https://github.com/supabase/edge-runtime/pull/755) · [Edge Runtime #790](https://github.com/supabase/edge-runtime/issues/790).
+
+### Messung und Übergabe
+
+Das frische lokale CLI-Projekt verwendet eine generische JSON-POST-Function, die den kompletten Body liest und ungefähr 20 ms CPU-Arbeit pro Anfrage ausführt. CLI 3.5.0, Edge Runtime v1.80.0, `per_worker`, offizielles Slim-Image. `supabase start` startet dafür nur die lokale Datenbank, Kong und Edge Runtime. Die Function nutzt keine Datenbank, Auth oder sonstige Dienste. Die zwölf Wellen umfassen je 64 parallele Anfragen.
+
+| Stichprobe | Wellen | HTTP 200 | HTTP 429 | HTTP 500 | HTTP 503 | `worker_retired` | `cpu_soft_limit` | `cpu_hard_limit` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Generische Function, alle Wellen | 12 | 760 | 0 | 8 | 0 | 8 | 6 | 0 |
+| Davon Welle 5 | 1 | 56 | 0 | 8 | 0 | 8 | 3 | 0 |
+| Tutor-Vorschau, regulärer DB-Job | 1 | 18 | 18 | 12 | 12 | 12 | 4 im Serve-Log | 0 |
+| Tutor-Nachabnahme nach Angleichung | 0 von 500 | – | – | – | – | – | – | – |
+
+Die generische Messung reproduzierte achtmal die CLI-Antwort `Internal Server Error`. Die drei CPU-Softlimit-Meldungen in Welle 5 liegen zwischen deren erster Dispatch-Vorbereitung und dem Start der nächsten Welle. Die erste ging den acht `WorkerAlreadyRetired`-Meldungen rund 152 ms voraus. Es gab keine Timeouts und keine `connection aborted`-Meldungen. Die Nachabnahme mit 400 Vorschau- und 100 veröffentlichten Tutor-Wellen war an eine Angleichung gebunden. Im regulären Tutor-Vorschaulauf protokollierte die Runtime außerdem zwölf `connection aborted` für `view=attempt`. Der Zähler zeigte 30 Buchungen. Die generische Stichprobe klärt den Tutor-503-Auslöser nicht. Die zusätzliche Instrumentierung von `op_net_accept`, Verbindungsabbruch und `CancelOnDrop` bleibt offen. Rohdaten liegen privat im ignorierten Verzeichnis `artifacts/tutor-wave/runtime-limits/`.
+
+Phillip reicht den englischen Entwurf bei `supabase/cli` ein. Er enthält eine eigenständige Reproduktion und verweist für Body-Ownership auf die Edge Runtime. Der Vorschlag setzt voraus, dass der Pool den ersten Versand belegbar vor dem Handler abgelehnt hat und der Body für den nächsten Worker noch vorliegt. [Upstream-Issue-Entwurf](../tutor-wave/upstream-bericht.md) · [Vorbereitete PR-Beschreibung](../tutor-wave/pr-beschreibung-runtime-limits.md).
+
+### Prüfungen für T-Flake-2
+
+Node 22.23.3, pnpm 10.34.6, Supabase CLI 3.5.0.
+
+| Prüfung | Lokaler Nachweis |
+| --- | --- |
+| `pnpm install --frozen-lockfile` | Bestanden, 10 Workspace-Projekte. |
+| `NODE_OPTIONS=--max-old-space-size=8192 pnpm lint`, `pnpm typecheck`, `pnpm format:check` | Bestanden. |
+| `pnpm test:tools` | 346/346 und 39/39 bestanden. |
+| `pnpm check:tutor` | Deno-Typprüfung und 1.408 Prüfungen mit simuliertem Modelltransport bestanden. |
+| `supabase config validate` im Wegwerfprojekt | Drei absichtlich eingesetzte Beispielschlüssel für CPU-Softlimit, CPU-Hardlimit und Worker-Timeout ergaben jeweils `unknown_key`. |
+| `pnpm db:start`, `pnpm db:reset`, `pnpm db:lint`, `pnpm db:test` | Slim-Start mit T7b-Loopback-Probe und Prüfung beider E-Mail-Vorlagen. Reset mit 51 Migrationen, 0 Lintbefunde in 3 Schemas, 629/629 pgTAP-Tests in 24 Dateien. |
+| `pnpm school:test:db --supabase`, `pnpm school:test` | 156/156 Schul-pgTAP-Tests und 90/90 separate Schulprüfungen in der isolierten PostgreSQL-Instanz nach `db:stop` bestanden. |
+| `pnpm db:test:api`, `pnpm db:test:profile`, `pnpm db:test:email` | Bestanden. Zwei Konten für Auth/REST und zwei lokale E-Mail-Code-Szenarien. |
+| `pnpm knowledge:sync`, `pnpm knowledge:sync --preview` | Bestanden. Version 33, 0 öffentliche und 1.119 interne Abschnitte aus 63 Artikeln. |
+| Veröffentlichte Function-API mit `--published` | `test-learning-sync`, `test-access`, `test-content-reports`, `test-tutor` und `test-knowledge` bestanden. Darunter 46 Zugriffs-, 295 Tutor- und 214 Wissensprüfungen. |
+| Vorschau-Serve und `pnpm db:test:learning` | Bestanden, 226 Offline-Versuche und zwei Geräte. |
+| `pnpm db:test:rush`, `pnpm db:test:duels` | 110 Rush-Prüfungen bestanden. Gleichzeitige Duell-Antwort wurde genau einmal erfasst. |
+| `pnpm db:test:ratings`, `pnpm db:test:reviews`, `pnpm db:test:reports`, `pnpm db:test:motivation` | Bestanden. 76/76 Ratings, 40/40 Reviews, Meldungen mit sieben freien Quellen, 17 Push-Job-Prüfungen mit ersetztem Versand. |
+| `pnpm db:test:tutor:attempts` | 4/4 isolierte PostgreSQL-Nachweistests bestanden. 30 Zulassungen und 30 Ablehnungen im parallelen Budgettest. |
+| `pnpm db:test:tutor` | **Fehlgeschlagen, CI-Nachweis ausstehend.** Exit 1, `Parallele Nachweisausgabe gewährt genau 30 Prüfungen` mit `18 !== 30`. 18 × 200, 18 × 429, 12 × 500, 12 × 503. |
+| `pnpm db:test:knowledge`, `pnpm db:test:knowledge:v2` | 244/244 API-Prüfungen und 198/198 positive Suchfragen bestanden. P3-29.01 separat mit 0/60 ohne Quellen gemessen. |
+| `pnpm db:test:billing`, `pnpm db:test:access`, `pnpm db:test:privacy`, `pnpm db:test:analytics` | 81/81 Billing, 48/48 Zugriff, 133/133 Datenschutz, 76/76 Analytics. |
+| `pnpm db:stop` | Bestanden, danach 0 laufende Supabase-Container. |
+
+CI-Nachweis ausstehend für den gesamten Job mit Standard-Images auf dem Folgebranch. Lokal lief die dokumentierte Slim-Variante aus T7b. Dort scheiterte der Standardpfad mit `Get "https://public.ecr.aws/v2/": Forbidden` und im GHCR-Fallback mit `failed to register layer: no space left on device`. Der rote lokale Tutor-Lauf bleibt als Fehlerbeleg erhalten. [T7b-Startbefund](#befund-migration_failed).

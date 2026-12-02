@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+**M2/T-Flake-2 (02.12.2026)** – Für CLI 3.5.0 ist kein unterstützter CPU-Limitschalter belegt. Supabase dokumentiert 2 s CPU je gehostetem Worker und das Retirement, veröffentlicht aber keinen Softwert. Die generische lokale Reproduktion liefert acht `WorkerAlreadyRetired`-500. Phillip reicht den vorbereiteten Upstream-Bericht ein. [Quellen, Messungen und Übergabe](docs/quality/m2-befunde/triage.md#t-flake-2--runtime-grenzen-02122026).
+
 **M2/T-Flake (02.12.2026)** – `codex/tutor-wave-root-cause` auf `main@b9655c2` (#176). Lokal stammen die Tutor-500 von am CPU-Softlimit ausgemusterten Workern, die leeren 503 von abgebrochenen Runtime-Verbindungen. Die erste Abbruchstelle bleibt offen. Der Branch liefert eine geschützte Diagnose und die M1-R5-Budgetmessung. Claude übernimmt PR und wiederholte Supabase-CI. [Ursache, Messungen und Übergabe](docs/quality/m2-befunde/triage.md#tutor-paralleltest--ursache-02122026).
 
 **M2/T7b (02.12.2026)** – `codex/t7b-supabase-cli-3` auf `main@94b4531` (T7a via #175). Supabase CLI 3.5.0, Postgres-Hauptversion 17, Edge-Policy `per_worker`. Der CI-Startbericht unterscheidet letzte und fehlgeschlagene Migrationen und gibt nur erlaubte SQLSTATE-Klassen aus. PR, DB-CI und Fehlerursache aus #154 stehen aus. [Übergabe und Nachweise](docs/quality/m2-befunde/triage.md#t7b--supabase-cli-3-02122026).

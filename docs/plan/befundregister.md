@@ -124,6 +124,8 @@ Code-Review des gemeinsamen Kandidaten durch Claude Code; Einzelheiten in [integ
 | M1-R5 | Tutor-Prüfbudget wird auch für inhaltlich ungültige Anfragen verbraucht | Offen, Produktentscheidung durch Phillip für Ziel A. T-Flake, 02.12.2026: Bei 500 vor dem Dispatch fiel keine Buchung an. Drei Wellen mit 503 zeigten 3, 11 und 4 Buchungen mehr als erfolgreiche Antworten. [Messung und drei Optionen](../quality/m2-befunde/triage.md#m1-r5--verbrauch-bei-fehlgeschlagenen-anfragen) · [Einzelfund](../quality/m2-befunde/triage.md#m1-r5). |
 | M1-R6 | Abhängigkeiten T7a (#171/#166), T7b (Supabase-CLI 3, #154), T7c (Audio API 1.0, #155) und T7d (Metro 58 / Expo SDK 58, #153) | 02.12.2026 · T7a über #175 integriert. T7b vorbereitet, PR und DB-CI ausstehend. [Startdiagnose und lokale Nachweise](../quality/m2-befunde/triage.md#t7b--supabase-cli-3-02122026). T7c und T7d bleiben im [Fertigstellungsplan](fertigstellung.md) offen. |
 
+Der technische Tutor-Paralleltest bleibt für Ziel A offen. T-Flake-2 reproduzierte den generischen HTTP 500 unter CLI 3.5.0. Der Upstream-Bericht liegt vor. Für die Angleichung fehlt eine unterstützte CLI-Einstellung. Phillip entscheidet separat über M1-R5. [Quellen und Messung](../quality/m2-befunde/triage.md#t-flake-2--runtime-grenzen-02122026).
+
 ## Nächste ausführbare Pakete
 
 Für den vorläufigen Ziel-A-Umfang zuerst die technischen S1- und S2-Befunde bearbeiten, dann Fach-/Produkt-/Rechtsentscheidungen und Geräteprüfungen gemäß den Abhängigkeiten einplanen. [Priorisierte Unter-IDs und relativer Umfang](../quality/m2-befunde/triage.md#folgepakete).

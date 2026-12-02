@@ -83,6 +83,7 @@ Die Reihenfolge beschreibt die Abhängigkeiten. M3, die Facharbeit aus M5 und vo
 - [ ] Harmonik- und Prüfungsaufgaben auf eindeutigen Kontext, sinnvolle Fehlerwiederholung, barrierefreie Bedienung und passende Fähigkeitsziele prüfen; bestätigte Lücken implementieren.
 - [ ] Lernziele der Stufen 3–4 mit den tatsächlichen Aufgaben abgleichen, insbesondere Modi, Formverlauf, Zwischendominanten, Voicings und Hörtraining.
 - [ ] Abhängigkeitspaket T7 abschließen. T7a ist über #175 integriert. T7b ist vorbereitet, DB-CI ausstehend. T7c und T7d offen.
+- [ ] Tutor-Paralleltest für Ziel A stabilisieren. T-Flake-2 hat den lokalen POST-500 mit einer eigenständigen Function reproduziert. Die CLI bietet keine unterstützte Angleichung. Upstream-Klärung durch Phillip und erneute 30/30-Abnahme stehen aus. [Quellen und Übergabe](../quality/m2-befunde/triage.md#t-flake-2--runtime-grenzen-02122026).
 - [ ] Die verbliebenen P4-Fragen prüfen: Chor-Kadenz V→iii, Grenzen nativer Zeitzuordnung, Cantus-Konventionen (Kennzeichnung am Korpus nachgerechnet; Quellenbeleg und phrygische Schlüsse offen) und die neuen Zeitreise-Hilfen (verraten die Lösung nicht; didaktische Abnahme offen). Musikalische Änderungen erst auf begründeter Fachentscheidung aufbauen.
 
 **Fertig, wenn:** Alle bestätigten Fehler behoben und getestet sind; verbleibende Einschränkungen sind ausdrücklich entschieden und für den vorgesehenen Release vertretbar. Historische Berichte werden nicht ungeprüft als aktuelle Fehlerliste übernommen.
