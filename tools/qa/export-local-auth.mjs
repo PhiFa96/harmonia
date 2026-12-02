@@ -3,24 +3,17 @@ import { execFileSync } from 'node:child_process';
 import { resolve, join } from 'node:path';
 import { writeFileSync, readdirSync, readFileSync } from 'node:fs';
 import { buildSite } from '../storefront/build.mjs';
+import { localSupabaseStatus } from '../../e2e/web/local-backend.mjs';
 const at = process.argv.indexOf('--output');
 if (at < 0 || !process.argv[at + 1]) throw Error('Explicit --output required');
 const output = resolve(process.argv[at + 1]);
-const status = JSON.parse(
-  execFileSync('pnpm', ['exec', 'supabase', 'status', '-o', 'json'], {
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'pipe'],
-  }),
-);
-const api = new URL(status.API_URL);
-if (api.protocol !== 'http:' || !['127.0.0.1', 'localhost'].includes(api.hostname))
-  throw Error('Local Supabase required');
+const { apiUrl: api, anonKey } = localSupabaseStatus();
 const env = {
   ...process.env,
   EXPO_NO_DOTENV: '1',
   APP_VARIANT: 'preview',
   EXPO_PUBLIC_SUPABASE_URL: api.origin,
-  EXPO_PUBLIC_SUPABASE_ANON_KEY: status.ANON_KEY,
+  EXPO_PUBLIC_SUPABASE_ANON_KEY: anonKey,
   EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: '',
 };
 for (const key of [

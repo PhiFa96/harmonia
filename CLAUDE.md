@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+**M2/T4b (02.12.2026)** – `codex/t4b-league-rush-auth` auf `main@8d46a5b` (#180). Alle sechs Liga-/Rush-Browserfälle verwenden echte Wegwerfsitzungen aus Supabase CLI 3.5.0. Fixture-Daten werden pro Fall entfernt, und die sechs Fälle sind für den bestehenden Supabase-Pflichtjob vorgesehen. Claude übernimmt PR und CI. Reale Konto-/Mehrgeräteabnahmen bleiben in M6/M8. [Übergabe und Nachweise](docs/quality/m2-befunde/triage.md#t4b--ligarush-mit-anmeldung-02122026).
+
 **M2/T7d (02.12.2026)** – `codex/t7d-expo-sdk-58` auf `main@3f8aa50` (#179). Expo 58.1.0, React Native 0.88.1, Metro Runtime 58.0.17. Der SQLite-Worker erweitert vorhandene Pools auf 32 Plätze und hält parallele Datenbanköffnungen getrennt. Android-CNG und Autolinking sind lokal geprüft. Native Builds und Geräteabnahme bleiben in M6 offen. [Übergabe und Nachweise](docs/quality/m2-befunde/triage.md#t7d--expo-sdk-58-02122026).
 
 **M2/T7c (02.12.2026)** – `codex/t7c-audio-api-1` auf `main@efc101d` (#178). Audio API 1.0.2 für Expo 57 und RN 0.86.3. Session-Optionen laufen über `setSystemOptions`. Der Recorder meldet weiter den Zeitpunkt des ersten Samples (ADR 0081). Android-CNG und Autolinking lokal geprüft. Native Geräteabnahme folgt in M6. [Übergabe und Nachweise](docs/quality/m2-befunde/triage.md#t7c--audio-api-1x-02122026).
