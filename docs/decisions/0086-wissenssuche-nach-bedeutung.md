@@ -12,6 +12,10 @@ Als nächsten Kandidaten eine lokal berechnete mehrsprachige Vektorsuche mit ver
 
 Für einen ausreichend guten Kandidaten Schwelle und Modellrevision vor der unabhängigen Prüfung festschreiben. Claude formuliert und nutzt einen eigenen Prüfsatz einmalig. Die Abnahme verlangt insgesamt mindestens 95 % Positivfälle und 90 % leere Negativfälle. Je Sprache gelten mindestens 90 % und 85 %. Der Zugriffsschutz der Vorschau und die kanonische Quellenauflösung bleiben Bedingungen für jede spätere Umsetzung.
 
+## W2-Stand vom 03.12.2026
+
+Der Modellzugriff ist an der Cloud-Netzrichtlinie gescheitert. E5 und die englische GTE-Vergleichsvariante haben daher noch keine Vektor-, Qualitäts- oder Ressourcenmessungen. Die W2-Messregeln für Cosinus-Schwelle und Rangfusion sind vorab dokumentiert. Eine Regel für den unabhängigen Prüfsatz setzt einen qualifizierten Abstimmungslauf voraus. [W2-Nachweise und Messregeln](../plan/wissenssuche-semantik.md#w2--lokale-vektorsuche-03122026)
+
 ## Folgen und Alternativen
 
 - Lokale Vektoren vermeiden eine zusätzliche Übermittlung von Nutzerfragen. Die Eignung im gemeinsamen Edge-CPU-Budget muss gemessen werden. Ein getrennt betriebener lokaler Dienst wäre eine eigene Architektur- und Betriebsentscheidung.

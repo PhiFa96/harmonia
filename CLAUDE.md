@@ -6,6 +6,8 @@
 
 **M2/W1 (02.12.2026)** – `codex/w1-knowledge-semantic-study` auf `main@8d46a5b`. 120 Positiv- und 60 Negativfragen am Vorschauindex 33. Wortsuche 49/120 und 0/60, Alias-FTS 52/120 und 0/60, lexikalische Fusion 8/120 und 60/60. Offline-Gewichte blockiert. P3-29.01, Vektormessung und Claudes unabhängiger Prüfsatz bleiben offen. [Triage](docs/quality/m2-befunde/triage.md#w1--wissenssuche-nach-bedeutung-02122026) · [ADR-Entwurf 0086](docs/decisions/0086-wissenssuche-nach-bedeutung.md).
 
+**M2/W2 (03.12.2026)** – `codex/w2-knowledge-vector-search` auf `a5085c1` (#182). Modellbeschaffung durch Cloud-Egress blockiert (CONNECT 403). Die Messregeln für V2/V3b auf dem W1-Satz stehen fest. Vektorergebnisse, Worker-Messung und Prüfsatz bleiben offen. [W2-Triage](docs/quality/m2-befunde/triage.md#w2--modellbeschaffung-und-messregeln-03122026).
+
 **M2/T7c (02.12.2026)** – `codex/t7c-audio-api-1` auf `main@efc101d` (#178). Audio API 1.0.2 für Expo 57 und RN 0.86.3. Session-Optionen laufen über `setSystemOptions`. Der Recorder meldet weiter den Zeitpunkt des ersten Samples (ADR 0081). Android-CNG und Autolinking lokal geprüft. Native Geräteabnahme folgt in M6. [Übergabe und Nachweise](docs/quality/m2-befunde/triage.md#t7c--audio-api-1x-02122026).
 
 **M2/T-Flake-2 (02.12.2026)** – Für CLI 3.5.0 ist kein unterstützter CPU-Limitschalter belegt. Supabase dokumentiert 2 s CPU je gehostetem Worker und das Retirement, veröffentlicht aber keinen Softwert. Die generische lokale Reproduktion liefert acht `WorkerAlreadyRetired`-500. Phillip reicht den vorbereiteten Upstream-Bericht ein. [Quellen, Messungen und Übergabe](docs/quality/m2-befunde/triage.md#t-flake-2--runtime-grenzen-02122026).

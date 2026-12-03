@@ -108,3 +108,38 @@ node tools/knowledge-semantic-measure.mjs --holdout /pfad/zum/unabhaengigen-prue
 ```
 
 Der Aufruf bindet die Eingabedatei per SHA-256 und reserviert den einmaligen Lauf vor der ersten Suchanfrage in `holdout-attempt.json`. `holdout.json` enthält die Bewertung mit der zuvor gewählten Regel. Die Abnahme verlangt **mindestens 95 % Positivfälle und 90 % leere Negativfälle insgesamt** und **je Sprache mindestens 90 % bzw. 85 %**. Ein verfehltes Kriterium ergibt Exit-Code 1. Der eingefrorene W1-Punkt ist ausdrücklich ein Diagnosepunkt unterhalb der Abstimmungskriterien. Kein neuer Prüfsatz wurde in W1 erstellt oder ausgewertet.
+
+## W2 – Lokale Vektorsuche (03.12.2026)
+
+**Entwurf · Messung bei der Modellbeschaffung blockiert.** Basis `a5085c10ccd03896566274cf6f4d7425027271e7` aus PR #182, der bei Beginn offen war. Der W1-Abstimmungssatz bleibt mit 120 Positiv- und 60 Negativfragen die Grundlage. Seine Datei `tools/knowledge-semantic-tuning.ts` hat SHA-256 `9a353a2f57e5f56e72da1f99f67921325c8ef106f24f99e262860bbbc70e5786`.
+
+| Zugriff | Beobachtung am 03.12.2026 | Ergebnis |
+| --- | --- | --- |
+| `huggingface.co` · E5-Revisionsmetadaten und GTE-ONNX | HTTPS-CONNECT mit HTTP 403, `curl` Exit 56 | Cloud-Egress blockiert beide Aufrufe vor dem Zielserver. Keine Modellbytes, Revision oder Dateiprüfsummen verifiziert |
+| `us.aws.cdn.hf.co` · vorgesehener CDN-Host | Fehlt ebenfalls in der wirksamen Allowlist | Kein Redirect erreicht und kein CDN-Download ausgeführt |
+| Antrag auf beide konkreten Hostfreigaben | Cloud-Tool meldet `INVALID_ARGUMENT` und verweist auf die veröffentlichte Umgebungskonfiguration | Die beiden Einträge brauchen eine Freigabe in der Quellkonfiguration der Cloud-Umgebung |
+
+Der E5-Kandidat ist `intfloat/multilingual-e5-small` (MIT laut Modellkarte). Die angegebene Revision `614241f622f53c4eeff9890bdc4f31cfecc418b3` ist der zu verifizierende Stand. Sobald die Beschaffung möglich ist, von der verifizierten Revision `onnx/model.onnx`, Tokenizer und tatsächlich benötigte Konfigurationsdateien beziehen. Modellmanifest mit Dateigröße und SHA-256 versionieren, Gewichte ausschließlich im ignorierten Cache speichern. Vor jeder Nutzung Größe und Prüfsumme abgleichen. Nur die beiden genannten Hosts verwenden. Für GTE gilt derselbe Beschaffungsblocker. Seine Ergebnisse würden als Englisch-Vergleich geführt. [E5-Modellkarte](https://huggingface.co/intfloat/multilingual-e5-small) · [GTE-Quellpfade der lokalen Edge Runtime](https://github.com/supabase/edge-runtime/blob/v1.80.0/ext/ai/consts.rs)
+
+### Vergleichsstand
+
+Die ersten fünf Zeilen zeigen den Stand aus W1.
+
+| Variante | Zielartikel / 120 | Leer / 60 | p95 lokal |
+| --- | ---: | ---: | ---: |
+| W1 · Wortsuche | 49 | 0 | 59,37 ms |
+| W1 · V1 Themenaliase | 52 | 0 | 117,53 ms |
+| W1 · V3 Wortsuche + V1 bei Schwelle 0,66 | 8 | 60 | 168,77 ms |
+| W1 · V4 Verzeichnis, Simulation | 1 | 16 | 0,27 ms reine Fixture-Mechanik |
+| W1 · V5 externer Dienst, Dokumentation | – | – | – |
+| W2 · V2 E5 | offen | offen | offen |
+| W2 · V3b Wortsuche + E5 | offen | offen | offen |
+| W2 · V2/V3b mit Edge-GTE, en-US und en-GB | offen | offen | offen |
+
+### Vor dem Messlauf festgelegtes Verfahren
+
+- **Index.** Aus Titel, Abschnittsüberschrift und Abschnittstext mit `passage:` Absatzvektoren für alle 1.119 Vorschauabschnitte bilden. Für Fragen `query:` verwenden. Mittelwert mit der Attention-Maske bilden und den Vektor L2-normalisieren. Revision, verifizierte Dateihashes, Abschnittszahl, Dimension, Speicherort und Bauzeit erfassen. Im separaten PostgreSQL-17-Testcluster per exakter Cosinusdistanz in `pgvector` sortieren, jeweils nach Sprache filtern und die Transaktion zurückrollen.
+- **V2 und V3b.** V2 nimmt die besten 24 Abschnittskandidaten nach Cosinusähnlichkeit. V3b nimmt die Vereinigung dieser Liste mit den besten 24 Treffern der bestehenden Wortsuche. In beiden Varianten muss jeder Abschnitt die gleiche Cosinusschwelle erreichen. V3b bestimmt die Reihenfolge der zugelassenen Abschnitte mit Reciprocal Rank Fusion (`k = 60`) aus den ursprünglichen Ranglisten. Für reine Worttreffer wird die Cosinusähnlichkeit ebenfalls berechnet. Dadurch lässt sich getrennt ablesen, ob die Vektoren einen Kandidaten finden, die Schwelle ihn zulässt und die Rangfusion ihm einen Platz im Paket verschafft. Beide Varianten verwenden `selectKnowledgeChunks` mit dem bestehenden Paketbudget.
+- **Abstimmung.** Cosinusschwellen von 0 bis 1 in Schritten von 0,01 prüfen. Ein zusätzlicher Diagnosepunkt verwendet die Ranglisten ohne Schwelle. Je Variante Kandidatenabdeckung vor der Schwelle, Zielartikel im Dokumentpaket, leere Negative und nahe Negative ausweisen. Positivtreffer nach Sprache und Zielstufe auswerten. Zu jedem Fehlfall Zielartikel und tatsächliche Ausgabe aufzeichnen. Je Positivfrage die höchste Ähnlichkeit eines Zielabschnitts im Kandidatensatz bestimmen. Den kleinsten dieser Werte minus Schwelle als Abstand berichten und fehlende Zielartikel separat zählen. Für E5 gelten mindestens 95 % Positivtreffer und 90 % leere Negativpakete insgesamt (114/120 bzw. 54/60) sowie 90 % bzw. 85 % pro Sprache (36/40 bzw. 17/20). GTE erhält eine eigene Auswertung für en-US/en-GB. Nur eine auf dem gesamten W1-Satz qualifizierte Regel kommt für den Prüfsatz infrage. Als Auswahlmaß unter qualifizierten Regeln den Mittelwert aus Positiv- und Negativquote verwenden. Bei Gleichstand erhalten die höhere Schwelle und danach die einfachere V2 Vorrang. Verfehlen alle Punkte das Kriterium, den nach demselben Maß besten Punkt als Diagnose berichten.
+- **Ressourcen.** Ein isolierter Deno-Prozess bzw. lokaler Edge-Worker erfasst Modellladezeit und Prozess-CPU beim Kaltstart sowie die Speicherzunahme nach dem Laden. Bei mindestens 100 warmen Einzelanfragen CPU und Dauer als p50/p95 sowie die Spitzen-RSS ausweisen. Zehn parallele Anfragen an denselben Worker senden und kumulierte CPU sowie maximale RSS messen. Die gehostete Grenze von 2 s CPU je Worker ist ein gemeinsames Budget mit dem Tutor. Falls dieses Budget mit der gemessenen Last nicht plausibel eingehalten wird, bleiben ein getrennter Inferenzdienst und Vorberechnung Architekturentscheidungen für M3/M4. [Edge-Limits](https://supabase.com/docs/guides/functions/limits)
+- **Prüfsatz.** Eine qualifizierte W2-Regel bindet den Vorschauindex, Modell-ID und Revision, Gewichts- und Tokenizerprüfsummen sowie Messcode. Solange die Messung blockiert ist, existiert keine W2-Regel für `--holdout`. Die unabhängige Auswertung verbleibt bei Claude.

@@ -2103,6 +2103,15 @@ Der Regelabdruck bindet Snapshot, Aliasquellen und Messcode. Der Aufruf `--holdo
 
 `pnpm lint` mit 8.192 MiB, `pnpm typecheck`, `pnpm format:check`, `pnpm check:content` und `pnpm check:i18n` bestanden. `pnpm test:tools` meldete 346/346 und 39/39 bestandene Tests. Der Inhaltscheck meldete 195 interne und 0 freigegebene Lektionen.
 
+## W2 – Modellbeschaffung und Messregeln (03.12.2026)
+
+P3-29.01. Basis `a5085c10ccd03896566274cf6f4d7425027271e7` (PR #182 bei Start offen). Die W1-Fragendatei hat weiterhin SHA-256 `9a353a2f57e5f56e72da1f99f67921325c8ef106f24f99e262860bbbc70e5786`. Der Aufruf der E5-Revisionsmetadaten und der Aufruf der GTE-ONNX-Datei an `huggingface.co` brachen beim HTTPS-CONNECT mit 403 (`curl` Exit 56) ab. `us.aws.cdn.hf.co` fehlt ebenfalls in der wirksamen Egress-Policy. Der Antrag auf beide Hostfreigaben wurde mit `INVALID_ARGUMENT` wegen der veröffentlichten Umgebungskonfiguration zurückgewiesen.
+
+W2 hält an der Modellbeschaffung. V2/V3b, die Prüfung der Modelldateien sowie CPU/RSS in Deno oder Edge bleiben offen. Die Vergleichstabelle kennzeichnet die vorhandenen W1-Werte. Die vorab festgelegten W2-Messregeln decken den identischen Abstimmungssatz, Kandidatenabdeckung, Cosinusschwelle, Rangfusion und Worker-Budget ab. Für Claude gibt es noch keine qualifizierte W2-Regel. [W2-Messregeln und Blocker](../../plan/wissenssuche-semantik.md#w2--lokale-vektorsuche-03122026) · [PR-Beschreibung](../w2/pr-beschreibung.md)
+
+
+`pnpm lint` mit 8.192 MiB, `pnpm typecheck`, `pnpm format:check`, `pnpm check:content` und `pnpm check:i18n` bestanden. `pnpm test:tools` meldete 346/346 plus 39/39 bestandene Tests. Der Inhaltscheck meldete 195 interne und 0 freigegebene Lektionen.
+
 ## T7d – Expo SDK 58 (02.12.2026)
 
 Branch `codex/t7d-expo-sdk-58` auf `origin/main@3f8aa50f737a9376f499e3ef736dff129b5d36d4` (T7c, #179). Expo 58.1.0 ersetzt SDK 57.0.34. React Native ist auf 0.88.1, Metro Runtime auf 58.0.17. npm führte am 02.12.2026 das am 26.11.2026 veröffentlichte Expo 58.1.0 als `latest` und 57.0.34 als `sdk-57`. Der Katalog steht auf Version 33. Alle 195 Lektionen tragen `entwurf`, der Produktionskatalog enthält 0 Lektionen. P4.01 ist zurückgestellt. [npm-Tags](https://registry.npmjs.org/-/package/expo/dist-tags) · [SDK-58-Paket mit bundledNativeModules.json](https://registry.npmjs.org/expo/-/expo-58.1.0.tgz) · [Dependabot #153](https://github.com/PhiFa96/harmonia/pull/153) · [PR-Beschreibung](../t7d/pr-beschreibung.md).
