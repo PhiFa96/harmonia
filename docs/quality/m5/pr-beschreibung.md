@@ -18,7 +18,7 @@ Gezählt wurden die Einträge des aktuellen Katalogs und seiner Abhängigkeitsh�
 | 1 | 13 | 37 | 78 | 624 | 106 | 13 | 258 | 12,0 s | 14.361.060 Byte |
 | 2 | 17 | 49 | 59 | 472 | 147 | 17 | 377 | 14,3 s | 14.951.999 Byte |
 
-Der Test zieht je Stufe fünf Aufgaben mit einem festen Zufallsseed. Direkter Generator- und Engine-Aufruf bestätigen Lösung, Optionen, Übersetzungen, Hinweise und Erklärung in der Mappe. Die Prüfmappen liegen unter `artifacts/quality/m5-pruefmappe/`; `index.html` zeigt den jeweiligen Einstieg.
+Der Test zieht je Stufe fünf Aufgaben mit einem festen Zufallsseed. Direkter Generator- und Engine-Aufruf bestätigen Lösung, Optionen, Übersetzungen, Hinweise und Erklärung in der Mappe. Die Prüfmappen liegen unter `artifacts/quality/m5-pruefmappe/`. `index.html` zeigt den jeweiligen Einstieg.
 
 ## Übergabe
 
@@ -30,4 +30,6 @@ Der Test zieht je Stufe fünf Aufgaben mit einem festen Zufallsseed. Direkter Ge
 
 - Beide vollständigen Mappen und der Lauf mit `--unit fundament.reading-and-listening` wurden erzeugt. Chromium hat die eingebettete Bravura-Schrift und die SVGs geladen.
 - `content:release --plan fundament.reading-and-listening.1` listete zwölf Datensätze mit ausstehenden Durchgängen. `--apply` wies denselben Umfang ab. Der Arbeitsstand blieb unverändert.
-- `pnpm check:content`, `pnpm check:i18n` und `pnpm check:deno` sind bestanden. `pnpm check:content:bundle` hat 50 JavaScript-Dateien und die HTML-Dateien des frischen Produktions-Exports geprüft.
+- `pnpm lint` mit `NODE_OPTIONS=--max-old-space-size=8192`, `pnpm typecheck`, `pnpm check:content`, `pnpm check:i18n` und `pnpm check:deno` sind bestanden. `pnpm check:content:bundle` hat 50 JavaScript-Dateien und die HTML-Dateien des frischen Produktions-Exports geprüft.
+- `pnpm test:tools` bestand in beiden Testgruppen mit insgesamt 395 Tests. Darunter sind die M5-Fixtures sowie die zehn Stichproben der echten Mappen.
+- Der erste `pnpm test`-Lauf traf das Zeitlimit im Dreiklangtest. Der Wiederholungslauf mit einem Vitest-Worker bestand alle 3.995 Pakettests. Im parallelen App-Lauf bestanden 106 von 108 Suiten. Der Navigationstest in `lesson.test.tsx` traf das Zeitlimit und bestand einzeln. Der Worker für `level-two-complete.test.tsx` erreichte den Standard-Heap. Die isolierte Suite bestand alle 43 Fälle in einem Jest-Prozess mit `NODE_OPTIONS=--max-old-space-size=6144`. Damit sind alle App-Fälle über die Läufe hinweg geprüft. Der unveränderte Vollaufruf endete wegen der genannten Ressourcenlimits mit einem Fehlercode.
