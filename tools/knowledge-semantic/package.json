@@ -1,0 +1,7 @@
+{
+  "name": "harmonia-knowledge-semantic-study",
+  "private": true,
+  "devDependencies": {
+    "@anthropic-ai/tokenizer": "0.0.4"
+  }
+}
