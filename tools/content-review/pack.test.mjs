@@ -1,0 +1,149 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { catalogue } from '../../packages/content/src/authoring.ts';
+import { contentMessages } from '../../packages/i18n/src/authoring-content-messages.ts';
+import { reviewSheetSchema } from '../../packages/content/src/release-log-schema.ts';
+import {
+  createRng,
+  generateExercise,
+  evaluateExercise,
+  expectedAnswer,
+  exerciseHints,
+  hintText,
+  exerciseFeedback,
+  exercisePrompt,
+  choiceLabel,
+  lessonReviewItem,
+} from '../../packages/exercises/src/index.ts';
+import { APP_LOCALES } from '../../packages/i18n/src/index.ts';
+import { buildPack, escape, PACK_MARKER } from './pack.mjs';
+import { fixtureCatalogue, fixtureMessages } from './fixture.ts';
+import { readJson, root } from './repository.mjs';
+
+const doubts = {
+  schemaVersion: 1,
+  entries: [
+    {
+      stufe: 1,
+      quelle: { datei: 'fixture.md', abschnitt: 'A' },
+      ids: ['m5-test.card'],
+      zweifel: 'Offener Befund im Fixture',
+    },
+  ],
+};
+
+test('Prüfmappe der Fixture ist byteidentisch, scriptfrei und mit leerem kompatiblem Bogen', async () => {
+  const options = {
+    catalogue: fixtureCatalogue,
+    messages: fixtureMessages,
+    doubts,
+    root,
+    level: 1,
+    unitId: 'm5-test.unit',
+  };
+  const first = await buildPack(options);
+  assert.deepEqual(await buildPack(options), first);
+  const html = first.files.get('m5-test.unit.html');
+  for (const [file, text] of first.files)
+    if (file.endsWith('.html')) assert.doesNotMatch(text, /<script\b/iu);
+  assert.match(html, /&lt;script&gt;tag&lt;\/script&gt;/u);
+  assert.match(html, /<svg\b/u);
+  assert.match(html, /class="difference"/u);
+  assert.match(html, /Full article content/u);
+  assert.match(html, /Offener Befund im Fixture/u);
+  assert.match(html, /90 BPM/u);
+  const sheet = reviewSheetSchema.parse(JSON.parse(first.files.get('pruefbogen-stufe-1.json')));
+  assert.equal(sheet.rows.length, 9);
+  assert.ok(sheet.rows.every(({ result, remark }) => result === null && remark === ''));
+  assert.equal(first.counts.examples, 8);
+});
+
+test('zehn Stichproben aus beiden echten Prüfmappen stimmen mit direkter Generator- und Engineprüfung überein', async () => {
+  const rng = createRng('m5-unabhaengige-stichprobe-v1');
+  for (const level of [1, 2]) {
+    const { files, counts } = await buildPack({
+      catalogue,
+      messages: contentMessages,
+      doubts: { entries: [] },
+      root,
+      level,
+    });
+    const samples = [];
+    for (const [file, html] of files) {
+      if (!file.endsWith('.html') || file === 'index.html') continue;
+      const matches = [...html.matchAll(/data-example="([^"]+)"/gu)];
+      for (const [index, match] of matches.entries())
+        samples.push({ id: match[1], markup: html.slice(match.index, matches[index + 1]?.index) });
+    }
+    assert.equal(samples.length, counts.examples);
+    for (let selection = 0; selection < 5; selection++) {
+      const row = rng.pick(samples);
+      samples.splice(samples.indexOf(row), 1);
+      const [setId, index, seed] = row.id.split(':');
+      const set = catalogue.exerciseSets.find((entry) => entry.id === setId);
+      const spec = set.exercises[Number(index)].spec;
+      const original = generateExercise(spec, createRng(Number(seed)));
+      const retry = lessonReviewItem(
+        { id: 'm5-independent-test', contentVersion: 1, exercises: [spec] },
+        Number(seed),
+        0,
+      );
+      const [first, repeated] = row.markup.split('<details class="retry">');
+      assertProof(original, first);
+      assertProof(retry, repeated);
+    }
+  }
+  function assertProof(item, markup) {
+    const derived = expectedAnswer(item);
+    const result = evaluateExercise(item, derived);
+    assert.ok(result.validAnswer && result.correct, item.type);
+    assert.ok(markup.includes(`data-answer="${escape(result.expected)}"`));
+    for (const locale of APP_LOCALES) {
+      const feedback = exerciseFeedback(item, result, locale);
+      for (const proof of [
+        exercisePrompt(item, locale),
+        choiceLabel(item, result.expected, locale),
+        ...item.choices.map((id) => choiceLabel(item, id, locale)),
+        ...[1, 2, 3].map((level) => hintText(item, exerciseHints(item, level), locale)),
+        feedback.title,
+        feedback.message,
+      ])
+        assert.ok(markup.includes(escape(proof)), `${item.type} ${locale}: ${proof}`);
+    }
+  }
+});
+
+test('Register belegt die verlangten Quelldateien und verweist auf reale Katalog-IDs', () => {
+  const register = readJson(join(root, 'docs/quality/m5/offene-zweifel.json'));
+  const allIds = new Set(
+    Object.values(catalogue)
+      .filter(Array.isArray)
+      .flat()
+      .map(({ id }) => id),
+  );
+  const sources = new Set(register.entries.map(({ quelle }) => quelle.datei));
+  assert.equal(sources.size, 9);
+  for (const row of register.entries) {
+    assert.ok(
+      row.ids.every((id) => allIds.has(id)),
+      row.zweifel,
+    );
+    assert.ok(row.ids.length || row.zuordnung === 'unsicher');
+  }
+});
+
+test('Bundle-Prüfung sperrt versehentlich kopierte Prüfmappe', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'harmonia-review-bundle-'));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  writeFileSync(join(directory, 'prod.js'), 'console.log("app");');
+  writeFileSync(join(directory, 'renamed.html'), `<meta name="${PACK_MARKER}">`);
+  const result = spawnSync(process.execPath, ['tools/check-public-bundle.mjs', directory], {
+    cwd: root,
+  });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr.toString(), /Interne M5-Prüfmappe im öffentlichen Export/u);
+});

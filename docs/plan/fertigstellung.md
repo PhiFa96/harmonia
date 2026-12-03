@@ -150,6 +150,8 @@ M3 kann parallel zu M1/M2 beginnen. **P4.01 bleibt bis F14 und Klärung der rech
 
 ### M5 – Inhalte tatsächlich freigeben
 
+- Technisches Freigabeprotokoll und reproduzierbare Prüfmappen für Stufen 1–2. [Ablauf](m5-freigabeverfahren.md) · [Übergabe](../quality/m5/pr-beschreibung.md)
+
 - [ ] Stufen **1–2 zuerst**, danach **3–4**, danach **5** fachlich und sprachlich abschließen.
 - [ ] Offene Literatur-/Quellenfragen, Konventionen und Zweifel aus früheren Prüfungen nachvollziehbar entscheiden.
 - [ ] Lernziele, Aufgaben, Antworten, Hinweise, Notenbilder, Hörbeispiele und DE/en-US/en-GB gemeinsam prüfen.

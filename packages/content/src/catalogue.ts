@@ -1,5 +1,5 @@
 import { COLLECTIONS, catalogueSchema } from './catalogue-schema.ts';
-import type { ContentCatalogue, ContentRecord } from './catalogue-schema.ts';
+import type { ContentCatalogue, ContentKind, ContentRecord } from './catalogue-schema.ts';
 import { lessonSchema } from './schema.ts';
 import type { LessonContent } from './schema.ts';
 
@@ -32,22 +32,81 @@ export function textAt(tree: TextTree, key: string): string | undefined {
   return typeof value === 'string' ? value : undefined;
 }
 
-/** Alle Textreferenzen, einschließlich der Notenbeispiel-Beschriftungen. */
+export function recordTextKeys(record: ContentRecord): string[] {
+  const keys = [record.titleKey];
+  if ('bodyKey' in record)
+    keys.push(record.bodyKey, ...record.examples.map((example) => example.captionKey));
+  if ('sections' in record)
+    for (const section of record.sections)
+      keys.push(
+        section.headingKey,
+        section.bodyKey,
+        ...section.examples.map((example) => example.captionKey),
+      );
+  return [...new Set(keys)].sort();
+}
+
 export function textKeys(catalogue: ContentCatalogue): string[] {
-  const keys = new Set<string>();
-  for (const collection of COLLECTIONS)
-    for (const record of catalogue[collection]) keys.add(record.titleKey);
-  for (const card of catalogue.knowledgeCards) {
-    keys.add(card.bodyKey);
-    for (const example of card.examples) keys.add(example.captionKey);
+  return [
+    ...new Set(COLLECTIONS.flatMap((kind) => catalogue[kind].flatMap(recordTextKeys))),
+  ].sort();
+}
+
+export function nestedTextKeys(text: string): string[] {
+  return [...text.matchAll(/\$t\(\s*([^,),]+)/g)].flatMap((match) => {
+    const key = match[1]?.trim();
+    return key ? [key] : [];
+  });
+}
+
+export function nestedContentKeys(text: string): string[] {
+  return nestedTextKeys(text)
+    .map((key) => key.replace(/^translation:/, ''))
+    .filter((key) => key.startsWith('content.'));
+}
+
+export interface ContentReference {
+  readonly id: string;
+  readonly kind: ContentKind;
+}
+
+export function recordReferences(record: ContentRecord): ContentReference[] {
+  const references: ContentReference[] = [];
+  if ('areaId' in record) references.push({ id: record.areaId, kind: 'areas' });
+  if ('levelId' in record) references.push({ id: record.levelId, kind: 'levels' });
+  if ('prerequisites' in record)
+    references.push(...record.prerequisites.map((id) => ({ id, kind: 'skills' as const })));
+  if ('skillIds' in record)
+    references.push(...record.skillIds.map((id) => ({ id, kind: 'skills' as const })));
+  if ('unitId' in record) {
+    references.push({ id: record.unitId, kind: 'units' });
+    references.push(
+      ...record.introductionCardIds.map((id) => ({ id, kind: 'knowledgeCards' as const })),
+    );
+    references.push(...record.exerciseSetIds.map((id) => ({ id, kind: 'exerciseSets' as const })));
   }
-  for (const article of catalogue.knowledgeArticles)
-    for (const section of article.sections) {
-      keys.add(section.headingKey);
-      keys.add(section.bodyKey);
-      for (const example of section.examples) keys.add(example.captionKey);
-    }
-  return [...keys].sort();
+  return references;
+}
+
+/** Wissensartikel für die direkt geübten Fähigkeiten, sobald alle Voraussetzungen auf der Stufe liegen. */
+export function catalogueLessonArticles(catalogue: ContentCatalogue) {
+  const levels = new Map(catalogue.levels.map((level) => [level.id, level.number]));
+  const stages = new Map(catalogue.units.map((unit) => [unit.id, levels.get(unit.levelId)]));
+  const introduced = new Map<string, number>();
+  for (const lesson of catalogue.lessons) {
+    const stage = stages.get(lesson.unitId) ?? Infinity;
+    for (const id of lesson.skillIds)
+      introduced.set(id, Math.min(introduced.get(id) ?? Infinity, stage));
+  }
+  return (lesson: ContentCatalogue['lessons'][number]) => {
+    const stage = stages.get(lesson.unitId);
+    if (stage === undefined) return [];
+    return catalogue.knowledgeArticles.filter(
+      (article) =>
+        article.skillIds.some((id) => lesson.skillIds.includes(id)) &&
+        article.skillIds.every((id) => (introduced.get(id) ?? Infinity) <= stage),
+    );
+  };
 }
 
 export function parseCatalogue(input: unknown, checks?: ContentChecks): ContentCatalogue {
@@ -72,30 +131,19 @@ export function parseCatalogue(input: unknown, checks?: ContentChecks): ContentC
     else if (owner.status === 'freigegeben' && target.status !== 'freigegeben')
       problems.push(`${owner.id}: freigegebener Inhalt verweist auf ${target.status} ${id}`);
   }
+  for (const kind of COLLECTIONS)
+    for (const record of catalogue[kind])
+      for (const edge of recordReferences(record)) reference(record, edge.id, edge.kind);
   const levelNumbers = new Set<string>();
   for (const level of catalogue.levels) {
-    reference(level, level.areaId, 'areas');
     const key = `${level.areaId}:${String(level.number)}`;
     if (levelNumbers.has(key)) problems.push(`${level.id}: Stufennummer im Bereich doppelt`);
     levelNumbers.add(key);
   }
-  for (const unit of catalogue.units) reference(unit, unit.levelId, 'levels');
-  for (const skill of catalogue.skills) {
-    reference(skill, skill.areaId, 'areas');
-    for (const id of skill.prerequisites) reference(skill, id, 'skills');
-  }
-  for (const record of [
-    ...catalogue.exerciseSets,
-    ...catalogue.knowledgeCards,
-    ...catalogue.knowledgeArticles,
-    ...catalogue.lessons,
-  ]) {
-    for (const id of record.skillIds) reference(record, id, 'skills');
-  }
+  const articlesFor = catalogueLessonArticles(catalogue);
   for (const lesson of catalogue.lessons) {
-    reference(lesson, lesson.unitId, 'units');
-    for (const id of lesson.introductionCardIds) reference(lesson, id, 'knowledgeCards');
-    for (const id of lesson.exerciseSetIds) reference(lesson, id, 'exerciseSets');
+    if (lesson.status === 'freigegeben')
+      for (const article of articlesFor(lesson)) reference(lesson, article.id, 'knowledgeArticles');
     const total = catalogue.exerciseSets
       .filter((set) => lesson.exerciseSetIds.includes(set.id))
       .reduce(
@@ -167,11 +215,7 @@ export function parseCatalogue(input: unknown, checks?: ContentChecks): ContentC
     for (const locale of ['de', 'en-US', 'en-GB'] as const) {
       const nested = new Map<string, string[]>();
       for (const key of knownKeys) {
-        const targets = [
-          ...(textAt(checks.messages[locale], key) ?? '').matchAll(
-            /\$t\(\s*(?:translation:)?(content\.[^,)]+)/g,
-          ),
-        ].map((match) => match[1]?.trim() ?? '');
+        const targets = nestedContentKeys(textAt(checks.messages[locale], key) ?? '');
         nested.set(key, targets);
         for (const target of targets) {
           if (!knownKeys.has(target))

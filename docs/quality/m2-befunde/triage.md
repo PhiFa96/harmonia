@@ -2283,3 +2283,8 @@ Der DB-Job von PR #180 war grün. Der anschließende Lauf 343 auf `main@8d46a5b`
 | Workflow und Inhalt | `actionlint` 1.7.11 und `pnpm check:content` bestanden. 195 interne, 0 freigegebene Lektionen |
 
 Die M6/M8-Abnahme mit realen Konten und Geräten bleibt offen. Einladungsdomain P3-30.04 bleibt in M4. [Vorbereitete PR-Beschreibung](../t4b/pr-beschreibung.md)
+
+
+## M5 – Freigabeprotokoll und Prüfmappen (03.12.2026)
+
+Die Werkzeuge binden beide Prüfdurchgänge an denselben aktuellen Prüfwert und erzwingen die vollständige Abhängigkeitshülle. Stufen 1–2 sind als lokale HTML-Mappen reproduzierbar. Das Register übernimmt offene Quellenbefunde zur fachlichen Entscheidung. Der Katalog behält 1171 Entwürfe. Die fachlichen Entscheidungen, echte Berichte und alle Freigaben bleiben bei Claude. [Übergabe](../m5/pr-beschreibung.md) · [Ablauf](../../plan/m5-freigabeverfahren.md)

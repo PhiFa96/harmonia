@@ -113,11 +113,20 @@ for (const [locale, messages] of Object.entries(levelFiveDraft))
       )
     )
       forbidden.set(value, `P4.19 ${locale}.${key}`);
+const privatePackMarker = 'harmonia-m5-private-review-pack';
+forbidden.set(privatePackMarker, 'M5-Prüfmappe');
 function visit(path) {
   for (const entry of readdirSync(path, { withFileTypes: true })) {
     const full = resolve(path, entry.name);
     if (entry.isDirectory()) visit(full);
-    else if (entry.isFile() && entry.name.endsWith('.js')) files.push(full);
+    else if (entry.isFile()) {
+      if (
+        /^pruefbogen-stufe-[12]\.json$/u.test(entry.name) ||
+        (/\.html?$/iu.test(entry.name) && readFileSync(full, 'utf8').includes(privatePackMarker))
+      )
+        throw new Error(`Interne M5-Prüfmappe im öffentlichen Export: ${full}`);
+      if (entry.name.endsWith('.js')) files.push(full);
+    }
   }
 }
 visit(directory);
