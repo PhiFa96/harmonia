@@ -14,7 +14,7 @@ Für einen ausreichend guten Kandidaten Schwelle und Modellrevision vor der unab
 
 ## W2-Stand vom 03.12.2026
 
-Der Modellzugriff ist an der Cloud-Netzrichtlinie gescheitert. E5 und die englische GTE-Vergleichsvariante haben daher noch keine Vektor-, Qualitäts- oder Ressourcenmessungen. Die W2-Messregeln für Cosinus-Schwelle und Rangfusion sind vorab dokumentiert. Eine Regel für den unabhängigen Prüfsatz setzt einen qualifizierten Abstimmungslauf voraus. [W2-Nachweise und Messregeln](../plan/wissenssuche-semantik.md#w2--lokale-vektorsuche-03122026)
+In der Codex-Umgebung scheiterte der Modellzugriff an der Netzrichtlinie. Claude hat die vorab festgelegte Messung danach selbst ausgeführt. Keine Variante qualifiziert sich: Der beste Punkt (Wortsuche + E5, Cosinus 0,84) findet 59/120 Zielartikel bei 59/60 leeren Negativpaketen. Die englische GTE-Variante erreicht 42/80 und 40/40. Ohne Schwelle landet das Ziel nur in 64/120 Paketen, die Rangfolge ist also der Engpass. E5 überschreitet zudem beim Kaltstart das gehostete Budget von 2 s CPU und 256 MB. Kleine lokale Embeddingmodelle scheiden damit als Lösung für P3-29.01 aus. Es gibt keine eingefrorene W2-Regel, der versiegelte Prüfsatz blieb ungenutzt. [W2-Nachweise und Messregeln](../plan/wissenssuche-semantik.md#w2--lokale-vektorsuche-03122026)
 
 ## Folgen und Alternativen
 

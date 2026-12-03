@@ -1,23 +1,34 @@
 ## Arbeitsschritt
 
-W2 · Lokale Vektorsuche für P3-29.01. Basis `a5085c10ccd03896566274cf6f4d7425027271e7` aus PR #182, bei Start offen. Branch `codex/w2-knowledge-vector-search`.
+W2 · Lokale Vektorsuche für P3-29.01. Messregeln von Codex auf `codex/w2-knowledge-vector-search` (Basis `a5085c1`, PR #182). Die Messung hat Claude am 03.12.2026 selbst ausgeführt, weil die Codex-Umgebung keine Modellgewichte laden konnte.
 
 ## Was ändert sich?
 
-- Dokumentierter Modellbeschaffungsblocker. HTTPS-CONNECT zu `huggingface.co` endet mit HTTP 403 (`curl` Exit 56). `us.aws.cdn.hf.co` fehlt ebenfalls in der wirksamen Cloud-Allowlist. Der Antrag auf die beiden Hostfreigaben wurde von der veröffentlichten Umgebungskonfiguration zurückgewiesen.
-- Messregeln vorab festgelegt. V2 verwendet die ersten 24 Cosinustreffer, V3b zusätzlich eine Rangfusion mit der Wortsuche. Der W1-Abstimmungssatz ist bytegleich. Der ADR-Entwurf 0086 bleibt vorgeschlagen.
+- Neues Messwerkzeug `tools/knowledge-semantic-vector.mjs` für V2 (Vektorsuche) und V3b (Wortsuche + Vektor, RRF k = 60) nach den vorab festgelegten Regeln. Das W1-Werkzeug bleibt unverändert.
+- `tools/knowledge-semantic/embedding.mjs` mit versioniertem Modellmanifest für `intfloat/multilingual-e5-small` und `Supabase/gte-small`: Revision, Dateigrößen und SHA-256. Die Gewichte liegen nur im ignorierten Cache und werden vor jeder Nutzung geprüft.
+- `tools/knowledge-semantic/resources.mjs` misst Kaltstart, warme Einzelanfragen und zehn parallele Anfragen im isolierten Deno-Prozess.
+- Das isolierte Werkzeugpaket pinnt `@huggingface/transformers` exakt auf 4.3.2. Keine Änderung an App, Functions, Migrationen oder Inhalten.
+- Dokumentation: Ergebnisse und Abweichungen in `docs/plan/wissenssuche-semantik.md`, ADR-Entwurf 0086, Triage, Fertigstellungsplan, CLAUDE.md.
 
 ## Wie wurde es geprüft?
 
-Die W1-Bezugswerte sind 49/120 und 0/60 (Wortsuche), 52/120 und 0/60 (V1) sowie 8/120 und 60/60 (V3). Der W2-Lauf endet an der Modellbeschaffung. Die Build-, Treffer-, Ressourcen- und Prüfsummenmessungen folgen nach der Freigabe. [W2-Messregeln und Vergleichstabelle](https://github.com/PhiFa96/harmonia/blob/codex/w2-knowledge-vector-search/docs/plan/wissenssuche-semantik.md#w2--lokale-vektorsuche-03122026)
+Der Hash des versiegelten Prüfsatzes wurde vor dem ersten Vektorlauf committet. Abstimmung auf dem unveränderten W1-Satz mit 120 Positiv- und 60 Negativfragen, PostgreSQL 17.12, pgvector 0.8.7, exakte Cosinusdistanz, Rollback.
 
-`pnpm lint` mit 8.192 MiB, `pnpm typecheck`, `pnpm format:check`, `pnpm check:content` und `pnpm check:i18n` bestanden. `pnpm test:tools` meldete 346/346 plus 39/39 bestandene Tests. Der Inhaltscheck meldete 195 interne und 0 freigegebene Lektionen.
+| Variante | Zielartikel | Leer | Kriterium |
+| --- | ---: | ---: | --- |
+| V2 E5, 0,84 | 55/120 | 59/60 | verfehlt |
+| V3b E5, 0,84 | 59/120 | 59/60 | verfehlt, bester Punkt |
+| V2 GTE, nur en, 0,85 | 42/80 | 40/40 | verfehlt |
+
+Gefordert waren 114/120 und 54/60. Keine Regel wurde eingefroren, der Prüfsatz blieb ungenutzt. E5 braucht im Deno-Prozess beim Kaltstart 2,2–2,4 s CPU und 314–336 MiB zusätzlich. Das liegt über dem gehosteten Budget von 2 s CPU und 256 MB.
+
+Lokal bestanden: `pnpm lint` mit 8.192 MiB, `pnpm typecheck`, `pnpm format:check`, `pnpm check:content`, `pnpm check:i18n`, `pnpm check:ai`. `pnpm test:tools` 346/346 und 39/39.
 
 ## Abnahme
 
-- [x] Netzblocker und Vergleichsstand dokumentiert.
-- [x] Messverfahren und Abnahmekriterien vorab beschrieben.
-- [ ] Modellrevision, Gewichte und Tokenizer verifizieren.
-- [ ] V2 und V3b auf dem W1-Satz messen und Worker-Budget prüfen.
-- [ ] Nur bei erreichter Abstimmungsqualität eine W2-Regel einfrieren. Claude führt den unabhängigen Prüfsatz einmalig aus.
-- [ ] GitHub-CI und Review durch Claude.
+- [x] Modellrevisionen, Gewichte und Tokenizer verifiziert.
+- [x] V2 und V3b auf dem W1-Satz gemessen, GTE als englischer Vergleich.
+- [x] Ressourcen im isolierten Deno-Prozess gemessen. Ein lokaler Edge-Worker war ohne Docker nicht verfügbar.
+- [x] Keine Regel qualifiziert, daher keine eingefrorene Regel und kein Prüfsatzlauf.
+- [ ] GitHub-CI.
+- [ ] Entscheidung zum weiteren Vorgehen bei P3-29.01 (Architekturfrage M3).

@@ -2103,14 +2103,14 @@ Der Regelabdruck bindet Snapshot, Aliasquellen und Messcode. Der Aufruf `--holdo
 
 `pnpm lint` mit 8.192 MiB, `pnpm typecheck`, `pnpm format:check`, `pnpm check:content` und `pnpm check:i18n` bestanden. `pnpm test:tools` meldete 346/346 und 39/39 bestandene Tests. Der Inhaltscheck meldete 195 interne und 0 freigegebene Lektionen.
 
-## W2 – Modellbeschaffung und Messregeln (03.12.2026)
+## W2 – Lokale Vektorsuche gemessen (03.12.2026)
 
 P3-29.01. Basis `a5085c10ccd03896566274cf6f4d7425027271e7` (PR #182 bei Start offen). Die W1-Fragendatei hat weiterhin SHA-256 `9a353a2f57e5f56e72da1f99f67921325c8ef106f24f99e262860bbbc70e5786`. Der Aufruf der E5-Revisionsmetadaten und der Aufruf der GTE-ONNX-Datei an `huggingface.co` brachen beim HTTPS-CONNECT mit 403 (`curl` Exit 56) ab. `us.aws.cdn.hf.co` fehlt ebenfalls in der wirksamen Egress-Policy. Der Antrag auf beide Hostfreigaben wurde mit `INVALID_ARGUMENT` wegen der veröffentlichten Umgebungskonfiguration zurückgewiesen.
 
-W2 hält an der Modellbeschaffung. V2/V3b, die Prüfung der Modelldateien sowie CPU/RSS in Deno oder Edge bleiben offen. Die Vergleichstabelle kennzeichnet die vorhandenen W1-Werte. Die vorab festgelegten W2-Messregeln decken den identischen Abstimmungssatz, Kandidatenabdeckung, Cosinusschwelle, Rangfusion und Worker-Budget ab. Für Claude gibt es noch keine qualifizierte W2-Regel. [W2-Messregeln und Blocker](../../plan/wissenssuche-semantik.md#w2--lokale-vektorsuche-03122026) · [PR-Beschreibung](../w2/pr-beschreibung.md)
+Claude hat die vorab festgelegte Messung am 03.12.2026 selbst ausgeführt, nachdem der Hash des versiegelten Prüfsatzes (`8f631ed9…`) festgehalten war. Revisionen und Prüfsummen beider Modelle sind verifiziert. Bester Punkt ist V3b mit E5 bei 0,84: 59/120 und 59/60. V2 erreicht 55/120 und 59/60, GTE auf en-US/en-GB 42/80 und 40/40. Gefordert sind 114/120 und 54/60. Ohne Schwelle erreicht V3b nur 64/120. In Deno braucht E5 beim Kaltstart rund 2,2–2,4 s CPU und 314–336 MiB zusätzlich, über dem gehosteten Budget. Keine Regel eingefroren, Prüfsatz nicht ausgeführt, P3-29.01 offen. Vor weiteren Varianten soll geprüft werden, ob der Abstimmungssatz mehrere zulässige Zielartikel braucht. [W2-Messregeln und Blocker](../../plan/wissenssuche-semantik.md#w2--lokale-vektorsuche-03122026) · [PR-Beschreibung](../w2/pr-beschreibung.md)
 
 
-`pnpm lint` mit 8.192 MiB, `pnpm typecheck`, `pnpm format:check`, `pnpm check:content` und `pnpm check:i18n` bestanden. `pnpm test:tools` meldete 346/346 plus 39/39 bestandene Tests. Der Inhaltscheck meldete 195 interne und 0 freigegebene Lektionen.
+Am Messstand bestanden `pnpm lint` mit 8.192 MiB, `pnpm typecheck`, `pnpm format:check`, `pnpm check:content`, `pnpm check:i18n` und `pnpm check:ai`. `pnpm test:tools` meldete 346/346 plus 39/39 bestandene Tests. Der Inhaltscheck meldete 195 interne und 0 freigegebene Lektionen.
 
 ## T7d – Expo SDK 58 (02.12.2026)
 
