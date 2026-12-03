@@ -108,3 +108,98 @@ node tools/knowledge-semantic-measure.mjs --holdout /pfad/zum/unabhaengigen-prue
 ```
 
 Der Aufruf bindet die Eingabedatei per SHA-256 und reserviert den einmaligen Lauf vor der ersten Suchanfrage in `holdout-attempt.json`. `holdout.json` enthält die Bewertung mit der zuvor gewählten Regel. Die Abnahme verlangt **mindestens 95 % Positivfälle und 90 % leere Negativfälle insgesamt** und **je Sprache mindestens 90 % bzw. 85 %**. Ein verfehltes Kriterium ergibt Exit-Code 1. Der eingefrorene W1-Punkt ist ausdrücklich ein Diagnosepunkt unterhalb der Abstimmungskriterien. Kein neuer Prüfsatz wurde in W1 erstellt oder ausgewertet.
+
+## W2 – Lokale Vektorsuche (03.12.2026)
+
+**Entwurf · von Claude gemessen, keine Regel qualifiziert.** Die Codex-Umgebung blockierte die Modellbeschaffung (Tabelle unten). Claude hat die vorab festgelegte Messung am 03.12.2026 in der eigenen Umgebung ausgeführt ([Ergebnis](#messung-durch-claude-03122026)). Basis `a5085c10ccd03896566274cf6f4d7425027271e7` aus PR #182, der bei Beginn offen war. Der W1-Abstimmungssatz bleibt mit 120 Positiv- und 60 Negativfragen die Grundlage. Seine Datei `tools/knowledge-semantic-tuning.ts` hat SHA-256 `9a353a2f57e5f56e72da1f99f67921325c8ef106f24f99e262860bbbc70e5786`.
+
+| Zugriff (Codex-Umgebung) | Beobachtung am 03.12.2026 | Ergebnis |
+| --- | --- | --- |
+| `huggingface.co` · E5-Revisionsmetadaten und GTE-ONNX | HTTPS-CONNECT mit HTTP 403, `curl` Exit 56 | Cloud-Egress blockiert beide Aufrufe vor dem Zielserver. Keine Modellbytes, Revision oder Dateiprüfsummen verifiziert |
+| `us.aws.cdn.hf.co` · vorgesehener CDN-Host | Fehlt ebenfalls in der wirksamen Allowlist | Kein Redirect erreicht und kein CDN-Download ausgeführt |
+| Antrag auf beide konkreten Hostfreigaben | Cloud-Tool meldet `INVALID_ARGUMENT` und verweist auf die veröffentlichte Umgebungskonfiguration | Die beiden Einträge brauchen eine Freigabe in der Quellkonfiguration der Cloud-Umgebung |
+
+Der E5-Kandidat ist `intfloat/multilingual-e5-small` (MIT laut Modellkarte). Die angegebene Revision `614241f622f53c4eeff9890bdc4f31cfecc418b3` ist der zu verifizierende Stand. Sobald die Beschaffung möglich ist, von der verifizierten Revision `onnx/model.onnx`, Tokenizer und tatsächlich benötigte Konfigurationsdateien beziehen. Modellmanifest mit Dateigröße und SHA-256 versionieren, Gewichte ausschließlich im ignorierten Cache speichern. Vor jeder Nutzung Größe und Prüfsumme abgleichen. Nur die beiden genannten Hosts verwenden. Für GTE gilt derselbe Beschaffungsblocker. Seine Ergebnisse würden als Englisch-Vergleich geführt. [E5-Modellkarte](https://huggingface.co/intfloat/multilingual-e5-small) · [GTE-Quellpfade der lokalen Edge Runtime](https://github.com/supabase/edge-runtime/blob/v1.80.0/ext/ai/consts.rs)
+
+### Vergleichsstand
+
+Die ersten fünf Zeilen zeigen den Stand aus W1.
+
+| Variante | Zielartikel / 120 | Leer / 60 | p95 lokal |
+| --- | ---: | ---: | ---: |
+| W1 · Wortsuche | 49 | 0 | 59,37 ms |
+| W1 · V1 Themenaliase | 52 | 0 | 117,53 ms |
+| W1 · V3 Wortsuche + V1 bei Schwelle 0,66 | 8 | 60 | 168,77 ms |
+| W1 · V4 Verzeichnis, Simulation | 1 | 16 | 0,27 ms reine Fixture-Mechanik |
+| W1 · V5 externer Dienst, Dokumentation | – | – | – |
+| W2 · V2 E5 bei Schwelle 0,84 | 55 | 59 | nicht getrennt gemessen |
+| W2 · V3b Wortsuche + E5 bei Schwelle 0,84 | 59 | 59 | 31,69 ms |
+| W2 · V2 GTE, nur en-US/en-GB, Schwelle 0,85 | 42 / 80 | 40 / 40 | 34,22 ms |
+
+### Vor dem Messlauf festgelegtes Verfahren
+
+- **Index.** Aus Titel, Abschnittsüberschrift und Abschnittstext mit `passage:` Absatzvektoren für alle 1.119 Vorschauabschnitte bilden. Für Fragen `query:` verwenden. Mittelwert mit der Attention-Maske bilden und den Vektor L2-normalisieren. Revision, verifizierte Dateihashes, Abschnittszahl, Dimension, Speicherort und Bauzeit erfassen. Im separaten PostgreSQL-17-Testcluster per exakter Cosinusdistanz in `pgvector` sortieren, jeweils nach Sprache filtern und die Transaktion zurückrollen.
+- **V2 und V3b.** V2 nimmt die besten 24 Abschnittskandidaten nach Cosinusähnlichkeit. V3b nimmt die Vereinigung dieser Liste mit den besten 24 Treffern der bestehenden Wortsuche. In beiden Varianten muss jeder Abschnitt die gleiche Cosinusschwelle erreichen. V3b bestimmt die Reihenfolge der zugelassenen Abschnitte mit Reciprocal Rank Fusion (`k = 60`) aus den ursprünglichen Ranglisten. Für reine Worttreffer wird die Cosinusähnlichkeit ebenfalls berechnet. Dadurch lässt sich getrennt ablesen, ob die Vektoren einen Kandidaten finden, die Schwelle ihn zulässt und die Rangfusion ihm einen Platz im Paket verschafft. Beide Varianten verwenden `selectKnowledgeChunks` mit dem bestehenden Paketbudget.
+- **Abstimmung.** Cosinusschwellen von 0 bis 1 in Schritten von 0,01 prüfen. Ein zusätzlicher Diagnosepunkt verwendet die Ranglisten ohne Schwelle. Je Variante Kandidatenabdeckung vor der Schwelle, Zielartikel im Dokumentpaket, leere Negative und nahe Negative ausweisen. Positivtreffer nach Sprache und Zielstufe auswerten. Zu jedem Fehlfall Zielartikel und tatsächliche Ausgabe aufzeichnen. Je Positivfrage die höchste Ähnlichkeit eines Zielabschnitts im Kandidatensatz bestimmen. Den kleinsten dieser Werte minus Schwelle als Abstand berichten und fehlende Zielartikel separat zählen. Für E5 gelten mindestens 95 % Positivtreffer und 90 % leere Negativpakete insgesamt (114/120 bzw. 54/60) sowie 90 % bzw. 85 % pro Sprache (36/40 bzw. 17/20). GTE erhält eine eigene Auswertung für en-US/en-GB. Nur eine auf dem gesamten W1-Satz qualifizierte Regel kommt für den Prüfsatz infrage. Als Auswahlmaß unter qualifizierten Regeln den Mittelwert aus Positiv- und Negativquote verwenden. Bei Gleichstand erhalten die höhere Schwelle und danach die einfachere V2 Vorrang. Verfehlen alle Punkte das Kriterium, den nach demselben Maß besten Punkt als Diagnose berichten.
+- **Ressourcen.** Ein isolierter Deno-Prozess bzw. lokaler Edge-Worker erfasst Modellladezeit und Prozess-CPU beim Kaltstart sowie die Speicherzunahme nach dem Laden. Bei mindestens 100 warmen Einzelanfragen CPU und Dauer als p50/p95 sowie die Spitzen-RSS ausweisen. Zehn parallele Anfragen an denselben Worker senden und kumulierte CPU sowie maximale RSS messen. Die gehostete Grenze von 2 s CPU je Worker ist ein gemeinsames Budget mit dem Tutor. Falls dieses Budget mit der gemessenen Last nicht plausibel eingehalten wird, bleiben ein getrennter Inferenzdienst und Vorberechnung Architekturentscheidungen für M3/M4. [Edge-Limits](https://supabase.com/docs/guides/functions/limits)
+- **Versiegelter Prüfsatz (Claude, 03.12.2026).** Vor dem ersten V2-Lauf geschrieben und seitdem nicht gesucht: 60 Positivfragen (je Sprache 20, eigene Themen je Sprache, davon 16 aus Stufe 1–2) und 60 Negativfragen (je Sprache 10 nahe, 10 fachfremde). Datei nur lokal im ignorierten `artifacts/quality/knowledge-semantic-holdout/claude-holdout-w2.json`, SHA-256 `8f631ed9d0afb72a9152aea41a8198b7d65bbbeea07b293eefb19170ff2df2ef`. Formal geprüft: alle Zielartikel bekannt, 120 normalisiert eindeutige Fragen, keine Überschneidung mit dem W1-Abstimmungssatz. Er wird ausschließlich mit einer auf dem Abstimmungssatz qualifizierten, eingefrorenen Regel einmal ausgeführt.
+- **Prüfsatz.** Eine qualifizierte W2-Regel bindet den Vorschauindex, Modell-ID und Revision, Gewichts- und Tokenizerprüfsummen sowie Messcode. Solange die Messung blockiert ist, existiert keine W2-Regel für `--holdout`. Die unabhängige Auswertung verbleibt bei Claude.
+
+### Messung durch Claude (03.12.2026)
+
+**Ergebnis.** Keine Regel erreicht die Abnahmekriterien. Der beste Punkt ist V3b mit E5 bei Cosinusschwelle 0,84: 59/120 Zielartikel und 59/60 leere Negativpakete. Gefordert sind 114/120 und 54/60. Es gibt keine eingefrorene W2-Regel. Der versiegelte Prüfsatz wurde deshalb nicht ausgeführt. Er bleibt ungenutzt und damit für einen späteren Ansatz blind. P3-29.01 bleibt offen.
+
+**Umgebung.** PostgreSQL 17.12 aus den PGDG-Paketen, lokal entpackt (`jit=off`, Unix-Socket, eigene leere Datenbank `knowledge_semantic`). pgvector 0.8.7 und pg_trgm 1.6. Jede Messung läuft in einer Transaktion, die zurückgerollt wird. Embeddings über `@huggingface/transformers` 4.3.2 mit `onnxruntime-node` 1.30.0 (fp32, CPU). Das isolierte Werkzeugpaket `tools/knowledge-semantic` pinnt die Version exakt (Apache-2.0 bzw. MIT). Rechner: 4 vCPU Intel Xeon 2,1 GHz.
+
+**Modelle.** Beide Revisionen über die Hub-API bestätigt. Alle Dateien gegen die Hub-Prüfsummen abgeglichen: LFS-SHA-256 für Gewichte und E5-Tokenizer, Git-Blob-IDs für die kleinen Dateien. Das versionierte Manifest liegt in `tools/knowledge-semantic/embedding.mjs`. Gewichte liegen nur im ignorierten `artifacts/quality/knowledge-semantic-cache/`. Vor jeder Nutzung werden Größe und SHA-256 geprüft.
+
+| Modell | Revision | `onnx/model.onnx` | SHA-256 |
+| --- | --- | ---: | --- |
+| `intfloat/multilingual-e5-small` (MIT) | `614241f622f53c4eeff9890bdc4f31cfecc418b3` | 470.268.510 B | `ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665` |
+| `Supabase/gte-small` (MIT) | `93b36ff09519291b77d6000d2e86bd8565378086` | 133.093.490 B | `398a29991324e0b383afa13375d681ced3079c83e097fb1ebd9290d7498523b3` |
+
+Die Masken-Mittelung der Pipeline wurde gegen eine eigene Berechnung aus `last_hidden_state` geprüft. Die größte Abweichung betrug 2,4·10⁻⁸.
+
+**Index.** E5: 1.119 Abschnitte (373 je Sprache), Dimension 384, längster Abschnitt 193 Token, also keine Kürzung bei 512. Bauzeit 29,4 s bei 114,7 s Prozess-CPU. GTE: 746 englische Abschnitte, 13,8 s. Text je Abschnitt: Titel, Überschrift und Abschnittstext in je einer Zeile. Drei Läufe ergaben bytegleiche Vektordigests (E5 `874f815f…`, GTE `3ddff4e2…`).
+
+| Variante | Kandidat enthält Ziel | Bester Punkt | Zielartikel | Leer | de · en-US · en-GB (Ziel/leer) | Ohne Schwelle | Abstand schwächstes Ziel |
+| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| V2 E5 | 83/120 | 0,84 | 55/120 | 59/60 | 15/19 · 18/20 · 22/20 | 59/120 · 0/60 | −0,028 (37 ohne Kandidat) |
+| V3b E5 | 102/120 (Vektor 83, Wort 91) | 0,84 | 59/120 | 59/60 | 20/19 · 16/20 · 23/20 | 64/120 · 0/60 | −0,057 (18 ohne Kandidat) |
+| V2 GTE | 66/80 | 0,85 | 42/80 | 40/40 | – · 18/20 · 24/20 | 50/80 · 0/40 | −0,033 (14 ohne Kandidat) |
+| V3b GTE | 72/80 (Vektor 66, Wort 60) | 0,85 | 40/80 | 40/40 | – · 16/20 · 24/20 | 46/80 · 0/40 | −0,054 (8 ohne Kandidat) |
+
+E5 auf denselben 80 englischen Fragen (V2, 0,84): 40/80 und 40/40, also auf dem Niveau von GTE. Der beste E5-Punkt fand nach Zielstufe 22/39 (Stufe 1), 27/42 (2), 2/18 (3), 3/12 (4) und 5/9 (5). Nahe Negative blieben in 35 von 36 Fällen leer, fachfremde in 24 von 24. Von 61 verfehlten Positivfragen hatten 10 ein leeres Paket. 51 erhielten andere Artikel, meist thematische Nachbarn wie Notensystem statt Klaviatur oder Dur statt Moll.
+
+**Deutung.** Die Abstimmungsfragen umschreiben Fachbegriffe bewusst laienhaft. E5 ordnet sie nur teilweise den richtigen Abschnitten zu. Selbst ohne Schwelle landet der Zielartikel bei V3b nur in 64 von 120 Paketen. Die Schwelle kostet dagegen wenig: Bei 0,84 bleiben 59 dieser 64 Treffer erhalten. Die Cosinuswerte liegen eng zusammen. Die besten Zielabschnitte erreichen 0,78 bis 0,89 (Median 0,85). Die höchsten Kandidaten der Negativfragen liegen zwischen 0,76 und 0,85: Ab 0,77 werden die ersten Negativpakete leer, ab 0,85 alle 60. Hauptursache ist also die Rangfolge, nicht die Zulassung. Kleine lokale Embeddingmodelle lösen P3-29.01 nicht.
+
+**Ressourcen.** Isolierter Deno-2.9.6-Prozess, Abfrage-Embedding allein. Kaltstart umfasst Laden und erste Anfrage, ohne die vorgelagerte Prüfsummenkontrolle. Die Spitzen-RSS enthält die vorher eingelesenen Prüfdateien.
+
+| Modell · Threads | Prüfsummen ms / CPU | Kaltstart ms / CPU ms / +RSS MiB | Warm p50/p95 ms | Warm CPU p50/p95 ms | Spitzen-RSS MiB | 10 parallel: ms / CPU ms / max. RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| E5 · Standard | 614 / 644 | 1.820 / 2.386 / 336 | 9,7 / 20,3 (180 Anfragen) | 34,2 / 80,0 | 1.191 | 88 / 344 / 1.191 |
+| E5 · 1 | 713 / 751 | 1.795 / 2.195 / 314 | 16,0 / 22,2 | 16,1 / 23,2 | 885 | 133 / 133 / 885 |
+| GTE · Standard | 191 / 193 | 339 / 496 / 118 | 6,5 / 14,0 (120 Anfragen) | 29,2 / 53,8 | 412 | 70 / 273 / 416 |
+| GTE · 1 | 202 / 203 | 482 / 521 / 117 | 16,6 / 22,5 | 16,5 / 24,1 | 358 | 184 / 184 / 361 |
+
+Gehostete Edge Functions erlauben laut Supabase höchstens 256 MB Speicher und 2 s CPU je Worker ([Limits](https://supabase.com/docs/guides/functions/limits), am 03.12.2026 abgerufen). E5 überschreitet beim Kaltstart beide Grenzen schon ohne Tutorlast. Ein Einsatz bräuchte einen getrennten Inferenzdienst. Das ist eine Architekturfrage für M3/M4, die sich bei dieser Trefferqualität nicht stellt.
+
+**Abweichungen vom vorab festgelegten Verfahren.**
+
+- Die Ressourcen stammen aus einem Deno-Prozess mit `onnxruntime-node` über die npm-Kompatibilität, nicht aus einem lokalen Edge-Worker. Docker stand nicht zur Verfügung. Ob gehostete Edge Functions native Node-Addons laden können, wurde nicht geprüft.
+- GTE lief mit denselben Gewichten, die die Edge Runtime referenziert, und mit Mittelung und Normierung. Die Gleichheit zur Tokenisierung und Inferenz der Edge Runtime selbst ist nicht geprüft.
+- Die Abfragezeiten der Trefferläufe (p95 in der Tabelle oben) enthalten Abfrage-Embedding und Datenbank im Messprozess mit Standard-Threads. V2 wurde nicht separat Ende-zu-Ende gemessen.
+- Wie in W1 enthält die Schwellenreihe den Punkt 1,01 ohne Treffer.
+
+**Reproduktion.** PostgreSQL 17 mit pgvector bereitstellen, Modelldateien mit den Prüfsummen oben nach `artifacts/quality/knowledge-semantic-cache/models/<Modell-ID>/` legen, dann:
+
+```sh
+npm ci --prefix tools/knowledge-semantic --ignore-scripts
+HARMONIA_KNOWLEDGE_MEASURE_SOCKET=/pfad/zum/socket node tools/knowledge-semantic-vector.mjs --model e5
+HARMONIA_KNOWLEDGE_MEASURE_SOCKET=/pfad/zum/socket node tools/knowledge-semantic-vector.mjs --model gte
+deno run --allow-read --allow-env --allow-ffi --allow-sys tools/knowledge-semantic/resources.mjs e5 1
+```
+
+`--holdout` akzeptiert nur eine qualifizierte, eingefrorene E5-Regel für alle drei Sprachen. Die englische GTE-Variante bleibt Diagnose. Ergebnisse liegen im ignorierten `artifacts/quality/knowledge-semantic/w2-*.json`.
+
+**Nächster Schritt.** Für P3-29.01 bleibt eine Architekturentscheidung offen. Bevor ein größeres Modell, ein externer Dienst oder eine Umformulierung durch das Tutormodell gemessen wird, sollte der Abstimmungssatz geprüft werden. Mehrere Artikel behandeln dieselben Themen, der Satz wertet aber nur einen Zielartikel je Frage. Ein Teil der 51 Nachbarartikel könnte fachlich zulässig sein. Diese Prüfung ändert nichts am versiegelten Prüfsatz.
