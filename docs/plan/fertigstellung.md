@@ -103,7 +103,7 @@ Technischer Arbeitsstand innerhalb von M2. Die Ziel-A-Pakete zählen 82 Aufgaben
 | B2 | Tonsatz und Satzwerkstatt | 3 von 4 geschlossen | P4-02.18 bis zu fachlich freigegebenen Bass- und Progressionsmodellen für Stufen 4–5 in M5 zurückgestellt |
 | B3 | Chor und Zeitreise | 12 von 12 geschlossen | Regressionsnachweise für Chor, Zeitreise und native/browserseitige simulierte Zeitzuordnung. Reale Geräteprüfung in M6 |
 | B4 | Schule und Zertifikate | 15 von 15 geschlossen | Schul- und Zertifikatsentwürfe mit lokalen PostgreSQL-, HTTP- und SQLite-Nachweisen. CI-Review ausstehend |
-| B5 | Wissenssuche und KI-Inventar | 1 von 2 geschlossen | Negativkatalog und Schwellenmessung. [W1-Vorstudie](wissenssuche-semantik.md) liegt vor, P3-29.01 bleibt offen |
+| B5 | Wissenssuche und KI-Inventar | 1 von 2 geschlossen | Negativkatalog und Schwellenmessung. [W1-Vorstudie](wissenssuche-semantik.md) liegt vor, [W2](wissenssuche-semantik.md#w2--lokale-vektorsuche-03122026) ist bei der Modellbeschaffung blockiert. P3-29.01 bleibt offen |
 
 
 #### Wissenssuche Relevanzgrenze
@@ -119,6 +119,8 @@ Zusage für ein bestimmtes Paket. Derselbe Suchpfad wird bei einer Veröffentlic
 der Stufe-1/2-Artikel für Ziel A relevant. [Messreihe](wissensbasis-v2.md#relevanzgrenze-30112026).
 
 W1 hat 120 neue Positiv- und 60 Negativfragen am Vorschauindex gemessen. Alias-FTS und ihre Rangfusion erreichen die Abnahmekriterien nicht. Offline-Gewichte für die Vektorvarianten sind in der Cloud gesperrt. Der nächste Vergleich braucht lokal verfügbare mehrsprachige Gewichte und eine Ressourcenmessung. Claudes unabhängiger Prüfsatz bleibt offen. [Entscheidungsvorlage](wissenssuche-semantik.md) · [ADR-Entwurf 0086](../decisions/0086-wissenssuche-nach-bedeutung.md)
+
+W2 verwendet denselben W1-Abstimmungssatz. Die Cloud-Netzrichtlinie blockiert den Download der Modellgewichte. V2/V3b, die Messung im Worker und der unabhängige Prüfsatz folgen nach verifiziertem Zugriff. [W2-Stand](wissenssuche-semantik.md#w2--lokale-vektorsuche-03122026)
 
 ### M3 – Geschäftsentscheidungen und Rechtsgrundlagen abschließen
 
