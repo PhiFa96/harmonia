@@ -1,900 +1,900 @@
 [
- {
-  "kind": "units",
-  "id": "fundament.reading-and-listening",
-  "contentVersion": 1,
-  "fingerprint": "e74d5364c0f568e3c922a306728c23b733b18ba689a9c035bfd09e6153b1e0a2",
-  "result": "bestanden",
-  "remark": "Titel DE/US/GB korrekt und gleichbedeutend. Keine fachlichen Aussagen außer Titel.",
-  "findings": []
- },
- {
-  "kind": "lessons",
-  "id": "fundament.reading-and-listening.1",
-  "contentVersion": 1,
-  "fingerprint": "e68c031ff63b0041d1d159513af7073b8fbff91965f9e4d4ceaaebcb47fd77b4",
-  "result": "bestanden",
-  "remark": "Lektionstitel korrekt. Z-5 (seltene Schreibweisen) betrifft den Übungssatz, nicht die Lektion selbst; dort bewertet.",
-  "findings": [
-   {
-    "area": "fachlich",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Z-5: Der zugehörige Übungssatz zeigt in der ersten Lektion ohne Voraussetzungen häufig His/Eis (z. B. his–eis¹), siehe Übungssatz.",
-    "evidence": "Seeds 1–8 INTERVAL_IDENTIFY_VISUAL: 5 von 8 Erstaufgaben mit B♯/E♯"
-   }
-  ]
- },
- {
-  "kind": "knowledgeArticles",
-  "id": "fundament.reading-and-listening.article",
-  "contentVersion": 11,
-  "fingerprint": "ab48169ab6d2858854f36159950453e0fb6802379dd8457929fdbd3d3182f189",
-  "result": "bestanden",
-  "remark": "Artikel wiederholt die drei Kartentexte und Beispiele unverändert; fachlich korrekt. Z-9/Z-10 wie bei den Karten (didaktisch).",
-  "findings": [
-   {
-    "area": "didaktik",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Z-9/Z-10 wie card-1/card-2: b-Zeichen vs. Ton B; Halbton vor Definition.",
-    "evidence": "T7, T9, T11"
-   }
-  ]
- },
- {
-  "kind": "knowledgeCards",
-  "id": "fundament.reading-and-listening.card-1",
-  "contentVersion": 1,
-  "fingerprint": "71deabf5c7fd1d8daa25e3d591edc183a55d71dd9ed1e31e9255d5c4ab9cdec7",
-  "result": "bestanden",
-  "remark": "g¹ auf 2. Linie, ♯/♭ je ein Halbton, erniedrigtes H = B: korrekt (MT21C Accidentals; Engine pitchName). Z-9/Z-10 nur didaktisch.",
-  "findings": [
-   {
-    "area": "didaktik",
-    "locale": "de",
-    "severity": "hinweis",
-    "text": "Z-9: „ein b erniedrigt“ (Zeichen) und „heißt auf Deutsch B“ (Ton) stehen direkt hintereinander; „b-Zeichen ♭“ wäre eindeutiger.",
-    "evidence": "Text T7"
-   },
-   {
-    "area": "didaktik",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Z-10: „Halbton“ wird hier vor Karte 3 verwendet; „Stammton“ wird im Fundament nicht erklärt.",
-    "evidence": "Karten 1–3 Reihenfolge"
-   }
-  ]
- },
- {
-  "kind": "knowledgeCards",
-  "id": "fundament.reading-and-listening.card-2",
-  "contentVersion": 1,
-  "fingerprint": "0c6f5f8eb63d94e2133c14b61803caec78efae230ca9030a25cf2ead87ae0832",
-  "result": "bestanden",
-  "remark": "C–E = 3 Stammtöne/Terz; C–Es 3 HT klein, C–E 4 HT groß: korrekt (Engine, tonal 3m/3M; MT21C HowToIdentifyIntervals Tabelle).",
-  "findings": [
-   {
-    "area": "didaktik",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Z-10: Halbton wird erst auf Karte 3 definiert, hier schon benutzt.",
-    "evidence": "Karte 2 vor Karte 3"
-   }
-  ]
- },
- {
-  "kind": "knowledgeCards",
-  "id": "fundament.reading-and-listening.card-3",
-  "contentVersion": 1,
-  "fingerprint": "56c6abcb9f675fcd30737c2b83dbd71b99d927645bbd9dacaceb929a90666deb",
-  "result": "bestanden",
-  "remark": "P4 = 4 Stammtöne/5 HT, P5 = 5/7 HT korrekt (tonal Interval.semitones; MT21C Tabelle). „Alle Hörfragen spielen den tieferen Ton zuerst“ an allen 16 Hör-Seeds bestätigt.",
-  "findings": []
- },
- {
-  "kind": "exerciseSets",
-  "id": "fundament.reading-and-listening.exercises",
-  "contentVersion": 1,
-  "fingerprint": "89cb65b8e3f7a7fd432e15b46c6b58ebdd88e4b047af0b45f44c6e406dfd0de2",
-  "result": "nachbessern",
-  "remark": "Hinweis 2 der Hörintervallfragen nennt die Halbtonzahl; bei Optionen 3/4/5/7 HT ist die Hörlösung damit verraten. EN-Erklärung „The interval is perfect fourth.“ ohne Artikel.",
-  "findings": [
-   {
-    "area": "fachlich",
-    "locale": "alle",
-    "severity": "fehler",
-    "text": "INTERVAL_IDENTIFY_AURAL: Hinweis 2 („Der Klangabstand beträgt 5 Halbtöne“) bestimmt die Antwort eindeutig, weil die vier Optionen kleine Terz/große Terz/reine Quarte/reine Quinte genau 3/4/5/7 Halbtöne haben und Karte 3 diese Zuordnung lehrt. Hörlösung ohne Hören erreichbar; nach F11 zählt die Antwort trotzdem für das Bestehen.",
-    "evidence": "Alle 16 Hör-Seeds (Spez. 3/6/9): Hinweis 2 = T29/T32/T45; feedback.ts hintFor: values.semitones; tonal Interval.semitones 3m=3, 3M=4, 4P=5, 5P=7"
-   },
-   {
-    "area": "fachlich",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Dasselbe gilt abgeschwächt für INTERVAL_IDENTIFY_VISUAL: Hinweis 2 nennt die Halbtonzahl und legt bei diesen vier Optionen die Lösung fest.",
-    "evidence": "Spez. 2/5/8, Hinweis 2"
-   },
-   {
-    "area": "sprache-en-us",
-    "locale": "en-US",
-    "severity": "fehler",
-    "text": "Erklärung/Hinweis 3: „The interval is perfect fourth.“ / „…is minor third.“ – unbestimmter Artikel fehlt („is a perfect fourth“).",
-    "evidence": "T30, T31, T33, T46, T59 u. a.; Vorlage exercise.intervalExplanation in en-us.ts:2071"
-   },
-   {
-    "area": "sprache-en-gb",
-    "locale": "en-GB",
-    "severity": "fehler",
-    "text": "Wie en-US: „The interval is perfect fourth.“ ohne Artikel.",
-    "evidence": "gleiche Vorlage, en-GB erbt sie"
-   },
-   {
-    "area": "didaktik",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Z-5: 5 von 8 visuellen Erstaufgaben verwenden B♯/E♯ (his–eis¹, eis¹–ais¹, his¹–eis²), his liegt unter der Hilfslinie c¹; Versetzungszeichen und Hilfslinien sind in dieser Lektion ohne Voraussetzung nur einen Satz lang eingeführt. Fachlich korrekt (tonal: B#3–E#4 = 4P).",
-    "evidence": "Seeds Spez. 2/5/8; tonal Interval.distance"
-   },
-   {
-    "area": "didaktik",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Fehlerwiederholung his–dis¹ nach c¹–es¹ klingt identisch (MIDI 60–63); als neue Schreibweise zulässig, für Einsteiger aber verwirrend.",
-    "evidence": "Spez. 2 Seed 7"
-   }
-  ]
- },
- {
-  "kind": "skills",
-  "id": "interval.identify.aural",
-  "contentVersion": 1,
-  "fingerprint": "6751cf96135a45fa64642f2eba1466aa8c22b5cc8e3af5f977fd872fe2515065",
-  "result": "bestanden",
-  "remark": "Titel „Abstände hören“ in allen Sprachen korrekt. Prototyp-/Graphzweifel betreffen die Curriculumstruktur, kein Fehler im Datensatz.",
-  "findings": []
- },
- {
-  "kind": "skills",
-  "id": "interval.identify.visual",
-  "contentVersion": 1,
-  "fingerprint": "22fb9d9d1fe5af59f08a5b10397a1ebeaff44fb11f883991862251fbfa2b88bf",
-  "result": "bestanden",
-  "remark": "Titel „Abstände lesen“ korrekt. Prototyp-/Graphzweifel betreffen die Curriculumstruktur, kein Fehler im Datensatz.",
-  "findings": []
- },
- {
-  "kind": "skills",
-  "id": "notation.accidentals",
-  "contentVersion": 2,
-  "fingerprint": "8f30e467f53d87febc90ccdf1f1a41839aeb7e25b85ca040989adc740e877458",
-  "result": "bestanden",
-  "remark": "Titel korrekt (US/GB „sharp, flat and natural“). Zweifel zutreffend: Auflösungszeichen nur auf Karte/Begriffsfrage, nie im Notenbild abgefragt – Abdeckungslücke, kein Sachfehler.",
-  "findings": []
- },
- {
-  "kind": "skills",
-  "id": "notation.keyboard-layout",
-  "contentVersion": 2,
-  "fingerprint": "c966d20012b66b1eebce378d0a5bc61930f1ecd9b28a007f4a2179e8fe19900b",
-  "result": "bestanden",
-  "remark": "Titel korrekt. Zweifel „zweites Inhaltsmittel“ betrifft Graphnachweis, kein Inhaltsfehler.",
-  "findings": []
- },
- {
-  "kind": "units",
-  "id": "notation.l1.keyboard",
-  "contentVersion": 2,
-  "fingerprint": "6125a6cf54f8896ab328e9fc1b7515c2d9f9167ee18fa8fe10424d4af1036041",
-  "result": "bestanden",
-  "remark": "Einheitentitel korrekt. Z-12: keine UK-„staff“-Stelle gefunden; „alteration“ und „international B“ sind verständlich.",
-  "findings": []
- },
- {
-  "kind": "lessons",
-  "id": "notation.l1.keyboard.accidentals",
-  "contentVersion": 4,
-  "fingerprint": "bf00e3ddab0b5e997bc7d50fb0e3f053f0fbc7ef7cc1b361388623dae4738318",
-  "result": "bestanden",
-  "remark": "Lektionstitel korrekt. Seltene Schreibweisen (Ces, Fes, Eis, His) fachlich korrekt und aus -is/-es-Regel ableitbar; didaktisch anspruchsvoll.",
-  "findings": []
- },
- {
-  "kind": "exerciseSets",
-  "id": "notation.l1.keyboard.accidentals.exercises",
-  "contentVersion": 4,
-  "fingerprint": "74b523b1368ed3115cf145308b1878044a807d8f608e991a5f461b252de10c52",
-  "result": "bestanden",
-  "remark": "Alle 48 geprüften Lösungen, Schrittzahlen, MIDI-Tasten und Wiederholungen korrekt (Engine + tonal). Nur Stil-/Didaktikhinweise.",
-  "findings": [
-   {
-    "area": "didaktik",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Z-5: Ces (Wdh. Seed 8) und His (Option) kommen in keiner Karte vor; Eis/Fes nur in card-same. Ableitbar, aber nicht eingeführt.",
-    "evidence": "NOTE_NAME Spez. 2"
-   },
-   {
-    "area": "sprache-en-us",
-    "locale": "en-US",
-    "severity": "hinweis",
-    "text": "„Equally sounding spellings belong to the same key“ ist unidiomatisch („Spellings that sound the same…“).",
-    "evidence": "T111, T114 u. a."
-   },
-   {
-    "area": "sprache-en-us",
-    "locale": "en-US",
-    "severity": "hinweis",
-    "text": "Lösungszeile beginnt mit kleingeschriebenem Glossarbegriff („flat: Lowers…“, „natural: Cancels…“). Als Glossarformat vertretbar.",
-    "evidence": "T79, T83, T88"
-   }
-  ]
- },
- {
-  "kind": "knowledgeArticles",
-  "id": "notation.l1.keyboard.article",
-  "contentVersion": 4,
-  "fingerprint": "9216621d9e15ea5a54cd9fd5ec21790373f24287efe73ec103647d9ec65aaed7",
-  "result": "bestanden",
-  "remark": "Fachlich korrekt (Halbton = benachbarte Taste, E–F/H–C, Cis/Des, Eis/F, Fes/E; MT21C HalfSteps, EnharmonicNotes). Z-11 und „Vorzeichen“ nur Stil.",
-  "findings": [
-   {
-    "area": "didaktik",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Z-11: „Namen und Erklärungen werden aus derselben sprachneutralen Tonhöhe erzeugt…“ hat keinen Lernwert.",
-    "evidence": "T132"
-   },
-   {
-    "area": "sprache-de",
-    "locale": "de",
-    "severity": "hinweis",
-    "text": "„doppelten Vorzeichen“ statt Glossarbegriff „Versetzungszeichen“; „Vorzeichen“ bezeichnet streng die Tonartvorzeichnung.",
-    "evidence": "T131; glossary.ts accidental; de.wikipedia „Vorzeichen (Musik)“"
-   }
-  ]
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.keyboard.card-find",
-  "contentVersion": 4,
-  "fingerprint": "7c257d4521f9266b3554be460957f9a272d864209c4714ee8b0c04c33df32fda",
-  "result": "bestanden",
-  "remark": "Vorgehen (C links der Zweiergruppe, F links der Dreiergruppe) korrekt; Bedienhinweise stimmen.",
-  "findings": []
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.keyboard.card-groups",
-  "contentVersion": 4,
-  "fingerprint": "e3d0ccb39aaec878e728c004dc504f597d38f5f619be7dac21e8f9d7af309a05",
-  "result": "bestanden",
-  "remark": "C links der Zweier-, F links der Dreiergruppe: korrekt (Klaviaturgeometrie; MT21C Pitch/OctaveRegisters Klaviaturbild).",
-  "findings": []
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.keyboard.card-names",
-  "contentVersion": 4,
-  "fingerprint": "41875a50a0707ea3bd45a3296d2ecf11733facd1e15b808b980b41407bcfb935",
-  "result": "bestanden",
-  "remark": "Cis/Des/Es, H = intl. B, B = B♭, H–B eine Taste links: korrekt (Engine pitchName; Konvention CLAUDE.md). Z-7/Z-9/Z-11 Stil.",
-  "findings": [
-   {
-    "area": "sprache-de",
-    "locale": "de",
-    "severity": "hinweis",
-    "text": "Z-7: „Im Englischen heißt H dagegen B“ – das englische System kennt kein H; besser „International heißt dieser Ton B“.",
-    "evidence": "T72"
-   },
-   {
-    "area": "sprache-de",
-    "locale": "de",
-    "severity": "hinweis",
-    "text": "Z-9: „mit Be“ weicht vom Glossarbegriff „b“ ab.",
-    "evidence": "T72"
-   },
-   {
-    "area": "didaktik",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Z-11: Meta-Satz „Die Daten und die Bewertung verwenden dieselben Tonhöhen…“ ohne Lernwert.",
-    "evidence": "T72"
-   }
-  ]
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.keyboard.card-neighbors",
-  "contentVersion": 4,
-  "fingerprint": "4ebfd9bf0e7db042c02a5a5d547175811ea6e89f03e5ae30c56b96ae0123612a",
-  "result": "bestanden",
-  "remark": "E–F und H–C ohne schwarze Taste = Halbton, C–D = Ganzton: korrekt (MT21C HalfStepsAndWholeSteps; tonal 2m/2M).",
-  "findings": []
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.keyboard.card-same",
-  "contentVersion": 4,
-  "fingerprint": "8698a7828a71533458c51e6e8726435a7ca1dc107cea3d837a311c1d5584679d",
-  "result": "bestanden",
-  "remark": "Cis/Des gleiche Taste, Eis = Taste F, Fes = Taste E: korrekt (tonal Note.midi 65/64; MT21C EnharmonicNotes). „Vorzeichen“ statt „Versetzungszeichen“.",
-  "findings": [
-   {
-    "area": "sprache-de",
-    "locale": "de",
-    "severity": "hinweis",
-    "text": "„Ein Vorzeichen bedeutet außerdem nicht immer eine schwarze Taste“ – Glossarbegriff ist „Versetzungszeichen“.",
-    "evidence": "T74; glossary.ts"
-   }
-  ]
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.keyboard.card-signs",
-  "contentVersion": 4,
-  "fingerprint": "9759a547dbf513ed468dc64c87ae29fe3cbfb667f1510c1437e4151d889627ae",
-  "result": "bestanden",
-  "remark": "♯ eine Taste rechts, ♭ links, ♮ hebt auf; das ♮ vor G nach Gis setzt layout.ts automatisch: korrekt (MT21C Accidentals). „Vorzeichen“-Begriff nur Hinweis.",
-  "findings": [
-   {
-    "area": "sprache-de",
-    "locale": "de",
-    "severity": "hinweis",
-    "text": "„Doppelte Vorzeichen“ und „wie lange ein Vorzeichen gilt (bis zum Taktende)“: streng bezeichnet „Vorzeichen“ die Tonartvorzeichnung, die nicht am Taktende endet; Glossarbegriff „Versetzungszeichen“ verwenden.",
-    "evidence": "T70; de.wikipedia „Vorzeichen (Musik)“; glossary.ts accidental"
-   },
-   {
-    "area": "sprache-de",
-    "locale": "de",
-    "severity": "hinweis",
-    "text": "Z-9: „Ein b ♭“ – Zeichenname und Ton B liegen nah beieinander; vertretbar.",
-    "evidence": "T70"
-   }
-  ]
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.keyboard.card-steps",
-  "contentVersion": 4,
-  "fingerprint": "26d5bc303b646f48ba6f59865a6624ff044f1326f905918c2974eceb119e765b",
-  "result": "bestanden",
-  "remark": "Halbton = Nachbartaste, Ganzton = zwei Halbtöne/eine Taste dazwischen: korrekt (MT21C HalfStepsAndWholeSteps; tonal C–D 2M = 2 HT).",
-  "findings": []
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.keyboard.card-white",
-  "contentVersion": 4,
-  "fingerprint": "ece7bd676506026b56b70e1a85a1402a5982295b47ac75761dee31d4c55a8918",
-  "result": "bestanden",
-  "remark": "C D E F G A H, acht weiße Tasten C4–C5, Fragen C–H: korrekt (MIDI 60–72). Z-7 Formulierung „heißt das deutsche H B“ missverständlich, kein Fehler.",
-  "findings": [
-   {
-    "area": "sprache-de",
-    "locale": "de",
-    "severity": "hinweis",
-    "text": "Z-7: „Auf Englisch heißt das deutsche H B.“ schwer lesbar; „International heißt dieser Ton B.“",
-    "evidence": "T21"
-   }
-  ]
- },
- {
-  "kind": "lessons",
-  "id": "notation.l1.keyboard.keys",
-  "contentVersion": 4,
-  "fingerprint": "7248c3b75e5e14f2d291522c3b23737351e642adf3db628e36f2e84b0f64fabd",
-  "result": "bestanden",
-  "remark": "Lektionstitel korrekt.",
-  "findings": []
- },
- {
-  "kind": "exerciseSets",
-  "id": "notation.l1.keyboard.keys.exercises",
-  "contentVersion": 4,
-  "fingerprint": "549f4255581fa1d194f5dcff403784c4809ba24ad1211c7e1cab1b0f01b37414",
-  "result": "bestanden",
-  "remark": "Alle Lösungen key:60/64/67/69/71 korrekt; Wiederholung ändert die Taste. Hinweis 2 „Suche zuerst C“ bei Frage nach C ist trivial (kein Fehler).",
-  "findings": [
-   {
-    "area": "didaktik",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Hinweis 2 beginnt mit „Suche zuerst <Zielton>“ und wiederholt damit nur die Frage; ein Bezug auf C/F als Orientierung wäre hilfreicher.",
-    "evidence": "T26, T29, T32, T35, T38"
-   }
-  ]
- },
- {
-  "kind": "lessons",
-  "id": "notation.l1.keyboard.steps",
-  "contentVersion": 4,
-  "fingerprint": "0055f84f51a46b378ebed4e4d792e659d19fdbe3e5086522b4a91d00696b137e",
-  "result": "bestanden",
-  "remark": "Lektionstitel korrekt (US half steps/whole steps, GB semitones/tones).",
-  "findings": []
- },
- {
-  "kind": "exerciseSets",
-  "id": "notation.l1.keyboard.steps.exercises",
-  "contentVersion": 4,
-  "fingerprint": "90f6a29c778eee73888a178ddae1f890f961abe17896a6859ba82873c0505f00",
-  "result": "bestanden",
-  "remark": "Definitionen Halbton/Ganzton/Zweier-/Dreiergruppe fachlich korrekt, Lösungen stimmen. Konkrete Tastenabstände werden nicht abgefragt (Hinweis).",
-  "findings": [
-   {
-    "area": "didaktik",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Lektionsziel „Halbton und Ganzton unterscheiden“ wird nur über Begriffsdefinitionen geübt; die 4 KEY_FIND-Items wiederholen weiße Tasten aus Lektion 1.",
-    "evidence": "Spez. 1 (6 MC) + Spez. 2 (4 KEY_FIND)"
-   },
-   {
-    "area": "sprache-en-us",
-    "locale": "en-US",
-    "severity": "hinweis",
-    "text": "Lösungszeile beginnt klein („half step: Distance…“); Glossarformat, vertretbar.",
-    "evidence": "T50, T58"
-   }
-  ]
- },
- {
-  "kind": "units",
-  "id": "notation.l1.register",
-  "contentVersion": 32,
-  "fingerprint": "9161b7e7310c558ec4f2d672d292a779191e387aedcf19555e389280c2a61279",
-  "result": "bestanden",
-  "remark": "Einheitentitel korrekt („Octaves and ledger lines“ mit _cap-Form).",
-  "findings": []
- },
- {
-  "kind": "knowledgeArticles",
-  "id": "notation.l1.register.article",
-  "contentVersion": 5,
-  "fingerprint": "6b68ed7acda375f9d0e597bec4ed8f6040fa1ee0acb43e573a908472a43be792",
-  "result": "nachbessern",
-  "remark": "Englischer Artikeltitel beginnt klein: „octave registers, ledger lines and piano keys“ (Glossarbegriff ohne _cap). Inhalt fachlich korrekt.",
-  "findings": [
-   {
-    "area": "sprache-en-us",
-    "locale": "en-US",
-    "severity": "fehler",
-    "text": "Titel „octave registers, ledger lines and piano keys“ beginnt mit Kleinbuchstaben; Quelle registerStart.articleTitle nutzt $t(glossary:octaveRegister_other) statt der vorhandenen Form _other_cap.",
-    "evidence": "authored-content.json en-US.registerStart.articleTitle; glossary.ts:847 (_other_cap); Prüfmappen-HTML"
-   },
-   {
-    "area": "sprache-en-gb",
-    "locale": "en-GB",
-    "severity": "fehler",
-    "text": "Wie en-US.",
-    "evidence": "authored-content.json en-GB.registerStart.articleTitle"
-   },
-   {
-    "area": "didaktik",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "„Daten und Antworten speichern vollständige sprachneutrale Tonhöhen“ ist ein Meta-Satz ohne Lernwert (vgl. Z-11).",
-    "evidence": "T97"
-   }
-  ]
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.register.card-boundary",
-  "contentVersion": 5,
-  "fingerprint": "fc456b84c243aa9d3a6bbab0449095f5d3042ba3c5c2ba845d191e9a06c473b2",
-  "result": "bestanden",
-  "remark": "Lage C bis H, h¹–c² = B4–C5 ein Halbton: korrekt (MT21C OctaveRegisters „register number changes after B“; tonal B4–C5 = 2m).",
-  "findings": []
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.register.card-extend",
-  "contentVersion": 5,
-  "fingerprint": "d292698acf1bbc75b49b0422da7a4260215fccb0e99ba91f318567e7d8f5fb12",
-  "result": "bestanden",
-  "remark": "d¹ unter, g² über dem System ohne Hilfslinie; nächste Linienposition mit Hilfslinie: korrekt (MT21C OctaveRegisters; Engine-Positionen).",
-  "findings": []
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.register.card-lower",
-  "contentVersion": 5,
-  "fingerprint": "4be6d82f12e4a5def4a7c5dcacd6108ab545fa31f381e78b41154a76231327ce",
-  "result": "bestanden",
-  "remark": "c¹ erste untere Hilfslinie, h Zwischenraum, a zweite Hilfslinie; a/h ohne Strich (kleine Oktave): korrekt (MT21C OctaveRegisters; en.wikipedia Helmholtz).",
-  "findings": []
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.register.card-match",
-  "contentVersion": 6,
-  "fingerprint": "a1f7f327911c6962bd228c5bca1c572ba9289828d8048e09d1770dc858913c44",
-  "result": "bestanden",
-  "remark": "Bereich a–c³ (A3–C6), c¹ ≠ c² als Tasten: korrekt (MIDI 57–84).",
-  "findings": []
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.register.card-names",
-  "contentVersion": 5,
-  "fingerprint": "77e9dce39274a8393746b2778d2431bb89712df03ff9e16de6315dfdbe154037",
-  "result": "bestanden",
-  "remark": "c¹ = C4, c² = C5, f¹/f² verschieden: korrekt. Z-6: Beispiel c¹ mit Hilfslinie neben Text „bleibt … innerhalb der fünf Linien“ – didaktisch, kein Fehler.",
-  "findings": [
-   {
-    "area": "didaktik",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Z-6: Das Beispiel c¹/c² zeigt eine Hilfslinie, obwohl der Text die erste Lektion auf e¹–f² ohne Hilfslinien begrenzt.",
-    "evidence": "T24, Beispiel C4/2 C5/2"
-   }
-  ]
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.register.card-repetition",
-  "contentVersion": 6,
-  "fingerprint": "79ba07a0c124704f7e472b2a21047b7ad2fee57292d39994cd8849d3da02f8e8",
-  "result": "bestanden",
-  "remark": "E4/E5 und G4/G5 je eine Oktave, verschiedene Tasten: korrekt (tonal E4–E5 = 8P, 12 HT).",
-  "findings": []
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.register.card-strategy",
-  "contentVersion": 5,
-  "fingerprint": "1218b88169229949347fc39d45c6100397f755ed996085fae4de014618317d2d",
-  "result": "bestanden",
-  "remark": "Vorgehen korrekt; gleicher Buchstabe in Nachbarlage = andere Taste.",
-  "findings": []
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.register.card-upper",
-  "contentVersion": 5,
-  "fingerprint": "fc4ecd6ba8e34bfd06676652662f940864d1cfc8cf7681ca59c9043a5db4cdcf",
-  "result": "bestanden",
-  "remark": "g² Zwischenraum, a² erste, h² Zwischenraum, c³ zweite obere Hilfslinie; c³ dreigestrichen: korrekt (Engine pitchName c³ = C6).",
-  "findings": []
- },
- {
-  "kind": "lessons",
-  "id": "notation.l1.register.ledger",
-  "contentVersion": 5,
-  "fingerprint": "8bed2cb776b2c7560af9c54b6e0e3ead205eebb99cdec713985da9b3bb8f47c5",
-  "result": "bestanden",
-  "remark": "Lektionstitel korrekt (US staff, GB stave).",
-  "findings": []
- },
- {
-  "kind": "exerciseSets",
-  "id": "notation.l1.register.ledger.exercises",
-  "contentVersion": 5,
-  "fingerprint": "2d19416cac61330e2d623e57637cf29dff346d55fede1875d5c0684936213b60",
-  "result": "bestanden",
-  "remark": "Alle Lösungen und Schrittzahlen korrekt (a = −6, h = −5, c³ = +10 von g¹; Engine + tonal). Helmholtz-Namen a/h/f³ korrekt.",
-  "findings": [
-   {
-    "area": "didaktik",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Hinweis 1 „bevor du das Versetzungszeichen liest“, obwohl der Satz nur Stammtöne enthält.",
-    "evidence": "T27"
-   }
-  ]
- },
- {
-  "kind": "lessons",
-  "id": "notation.l1.register.match",
-  "contentVersion": 6,
-  "fingerprint": "3e04e459fa9ab4cead5da2d9c031aee54c745ade066a9bffa3e7756932391ca0",
-  "result": "bestanden",
-  "remark": "Lektionstitel korrekt.",
-  "findings": []
- },
- {
-  "kind": "exerciseSets",
-  "id": "notation.l1.register.match.exercises",
-  "contentVersion": 5,
-  "fingerprint": "f09c33af7ce0ecd1ef7b084fafc8bd1f7f28c72437d2a71f35e4fa0978c0639e",
-  "result": "bestanden",
-  "remark": "Alle Tasten korrekt (A3 = 57 … C5 = 72). Hinweis 2 nennt den vollständigen Zielnamen und nimmt das Lesen ab; laut Plan bewusst so (zählt als Hilfe).",
-  "findings": [
-   {
-    "area": "didaktik",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Hinweis 2 („Suche zuerst a“ / „First find A3“) nennt Tonname und Oktave und erspart so den Leseschritt, der bei presentation „score“ geprüft werden soll. Laut docs/plan/oktavlagen-und-hilfslinien.md Z. 42 gewollt; Hinweise 1–2 zählen nach F11 für das Bestehen.",
-    "evidence": "T71, T74, T77, T80, T83, T86, T89, T92"
-   }
-  ]
- },
- {
-  "kind": "lessons",
-  "id": "notation.l1.register.octaves",
-  "contentVersion": 6,
-  "fingerprint": "f4d2af906f3c00e2dd9fd960e0464d206f8cce4ab108161c262ddd805a6f2b93",
-  "result": "bestanden",
-  "remark": "Lektionstitel korrekt.",
-  "findings": []
- },
- {
-  "kind": "exerciseSets",
-  "id": "notation.l1.register.octaves.exercises",
-  "contentVersion": 5,
-  "fingerprint": "473dced1a8c0c07e2815e680b3b5433eb79f90a24e4ddb4187e4bb9d3a9f1b02",
-  "result": "bestanden",
-  "remark": "Lösungen e¹/f²/g¹/d²/c²/e² korrekt, jeweils mit gleichnamigem Ton in Nachbaroktave als Distraktor; Wiederholungen mit anderer Tonhöhe.",
-  "findings": [
-   {
-    "area": "didaktik",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Hinweis 1 nennt ein Versetzungszeichen, obwohl nur Stammtöne vorkommen.",
-    "evidence": "T27"
-   }
-  ]
- },
- {
-  "kind": "units",
-  "id": "notation.l1.staff",
-  "contentVersion": 2,
-  "fingerprint": "1387a7ac1035955f8aad353059ffc0d9a26f1ff94e8e989a25d3dc5f0fa191d7",
-  "result": "bestanden",
-  "remark": "Titel DE/US/GB korrekt (GB „stave“). Z-12: keine UK-„staff“-Stelle in dieser Einheit.",
-  "findings": []
- },
- {
-  "kind": "lessons",
-  "id": "notation.l1.staff.anchor",
-  "contentVersion": 3,
-  "fingerprint": "8a00f6f8e34f41478398f5962f5a8dd642d8325e88ab82c9d67e286435113eb8",
-  "result": "bestanden",
-  "remark": "Lektionstitel korrekt.",
-  "findings": []
- },
- {
-  "kind": "exerciseSets",
-  "id": "notation.l1.staff.anchor.exercises",
-  "contentVersion": 3,
-  "fingerprint": "22647059fb26b9c23e73b959a9a49789ba85bf74ae66dab7894f004730140ccb",
-  "result": "bestanden",
-  "remark": "Alle 16 Items (f¹/g¹/a¹/h¹) mit korrekter Lösung und Schrittzahl; nur die angekündigten vier Namen.",
-  "findings": [
-   {
-    "area": "didaktik",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Hinweis 1 „bevor du das Versetzungszeichen liest“, obwohl die Lektion ausdrücklich keine Versetzungszeichen verwendet.",
-    "evidence": "T23; card-anchor T18"
-   }
-  ]
- },
- {
-  "kind": "knowledgeArticles",
-  "id": "notation.l1.staff.article",
-  "contentVersion": 3,
-  "fingerprint": "1ab1ff3bd4eb88321ebd28c18b894b455f7c9b99d102ff0cebd65ad6c6652f9e",
-  "result": "nachbessern",
-  "remark": "Abschnitt 3 sagt „Dieser Übungssatz fragt allein den Tonnamen E“ / „only asks for the note name E“ – sachlich falsch, der Satz fragt alle Stammtöne e¹–f².",
-  "findings": [
-   {
-    "area": "fachlich",
-    "locale": "alle",
-    "severity": "fehler",
-    "text": "Z-8 bestätigt: Der Satz behauptet wörtlich, der Übungssatz frage nur nach E. Tatsächlich fragt notation.l1.staff.reading.exercises E, F, G, A, H, C, D (e¹–f²). Gemeint ist „nur den Buchstaben, nicht die Oktavlage“. Gilt in DE, US und GB.",
-    "evidence": "T58; Übungssatz Seeds 1–8: E4, G4, D5, E5, C5, F5"
-   },
-   {
-    "area": "sprache-en-gb",
-    "locale": "en-GB",
-    "severity": "hinweis",
-    "text": "GB „Later, positions outside the stave need ledger lines.“ verallgemeinert: d¹/g² liegen außerhalb ohne Hilfslinie (card-extend). DE/US („weiter entfernte“/„farther beyond“) sind genauer.",
-    "evidence": "T56; register.card-extend T43"
-   }
-  ]
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.staff.card-anchor",
-  "contentVersion": 3,
-  "fingerprint": "3633f82c3ad4164ed7f606c909b7f034f789787463b141037c0013bbd5837c01",
-  "result": "bestanden",
-  "remark": "Violinschlüssel = G-Schlüssel, g¹ auf 2. Linie, Stammtöne C–H: korrekt (MT21C Pitch; Engine).",
-  "findings": []
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.staff.card-lines",
-  "contentVersion": 3,
-  "fingerprint": "00a9bdfd20236e87aed3707bc908d58336108d5267f0ebfd71140411f40503b7",
-  "result": "bestanden",
-  "remark": "Linientöne E G H D F: korrekt (Engine-Positionen; MT21C Pitch).",
-  "findings": []
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.staff.card-names",
-  "contentVersion": 3,
-  "fingerprint": "858811b0613f146b85f09e1bec0fdf60afcc7c4c1563e1695138f8b447e2d39c",
-  "result": "bestanden",
-  "remark": "Folge wiederholt sich nach H; E/F in zwei Lagen; Name bleibt gleich: korrekt.",
-  "findings": []
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.staff.card-neighbors",
-  "contentVersion": 3,
-  "fingerprint": "a0478591019bf82d2df9baaccb030aa52a65fa18f57ac3b18f1bc119048d0e4a",
-  "result": "bestanden",
-  "remark": "f¹ 1. Zwischenraum, a¹ 2. Zwischenraum, h¹ 3. Linie: korrekt. Z-7: „Im Englischen heißt der deutsche Ton H B.“ schwer lesbar, kein Fehler.",
-  "findings": [
-   {
-    "area": "sprache-de",
-    "locale": "de",
-    "severity": "hinweis",
-    "text": "Z-7: Satz „Im Englischen heißt der deutsche Ton H B.“ ist schwer zu parsen; EN sagt sinngemäß „international“.",
-    "evidence": "T20"
-   }
-  ]
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.staff.card-reading",
-  "contentVersion": 3,
-  "fingerprint": "84ff7a54b08a769808302e5354a163599a3aa92210c246578dadb3322a8d1c1a",
-  "result": "bestanden",
-  "remark": "Leseroutine korrekt; Klangfolge g¹–a¹–h¹–c²–d²–c²–h¹–a¹ stimmt mit Text überein.",
-  "findings": []
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.staff.card-spaces",
-  "contentVersion": 3,
-  "fingerprint": "7c685ecccaf64e2b882ce233cd916ac2c5ce3424b5bce3a6cd36292c67139662",
-  "result": "bestanden",
-  "remark": "Zwischenraumtöne F A C E und Gesamtfolge E–F: korrekt (Engine; MT21C Pitch).",
-  "findings": []
- },
- {
-  "kind": "knowledgeCards",
-  "id": "notation.l1.staff.card-staff",
-  "contentVersion": 3,
-  "fingerprint": "8f6385d83159bcc2ebf1ff00b374a3c238beaa85a7d295ed5e63dd651b7fb03c",
-  "result": "bestanden",
-  "remark": "Fünf Linien, vier Zwischenräume, Zählung von unten, Schlüssel bestimmt Tonhöhe: korrekt.",
-  "findings": []
- },
- {
-  "kind": "lessons",
-  "id": "notation.l1.staff.positions",
-  "contentVersion": 3,
-  "fingerprint": "48e14d4074c3a50ee4e34d882b77b229976e054eb64d830195d4e6bd25a52b36",
-  "result": "bestanden",
-  "remark": "Lektionstitel korrekt.",
-  "findings": []
- },
- {
-  "kind": "exerciseSets",
-  "id": "notation.l1.staff.positions.exercises",
-  "contentVersion": 3,
-  "fingerprint": "9e94546c481c0b55ab5bda0f1d9e7c63c3de93dd88fefb508ee26a4f7f5e02bf",
-  "result": "bestanden",
-  "remark": "Alle Items e¹–f² mit korrekter Lösung und Schrittzahl (Engine + tonal); Wiederholungen mit anderer Note.",
-  "findings": [
-   {
-    "area": "didaktik",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Hinweis 1 nennt ein Versetzungszeichen, das es in diesem Satz nicht gibt.",
-    "evidence": "T23"
-   }
-  ]
- },
- {
-  "kind": "lessons",
-  "id": "notation.l1.staff.reading",
-  "contentVersion": 3,
-  "fingerprint": "e6701bef648951011db1cee278ece3f7850586a5ac7e3b39f0b999e6fe867fef",
-  "result": "bestanden",
-  "remark": "Lektionstitel korrekt.",
-  "findings": []
- },
- {
-  "kind": "exerciseSets",
-  "id": "notation.l1.staff.reading.exercises",
-  "contentVersion": 3,
-  "fingerprint": "9e915597634c67de0f4ea5c598ca584b58b987aecd3a3da4f557fb7c8833d20f",
-  "result": "bestanden",
-  "remark": "Alle Items korrekt (identisch zum Positionssatz-Generator, 12 Aufgaben); Wiederholungen mit anderer Note.",
-  "findings": [
-   {
-    "area": "didaktik",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Hinweis 1 nennt ein Versetzungszeichen, das es in diesem Satz nicht gibt.",
-    "evidence": "T23"
-   }
-  ]
- },
- {
-  "kind": "skills",
-  "id": "notation.ledger-lines",
-  "contentVersion": 2,
-  "fingerprint": "197f2d9b03d4bf411f2bdd2c3fc339ac23ca18452b72a0e8882a59d8ae36570b",
-  "result": "bestanden",
-  "remark": "Titel korrekt. G6 (redundante Kante zu notation.staff) ist eine Graphfrage, kein Inhaltsfehler.",
-  "findings": []
- },
- {
-  "kind": "skills",
-  "id": "notation.note-name",
-  "contentVersion": 1,
-  "fingerprint": "e8fd4e9e40bc0aa6c9bd35308dc80c3a7fbcd9a068c0c14742bcfb91af5bfd0f",
-  "result": "bestanden",
-  "remark": "Titel korrekt. Zweifel „Hilfslinien vor Einführung“ trifft zu (c¹, his im Fundament), ist aber didaktische Reihenfolge, kein Sachfehler.",
-  "findings": []
- },
- {
-  "kind": "skills",
-  "id": "notation.octave-register",
-  "contentVersion": 2,
-  "fingerprint": "581f55ba353c7ec6a226ed429ee899d487360c2473fbae6713e0334c3103fa6c",
-  "result": "bestanden",
-  "remark": "Titel korrekt. Zweifel betreffen Graphnachweis/Stufe 2, kein Inhaltsfehler.",
-  "findings": []
- },
- {
-  "kind": "skills",
-  "id": "notation.pitch-match",
-  "contentVersion": 2,
-  "fingerprint": "8728791b331726b3c1049b95c10b3063c8be20d21ffe4b96c3d15cdc14dd3dd2",
-  "result": "bestanden",
-  "remark": "Titel korrekt. Redundante Kante zu octave-register (über ledger-lines erreichbar) ist Graphfrage, kein Fehler.",
-  "findings": []
- },
- {
-  "kind": "skills",
-  "id": "notation.semitone",
-  "contentVersion": 2,
-  "fingerprint": "b5ef167fe63b26c898453cea7fbeb07d21d229afa6b7c02cafe7aa6735888d95",
-  "result": "bestanden",
-  "remark": "Titel korrekt, US half step/whole step, GB semitone/tone (Glossar). Zweifel zutreffend: kein Übungsitem lässt Halb-/Ganzton an Tasten bestimmen.",
-  "findings": [
-   {
-    "area": "didaktik",
-    "locale": "alle",
-    "severity": "hinweis",
-    "text": "Fähigkeit wird nur über Begriffsdefinitionen (KNOWLEDGE_MC) und weiße Tasten (KEY_FIND) geprüft, nicht über konkrete Tastenabstände.",
-    "evidence": "steps.exercises Spez. 1/2"
-   }
-  ]
- },
- {
-  "kind": "skills",
-  "id": "notation.staff",
-  "contentVersion": 3,
-  "fingerprint": "702e6adff334be2d635003342f01cca8729b83b132bb6b6ffba414bf4d315afe",
-  "result": "bestanden",
-  "remark": "Titel korrekt. Zweifel zutreffend: Linie/Zwischenraum wird nur indirekt über NOTE_NAME geprüft (Abdeckungslücke, kein Sachfehler).",
-  "findings": []
- },
- {
-  "kind": "skills",
-  "id": "notation.treble-clef",
-  "contentVersion": 3,
-  "fingerprint": "5ccc32293379c11d5176a5840a6e7d2535d4c7d72dee0b2d1c83b022fb137a41",
-  "result": "bestanden",
-  "remark": "Titel korrekt. Screenreader-Zweifel nicht mehr reproduzierbar: feedback.ts setzt capitalizeFirst auf die Schlüsselbezeichnung.",
-  "findings": []
- },
- {
-  "kind": "skills",
-  "id": "notation.treble-natural",
-  "contentVersion": 3,
-  "fingerprint": "6f0c799521c3c17a881b21272478ff2c137ebcf0a29331dffe35f43cc6fd44cb",
-  "result": "bestanden",
-  "remark": "Titel korrekt (E4–F5 = e¹–f²).",
-  "findings": []
- }
+  {
+    "kind": "units",
+    "id": "fundament.reading-and-listening",
+    "contentVersion": 1,
+    "fingerprint": "e74d5364c0f568e3c922a306728c23b733b18ba689a9c035bfd09e6153b1e0a2",
+    "result": "bestanden",
+    "remark": "Titel DE/US/GB korrekt und gleichbedeutend. Keine fachlichen Aussagen außer Titel.",
+    "findings": []
+  },
+  {
+    "kind": "lessons",
+    "id": "fundament.reading-and-listening.1",
+    "contentVersion": 1,
+    "fingerprint": "e68c031ff63b0041d1d159513af7073b8fbff91965f9e4d4ceaaebcb47fd77b4",
+    "result": "bestanden",
+    "remark": "Lektionstitel korrekt. Z-5 (seltene Schreibweisen) betrifft den Übungssatz, nicht die Lektion selbst; dort bewertet.",
+    "findings": [
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Z-5: Der zugehörige Übungssatz zeigt in der ersten Lektion ohne Voraussetzungen häufig His/Eis (z. B. his–eis¹), siehe Übungssatz.",
+        "evidence": "Seeds 1–8 INTERVAL_IDENTIFY_VISUAL: 5 von 8 Erstaufgaben mit B♯/E♯"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeArticles",
+    "id": "fundament.reading-and-listening.article",
+    "contentVersion": 11,
+    "fingerprint": "ab48169ab6d2858854f36159950453e0fb6802379dd8457929fdbd3d3182f189",
+    "result": "bestanden",
+    "remark": "Artikel wiederholt die drei Kartentexte und Beispiele unverändert; fachlich korrekt. Z-9/Z-10 wie bei den Karten (didaktisch).",
+    "findings": [
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Z-9/Z-10 wie card-1/card-2: b-Zeichen vs. Ton B; Halbton vor Definition.",
+        "evidence": "T7, T9, T11"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "fundament.reading-and-listening.card-1",
+    "contentVersion": 1,
+    "fingerprint": "71deabf5c7fd1d8daa25e3d591edc183a55d71dd9ed1e31e9255d5c4ab9cdec7",
+    "result": "bestanden",
+    "remark": "g¹ auf 2. Linie, ♯/♭ je ein Halbton, erniedrigtes H = B: korrekt (MT21C Accidentals; Engine pitchName). Z-9/Z-10 nur didaktisch.",
+    "findings": [
+      {
+        "area": "didaktik",
+        "locale": "de",
+        "severity": "hinweis",
+        "text": "Z-9: „ein b erniedrigt“ (Zeichen) und „heißt auf Deutsch B“ (Ton) stehen direkt hintereinander; „b-Zeichen ♭“ wäre eindeutiger.",
+        "evidence": "Text T7"
+      },
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Z-10: „Halbton“ wird hier vor Karte 3 verwendet; „Stammton“ wird im Fundament nicht erklärt.",
+        "evidence": "Karten 1–3 Reihenfolge"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "fundament.reading-and-listening.card-2",
+    "contentVersion": 1,
+    "fingerprint": "0c6f5f8eb63d94e2133c14b61803caec78efae230ca9030a25cf2ead87ae0832",
+    "result": "bestanden",
+    "remark": "C–E = 3 Stammtöne/Terz; C–Es 3 HT klein, C–E 4 HT groß: korrekt (Engine, tonal 3m/3M; MT21C HowToIdentifyIntervals Tabelle).",
+    "findings": [
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Z-10: Halbton wird erst auf Karte 3 definiert, hier schon benutzt.",
+        "evidence": "Karte 2 vor Karte 3"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "fundament.reading-and-listening.card-3",
+    "contentVersion": 1,
+    "fingerprint": "56c6abcb9f675fcd30737c2b83dbd71b99d927645bbd9dacaceb929a90666deb",
+    "result": "bestanden",
+    "remark": "P4 = 4 Stammtöne/5 HT, P5 = 5/7 HT korrekt (tonal Interval.semitones; MT21C Tabelle). „Alle Hörfragen spielen den tieferen Ton zuerst“ an allen 16 Hör-Seeds bestätigt.",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "fundament.reading-and-listening.exercises",
+    "contentVersion": 1,
+    "fingerprint": "89cb65b8e3f7a7fd432e15b46c6b58ebdd88e4b047af0b45f44c6e406dfd0de2",
+    "result": "nachbessern",
+    "remark": "Hinweis 2 der Hörintervallfragen nennt die Halbtonzahl; bei Optionen 3/4/5/7 HT ist die Hörlösung damit verraten. EN-Erklärung „The interval is perfect fourth.“ ohne Artikel.",
+    "findings": [
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "fehler",
+        "text": "INTERVAL_IDENTIFY_AURAL: Hinweis 2 („Der Klangabstand beträgt 5 Halbtöne“) bestimmt die Antwort eindeutig, weil die vier Optionen kleine Terz/große Terz/reine Quarte/reine Quinte genau 3/4/5/7 Halbtöne haben und Karte 3 diese Zuordnung lehrt. Hörlösung ohne Hören erreichbar; nach F11 zählt die Antwort trotzdem für das Bestehen.",
+        "evidence": "Alle 16 Hör-Seeds (Spez. 3/6/9): Hinweis 2 = T29/T32/T45; feedback.ts hintFor: values.semitones; tonal Interval.semitones 3m=3, 3M=4, 4P=5, 5P=7"
+      },
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Dasselbe gilt abgeschwächt für INTERVAL_IDENTIFY_VISUAL: Hinweis 2 nennt die Halbtonzahl und legt bei diesen vier Optionen die Lösung fest.",
+        "evidence": "Spez. 2/5/8, Hinweis 2"
+      },
+      {
+        "area": "sprache-en-us",
+        "locale": "en-US",
+        "severity": "fehler",
+        "text": "Erklärung/Hinweis 3: „The interval is perfect fourth.“ / „…is minor third.“ – unbestimmter Artikel fehlt („is a perfect fourth“).",
+        "evidence": "T30, T31, T33, T46, T59 u. a.; Vorlage exercise.intervalExplanation in en-us.ts:2071"
+      },
+      {
+        "area": "sprache-en-gb",
+        "locale": "en-GB",
+        "severity": "fehler",
+        "text": "Wie en-US: „The interval is perfect fourth.“ ohne Artikel.",
+        "evidence": "gleiche Vorlage, en-GB erbt sie"
+      },
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Z-5: 5 von 8 visuellen Erstaufgaben verwenden B♯/E♯ (his–eis¹, eis¹–ais¹, his¹–eis²), his liegt unter der Hilfslinie c¹; Versetzungszeichen und Hilfslinien sind in dieser Lektion ohne Voraussetzung nur einen Satz lang eingeführt. Fachlich korrekt (tonal: B#3–E#4 = 4P).",
+        "evidence": "Seeds Spez. 2/5/8; tonal Interval.distance"
+      },
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Fehlerwiederholung his–dis¹ nach c¹–es¹ klingt identisch (MIDI 60–63); als neue Schreibweise zulässig, für Einsteiger aber verwirrend.",
+        "evidence": "Spez. 2 Seed 7"
+      }
+    ]
+  },
+  {
+    "kind": "skills",
+    "id": "interval.identify.aural",
+    "contentVersion": 1,
+    "fingerprint": "6751cf96135a45fa64642f2eba1466aa8c22b5cc8e3af5f977fd872fe2515065",
+    "result": "bestanden",
+    "remark": "Titel „Abstände hören“ in allen Sprachen korrekt. Prototyp-/Graphzweifel betreffen die Curriculumstruktur, kein Fehler im Datensatz.",
+    "findings": []
+  },
+  {
+    "kind": "skills",
+    "id": "interval.identify.visual",
+    "contentVersion": 1,
+    "fingerprint": "22fb9d9d1fe5af59f08a5b10397a1ebeaff44fb11f883991862251fbfa2b88bf",
+    "result": "bestanden",
+    "remark": "Titel „Abstände lesen“ korrekt. Prototyp-/Graphzweifel betreffen die Curriculumstruktur, kein Fehler im Datensatz.",
+    "findings": []
+  },
+  {
+    "kind": "skills",
+    "id": "notation.accidentals",
+    "contentVersion": 2,
+    "fingerprint": "8f30e467f53d87febc90ccdf1f1a41839aeb7e25b85ca040989adc740e877458",
+    "result": "bestanden",
+    "remark": "Titel korrekt (US/GB „sharp, flat and natural“). Zweifel zutreffend: Auflösungszeichen nur auf Karte/Begriffsfrage, nie im Notenbild abgefragt – Abdeckungslücke, kein Sachfehler.",
+    "findings": []
+  },
+  {
+    "kind": "skills",
+    "id": "notation.keyboard-layout",
+    "contentVersion": 2,
+    "fingerprint": "c966d20012b66b1eebce378d0a5bc61930f1ecd9b28a007f4a2179e8fe19900b",
+    "result": "bestanden",
+    "remark": "Titel korrekt. Zweifel „zweites Inhaltsmittel“ betrifft Graphnachweis, kein Inhaltsfehler.",
+    "findings": []
+  },
+  {
+    "kind": "units",
+    "id": "notation.l1.keyboard",
+    "contentVersion": 2,
+    "fingerprint": "6125a6cf54f8896ab328e9fc1b7515c2d9f9167ee18fa8fe10424d4af1036041",
+    "result": "bestanden",
+    "remark": "Einheitentitel korrekt. Z-12: keine UK-„staff“-Stelle gefunden; „alteration“ und „international B“ sind verständlich.",
+    "findings": []
+  },
+  {
+    "kind": "lessons",
+    "id": "notation.l1.keyboard.accidentals",
+    "contentVersion": 4,
+    "fingerprint": "bf00e3ddab0b5e997bc7d50fb0e3f053f0fbc7ef7cc1b361388623dae4738318",
+    "result": "bestanden",
+    "remark": "Lektionstitel korrekt. Seltene Schreibweisen (Ces, Fes, Eis, His) fachlich korrekt und aus -is/-es-Regel ableitbar; didaktisch anspruchsvoll.",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "notation.l1.keyboard.accidentals.exercises",
+    "contentVersion": 4,
+    "fingerprint": "74b523b1368ed3115cf145308b1878044a807d8f608e991a5f461b252de10c52",
+    "result": "bestanden",
+    "remark": "Alle 48 geprüften Lösungen, Schrittzahlen, MIDI-Tasten und Wiederholungen korrekt (Engine + tonal). Nur Stil-/Didaktikhinweise.",
+    "findings": [
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Z-5: Ces (Wdh. Seed 8) und His (Option) kommen in keiner Karte vor; Eis/Fes nur in card-same. Ableitbar, aber nicht eingeführt.",
+        "evidence": "NOTE_NAME Spez. 2"
+      },
+      {
+        "area": "sprache-en-us",
+        "locale": "en-US",
+        "severity": "hinweis",
+        "text": "„Equally sounding spellings belong to the same key“ ist unidiomatisch („Spellings that sound the same…“).",
+        "evidence": "T111, T114 u. a."
+      },
+      {
+        "area": "sprache-en-us",
+        "locale": "en-US",
+        "severity": "hinweis",
+        "text": "Lösungszeile beginnt mit kleingeschriebenem Glossarbegriff („flat: Lowers…“, „natural: Cancels…“). Als Glossarformat vertretbar.",
+        "evidence": "T79, T83, T88"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeArticles",
+    "id": "notation.l1.keyboard.article",
+    "contentVersion": 4,
+    "fingerprint": "9216621d9e15ea5a54cd9fd5ec21790373f24287efe73ec103647d9ec65aaed7",
+    "result": "bestanden",
+    "remark": "Fachlich korrekt (Halbton = benachbarte Taste, E–F/H–C, Cis/Des, Eis/F, Fes/E; MT21C HalfSteps, EnharmonicNotes). Z-11 und „Vorzeichen“ nur Stil.",
+    "findings": [
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Z-11: „Namen und Erklärungen werden aus derselben sprachneutralen Tonhöhe erzeugt…“ hat keinen Lernwert.",
+        "evidence": "T132"
+      },
+      {
+        "area": "sprache-de",
+        "locale": "de",
+        "severity": "hinweis",
+        "text": "„doppelten Vorzeichen“ statt Glossarbegriff „Versetzungszeichen“; „Vorzeichen“ bezeichnet streng die Tonartvorzeichnung.",
+        "evidence": "T131; glossary.ts accidental; de.wikipedia „Vorzeichen (Musik)“"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.keyboard.card-find",
+    "contentVersion": 4,
+    "fingerprint": "7c257d4521f9266b3554be460957f9a272d864209c4714ee8b0c04c33df32fda",
+    "result": "bestanden",
+    "remark": "Vorgehen (C links der Zweiergruppe, F links der Dreiergruppe) korrekt; Bedienhinweise stimmen.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.keyboard.card-groups",
+    "contentVersion": 4,
+    "fingerprint": "e3d0ccb39aaec878e728c004dc504f597d38f5f619be7dac21e8f9d7af309a05",
+    "result": "bestanden",
+    "remark": "C links der Zweier-, F links der Dreiergruppe: korrekt (Klaviaturgeometrie; MT21C Pitch/OctaveRegisters Klaviaturbild).",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.keyboard.card-names",
+    "contentVersion": 4,
+    "fingerprint": "41875a50a0707ea3bd45a3296d2ecf11733facd1e15b808b980b41407bcfb935",
+    "result": "bestanden",
+    "remark": "Cis/Des/Es, H = intl. B, B = B♭, H–B eine Taste links: korrekt (Engine pitchName; Konvention CLAUDE.md). Z-7/Z-9/Z-11 Stil.",
+    "findings": [
+      {
+        "area": "sprache-de",
+        "locale": "de",
+        "severity": "hinweis",
+        "text": "Z-7: „Im Englischen heißt H dagegen B“ – das englische System kennt kein H; besser „International heißt dieser Ton B“.",
+        "evidence": "T72"
+      },
+      {
+        "area": "sprache-de",
+        "locale": "de",
+        "severity": "hinweis",
+        "text": "Z-9: „mit Be“ weicht vom Glossarbegriff „b“ ab.",
+        "evidence": "T72"
+      },
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Z-11: Meta-Satz „Die Daten und die Bewertung verwenden dieselben Tonhöhen…“ ohne Lernwert.",
+        "evidence": "T72"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.keyboard.card-neighbors",
+    "contentVersion": 4,
+    "fingerprint": "4ebfd9bf0e7db042c02a5a5d547175811ea6e89f03e5ae30c56b96ae0123612a",
+    "result": "bestanden",
+    "remark": "E–F und H–C ohne schwarze Taste = Halbton, C–D = Ganzton: korrekt (MT21C HalfStepsAndWholeSteps; tonal 2m/2M).",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.keyboard.card-same",
+    "contentVersion": 4,
+    "fingerprint": "8698a7828a71533458c51e6e8726435a7ca1dc107cea3d837a311c1d5584679d",
+    "result": "bestanden",
+    "remark": "Cis/Des gleiche Taste, Eis = Taste F, Fes = Taste E: korrekt (tonal Note.midi 65/64; MT21C EnharmonicNotes). „Vorzeichen“ statt „Versetzungszeichen“.",
+    "findings": [
+      {
+        "area": "sprache-de",
+        "locale": "de",
+        "severity": "hinweis",
+        "text": "„Ein Vorzeichen bedeutet außerdem nicht immer eine schwarze Taste“ – Glossarbegriff ist „Versetzungszeichen“.",
+        "evidence": "T74; glossary.ts"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.keyboard.card-signs",
+    "contentVersion": 4,
+    "fingerprint": "9759a547dbf513ed468dc64c87ae29fe3cbfb667f1510c1437e4151d889627ae",
+    "result": "bestanden",
+    "remark": "♯ eine Taste rechts, ♭ links, ♮ hebt auf; das ♮ vor G nach Gis setzt layout.ts automatisch: korrekt (MT21C Accidentals). „Vorzeichen“-Begriff nur Hinweis.",
+    "findings": [
+      {
+        "area": "sprache-de",
+        "locale": "de",
+        "severity": "hinweis",
+        "text": "„Doppelte Vorzeichen“ und „wie lange ein Vorzeichen gilt (bis zum Taktende)“: streng bezeichnet „Vorzeichen“ die Tonartvorzeichnung, die nicht am Taktende endet; Glossarbegriff „Versetzungszeichen“ verwenden.",
+        "evidence": "T70; de.wikipedia „Vorzeichen (Musik)“; glossary.ts accidental"
+      },
+      {
+        "area": "sprache-de",
+        "locale": "de",
+        "severity": "hinweis",
+        "text": "Z-9: „Ein b ♭“ – Zeichenname und Ton B liegen nah beieinander; vertretbar.",
+        "evidence": "T70"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.keyboard.card-steps",
+    "contentVersion": 4,
+    "fingerprint": "26d5bc303b646f48ba6f59865a6624ff044f1326f905918c2974eceb119e765b",
+    "result": "bestanden",
+    "remark": "Halbton = Nachbartaste, Ganzton = zwei Halbtöne/eine Taste dazwischen: korrekt (MT21C HalfStepsAndWholeSteps; tonal C–D 2M = 2 HT).",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.keyboard.card-white",
+    "contentVersion": 4,
+    "fingerprint": "ece7bd676506026b56b70e1a85a1402a5982295b47ac75761dee31d4c55a8918",
+    "result": "bestanden",
+    "remark": "C D E F G A H, acht weiße Tasten C4–C5, Fragen C–H: korrekt (MIDI 60–72). Z-7 Formulierung „heißt das deutsche H B“ missverständlich, kein Fehler.",
+    "findings": [
+      {
+        "area": "sprache-de",
+        "locale": "de",
+        "severity": "hinweis",
+        "text": "Z-7: „Auf Englisch heißt das deutsche H B.“ schwer lesbar; „International heißt dieser Ton B.“",
+        "evidence": "T21"
+      }
+    ]
+  },
+  {
+    "kind": "lessons",
+    "id": "notation.l1.keyboard.keys",
+    "contentVersion": 4,
+    "fingerprint": "7248c3b75e5e14f2d291522c3b23737351e642adf3db628e36f2e84b0f64fabd",
+    "result": "bestanden",
+    "remark": "Lektionstitel korrekt.",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "notation.l1.keyboard.keys.exercises",
+    "contentVersion": 4,
+    "fingerprint": "549f4255581fa1d194f5dcff403784c4809ba24ad1211c7e1cab1b0f01b37414",
+    "result": "bestanden",
+    "remark": "Alle Lösungen key:60/64/67/69/71 korrekt; Wiederholung ändert die Taste. Hinweis 2 „Suche zuerst C“ bei Frage nach C ist trivial (kein Fehler).",
+    "findings": [
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Hinweis 2 beginnt mit „Suche zuerst <Zielton>“ und wiederholt damit nur die Frage; ein Bezug auf C/F als Orientierung wäre hilfreicher.",
+        "evidence": "T26, T29, T32, T35, T38"
+      }
+    ]
+  },
+  {
+    "kind": "lessons",
+    "id": "notation.l1.keyboard.steps",
+    "contentVersion": 4,
+    "fingerprint": "0055f84f51a46b378ebed4e4d792e659d19fdbe3e5086522b4a91d00696b137e",
+    "result": "bestanden",
+    "remark": "Lektionstitel korrekt (US half steps/whole steps, GB semitones/tones).",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "notation.l1.keyboard.steps.exercises",
+    "contentVersion": 4,
+    "fingerprint": "90f6a29c778eee73888a178ddae1f890f961abe17896a6859ba82873c0505f00",
+    "result": "bestanden",
+    "remark": "Definitionen Halbton/Ganzton/Zweier-/Dreiergruppe fachlich korrekt, Lösungen stimmen. Konkrete Tastenabstände werden nicht abgefragt (Hinweis).",
+    "findings": [
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Lektionsziel „Halbton und Ganzton unterscheiden“ wird nur über Begriffsdefinitionen geübt; die 4 KEY_FIND-Items wiederholen weiße Tasten aus Lektion 1.",
+        "evidence": "Spez. 1 (6 MC) + Spez. 2 (4 KEY_FIND)"
+      },
+      {
+        "area": "sprache-en-us",
+        "locale": "en-US",
+        "severity": "hinweis",
+        "text": "Lösungszeile beginnt klein („half step: Distance…“); Glossarformat, vertretbar.",
+        "evidence": "T50, T58"
+      }
+    ]
+  },
+  {
+    "kind": "units",
+    "id": "notation.l1.register",
+    "contentVersion": 32,
+    "fingerprint": "9161b7e7310c558ec4f2d672d292a779191e387aedcf19555e389280c2a61279",
+    "result": "bestanden",
+    "remark": "Einheitentitel korrekt („Octaves and ledger lines“ mit _cap-Form).",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeArticles",
+    "id": "notation.l1.register.article",
+    "contentVersion": 5,
+    "fingerprint": "6b68ed7acda375f9d0e597bec4ed8f6040fa1ee0acb43e573a908472a43be792",
+    "result": "nachbessern",
+    "remark": "Englischer Artikeltitel beginnt klein: „octave registers, ledger lines and piano keys“ (Glossarbegriff ohne _cap). Inhalt fachlich korrekt.",
+    "findings": [
+      {
+        "area": "sprache-en-us",
+        "locale": "en-US",
+        "severity": "fehler",
+        "text": "Titel „octave registers, ledger lines and piano keys“ beginnt mit Kleinbuchstaben; Quelle registerStart.articleTitle nutzt $t(glossary:octaveRegister_other) statt der vorhandenen Form _other_cap.",
+        "evidence": "authored-content.json en-US.registerStart.articleTitle; glossary.ts:847 (_other_cap); Prüfmappen-HTML"
+      },
+      {
+        "area": "sprache-en-gb",
+        "locale": "en-GB",
+        "severity": "fehler",
+        "text": "Wie en-US.",
+        "evidence": "authored-content.json en-GB.registerStart.articleTitle"
+      },
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "„Daten und Antworten speichern vollständige sprachneutrale Tonhöhen“ ist ein Meta-Satz ohne Lernwert (vgl. Z-11).",
+        "evidence": "T97"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.register.card-boundary",
+    "contentVersion": 5,
+    "fingerprint": "fc456b84c243aa9d3a6bbab0449095f5d3042ba3c5c2ba845d191e9a06c473b2",
+    "result": "bestanden",
+    "remark": "Lage C bis H, h¹–c² = B4–C5 ein Halbton: korrekt (MT21C OctaveRegisters „register number changes after B“; tonal B4–C5 = 2m).",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.register.card-extend",
+    "contentVersion": 5,
+    "fingerprint": "d292698acf1bbc75b49b0422da7a4260215fccb0e99ba91f318567e7d8f5fb12",
+    "result": "bestanden",
+    "remark": "d¹ unter, g² über dem System ohne Hilfslinie; nächste Linienposition mit Hilfslinie: korrekt (MT21C OctaveRegisters; Engine-Positionen).",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.register.card-lower",
+    "contentVersion": 5,
+    "fingerprint": "4be6d82f12e4a5def4a7c5dcacd6108ab545fa31f381e78b41154a76231327ce",
+    "result": "bestanden",
+    "remark": "c¹ erste untere Hilfslinie, h Zwischenraum, a zweite Hilfslinie; a/h ohne Strich (kleine Oktave): korrekt (MT21C OctaveRegisters; en.wikipedia Helmholtz).",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.register.card-match",
+    "contentVersion": 6,
+    "fingerprint": "a1f7f327911c6962bd228c5bca1c572ba9289828d8048e09d1770dc858913c44",
+    "result": "bestanden",
+    "remark": "Bereich a–c³ (A3–C6), c¹ ≠ c² als Tasten: korrekt (MIDI 57–84).",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.register.card-names",
+    "contentVersion": 5,
+    "fingerprint": "77e9dce39274a8393746b2778d2431bb89712df03ff9e16de6315dfdbe154037",
+    "result": "bestanden",
+    "remark": "c¹ = C4, c² = C5, f¹/f² verschieden: korrekt. Z-6: Beispiel c¹ mit Hilfslinie neben Text „bleibt … innerhalb der fünf Linien“ – didaktisch, kein Fehler.",
+    "findings": [
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Z-6: Das Beispiel c¹/c² zeigt eine Hilfslinie, obwohl der Text die erste Lektion auf e¹–f² ohne Hilfslinien begrenzt.",
+        "evidence": "T24, Beispiel C4/2 C5/2"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.register.card-repetition",
+    "contentVersion": 6,
+    "fingerprint": "79ba07a0c124704f7e472b2a21047b7ad2fee57292d39994cd8849d3da02f8e8",
+    "result": "bestanden",
+    "remark": "E4/E5 und G4/G5 je eine Oktave, verschiedene Tasten: korrekt (tonal E4–E5 = 8P, 12 HT).",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.register.card-strategy",
+    "contentVersion": 5,
+    "fingerprint": "1218b88169229949347fc39d45c6100397f755ed996085fae4de014618317d2d",
+    "result": "bestanden",
+    "remark": "Vorgehen korrekt; gleicher Buchstabe in Nachbarlage = andere Taste.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.register.card-upper",
+    "contentVersion": 5,
+    "fingerprint": "fc4ecd6ba8e34bfd06676652662f940864d1cfc8cf7681ca59c9043a5db4cdcf",
+    "result": "bestanden",
+    "remark": "g² Zwischenraum, a² erste, h² Zwischenraum, c³ zweite obere Hilfslinie; c³ dreigestrichen: korrekt (Engine pitchName c³ = C6).",
+    "findings": []
+  },
+  {
+    "kind": "lessons",
+    "id": "notation.l1.register.ledger",
+    "contentVersion": 5,
+    "fingerprint": "8bed2cb776b2c7560af9c54b6e0e3ead205eebb99cdec713985da9b3bb8f47c5",
+    "result": "bestanden",
+    "remark": "Lektionstitel korrekt (US staff, GB stave).",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "notation.l1.register.ledger.exercises",
+    "contentVersion": 5,
+    "fingerprint": "2d19416cac61330e2d623e57637cf29dff346d55fede1875d5c0684936213b60",
+    "result": "bestanden",
+    "remark": "Alle Lösungen und Schrittzahlen korrekt (a = −6, h = −5, c³ = +10 von g¹; Engine + tonal). Helmholtz-Namen a/h/f³ korrekt.",
+    "findings": [
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Hinweis 1 „bevor du das Versetzungszeichen liest“, obwohl der Satz nur Stammtöne enthält.",
+        "evidence": "T27"
+      }
+    ]
+  },
+  {
+    "kind": "lessons",
+    "id": "notation.l1.register.match",
+    "contentVersion": 6,
+    "fingerprint": "3e04e459fa9ab4cead5da2d9c031aee54c745ade066a9bffa3e7756932391ca0",
+    "result": "bestanden",
+    "remark": "Lektionstitel korrekt.",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "notation.l1.register.match.exercises",
+    "contentVersion": 5,
+    "fingerprint": "f09c33af7ce0ecd1ef7b084fafc8bd1f7f28c72437d2a71f35e4fa0978c0639e",
+    "result": "bestanden",
+    "remark": "Alle Tasten korrekt (A3 = 57 … C5 = 72). Hinweis 2 nennt den vollständigen Zielnamen und nimmt das Lesen ab; laut Plan bewusst so (zählt als Hilfe).",
+    "findings": [
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Hinweis 2 („Suche zuerst a“ / „First find A3“) nennt Tonname und Oktave und erspart so den Leseschritt, der bei presentation „score“ geprüft werden soll. Laut docs/plan/oktavlagen-und-hilfslinien.md Z. 42 gewollt; Hinweise 1–2 zählen nach F11 für das Bestehen.",
+        "evidence": "T71, T74, T77, T80, T83, T86, T89, T92"
+      }
+    ]
+  },
+  {
+    "kind": "lessons",
+    "id": "notation.l1.register.octaves",
+    "contentVersion": 6,
+    "fingerprint": "f4d2af906f3c00e2dd9fd960e0464d206f8cce4ab108161c262ddd805a6f2b93",
+    "result": "bestanden",
+    "remark": "Lektionstitel korrekt.",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "notation.l1.register.octaves.exercises",
+    "contentVersion": 5,
+    "fingerprint": "473dced1a8c0c07e2815e680b3b5433eb79f90a24e4ddb4187e4bb9d3a9f1b02",
+    "result": "bestanden",
+    "remark": "Lösungen e¹/f²/g¹/d²/c²/e² korrekt, jeweils mit gleichnamigem Ton in Nachbaroktave als Distraktor; Wiederholungen mit anderer Tonhöhe.",
+    "findings": [
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Hinweis 1 nennt ein Versetzungszeichen, obwohl nur Stammtöne vorkommen.",
+        "evidence": "T27"
+      }
+    ]
+  },
+  {
+    "kind": "units",
+    "id": "notation.l1.staff",
+    "contentVersion": 2,
+    "fingerprint": "1387a7ac1035955f8aad353059ffc0d9a26f1ff94e8e989a25d3dc5f0fa191d7",
+    "result": "bestanden",
+    "remark": "Titel DE/US/GB korrekt (GB „stave“). Z-12: keine UK-„staff“-Stelle in dieser Einheit.",
+    "findings": []
+  },
+  {
+    "kind": "lessons",
+    "id": "notation.l1.staff.anchor",
+    "contentVersion": 3,
+    "fingerprint": "8a00f6f8e34f41478398f5962f5a8dd642d8325e88ab82c9d67e286435113eb8",
+    "result": "bestanden",
+    "remark": "Lektionstitel korrekt.",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "notation.l1.staff.anchor.exercises",
+    "contentVersion": 3,
+    "fingerprint": "22647059fb26b9c23e73b959a9a49789ba85bf74ae66dab7894f004730140ccb",
+    "result": "bestanden",
+    "remark": "Alle 16 Items (f¹/g¹/a¹/h¹) mit korrekter Lösung und Schrittzahl; nur die angekündigten vier Namen.",
+    "findings": [
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Hinweis 1 „bevor du das Versetzungszeichen liest“, obwohl die Lektion ausdrücklich keine Versetzungszeichen verwendet.",
+        "evidence": "T23; card-anchor T18"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeArticles",
+    "id": "notation.l1.staff.article",
+    "contentVersion": 3,
+    "fingerprint": "1ab1ff3bd4eb88321ebd28c18b894b455f7c9b99d102ff0cebd65ad6c6652f9e",
+    "result": "nachbessern",
+    "remark": "Abschnitt 3 sagt „Dieser Übungssatz fragt allein den Tonnamen E“ / „only asks for the note name E“ – sachlich falsch, der Satz fragt alle Stammtöne e¹–f².",
+    "findings": [
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "fehler",
+        "text": "Z-8 bestätigt: Der Satz behauptet wörtlich, der Übungssatz frage nur nach E. Tatsächlich fragt notation.l1.staff.reading.exercises E, F, G, A, H, C, D (e¹–f²). Gemeint ist „nur den Buchstaben, nicht die Oktavlage“. Gilt in DE, US und GB.",
+        "evidence": "T58; Übungssatz Seeds 1–8: E4, G4, D5, E5, C5, F5"
+      },
+      {
+        "area": "sprache-en-gb",
+        "locale": "en-GB",
+        "severity": "hinweis",
+        "text": "GB „Later, positions outside the stave need ledger lines.“ verallgemeinert: d¹/g² liegen außerhalb ohne Hilfslinie (card-extend). DE/US („weiter entfernte“/„farther beyond“) sind genauer.",
+        "evidence": "T56; register.card-extend T43"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.staff.card-anchor",
+    "contentVersion": 3,
+    "fingerprint": "3633f82c3ad4164ed7f606c909b7f034f789787463b141037c0013bbd5837c01",
+    "result": "bestanden",
+    "remark": "Violinschlüssel = G-Schlüssel, g¹ auf 2. Linie, Stammtöne C–H: korrekt (MT21C Pitch; Engine).",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.staff.card-lines",
+    "contentVersion": 3,
+    "fingerprint": "00a9bdfd20236e87aed3707bc908d58336108d5267f0ebfd71140411f40503b7",
+    "result": "bestanden",
+    "remark": "Linientöne E G H D F: korrekt (Engine-Positionen; MT21C Pitch).",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.staff.card-names",
+    "contentVersion": 3,
+    "fingerprint": "858811b0613f146b85f09e1bec0fdf60afcc7c4c1563e1695138f8b447e2d39c",
+    "result": "bestanden",
+    "remark": "Folge wiederholt sich nach H; E/F in zwei Lagen; Name bleibt gleich: korrekt.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.staff.card-neighbors",
+    "contentVersion": 3,
+    "fingerprint": "a0478591019bf82d2df9baaccb030aa52a65fa18f57ac3b18f1bc119048d0e4a",
+    "result": "bestanden",
+    "remark": "f¹ 1. Zwischenraum, a¹ 2. Zwischenraum, h¹ 3. Linie: korrekt. Z-7: „Im Englischen heißt der deutsche Ton H B.“ schwer lesbar, kein Fehler.",
+    "findings": [
+      {
+        "area": "sprache-de",
+        "locale": "de",
+        "severity": "hinweis",
+        "text": "Z-7: Satz „Im Englischen heißt der deutsche Ton H B.“ ist schwer zu parsen; EN sagt sinngemäß „international“.",
+        "evidence": "T20"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.staff.card-reading",
+    "contentVersion": 3,
+    "fingerprint": "84ff7a54b08a769808302e5354a163599a3aa92210c246578dadb3322a8d1c1a",
+    "result": "bestanden",
+    "remark": "Leseroutine korrekt; Klangfolge g¹–a¹–h¹–c²–d²–c²–h¹–a¹ stimmt mit Text überein.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.staff.card-spaces",
+    "contentVersion": 3,
+    "fingerprint": "7c685ecccaf64e2b882ce233cd916ac2c5ce3424b5bce3a6cd36292c67139662",
+    "result": "bestanden",
+    "remark": "Zwischenraumtöne F A C E und Gesamtfolge E–F: korrekt (Engine; MT21C Pitch).",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "notation.l1.staff.card-staff",
+    "contentVersion": 3,
+    "fingerprint": "8f6385d83159bcc2ebf1ff00b374a3c238beaa85a7d295ed5e63dd651b7fb03c",
+    "result": "bestanden",
+    "remark": "Fünf Linien, vier Zwischenräume, Zählung von unten, Schlüssel bestimmt Tonhöhe: korrekt.",
+    "findings": []
+  },
+  {
+    "kind": "lessons",
+    "id": "notation.l1.staff.positions",
+    "contentVersion": 3,
+    "fingerprint": "48e14d4074c3a50ee4e34d882b77b229976e054eb64d830195d4e6bd25a52b36",
+    "result": "bestanden",
+    "remark": "Lektionstitel korrekt.",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "notation.l1.staff.positions.exercises",
+    "contentVersion": 3,
+    "fingerprint": "9e94546c481c0b55ab5bda0f1d9e7c63c3de93dd88fefb508ee26a4f7f5e02bf",
+    "result": "bestanden",
+    "remark": "Alle Items e¹–f² mit korrekter Lösung und Schrittzahl (Engine + tonal); Wiederholungen mit anderer Note.",
+    "findings": [
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Hinweis 1 nennt ein Versetzungszeichen, das es in diesem Satz nicht gibt.",
+        "evidence": "T23"
+      }
+    ]
+  },
+  {
+    "kind": "lessons",
+    "id": "notation.l1.staff.reading",
+    "contentVersion": 3,
+    "fingerprint": "e6701bef648951011db1cee278ece3f7850586a5ac7e3b39f0b999e6fe867fef",
+    "result": "bestanden",
+    "remark": "Lektionstitel korrekt.",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "notation.l1.staff.reading.exercises",
+    "contentVersion": 3,
+    "fingerprint": "9e915597634c67de0f4ea5c598ca584b58b987aecd3a3da4f557fb7c8833d20f",
+    "result": "bestanden",
+    "remark": "Alle Items korrekt (identisch zum Positionssatz-Generator, 12 Aufgaben); Wiederholungen mit anderer Note.",
+    "findings": [
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Hinweis 1 nennt ein Versetzungszeichen, das es in diesem Satz nicht gibt.",
+        "evidence": "T23"
+      }
+    ]
+  },
+  {
+    "kind": "skills",
+    "id": "notation.ledger-lines",
+    "contentVersion": 2,
+    "fingerprint": "197f2d9b03d4bf411f2bdd2c3fc339ac23ca18452b72a0e8882a59d8ae36570b",
+    "result": "bestanden",
+    "remark": "Titel korrekt. G6 (redundante Kante zu notation.staff) ist eine Graphfrage, kein Inhaltsfehler.",
+    "findings": []
+  },
+  {
+    "kind": "skills",
+    "id": "notation.note-name",
+    "contentVersion": 1,
+    "fingerprint": "e8fd4e9e40bc0aa6c9bd35308dc80c3a7fbcd9a068c0c14742bcfb91af5bfd0f",
+    "result": "bestanden",
+    "remark": "Titel korrekt. Zweifel „Hilfslinien vor Einführung“ trifft zu (c¹, his im Fundament), ist aber didaktische Reihenfolge, kein Sachfehler.",
+    "findings": []
+  },
+  {
+    "kind": "skills",
+    "id": "notation.octave-register",
+    "contentVersion": 2,
+    "fingerprint": "581f55ba353c7ec6a226ed429ee899d487360c2473fbae6713e0334c3103fa6c",
+    "result": "bestanden",
+    "remark": "Titel korrekt. Zweifel betreffen Graphnachweis/Stufe 2, kein Inhaltsfehler.",
+    "findings": []
+  },
+  {
+    "kind": "skills",
+    "id": "notation.pitch-match",
+    "contentVersion": 2,
+    "fingerprint": "8728791b331726b3c1049b95c10b3063c8be20d21ffe4b96c3d15cdc14dd3dd2",
+    "result": "bestanden",
+    "remark": "Titel korrekt. Redundante Kante zu octave-register (über ledger-lines erreichbar) ist Graphfrage, kein Fehler.",
+    "findings": []
+  },
+  {
+    "kind": "skills",
+    "id": "notation.semitone",
+    "contentVersion": 2,
+    "fingerprint": "b5ef167fe63b26c898453cea7fbeb07d21d229afa6b7c02cafe7aa6735888d95",
+    "result": "bestanden",
+    "remark": "Titel korrekt, US half step/whole step, GB semitone/tone (Glossar). Zweifel zutreffend: kein Übungsitem lässt Halb-/Ganzton an Tasten bestimmen.",
+    "findings": [
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Fähigkeit wird nur über Begriffsdefinitionen (KNOWLEDGE_MC) und weiße Tasten (KEY_FIND) geprüft, nicht über konkrete Tastenabstände.",
+        "evidence": "steps.exercises Spez. 1/2"
+      }
+    ]
+  },
+  {
+    "kind": "skills",
+    "id": "notation.staff",
+    "contentVersion": 3,
+    "fingerprint": "702e6adff334be2d635003342f01cca8729b83b132bb6b6ffba414bf4d315afe",
+    "result": "bestanden",
+    "remark": "Titel korrekt. Zweifel zutreffend: Linie/Zwischenraum wird nur indirekt über NOTE_NAME geprüft (Abdeckungslücke, kein Sachfehler).",
+    "findings": []
+  },
+  {
+    "kind": "skills",
+    "id": "notation.treble-clef",
+    "contentVersion": 3,
+    "fingerprint": "5ccc32293379c11d5176a5840a6e7d2535d4c7d72dee0b2d1c83b022fb137a41",
+    "result": "bestanden",
+    "remark": "Titel korrekt. Screenreader-Zweifel nicht mehr reproduzierbar: feedback.ts setzt capitalizeFirst auf die Schlüsselbezeichnung.",
+    "findings": []
+  },
+  {
+    "kind": "skills",
+    "id": "notation.treble-natural",
+    "contentVersion": 3,
+    "fingerprint": "6f0c799521c3c17a881b21272478ff2c137ebcf0a29331dffe35f43cc6fd44cb",
+    "result": "bestanden",
+    "remark": "Titel korrekt (E4–F5 = e¹–f²).",
+    "findings": []
+  }
 ]
