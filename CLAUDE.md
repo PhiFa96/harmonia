@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+**M5/Freigabeprotokoll (03.12.2026)** – `codex/m5-v1-freigabeprotokoll` auf `main@dfd721b`. Prüfwerte binden Katalog, DE/en-US/en-GB und das Verhalten bei 64 Seeds. Zwei unabhängige Nachweise und die vollständige Abhängigkeitshülle sind Voraussetzung für die Veröffentlichung. Prüfmappen Stufen 1–2, 1171 Datensätze im Entwurf und leeres Protokoll. Claude übernimmt Fachdurchgänge, PR und CI. [Übergabe](docs/quality/m5/pr-beschreibung.md) · [ADR-Entwurf 0087](docs/decisions/0087-freigabe-nur-mit-gebundenem-pruefnachweis.md).
+
 **M2/T4b (02.12.2026)** – `codex/t4b-league-rush-auth` auf `main@8d46a5b` (#180). Alle sechs Liga-/Rush-Browserfälle verwenden echte Wegwerfsitzungen aus Supabase CLI 3.5.0. Fixture-Daten werden pro Fall entfernt, und die sechs Fälle sind für den bestehenden Supabase-Pflichtjob vorgesehen. Claude übernimmt PR und CI. Reale Konto-/Mehrgeräteabnahmen bleiben in M6/M8. [Übergabe und Nachweise](docs/quality/m2-befunde/triage.md#t4b--ligarush-mit-anmeldung-02122026).
 
 **M2/T7d (02.12.2026)** – `codex/t7d-expo-sdk-58` auf `main@3f8aa50` (#179). Expo 58.1.0, React Native 0.88.1, Metro Runtime 58.0.17. Der SQLite-Worker erweitert vorhandene Pools auf 32 Plätze und hält parallele Datenbanköffnungen getrennt. Android-CNG und Autolinking sind lokal geprüft. Native Builds und Geräteabnahme bleiben in M6 offen. [Übergabe und Nachweise](docs/quality/m2-befunde/triage.md#t7d--expo-sdk-58-02122026).

@@ -1,0 +1,309 @@
+import { APP_LOCALES } from '../../packages/i18n/src/index.ts';
+import {
+  formatPitch,
+  isAuralExercise,
+  pitchInputLabel,
+} from '../../packages/exercises/src/index.ts';
+import {
+  durationSymbolLayout,
+  layoutScore,
+  parseScore,
+  scoreTimeline,
+} from '../../packages/notation/src/index.ts';
+import { layoutToSvg } from '../../packages/notation/src/svg.ts';
+import { authoredSpecs, DEFAULT_BPM, SAMPLE_SEEDS, sampleExercise } from './fingerprint.ts';
+import { createProtocol } from './protocol.mjs';
+
+export const PACK_MARKER = 'harmonia-m5-private-review-pack';
+export const PACK_SEEDS = SAMPLE_SEEDS.slice(0, 8);
+const tags = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+export const escape = (value) => String(value).replace(/[&<>"']/gu, (char) => tags[char]);
+const inline = (value) => `<code>${escape(value)}</code>`;
+const labels = ['Deutsch', 'English (US)', 'English (UK)'];
+
+function columns(values) {
+  return `<div class="columns">${values
+    .map(
+      (value, i) =>
+        `<div lang="${APP_LOCALES[i]}"${i > 0 && values[1] !== values[2] ? ' class="difference"' : ''}>
+    <span class="locale">${labels[i]}</span><div class="copy">${escape(value)}</div></div>`,
+    )
+    .join('')}</div>`;
+}
+const title = (record, translations) => columns(translations.columns(record.titleKey));
+function scoreSvg(score, options) {
+  return `<div class="score">${layoutToSvg(layoutScore(score, options))}</div>`;
+}
+function timeline({ role, bpm, tones, durationSeconds, incomplete }) {
+  if (incomplete) return `<p>${role}: unvollständiges Notenbild ohne abspielbare Partitur.</p>`;
+  return `<details><summary>${role} · ${bpm} BPM · ${durationSeconds.toFixed(3)} s</summary>
+  <table><thead><tr><th>Einsatz (s)</th><th>Dauer (s)</th><th>Tonhöhe</th>${labels.map((label) => `<th>${label}</th>`).join('')}</tr></thead>
+  <tbody>${tones
+    .map(
+      ({ pitch, onsetSeconds, durationSeconds: length }) => `<tr>
+  <td>${onsetSeconds.toFixed(3)}</td><td>${length.toFixed(3)}</td><td>${escape(formatPitch(pitch))}</td>
+  ${APP_LOCALES.map((locale) => `<td lang="${locale}">${escape(pitchInputLabel(pitch, locale))}</td>`).join('')}</tr>`,
+    )
+    .join('')}</tbody></table></details>`;
+}
+
+function exampleHtml(example, translations) {
+  const score = parseScore(example.score);
+  const bpm = example.pulse?.bpm ?? DEFAULT_BPM;
+  const visual =
+    example.staffPresentation === 'parts'
+      ? score.staves.map((staff) => scoreSvg({ staves: [staff] })).join('')
+      : scoreSvg(score);
+  return `<figure>${visual}<figcaption>${columns(translations.columns(example.captionKey))}</figcaption>
+  ${timeline({ role: 'Notenbeispiel', bpm, ...scoreTimeline(score, { bpm }) })}
+  <details><summary>Quelle und Parameter</summary><pre>${escape(JSON.stringify(example, null, 2))}</pre></details></figure>`;
+}
+
+function questionImages(item) {
+  if (item.type === 'LISTENING_CHOICE')
+    return [
+      ...(item.promptScore ? [scoreSvg(item.promptScore, { endBarline: 'none' })] : []),
+      ...(item.candidates ?? []).map(
+        (score, i) => `<figure>${scoreSvg(score)}<figcaption>${i + 1}</figcaption></figure>`,
+      ),
+    ].join('');
+  if (item.type === 'CONTEXT_CHOICE')
+    return item.source.kind === 'score' ? scoreSvg(item.source.score, { endBarline: 'final' }) : '';
+  if (item.type === 'KNOWLEDGE_MC') {
+    if (item.presentation === 'symbol' && 'duration' in item.fact)
+      return layoutToSvg(
+        durationSymbolLayout(item.fact.duration, item.fact.topic === 'rests' ? 'rest' : 'note'),
+      );
+    if (item.gap)
+      return `<div class="symbols">${item.gap.events
+        .map(({ kind, duration }) => layoutToSvg(durationSymbolLayout(duration, kind)))
+        .join('')}<span>?</span></div>`;
+  }
+  if (
+    !('score' in item) ||
+    (item.type === 'NOTE_NAME' && item.presentation === 'octave-name') ||
+    (item.type === 'KEY_FIND' && item.presentation === 'name') ||
+    (item.type === 'RHYTHM_TAP' && item.presentation === 'pulse') ||
+    (isAuralExercise(item) &&
+      !['RHYTHM_TAP', 'SIGHT_SING', 'SING_INTERVAL', 'CHOIR_PART'].includes(item.type))
+  )
+    return '';
+  return scoreSvg(item.score, { endBarline: 'final' });
+}
+
+function task(evidence) {
+  const { item, answer, options, text, sound } = evidence;
+  return `<div class="question">${questionImages(item)}
+  ${columns(text.map((locale) => locale.prompt))}
+  ${text.some((locale) => locale.context) ? columns(text.map((locale) => locale.context)) : ''}
+  ${sound.map(timeline).join('')}
+  <h5>Optionen</h5>
+  ${
+    options.length
+      ? `<ol>${options.map((option, i) => `<li>${inline(option)}${columns(text.map((locale) => locale.options[i]))}</li>`).join('')}</ol>`
+      : '<p>Freie oder interaktive Eingabe.</p>'
+  }
+  <h5>Engine-Lösung <code data-answer="${escape(answer)}">${escape(answer)}</code></h5>
+  ${columns(text.map((locale) => locale.solution))}
+  <h5>Hinweise</h5><ol>${evidence.hints
+    .map((_, i) => `<li>${columns(text.map((locale) => locale.hints[i]))}</li>`)
+    .join('')}</ol>
+  <h5>Erklärung</h5>${columns(text.map((locale) => `${locale.explanation.title}\n${locale.explanation.message}`))}
+  </div>`;
+}
+
+function exampleTask(setId, index, spec, seed) {
+  const { initial, retry } = sampleExercise(spec, seed);
+  return `<details class="task" data-example="${escape(`${setId}:${index}:${seed}`)}"><summary>Seed ${seed}</summary>
+  ${task(initial)}<details class="retry"><summary>Fehlerwiederholung</summary>
+  ${'unavailable' in retry ? `<p>${escape(retry.unavailable)}</p>` : task(retry)}</details></details>`;
+}
+
+function document(heading, text, font) {
+  return `<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="${PACK_MARKER}" content="1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:">
+<title>${escape(heading)}</title>
+<style>
+${font ? `@font-face{font-family:Bravura;src:url('data:font/woff2;base64,${font}') format('woff2')}` : ''}
+:root{color-scheme:light;font:16px/1.5 system-ui;color:#192637;background:#f2f5f8}
+body{max-width:90rem;margin:auto;padding:1.75rem}a{color:#154b89}
+h1,h2,h3,h4,h5{line-height:1.28;margin:1.1em 0 .45em}h5{font-size:1rem}
+section,article,.question,figure{padding:.8rem;margin:.75rem 0;background:white;border:1px solid #ced9e4;border-radius:.4rem}
+.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.4rem 0}
+.columns>div{border:1px solid #ced9e4;border-radius:.25rem;padding:.45rem;background:#fff}
+.columns>.difference{background:#fff3cb;border-color:#bf8b17}
+.locale{font-size:.77rem;font-weight:bold;color:#4b546b}.copy{white-space:pre-wrap;overflow-wrap:anywhere}
+.score{overflow:auto}.symbols{display:flex;align-items:center;gap:1rem}code,pre{overflow-wrap:anywhere;white-space:pre-wrap}
+details{margin:.5rem 0}summary{cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.3rem;border-bottom:1px solid #ced9e4}
+@media (max-width:580px){body{padding:.5rem}.columns>div{padding:.2rem}.columns{font-size:.86rem;gap:.2rem}}
+</style></head><body><main><h1>${escape(heading)}</h1>${text}</main></body></html>\n`;
+}
+
+export async function buildPack({ catalogue, messages, doubts, root, level, unitId, font }) {
+  const protocol = createProtocol(catalogue, messages, { schemaVersion: 1, entries: [] }, root);
+  const { translations } = protocol;
+  const levels = new Set(
+    catalogue.levels.filter((entry) => entry.number === level).map((entry) => entry.id),
+  );
+  const units = catalogue.units.filter(
+    (unit) => levels.has(unit.levelId) && (!unitId || unit.id === unitId),
+  );
+  if (!units.length)
+    throw new Error(`Keine Einheit für Stufe ${level}${unitId ? ` mit ID ${unitId}` : ''}`);
+  const unitIds = new Set(units.map((unit) => unit.id));
+  const lessons = catalogue.lessons.filter((lesson) => unitIds.has(lesson.unitId));
+  const scope = protocol.closure([...units, ...lessons].map(({ id }) => id));
+  if (scope.problems.length) throw new Error(scope.problems.join('\n'));
+  const byId = new Map();
+  for (const id of [...scope.references.keys()].sort())
+    byId.set(id, await protocol.subject(scope.references.get(id)));
+
+  function doubtList(entries) {
+    return entries.length
+      ? `<ul class="doubts">${entries
+          .map(
+            (doubt) => `<li>${escape(doubt.zweifel)}
+    <small> · ${escape(doubt.quelle.datei)} · ${escape(doubt.quelle.abschnitt)}${doubt.zuordnung === 'unsicher' ? ' · Zuordnung unsicher' : ''}</small>
+    </li>`,
+          )
+          .join('')}</ul>`
+      : '';
+  }
+  function meta(record) {
+    const row = byId.get(record.id);
+    return `<p>${inline(row.id)} · v${row.contentVersion}<br>SHA-256 ${inline(row.fingerprint)}</p>
+    ${doubtList(doubts.entries.filter((doubt) => doubt.ids.includes(record.id)))}`;
+  }
+  function cardHtml(card) {
+    return `<article><h4>Einführungskarte</h4>${title(card, translations)}${meta(card)}
+    ${columns(translations.columns(card.bodyKey))}
+    ${card.examples.map((example) => exampleHtml(example, translations)).join('')}</article>`;
+  }
+  function articleHtml(article) {
+    return `<article><h3>Wissensartikel</h3>${title(article, translations)}${meta(article)}
+    ${article.sections
+      .map(
+        (section) => `<section>${columns(translations.columns(section.headingKey))}
+    ${columns(translations.columns(section.bodyKey))}
+    ${section.examples.map((example) => exampleHtml(example, translations)).join('')}</section>`,
+      )
+      .join('')}</article>`;
+  }
+  function skillLabel(skill) {
+    return `<div>${inline(skill.id)}${title(skill, translations)}</div>`;
+  }
+  function graph(id) {
+    const skill = protocol.index.get(id).record;
+    const prerequisites = skill.prerequisites.map((id) => protocol.index.get(id).record);
+    const successors = catalogue.skills.filter((candidate) => candidate.prerequisites.includes(id));
+    return `<article>${title(skill, translations)}${meta(skill)}
+    <h4>Voraussetzungen</h4>${prerequisites.map(skillLabel).join('') || '<p>Keine</p>'}
+    <h4>Nachfolger</h4>${successors.map(skillLabel).join('') || '<p>Keine</p>'}</article>`;
+  }
+  function lessonHtml(lesson) {
+    const tasks = authoredSpecs(catalogue, lesson);
+    return `<section><h2>Lektion</h2>${title(lesson, translations)}${meta(lesson)}
+    ${lesson.introductionCardIds.map((id) => cardHtml(protocol.index.get(id).record)).join('')}
+    ${lesson.exerciseSetIds
+      .map((id) => {
+        const set = protocol.index.get(id).record;
+        return `<article><h3>Übungssatz</h3>${title(set, translations)}${meta(set)}
+      ${tasks
+        .filter((entry) => entry.setId === id)
+        .map(
+          ({ index, spec, count }) =>
+            `<section><h4>${escape(spec.type)} · Spezifikation ${index + 1} · ${count} im Übungssatz</h4>
+        ${PACK_SEEDS.map((seed) => exampleTask(id, index, spec, seed)).join('')}</section>`,
+        )
+        .join('')}</article>`;
+      })
+      .join('')}</section>`;
+  }
+  const byKind = (kind) => [...scope.references.values()].filter((row) => row.kind === kind);
+  const files = new Map();
+  for (const unit of units) {
+    const unitLessons = lessons.filter((lesson) => lesson.unitId === unit.id);
+    const unitArticles = [...new Set(unitLessons.flatMap(protocol.articlesFor))];
+    const skills = [...new Set(unitLessons.flatMap((lesson) => lesson.skillIds))];
+    files.set(
+      `${unit.id}.html`,
+      document(
+        `Stufe ${level} · ${unit.id}`,
+        `<p><a href="index.html">Übersicht</a></p>${title(unit, translations)}${meta(unit)}
+      <section><h2>Fähigkeitsgraph</h2>${skills.map(graph).join('')}</section>
+      ${unitLessons.map(lessonHtml).join('')}${unitArticles.map(articleHtml).join('')}`,
+        font,
+      ),
+    );
+  }
+  const rows = [...byId.values()].map((row) => ({ ...row, result: null, remark: '' }));
+  const counts = {
+    units: units.length,
+    lessons: lessons.length,
+    specifications: lessons.reduce(
+      (count, lesson) => count + authoredSpecs(catalogue, lesson).length,
+      0,
+    ),
+    examples: 0,
+    cards: byKind('knowledgeCards').length,
+    articles: byKind('knowledgeArticles').length,
+    rows: rows.length,
+  };
+  counts.examples = counts.specifications * PACK_SEEDS.length;
+  const sheetName = `pruefbogen-stufe-${level}.json`;
+  const sheet = {
+    schemaVersion: 1,
+    round: null,
+    reviewer: '',
+    date: null,
+    areas: [],
+    reports: [],
+    rows,
+  };
+  files.set(sheetName, JSON.stringify(sheet, null, 2) + '\n');
+
+  const shown = new Set([
+    ...units.map((unit) => unit.id),
+    ...lessons.flatMap((lesson) => [
+      lesson.id,
+      ...lesson.skillIds,
+      ...lesson.introductionCardIds,
+      ...lesson.exerciseSetIds,
+      ...protocol.articlesFor(lesson).map((article) => article.id),
+    ]),
+  ]);
+  const indirect = [...scope.references.values()].filter(({ record }) => !shown.has(record.id));
+  files.set(
+    'index.html',
+    document(
+      `Prüfmappe · Stufe ${level}`,
+      `
+    <p><a href="${sheetName}">Prüfbogen herunterladen</a>. Gelb markiert Unterschiede zwischen en-US und en-GB.</p>
+    <ul>${units.map((unit) => `<li><a href="${unit.id}.html">${escape(translations.columns(unit.titleKey)[0])}</a> ${inline(unit.id)}</li>`).join('')}</ul>
+    <h2>Weitere Abhängigkeiten</h2>${indirect
+      .map(({ kind, record }) =>
+        kind === 'knowledgeCards'
+          ? cardHtml(record)
+          : kind === 'knowledgeArticles'
+            ? articleHtml(record)
+            : `<article>${title(record, translations)}${meta(record)}</article>`,
+      )
+      .join('')}
+    <h2>Quellenbefunde ohne Zuordnung in dieser Mappe</h2>${doubtList(
+      doubts.entries.filter(
+        (entry) =>
+          (!entry.stufe || entry.stufe === level) &&
+          !entry.ids.some((id) => scope.references.has(id)),
+      ),
+    )}
+    <details><summary>Alle Prüfwerte (${rows.length})</summary><ul>${rows
+      .map((row) => `<li>${inline(row.id)} · ${inline(row.fingerprint)}</li>`)
+      .join('')}</ul></details>`,
+      font,
+    ),
+  );
+  return { files, counts };
+}

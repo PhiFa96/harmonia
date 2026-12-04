@@ -91,10 +91,6 @@ export const catalogueSchema = z
   })
   .strict();
 export type ContentCatalogue = z.infer<typeof catalogueSchema>;
-export type ContentRecord =
-  | ContentCatalogue['lessons'][number]
-  | ContentCatalogue['skills'][number]
-  | ContentCatalogue['areas'][number];
 export const COLLECTIONS = [
   'areas',
   'levels',
@@ -105,3 +101,6 @@ export const COLLECTIONS = [
   'knowledgeArticles',
   'lessons',
 ] as const;
+
+export type ContentKind = (typeof COLLECTIONS)[number];
+export type ContentRecord = ContentCatalogue[ContentKind][number];
