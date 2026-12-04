@@ -23,7 +23,7 @@ describe('Notenwerte, Pausen und Taktfüllung', () => {
     ['fill', 12],
   ] as const)('%s: %s Aufgaben und neue Fehlerwiederholungen in 150 Seeds', (name, count) => {
     const lesson = required(resolveLesson(catalogue, `rhythm.l1.values.${name}`));
-    expect(lesson).toMatchObject({ contentVersion: 7, status: 'entwurf' });
+    expect(lesson).toMatchObject({ contentVersion: name === 'fill' ? 7 : 34, status: 'entwurf' });
     expect(lesson.introduction).toHaveLength(3);
     expect(lesson.exercises).toHaveLength(count);
     for (let seed = 0; seed < 150; seed++) {
@@ -76,7 +76,7 @@ describe('Notenwerte, Pausen und Taktfüllung', () => {
       knowledgeCards: [],
       knowledgeArticles: [],
     });
-    expect(resolveLesson(catalogue, 'rhythm.l1.pulse.steady')?.contentVersion).toBe(6);
+    expect(resolveLesson(catalogue, 'rhythm.l1.pulse.steady')?.contentVersion).toBe(34);
     expect(catalogue.skills.find((s) => s.id === 'rhythm.note-values')?.prerequisites).toEqual([
       'rhythm.pulse',
     ]);

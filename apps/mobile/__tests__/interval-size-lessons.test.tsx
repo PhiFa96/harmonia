@@ -96,7 +96,7 @@ describe('Intervallgrundlagen im Lektionsspieler', () => {
     ['numbers', 8],
     ['direction', 10],
     ['motion', 12],
-  ] as const)('%s speichert %s echte visuelle Antworten in Version 9', async (name, newCount) => {
+  ] as const)('%s speichert %s visuelle Antworten versioniert', async (name, newCount) => {
     await renderRouter('./src/app', { initialUrl: `/lesson?id=intervals.l1.size.${name}` });
     const session = await intro(name);
     const count = session.initial.items.length;
@@ -113,7 +113,7 @@ describe('Intervallgrundlagen im Lektionsspieler', () => {
     const saved = required(mockSave.mock.calls[0]?.[0]);
     expect(saved.session.lesson).toMatchObject({
       id: `intervals.l1.size.${name}`,
-      contentVersion: 9,
+      contentVersion: name === 'motion' ? 34 : 9,
     });
     expect(saved.summary).toMatchObject({ answered: count, correct: count, skipped: 0 });
     expect(saved.session.initial.records.map((r) => r.result.answer)).toEqual(

@@ -55,7 +55,7 @@ afterEach(() => {
 });
 
 describe('Lokale Ergebnisse mit echter SQLite', () => {
-  it('bewahrt Dauerzeichen und Taktlücken in Version 7 neben dem Pulskurs', async () => {
+  it('bewahrt Dauerzeichen, Taktlücken und Inhaltsversion', async () => {
     await initializeLessonDatabase(adapter(db));
     const repository = createLessonRepository(adapter(db));
     for (const id of [
@@ -83,14 +83,14 @@ describe('Lokale Ergebnisse mit echter SQLite', () => {
       ).toEqual(attempt);
       expect(await repository.latest(id)).toMatchObject({
         lesson_id: id,
-        content_version: id.startsWith('rhythm.l1.values.') ? 7 : 6,
+        content_version: content.contentVersion,
         correct: content.exercises.length,
       });
     }
     expect(db.prepare('SELECT COUNT(*) AS n FROM lesson_attempts').get()?.['n']).toBe(4);
     expect(db.prepare('PRAGMA user_version').get()?.['user_version']).toBe(1);
   });
-  it('bewahrt Pulsdarstellung und rohe Anschlagzeiten in Version 6 neben dem Registerkurs', async () => {
+  it('bewahrt Pulsdarstellung, Rohzeiten und Inhaltsversion', async () => {
     await initializeLessonDatabase(adapter(db));
     const repository = createLessonRepository(adapter(db));
     for (const id of [
@@ -118,7 +118,7 @@ describe('Lokale Ergebnisse mit echter SQLite', () => {
       ).toEqual(attempt);
       expect(await repository.latest(id)).toMatchObject({
         lesson_id: id,
-        content_version: 6,
+        content_version: content.contentVersion,
         correct: content.exercises.length,
       });
     }
@@ -237,7 +237,7 @@ describe('Lokale Ergebnisse mit echter SQLite', () => {
     }
     expect(await repository.latest(firstLesson.id)).toMatchObject({
       id: 'previous-lesson',
-      content_version: 1,
+      content_version: firstLesson.contentVersion,
       answered: 10,
     });
     expect(await repository.latest('unknown.lesson')).toBeNull();
@@ -505,7 +505,7 @@ describe('Lokale Ergebnisse mit echter SQLite', () => {
     expect(saved).toEqual(attempt);
     expect(attempt.durationMs).toBe(192000);
     expect(await repo.latest(firstLesson.id)).toMatchObject({
-      content_version: 1,
+      content_version: firstLesson.contentVersion,
       correct: 10,
       answered: 10,
       review_total: 0,

@@ -98,7 +98,7 @@ describe('Zweite Notationseinheit: Klaviatur und Vorzeichen', () => {
       );
     },
   );
-  it('hält acht Karten, dreizehn Beispiele und den fünfteiligen Artikel intern; alte IDs und Versionen bleiben erhalten', () => {
+  it('hält acht Karten, dreizehn Beispiele und den fünfteiligen Artikel intern und prüft ältere Lektionen', () => {
     const cards = catalogue.knowledgeCards.filter((card) =>
       card.id.startsWith('notation.l1.keyboard.'),
     );
@@ -116,7 +116,7 @@ describe('Zweite Notationseinheit: Klaviatur und Vorzeichen', () => {
         ?.sections,
     ).toHaveLength(5);
     expect(curriculumPlan.contentVersion).toBe(catalogue.contentVersion);
-    expect(resolveLesson(catalogue, 'fundament.reading-and-listening.1')?.contentVersion).toBe(1);
+    expect(resolveLesson(catalogue, 'fundament.reading-and-listening.1')?.contentVersion).toBe(34);
     expect(resolveLesson(catalogue, 'notation.l1.staff.anchor')?.contentVersion).toBe(3);
     const unit = required(
       curriculumPlan.units.find((unit) => unit.unitId === 'notation.l1.keyboard'),

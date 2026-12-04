@@ -31,7 +31,7 @@ describe('P4.10 internal course integration', () => {
     expect(lessons).toHaveLength(6);
     expect(lessons.every((lesson) => lesson.status === 'entwurf')).toBe(true);
     for (const lesson of lessons.filter(({ unitId }) => unitId === 'satz.l5.writing'))
-      expect(lesson.contentVersion).toBe(catalogue.contentVersion);
+      expect(lesson.contentVersion).toBe(33);
     expect(curriculumPlan.units.filter((u) => u.unitId.endsWith('.writing'))).toHaveLength(2);
     expect(
       learningPath(catalogue, [])

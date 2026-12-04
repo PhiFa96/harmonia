@@ -77,11 +77,24 @@ test('the completion script is idempotent and preserves unrelated records and tr
     mkdirSync(dirname(destination), { recursive: true });
     copyFileSync(new URL('../' + path, import.meta.url), destination);
   }
-  // The historical script only accepts its original catalogue version.
+  // Use the historical version for the catalogue header and the records that this
+  // migration owns. Later versions of unrelated records exercise preservation.
   for (const path of paths.slice(0, 2)) {
     const destination = join(root, path);
     const fixture = JSON.parse(readFileSync(destination, 'utf8'));
     fixture.contentVersion = 31;
+    if (path === paths[0])
+      for (const collection of [
+        'units',
+        'skills',
+        'lessons',
+        'exerciseSets',
+        'knowledgeCards',
+        'knowledgeArticles',
+      ])
+        for (const record of fixture[collection])
+          if (/^(counterpoint|forms|analysis|contemporary|world)\.l5\./u.test(record.id))
+            record.contentVersion = 31;
     writeFileSync(destination, JSON.stringify(fixture));
   }
   const read = () => paths.map((p) => JSON.parse(readFileSync(join(root, p), 'utf8'))),

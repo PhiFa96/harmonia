@@ -1,6 +1,12 @@
 import { layoutScore } from '@harmonia/notation';
 import type { TextLocale, Messages } from '@harmonia/i18n';
-import { createI18n, engineLanguage, textLocale, notationSystem } from '@harmonia/i18n';
+import {
+  capitalizeFirst,
+  createI18n,
+  engineLanguage,
+  textLocale,
+  notationSystem,
+} from '@harmonia/i18n';
 import {
   intervalName,
   diatonicIndex,
@@ -293,7 +299,7 @@ export function contextNotationDescription(item: ContextItem, locale: TextLocale
         )
         .join(' ');
       const description = t(locale, 'exercise.notationDescription', {
-        clef: t(locale, `glossary:${staff.clef}Clef_one`),
+        clef: capitalizeFirst(t(locale, `glossary:${staff.clef}Clef_one`)),
         notes,
       });
       return score.staves.length === 1

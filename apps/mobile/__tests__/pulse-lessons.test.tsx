@@ -141,7 +141,7 @@ describe('Pulslektionen mit Audio-Uhr im Spieler', () => {
     ['tempo', 10],
     ['groups', 12],
   ] as const)(
-    '%s speichert %s echte Antworten und Rohzeiten mit Version 6',
+    '%s speichert %s echte Antworten und Rohzeiten mit aktueller Version',
     async (name, newCount) => {
       await renderRouter('./src/app', { initialUrl: `/lesson?id=rhythm.l1.pulse.${name}` });
       const session = await intro(name);
@@ -158,7 +158,7 @@ describe('Pulslektionen mit Audio-Uhr im Spieler', () => {
       const saved = required(mockSave.mock.calls[0]?.[0]);
       expect(saved.session.lesson).toMatchObject({
         id: `rhythm.l1.pulse.${name}`,
-        contentVersion: 6,
+        contentVersion: name === 'groups' ? 6 : 34,
       });
       expect(saved.summary).toMatchObject({ answered: count, correct: count });
       expect(saved.session.initial.records.map((record) => record.result.answer)).toEqual(

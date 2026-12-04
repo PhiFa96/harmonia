@@ -110,7 +110,7 @@ describe('Notenwerte und Pausen im Lektionsspieler', () => {
     ['notes', 8],
     ['rests', 10],
     ['fill', 12],
-  ] as const)('%s speichert %s echte Antworten in Version 7', async (name, newCount) => {
+  ] as const)('%s speichert %s echte Antworten mit aktueller Version', async (name, newCount) => {
     await renderRouter('./src/app', { initialUrl: `/lesson?id=rhythm.l1.values.${name}` });
     const session = await intro(name);
     const count = session.initial.items.length;
@@ -129,7 +129,7 @@ describe('Notenwerte und Pausen im Lektionsspieler', () => {
     const saved = required(mockSave.mock.calls[0]?.[0]);
     expect(saved.session.lesson).toMatchObject({
       id: `rhythm.l1.values.${name}`,
-      contentVersion: 7,
+      contentVersion: name === 'fill' ? 7 : 34,
     });
     expect(saved.summary).toMatchObject({ correct: count, answered: count, skipped: 0 });
     expect(saved.session.initial.records.map((r) => r.result.answer)).toEqual(
