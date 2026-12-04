@@ -116,6 +116,8 @@ type TextKey =
   | 'exercise.noteSteps'
   | 'exercise.halfSteps'
   | 'exercise.diatonicCount'
+  | 'exercise.rhythmOnsetCount'
+  | 'exercise.rhythmSteadyBeatCount'
   | 'exercise.knowledgePositions'
   | 'practice.correctTitle'
   | 'practice.wrongTitle'
@@ -659,12 +661,20 @@ export function exerciseFeedback(
       message += ` ${translate(locale, 'exercise.writtenPitch', { note: noteName(item.pitch, locale) })}`;
   } else {
     const interval = intervalBetween(item.from, item.to);
+    const language = engineLanguage(locale);
+    const name = intervalName(interval, { ...language, showDirection: false });
+    const answer =
+      language.language === 'de'
+        ? name
+        : interval.quality === 'P' && interval.number === 8
+          ? 'an octave'
+          : `${interval.quality === 'A' ? 'an' : 'a'} ${name}`;
     message = translate(locale, 'exercise.intervalExplanation', {
       from: noteName(item.from, locale),
       to: noteName(item.to, locale),
       diatonic: translate(locale, 'exercise.diatonicCount', { count: interval.number }),
       distance: translate(locale, 'exercise.halfSteps', { count: Math.abs(semitones(interval)) }),
-      answer: intervalName(interval, { ...engineLanguage(locale), showDirection: false }),
+      answer,
     });
     if (item.type === 'INTERVAL_BUILD')
       message += ` ${translate(locale, 'exercise.writtenPitch', { note: noteName(item.to, locale) })}`;
@@ -674,6 +684,21 @@ export function exerciseFeedback(
     message,
   };
 }
+
+function narrowChoices(choices: readonly string[], answer: string): string[] {
+  const distractor = choices.find((choice) => choice !== answer);
+  return choices.filter((choice) => choice === distractor || choice === answer);
+}
+
+function hasRevealingMeterGrouping(item: RhythmItem): boolean {
+  const meter = rhythmMeter(item);
+  const grouping = meter.grouping.join('+');
+  const answer = expectedAnswer(item);
+  return item.choices.every(
+    (choice) => choice === answer || meterFromId(choice).grouping.join('+') !== grouping,
+  );
+}
+
 /** Sprachneutraler Hinweis; erst die Oberfläche wählt die Sprache. Level 3 ist die erklärte Lösung. */
 export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHint {
   if (item.type === 'CHOIR_PART') return { level, key: 'exercise.choirHint', values: {} };
@@ -706,12 +731,19 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
       key: level === 1 ? 'exercise.listeningHint1' : 'exercise.listeningHint2',
       values: {},
     };
-  if (isIntervalReadingItem(item))
+  if (isIntervalReadingItem(item)) {
+    if (item.question === 'quality')
+      return {
+        level,
+        key: level === 1 ? 'exercise.intervalReadingHint_quality_1' : 'exercise.choiceHint2',
+        values: {},
+      };
     return {
       level,
       key: `exercise.intervalReadingHint_${item.question}_${level === 1 ? '1' : '2'}`,
       values: {},
     };
+  }
   if (item.type === 'KNOWLEDGE_MC' && item.presentation)
     return {
       level,
@@ -736,7 +768,14 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
             : `exercise.knowledgeHint_${item.type === 'MATCH' ? (item.facts[0]?.topic ?? 'accidentals') : item.fact.topic}`,
       values: {},
     };
-  if (isRhythmItem(item))
+  if (isRhythmItem(item)) {
+    if (
+      level === 2 &&
+      item.type === 'METER_IDENTIFY' &&
+      item.presentation !== 'pickup' &&
+      hasRevealingMeterGrouping(item)
+    )
+      return { level, key: 'exercise.choiceHint2', values: {} };
     return {
       level,
       key:
@@ -757,6 +796,7 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
               : 'exercise.meterHint2',
       values: {},
     };
+  }
   if (isChordItem(item))
     return {
       level,
@@ -817,18 +857,18 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
       key: level === 1 ? 'exercise.noteHint1' : 'exercise.noteHint2',
       values: level === 1 ? {} : { line: reference(item).line },
     };
-  const interval = intervalBetween(item.from, item.to);
+  if (level === 2)
+    return item.type === 'INTERVAL_BUILD'
+      ? {
+          level,
+          key: 'exercise.buildHint2',
+          values: { semitones: Math.abs(semitones(intervalBetween(item.from, item.to))) },
+        }
+      : { level, key: 'exercise.choiceHint2', values: {} };
   return {
     level,
-    key:
-      level === 1
-        ? item.type === 'INTERVAL_IDENTIFY_AURAL'
-          ? 'exercise.auralHint1'
-          : 'exercise.visualHint1'
-        : item.type === 'INTERVAL_BUILD'
-          ? 'exercise.buildHint2'
-          : 'exercise.intervalHint2',
-    values: level === 1 ? {} : { semitones: Math.abs(semitones(interval)) },
+    key: item.type === 'INTERVAL_IDENTIFY_AURAL' ? 'exercise.auralHint1' : 'exercise.visualHint1',
+    values: {},
   };
 }
 export function hintText(item: ExerciseItem, hint: ExerciseHint, locale: TextLocale): string {
@@ -849,6 +889,14 @@ export function hintText(item: ExerciseItem, hint: ExerciseHint, locale: TextLoc
       locale,
     ).message;
   if (hint.key === 'solution') return '';
+  if (hint.key === 'exercise.choiceHint2') {
+    // Die Generierung mischt die Optionen mit dem Aufgaben-Seed. Dieselbe Reihenfolge
+    // bestimmt den Ablenker und verhindert eine feste Position der richtigen Antwort.
+    const choices = narrowChoices(item.choices, expectedAnswer(item));
+    if (choices.length < 2) return hintText(item, exerciseHints(item, 1), locale);
+    const candidates = choices.map((choice) => choiceLabel(item, choice, locale)).join(' / ');
+    return translate(locale, hint.key, { candidates });
+  }
   if (
     item.type === 'VOICE_LEADING' ||
     item.type === 'LISTENING_CHOICE' ||
@@ -860,7 +908,16 @@ export function hintText(item: ExerciseItem, hint: ExerciseHint, locale: TextLoc
     return translate(locale, hint.key, hint.values);
   if (isIntervalReadingItem(item)) return translate(locale, hint.key, hint.values);
   if (isKnowledgeItem(item)) return translate(locale, hint.key, knowledgeValues(item, locale));
-  if (isRhythmItem(item)) return translate(locale, hint.key, rhythmValues(item, locale));
+  if (isRhythmItem(item)) {
+    const values = rhythmValues(item, locale);
+    if (hint.key === 'exercise.rhythmHint2')
+      return translate(locale, hint.key, {
+        ...values,
+        onsets: translate(locale, 'exercise.rhythmOnsetCount', { count: values.total }),
+        beats: translate(locale, 'exercise.rhythmSteadyBeatCount', { count: values.count }),
+      });
+    return translate(locale, hint.key, values);
+  }
 
   if (isChordItem(item))
     return translate(
@@ -899,16 +956,12 @@ export function hintText(item: ExerciseItem, hint: ExerciseHint, locale: TextLoc
       ...hint.values,
       reference: noteName(reference(item).pitch, locale),
     });
-  if (hint.level === 2 && !('pitch' in item))
-    return translate(
-      locale,
-      item.type === 'INTERVAL_BUILD' ? 'exercise.buildHint2' : 'exercise.intervalHint2',
-      {
-        distance: translate(locale, 'exercise.halfSteps', {
-          count: Number(hint.values['semitones']),
-        }),
-      },
-    );
+  if (hint.level === 2 && item.type === 'INTERVAL_BUILD')
+    return translate(locale, 'exercise.buildHint2', {
+      distance: translate(locale, 'exercise.halfSteps', {
+        count: Number(hint.values['semitones']),
+      }),
+    });
   return translate(locale, hint.key, hint.values);
 }
 
@@ -1227,12 +1280,7 @@ function knowledgeValues(item: KnowledgeExerciseItem, locale: TextLocale) {
         .join('; '),
     };
   }
-  const candidates = item.choices
-    .filter(
-      (id) =>
-        id === knowledgeFactId(item.fact) ||
-        id === item.choices.find((id) => id !== knowledgeFactId(item.fact)),
-    )
+  const candidates = narrowChoices(item.choices, knowledgeFactId(item.fact))
     .map((id) => knowledgeChoiceFact(item, id))
     .filter((fact): fact is KnowledgeFact => !!fact);
   return {

@@ -137,7 +137,7 @@ describe('Einfache Takte im Lektionsspieler', () => {
       const saved = required(mockSave.mock.calls[0]?.[0]);
       expect(saved.session.lesson).toMatchObject({
         id: `rhythm.l1.simple-meter.${name}`,
-        contentVersion: 8,
+        contentVersion: 34,
       });
       expect(saved.summary).toMatchObject({ answered: count, correct: count, skipped: 0 });
       expect(saved.session.initial.records.map((record) => record.result.answer)).toEqual(

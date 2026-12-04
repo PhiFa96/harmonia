@@ -95,7 +95,20 @@ function required<T>(value: T | undefined): T {
   if (value === undefined) throw new Error('Testwert fehlt');
   return value;
 }
-const lessons = catalogue.lessons.filter((l) => l.contentVersion === 13);
+const stageTwo = new Set(
+  catalogue.levels.filter((level) => level.number === 2).map((level) => level.id),
+);
+const separatelyTestedUnits = new Set(['notation.l2.clefs-registers', 'scales.l2.key-reading']);
+const unitIds = new Set(
+  catalogue.units
+    .filter((unit) => stageTwo.has(unit.levelId) && !separatelyTestedUnits.has(unit.id))
+    .map((unit) => unit.id),
+);
+const lessons = catalogue.lessons.filter(
+  (lesson) =>
+    unitIds.has(lesson.unitId) &&
+    !['aural.l2.melody.foundation', 'aural.l2.melody.apply'].includes(lesson.id),
+);
 async function intro(id: string) {
   const lesson = required(lessonPlan(catalogue, id));
   for (let i = 1; i < lesson.introduction.length; i++)
@@ -201,9 +214,9 @@ async function answer(item: ExerciseItem) {
   await fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
 }
 describe('Alle übrigen Stufe-2-Lektionen im App-Spieler', () => {
-  it.each(lessons.map((l) => l.id))(
-    '%s vollständig bedienen und als Version 13 speichern',
-    async (id) => {
+  it.each(lessons.map((l) => [l.id, l.contentVersion] as const))(
+    '%s vollständig bedienen und als Version %s speichern',
+    async (id, contentVersion) => {
       await renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
       const session = await intro(id);
       for (const item of session.initial.items) {
@@ -215,7 +228,7 @@ describe('Alle übrigen Stufe-2-Lektionen im App-Spieler', () => {
         expect(mockSave).toHaveBeenCalledTimes(1);
       });
       const saved = required(mockSave.mock.calls[0]?.[0]);
-      expect(saved.session.lesson).toMatchObject({ id, contentVersion: 13 });
+      expect(saved.session.lesson).toMatchObject({ id, contentVersion });
       expect(saved.summary).toMatchObject({
         correct: session.initial.items.length,
         answered: session.initial.items.length,

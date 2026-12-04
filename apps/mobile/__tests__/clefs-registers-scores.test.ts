@@ -23,9 +23,15 @@ describe('Stufe 2: Klaviersystem-Beispiele', () => {
     }
   });
 
-  it('Stufe 2: alle 135 neuen Beispiele sind gültig und mit dem aktuellen Notensatz darstellbar', () => {
-    const cards = catalogue.knowledgeCards.filter((c) => c.contentVersion === 13);
-    expect(cards).toHaveLength(135);
+  it('prüft alle Karten der Stufe 2 mit dem aktuellen Notensatz', () => {
+    const levels = new Set(
+      catalogue.levels.filter((level) => level.number === 2).map((level) => level.id),
+    );
+    const units = catalogue.units.filter((unit) => levels.has(unit.levelId));
+    const cards = catalogue.knowledgeCards.filter((card) =>
+      units.some((unit) => card.id.startsWith(`${unit.id}.`)),
+    );
+    expect(cards).toHaveLength(147);
     for (const c of cards)
       for (const e of c.examples) {
         const score = parseScore(e.score);

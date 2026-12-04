@@ -28,7 +28,10 @@ describe('Erste Rhythmuseinheit: Puls, Tempo und Zählgruppen', () => {
     '%s: %s Aufgaben, passende Themen und neue Fehleraufgaben in 150 Seeds',
     (name, count, cards, topic) => {
       const lesson = required(resolveLesson(catalogue, `rhythm.l1.pulse.${name}`));
-      expect(lesson).toMatchObject({ contentVersion: 6, status: 'entwurf' });
+      expect(lesson).toMatchObject({
+        contentVersion: name === 'groups' ? 6 : 34,
+        status: 'entwurf',
+      });
       expect(lesson.introduction).toHaveLength(cards);
       expect(lesson.exercises).toHaveLength(count);
       for (let seed = 0; seed < 150; seed++) {
@@ -69,7 +72,7 @@ describe('Erste Rhythmuseinheit: Puls, Tempo und Zählgruppen', () => {
       }
     },
   );
-  it('ergänzt acht Karten und dreizehn Beispiele ohne Freigabe oder Änderung früherer Lektionen', () => {
+  it('prüft acht Karten, dreizehn Beispiele und die Versionen früherer Lektionen', () => {
     expect(curriculumPlan.contentVersion).toBe(catalogue.contentVersion);
     const cards = catalogue.knowledgeCards.filter((card) => card.id.startsWith('rhythm.l1.pulse.'));
     expect(cards).toHaveLength(8);
@@ -83,7 +86,7 @@ describe('Erste Rhythmuseinheit: Puls, Tempo und Zählgruppen', () => {
     ).toHaveLength(5);
     expect(catalogue.lessons).toHaveLength(195);
     for (const [id, version] of [
-      ['fundament.reading-and-listening.1', 1],
+      ['fundament.reading-and-listening.1', 34],
       ['notation.l1.staff.anchor', 3],
       ['notation.l1.keyboard.keys', 4],
       ['notation.l1.register.octaves', 6],

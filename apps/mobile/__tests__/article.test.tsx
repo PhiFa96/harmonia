@@ -81,7 +81,7 @@ it('öffnet die genaue Quelle, markiert Vorschau und zeigt ursprüngliche Beispi
   });
   expect(screen.getByText('Zitierter Abschnitt')).toBeTruthy();
   expect(screen.getByText(/Dieser Artikel wartet noch auf die fachliche Freigabe/)).toBeTruthy();
-  expect(screen.getByText('Artikelversion 3')).toBeTruthy();
+  expect(screen.getByText('Artikelversion 34')).toBeTruthy();
   expect(mockPlay).not.toHaveBeenCalled();
   if (source.article.sections[0]?.examples.length) {
     const button = screen.getAllByText('Klangbeispiel')[0];
@@ -128,7 +128,8 @@ it.each([
   });
 });
 it('lehnt mehrfache Versionsparameter ab', async () => {
-  await open(target().href + '&version=3');
+  const source = target();
+  await open(`${source.href}&version=${String(source.article.contentVersion)}`);
   await waitFor(() => {
     expect(screen.getByText(/Diese Quelle ist in dieser App-Version nicht verfügbar/)).toBeTruthy();
   });

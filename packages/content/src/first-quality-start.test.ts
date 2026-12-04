@@ -24,7 +24,10 @@ describe('Erste Intervallqualitäten', () => {
     ['perfect', 12],
   ] as const)('%s: %s Aufgaben und 150 vollständige Fehlerdurchgänge', (name, count) => {
     const lesson = required(resolveLesson(catalogue, `intervals.l1.first-qualities.${name}`));
-    expect(lesson).toMatchObject({ contentVersion: 10, status: 'entwurf' });
+    expect(lesson).toMatchObject({
+      contentVersion: name === 'distance' ? 10 : 34,
+      status: 'entwurf',
+    });
     expect(lesson.introduction).toHaveLength(3);
     expect(lesson.exercises).toHaveLength(count);
     for (let seed = 0; seed < 150; seed++) {

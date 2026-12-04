@@ -1408,11 +1408,11 @@ export const enUS = {
     'listeningExplanation_melody-compare':
       'The sounding pitches, their order, starts and durations are compared. Answer: {{answer}}. Here, “same” means the same pitches, not just a similar direction.',
     listeningExplanation_observation:
-      '{{answer}} can be checked in the sound example. Date and performance venue cannot be established from it alone. This is an original piano teaching model, not a historical recording.',
+      'The statement “{{answer}}” can be checked in the sound example. Date and performance venue cannot be established from it alone. This is an original piano teaching model, not a historical recording.',
     orderRule_periods:
       'Order by the conventional broad sequence of European periods; their boundaries can overlap.',
-    order_periods_ascending: 'Order the periods from earlier to later.',
-    order_periods_descending: 'Order the periods from later to earlier.',
+    order_periods_ascending: 'from earlier to later',
+    order_periods_descending: 'from later to earlier',
     knowledgeHint_soundSources:
       'Read the described property carefully. Distinguish the term from related categories and consider the limits of the source.',
     knowledgeHistory_soundSources_voice: '$t(glossary:voice_one)',
@@ -1732,7 +1732,12 @@ export const enUS = {
     rhythmHint1:
       'Keep counting the beat. Tap only when a note begins, not throughout its duration. Rests have duration but no tap.',
     rhythmHint2:
-      'This $t(glossary:measure_one) has {{total}} note onsets. Keep {{count}} steady beats with the value {{beat}} at {{bpm}} beats per minute.',
+      'This $t(glossary:measure_one) has {{onsets}}. Keep {{beats}} with the value {{beat}} at {{bpm}} beats per minute.',
+    rhythmOnsetCount_one: '{{count}} note onset',
+    rhythmOnsetCount_other: '{{count}} note onsets',
+    rhythmSteadyBeatCount_one: '{{count}} steady beat',
+    rhythmSteadyBeatCount_other: '{{count}} steady beats',
+    choiceHint2: 'Narrow your choice to these two answers: {{candidates}}.',
     meterHint1:
       'The numerator gives the number of units; the denominator gives their note value. In 6/8, 9/8 and 12/8, three eighth notes form one beat.',
     meterHint2: 'Group the units as follows: {{groups}}. Each group forms one beat.',
@@ -1978,8 +1983,6 @@ export const enUS = {
       'E to F and B to C have no intervening black key: one half step. Other adjacent white keys have a black key between them: two half steps.',
     intervalReadingHint_quality_1:
       'Count the letter-name positions first, including the start and destination. Then find the half-step distance between the pitches.',
-    intervalReadingHint_quality_2:
-      'A minor third has 3 half steps; a major third has 4. Perfect fourth, fifth and octave combine the numbers 4, 5 and 8 with 5, 7 and 12 half steps.',
     intervalReadingHint_perfect_1:
       'A fourth or fifth letter-name position alone is not enough. Also check the number of half steps.',
     intervalReadingHint_perfect_2:
@@ -2000,9 +2003,9 @@ export const enUS = {
     intervalDirectionUp: 'Ascending',
     intervalDirectionDown: 'Descending',
     intervalDirectionSame: 'Same pitch',
-    intervalMotionRepeat: '$t(glossary:noteRepetition_one)',
-    intervalMotionStep: '$t(glossary:melodicStep_one)',
-    intervalMotionLeap: '$t(glossary:melodicLeap_one)',
+    intervalMotionRepeat: '$t(glossary:noteRepetition_one_cap)',
+    intervalMotionStep: '$t(glossary:melodicStep_one_cap)',
+    intervalMotionLeap: '$t(glossary:melodicLeap_one_cap)',
     intervalReadingExplanation_number:
       '{{from}} → {{to}}: {{path}}. Include both end positions. Number of letter-name positions: {{count}}. Answer: {{answer}}.',
     intervalReadingExplanation_direction:
@@ -2077,7 +2080,6 @@ export const enUS = {
       'First count letter names, including both end notes. Then find the pitch distance; the spelling is part of the answer.',
     auralHint1:
       'Listen to the notes again. Compare the pitch distance with intervals you already know.',
-    intervalHint2: 'The pitch distance is {{distance}}. Compare it with the available answers.',
     notationDescription: '{{clef}}. {{notes}}',
     positionBottom: 'Note {{index}} is on the bottom line. {{alteration}}',
     positionSteps: 'Note {{index}}: Start on the bottom line. {{steps}} {{alteration}}',

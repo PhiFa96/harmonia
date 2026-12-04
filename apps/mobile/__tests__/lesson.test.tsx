@@ -213,7 +213,7 @@ describe('Vollständige Lektion', () => {
     });
     expect(mockSave).toHaveBeenCalledTimes(1);
     const attempt = required(mockSave.mock.calls[0])[0];
-    expect(attempt.session.lesson).toMatchObject({ id: firstLesson.id, contentVersion: 1 });
+    expect(attempt.session.lesson).toMatchObject({ id: firstLesson.id, contentVersion: 34 });
     expect(attempt.summary).toMatchObject({ correct: 10, reviewTotal: 0 });
     expect(attempt.session.initial.records).toHaveLength(10);
   });

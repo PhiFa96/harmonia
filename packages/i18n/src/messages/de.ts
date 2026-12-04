@@ -1442,11 +1442,11 @@ export const de = {
     'listeningExplanation_melody-compare':
       'Verglichen werden die klingenden Tonhöhen, ihre Reihenfolge, Einsätze und Dauern. Antwort: {{answer}}. Hier meint „gleich“ dieselben Tonhöhen, nicht nur eine ähnliche Richtung.',
     listeningExplanation_observation:
-      '{{answer}} ist im Klangbeispiel überprüfbar. Jahr und Aufführungsort lassen sich daraus allein nicht sicher bestimmen. Dies ist ein eigenes Klavier-Lehrmodell und keine historische Aufnahme.',
+      'Die Aussage „{{answer}}“ ist im Klangbeispiel überprüfbar. Jahr und Aufführungsort lassen sich daraus allein nicht sicher bestimmen. Dies ist ein eigenes Klavier-Lehrmodell und keine historische Aufnahme.',
     orderRule_periods:
       'Ordne nach der üblichen groben europäischen Epochenfolge; die Grenzen können sich überschneiden.',
-    order_periods_ascending: 'Ordne die Epochen von früher nach später.',
-    order_periods_descending: 'Ordne die Epochen von später nach früher.',
+    order_periods_ascending: 'von früher nach später',
+    order_periods_descending: 'von später nach früher',
     knowledgeHint_soundSources:
       'Lies die beschriebene Eigenschaft genau. Trenne den Begriff von verwandten Kategorien und beachte die Grenzen der Quelle.',
     knowledgeHistory_soundSources_voice: '$t(glossary:voice_one)',
@@ -1767,7 +1767,12 @@ export const de = {
     rhythmHint1:
       'Zähle den Grundschlag weiter. Tippe nur beim Beginn einer Note, nicht für ihre gesamte Dauer. Pausen haben eine Dauer, aber keinen Anschlag.',
     rhythmHint2:
-      'Dieser Takt enthält {{total}} Notenanfänge. Halte {{count}} gleichmäßige Grundschläge im Wert {{beat}} bei {{bpm}} Schlägen pro Minute.',
+      'Dieser Takt enthält {{onsets}}. Halte {{beats}} im Wert {{beat}} bei {{bpm}} Schlägen pro Minute.',
+    rhythmOnsetCount_one: '{{count}} Notenanfang',
+    rhythmOnsetCount_other: '{{count}} Notenanfänge',
+    rhythmSteadyBeatCount_one: '{{count}} gleichmäßigen Grundschlag',
+    rhythmSteadyBeatCount_other: '{{count}} gleichmäßige Grundschläge',
+    choiceHint2: 'Grenze deine Wahl auf diese beiden Antworten ein: {{candidates}}.',
     meterHint1:
       'Der Zähler gibt die Zahl der Einheiten an; der Nenner ihren Notenwert. Bei 6/8, 9/8 und 12/8 gehören jeweils drei Achtel zu einem Grundschlag.',
     meterHint2: 'Gruppiere die Einheiten so: {{groups}}. Jede Gruppe bildet einen Grundschlag.',
@@ -2014,8 +2019,6 @@ export const de = {
       'Zwischen E und F sowie H und C liegt keine schwarze Taste: ein Halbton. Bei den anderen benachbarten weißen Tasten liegt eine schwarze dazwischen: zwei Halbtöne.',
     intervalReadingHint_quality_1:
       'Zähle zuerst die Stammtonpositionen einschließlich Start und Ziel. Ermittle dann den Halbtonabstand beider Tonhöhen.',
-    intervalReadingHint_quality_2:
-      'Eine kleine Terz hat 3 Halbtöne, eine große Terz 4. Reine Quarte, Quinte und Oktave verbinden die Nummern 4, 5 und 8 mit 5, 7 und 12 Halbtönen.',
     intervalReadingHint_perfect_1:
       'Eine vierte oder fünfte Stammtonposition allein reicht nicht. Prüfe zusätzlich die Anzahl der Halbtöne.',
     intervalReadingHint_perfect_2:
@@ -2118,8 +2121,6 @@ export const de = {
       'Zähle zuerst die Stammtöne einschließlich beider Endtöne. Bestimme danach den Klangabstand; die Schreibweise gehört zur Lösung.',
     auralHint1:
       'Höre die beiden Töne noch einmal. Vergleiche den Klangabstand mit den Intervallen, die du schon kennst.',
-    intervalHint2:
-      'Der Klangabstand beträgt {{distance}}. Vergleiche ihn mit den angebotenen Antworten.',
     notationDescription: '{{clef}}. {{notes}}',
     positionBottom: 'Ton {{index}} liegt auf der untersten Linie. {{alteration}}',
     positionSteps: 'Ton {{index}}: Beginne auf der untersten Linie. {{steps}} {{alteration}}',

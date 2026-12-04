@@ -49,7 +49,7 @@ describe('Erste Stufe-2-Einheit', () => {
     ['names', 12],
   ] as const)('%s: %i Fragen und neue Zielhöhe nach jedem Fehler in 100 Seeds', (name, count) => {
     const lesson = required(resolveLesson(catalogue, unit + '.' + name));
-    expect(lesson).toMatchObject({ status: 'entwurf', contentVersion: 12 });
+    expect(lesson).toMatchObject({ status: 'entwurf', contentVersion: name === 'bass' ? 34 : 12 });
     expect(lesson.exercises).toHaveLength(count);
     expect(lesson.introduction).toHaveLength(3);
     for (let seed = 0; seed < 100; seed++) {

@@ -19,8 +19,15 @@ import { validateContentExample } from './validate-content-example.mjs';
 import historyDraft from '../packages/i18n/src/history-journey-draft.json' with { type: 'json' };
 import { historyStops } from '../packages/content/src/history-journey-draft.ts';
 import { historyJourneyMessages } from '../packages/i18n/src/history-journey-draft.ts';
+import { APP_LOCALES, createContentI18n } from '../packages/i18n/src/index.ts';
+import { checkContentLanguage } from './check-content-language.mjs';
 import { createHistoryJourneyText } from '../packages/i18n/src/history-journey-text.ts';
-import { createRng, generateChoir } from '../packages/exercises/src/index.ts';
+import {
+  createRng,
+  expectedAnswer,
+  generateChoir,
+  generateExercise,
+} from '../packages/exercises/src/index.ts';
 
 function checks() {
   return {
@@ -72,7 +79,7 @@ test('P4.10: six draft introductions show four simultaneous voices in a single c
   const cards = catalogue.knowledgeCards.filter((card) => card.id.includes('.writing.'));
   assert.equal(cards.length, 6);
   for (const card of cards) {
-    if (card.id.startsWith('satz.l5.')) assert.equal(card.contentVersion, catalogue.contentVersion);
+    if (card.id.startsWith('satz.l5.')) assert.equal(card.contentVersion, 33);
     assert.equal(card.status, 'entwurf');
     assert.equal(card.examples.length, 1);
     const example = card.examples[0];
@@ -353,7 +360,7 @@ test('Die bestehende Lektion behält ID, Inhaltsversion und zehn generierte Aufg
   const data = parseCatalogue(catalogue, checks());
   const lesson = resolveLesson(data, data.lessons[0].id);
   assert.equal(lesson.id, 'fundament.reading-and-listening.1');
-  assert.equal(lesson.contentVersion, 1);
+  assert.equal(lesson.contentVersion, 34);
   assert.equal(lesson.exercises.length, 10);
   assert.equal(lesson.introduction.length, 3);
 });
@@ -969,4 +976,90 @@ test('15 Notenwert-Beispiele: unabhängige Viertel-Tabelle prüft Klang, Stille 
       assert.ok(Math.abs(tone.durationSeconds - expected[i][1]) < 1e-10);
     });
   });
+});
+
+test('M5-K1 C/D2: Katalogtitel, Satzanfänge und englische Artikel sind aufgelöst korrekt', () => {
+  assert.deepEqual(checkContentLanguage(catalogue, contentMessages), []);
+});
+
+test('M5-K1 D1: Notennamen-Artikel und Übungssatz verwenden E4–F5 ohne Oktavantwort', () => {
+  const article = catalogue.knowledgeArticles.find(
+    (record) => record.id === 'notation.l1.staff.article',
+  );
+  assert.ok(article);
+  const section = article.sections.find(
+    (entry) => entry.bodyKey === 'content.notationStart.namesArticle',
+  );
+  assert.ok(section);
+  for (const locale of APP_LOCALES) {
+    const i18n = createContentI18n(locale, contentMessages);
+    assert.match(
+      i18n.t(section.bodyKey),
+      locale === 'de'
+        ? /nur den Tonnamen, noch nicht die Oktavlage/
+        : /asks for the note name alone/,
+    );
+  }
+  const bank = catalogue.exerciseSets.find(
+    (set) => set.id === 'notation.l1.staff.reading.exercises',
+  );
+  assert.ok(bank);
+  const letters = new Set();
+  const midis = new Set();
+  for (const { spec } of bank.exercises) {
+    if (spec.type !== 'NOTE_NAME') continue;
+    for (let seed = 0; seed < 400; seed++) {
+      const exercise = generateExercise(spec, createRng(seed));
+      assert.equal(exercise.type, 'NOTE_NAME');
+      assert.ok(!exercise.includeOctave);
+      assert.match(expectedAnswer(exercise), /^[A-G]:0$/u);
+      letters.add(exercise.pitch.letter);
+      midis.add(keyboardMidi(exercise.pitch));
+    }
+  }
+  assert.equal(letters.size, 7);
+  assert.deepEqual(
+    [...midis].sort((a, b) => a - b),
+    [64, 65, 67, 69, 71, 72, 74, 76, 77],
+  );
+});
+
+const correctedCardTexts = [
+  ['rhythm.l1.values', 'shapes', 'en-US', /\ban eighth note\b/gi, 2],
+  ['rhythm.l1.values', 'long-rests', 'en-GB', /On the stave/g, 1],
+  ['history.l1.overview', 'forces', 'en-US', /The performing forces describe\b/g, 1],
+  ['history.l1.overview', 'forces', 'en-GB', /The performing forces describe\b/g, 1],
+  ['history.l1.overview', 'evidence', 'en-US', /^A source label may give/g, 1],
+  ['history.l1.overview', 'evidence', 'en-GB', /^A source label may give/g, 1],
+  ['history.l1.overview', 'coexistence', 'en-US', /^Many styles have coexisted since 1900$/g, 1],
+  ['history.l1.overview', 'coexistence', 'en-GB', /^Many styles have coexisted since 1900$/g, 1],
+];
+for (const [unit, name, locale, expected, count] of correctedCardTexts)
+  test(`M5-K1 D2–D7: ${unit}.card-${name} ist im Artikel wortgleich (${locale})`, () => {
+    const card = catalogue.knowledgeCards.find((record) => record.id === `${unit}.card-${name}`);
+    const article = catalogue.knowledgeArticles.find((record) => record.id === `${unit}.article`);
+    assert.ok(card && article);
+    const section = article.sections.find((entry) => entry.headingKey === card.titleKey);
+    assert.ok(section);
+    const i18n = createContentI18n(locale, contentMessages);
+    for (const [left, right] of [
+      [card.titleKey, section.headingKey],
+      [card.bodyKey, section.bodyKey],
+    ])
+      assert.equal(i18n.t(left), i18n.t(right));
+    const text = i18n.t(name === 'coexistence' ? section.headingKey : section.bodyKey);
+    assert.equal([...text.matchAll(expected)].length, count, text);
+  });
+
+test('M5-K1 F1: Vorzeichnungen mit bis zu zwei Zeichen in DE/US/GB', () => {
+  for (const locale of APP_LOCALES) {
+    const i18n = createContentI18n(locale, contentMessages);
+    const title = i18n.t('content.signatureReading.skillTitle');
+    assert.match(
+      title,
+      locale === 'de'
+        ? /höchstens zwei Kreuze oder b enthalten$/
+        : /with up to two sharps or flats in the treble clef$/,
+    );
+  }
 });

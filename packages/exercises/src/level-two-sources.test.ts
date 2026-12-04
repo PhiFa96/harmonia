@@ -72,7 +72,7 @@ describe('Quellen und unabhängige Stufe-2-Tabellen', () => {
     const description = contextNotationDescription(item, 'de');
     expect(description).toMatch(/^Violinschlüssel\./);
     for (const locale of ['en-US', 'en-GB'] as const)
-      expect(contextNotationDescription(item, locale)).toMatch(/^treble clef\./);
+      expect(contextNotationDescription(item, locale)).toMatch(/^Treble clef\./);
     expect(
       contextNotationDescription(
         { ...item, source: { ...item.source, score: parseScore('bass | 4/4 | F#3/2 F#3/2') } },
