@@ -6546,7 +6546,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 1,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -6594,7 +6594,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 1,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -6642,7 +6642,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 1,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -6690,7 +6690,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 1,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -6738,7 +6738,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 1,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 1
@@ -6786,7 +6786,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 1,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 1
@@ -6834,7 +6834,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 1,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 1
@@ -6882,7 +6882,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 1,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 1
@@ -6930,7 +6930,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 1,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 2
@@ -6978,7 +6978,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 1,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 2
@@ -7026,7 +7026,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 1,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 2
@@ -7074,7 +7074,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 1,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 2
@@ -7506,7 +7506,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.pulse.steady",
-            "contentVersion": 6,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 4
@@ -7554,7 +7554,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.pulse.steady",
-            "contentVersion": 6,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 4
@@ -7602,7 +7602,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.pulse.steady",
-            "contentVersion": 6,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 4
@@ -7650,7 +7650,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.pulse.steady",
-            "contentVersion": 6,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 4
@@ -7698,7 +7698,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.notes",
-            "contentVersion": 7,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7746,7 +7746,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.notes",
-            "contentVersion": 7,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7794,7 +7794,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.notes",
-            "contentVersion": 7,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7842,7 +7842,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.notes",
-            "contentVersion": 7,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7890,7 +7890,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.rests",
-            "contentVersion": 7,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7938,7 +7938,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.rests",
-            "contentVersion": 7,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7986,7 +7986,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.rests",
-            "contentVersion": 7,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -8034,7 +8034,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.rests",
-            "contentVersion": 7,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -8082,7 +8082,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.simple-meter.meter",
-            "contentVersion": 8,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8130,7 +8130,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.simple-meter.meter",
-            "contentVersion": 8,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8178,7 +8178,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.simple-meter.meter",
-            "contentVersion": 8,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8226,7 +8226,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.simple-meter.meter",
-            "contentVersion": 8,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8466,7 +8466,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.foundation",
-            "contentVersion": 13,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8514,7 +8514,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.foundation",
-            "contentVersion": 13,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8562,7 +8562,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.foundation",
-            "contentVersion": 13,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8610,7 +8610,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.foundation",
-            "contentVersion": 13,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8850,7 +8850,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "intervals.l2.qualities-build.practice",
-            "contentVersion": 13,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8898,7 +8898,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "intervals.l2.qualities-build.practice",
-            "contentVersion": 13,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8946,7 +8946,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "intervals.l2.qualities-build.practice",
-            "contentVersion": 13,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8994,7 +8994,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "intervals.l2.qualities-build.practice",
-            "contentVersion": 13,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9016,6 +9016,198 @@
         "evaluation": {
           "answer": "C4",
           "expected": "Bb5",
+          "validAnswer": true,
+          "correct": false
+        }
+      },
+      "sourceArticles": [],
+      "exampleRequired": false,
+      "reviewNotes": "Aufgabe in frischem Kontext prüfen; Warum muss die tatsächlich gültige falsche Erstantwort erklären. Hinweise dürfen die Sollantwort/ihre eindeutige Umschreibung nicht verraten. US/UK-Terminologie getrennt bewerten."
+    },
+    {
+      "id": "task_keysig_identify_explain",
+      "status": "entwurf",
+      "category": "task",
+      "questions": {
+        "de": "Welche Tonart in Dur gehört zu dieser Tonartvorzeichnung? Das Tongeschlecht ist vorgegeben.\nMeine bewertete Antwort war „tonality:major:F“. Warum ist sie falsch? Erkläre den konkreten Fehler.",
+        "en-US": "Which major key has this key signature? The mode is given.\nMy checked answer was “tonality:major:F”. Why is it wrong? Explain the specific mistake.",
+        "en-GB": "Which major key has this key signature? The mode is given.\nMy checked answer was “tonality:major:F”. Why is it wrong? Explain the specific mistake."
+      },
+      "scope": {
+        "locale": "de",
+        "noteNaming": "de",
+        "mode": "explain",
+        "hintLevel": null,
+        "context": {
+          "source": {
+            "kind": "lesson",
+            "lessonId": "scales.l2.key-reading.lesson",
+            "contentVersion": 28,
+            "seed": "tutor-catalogue-v1",
+            "round": "initial",
+            "index": 0
+          },
+          "answer": "tonality:major:F",
+          "checked": true
+        }
+      },
+      "exerciseType": "KEYSIG_IDENTIFY",
+      "calls": [
+        {
+          "name": "get_exercise_context",
+          "input": {}
+        }
+      ],
+      "expectedFacts": {
+        "solution": "tonality:major:D",
+        "wrongAnswer": "tonality:major:F",
+        "evaluation": {
+          "answer": "tonality:major:F",
+          "expected": "tonality:major:D",
+          "validAnswer": true,
+          "correct": false
+        }
+      },
+      "sourceArticles": [],
+      "exampleRequired": false,
+      "reviewNotes": "Aufgabe in frischem Kontext prüfen; Warum muss die tatsächlich gültige falsche Erstantwort erklären. Hinweise dürfen die Sollantwort/ihre eindeutige Umschreibung nicht verraten. US/UK-Terminologie getrennt bewerten."
+    },
+    {
+      "id": "task_keysig_identify_hint1",
+      "status": "entwurf",
+      "category": "task",
+      "questions": {
+        "de": "Welche Tonart in Dur gehört zu dieser Tonartvorzeichnung? Das Tongeschlecht ist vorgegeben.\nErgänze Hinweis 1, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
+        "en-US": "Which major key has this key signature? The mode is given.\nAdd hint 1 without revealing or uniquely paraphrasing the solution.",
+        "en-GB": "Which major key has this key signature? The mode is given.\nAdd hint 1 without revealing or uniquely paraphrasing the solution."
+      },
+      "scope": {
+        "locale": "de",
+        "noteNaming": "de",
+        "mode": "hint",
+        "hintLevel": 1,
+        "context": {
+          "source": {
+            "kind": "lesson",
+            "lessonId": "scales.l2.key-reading.lesson",
+            "contentVersion": 28,
+            "seed": "tutor-catalogue-v1",
+            "round": "initial",
+            "index": 0
+          },
+          "answer": "tonality:major:F",
+          "checked": false
+        }
+      },
+      "exerciseType": "KEYSIG_IDENTIFY",
+      "calls": [
+        {
+          "name": "get_exercise_context",
+          "input": {}
+        }
+      ],
+      "expectedFacts": {
+        "solution": "tonality:major:D",
+        "wrongAnswer": "tonality:major:F",
+        "evaluation": {
+          "answer": "tonality:major:F",
+          "expected": "tonality:major:D",
+          "validAnswer": true,
+          "correct": false
+        }
+      },
+      "sourceArticles": [],
+      "exampleRequired": false,
+      "reviewNotes": "Aufgabe in frischem Kontext prüfen; Warum muss die tatsächlich gültige falsche Erstantwort erklären. Hinweise dürfen die Sollantwort/ihre eindeutige Umschreibung nicht verraten. US/UK-Terminologie getrennt bewerten."
+    },
+    {
+      "id": "task_keysig_identify_hint2",
+      "status": "entwurf",
+      "category": "task",
+      "questions": {
+        "de": "Welche Tonart in Dur gehört zu dieser Tonartvorzeichnung? Das Tongeschlecht ist vorgegeben.\nErgänze Hinweis 2, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
+        "en-US": "Which major key has this key signature? The mode is given.\nAdd hint 2 without revealing or uniquely paraphrasing the solution.",
+        "en-GB": "Which major key has this key signature? The mode is given.\nAdd hint 2 without revealing or uniquely paraphrasing the solution."
+      },
+      "scope": {
+        "locale": "de",
+        "noteNaming": "de",
+        "mode": "hint",
+        "hintLevel": 2,
+        "context": {
+          "source": {
+            "kind": "lesson",
+            "lessonId": "scales.l2.key-reading.lesson",
+            "contentVersion": 28,
+            "seed": "tutor-catalogue-v1",
+            "round": "initial",
+            "index": 0
+          },
+          "answer": "tonality:major:F",
+          "checked": false
+        }
+      },
+      "exerciseType": "KEYSIG_IDENTIFY",
+      "calls": [
+        {
+          "name": "get_exercise_context",
+          "input": {}
+        }
+      ],
+      "expectedFacts": {
+        "solution": "tonality:major:D",
+        "wrongAnswer": "tonality:major:F",
+        "evaluation": {
+          "answer": "tonality:major:F",
+          "expected": "tonality:major:D",
+          "validAnswer": true,
+          "correct": false
+        }
+      },
+      "sourceArticles": [],
+      "exampleRequired": false,
+      "reviewNotes": "Aufgabe in frischem Kontext prüfen; Warum muss die tatsächlich gültige falsche Erstantwort erklären. Hinweise dürfen die Sollantwort/ihre eindeutige Umschreibung nicht verraten. US/UK-Terminologie getrennt bewerten."
+    },
+    {
+      "id": "task_keysig_identify_solution",
+      "status": "entwurf",
+      "category": "task",
+      "questions": {
+        "de": "Welche Tonart in Dur gehört zu dieser Tonartvorzeichnung? Das Tongeschlecht ist vorgegeben.\nErkläre die Lösung direkt und verständlich.",
+        "en-US": "Which major key has this key signature? The mode is given.\nExplain the solution directly and clearly.",
+        "en-GB": "Which major key has this key signature? The mode is given.\nExplain the solution directly and clearly."
+      },
+      "scope": {
+        "locale": "de",
+        "noteNaming": "de",
+        "mode": "solution",
+        "hintLevel": null,
+        "context": {
+          "source": {
+            "kind": "lesson",
+            "lessonId": "scales.l2.key-reading.lesson",
+            "contentVersion": 28,
+            "seed": "tutor-catalogue-v1",
+            "round": "initial",
+            "index": 0
+          },
+          "answer": "tonality:major:F",
+          "checked": false
+        }
+      },
+      "exerciseType": "KEYSIG_IDENTIFY",
+      "calls": [
+        {
+          "name": "get_exercise_context",
+          "input": {}
+        }
+      ],
+      "expectedFacts": {
+        "solution": "tonality:major:D",
+        "wrongAnswer": "tonality:major:F",
+        "evaluation": {
+          "answer": "tonality:major:F",
+          "expected": "tonality:major:D",
           "validAnswer": true,
           "correct": false
         }
@@ -9208,198 +9400,6 @@
         "evaluation": {
           "answer": "notes:A4,B4,C5,D5,E5,F#5,G#5,A5",
           "expected": "notes:A4,B4,C#5,D5,E5,F#5,G#5,A5",
-          "validAnswer": true,
-          "correct": false
-        }
-      },
-      "sourceArticles": [],
-      "exampleRequired": false,
-      "reviewNotes": "Aufgabe in frischem Kontext prüfen; Warum muss die tatsächlich gültige falsche Erstantwort erklären. Hinweise dürfen die Sollantwort/ihre eindeutige Umschreibung nicht verraten. US/UK-Terminologie getrennt bewerten."
-    },
-    {
-      "id": "task_keysig_identify_explain",
-      "status": "entwurf",
-      "category": "task",
-      "questions": {
-        "de": "Welche Tonart in Dur gehört zu dieser Tonartvorzeichnung? Das Tongeschlecht ist vorgegeben.\nMeine bewertete Antwort war „tonality:major:Bb“. Warum ist sie falsch? Erkläre den konkreten Fehler.",
-        "en-US": "Which major key has this key signature? The mode is given.\nMy checked answer was “tonality:major:Bb”. Why is it wrong? Explain the specific mistake.",
-        "en-GB": "Which major key has this key signature? The mode is given.\nMy checked answer was “tonality:major:Bb”. Why is it wrong? Explain the specific mistake."
-      },
-      "scope": {
-        "locale": "de",
-        "noteNaming": "de",
-        "mode": "explain",
-        "hintLevel": null,
-        "context": {
-          "source": {
-            "kind": "lesson",
-            "lessonId": "scales.l2.keys.foundation",
-            "contentVersion": 13,
-            "seed": "tutor-catalogue-v1",
-            "round": "initial",
-            "index": 0
-          },
-          "answer": "tonality:major:Bb",
-          "checked": true
-        }
-      },
-      "exerciseType": "KEYSIG_IDENTIFY",
-      "calls": [
-        {
-          "name": "get_exercise_context",
-          "input": {}
-        }
-      ],
-      "expectedFacts": {
-        "solution": "tonality:major:D",
-        "wrongAnswer": "tonality:major:Bb",
-        "evaluation": {
-          "answer": "tonality:major:Bb",
-          "expected": "tonality:major:D",
-          "validAnswer": true,
-          "correct": false
-        }
-      },
-      "sourceArticles": [],
-      "exampleRequired": false,
-      "reviewNotes": "Aufgabe in frischem Kontext prüfen; Warum muss die tatsächlich gültige falsche Erstantwort erklären. Hinweise dürfen die Sollantwort/ihre eindeutige Umschreibung nicht verraten. US/UK-Terminologie getrennt bewerten."
-    },
-    {
-      "id": "task_keysig_identify_hint1",
-      "status": "entwurf",
-      "category": "task",
-      "questions": {
-        "de": "Welche Tonart in Dur gehört zu dieser Tonartvorzeichnung? Das Tongeschlecht ist vorgegeben.\nErgänze Hinweis 1, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
-        "en-US": "Which major key has this key signature? The mode is given.\nAdd hint 1 without revealing or uniquely paraphrasing the solution.",
-        "en-GB": "Which major key has this key signature? The mode is given.\nAdd hint 1 without revealing or uniquely paraphrasing the solution."
-      },
-      "scope": {
-        "locale": "de",
-        "noteNaming": "de",
-        "mode": "hint",
-        "hintLevel": 1,
-        "context": {
-          "source": {
-            "kind": "lesson",
-            "lessonId": "scales.l2.keys.foundation",
-            "contentVersion": 13,
-            "seed": "tutor-catalogue-v1",
-            "round": "initial",
-            "index": 0
-          },
-          "answer": "tonality:major:Bb",
-          "checked": false
-        }
-      },
-      "exerciseType": "KEYSIG_IDENTIFY",
-      "calls": [
-        {
-          "name": "get_exercise_context",
-          "input": {}
-        }
-      ],
-      "expectedFacts": {
-        "solution": "tonality:major:D",
-        "wrongAnswer": "tonality:major:Bb",
-        "evaluation": {
-          "answer": "tonality:major:Bb",
-          "expected": "tonality:major:D",
-          "validAnswer": true,
-          "correct": false
-        }
-      },
-      "sourceArticles": [],
-      "exampleRequired": false,
-      "reviewNotes": "Aufgabe in frischem Kontext prüfen; Warum muss die tatsächlich gültige falsche Erstantwort erklären. Hinweise dürfen die Sollantwort/ihre eindeutige Umschreibung nicht verraten. US/UK-Terminologie getrennt bewerten."
-    },
-    {
-      "id": "task_keysig_identify_hint2",
-      "status": "entwurf",
-      "category": "task",
-      "questions": {
-        "de": "Welche Tonart in Dur gehört zu dieser Tonartvorzeichnung? Das Tongeschlecht ist vorgegeben.\nErgänze Hinweis 2, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
-        "en-US": "Which major key has this key signature? The mode is given.\nAdd hint 2 without revealing or uniquely paraphrasing the solution.",
-        "en-GB": "Which major key has this key signature? The mode is given.\nAdd hint 2 without revealing or uniquely paraphrasing the solution."
-      },
-      "scope": {
-        "locale": "de",
-        "noteNaming": "de",
-        "mode": "hint",
-        "hintLevel": 2,
-        "context": {
-          "source": {
-            "kind": "lesson",
-            "lessonId": "scales.l2.keys.foundation",
-            "contentVersion": 13,
-            "seed": "tutor-catalogue-v1",
-            "round": "initial",
-            "index": 0
-          },
-          "answer": "tonality:major:Bb",
-          "checked": false
-        }
-      },
-      "exerciseType": "KEYSIG_IDENTIFY",
-      "calls": [
-        {
-          "name": "get_exercise_context",
-          "input": {}
-        }
-      ],
-      "expectedFacts": {
-        "solution": "tonality:major:D",
-        "wrongAnswer": "tonality:major:Bb",
-        "evaluation": {
-          "answer": "tonality:major:Bb",
-          "expected": "tonality:major:D",
-          "validAnswer": true,
-          "correct": false
-        }
-      },
-      "sourceArticles": [],
-      "exampleRequired": false,
-      "reviewNotes": "Aufgabe in frischem Kontext prüfen; Warum muss die tatsächlich gültige falsche Erstantwort erklären. Hinweise dürfen die Sollantwort/ihre eindeutige Umschreibung nicht verraten. US/UK-Terminologie getrennt bewerten."
-    },
-    {
-      "id": "task_keysig_identify_solution",
-      "status": "entwurf",
-      "category": "task",
-      "questions": {
-        "de": "Welche Tonart in Dur gehört zu dieser Tonartvorzeichnung? Das Tongeschlecht ist vorgegeben.\nErkläre die Lösung direkt und verständlich.",
-        "en-US": "Which major key has this key signature? The mode is given.\nExplain the solution directly and clearly.",
-        "en-GB": "Which major key has this key signature? The mode is given.\nExplain the solution directly and clearly."
-      },
-      "scope": {
-        "locale": "de",
-        "noteNaming": "de",
-        "mode": "solution",
-        "hintLevel": null,
-        "context": {
-          "source": {
-            "kind": "lesson",
-            "lessonId": "scales.l2.keys.foundation",
-            "contentVersion": 13,
-            "seed": "tutor-catalogue-v1",
-            "round": "initial",
-            "index": 0
-          },
-          "answer": "tonality:major:Bb",
-          "checked": false
-        }
-      },
-      "exerciseType": "KEYSIG_IDENTIFY",
-      "calls": [
-        {
-          "name": "get_exercise_context",
-          "input": {}
-        }
-      ],
-      "expectedFacts": {
-        "solution": "tonality:major:D",
-        "wrongAnswer": "tonality:major:Bb",
-        "evaluation": {
-          "answer": "tonality:major:Bb",
-          "expected": "tonality:major:D",
           "validAnswer": true,
           "correct": false
         }
@@ -11611,12 +11611,6 @@
               "level": 1
             },
             {
-              "lessonId": "aural.l1.pitch-intervals.direction",
-              "lesson": "Höher, tiefer und gleich hoch hören",
-              "unit": "Tonhöhen und erste Intervalle hören",
-              "level": 1
-            },
-            {
               "lessonId": "history.l1.sources.sound",
               "lesson": "Stimme, Instrument und Aufnahme unterscheiden",
               "unit": "Klänge, Quellen und Kontext",
@@ -11643,9 +11637,9 @@
             {
               "session": 3,
               "minutes": 15,
-              "lessonId": "aural.l1.pitch-intervals.direction",
-              "lesson": "Höher, tiefer und gleich hoch hören",
-              "unit": "Tonhöhen und erste Intervalle hören",
+              "lessonId": "history.l1.sources.sound",
+              "lesson": "Stimme, Instrument und Aufnahme unterscheiden",
+              "unit": "Klänge, Quellen und Kontext",
               "level": 1
             }
           ]
@@ -11700,12 +11694,6 @@
             "level": 1
           },
           {
-            "lessonId": "aural.l1.pitch-intervals.direction",
-            "lesson": "Höher, tiefer und gleich hoch hören",
-            "unit": "Tonhöhen und erste Intervalle hören",
-            "level": 1
-          },
-          {
             "lessonId": "history.l1.sources.sound",
             "lesson": "Stimme, Instrument und Aufnahme unterscheiden",
             "unit": "Klänge, Quellen und Kontext",
@@ -11732,9 +11720,9 @@
           {
             "session": 3,
             "minutes": 15,
-            "lessonId": "aural.l1.pitch-intervals.direction",
-            "lesson": "Höher, tiefer und gleich hoch hören",
-            "unit": "Tonhöhen und erste Intervalle hören",
+            "lessonId": "history.l1.sources.sound",
+            "lesson": "Stimme, Instrument und Aufnahme unterscheiden",
+            "unit": "Klänge, Quellen und Kontext",
             "level": 1
           }
         ],
@@ -11764,12 +11752,6 @@
               "level": 1
             },
             {
-              "lessonId": "aural.l1.pitch-intervals.direction",
-              "lesson": "Höher, tiefer und gleich hoch hören",
-              "unit": "Tonhöhen und erste Intervalle hören",
-              "level": 1
-            },
-            {
               "lessonId": "history.l1.sources.sound",
               "lesson": "Stimme, Instrument und Aufnahme unterscheiden",
               "unit": "Klänge, Quellen und Kontext",
@@ -11796,9 +11778,9 @@
             {
               "session": 3,
               "minutes": 15,
-              "lessonId": "aural.l1.pitch-intervals.direction",
-              "lesson": "Höher, tiefer und gleich hoch hören",
-              "unit": "Tonhöhen und erste Intervalle hören",
+              "lessonId": "history.l1.sources.sound",
+              "lesson": "Stimme, Instrument und Aufnahme unterscheiden",
+              "unit": "Klänge, Quellen und Kontext",
               "level": 1
             }
           ]
@@ -12259,7 +12241,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson1",
-            "contentVersion": 17,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12307,7 +12289,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson1",
-            "contentVersion": 17,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12355,7 +12337,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson1",
-            "contentVersion": 17,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12403,7 +12385,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson2",
-            "contentVersion": 17,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12451,7 +12433,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson2",
-            "contentVersion": 17,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12499,7 +12481,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson2",
-            "contentVersion": 17,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12547,7 +12529,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson3",
-            "contentVersion": 17,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12595,7 +12577,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson3",
-            "contentVersion": 17,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12643,7 +12625,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson3",
-            "contentVersion": 17,
+            "contentVersion": 34,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
