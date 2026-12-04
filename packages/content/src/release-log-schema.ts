@@ -11,6 +11,12 @@ export const REVIEW_AREAS = [
   'klang',
 ] as const;
 
+export const RELEASE_SCHEMA_VERSION = 2;
+const schemaVersion = z.literal(RELEASE_SCHEMA_VERSION, {
+  error:
+    'Schema-Version 2 erforderlich. Version 1 wird abgewiesen. Bitte Prüfmappe und Prüfbogen neu erzeugen.',
+});
+
 const round = z.enum(['erst', 'zweit']);
 const reviewer = z.string().trim().min(1);
 const result = z.enum(['bestanden', 'nachbessern']);
@@ -35,19 +41,18 @@ export const releaseEntrySchema = z.strictObject({
   remark: z.string().optional(),
 });
 export const releaseLogSchema = z.strictObject({
-  schemaVersion: z.literal(1),
+  schemaVersion,
   entries: z.array(releaseEntrySchema),
 });
 
 export const reviewSheetSchema = z.strictObject({
-  schemaVersion: z.literal(1),
+  schemaVersion,
   round: round.nullable(),
   reviewer: z.string(),
   date: z.iso.date().nullable(),
-  areas,
   reports,
   rows: z
-    .array(z.strictObject({ ...subject, result: result.nullable(), remark: z.string() }))
+    .array(z.strictObject({ ...subject, areas, result: result.nullable(), remark: z.string() }))
     .min(1),
 });
 

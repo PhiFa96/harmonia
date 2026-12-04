@@ -148,6 +148,11 @@ jobs:
       - name: Chromium für Web-E2E installieren
         run: pnpm exec playwright install --with-deps chromium
 
+      - name: Deterministische Klangbelege einer Fixture-Einheit prüfen
+        env:
+          M5_CHROMIUM_FIXTURE: '1'
+        run: pnpm test:sound-fixture
+
       - name: Kernabläufe, axe, Tastatur und Leistungsbudgets prüfen
         run: pnpm qa:web
 

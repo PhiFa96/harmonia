@@ -9,9 +9,9 @@ import {
 import {
   releaseEntrySchema,
   releaseLogSchema,
-  REVIEW_AREAS,
   reviewSheetSchema,
 } from '../../packages/content/src/release-log-schema.ts';
+import { applicableAreas } from './applicable-areas.ts';
 import { createFingerprints, reviewText } from './fingerprint.ts';
 
 function reviewerIdentity(reviewer) {
@@ -74,6 +74,7 @@ export function createProtocol(catalogue, contentMessages, input, root) {
       id: record.id,
       contentVersion: record.contentVersion,
       fingerprint: await fingerprint(kind, record),
+      areas: applicableAreas(kind, record, catalogue),
     };
   }
   function sameRecord(entry, target) {
@@ -95,7 +96,7 @@ export function createProtocol(catalogue, contentMessages, input, root) {
         ({ entry, reportsValid }) =>
           reportsValid &&
           entry.result === 'bestanden' &&
-          REVIEW_AREAS.every((area) => entry.areas.includes(area)),
+          target.areas.every((area) => entry.areas.includes(area)),
       )
       .map(({ entry }) => entry);
     const first = passed.filter((entry) => entry.round === 'erst');
@@ -260,6 +261,8 @@ export async function recordReview(catalogue, messages, log, root, input) {
       row.kind !== current.kind ||
       row.contentVersion !== current.contentVersion ||
       row.fingerprint !== current.fingerprint ||
+      row.areas.length !== current.areas.length ||
+      !current.areas.every((area) => row.areas.includes(area)) ||
       seen.has(row.id)
     )
       wrong.push(row.id);
@@ -280,7 +283,6 @@ export async function recordReview(catalogue, messages, log, root, input) {
         round: sheet.round,
         reviewer: sheet.reviewer,
         date: sheet.date,
-        areas: sheet.areas,
         reports: sheet.reports,
       }),
     );

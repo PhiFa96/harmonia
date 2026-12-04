@@ -1,3 +1,4 @@
+import { RELEASE_SCHEMA_VERSION } from '../../packages/content/src/release-log-schema.ts';
 import { APP_LOCALES } from '../../packages/i18n/src/index.ts';
 import {
   formatPitch,
@@ -13,6 +14,8 @@ import {
 import { layoutToSvg } from '../../packages/notation/src/svg.ts';
 import { authoredSpecs, DEFAULT_BPM, SAMPLE_SEEDS, sampleExercise } from './fingerprint.ts';
 import { createProtocol } from './protocol.mjs';
+
+import { exampleCue, taskCues } from './sound-cues.ts';
 
 export const PACK_MARKER = 'harmonia-m5-private-review-pack';
 export const PACK_SEEDS = SAMPLE_SEEDS.slice(0, 8);
@@ -47,7 +50,7 @@ function timeline({ role, bpm, tones, durationSeconds, incomplete }) {
     .join('')}</tbody></table></details>`;
 }
 
-function exampleHtml(example, translations) {
+function exampleHtml(example, translations, audio) {
   const score = parseScore(example.score);
   const bpm = example.pulse?.bpm ?? DEFAULT_BPM;
   const visual =
@@ -55,7 +58,8 @@ function exampleHtml(example, translations) {
       ? score.staves.map((staff) => scoreSvg({ staves: [staff] })).join('')
       : scoreSvg(score);
   return `<figure>${visual}<figcaption>${columns(translations.columns(example.captionKey))}</figcaption>
-  ${timeline({ role: 'Notenbeispiel', bpm, ...scoreTimeline(score, { bpm }) })}
+  ${timeline({ role: example.pulse ? 'Partiturquelle des Pulsbeispiels' : 'Notenbeispiel', bpm, ...scoreTimeline(score, { bpm }) })}
+  ${audio}
   <details><summary>Quelle und Parameter</summary><pre>${escape(JSON.stringify(example, null, 2))}</pre></details></figure>`;
 }
 
@@ -91,12 +95,27 @@ function questionImages(item) {
   return scoreSvg(item.score, { endBarline: 'final' });
 }
 
-function task(evidence) {
+function task(evidence, audio) {
   const { item, answer, options, text, sound } = evidence;
   return `<div class="question">${questionImages(item)}
   ${columns(text.map((locale) => locale.prompt))}
   ${text.some((locale) => locale.context) ? columns(text.map((locale) => locale.context)) : ''}
-  ${sound.map(timeline).join('')}
+  ${sound
+    .map((entry) =>
+      timeline(
+        item.type === 'LISTENING_CHOICE'
+          ? entry
+          : {
+              ...entry,
+              role:
+                entry.role === 'Frage'
+                  ? 'Partiturquelle der Aufgabe'
+                  : 'Partiturquelle der Erklärung',
+            },
+      ),
+    )
+    .join('')}
+  ${audio}
   <h5>Optionen</h5>
   ${
     options.length
@@ -112,18 +131,18 @@ function task(evidence) {
   </div>`;
 }
 
-function exampleTask(setId, index, spec, seed) {
+function exampleTask(setId, index, spec, seed, audio) {
   const { initial, retry } = sampleExercise(spec, seed);
   return `<details class="task" data-example="${escape(`${setId}:${index}:${seed}`)}"><summary>Seed ${seed}</summary>
-  ${task(initial)}<details class="retry"><summary>Fehlerwiederholung</summary>
-  ${'unavailable' in retry ? `<p>${escape(retry.unavailable)}</p>` : task(retry)}</details></details>`;
+  ${task(initial, audio(setId, `s${index + 1}-seed${seed}-erst`, taskCues(initial.item), seed))}<details class="retry"><summary>Fehlerwiederholung</summary>
+  ${'unavailable' in retry ? `<p>${escape(retry.unavailable)}</p>` : task(retry, audio(setId, `s${index + 1}-seed${seed}-wiederholung`, taskCues(retry.item), seed))}</details></details>`;
 }
 
 function document(heading, text, font) {
   return `<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="${PACK_MARKER}" content="1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; media-src 'self' file:">
 <title>${escape(heading)}</title>
 <style>
 ${font ? `@font-face{font-family:Bravura;src:url('data:font/woff2;base64,${font}') format('woff2')}` : ''}
@@ -142,8 +161,23 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.3rem;bo
 </style></head><body><main><h1>${escape(heading)}</h1>${text}</main></body></html>\n`;
 }
 
-export async function buildPack({ catalogue, messages, doubts, root, level, unitId, font }) {
-  const protocol = createProtocol(catalogue, messages, { schemaVersion: 1, entries: [] }, root);
+export async function buildPack({
+  catalogue,
+  messages,
+  doubts,
+  root,
+  level,
+  unitId,
+  font,
+  soundIndex,
+  soundPrefix = 'klang',
+}) {
+  const protocol = createProtocol(
+    catalogue,
+    messages,
+    { schemaVersion: RELEASE_SCHEMA_VERSION, entries: [] },
+    root,
+  );
   const { translations } = protocol;
   const levels = new Set(
     catalogue.levels.filter((entry) => entry.number === level).map((entry) => entry.id),
@@ -160,6 +194,45 @@ export async function buildPack({ catalogue, messages, doubts, root, level, unit
   const byId = new Map();
   for (const id of [...scope.references.keys()].sort())
     byId.set(id, await protocol.subject(scope.references.get(id)));
+
+  const soundJobs = new Map();
+  let pageName = 'index.html';
+  function audio(recordId, token, cues, seed = null) {
+    return cues
+      .map((cue, index) => {
+        const row = byId.get(recordId);
+        const key = `m5-klang-${row.id}-${token}-${index + 1}-${row.fingerprint}`;
+        if (!soundJobs.has(key))
+          soundJobs.set(key, {
+            key,
+            recordId: row.id,
+            kind: row.kind,
+            fingerprint: row.fingerprint,
+            token,
+            cue,
+            seed,
+            page: pageName,
+          });
+        const entry = soundIndex?.[key];
+        if (!entry) return '';
+        return `<section id="${escape(key)}"><p>${escape(cue.role)} · ${escape(entry.result)} · ${escape(entry.reason)}</p>
+      <audio controls preload="none" src="${escape(soundPrefix + '/' + entry.file)}"></audio>
+      <details><summary>Messwerte</summary><p>${entry.durationSeconds.toFixed(3)} s · Spitze ${entry.levels.peakDbfs ?? '−∞'} dBFS · RMS ${entry.levels.rmsDbfs ?? '−∞'} dBFS ·
+      ${entry.checkedPitch} einzeln geprüfte Tonhöhen bei ${entry.onsets} erwarteten Einsätzen</p>
+      ${
+        entry.issues.length
+          ? `<ul>${entry.issues
+              .map(
+                ({ kind, ...value }) =>
+                  `<li>${escape(kind)} · ${inline(JSON.stringify(value))}</li>`,
+              )
+              .join('')}</ul>`
+          : ''
+      }
+      <p><a href="${escape(soundPrefix + '/' + entry.analysis)}">Vollständige Messwerte (JSON)</a></p></details></section>`;
+      })
+      .join('');
+  }
 
   function doubtList(entries) {
     return entries.length
@@ -180,15 +253,15 @@ export async function buildPack({ catalogue, messages, doubts, root, level, unit
   function cardHtml(card) {
     return `<article><h4>Einführungskarte</h4>${title(card, translations)}${meta(card)}
     ${columns(translations.columns(card.bodyKey))}
-    ${card.examples.map((example) => exampleHtml(example, translations)).join('')}</article>`;
+    ${card.examples.map((example, i) => exampleHtml(example, translations, audio(card.id, `beispiel${i + 1}`, [exampleCue(example)]))).join('')}</article>`;
   }
   function articleHtml(article) {
     return `<article><h3>Wissensartikel</h3>${title(article, translations)}${meta(article)}
     ${article.sections
       .map(
-        (section) => `<section>${columns(translations.columns(section.headingKey))}
+        (section, sectionIndex) => `<section>${columns(translations.columns(section.headingKey))}
     ${columns(translations.columns(section.bodyKey))}
-    ${section.examples.map((example) => exampleHtml(example, translations)).join('')}</section>`,
+    ${section.examples.map((example, i) => exampleHtml(example, translations, audio(article.id, `abschnitt${sectionIndex + 1}-beispiel${i + 1}`, [exampleCue(example)]))).join('')}</section>`,
       )
       .join('')}</article>`;
   }
@@ -216,7 +289,7 @@ export async function buildPack({ catalogue, messages, doubts, root, level, unit
         .map(
           ({ index, spec, count }) =>
             `<section><h4>${escape(spec.type)} · Spezifikation ${index + 1} · ${count} im Übungssatz</h4>
-        ${PACK_SEEDS.map((seed) => exampleTask(id, index, spec, seed)).join('')}</section>`,
+        ${PACK_SEEDS.map((seed) => exampleTask(id, index, spec, seed, audio)).join('')}</section>`,
         )
         .join('')}</article>`;
       })
@@ -225,6 +298,7 @@ export async function buildPack({ catalogue, messages, doubts, root, level, unit
   const byKind = (kind) => [...scope.references.values()].filter((row) => row.kind === kind);
   const files = new Map();
   for (const unit of units) {
+    pageName = `${unit.id}.html`;
     const unitLessons = lessons.filter((lesson) => lesson.unitId === unit.id);
     const unitArticles = [...new Set(unitLessons.flatMap(protocol.articlesFor))];
     const skills = [...new Set(unitLessons.flatMap((lesson) => lesson.skillIds))];
@@ -255,11 +329,10 @@ export async function buildPack({ catalogue, messages, doubts, root, level, unit
   counts.examples = counts.specifications * PACK_SEEDS.length;
   const sheetName = `pruefbogen-stufe-${level}.json`;
   const sheet = {
-    schemaVersion: 1,
+    schemaVersion: RELEASE_SCHEMA_VERSION,
     round: null,
     reviewer: '',
     date: null,
-    areas: [],
     reports: [],
     rows,
   };
@@ -276,6 +349,36 @@ export async function buildPack({ catalogue, messages, doubts, root, level, unit
     ]),
   ]);
   const indirect = [...scope.references.values()].filter(({ record }) => !shown.has(record.id));
+  pageName = 'index.html';
+  const indirectHtml = indirect
+    .map(({ kind, record }) =>
+      kind === 'knowledgeCards'
+        ? cardHtml(record)
+        : kind === 'knowledgeArticles'
+          ? articleHtml(record)
+          : `<article>${title(record, translations)}${meta(record)}</article>`,
+    )
+    .join('');
+  const rankedSounds = [...soundJobs.values()].flatMap((job) =>
+    soundIndex?.[job.key] ? [{ job, analysis: soundIndex[job.key] }] : [],
+  );
+  const countsByResult = ['ok', 'befund', 'nicht prüfbar'].map(
+    (state) =>
+      `${state} ${rankedSounds.filter(({ analysis }) => analysis.result === state).length}`,
+  );
+  const summary = rankedSounds.length
+    ? `
+    <h2>Klangbelege</h2><p>${countsByResult.join(' · ')} · <a href="${escape(soundPrefix)}/hoerliste-stufe-${level}.json">Hörliste für M6</a></p>
+    <details><summary>Alle Messbefunde</summary><table><thead><tr><th>Datensatz und Klang</th><th>Art</th><th>Messwert</th></tr></thead><tbody>
+    ${rankedSounds
+      .flatMap(({ job, analysis }) =>
+        analysis.issues.map(
+          ({ kind, ...value }) =>
+            `<tr><td><a href="${escape(job.page)}#${escape(job.key)}">${escape(job.recordId)} · ${escape(job.token)} · ${escape(job.cue.role)}</a></td><td>${escape(kind)}</td><td>${inline(JSON.stringify(value))}</td></tr>`,
+        ),
+      )
+      .join('')}</tbody></table></details>`
+    : '';
   files.set(
     'index.html',
     document(
@@ -283,15 +386,8 @@ export async function buildPack({ catalogue, messages, doubts, root, level, unit
       `
     <p><a href="${sheetName}">Prüfbogen herunterladen</a>. Gelb markiert Unterschiede zwischen en-US und en-GB.</p>
     <ul>${units.map((unit) => `<li><a href="${unit.id}.html">${escape(translations.columns(unit.titleKey)[0])}</a> ${inline(unit.id)}</li>`).join('')}</ul>
-    <h2>Weitere Abhängigkeiten</h2>${indirect
-      .map(({ kind, record }) =>
-        kind === 'knowledgeCards'
-          ? cardHtml(record)
-          : kind === 'knowledgeArticles'
-            ? articleHtml(record)
-            : `<article>${title(record, translations)}${meta(record)}</article>`,
-      )
-      .join('')}
+    ${summary}
+    <h2>Weitere Abhängigkeiten</h2>${indirectHtml}
     <h2>Quellenbefunde ohne Zuordnung in dieser Mappe</h2>${doubtList(
       doubts.entries.filter(
         (entry) =>
@@ -305,5 +401,5 @@ export async function buildPack({ catalogue, messages, doubts, root, level, unit
       font,
     ),
   );
-  return { files, counts };
+  return { files, counts, soundJobs };
 }

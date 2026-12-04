@@ -1,7 +1,7 @@
 import type { AudioEngine, Playback } from '@harmonia/audio';
 import { cadenceTonicPitches } from '@harmonia/exercises';
 import type { CadenceItem } from '@harmonia/exercises';
-import { EXAMPLE_BPM, playExample } from './play-example';
+import { EXAMPLE_BPM, playExample } from './play-example.ts';
 
 const TONIC_SECONDS = 1.2;
 const GAP_SECONDS = 0.3;

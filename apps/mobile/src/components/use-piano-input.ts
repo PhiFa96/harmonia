@@ -1,3 +1,4 @@
+import { playPianoKey } from '@/exercises/play-piano-key';
 // Gemeinsame Ton-Lebensdauer für Finger, Tastatur und Screenreader.
 import type { Playback } from '@harmonia/audio';
 import type { Pitch } from '@harmonia/notation';
@@ -44,7 +45,7 @@ export function usePianoInput({ onPitch, spellPitch, enabled = true }: PianoInpu
           const engine = getAudioEngine();
           void engine.resume();
           // Proben dauern höchstens vier Sekunden. Mehrere Tasten gemeinsam bleiben leiser.
-          voices.current.set(number, engine.playPitch(pitch, { duration: 4, velocity: 0.25 }));
+          voices.current.set(number, playPianoKey(engine, pitch));
           haptics.tap();
           onPitch(pitch);
         }
