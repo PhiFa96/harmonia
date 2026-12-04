@@ -4,6 +4,8 @@ Vergleich von `main@b19e161b17ba7726989a1235e79d5bad2149f8e3` (Katalog 33) mit d
 
 **175 geändert, 996 gleich.** Eigener Inhalt umfasst aufgelöste Titel, Texte oder den Fähigkeitsgraphen. Vorlage umfasst gemeinsam genutzte, aufgelöste Aufgaben- und Feedbacktexte. Abhängigkeit bezeichnet eine geänderte Einführungskarte oder Übungsquelle der Lektion. Die 48 rein über die Screenreader-Vorlage betroffenen Übungssätze erhalten eigene Versionen, da das aktuelle Prüfverfahren die Notationsbeschreibung nicht direkt abbildet. Ihre Lektionsquellen sind entsprechend versioniert.
 
+**Hinweis nach Integration (Claude Code, 04.12.2026):** Die Prüfwerte in dieser Tabelle stammen aus dem Prüfwertschema 1 auf `main@b19e161`. M5-V2 (#185) bindet zusätzlich die anwendbaren Prüfbereiche und verwendet Schema 2. Nach der Zusammenführung ändern sich deshalb alle 1.171 Prüfwerte, auch die 996 hier als gleich geführten. Für erneute Urteile gelten nur die aktuellen Prüfwerte aus einer neu erzeugten Prüfmappe. Die Tabelle grenzt weiterhin ab, welche 175 Datensätze sich inhaltlich geändert haben.
+
 Claude braucht für diese Datensätze neue Urteile, falls alte Urteile auf die Prüfsumme der Basis gebunden waren. Zuordnung, Regressionen und Prüfgrenzen stehen in der [PR-Beschreibung](k1-pr-beschreibung.md).
 
 | Katalogart | Datensatz | Version | Grund | Prüfwert vorher | Prüfwert nachher |

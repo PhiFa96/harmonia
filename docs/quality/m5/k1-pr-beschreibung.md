@@ -2,6 +2,10 @@
 
 Arbeitsbranch `codex/m5-k1-stufe-1-korrekturen` auf `main@b19e161b17ba7726989a1235e79d5bad2149f8e3`. Katalog und Fähigkeitsplan stehen auf Version 34. Alle 1.171 Katalogdatensätze haben den Status `entwurf`. Das Freigabeprotokoll ist leer, der öffentliche Katalog enthält null Lektionen.
 
+## Abgleich mit dem Erstdurchgang (Claude Code, 04.12.2026)
+
+Die Berichte unter `docs/quality/m5/stufe-1/erstdurchgang/` lagen auf dem ungemergten Branch `claude/clever-goodall-u953k2` und werden mit diesem PR nach `main` übernommen. Der Abgleich mit der [Gesamtübersicht](stufe-1/erstdurchgang/README.md) ergibt Folgendes: Die Gruppen A–E und die drei Nebenbefunde der Stufe 2 entsprechen den Zeilen A1–F3 unten. Damit sind alle 22 `nachbessern`-Zeilen und die ohne Fehlerstatus genannten englischen Bewegungsoptionen abgedeckt. Für E empfahl der Bericht eine Kante zu `interval.semitone-distance` beziehungsweise `interval.generic-size`. Die umgesetzten Kanten zu den Intervallqualitäten schließen beide transitiv ein und decken zusätzlich die Antwortnamen ab. B2 nannte im Bericht `rhythm.l1.simple-meter.read.exercises`. Die Vorlagenkorrektur erfasst diesen Satz, wie der Prüfwertdiff zeigt.
+
 ## Zuordnung der Befunde
 
 Der im Auftrag genannte Ordner `docs/quality/m5/stufe-1/erstdurchgang/` fehlt auf der Basis, auf dem beim Abgleich aktuellen `main` und im verfügbaren Workspace. Die 22 Zeilen und F1–F3 sind deshalb aus den ausgeschriebenen Punkten abgeleitet. Die ursprünglichen Befund-IDs und Einzelurteile konnten nicht abgeglichen werden. B5 und D7 dienen als gemeinsame Regressionen der betreffenden Zeilen.
