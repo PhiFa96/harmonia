@@ -1,0 +1,470 @@
+[
+ {
+  "kind": "skills",
+  "id": "interval.direction",
+  "contentVersion": 2,
+  "fingerprint": "12f45a611bd41347b1ea08a91c1a77c2dc981bbecd0725dc9fffc3fb2e4fef14",
+  "result": "bestanden",
+  "remark": "Titel DE/US/GB korrekt, Kante generic-size→direction schlüssig. Registerzweifel erledigt: zweites Mittel liegt vor (alle Richtungsaufgaben per tonal und MIDI-Vergleich bestätigt; MT21C 1.1/5.1).",
+  "findings": []
+ },
+ {
+  "kind": "skills",
+  "id": "interval.generic-size",
+  "contentVersion": 2,
+  "fingerprint": "93a372c904113d683214c9025a5a1419ddeee9b3ad15af1f0c6731b49c5d4f91",
+  "result": "bestanden",
+  "remark": "Titel deckt Aufgaben ab (P1–P8, Stammtöne e¹–f²); Voraussetzung treble-natural passt. Registerzweifel betrifft Nachfolger (aural.simple-intervals/simple-qualities), kein Fehler hier.",
+  "findings": []
+ },
+ {
+  "kind": "skills",
+  "id": "interval.perfect-fourth-fifth-octave",
+  "contentVersion": 2,
+  "fingerprint": "51b1ffd5a8ff8080ee58f03c4c999329eec0a1ac5b39b493f94caa4753c78dcc",
+  "result": "bestanden",
+  "remark": "Titel DE/US/GB korrekt; Voraussetzungen Nummer + Halbtonabstand fachlich nötig (OMT-Tabelle: Qualität aus generischem und chromatischem Intervall).",
+  "findings": []
+ },
+ {
+  "kind": "skills",
+  "id": "interval.semitone-distance",
+  "contentVersion": 3,
+  "fingerprint": "38403ffebc12cb062430e48f4eb3e55064c48d1cc15e18fa6ba2d6f45605426e",
+  "result": "bestanden",
+  "remark": "Titel 'written notes'/'notierten Tönen' und half steps/semitones korrekt; Kante notation.treble-natural vorhanden (Vorbefund umgesetzt).",
+  "findings": []
+ },
+ {
+  "kind": "skills",
+  "id": "interval.steps-leaps",
+  "contentVersion": 2,
+  "fingerprint": "2749b83a1087338d1301ea3f3dcab74076a1754daab71e183d89521c39d0bbdc",
+  "result": "bestanden",
+  "remark": "Titel korrekt. Registerzweifel skip/leap: kein Fehler; MT21C 26.5 und OMT (Cantus firmus: 'small leaps', 'large leaps (fourth or larger)') nennen auch Terzen Sprünge.",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "en-US",
+    "severity": "hinweis",
+    "text": "Konvention Schritt = Sekunde, Sprung ab Terz ist verbreitet; einige US-Lehrwerke nennen die Terz skip. Optionaler Hinweis in EN möglich.",
+    "evidence": "MT21C §26.5 Rules of Melody; OMT cantusFirmus.md (Commit a907aa0)"
+   }
+  ]
+ },
+ {
+  "kind": "skills",
+  "id": "interval.thirds",
+  "contentVersion": 2,
+  "fingerprint": "fcecc9fba931d5b0ea5ac5eac4ca606bfb04f6d768797e757046b7d9690ceb2c",
+  "result": "bestanden",
+  "remark": "Titel DE/US/GB korrekt; Voraussetzungen generic-size und semitone-distance fachlich nötig.",
+  "findings": []
+ },
+ {
+  "kind": "units",
+  "id": "intervals.l1.first-qualities",
+  "contentVersion": 2,
+  "fingerprint": "87f94ba5edddd4ca0c7c1a0215c8ba682b3c234db733b3bd167b98c70535718d",
+  "result": "bestanden",
+  "remark": "Einheitentitel DE/US/GB korrekt und passend zum Inhalt (Halbtonzählung, m3/M3, P4/P5/P8, Tritonus-Abgrenzung).",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeArticles",
+  "id": "intervals.l1.first-qualities.article",
+  "contentVersion": 10,
+  "fingerprint": "b4cc4547808947f1f9fe766df065c7169e0ebe01d92dd8ee4cf23e1b2130d20b",
+  "result": "bestanden",
+  "remark": "Zusammenstellung der neun Karten; alle Zahlen per tonal/eigener Rechnung bestätigt. Beide Registerzweifel (Tritonus-Satz, Terzen nur natürlich) sind im aktuellen Text behoben.",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "de",
+    "severity": "hinweis",
+    "text": "Satz „Zwei Terzen sehen daher nicht zwangsläufig unterschiedlich weit auseinander aus“ (aus card-major) ist wahr, aber schwach; siehe card-major.",
+    "evidence": "MT21C §5.1.1: ungerade Intervalle stets Linie–Linie/Zwischenraum–Zwischenraum"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "intervals.l1.first-qualities.card-black-keys",
+  "contentVersion": 10,
+  "fingerprint": "781970dbbd990044948dcb68c0c8a33a0252c8065ca123860508a2acf692ac21",
+  "result": "bestanden",
+  "remark": "F–G 2, G–H 4 Halbtöne, E–F/H–C ohne schwarze Taste: tonal (2M/2, 3M/4, 2m/1) und eigene Tastenrechnung stimmen; Tastenbereiche 65–67/67–71 passen.",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "intervals.l1.first-qualities.card-larger",
+  "contentVersion": 10,
+  "fingerprint": "224a270d315945e7379b124ca790a83d906c697db326852db9bd8e1df2bd6e36",
+  "result": "bestanden",
+  "remark": "e¹–a¹ 5, e¹–e² 12 Halbtöne bestätigt (tonal 4P/8P); Tasten 64–69/64–76 passen; Richtungsunabhängigkeit korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "intervals.l1.first-qualities.card-major",
+  "contentVersion": 10,
+  "fingerprint": "380edf6bf25af30d8503d37be358dd3a29e51481b72671c31f48977f6d35096e",
+  "result": "bestanden",
+  "remark": "F–A, G–H = große Terz mit 4 HT bestätigt. Registerzweifel: kein Fehler. Satz zur Optik ist wahr, aber zu schwach und 'daher' folgt nicht; Umformulierung empfohlen. Enharmonik-Hinweis hier nicht nötig.",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "de",
+    "severity": "hinweis",
+    "text": "„Zwei Terzen sehen daher nicht zwangsläufig unterschiedlich weit auseinander aus“: Kleine und große Terz sehen im Notenbild immer gleich weit aus. Vorschlag: „Kleine und große Terz sehen im Notenbild gleich weit auseinander aus; erst der Halbtonabstand unterscheidet sie.“",
+    "evidence": "MT21C §5.1.1; tonal: E4–G4 3m und F4–A4 3M, beide Stammtonabstand 2"
+   },
+   {
+    "area": "fachlich",
+    "locale": "en-US",
+    "severity": "hinweis",
+    "text": "Same sentence in EN (\"need not look differently spaced\"); same suggestion for US/GB (staff/stave).",
+    "evidence": "wie de"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "intervals.l1.first-qualities.card-minor",
+  "contentVersion": 10,
+  "fingerprint": "fff8ab73a05f8e5b07b9b2d9d476d5477e19985dc5974f8ea5d37ad1c67d3289",
+  "result": "bestanden",
+  "remark": "e¹–g¹ = kleine Terz, 3 HT, e–f–fis–g bestätigt; Richtungsunabhängigkeit korrekt; Tasten 64–67 passen.",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "intervals.l1.first-qualities.card-octave",
+  "contentVersion": 10,
+  "fingerprint": "483607236f0d445b8f4f786388db57052fe2519df119676071b03ccc5ef93dcc",
+  "result": "bestanden",
+  "remark": "e¹–e² = 8 Positionen, 12 HT, reine Oktave bestätigt; Abgrenzung zur Prime (0 HT) korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "intervals.l1.first-qualities.card-perfect",
+  "contentVersion": 10,
+  "fingerprint": "055e4feb0ca1a05332ec8e66e8cec36e031fc6fae090430738fdff072c527dd0",
+  "result": "bestanden",
+  "remark": "P4 = Nr. 4/5 HT, P5 = Nr. 5/7 HT; e¹–a¹, e¹–h¹ bestätigt (tonal 4P/5P). Aussage 'Nummer allein genügt nicht' korrekt (A4/d5 bei F–H).",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "intervals.l1.first-qualities.card-third-number",
+  "contentVersion": 10,
+  "fingerprint": "c8a1cabf282e76c355425bf552a71f89c9d14fd9bbbc6720309a3bc184eec9a2",
+  "result": "bestanden",
+  "remark": "A–H–C, E–F–G, F–G–A = Terz bestätigt. Registerzweifel: kein Fehler, Einschränkung 'natürliche Terzen dieser Einheit: 3 oder 4' ist umgesetzt (alle 7 Stammton-Terzen m3/M3).",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "intervals.l1.first-qualities.card-transitions",
+  "contentVersion": 10,
+  "fingerprint": "9faf5ae4561fc17763c50251f54c36506856b841ee1e66f6a63dd96ca6867d08",
+  "result": "bestanden",
+  "remark": "Halbton = benachbarte Tasten, Zählung ab 0, e¹–f¹ 1, g¹–g¹ 0 bestätigt (MT21C §2.1; OMT intervals.md, chromatisches Intervall). US/GB half step/semitone, color/colour korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "intervals.l1.first-qualities.card-tritone",
+  "contentVersion": 10,
+  "fingerprint": "eb8f5eadc1b1a33aa8a8b8c73ecf65c8f3eeb662d45b32f6b20dff0c456e41b4",
+  "result": "bestanden",
+  "remark": "F–H = A4/6 HT, H–F = d5/6 HT bestätigt; Registerzweifel behoben (jetzt 'gleich viele Halbtöne'). Engerer/weiterer Tritonusbegriff korrekt.",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "de",
+    "severity": "hinweis",
+    "text": "Optional präziser: „im engeren Sinn die übermäßige Quarte, bei Stammtönen nur F–H“. Kein Fehler, da Qualitätsnamen bewusst später folgen.",
+    "evidence": "eigene Rechnung F–G–A–H = 2+2+2 HT (drei Ganztöne), H–C–D–E–F = 1+2+2+1; tonal 4A/5d; OMT-Tabelle i6 = A4/d5"
+   }
+  ]
+ },
+ {
+  "kind": "lessons",
+  "id": "intervals.l1.first-qualities.distance",
+  "contentVersion": 10,
+  "fingerprint": "26d6933f80dc79cd5e5e317d344c6888054fcf0d1156997b3ae87e8ba8efe980",
+  "result": "bestanden",
+  "remark": "Lektionstitel DE/US/GB korrekt (half steps/semitones).",
+  "findings": []
+ },
+ {
+  "kind": "exerciseSets",
+  "id": "intervals.l1.first-qualities.distance.exercises",
+  "contentVersion": 10,
+  "fingerprint": "f6e123227c4de560195e0d707a1e09dd8b2207cb14cdaa3273084a2a0c959b86",
+  "result": "bestanden",
+  "remark": "32 Aufgaben (16 Seeds + Wiederholungen): Lösung, Optionen, Hinweis 3, Erklärung in allen Sprachen = tonal/eigene Rechnung; Wiederholungen wechseln stets die Antwort; Hinweise 1–2 generisch.",
+  "findings": []
+ },
+ {
+  "kind": "lessons",
+  "id": "intervals.l1.first-qualities.perfect",
+  "contentVersion": 10,
+  "fingerprint": "2e26f5518df7fb62eb496511b0f4e4dfa11d36a71e6ccab53230d409c45a92b7",
+  "result": "bestanden",
+  "remark": "Lektionstitel DE/US/GB korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "exerciseSets",
+  "id": "intervals.l1.first-qualities.perfect.exercises",
+  "contentVersion": 10,
+  "fingerprint": "40ccf5a2036a753816f9d41c6a91c5bf6c39233e6e13166dc8d7f7622fb58c81",
+  "result": "bestanden",
+  "remark": "48 Aufgaben geprüft, 0 Abweichungen; nein-Fälle nur A4/d5 (6 HT). Hinweis: Spezifikation 1 (nur P4/P5/P8) ist allein über die Nummer lösbar; Hinweis 1 nennt die Oktave nicht.",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "de",
+    "severity": "hinweis",
+    "text": "Spez. 1 bietet nur P4/P5/P8 an; die geforderte Halbtonprüfung ist für die Lösung entbehrlich. Optional einen Ablenker mit gleicher Nummer (A4 oder d5) ergänzen.",
+    "evidence": "catalogue.json params intervals [\"P4\",\"P5\",\"P8\"], question quality"
+   },
+   {
+    "area": "fachlich",
+    "locale": "de",
+    "severity": "hinweis",
+    "text": "Hinweis 1 („Eine vierte oder fünfte Stammtonposition allein reicht nicht“) erwähnt die Oktave nicht, obwohl Oktaven abgefragt werden. Unschädlich.",
+    "evidence": "T157 in Prüfmappe"
+   }
+  ]
+ },
+ {
+  "kind": "lessons",
+  "id": "intervals.l1.first-qualities.thirds",
+  "contentVersion": 10,
+  "fingerprint": "15f3e542ec0a78996d916749a178fae2ee4900525b3817320e3df2484c3e32c1",
+  "result": "bestanden",
+  "remark": "Lektionstitel DE/US/GB korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "exerciseSets",
+  "id": "intervals.l1.first-qualities.thirds.exercises",
+  "contentVersion": 10,
+  "fingerprint": "95a423efd44e2b575c105637a8b18e50a430379554d9175e7c3f2b1ed712cdec",
+  "result": "bestanden",
+  "remark": "32 Aufgaben geprüft, 0 Abweichungen. Hinweis 2 nennt schon reine Quarte/Quinte/Oktave, die erst in der Folgelektion eingeführt werden (didaktisch, kein Fehler).",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "de",
+    "severity": "hinweis",
+    "text": "Hinweis 2 der Qualitätsfragen erwähnt reine Intervalle vor ihrer Einführung; für Terzaufgaben genügt der erste Satz.",
+    "evidence": "T92, gemeinsam mit perfect.exercises genutzt"
+   }
+  ]
+ },
+ {
+  "kind": "units",
+  "id": "intervals.l1.size",
+  "contentVersion": 2,
+  "fingerprint": "78661bde7a48d2dccbd834ce846ac9b6ccb8ca063bb0998c958f34dbb89e7f9a",
+  "result": "bestanden",
+  "remark": "Einheitentitel 'Abstand und Richtung'/'Distance and direction' passt (Nummer, Richtung, Bewegung).",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeArticles",
+  "id": "intervals.l1.size.article",
+  "contentVersion": 9,
+  "fingerprint": "e5b5cf3fbc10e94276a78c085841ab80db2116d2f137e191637d2c59e58a813a",
+  "result": "bestanden",
+  "remark": "Zusammenstellung der neun Karten, alle Beispiele per tonal bestätigt. Registerzweifel skip/leap: kein Fehler (Konvention 'in dieser Einheit' ausdrücklich, MT21C/OMT stützen sie).",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "intervals.l1.size.card-count",
+  "contentVersion": 9,
+  "fingerprint": "f0471700f2641483321cf847cb27a1ca14b89bd084e10a5baee2d0f1e7f0202e",
+  "result": "bestanden",
+  "remark": "e¹–g¹ = e–f–g = Terz bestätigt (tonal 3m, Nr. 3); Zählregel inkl. beider Enden = OMT intervals.md (generic interval).",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "intervals.l1.size.card-down",
+  "contentVersion": 9,
+  "fingerprint": "5775089573a254e64de9cec5d3e315bf7e6dbf16427e0489e024f1749e09fa93",
+  "result": "bestanden",
+  "remark": "h¹–g¹ abwärts, Nummer 3 bestätigt (tonal -3M). Hinweis: 'Reihenfolge umkehren' kann mit späterer Intervall-Umkehrung (Terz→Sexte) verwechselt werden.",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "de",
+    "severity": "hinweis",
+    "text": "„Eine Terz bleibt eine Terz, wenn du die Reihenfolge umkehrst“ meint das Vertauschen der Töne, nicht die Umkehrung (Terz→Sexte). Vorschlag: „…wenn du die beiden Töne vertauschst“ (EN „swap the two notes“).",
+    "evidence": "OMT intervals.md, Inversion: Terz + Sexte = 9"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "intervals.l1.size.card-large",
+  "contentVersion": 9,
+  "fingerprint": "b6c0d9df163356e35188fe317251554c3da7aad394aaea8fca922ea4d9e1dd40",
+  "result": "bestanden",
+  "remark": "Quarte–Oktave = 4–8 Positionen; e¹–a¹ 4, e¹–d² 7, e¹–e² 8 bestätigt; 'nach H folgt C' korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "intervals.l1.size.card-leap",
+  "contentVersion": 9,
+  "fingerprint": "e3b819b6b2a20b4b968d5396dea58b356b7e92b73131a9e0150a0052daf2423b",
+  "result": "bestanden",
+  "remark": "g¹–h¹ (Terz), e¹–h¹ (Quinte), f¹–d² (Sexte) bestätigt. Registerzweifel skip/leap: kein Fehler, Konvention ausdrücklich auf die Einheit begrenzt.",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "en-US",
+    "severity": "hinweis",
+    "text": "Optional in EN ergänzen, dass manche Lehrbücher die Terz skip nennen.",
+    "evidence": "MT21C §26.5; OMT cantusFirmus.md"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "intervals.l1.size.card-repeat",
+  "contentVersion": 9,
+  "fingerprint": "e620a9882bf8d6787dcc094be2712ce4ae0b5439d755e2e0a91a99ad29e8f8e2",
+  "result": "bestanden",
+  "remark": "f¹–f¹ = Prime, zwei Einsätze; Quelle F4/2 F4/2 ohne Haltebogen, Einsätze 0/1,333 s. Registerzweifel (Hörprobe) bleibt offen: Klang nicht Teil dieses Durchgangs.",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "intervals.l1.size.card-same",
+  "contentVersion": 9,
+  "fingerprint": "197fe5819c3d639357abc562ac8bf7db469c83349003ea10c9a3c673046fa0ed",
+  "result": "bestanden",
+  "remark": "a¹–a¹ gleiche Tonhöhe, Nummer 1 bestätigt (tonal 1P).",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "intervals.l1.size.card-small",
+  "contentVersion": 9,
+  "fingerprint": "c51bbab415fac22421c35716c6246db56fdaf4644d83b51752c03252e17b7929",
+  "result": "bestanden",
+  "remark": "Prime/Sekunde/Terz mit g¹–g¹, e¹–f¹ bestätigt (tonal 1P, 2m).",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "intervals.l1.size.card-step",
+  "contentVersion": 9,
+  "fingerprint": "c0d4b9d336f78b283ad5fe2d044e5715c9c69b6a2217f334493ab69749fe63c2",
+  "result": "bestanden",
+  "remark": "E–F Halbton, F–G Ganzton, beide Sekunde bestätigt (tonal 2m/1, 2M/2). US half/whole step, GB semitone/tone korrekt.",
+  "findings": [
+   {
+    "area": "sprache-en-gb",
+    "locale": "en-GB",
+    "severity": "hinweis",
+    "text": "„a step with a tone distance“ klingt holprig; besser „a step of a tone“. Kein Fehler.",
+    "evidence": "Prüfmappe T134 GB"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "intervals.l1.size.card-up",
+  "contentVersion": 9,
+  "fingerprint": "667a0e8a274cc81722dd985f7fa4e81763f4927a848df91bddd2ff45a22a859f",
+  "result": "bestanden",
+  "remark": "g¹–h¹ aufwärts, g–a–h drei Positionen bestätigt (tonal 3M); 'Halsrichtung ist unerheblich' korrekt. staff/stave korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "lessons",
+  "id": "intervals.l1.size.direction",
+  "contentVersion": 9,
+  "fingerprint": "423aa2cbd6ff5d585759a6b31ed392df1089a009778714c05626aa6942910fbd",
+  "result": "bestanden",
+  "remark": "Lektionstitel DE/US/GB korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "exerciseSets",
+  "id": "intervals.l1.size.direction.exercises",
+  "contentVersion": 9,
+  "fingerprint": "08eb5c3c75c62ff65601be24fccd135c7d83bc2a54953ee10d038959596894c7",
+  "result": "bestanden",
+  "remark": "32 Aufgaben (Nummer inkl. abwärts; Richtung) geprüft, 0 Abweichungen; Abwärts-Stammtonfolgen in Hinweis 3 korrekt; Wiederholungen wechseln die Antwort.",
+  "findings": []
+ },
+ {
+  "kind": "lessons",
+  "id": "intervals.l1.size.motion",
+  "contentVersion": 9,
+  "fingerprint": "25cdcc8d607e78b1c762fc7f84ccce7820b75a8c72ac9a18b374824f75bc9897",
+  "result": "bestanden",
+  "remark": "Lektionstitel korrekt, US Recognize / GB Recognise.",
+  "findings": []
+ },
+ {
+  "kind": "exerciseSets",
+  "id": "intervals.l1.size.motion.exercises",
+  "contentVersion": 9,
+  "fingerprint": "7600a5fdc5e43e1a5c8ae49a66e27da11cb084e98e4919bfe255728e500b5556",
+  "result": "bestanden",
+  "remark": "32 Aufgaben geprüft, 0 Abweichungen. Hinweise: Spez. 1 ist identisch mit Spez. 2 der Richtungslektion; EN-Optionen 'leap/step/repeated note' klein, Richtungsoptionen groß.",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "de",
+    "severity": "hinweis",
+    "text": "Spezifikation 1 (Richtung) erzeugt mit denselben Seeds exakt dieselben 16 Aufgaben wie Spezifikation 2 von size.direction.exercises. Wiederholung ist zulässig, aber wenig abwechslungsreich.",
+    "evidence": "intv/table.tsv: gleiche Tonpaare und Lösungen"
+   },
+   {
+    "area": "sprache-en-us",
+    "locale": "en-US",
+    "severity": "hinweis",
+    "text": "Antwortoptionen „leap“, „step“, „repeated note“ beginnen klein, die Richtungsoptionen („Ascending“) groß. Für Schaltflächen die _one_cap-Form des Glossars erwägen.",
+    "evidence": "messages/en-us.ts intervalMotion* = $t(glossary:melodicLeap_one); glossary.ts erzeugt _one_cap"
+   },
+   {
+    "area": "sprache-en-gb",
+    "locale": "en-GB",
+    "severity": "hinweis",
+    "text": "wie en-US",
+    "evidence": "wie en-US"
+   }
+  ]
+ },
+ {
+  "kind": "lessons",
+  "id": "intervals.l1.size.numbers",
+  "contentVersion": 9,
+  "fingerprint": "4c0df80cfe41fbb32c537f5a462f60a0b26868d7dda563c28c59f947b56597cb",
+  "result": "bestanden",
+  "remark": "Lektionstitel DE/US/GB korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "exerciseSets",
+  "id": "intervals.l1.size.numbers.exercises",
+  "contentVersion": 9,
+  "fingerprint": "0e5acb2d00b295fdf5305fda882952552fa07452d594f124ae4edce3987a9e1c",
+  "result": "bestanden",
+  "remark": "32 Aufgaben (P1–P4, P5–P8 aufwärts) geprüft, 0 Abweichungen; Stammtonfolgen, Nummern und Namen in allen Sprachen korrekt; Hinweise 1–2 verraten keine Lösung.",
+  "findings": []
+ }
+]
