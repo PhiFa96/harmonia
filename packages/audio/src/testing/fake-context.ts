@@ -70,10 +70,12 @@ export class FakeGain extends FakeNode implements GainLike {
 /** Puffer mit vorgegebenen Samples (Mono). */
 export class FakeBuffer implements AudioBufferLike {
   readonly numberOfChannels = 1;
-  constructor(
-    private readonly data: Float32Array,
-    readonly sampleRate = 48000,
-  ) {}
+  readonly sampleRate: number;
+  private readonly data: Float32Array;
+  constructor(data: Float32Array, sampleRate = 48000) {
+    this.data = data;
+    this.sampleRate = sampleRate;
+  }
   get length() {
     return this.data.length;
   }

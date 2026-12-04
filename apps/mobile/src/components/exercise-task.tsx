@@ -12,12 +12,10 @@ import {
   exercisePrompt,
   evaluateExercise,
   hintText,
-  isKeySignatureItem,
   isAuralExercise,
   isPitchInput,
   isVoiceItem,
   itemVariantKey,
-  isKnowledgeItem,
   isIntervalReadingItem,
   intervalReadingKeyboardRange,
 } from '@harmonia/exercises';
@@ -54,6 +52,7 @@ import { PulseExample } from './pulse-example';
 import { DurationQuestion } from './duration-question';
 import { KeyboardExample } from './keyboard-example';
 import { MatchAnswerInput, OrderAnswerInput } from './knowledge-answer-input';
+import { feedbackCanPlay, questionMedium } from '@/exercises/exercise-media';
 import { useExercisePlayback } from './use-exercise-playback';
 import { openTaskTutor } from '@/tutor/state';
 import { taskTutorScore } from '@/tutor/context';
@@ -111,6 +110,7 @@ export function ExerciseTask({
   const media = useMemo(() => feedbackMedia(item), [item]);
   const audio = useExercisePlayback(media.audio ?? item);
   const result = session.result;
+  const questionView = questionMedium(item, !!result || session.hintLevel === 3);
   const feedback = result ? exerciseFeedback(item, result, locale) : undefined;
   const prompt = exercisePrompt(item, locale);
   const openAnswerTutor = (mode: 'explain' | 'solution') => {
@@ -224,23 +224,7 @@ export function ExerciseTask({
         <Card>
           <PulseExample item={item} />
         </Card>
-      ) : isKnowledgeItem(item) ||
-        (item.type === 'KEY_FIND' && item.presentation === 'name') ||
-        (item.type === 'NOTE_NAME' && item.presentation === 'octave-name') ? null : [
-          'NOTE_PLACE',
-          'INTERVAL_BUILD',
-          'SCALE_BUILD',
-          'KEYSIG_BUILD',
-          'CHORD_BUILD',
-          'VOICE_LEADING',
-          'CHOIR_PART',
-        ].includes(item.type) ? null : item.type !== 'LISTENING_CHOICE' &&
-        (item.type === 'RHYTHM_TAP' ||
-          !isAuralExercise(item) ||
-          item.type === 'SING_INTERVAL' ||
-          item.type === 'SIGHT_SING' ||
-          result ||
-          session.hintLevel === 3) ? (
+      ) : questionView === 'none' ? null : questionView === 'score' && 'score' in item ? (
         <Card
           padding={SPACE.s}
           onLayout={(event) => {
@@ -637,11 +621,7 @@ export function ExerciseTask({
             kind={result.correct ? 'correct' : 'wrong'}
             title={feedback.title}
             message={feedback.message}
-            {...(item.type !== 'CHOIR_PART' &&
-            item.type !== 'VOICE_LEADING' &&
-            !isKnowledgeItem(item) &&
-            (!isKeySignatureItem(item) || !!media.audio) &&
-            (item.type !== 'CONTEXT_CHOICE' || !!media.audio)
+            {...(feedbackCanPlay(item, media)
               ? {
                   onReplay: () => {
                     void audio.play();

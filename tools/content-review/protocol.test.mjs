@@ -6,7 +6,6 @@ import { test } from 'node:test';
 import { createContentI18n } from '../../packages/i18n/src/index.ts';
 import { generateExercise } from '../../packages/exercises/src/index.ts';
 import { COLLECTIONS, parseCatalogue, publicCatalogue } from '../../packages/content/src/index.ts';
-import { REVIEW_AREAS } from '../../packages/content/src/release-log-schema.ts';
 import { updateCatalogueStatuses } from './catalogue-status.mjs';
 import { createFingerprints, reviewText } from './fingerprint.ts';
 import { fixtureCatalogue, fixtureMessages } from './fixture.ts';
@@ -14,7 +13,7 @@ import { createProtocol, prepareRelease, recordReview, withStatus } from './prot
 import { writeTransaction } from './repository.mjs';
 import { validateContentExample } from '../validate-content-example.mjs';
 
-const empty = { schemaVersion: 1, entries: [] };
+const empty = { schemaVersion: 2, entries: [] };
 const report = 'docs/quality/m5/fixture.md';
 const scope = ['m5-test.lesson'];
 const validate = (input) =>
@@ -41,7 +40,6 @@ function proof(row, round, overrides) {
     round,
     reviewer: round === 'erst' ? 'Runde A' : 'Runde B',
     date: '2026-12-03',
-    areas: [...REVIEW_AREAS],
     reports: [report],
     result: 'bestanden',
     ...overrides,
@@ -124,11 +122,10 @@ test('Erstdurchgang aktualisiert Status erst nach Verifikation jeder Zeile und d
   const root = fixtureRoot(t);
   const rows = await subjects(root);
   const input = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     round: 'erst',
     reviewer: 'Runde A',
     date: '2026-12-03',
-    areas: [...REVIEW_AREAS],
     reports: [report],
     rows: rows.map((row) => ({
       ...row,

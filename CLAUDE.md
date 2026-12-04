@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+**M5-V2/Klangbelege (04.12.2026)** – `codex/m5-v2-klangbelege` auf `main@b19e161` (#184). Stufen 1–2 haben reproduzierbare Chromium-Aufnahmen des App-Samplers samt Messbefunden und Hörliste. Schema 2 bindet die anwendbaren Bereiche an den Prüfwert. 1.171 Entwürfe, leeres Freigabeprotokoll. Claude übernimmt PR, CI und Review. [Übergabe](docs/quality/m5/pr-beschreibung-v2.md).
+
 **M5/Freigabeprotokoll (03.12.2026)** – `codex/m5-v1-freigabeprotokoll` auf `main@dfd721b`. Prüfwerte binden Katalog, DE/en-US/en-GB und das Verhalten bei 64 Seeds. Zwei unabhängige Nachweise und die vollständige Abhängigkeitshülle sind Voraussetzung für die Veröffentlichung. Prüfmappen Stufen 1–2, 1171 Datensätze im Entwurf und leeres Protokoll. Claude übernimmt Fachdurchgänge, PR und CI. [Übergabe](docs/quality/m5/pr-beschreibung.md) · [ADR-Entwurf 0087](docs/decisions/0087-freigabe-nur-mit-gebundenem-pruefnachweis.md).
 
 **M2/T4b (02.12.2026)** – `codex/t4b-league-rush-auth` auf `main@8d46a5b` (#180). Alle sechs Liga-/Rush-Browserfälle verwenden echte Wegwerfsitzungen aus Supabase CLI 3.5.0. Fixture-Daten werden pro Fall entfernt, und die sechs Fälle sind für den bestehenden Supabase-Pflichtjob vorgesehen. Claude übernimmt PR und CI. Reale Konto-/Mehrgeräteabnahmen bleiben in M6/M8. [Übergabe und Nachweise](docs/quality/m2-befunde/triage.md#t4b--ligarush-mit-anmeldung-02122026).

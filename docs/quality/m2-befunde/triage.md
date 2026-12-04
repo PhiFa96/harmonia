@@ -2297,3 +2297,7 @@ Die M6/M8-Abnahme mit realen Konten und Geräten bleibt offen. Einladungsdomain 
 ## M5 – Freigabeprotokoll und Prüfmappen (03.12.2026)
 
 Die Werkzeuge binden beide Prüfdurchgänge an denselben aktuellen Prüfwert und erzwingen die vollständige Abhängigkeitshülle. Stufen 1–2 sind als lokale HTML-Mappen reproduzierbar. Das Register übernimmt offene Quellenbefunde zur fachlichen Entscheidung. Der Katalog behält 1171 Entwürfe. Die fachlichen Entscheidungen, echte Berichte und alle Freigaben bleiben bei Claude. [Übergabe](../m5/pr-beschreibung.md) · [Ablauf](../../plan/m5-freigabeverfahren.md)
+
+## M5-V2 – Klangbelege und anwendbare Prüfbereiche (04.12.2026)
+
+Die Stufenmappen enthalten offline gerenderte Aufnahmen mit der App-Wiedergabe und dem Klavier-Sampler. Messbefunde und Hörliste dokumentieren offene Beobachtungen für Claude und M6. Prüfbogen und Protokoll verwenden Schema 2 mit je Datensatz ermittelten Prüfbereichen. Der Katalog führt 1.171 Entwürfe. [Übergabe](../m5/pr-beschreibung-v2.md) · [Ablauf](../../plan/m5-freigabeverfahren.md)

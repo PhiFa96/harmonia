@@ -14,7 +14,6 @@ import type { MessageTree } from '../../packages/i18n/src/messages/types.ts';
 import {
   choiceLabel,
   contextSourceText,
-  createRng,
   evaluateExercise,
   exerciseFeedback,
   exerciseHints,
@@ -23,7 +22,6 @@ import {
   feedbackMedia,
   generateExercise,
   hintText,
-  lessonReviewItem,
   listeningTimeline,
 } from '../../packages/exercises/src/index.ts';
 import type { ExerciseItem, ExerciseSpec } from '../../packages/exercises/src/index.ts';
@@ -31,8 +29,11 @@ import type { ScoreTimeline } from '../../packages/notation/src/index.ts';
 import { scoreTimeline, validateScore } from '../../packages/notation/src/index.ts';
 import { canonical, fingerprint } from '../tutor-benchmark/hash.ts';
 
+import { authoredSpecs, SAMPLE_SEEDS, seedItems } from './exercise-specs.ts';
+import { applicableAreas } from './applicable-areas.ts';
+export { authoredSpecs, SAMPLE_SEEDS } from './exercise-specs.ts';
+
 export type ContentMessages = Readonly<Record<AppLocale, MessageTree>>;
-export const SAMPLE_SEEDS = Array.from({ length: 64 }, (_, index) => index + 1);
 export const DEFAULT_BPM = 90;
 
 /** Übungsobjekte enthalten optionale Properties mit dem JS-Wert undefined. */
@@ -89,22 +90,6 @@ export function reviewText(messages: ContentMessages, createInstance = createCon
   };
 }
 
-export function authoredSpecs(catalogue: ContentCatalogue, record: ContentRecord) {
-  const sets =
-    'exerciseSetIds' in record
-      ? record.exerciseSetIds.map((id) => {
-          const set = catalogue.exerciseSets.find((entry) => entry.id === id);
-          if (!set) throw new Error(`${record.id}: Übungssatz ${id} fehlt`);
-          return set;
-        })
-      : 'exercises' in record
-        ? [record]
-        : [];
-  return sets.flatMap((set) =>
-    set.exercises.map(({ spec, count }, index) => ({ setId: set.id, index, spec, count })),
-  );
-}
-
 type Sound = { role: string; bpm: number } & (ScoreTimeline | { incomplete: true });
 
 export function exerciseSound(item: ExerciseItem): Sound[] {
@@ -155,27 +140,19 @@ export function exerciseEvidence(item: ExerciseItem) {
   };
 }
 export function sampleExercise(spec: ExerciseSpec, seed: number, generate = generateExercise) {
-  const initial = exerciseEvidence(generate(spec, createRng(seed)));
-  let retry;
-  try {
-    retry = exerciseEvidence(
-      lessonReviewItem({ id: 'm5.fingerprint', contentVersion: 1, exercises: [spec] }, seed, 0),
-    );
-  } catch (error) {
-    if (
-      !(error instanceof RangeError) ||
-      error.message !== 'Die Parameter müssen mindestens zwei Aufgabenvarianten erlauben'
-    )
-      throw error;
-    retry = { unavailable: error.message };
-  }
-  return { seed, initial, retry };
+  const { initial, retry } = seedItems(spec, seed, generate);
+  return {
+    seed,
+    initial: exerciseEvidence(initial),
+    retry: 'unavailable' in retry ? retry : exerciseEvidence(retry),
+  };
 }
 
 export function createFingerprints(
   catalogue: ContentCatalogue,
   translations: ReturnType<typeof reviewText>,
   generate = generateExercise,
+  areasFor = applicableAreas,
 ) {
   const signatures = new Map<string, Promise<string>>();
   const records = new WeakMap<ContentRecord, Promise<string>>();
@@ -207,7 +184,16 @@ export function createFingerprints(
         const exercises = [];
         for (const entry of authoredSpecs(catalogue, record))
           exercises.push({ ...entry, behavior: await behavior(entry.spec) });
-        return fingerprint(jsonValue({ version: 1, kind, data, texts, exercises }));
+        return fingerprint(
+          jsonValue({
+            version: 2,
+            kind,
+            data,
+            texts,
+            exercises,
+            areas: areasFor(kind, record, catalogue),
+          }),
+        );
       })();
       records.set(record, pending);
     }

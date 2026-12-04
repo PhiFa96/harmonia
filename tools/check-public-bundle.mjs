@@ -3,7 +3,7 @@ import { AI_REVIEW_MESSAGES } from '../packages/i18n/src/ai-act-review.ts';
 import { LICENSE_MESSAGES } from '../packages/i18n/src/school-license.ts';
 import { QUIZ_MESSAGES } from '../packages/i18n/src/school-quiz.ts';
 // Prüft den tatsächlichen Produktions-Export, einschließlich escapeter JavaScript-Strings.
-import { readdirSync, readFileSync } from 'node:fs';
+import { closeSync, openSync, readdirSync, readFileSync, readSync } from 'node:fs';
 import { resolve } from 'node:path';
 import ts from 'typescript';
 import { catalogue } from '../packages/content/src/authoring.ts';
@@ -18,6 +18,8 @@ import { SCHOOL_DRAFT_MESSAGES } from '../packages/i18n/src/school-draft.ts';
 import { ASSIGNMENT_MESSAGES } from '../packages/i18n/src/school-assignments.ts';
 import { CERTIFICATE_DRAFT_MESSAGES } from '../packages/i18n/src/certificate-draft.ts';
 import levelFiveDraft from '../packages/i18n/src/messages/level-five-exercise.json' with { type: 'json' };
+
+import { SOUND_MARKER } from './content-review/sound-marker.mjs';
 
 const directory = resolve(process.argv[2] ?? 'apps/mobile/dist');
 const published = publicCatalogue(catalogue);
@@ -115,11 +117,28 @@ for (const [locale, messages] of Object.entries(levelFiveDraft))
       forbidden.set(value, `P4.19 ${locale}.${key}`);
 const privatePackMarker = 'harmonia-m5-private-review-pack';
 forbidden.set(privatePackMarker, 'M5-Prüfmappe');
+forbidden.set(SOUND_MARKER, 'M5-Klangbeleg');
+function soundMarkerInHeader(file) {
+  const descriptor = openSync(file, 'r');
+  try {
+    const header = Buffer.alloc(512);
+    const bytes = readSync(descriptor, header, 0, header.length, 0);
+    return header.subarray(0, bytes).includes(SOUND_MARKER);
+  } finally {
+    closeSync(descriptor);
+  }
+}
 function visit(path) {
   for (const entry of readdirSync(path, { withFileTypes: true })) {
     const full = resolve(path, entry.name);
     if (entry.isDirectory()) visit(full);
     else if (entry.isFile()) {
+      if (
+        /^m5-klang-.+\.(?:wav|flac|json)$/iu.test(entry.name) ||
+        /^(?:klang-index|hoerliste-stufe-[12])\.json$/u.test(entry.name) ||
+        (/\.(?:wav|flac)$/iu.test(entry.name) && soundMarkerInHeader(full))
+      )
+        throw new Error(`Interner M5-Klangbeleg im öffentlichen Export: ${full}`);
       if (
         /^pruefbogen-stufe-[12]\.json$/u.test(entry.name) ||
         (/\.html?$/iu.test(entry.name) && readFileSync(full, 'utf8').includes(privatePackMarker))
