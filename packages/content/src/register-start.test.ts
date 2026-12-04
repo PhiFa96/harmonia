@@ -32,7 +32,7 @@ describe('Dritte Notationseinheit: Register und Hilfslinien', () => {
       const lesson = required(resolveLesson(catalogue, `notation.l1.register.${name}`));
       expect(lesson).toMatchObject({
         contentVersion: name === 'ledger' ? 5 : 6,
-        status: 'entwurf',
+        status: 'in_pruefung',
       });
       expect(lesson.introduction).toHaveLength(cards);
       expect(lesson.exercises).toHaveLength(count);

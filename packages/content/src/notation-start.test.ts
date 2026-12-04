@@ -30,7 +30,7 @@ describe('Erste Notationseinheit in Stufe 1', () => {
     '%s: Umfang, Tonraum und neue Fehler für 150 Seeds',
     (name, count, min, max, cards) => {
       const content = required(resolveLesson(catalogue, `notation.l1.staff.${name}`));
-      expect(content).toMatchObject({ contentVersion: 3, status: 'entwurf' });
+      expect(content).toMatchObject({ contentVersion: 3, status: 'in_pruefung' });
       expect(content.introduction).toHaveLength(cards);
       expect(content.exercises).toHaveLength(count);
       fc.assert(
@@ -92,7 +92,7 @@ describe('Erste Notationseinheit in Stufe 1', () => {
     const article = required(
       catalogue.knowledgeArticles.find((value) => value.id === 'notation.l1.staff.article'),
     );
-    expect(article.status).toBe('entwurf');
+    expect(article.status).toBe('in_pruefung');
     expect(article.sections).toHaveLength(4);
     const published = publicCatalogue(catalogue);
     expect(published.lessons).toHaveLength(0);

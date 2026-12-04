@@ -80,6 +80,16 @@ test('zehn Stichproben aus beiden echten Prüfmappen stimmen mit direkter Genera
         samples.push({ id: match[1], markup: html.slice(match.index, matches[index + 1]?.index) });
     }
     assert.equal(samples.length, counts.examples);
+    if (level === 1) {
+      // Ansichten, die die App erst bei der Eingabe oder nach der Wertung zeigt.
+      const html = (name) => files.get(`${name}.html`);
+      assert.match(html('notation.l1.keyboard'), /class="keyboard"[^>]*>.*data-marked="1"/su);
+      assert.match(html('notation.l1.keyboard'), /Eingabeklaviatur/u);
+      assert.match(html('intervals.l1.first-qualities'), /Klaviatur zur Halbtonfrage/u);
+      assert.match(html('notation.l1.keyboard'), /Lösungsbild nach Wertung/u);
+      assert.match(html('aural.l1.pulse-rhythm'), /Ausschnitt 1 \(nach Wertung\)/u);
+      assert.match(html('aural.l1.pitch-intervals'), /Notenbild nach Wertung/u);
+    }
     for (let selection = 0; selection < 5; selection++) {
       const row = rng.pick(samples);
       samples.splice(samples.indexOf(row), 1);

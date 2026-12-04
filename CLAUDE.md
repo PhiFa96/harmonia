@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+**M5-Erstdurchgang Stufe 1 (04.12.2026)** – `claude/loving-pascal-07hp44` auf `main@6b1abc8`. Der Erstdurchgang ist mit Prüfwertschema 2 in `release-log.json` importiert: alle Bereiche einschließlich Notation (64 Seeds) und Klang, 258/258 bestanden. Stufe 1 steht damit auf `in_pruefung`, nicht freigegeben. Der Zweitdurchgang braucht eine andere Kennung als `claude-code`. Die Prüfmappe zeigt jetzt Klaviaturen und Ansichten nach der Wertung. Werkzeugbefund W: Der Prüftext freier Eingaben enthält „Unbekannte Antwort“. [Bericht](docs/quality/m5/stufe-1/erstdurchgang-v2/README.md).
+
 **M5-V2/Klangbelege (04.12.2026)** – `codex/m5-v2-klangbelege` auf `main@b19e161` (#184). Stufen 1–2 haben reproduzierbare Chromium-Aufnahmen des App-Samplers samt Messbefunden und Hörliste. Schema 2 bindet die anwendbaren Bereiche an den Prüfwert. 1.171 Entwürfe, leeres Freigabeprotokoll. Claude übernimmt PR, CI und Review. [Übergabe](docs/quality/m5/pr-beschreibung-v2.md).
 
 **M5/Freigabeprotokoll (03.12.2026)** – `codex/m5-v1-freigabeprotokoll` auf `main@dfd721b`. Prüfwerte binden Katalog, DE/en-US/en-GB und das Verhalten bei 64 Seeds. Zwei unabhängige Nachweise und die vollständige Abhängigkeitshülle sind Voraussetzung für die Veröffentlichung. Prüfmappen Stufen 1–2, 1171 Datensätze im Entwurf und leeres Protokoll. Claude übernimmt Fachdurchgänge, PR und CI. [Übergabe](docs/quality/m5/pr-beschreibung.md) · [ADR-Entwurf 0087](docs/decisions/0087-freigabe-nur-mit-gebundenem-pruefnachweis.md).

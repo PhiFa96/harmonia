@@ -107,7 +107,7 @@ describe('Vollständige interne Stufe 1', () => {
       );
       for (const lesson of lessons) {
         expect(lesson).toMatchObject({
-          status: 'entwurf',
+          status: 'in_pruefung',
           contentVersion: revised.get(lesson.id) ?? 11,
         });
       }

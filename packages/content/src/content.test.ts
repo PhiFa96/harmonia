@@ -39,10 +39,10 @@ describe('Tonhöheneingaben im Inhaltsschema', () => {
   });
 });
 describe('Erste versionierte Lektion', () => {
-  it('hat zehn Aufgaben mit stabiler ID und allen drei Typen; Inhalte bleiben Entwurf', () => {
+  it('hat zehn Aufgaben mit stabiler ID und allen drei Typen; Inhalte bleiben in Prüfung und unveröffentlicht', () => {
     expect(firstLesson.id).toBe('fundament.reading-and-listening.1');
     expect(firstLesson.contentVersion).toBe(34);
-    expect(firstLesson.status).toBe('entwurf');
+    expect(firstLesson.status).toBe('in_pruefung');
     expect(firstLesson.exercises.map((value) => value.type)).toEqual([
       'NOTE_NAME',
       'INTERVAL_IDENTIFY_VISUAL',

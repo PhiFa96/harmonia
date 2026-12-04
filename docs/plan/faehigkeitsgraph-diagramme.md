@@ -299,9 +299,9 @@ flowchart TD
 
 | Stufe / Einheit | Fähigkeit (DE) | Skill-ID | Ziel (EN-US / EN-GB) | Direkte Voraussetzungen | Status |
 |---|---|---|---|---|---|
-| 1 · Noten lesen und hören | Notennamen im Violinschlüssel | `notation.note-name` | Note names in the treble clef | — | entwurf |
-| 1 · Noten lesen und hören | Abstände lesen | `interval.identify.visual` | Read distances | `notation.note-name` | entwurf |
-| 1 · Noten lesen und hören | Abstände hören | `interval.identify.aural` | Hear distances | `interval.identify.visual` | entwurf |
+| 1 · Noten lesen und hören | Notennamen im Violinschlüssel | `notation.note-name` | Note names in the treble clef | — | in_pruefung |
+| 1 · Noten lesen und hören | Abstände lesen | `interval.identify.visual` | Read distances | `notation.note-name` | in_pruefung |
+| 1 · Noten lesen und hören | Abstände hören | `interval.identify.aural` | Hear distances | `interval.identify.visual` | in_pruefung |
 
 ## Notation und Tonhöhen · `area.notation`
 
@@ -366,15 +366,15 @@ flowchart TD
 
 | Stufe / Einheit | Fähigkeit (DE) | Skill-ID | Ziel (EN-US / EN-GB) | Direkte Voraussetzungen | Status |
 |---|---|---|---|---|---|
-| 1 · Das Notensystem lesen | Notenköpfe auf Linien und in Zwischenräumen lokalisieren | `notation.staff` | Locate noteheads on lines and in spaces | — | entwurf |
-| 1 · Das Notensystem lesen | Im Violinschlüssel g¹ auf der zweiten Linie als Orientierung nutzen | `notation.treble-clef` | Use G4 on the second line as the anchor note in the treble clef | `notation.staff` | entwurf |
-| 1 · Das Notensystem lesen | Stammtöne von e¹ bis f² im Violinschlüssel lesen | `notation.treble-natural` | Read natural notes from E4 to F5 in the treble clef | `notation.treble-clef` | entwurf |
-| 1 · Klaviatur und Versetzungszeichen | Stammtöne auf der Klaviatur finden | `notation.keyboard-layout` | Find natural notes on the keyboard | — | entwurf |
-| 1 · Klaviatur und Versetzungszeichen | Halbton und Ganzton auf der Klaviatur unterscheiden | `notation.semitone` | Distinguish a half step from a whole step on the keyboard / Distinguish a semitone from a tone on the keyboard | `notation.keyboard-layout` | entwurf |
-| 1 · Klaviatur und Versetzungszeichen | Einfaches Kreuz, b und Auflösungszeichen lesen | `notation.accidentals` | Read a single sharp, flat and natural | `notation.treble-natural`, `notation.semitone` | entwurf |
-| 1 · Oktaven und Hilfslinien | Benachbarte Oktavlagen unterscheiden | `notation.octave-register` | Distinguish adjacent octave registers | `notation.treble-natural` | entwurf |
-| 1 · Oktaven und Hilfslinien | Töne mit bis zu zwei Hilfslinien lesen | `notation.ledger-lines` | Read notes with up to two ledger lines | `notation.staff`, `notation.octave-register` | entwurf |
-| 1 · Oktaven und Hilfslinien | Geschriebenen Ton und Klaviertaste samt Oktavlage zuordnen | `notation.pitch-match` | Match a written pitch to a piano key in the correct register | `notation.keyboard-layout`, `notation.octave-register`, `notation.ledger-lines` | entwurf |
+| 1 · Das Notensystem lesen | Notenköpfe auf Linien und in Zwischenräumen lokalisieren | `notation.staff` | Locate noteheads on lines and in spaces | — | in_pruefung |
+| 1 · Das Notensystem lesen | Im Violinschlüssel g¹ auf der zweiten Linie als Orientierung nutzen | `notation.treble-clef` | Use G4 on the second line as the anchor note in the treble clef | `notation.staff` | in_pruefung |
+| 1 · Das Notensystem lesen | Stammtöne von e¹ bis f² im Violinschlüssel lesen | `notation.treble-natural` | Read natural notes from E4 to F5 in the treble clef | `notation.treble-clef` | in_pruefung |
+| 1 · Klaviatur und Versetzungszeichen | Stammtöne auf der Klaviatur finden | `notation.keyboard-layout` | Find natural notes on the keyboard | — | in_pruefung |
+| 1 · Klaviatur und Versetzungszeichen | Halbton und Ganzton auf der Klaviatur unterscheiden | `notation.semitone` | Distinguish a half step from a whole step on the keyboard / Distinguish a semitone from a tone on the keyboard | `notation.keyboard-layout` | in_pruefung |
+| 1 · Klaviatur und Versetzungszeichen | Einfaches Kreuz, b und Auflösungszeichen lesen | `notation.accidentals` | Read a single sharp, flat and natural | `notation.treble-natural`, `notation.semitone` | in_pruefung |
+| 1 · Oktaven und Hilfslinien | Benachbarte Oktavlagen unterscheiden | `notation.octave-register` | Distinguish adjacent octave registers | `notation.treble-natural` | in_pruefung |
+| 1 · Oktaven und Hilfslinien | Töne mit bis zu zwei Hilfslinien lesen | `notation.ledger-lines` | Read notes with up to two ledger lines | `notation.staff`, `notation.octave-register` | in_pruefung |
+| 1 · Oktaven und Hilfslinien | Geschriebenen Ton und Klaviertaste samt Oktavlage zuordnen | `notation.pitch-match` | Match a written pitch to a piano key in the correct register | `notation.keyboard-layout`, `notation.octave-register`, `notation.ledger-lines` | in_pruefung |
 | 2 · Weitere Notenschlüssel und Oktavlagen | Stammtöne von c bis c¹ im Bassschlüssel lesen | `notation.bass-natural` | Read natural notes from C3 to C4 in the bass clef | `notation.treble-natural`, `notation.ledger-lines`, `notation.octave-register` | entwurf |
 | 2 · Weitere Notenschlüssel und Oktavlagen | Töne zwischen Violin- und Bassschlüssel zuordnen | `notation.grand-staff` | Match pitches between treble and bass clef | `notation.treble-natural`, `notation.bass-natural`, `notation.pitch-match` | entwurf |
 | 2 · Weitere Notenschlüssel und Oktavlagen | Helmholtz- und wissenschaftliche Oktavbezeichnung zuordnen | `notation.octave-systems` | Match Helmholtz and scientific octave notation | `notation.octave-register` | entwurf |
@@ -454,16 +454,16 @@ flowchart TD
 
 | Stufe / Einheit | Fähigkeit (DE) | Skill-ID | Ziel (EN-US / EN-GB) | Direkte Voraussetzungen | Status |
 |---|---|---|---|---|---|
-| 1 · Puls, Tempo und Zählzeiten | Gleichmäßigen Puls mitklopfen | `rhythm.pulse` | Tap a steady pulse | — | entwurf |
-| 1 · Puls, Tempo und Zählzeiten | Puls in langsamem und schnellem Tempo halten | `rhythm.tempo` | Maintain a pulse at slow and fast tempos | `rhythm.pulse` | entwurf |
-| 1 · Puls, Tempo und Zählzeiten | Betonte und unbetonte Zählzeiten unterscheiden | `rhythm.beat-group` | Distinguish accented and unaccented beats | `rhythm.pulse` | entwurf |
-| 1 · Notenwerte und Pausen | Ganze, halbe, Viertel-, Achtel- und Sechzehntelnoten erkennen und nach Dauer ordnen | `rhythm.note-values` | Recognize and order whole notes, half notes, quarter notes, eighth notes and sixteenth notes by duration / Recognise and order semibreves, minims, crotchets, quavers and semiquavers by duration | `rhythm.pulse` | entwurf |
-| 1 · Notenwerte und Pausen | Ganze bis Sechzehntelpausen den Notenwerten zuordnen | `rhythm.rests` | Match whole notes through sixteenth notes to their rests / Match semibreves through semiquavers to their rests | `rhythm.note-values` | entwurf |
-| 1 · Notenwerte und Pausen | Einen vollständigen Takt mit Notenwerten und Pausen füllen | `rhythm.measure-fill` | Complete a measure with note values and rests / Complete a bar with note values and rests | `rhythm.note-values`, `rhythm.rests` | entwurf |
-| 1 · Notenwerte und Pausen | Taktstriche und Schlussstrich lesen | `rhythm.barlines` | Read bar lines and the final bar line | `rhythm.measure-fill` | entwurf |
-| 1 · Einfache Takte lesen und zählen | 2/4, 3/4 und 4/4 mit Zählzeiten verbinden | `rhythm.meter-simple` | Relate 2/4, 3/4 and 4/4 to their beats | `rhythm.beat-group`, `rhythm.note-values`, `rhythm.measure-fill` | entwurf |
-| 1 · Einfache Takte lesen und zählen | Vollständigen Takt einzählen und einen Auftakt erkennen | `rhythm.count-in` | Count in a full measure and recognize a pickup / Count in a full bar and recognise an upbeat | `rhythm.meter-simple`, `rhythm.barlines` | entwurf |
-| 1 · Einfache Takte lesen und zählen | Kurze Rhythmen mit Viertelnoten, Achtelnoten und Pausen lesen | `rhythm.read-basic` | Read short rhythms with quarter notes, eighth notes and rests / Read short rhythms with crotchets, quavers and rests | `rhythm.meter-simple`, `rhythm.rests` | entwurf |
+| 1 · Puls, Tempo und Zählzeiten | Gleichmäßigen Puls mitklopfen | `rhythm.pulse` | Tap a steady pulse | — | in_pruefung |
+| 1 · Puls, Tempo und Zählzeiten | Puls in langsamem und schnellem Tempo halten | `rhythm.tempo` | Maintain a pulse at slow and fast tempos | `rhythm.pulse` | in_pruefung |
+| 1 · Puls, Tempo und Zählzeiten | Betonte und unbetonte Zählzeiten unterscheiden | `rhythm.beat-group` | Distinguish accented and unaccented beats | `rhythm.pulse` | in_pruefung |
+| 1 · Notenwerte und Pausen | Ganze, halbe, Viertel-, Achtel- und Sechzehntelnoten erkennen und nach Dauer ordnen | `rhythm.note-values` | Recognize and order whole notes, half notes, quarter notes, eighth notes and sixteenth notes by duration / Recognise and order semibreves, minims, crotchets, quavers and semiquavers by duration | `rhythm.pulse` | in_pruefung |
+| 1 · Notenwerte und Pausen | Ganze bis Sechzehntelpausen den Notenwerten zuordnen | `rhythm.rests` | Match whole notes through sixteenth notes to their rests / Match semibreves through semiquavers to their rests | `rhythm.note-values` | in_pruefung |
+| 1 · Notenwerte und Pausen | Einen vollständigen Takt mit Notenwerten und Pausen füllen | `rhythm.measure-fill` | Complete a measure with note values and rests / Complete a bar with note values and rests | `rhythm.note-values`, `rhythm.rests` | in_pruefung |
+| 1 · Notenwerte und Pausen | Taktstriche und Schlussstrich lesen | `rhythm.barlines` | Read bar lines and the final bar line | `rhythm.measure-fill` | in_pruefung |
+| 1 · Einfache Takte lesen und zählen | 2/4, 3/4 und 4/4 mit Zählzeiten verbinden | `rhythm.meter-simple` | Relate 2/4, 3/4 and 4/4 to their beats | `rhythm.beat-group`, `rhythm.note-values`, `rhythm.measure-fill` | in_pruefung |
+| 1 · Einfache Takte lesen und zählen | Vollständigen Takt einzählen und einen Auftakt erkennen | `rhythm.count-in` | Count in a full measure and recognize a pickup / Count in a full bar and recognise an upbeat | `rhythm.meter-simple`, `rhythm.barlines` | in_pruefung |
+| 1 · Einfache Takte lesen und zählen | Kurze Rhythmen mit Viertelnoten, Achtelnoten und Pausen lesen | `rhythm.read-basic` | Read short rhythms with quarter notes, eighth notes and rests / Read short rhythms with crotchets, quavers and rests | `rhythm.meter-simple`, `rhythm.rests` | in_pruefung |
 | 2 · Punktierung und Haltebogen | Einfach punktierte Notenwerte zusammensetzen | `rhythm.dotted-values` | Construct singly dotted note values | `rhythm.note-values` | entwurf |
 | 2 · Punktierung und Haltebogen | Notenwerte mit Haltebogen addieren | `rhythm.ties` | Add note values joined by a tie | `rhythm.note-values` | entwurf |
 | 2 · Punktierung und Haltebogen | Punktierte und gebundene Dauern über Taktstriche vergleichen | `rhythm.dotted-and-tied` | Compare dotted and tied durations across bar lines | `rhythm.dotted-values`, `rhythm.ties`, `rhythm.barlines` | entwurf |
@@ -528,12 +528,12 @@ flowchart TD
 
 | Stufe / Einheit | Fähigkeit (DE) | Skill-ID | Ziel (EN-US / EN-GB) | Direkte Voraussetzungen | Status |
 |---|---|---|---|---|---|
-| 1 · Abstand und Richtung | Intervallnummern von Prime bis Oktave abzählen | `interval.generic-size` | Count interval numbers from unison to octave | `notation.treble-natural` | entwurf |
-| 1 · Abstand und Richtung | Geschriebene Intervalle aufwärts und abwärts unterscheiden | `interval.direction` | Distinguish written ascending and descending intervals | `interval.generic-size` | entwurf |
-| 1 · Abstand und Richtung | Wiederholung, Tonschritt und Sprung unterscheiden | `interval.steps-leaps` | Distinguish repeated notes, steps and leaps | `interval.direction` | entwurf |
-| 1 · Erste Intervallqualitäten | Anzahl der Halbtöne zwischen zwei notierten Tönen bestimmen | `interval.semitone-distance` | Count the half steps between two written notes / Count the semitones between two written notes | `notation.semitone`, `notation.treble-natural` | entwurf |
-| 1 · Erste Intervallqualitäten | Kleine und große Terzen im Notenbild unterscheiden | `interval.thirds` | Distinguish written minor and major thirds | `interval.generic-size`, `interval.semitone-distance` | entwurf |
-| 1 · Erste Intervallqualitäten | Reine Quarte, Quinte und Oktave im Notenbild bestimmen | `interval.perfect-fourth-fifth-octave` | Identify written perfect fourths, fifths and octaves | `interval.generic-size`, `interval.semitone-distance` | entwurf |
+| 1 · Abstand und Richtung | Intervallnummern von Prime bis Oktave abzählen | `interval.generic-size` | Count interval numbers from unison to octave | `notation.treble-natural` | in_pruefung |
+| 1 · Abstand und Richtung | Geschriebene Intervalle aufwärts und abwärts unterscheiden | `interval.direction` | Distinguish written ascending and descending intervals | `interval.generic-size` | in_pruefung |
+| 1 · Abstand und Richtung | Wiederholung, Tonschritt und Sprung unterscheiden | `interval.steps-leaps` | Distinguish repeated notes, steps and leaps | `interval.direction` | in_pruefung |
+| 1 · Erste Intervallqualitäten | Anzahl der Halbtöne zwischen zwei notierten Tönen bestimmen | `interval.semitone-distance` | Count the half steps between two written notes / Count the semitones between two written notes | `notation.semitone`, `notation.treble-natural` | in_pruefung |
+| 1 · Erste Intervallqualitäten | Kleine und große Terzen im Notenbild unterscheiden | `interval.thirds` | Distinguish written minor and major thirds | `interval.generic-size`, `interval.semitone-distance` | in_pruefung |
+| 1 · Erste Intervallqualitäten | Reine Quarte, Quinte und Oktave im Notenbild bestimmen | `interval.perfect-fourth-fifth-octave` | Identify written perfect fourths, fifths and octaves | `interval.generic-size`, `interval.semitone-distance` | in_pruefung |
 | 2 · Intervalle bestimmen und bilden | Intervallnummer und Qualität (rein, klein, groß; Tritonus) bis zur Oktave bestimmen | `interval.simple-qualities` | Identify interval number and quality (perfect, minor, major; tritone) up to the octave | `interval.generic-size`, `interval.semitone-distance`, `notation.accidentals`, `interval.thirds`, `interval.perfect-fourth-fifth-octave` | entwurf |
 | 2 · Intervalle bestimmen und bilden | Intervalle bis zur Oktave von einem Ton aufwärts bilden | `interval.build` | Build ascending intervals up to the octave from a given pitch | `interval.simple-qualities`, `notation.write-pitch` | entwurf |
 | 2 · Intervalle bestimmen und bilden | Gleich klingende Intervalle nach Schreibweise unterscheiden | `interval.enharmonic-distinction` | Distinguish equal-sounding intervals by spelling | `interval.simple-qualities`, `notation.enharmonic-spelling` | entwurf |
@@ -784,12 +784,12 @@ flowchart TD
 
 | Stufe / Einheit | Fähigkeit (DE) | Skill-ID | Ziel (EN-US / EN-GB) | Direkte Voraussetzungen | Status |
 |---|---|---|---|---|---|
-| 1 · Puls und Rhythmus hören | Gruppen aus zwei, drei oder vier Schlägen im Hörbeispiel erkennen | `aural.pulse` | Identify groups of two, three or four beats by ear | — | entwurf |
-| 1 · Puls und Rhythmus hören | Gleiche und verschiedene kurze Rhythmen hören | `aural.same-different-rhythm` | Hear whether two short rhythms are the same or different | `aural.pulse` | entwurf |
-| 1 · Puls und Rhythmus hören | Gehörten Rhythmus aus Vierteln, Achteln und Pausen einem Notenbild zuordnen | `aural.rhythm-choice-basic` | Match a heard rhythm of quarter notes, eighth notes and rests to notation / Match a heard rhythm of crotchets, quavers and rests to notation | `aural.same-different-rhythm`, `rhythm.read-basic` | entwurf |
-| 1 · Tonhöhen und erste Intervalle hören | Höher, tiefer oder gleich: Tonrichtung nach Gehör unterscheiden | `aural.pitch-direction` | Distinguish higher, lower and repeated pitches by ear | — | entwurf |
-| 1 · Tonhöhen und erste Intervalle hören | Gleiche und verschiedene kurze Tonfolgen hören | `aural.same-different-melody` | Hear whether two short melodies are the same or different | `aural.pitch-direction` | entwurf |
-| 1 · Tonhöhen und erste Intervalle hören | Kleine und große Terz sowie reine Quarte und Quinte aufwärts hören | `aural.third-fourth-fifth` | Recognize ascending minor and major thirds, perfect fourths and fifths / Recognise ascending minor and major thirds, perfect fourths and fifths | `aural.pitch-direction`, `interval.thirds`, `interval.perfect-fourth-fifth-octave` | entwurf |
+| 1 · Puls und Rhythmus hören | Gruppen aus zwei, drei oder vier Schlägen im Hörbeispiel erkennen | `aural.pulse` | Identify groups of two, three or four beats by ear | — | in_pruefung |
+| 1 · Puls und Rhythmus hören | Gleiche und verschiedene kurze Rhythmen hören | `aural.same-different-rhythm` | Hear whether two short rhythms are the same or different | `aural.pulse` | in_pruefung |
+| 1 · Puls und Rhythmus hören | Gehörten Rhythmus aus Vierteln, Achteln und Pausen einem Notenbild zuordnen | `aural.rhythm-choice-basic` | Match a heard rhythm of quarter notes, eighth notes and rests to notation / Match a heard rhythm of crotchets, quavers and rests to notation | `aural.same-different-rhythm`, `rhythm.read-basic` | in_pruefung |
+| 1 · Tonhöhen und erste Intervalle hören | Höher, tiefer oder gleich: Tonrichtung nach Gehör unterscheiden | `aural.pitch-direction` | Distinguish higher, lower and repeated pitches by ear | — | in_pruefung |
+| 1 · Tonhöhen und erste Intervalle hören | Gleiche und verschiedene kurze Tonfolgen hören | `aural.same-different-melody` | Hear whether two short melodies are the same or different | `aural.pitch-direction` | in_pruefung |
+| 1 · Tonhöhen und erste Intervalle hören | Kleine und große Terz sowie reine Quarte und Quinte aufwärts hören | `aural.third-fourth-fifth` | Recognize ascending minor and major thirds, perfect fourths and fifths / Recognise ascending minor and major thirds, perfect fourths and fifths | `aural.pitch-direction`, `interval.thirds`, `interval.perfect-fourth-fifth-octave` | in_pruefung |
 | 2 · Rhythmus genauer hören | Gehörte punktierte Rhythmen einem Notenbild zuordnen | `aural.rhythm-choice-dotted` | Match heard dotted rhythms to notation | `aural.rhythm-choice-basic`, `rhythm.dotted-values` | entwurf |
 | 2 · Rhythmus genauer hören | Zwei- und dreiteilige Zählzeiten hören | `aural.simple-compound-pulse` | Hear duple and triple beat subdivisions | `aural.pulse`, `rhythm.compound-meter` | entwurf |
 | 2 · Rhythmus genauer hören | Fehlenden Rhythmusbaustein nach Gehör auswählen | `aural.rhythm-completion` | Choose a missing rhythm pattern by ear | `aural.rhythm-choice-dotted`, `rhythm.read-basic` | entwurf |
@@ -868,12 +868,12 @@ flowchart TD
 
 | Stufe / Einheit | Fähigkeit (DE) | Skill-ID | Ziel (EN-US / EN-GB) | Direkte Voraussetzungen | Status |
 |---|---|---|---|---|---|
-| 1 · Klänge, Quellen und Kontext | Klangerzeuger (Stimme, Instrument, Elektronik) von der Aufnahme als Wiedergabemedium unterscheiden | `history.sound-source` | Tell sound producers (voice, instruments, electronics) from recordings as a playback medium | — | entwurf |
-| 1 · Klänge, Quellen und Kontext | Notentext, Aufnahme, Bericht und Programmzettel als unterschiedliche Quellen erkennen | `history.source-types` | Recognize scores, recordings, reports and programs as different kinds of source / Recognise scores, recordings, reports and programmes as different kinds of source | `history.sound-source` | entwurf |
-| 1 · Klänge, Quellen und Kontext | Ort, Zeit und Anlass zu einem Musikbeispiel zuordnen | `history.context` | Relate place, time and occasion to a musical example | `history.source-types` | entwurf |
-| 1 · Erster historischer Überblick | Epochen der europäischen Kunstmusik vom Mittelalter bis heute grob ordnen | `history.european-timeline` | Place periods of European art music from the Middle Ages to the present in broad order | `history.context` | entwurf |
-| 1 · Erster historischer Überblick | Gattung, Besetzung und Funktion der Musik unterscheiden | `history.genre-function` | Distinguish genre, performing forces and the function of music | `history.context` | entwurf |
-| 1 · Erster historischer Überblick | Hörbeobachtung von historischer Schlussfolgerung unterscheiden | `history.listening-observation` | Distinguish a listening observation from a historical inference | `history.source-types`, `history.context` | entwurf |
+| 1 · Klänge, Quellen und Kontext | Klangerzeuger (Stimme, Instrument, Elektronik) von der Aufnahme als Wiedergabemedium unterscheiden | `history.sound-source` | Tell sound producers (voice, instruments, electronics) from recordings as a playback medium | — | in_pruefung |
+| 1 · Klänge, Quellen und Kontext | Notentext, Aufnahme, Bericht und Programmzettel als unterschiedliche Quellen erkennen | `history.source-types` | Recognize scores, recordings, reports and programs as different kinds of source / Recognise scores, recordings, reports and programmes as different kinds of source | `history.sound-source` | in_pruefung |
+| 1 · Klänge, Quellen und Kontext | Ort, Zeit und Anlass zu einem Musikbeispiel zuordnen | `history.context` | Relate place, time and occasion to a musical example | `history.source-types` | in_pruefung |
+| 1 · Erster historischer Überblick | Epochen der europäischen Kunstmusik vom Mittelalter bis heute grob ordnen | `history.european-timeline` | Place periods of European art music from the Middle Ages to the present in broad order | `history.context` | in_pruefung |
+| 1 · Erster historischer Überblick | Gattung, Besetzung und Funktion der Musik unterscheiden | `history.genre-function` | Distinguish genre, performing forces and the function of music | `history.context` | in_pruefung |
+| 1 · Erster historischer Überblick | Hörbeobachtung von historischer Schlussfolgerung unterscheiden | `history.listening-observation` | Distinguish a listening observation from a historical inference | `history.source-types`, `history.context` | in_pruefung |
 | 2 · Europäische Kunstmusik im Kontext | Beispiele aus Mittelalter und Renaissance anhand von Kontext und Merkmalen einordnen | `history.medieval-renaissance` | Place medieval and Renaissance examples using context and musical features | `history.european-timeline`, `history.genre-function` | entwurf |
 | 2 · Europäische Kunstmusik im Kontext | Beispiele aus Barock und Klassik anhand von Kontext und Merkmalen einordnen | `history.baroque-classical` | Place Baroque and Classical examples using context and musical features | `history.medieval-renaissance` | entwurf |
 | 2 · Europäische Kunstmusik im Kontext | Beispiele aus Romantik und neuerer Musik anhand von Kontext und Merkmalen einordnen | `history.romantic-modern` | Place Romantic and more recent examples using context and musical features | `history.baroque-classical` | entwurf |
