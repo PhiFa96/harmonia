@@ -1,0 +1,54 @@
+import { z } from 'zod';
+import { COLLECTIONS } from './catalogue-schema.ts';
+import { contentIdSchema } from './schema.ts';
+
+export const REVIEW_AREAS = [
+  'fachlich',
+  'sprache-de',
+  'sprache-en-us',
+  'sprache-en-gb',
+  'notation',
+  'klang',
+] as const;
+
+const round = z.enum(['erst', 'zweit']);
+const reviewer = z.string().trim().min(1);
+const result = z.enum(['bestanden', 'nachbessern']);
+const areas = z
+  .array(z.enum(REVIEW_AREAS))
+  .refine((values) => new Set(values).size === values.length);
+const reports = z.array(z.string().startsWith('docs/quality/m5/'));
+const subject = {
+  kind: z.enum(COLLECTIONS),
+  id: contentIdSchema,
+  contentVersion: z.number().int().positive(),
+  fingerprint: z.string().regex(/^[0-9a-f]{64}$/u),
+};
+export const releaseEntrySchema = z.strictObject({
+  ...subject,
+  round,
+  reviewer,
+  date: z.iso.date(),
+  areas: areas.refine((values) => values.length > 0),
+  reports: reports.refine((values) => values.length > 0),
+  result,
+  remark: z.string().optional(),
+});
+export const releaseLogSchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  entries: z.array(releaseEntrySchema),
+});
+
+export const reviewSheetSchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  round: round.nullable(),
+  reviewer: z.string(),
+  date: z.iso.date().nullable(),
+  areas,
+  reports,
+  rows: z
+    .array(z.strictObject({ ...subject, result: result.nullable(), remark: z.string() }))
+    .min(1),
+});
+
+export type ReleaseEntry = z.infer<typeof releaseEntrySchema>;

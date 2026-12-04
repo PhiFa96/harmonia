@@ -1,0 +1,939 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/plan/fachpruefung-stufe-1.md",
+        "abschnitt": "Bewusst offen gelassene Zweifel"
+      },
+      "ids": ["fundament.reading-and-listening.1", "notation.l1.keyboard.accidentals"],
+      "zweifel": "Seltene Schreibweisen bei Aufgaben mit einem zulässigen Versetzungszeichen."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/plan/fachpruefung-stufe-1.md",
+        "abschnitt": "Bewusst offen gelassene Zweifel"
+      },
+      "ids": ["notation.l1.keyboard.card-signs", "notation.l1.keyboard.card-same"],
+      "zweifel": "Bezeichnung Vorzeichen oder Versetzungszeichen."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/plan/fachpruefung-stufe-1.md",
+        "abschnitt": "Bewusst offen gelassene Zweifel"
+      },
+      "ids": ["rhythm.l1.values.notes", "rhythm.l1.values.rests", "rhythm.l1.simple-meter.meter"],
+      "zweifel": "Hinweise greifen Punktierung und zusammengesetzte Taktarten vor."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/plan/fachpruefung-stufe-1.md",
+        "abschnitt": "Bewusst offen gelassene Zweifel"
+      },
+      "ids": [
+        "rhythm.l1.simple-meter.card-three",
+        "rhythm.l1.simple-meter.card-pickup",
+        "rhythm.l1.simple-meter.card-read",
+        "rhythm.l1.values.card-barlines"
+      ],
+      "zweifel": "Offen sind die Darstellung der metrischen Betonung, die Ergänzung zum Auftakt, die Zeichensetzung bei Zählsilben und die Abgrenzung von Doppel- und Schlussstrich."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/plan/fachpruefung-stufe-1.md",
+        "abschnitt": "Bewusst offen gelassene Zweifel"
+      },
+      "ids": [
+        "history.l1.sources.card-recorded-source",
+        "history.l1.sources.card-place",
+        "history.l1.sources.card-medium",
+        "history.l1.overview.card-forces",
+        "history.l1.sources.sound"
+      ],
+      "zweifel": "Offen sind Formulierungen zu Aufnahmequellen, Orts- und Zeitangaben, Klavier-Sampler und Besetzungsbeispiel."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/plan/fachpruefung-stufe-1.md",
+        "abschnitt": "Bewusst offen gelassene Zweifel"
+      },
+      "ids": ["aural.l1.pitch-intervals.melodies"],
+      "zweifel": "Hörbarkeit kleiner Unterschiede im Melodievergleich."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/plan/fachpruefung-stufe-1.md",
+        "abschnitt": "Bewusst offen gelassene Zweifel"
+      },
+      "ids": ["notation.treble-clef"],
+      "zweifel": "Englischer Screenreader-Text beginnt mit kleingeschriebener Schlüsselbezeichnung.",
+      "zuordnung": "unsicher"
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/plan/fachpruefung-stufe-1.md",
+        "abschnitt": "Graphkorrekturen (20.10.2026, Katalogversion 17) / Bewusst nicht geändert (offen)"
+      },
+      "ids": ["aural.third-fourth-fifth"],
+      "zweifel": "Offen bleibt die Wahl zwischen zusätzlicher Graphkante und Erläuterung der Intervallnummern und Halbtöne auf der Karte."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/plan/fachpruefung-stufe-1.md",
+        "abschnitt": "Graphkorrekturen (20.10.2026, Katalogversion 17) / Bewusst nicht geändert (offen)"
+      },
+      "ids": [
+        "notation.staff",
+        "notation.semitone",
+        "notation.accidentals",
+        "rhythm.barlines",
+        "chord.inversions"
+      ],
+      "zweifel": "Gelistete Aufgabenlücken zu Linienpositionen, Tastenabständen, Auflösungszeichen, Wiederholungszeichen und Umkehrungen beim Akkordbau."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/plan/fachpruefung-stufe-1.md",
+        "abschnitt": "Graphkorrekturen (20.10.2026, Katalogversion 17) / Bewusst nicht geändert (offen)"
+      },
+      "ids": ["interval.identify.visual", "interval.identify.aural", "aural.third-fourth-fifth"],
+      "zweifel": "Prototyp und Überschneidung mit der getrennten Hörintervallfähigkeit."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/plan/fachpruefung-stufe-1.md",
+        "abschnitt": "Graphkorrekturen (20.10.2026, Katalogversion 17) / Bewusst nicht geändert (offen)"
+      },
+      "ids": [],
+      "zweifel": "Ein-Mittel-Zweifel, redundante Kanten, zweiter Beleg für zehn Fähigkeiten und Literaturabgleich mit Primärtexten.",
+      "zuordnung": "unsicher"
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/notation.md",
+        "abschnitt": "5. Zweifel (didaktisch/Terminologie, nicht falsch)"
+      },
+      "ids": [
+        "fundament.reading-and-listening.1",
+        "fundament.reading-and-listening.exercises",
+        "notation.l1.keyboard.accidentals",
+        "notation.l1.keyboard.accidentals.exercises"
+      ],
+      "zweifel": "Z-5. Seltene Schreibweisen in Noten-, Tasten- und Intervallaufgaben sowie fehlende Einführung einzelner Namen."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/notation.md",
+        "abschnitt": "5. Zweifel (didaktisch/Terminologie, nicht falsch)"
+      },
+      "ids": ["notation.l1.register.card-names"],
+      "zweifel": "Z-6. Registerbeispiel mit Hilfslinie bei einem Text über einen Bereich innerhalb der Linien."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/notation.md",
+        "abschnitt": "5. Zweifel (didaktisch/Terminologie, nicht falsch)"
+      },
+      "ids": [
+        "notation.l1.staff.card-neighbors",
+        "notation.l1.keyboard.card-white",
+        "notation.l1.keyboard.card-names"
+      ],
+      "zweifel": "Z-7. Formulierungen zur deutschen und internationalen Bezeichnung von H und B."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/notation.md",
+        "abschnitt": "5. Zweifel (didaktisch/Terminologie, nicht falsch)"
+      },
+      "ids": ["notation.l1.staff.article"],
+      "zweifel": "Z-8. Beispielsatz kann den Eindruck erwecken, der Aufgabensatz frage ausschließlich nach E."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/notation.md",
+        "abschnitt": "5. Zweifel (didaktisch/Terminologie, nicht falsch)"
+      },
+      "ids": [
+        "fundament.reading-and-listening.card-1",
+        "notation.l1.keyboard.card-signs",
+        "notation.l1.keyboard.card-names",
+        "notation.l1.keyboard.card-same"
+      ],
+      "zweifel": "Z-9. Zeichenname b beziehungsweise Be und die Abgrenzung zum Tonnamen B sowie zur Tonartvorzeichnung."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/notation.md",
+        "abschnitt": "5. Zweifel (didaktisch/Terminologie, nicht falsch)"
+      },
+      "ids": ["fundament.reading-and-listening.card-1", "fundament.reading-and-listening.card-2"],
+      "zweifel": "Z-10. Halbtöne und Stammtöne werden vor ihrer Erläuterung verwendet."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/notation.md",
+        "abschnitt": "5. Zweifel (didaktisch/Terminologie, nicht falsch)"
+      },
+      "ids": ["notation.l1.keyboard.card-names", "notation.l1.keyboard.article"],
+      "zweifel": "Z-11. Lernertexte kommentieren Daten und Bewertung.",
+      "zuordnung": "unsicher"
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/notation.md",
+        "abschnitt": "5. Zweifel (didaktisch/Terminologie, nicht falsch)"
+      },
+      "ids": ["notation.l1.staff", "notation.l1.keyboard"],
+      "zweifel": "Z-12. Einzelne englische Begriffe wie international B und alteration sowie UK staff.",
+      "zuordnung": "unsicher"
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/rhythm.md",
+        "abschnitt": "Einzelbefunde"
+      },
+      "ids": ["rhythm.l1.values.notes", "rhythm.l1.values.rests", "rhythm.l1.simple-meter.meter"],
+      "zweifel": "Z1. Hinweise erwähnen Punktierung oder zusammengesetzte Taktarten vor der Einführung."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/rhythm.md",
+        "abschnitt": "Einzelbefunde"
+      },
+      "ids": ["rhythm.l1.simple-meter.card-three"],
+      "zweifel": "Z2. Formulierung zur ersten Zählzeit lässt ihre metrische Gewichtung offen."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/rhythm.md",
+        "abschnitt": "Einzelbefunde"
+      },
+      "ids": ["rhythm.l1.simple-meter.card-pickup", "rhythm.l1.simple-meter.count-in"],
+      "zweifel": "Z3. Ergänzung des Auftakts im Schlusstakt und Mehrdeutigkeit des englischen upbeat."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/rhythm.md",
+        "abschnitt": "Einzelbefunde"
+      },
+      "ids": [
+        "rhythm.l1.simple-meter.card-eighth",
+        "rhythm.l1.simple-meter.card-read",
+        "rhythm.l1.values.card-short"
+      ],
+      "zweifel": "Z4. Zählsilben können in Beschriftungen als Konjunktion gelesen werden.",
+      "zuordnung": "unsicher"
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/rhythm.md",
+        "abschnitt": "Einzelbefunde"
+      },
+      "ids": ["rhythm.l1.values.fill", "rhythm.l1.values.fill.exercises"],
+      "zweifel": "Z5. Taktlücken bringen seltene Positionen für lange Werte und getrennte benachbarte Pausen hervor."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/rhythm.md",
+        "abschnitt": "Einzelbefunde"
+      },
+      "ids": [
+        "rhythm.l1.values.card-barlines",
+        "rhythm.l1.values.fill",
+        "rhythm.l1.values.article"
+      ],
+      "zweifel": "Z6. Beschreibung des Schlussstrichs lässt eine Verwechslung mit dem Doppelstrich zu."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/rhythm.md",
+        "abschnitt": "Einzelbefunde"
+      },
+      "ids": [
+        "rhythm.l1.pulse.card-groups",
+        "rhythm.l1.values.card-short",
+        "rhythm.l1.values.card-silence",
+        "rhythm.l1.values.rests",
+        "rhythm.l1.simple-meter.meter"
+      ],
+      "zweifel": "Z7. Terminologie zu Zählgruppen, Sechzehnteln, ganzen Pausen, Balken über Pausen und zur Einordnung des 4/4-Takts.",
+      "zuordnung": "unsicher"
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/intervals.md",
+        "abschnitt": "Zusammenfassung / Zweifel und Hinweise"
+      },
+      "ids": ["intervals.l1.first-qualities.card-tritone", "intervals.l1.first-qualities.article"],
+      "zweifel": "Der Satz zum Klang von H–F und F–H lässt Halbtonzahl und Tonreihenfolge ineinanderlaufen."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/intervals.md",
+        "abschnitt": "Zusammenfassung / Zweifel und Hinweise"
+      },
+      "ids": [
+        "intervals.l1.first-qualities.card-third-number",
+        "intervals.l1.first-qualities.article"
+      ],
+      "zweifel": "Die Eingrenzung der Halbtonzahl von Terzen auf natürliche Töne wird zur Präzisierung vorgelegt."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/intervals.md",
+        "abschnitt": "Zusammenfassung / Zweifel und Hinweise"
+      },
+      "ids": ["intervals.l1.size.card-leap", "intervals.l1.size.article"],
+      "zweifel": "Unterschiedliche Verwendung von skip und leap in englischen Quellen."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/intervals.md",
+        "abschnitt": "Zusammenfassung / Zweifel und Hinweise"
+      },
+      "ids": ["intervals.l1.size.card-repeat"],
+      "zweifel": "Eine Hörprobe zu zwei getrennten Einsätzen steht aus."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/intervals.md",
+        "abschnitt": "Zusammenfassung / Zweifel und Hinweise"
+      },
+      "ids": ["intervals.l1.first-qualities.card-major"],
+      "zweifel": "Satz zum gleich großen Abstand und möglicher Hinweis zur Enharmonik."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/aural.md",
+        "abschnitt": "Zweifel (kein Sachfehler, aber nachbessern empfohlen)"
+      },
+      "ids": ["aural.l1.pitch-intervals.intervals", "aural.l1.pitch-intervals.intervals.exercises"],
+      "zweifel": "Z1. Die Halbtonzahl in Hinweis 2 kann die Hörfrage ohne Anhören lösbar machen."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/aural.md",
+        "abschnitt": "Zweifel (kein Sachfehler, aber nachbessern empfohlen)"
+      },
+      "ids": [
+        "aural.l1.pulse-rhythm.card-group-start",
+        "aural.l1.pulse-rhythm.card-steady",
+        "aural.l1.pulse-rhythm.pulse"
+      ],
+      "zweifel": "Z2. Karten und Aufgabe beschreiben unterschiedliche Hörmerkmale für den Gruppenanfang."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/aural.md",
+        "abschnitt": "Zweifel (kein Sachfehler, aber nachbessern empfohlen)"
+      },
+      "ids": ["aural.l1.pitch-intervals.card-changed-note", "aural.l1.pitch-intervals.melodies"],
+      "zweifel": "Z3. Der Kartentext legt eine mittlere Position für die Änderung nahe, die Aufgaben variieren die Position."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/aural.md",
+        "abschnitt": "Zweifel (kein Sachfehler, aber nachbessern empfohlen)"
+      },
+      "ids": ["aural.l1.pulse-rhythm.card-rest-choice", "aural.l1.pulse-rhythm.choice"],
+      "zweifel": "Z4. Ob Pausen als hörbare Lücke oder als fehlender Einsatz wahrgenommen werden, ist offen."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/aural.md",
+        "abschnitt": "Zweifel (kein Sachfehler, aber nachbessern empfohlen)"
+      },
+      "ids": ["aural.l1.pitch-intervals.card-thirds"],
+      "zweifel": "Z5. Englischer Singular in einem Satz über zwei Terzen."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/aural.md",
+        "abschnitt": "Zweifel (kein Sachfehler, aber nachbessern empfohlen)"
+      },
+      "ids": ["aural.l1.pitch-intervals.melodies", "aural.l1.pitch-intervals.direction"],
+      "zweifel": "Z6. Hörschwierigkeit von kleinen Abständen, Änderungen mit gleichbleibender Kontur und Wiederholungen."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/aural.md",
+        "abschnitt": "Zweifel (kein Sachfehler, aber nachbessern empfohlen)"
+      },
+      "ids": ["aural.l1.pulse-rhythm.pulse", "aural.l1.pitch-intervals.direction"],
+      "zweifel": "Z7. Allgemeiner Hörhinweis zu historischen Quellen passt nicht in alle Aufgabentypen."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/history.md",
+        "abschnitt": "1. Befunde je Karte, Lektion, Übungssatz / Einheit history.l1.sources"
+      },
+      "ids": ["history.l1.sources.card-medium"],
+      "zweifel": "Beschreibung der eigenen Klavier-Lehrmodelle lässt die Wiedergabe über Sampler offen."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/history.md",
+        "abschnitt": "1. Befunde je Karte, Lektion, Übungssatz / Einheit history.l1.sources"
+      },
+      "ids": ["history.l1.sources.card-notation-source", "history.l1.sources.documents"],
+      "zweifel": "Formulierung zu Notentexten kann nachträgliche Niederschriften ausschließen."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/history.md",
+        "abschnitt": "1. Befunde je Karte, Lektion, Übungssatz / Einheit history.l1.sources"
+      },
+      "ids": ["history.l1.sources.card-recorded-source", "history.l1.sources.documents"],
+      "zweifel": "Titel und Aufgabendefinition zu Aufnahmen können Schnitt und Studioarbeit zu wenig berücksichtigen."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/history.md",
+        "abschnitt": "1. Befunde je Karte, Lektion, Übungssatz / Einheit history.l1.sources"
+      },
+      "ids": [
+        "history.l1.sources.card-place",
+        "history.l1.sources.context",
+        "history.l1.sources.context.exercises"
+      ],
+      "zweifel": "Ortsangabe wird enger an die Aufführung geknüpft als die Zeitangabe."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/history.md",
+        "abschnitt": "1. Befunde je Karte, Lektion, Übungssatz / Einheit history.l1.sources"
+      },
+      "ids": ["history.l1.sources.sound", "history.l1.sources.sound.exercises"],
+      "zweifel": "Aufgaben stellen Erzeugung und Wiedergabemedium in eine Begriffsgruppe."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/history.md",
+        "abschnitt": "1. Befunde je Karte, Lektion, Übungssatz / Einheit history.l1.overview"
+      },
+      "ids": [
+        "history.l1.overview.card-forces",
+        "history.l1.overview.genre",
+        "history.l1.overview.genre.exercises"
+      ],
+      "zweifel": "Streichquartett erscheint allein als Besetzung; sein Gebrauch als Gattungsbezeichnung steht zur Prüfung."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "1. Befunde je Fähigkeit mit mindestens zwei Mitteln"
+      },
+      "ids": ["notation.note-name"],
+      "zweifel": "Das Fundament zeigt Hilfslinien vor ihrer Einführung."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "1. Befunde je Fähigkeit mit mindestens zwei Mitteln"
+      },
+      "ids": ["interval.identify.visual"],
+      "zweifel": "Der Prototyp visualisiert Versetzungszeichen vor den entsprechenden Fähigkeiten."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "1. Befunde je Fähigkeit mit mindestens zwei Mitteln"
+      },
+      "ids": ["interval.identify.aural", "aural.third-fourth-fifth"],
+      "zweifel": "Überschneidende Prototyp- und Hörintervallaufgaben."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "1. Befunde je Fähigkeit mit mindestens zwei Mitteln"
+      },
+      "ids": ["notation.staff"],
+      "zweifel": "Keine Übungsfrage unterscheidet ausdrücklich Linie und Zwischenraum."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "1. Befunde je Fähigkeit mit mindestens zwei Mitteln"
+      },
+      "ids": ["notation.semitone"],
+      "zweifel": "Aufgaben fragen Tastenabstände nicht direkt ab."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "1. Befunde je Fähigkeit mit mindestens zwei Mitteln"
+      },
+      "ids": ["notation.accidentals"],
+      "zweifel": "Auflösungszeichen bleibt auf Karte und Begriffsfrage beschränkt."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "1. Befunde je Fähigkeit mit mindestens zwei Mitteln"
+      },
+      "ids": ["rhythm.barlines"],
+      "zweifel": "Wiederholungszeichen bleiben eine Aufgabenlücke."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "1. Befunde je Fähigkeit mit mindestens zwei Mitteln"
+      },
+      "ids": ["interval.steps-leaps"],
+      "zweifel": "Abgrenzung von Schritt und Sprung variiert in den geprüften englischen Quellen."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "1. Befunde je Fähigkeit mit mindestens zwei Mitteln"
+      },
+      "ids": ["aural.third-fourth-fifth"],
+      "zweifel": "Abhängigkeit zwischen Gehörbildung und Begriffen zu Intervallnummer und Halbtonabstand ist offen."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "2. Befunde je Fähigkeit mit nur einem inhaltlichen Mittel"
+      },
+      "ids": ["notation.keyboard-layout"],
+      "zweifel": "Zweites Inhaltsmittel steht aus: Stammtöne auf der Tastatur."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "2. Befunde je Fähigkeit mit nur einem inhaltlichen Mittel"
+      },
+      "ids": ["notation.octave-register"],
+      "zweifel": "Zweites Inhaltsmittel steht aus: Aufgabenbereich und Voraussetzung zur Oktavlage."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "2. Befunde je Fähigkeit mit nur einem inhaltlichen Mittel"
+      },
+      "ids": ["notation.pitch-match"],
+      "zweifel": "Zweites Inhaltsmittel steht aus: Notenbild und redundante Oktavlagekante."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "2. Befunde je Fähigkeit mit nur einem inhaltlichen Mittel"
+      },
+      "ids": ["rhythm.pulse"],
+      "zweifel": "Zweites Inhaltsmittel steht aus: Pulsaufgaben und verwendete Takte."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "2. Befunde je Fähigkeit mit nur einem inhaltlichen Mittel"
+      },
+      "ids": ["rhythm.tempo"],
+      "zweifel": "Zweites Inhaltsmittel steht aus: Tempi und fehlende Nachfolger."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "2. Befunde je Fähigkeit mit nur einem inhaltlichen Mittel"
+      },
+      "ids": ["rhythm.beat-group"],
+      "zweifel": "Zweites Inhaltsmittel steht aus: Zählgruppen und Gewichtung von Zählzeit 3."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "2. Befunde je Fähigkeit mit nur einem inhaltlichen Mittel"
+      },
+      "ids": ["rhythm.read-basic"],
+      "zweifel": "Zweites Inhaltsmittel steht aus: Pausen und Voraussetzungen der Rhythmusleseaufgabe."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "2. Befunde je Fähigkeit mit nur einem inhaltlichen Mittel"
+      },
+      "ids": ["interval.direction"],
+      "zweifel": "Zweites Inhaltsmittel steht aus: Richtungen und Sonderfall gleicher Tonhöhe."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "2. Befunde je Fähigkeit mit nur einem inhaltlichen Mittel"
+      },
+      "ids": ["aural.pitch-direction"],
+      "zweifel": "Zweites Inhaltsmittel steht aus: Höraufgabe als eigenständiger Einstieg."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "2. Befunde je Fähigkeit mit nur einem inhaltlichen Mittel"
+      },
+      "ids": ["aural.same-different-melody"],
+      "zweifel": "Zweites Inhaltsmittel steht aus: Aufgaben mit höchstens einer Tonänderung."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "3. Graphweite Befunde"
+      },
+      "ids": [
+        "notation.note-name",
+        "interval.identify.visual",
+        "interval.identify.aural",
+        "notation.staff",
+        "notation.treble-clef",
+        "notation.treble-natural",
+        "rhythm.measure-fill",
+        "rhythm.barlines"
+      ],
+      "zweifel": "G3. Mehrere Fähigkeiten werden jeweils durch dieselben Lektionen erfasst."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "3. Graphweite Befunde"
+      },
+      "ids": [
+        "notation.ledger-lines",
+        "notation.staff",
+        "notation.pitch-match",
+        "notation.octave-register",
+        "rhythm.measure-fill",
+        "rhythm.note-values",
+        "history.listening-observation",
+        "history.source-types"
+      ],
+      "zweifel": "G6. Direkte Kanten, die bereits über andere Pfade erreicht werden können."
+    },
+    {
+      "stufe": 1,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-1.md",
+        "abschnitt": "3. Graphweite Befunde"
+      },
+      "ids": ["notation.note-name", "interval.identify.visual", "interval.identify.aural"],
+      "zweifel": "G7. Prototypfähigkeiten stehen separat und überschneiden sich mit anderen Lernzielen."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2a. Befunde mit mindestens zwei unabhängigen Mitteln"
+      },
+      "ids": ["interval.simple-compound", "interval.inversion"],
+      "zweifel": "Oktavgrenze der Intervallreduktion und Umkehrung Prime/Oktave werden unterschiedlich gehandhabt."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2a. Befunde mit mindestens zwei unabhängigen Mitteln"
+      },
+      "ids": ["key.signature-minor"],
+      "zweifel": "Abdeckung von fis-Moll und Anteil eigener Übungen bei zwei Fähigkeiten im Satz."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2a. Befunde mit mindestens zwei unabhängigen Mitteln"
+      },
+      "ids": ["key.fifths"],
+      "zweifel": "Titel lässt Beschränkung auf Dur und drei Vorzeichen offen."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2a. Befunde mit mindestens zwei unabhängigen Mitteln"
+      },
+      "ids": ["key.relative"],
+      "zweifel": "Titel umfasst Unterscheidung; die Übungen fragen die Zuordnung der Parallele."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2a. Befunde mit mindestens zwei unabhängigen Mitteln"
+      },
+      "ids": ["rhythm.syncopation-basic"],
+      "zweifel": "Titelumfang, geringe Zahl von Quellen und enges Übungskriterium."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2a. Befunde mit mindestens zwei unabhängigen Mitteln"
+      },
+      "ids": ["rhythm.dotted-and-tied"],
+      "zweifel": "Aufgabenzahl, Titelumfang, fehlender Vergleich und mögliche Voraussetzung zum Taktlesen."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2a. Befunde mit mindestens zwei unabhängigen Mitteln"
+      },
+      "ids": ["rhythm.dotted-values"],
+      "zweifel": "Titel beschreibt Zusammensetzen, die gezeigten Aufgaben fragen die Dauer."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2a. Befunde mit mindestens zwei unabhängigen Mitteln"
+      },
+      "ids": ["rhythm.group-6-8"],
+      "zweifel": "Titel beschreibt Gruppieren, die Übung lässt tippen."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2a. Befunde mit mindestens zwei unabhängigen Mitteln"
+      },
+      "ids": ["notation.write-pitch"],
+      "zweifel": "Titel grenzt den Tonraum der Schreibaufgaben nicht ein."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2a. Befunde mit mindestens zwei unabhängigen Mitteln"
+      },
+      "ids": ["aural.triad-major-minor", "chord.major-minor", "chord.triad-structure"],
+      "zweifel": "Karte setzt Grundtonbezug und Terz voraus; die entsprechende Graphkante bleibt zu prüfen."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2a. Befunde mit mindestens zwei unabhängigen Mitteln"
+      },
+      "ids": ["aural.triad-quality", "chord.diminished-augmented"],
+      "zweifel": "Mögliche fachliche Voraussetzungen für Akkordqualitäten im Gehörtraining."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2a. Befunde mit mindestens zwei unabhängigen Mitteln"
+      },
+      "ids": ["aural.simple-intervals", "interval.generic-size", "interval.simple-qualities"],
+      "zweifel": "Intervallnamen und -qualitäten als mögliche Voraussetzung, Titelumfang und Zugänglichkeit ohne Notenlesen."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2a. Befunde mit mindestens zwei unabhängigen Mitteln"
+      },
+      "ids": ["aural.major-minor-scale"],
+      "zweifel": "Titel spricht von Tonfolgen bzw. Melodien; Aufgaben verwenden aufsteigende Skalen."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2a. Befunde mit mindestens zwei unabhängigen Mitteln"
+      },
+      "ids": ["chord.major-minor", "chord.diminished-augmented"],
+      "zweifel": "Titel nennt Bestimmen, die zugeordneten Aufgaben lassen bauen."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2a. Befunde mit mindestens zwei unabhängigen Mitteln"
+      },
+      "ids": ["chord.inversions"],
+      "zweifel": "Umkehrungen sind im Bestimmen enthalten, eine Bauaufgabe bleibt offen."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2a. Befunde mit mindestens zwei unabhängigen Mitteln"
+      },
+      "ids": [
+        "history.medieval-renaissance",
+        "history.baroque-classical",
+        "history.romantic-modern"
+      ],
+      "zweifel": "Epochenabgrenzung hängt von der verwendeten Datierung ab."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2b. Befunde mit nur einem Mittel (kein zweiter unabhängiger Beleg gelungen)"
+      },
+      "ids": [
+        "aural.rhythm-choice-dotted",
+        "aural.simple-compound-pulse",
+        "aural.rhythm-completion"
+      ],
+      "zweifel": "Hörproben zu punktiertem Rhythmus, Grundschlag und Rhythmusvervollständigung stehen aus."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2b. Befunde mit nur einem Mittel (kein zweiter unabhängiger Beleg gelungen)"
+      },
+      "ids": ["aural.melodic-memory"],
+      "zweifel": "Kante zu einfachen Intervallen ist fachlich zu prüfen; unabhängige Hörprobe fehlt."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2b. Befunde mit nur einem Mittel (kein zweiter unabhängiger Beleg gelungen)"
+      },
+      "ids": ["aural.triad-inversions"],
+      "zweifel": "Hörbarkeit der Dur-/Moll-Umkehrungen ist ungeprüft."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/quality/fachpruefung-stufe-1/graph-stufe-2.md",
+        "abschnitt": "2b. Befunde mit nur einem Mittel (kein zweiter unabhängiger Beleg gelungen)"
+      },
+      "ids": ["history.jazz-roots", "history.popular-contexts", "history.compare-sources"],
+      "zweifel": "Zweites unabhängiges Mittel zur Prüfung der historischen Quellenfragen steht aus."
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/plan/stufe-2-vollstaendig.md",
+        "abschnitt": "Getrennte fachliche Abnahme"
+      },
+      "ids": [
+        "notation.accidental-scope",
+        "notation.octave-register",
+        "notation.enharmonic-spelling",
+        "interval.enharmonic-distinction"
+      ],
+      "zweifel": "Vorzeichengeltung, Oktavlage sowie enharmonischer Unterschied zwischen Klang und Schrift.",
+      "zuordnung": "unsicher"
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/plan/stufe-2-vollstaendig.md",
+        "abschnitt": "Getrennte fachliche Abnahme"
+      },
+      "ids": [
+        "rhythm.ties",
+        "rhythm.dotted-and-tied",
+        "rhythm.syncopation-basic",
+        "rhythm.triplet",
+        "rhythm.group-6-8",
+        "rhythm.compound-meter"
+      ],
+      "zweifel": "Bindungen über Taktgrenzen, Synkopenkriterium, Triolen und Gruppierung in 3/4 und 6/8.",
+      "zuordnung": "unsicher"
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/plan/stufe-2-vollstaendig.md",
+        "abschnitt": "Getrennte fachliche Abnahme"
+      },
+      "ids": [
+        "interval.simple-compound",
+        "interval.inversion",
+        "scale.melodic-minor",
+        "key.relative",
+        "chord.diatonic-triads"
+      ],
+      "zweifel": "Oktav-Randfälle, klassische Mollkonvention, Parallel- und Varianttonarten sowie leitereigene Dreiklänge.",
+      "zuordnung": "unsicher"
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/plan/stufe-2-vollstaendig.md",
+        "abschnitt": "Getrennte fachliche Abnahme"
+      },
+      "ids": ["aural.triad-inversions", "aural.melodic-memory", "history.compare-sources"],
+      "zweifel": "Hörbare Mehrdeutigkeit und historische Aussagegrenzen in der getrennten Fachabnahme.",
+      "zuordnung": "unsicher"
+    },
+    {
+      "stufe": 2,
+      "quelle": {
+        "datei": "docs/plan/stufe-2-vollstaendig.md",
+        "abschnitt": "Getrennte fachliche Abnahme"
+      },
+      "ids": [],
+      "zweifel": "Primärlektüre, reale Geräte- und Screenreader-Abnahmen sowie CI-Abnahme waren im Bericht offen.",
+      "zuordnung": "unsicher"
+    }
+  ]
+}
