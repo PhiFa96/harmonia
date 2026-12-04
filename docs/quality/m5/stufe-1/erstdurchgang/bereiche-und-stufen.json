@@ -1,0 +1,133 @@
+[
+ {
+  "kind": "areas",
+  "id": "area.aural",
+  "contentVersion": 2,
+  "fingerprint": "7b0cc80ce56633eb9b73c235e9c15876ec21f81d331c8484ce928bbf88cc3a52",
+  "result": "bestanden",
+  "remark": "Gehörbildung / Aural skills korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "areas",
+  "id": "area.history",
+  "contentVersion": 2,
+  "fingerprint": "112a596f7679f9c08577e5b075ca07465340c3f48163533e81f0f3ce7bd7cf80",
+  "result": "bestanden",
+  "remark": "Musikgeschichte und Quellen / Music history and sources korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "areas",
+  "id": "area.intervals",
+  "contentVersion": 2,
+  "fingerprint": "01ee5625614872fa86bc54a1cd66daf54386a0197d50a399f395a72736bb6af3",
+  "result": "nachbessern",
+  "remark": "EN-Titel wird klein als \"intervals\" ausgegeben (Glossarverweis interval_other statt interval_other_cap); alle anderen Bereichstitel sind großgeschrieben.",
+  "findings": [
+   {
+    "area": "sprache-en-us",
+    "locale": "en-US",
+    "severity": "fehler",
+    "text": "Titel beginnt klein: \"intervals\".",
+    "evidence": "authored-content.json curriculum.areas.intervals = (glossary:interval_other); glossary.ts bietet _other_cap"
+   },
+   {
+    "area": "sprache-en-gb",
+    "locale": "en-GB",
+    "severity": "fehler",
+    "text": "Titel beginnt klein: \"intervals\".",
+    "evidence": "wie en-US"
+   }
+  ]
+ },
+ {
+  "kind": "areas",
+  "id": "area.notation",
+  "contentVersion": 2,
+  "fingerprint": "7e4613d47aa9924cc4714f1401b228acfc04b25e691f77c919226c3c7f23a727",
+  "result": "bestanden",
+  "remark": "Notation und Tonhöhen / Notation and pitches korrekt (Glossar pitch_other).",
+  "findings": []
+ },
+ {
+  "kind": "areas",
+  "id": "area.rhythm",
+  "contentVersion": 2,
+  "fingerprint": "06872bc3cb8bfaf1f8a6faac8a4af73e4c5b631730b17c439fda0cb6f0f55bd4",
+  "result": "bestanden",
+  "remark": "Rhythmus und Metrum / Rhythm and meter (US) / metre (GB) korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "levels",
+  "id": "aural.level-1",
+  "contentVersion": 2,
+  "fingerprint": "b81b1ff26f9e6304415ddbe050ad1e51bb24086d5c36c69b105056dc4fd2cc6d",
+  "result": "bestanden",
+  "remark": "Stufe 1: Einstieg / Level 1: Getting started bzw. Stufe 1 / Level 1 korrekt, Nummer 1 passt zum Bereich.",
+  "findings": []
+ },
+ {
+  "kind": "areas",
+  "id": "fundament",
+  "contentVersion": 1,
+  "fingerprint": "e706337035c0bb803eccdf30153d6bfa56101bbeaac467371c69c5d69e09af63",
+  "result": "bestanden",
+  "remark": "Grundlagen / Foundations korrekt. Hinweis: gleichnamig mit Stufe-2-Titel \"Grundlagen\" (Verwechslungsgefahr, kein Fehler).",
+  "findings": [
+   {
+    "area": "sprache-de",
+    "locale": "de",
+    "severity": "hinweis",
+    "text": "Bereichstitel \"Grundlagen\" ist identisch mit dem Stufentitel \"Stufe 2: Grundlagen\".",
+    "evidence": "firstLesson.areaTitle vs. curriculum.levels.foundation"
+   }
+  ]
+ },
+ {
+  "kind": "levels",
+  "id": "fundament.level-1",
+  "contentVersion": 1,
+  "fingerprint": "b86b7fef6ac0c981f20a6652ee18dccd3a37fd71f62cb8fed0fe2b7f5da7d418",
+  "result": "bestanden",
+  "remark": "Stufe 1: Einstieg / Level 1: Getting started bzw. Stufe 1 / Level 1 korrekt, Nummer 1 passt zum Bereich.",
+  "findings": []
+ },
+ {
+  "kind": "levels",
+  "id": "history.level-1",
+  "contentVersion": 2,
+  "fingerprint": "38f6994a88be8906dec137072d7d83a5fef469abd4d6a6bcfade5a9bd84dcd67",
+  "result": "bestanden",
+  "remark": "Stufe 1: Einstieg / Level 1: Getting started bzw. Stufe 1 / Level 1 korrekt, Nummer 1 passt zum Bereich.",
+  "findings": []
+ },
+ {
+  "kind": "levels",
+  "id": "intervals.level-1",
+  "contentVersion": 2,
+  "fingerprint": "67c5e5ba4253b4c9407b5400d046ece9df5980f1a596d1d476253709eddc11e4",
+  "result": "bestanden",
+  "remark": "Stufe 1: Einstieg / Level 1: Getting started bzw. Stufe 1 / Level 1 korrekt, Nummer 1 passt zum Bereich.",
+  "findings": []
+ },
+ {
+  "kind": "levels",
+  "id": "notation.level-1",
+  "contentVersion": 2,
+  "fingerprint": "31aa47aac40545c4d0c1058602252664bb3a8ca207b237d03c3689cd52328ffe",
+  "result": "bestanden",
+  "remark": "Stufe 1: Einstieg / Level 1: Getting started bzw. Stufe 1 / Level 1 korrekt, Nummer 1 passt zum Bereich.",
+  "findings": []
+ },
+ {
+  "kind": "levels",
+  "id": "rhythm.level-1",
+  "contentVersion": 2,
+  "fingerprint": "e318c00ad62b47f256228d95891ca396a54700438b472935aecd65f40472caec",
+  "result": "bestanden",
+  "remark": "Stufe 1: Einstieg / Level 1: Getting started bzw. Stufe 1 / Level 1 korrekt, Nummer 1 passt zum Bereich.",
+  "findings": []
+ }
+]
