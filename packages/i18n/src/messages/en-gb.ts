@@ -65,6 +65,8 @@ export const enGB = {
     ...levelThreeExercise['en-GB'],
     ...levelFourExercise['en-GB'],
     ...levelFiveExercise['en-GB'],
+    listeningExplanation_observation:
+      'The statement ‘{{answer}}’ can be checked in the sound example. Date and performance venue cannot be established from it alone. This is an original piano teaching model, not a historical recording.',
     harmonyStart: 'Practise harmony and dictation',
     tonalityStart: 'Practise scales and key signatures',
     tonalityIntro:
@@ -142,8 +144,6 @@ export const enGB = {
       'E to F and B to C have no intervening black key: one semitone. Other adjacent white keys have a black key between them: two semitones.',
     intervalReadingHint_quality_1:
       'Count the letter-name positions first, including the start and destination. Then find the semitone distance between the pitches.',
-    intervalReadingHint_quality_2:
-      'A minor third has 3 semitones; a major third has 4. Perfect fourth, fifth and octave combine the numbers 4, 5 and 8 with 5, 7 and 12 semitones.',
     intervalReadingHint_perfect_1:
       'A fourth or fifth letter-name position alone is not enough. Also check the number of semitones.',
     intervalReadingHint_perfect_2:

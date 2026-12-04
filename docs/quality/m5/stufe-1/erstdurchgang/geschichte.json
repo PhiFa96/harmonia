@@ -1,0 +1,597 @@
+[
+  {
+    "kind": "skills",
+    "id": "history.context",
+    "contentVersion": 2,
+    "fingerprint": "246420b947e162ded31c0bc33798cc463eb83c57867485cbcfd6e603cbcb0b97",
+    "result": "bestanden",
+    "remark": "Titel DE/US/GB korrekt; Voraussetzung source-types plausibel; Ort/Zeit/Anlass entspricht den Karten der Lektion context.",
+    "findings": []
+  },
+  {
+    "kind": "skills",
+    "id": "history.european-timeline",
+    "contentVersion": 3,
+    "fingerprint": "e6be2211a03c6f4b622d1906cff0302b9bd375928ac326f9427d2b90fd7785e7",
+    "result": "bestanden",
+    "remark": "Titel korrekt; Voraussetzung jetzt history.context (G4 der Vorprüfung erledigt). Sechs Epochen = ORDER-/MC-Fakten.",
+    "findings": []
+  },
+  {
+    "kind": "skills",
+    "id": "history.genre-function",
+    "contentVersion": 3,
+    "fingerprint": "29993c71387d3a8f160fea94f50916a59a8184cab6a61ec0e6046f6995a62f94",
+    "result": "bestanden",
+    "remark": "Titel nennt Gattung, Besetzung, Funktion (Anlass bleibt in context, wie empfohlen). Übersetzung „performing forces“ korrekt.",
+    "findings": []
+  },
+  {
+    "kind": "units",
+    "id": "history.l1.overview",
+    "contentVersion": 3,
+    "fingerprint": "45861aedb3823079440698ccbba1e21f166f0343cff164ca98f36079fd4e5482",
+    "result": "bestanden",
+    "remark": "Einheitstitel korrekt; Lektionsfolge Epochen → Gattung/Besetzung → Beobachtung schlüssig. Fehler liegen in Kind-Datensätzen.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeArticles",
+    "id": "history.l1.overview.article",
+    "contentVersion": 12,
+    "fingerprint": "c6639b77d9c7d08a308fcbd2eb801c1c89cec4552399e988633f9e10c48e3fc9",
+    "result": "nachbessern",
+    "remark": "Wortgleich mit den neun Karten; übernimmt deren EN-Grammatikfehler (card-coexistence-Titel, card-evidence, card-forces).",
+    "findings": [
+      {
+        "area": "sprache-en-us",
+        "locale": "en-US",
+        "severity": "fehler",
+        "text": "Abschnittstitel „Many styles coexist since 1900“ (present perfect nötig), Abschnitt card-evidence „Source label may give …“ (Artikel fehlt), Abschnitt card-forces „The performing forces describes …“ (Kongruenz).",
+        "evidence": "Cambridge Dictionary, English Grammar Today „Since“ (since + andauernder Zustand → present perfect im Hauptsatz), https://dictionary.cambridge.org/grammar/british-grammar/since; Cambridge Dictionary, English Grammar Today „Nouns: countable and uncountable“ (zählbare Substantive im Singular stehen mit Determinativ), https://dictionary.cambridge.org/grammar/british-grammar/countable-nouns"
+      },
+      {
+        "area": "sprache-en-gb",
+        "locale": "en-GB",
+        "severity": "fehler",
+        "text": "Wie en-US.",
+        "evidence": "Texte identisch."
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "history.l1.overview.card-boundaries",
+    "contentVersion": 11,
+    "fingerprint": "8b42779b5a294caee8a1d74b8f409fafb8e56d2437809bfb5f30c9bed54e381e",
+    "result": "bestanden",
+    "remark": "500–1400/1400–1600/1600–1750/1750–1820/„überwiegend 19. Jh.“ liegen in der Streuung der Literatur; Überlappung Klassik/Romantik genannt.",
+    "findings": [
+      {
+        "area": "fachlich",
+        "locale": "de",
+        "severity": "hinweis",
+        "text": "Im Deutschen meint „Klassik“ meist die Wiener Klassik (etwa 1770–1830); die gewählte Spanne 1750–1820 ist die verbreitete englischsprachige Konvention. Ein Halbsatz würde Rückfragen vermeiden.",
+        "evidence": "Kuznetsova 13.01 nennt 1730–1820, en.wikipedia „Classical period (music)“ 1750–1820; Vorprüfung W10 zur deutschen Konvention."
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "history.l1.overview.card-coexistence",
+    "contentVersion": 11,
+    "fingerprint": "79e76f32f45d4f1cbf0d956eed05b1cbd775e37fd6e6d986b142dcbd7d15af78",
+    "result": "nachbessern",
+    "remark": "DE korrekt; EN-Titel grammatisch falsch („coexist since“). Fachlich: 20./21. Jh. ohne Einheitsstil, Clark Kap. 7 „1900 to today“.",
+    "findings": [
+      {
+        "area": "sprache-en-us",
+        "locale": "en-US",
+        "severity": "fehler",
+        "text": "Titel „Many styles coexist since 1900“: „since“ + bis heute andauernder Zustand verlangt present perfect. Vorschlag: „Many styles have coexisted since 1900“.",
+        "evidence": "Cambridge Dictionary, English Grammar Today „Since“ (since + andauernder Zustand → present perfect im Hauptsatz), https://dictionary.cambridge.org/grammar/british-grammar/since"
+      },
+      {
+        "area": "sprache-en-gb",
+        "locale": "en-GB",
+        "severity": "fehler",
+        "text": "Wie en-US.",
+        "evidence": "Cambridge Dictionary, English Grammar Today „Since“ (since + andauernder Zustand → present perfect im Hauptsatz), https://dictionary.cambridge.org/grammar/british-grammar/since"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "history.l1.overview.card-evidence",
+    "contentVersion": 12,
+    "fingerprint": "a6c32fd08787167dfd62b2c1697606a72f85d9ebb77eadcf5a2ce6e0a727577f",
+    "result": "nachbessern",
+    "remark": "Begriff „Herkunftsangabe“/„source label“ (Vorbefund behoben) passt; EN-Satzanfang ohne Artikel.",
+    "findings": [
+      {
+        "area": "sprache-en-us",
+        "locale": "en-US",
+        "severity": "fehler",
+        "text": "„Source label may give place, date or authorship.“ – zählbares Substantiv im Singular ohne Artikel. Vorschlag: „A source label may give …“.",
+        "evidence": "Cambridge Dictionary, English Grammar Today „Nouns: countable and uncountable“ (zählbare Substantive im Singular stehen mit Determinativ), https://dictionary.cambridge.org/grammar/british-grammar/countable-nouns"
+      },
+      {
+        "area": "sprache-en-gb",
+        "locale": "en-GB",
+        "severity": "fehler",
+        "text": "Wie en-US.",
+        "evidence": "Cambridge Dictionary, English Grammar Today „Nouns: countable and uncountable“ (zählbare Substantive im Singular stehen mit Determinativ), https://dictionary.cambridge.org/grammar/british-grammar/countable-nouns"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "history.l1.overview.card-forces",
+    "contentVersion": 11,
+    "fingerprint": "074cbf19bd51886207517934c2fb88dd6e2a25115f74085abfd2356cef1269f6",
+    "result": "nachbessern",
+    "remark": "DE korrekt (2 Vl, Va, Vc); EN Kongruenzfehler „forces describes“. Streichquartett: kein Fehler, Doppelbedeutung erwähnen.",
+    "findings": [
+      {
+        "area": "sprache-en-us",
+        "locale": "en-US",
+        "severity": "fehler",
+        "text": "„The performing forces describes participating voices and instruments.“ – Kongruenzfehler (Plural-Subjekt, Verb im Singular). Vorschlag: „Performing forces are the voices and instruments taking part.“ oder „The scoring describes …“.",
+        "evidence": "Eigene Grammatikprüfung; „forces“ ist Plural (Glossar performingForces: plural „sets of performing forces“ zeigt die Pluralform des Begriffs)."
+      },
+      {
+        "area": "sprache-en-gb",
+        "locale": "en-GB",
+        "severity": "fehler",
+        "text": "Wie en-US.",
+        "evidence": "Text identisch in en-GB."
+      },
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Registerzweifel Streichquartett: kein Fehler, aber „Streichquartett“/„string quartet“ bezeichnet zugleich die Besetzung und eine Gattung (Werk für diese Besetzung). Direkt danach steht „Gattung und Besetzung beantworten verschiedene Fragen“; ein Halbsatz zur Doppelbedeutung würde Fehlschlüsse vermeiden.",
+        "evidence": "Besetzung 2 Vl, Va, Vc: Kuznetsova, Music Appreciation II, 7.01 Chamber Music, https://human.libretexts.org/Bookshelves/Music/Music_Appreciation/Music_Appreciation_II_(Kuznetsova)/07%3A_Musical_Ensembles_Attending_Concerts/7.01%3A_Chamber_Music; Gattung: Kuznetsova, Music Appreciation II, 13.01 Overview of the Classical Era, https://human.libretexts.org/Bookshelves/Music/Music_Appreciation/Music_Appreciation_II_(Kuznetsova)/13%3A_The_Classical_Era_Classical_Forms_and_Symphony_J._Haydn/13.01%3A_Overview_of_the_Classical_Era_of_Music (Hauptgattungen der Instrumentalmusik u. a. „string quartet“); https://en.wikipedia.org/wiki/String_quartet (Einleitung: Komposition oder Ensemble)."
+      },
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "„Ein Orchester [besteht] aus mehreren Instrumentalspielenden“ unterscheidet das Orchester nicht vom Kammerensemble (auch ein Quartett hat mehrere Spielende). Für Stufe 1 tragbar; präziser: größeres Ensemble, Streicherstimmen mehrfach besetzt.",
+        "evidence": "Kuznetsova 7.01 (Kammermusik = eine Person je Stimme) im Gegensatz zum Orchester."
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "history.l1.overview.card-genre",
+    "contentVersion": 11,
+    "fingerprint": "e4763446074f5d00c2e474be9bf7e4a8e94afb523b7e46e91c25e41911383b28",
+    "result": "bestanden",
+    "remark": "Oper „überwiegend gesungen + Bühnenhandlung“ (Vorbefund behoben), Sinfonie „typischerweise mehrsätzig, Orchester“ korrekt; „Vier Noten“ statt „Töne“ korrekt (3 Tonhöhen).",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "history.l1.overview.card-hear",
+    "contentVersion": 11,
+    "fingerprint": "fecb25151f8b0073ce4a6d2ba79412de6fe65a005abdca2fcd2f0ea40f636394",
+    "result": "bestanden",
+    "remark": "Aussagen auf Einsätze bezogen (Vorbefund behoben); Beispiele E4 r A4 bzw. (E4 B4) r A4 passen zu den Bildtexten.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "history.l1.overview.card-purpose",
+    "contentVersion": 12,
+    "fingerprint": "0e62867f3753b07763a9c1af7a9fbfc36f3c2aabbb17dcc8a2cae57531b988b6",
+    "result": "bestanden",
+    "remark": "Anlass = Ereignis, Funktion = Zweck; Trennung korrekt (Merriam-Unterscheidung laut Vorprüfung).",
+    "findings": [
+      {
+        "area": "sprache-de",
+        "locale": "de",
+        "severity": "hinweis",
+        "text": "„Eine Besetzung ist deshalb weder …“ – „deshalb“ folgt nicht aus dem Vorsatz (Mehrfachfunktion desselben Werks); „außerdem“ oder „Ebenso“ wäre logisch.",
+        "evidence": "Eigene Textprüfung."
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "history.l1.overview.card-sequence",
+    "contentVersion": 11,
+    "fingerprint": "e36f045825cec748fdf5aa0eac8bfbdbe0ca91e10bd7f6c2b0baf48bd614ee9f",
+    "result": "bestanden",
+    "remark": "Folge MA–Renaissance–Barock–Klassik–Romantik–seit 1900 übereinstimmend in Clark u. a. und Wikipedia; Eurozentrik-Vorbehalt vorhanden.",
+    "findings": [
+      {
+        "area": "sprache-en-us",
+        "locale": "en-US",
+        "severity": "hinweis",
+        "text": "„The piano model … cannot be dated from it.“ ist unklar (Bezug von „it“). Vorschlag: „… and gives no basis for dating music.“",
+        "evidence": "Vergleich mit DE „lässt sich damit nicht datieren“."
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "history.l1.overview.card-uncertain",
+    "contentVersion": 11,
+    "fingerprint": "e821f3477a8ac9bce60b07025c9ef5fdf938723646d9b7f69a9468a1f96c1461",
+    "result": "bestanden",
+    "remark": "Ungewissheit als korrekte Beschreibung, Modell ohne behauptete Herkunft; (F4 B4) r A4 = gemeinsamer Einsatz.",
+    "findings": []
+  },
+  {
+    "kind": "lessons",
+    "id": "history.l1.overview.genre",
+    "contentVersion": 12,
+    "fingerprint": "802d20bbff10772487d58ae1fb80920cadd5c7fd0b5affa12095657697efb694",
+    "result": "bestanden",
+    "remark": "Titel DE/EN korrekt; drei Karten passend. Streichquartett-Zweifel: kein Fehler (siehe card-forces).",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "history.l1.overview.genre.exercises",
+    "contentVersion": 11,
+    "fingerprint": "0751b1b2fefd15d7703bf8ade1f4417aa4729260e0164a8795402a4a25862c5e",
+    "result": "bestanden",
+    "remark": "64 Seeds je Spezifikation: MC 4 Antworten gleichmäßig, MATCH 24 Zuordnungen, Fehlerwiederholung stets mit neuer Antwort. Definitionen eindeutig; Streichquartett nur als Frage „wer wirkt mit“ → Besetzung, kein Fehler.",
+    "findings": [
+      {
+        "area": "sprache-en-us",
+        "locale": "en-US",
+        "severity": "hinweis",
+        "text": "EN-Hinweis 3/Erklärung beginnen mit kleingeschriebenem Glossarbegriff („genre: The question is …“); systemisch für alle Wissensthemen.",
+        "evidence": "Glossar EN-Begriffe kleingeschrieben (glossary.ts), keine Großschreibung im Rendering."
+      }
+    ]
+  },
+  {
+    "kind": "lessons",
+    "id": "history.l1.overview.observation",
+    "contentVersion": 12,
+    "fingerprint": "b13fde7489f6c5b51ee23c88491e239ad9e34455306ef6ac1e59e7eedcb855aa",
+    "result": "bestanden",
+    "remark": "Titel korrekt; Karten card-hear/-evidence/-uncertain schlüssig. Fehler im Übungssatz und in card-evidence.",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "history.l1.overview.observation.exercises",
+    "contentVersion": 11,
+    "fingerprint": "1ac10d9263c2878ada6897d3d4322bd21b49efcfc4341d2de788aedd2b1c5ecb",
+    "result": "nachbessern",
+    "remark": "Lösungen stimmen (16/16 Seeds aus Einsätzen nachgerechnet, 64 Seeds Engine), Hinweis 2 verrät nichts; Vorlage der Hörerklärung ohne Anführungszeichen.",
+    "findings": [
+      {
+        "area": "sprache-de",
+        "locale": "de",
+        "severity": "fehler",
+        "text": "Hinweis 3 und Erklärung der Hörfrage betten die Antwortaussage ohne Anführungszeichen als Satzsubjekt ein: „Mindestens zwei Töne beginnen zugleich ist im Klangbeispiel überprüfbar.“ / „Die Töne beginnen jeweils nacheinander ist …“ – zwei finite Verben, Satz ohne Kennzeichnung nicht korrekt lesbar.",
+        "evidence": "Vorlage exercise.listeningExplanation_observation = „{{answer}} ist im Klangbeispiel überprüfbar.“ (de.ts); Duden, Rechtschreibregeln „Anführungszeichen“ (D 5 ff., § 79 amtl. Regelung: angeführte Äußerungen in Anführungszeichen), https://www.duden.de/sprachwissen/rechtschreibregeln/anfuehrungszeichen. Vorschlag: „„{{answer}}“ ist …“ oder „Die Aussage „{{answer}}“ ist …“."
+      },
+      {
+        "area": "sprache-en-us",
+        "locale": "en-US",
+        "severity": "fehler",
+        "text": "EN ebenso: „At least two notes begin together can be checked in the sound example.“ – zitierte Aussage ohne Anführungszeichen als Subjekt.",
+        "evidence": "Vorlage listeningExplanation_observation in en-us.ts; Vorschlag „The statement “{{answer}}” can be checked …“."
+      },
+      {
+        "area": "sprache-en-gb",
+        "locale": "en-GB",
+        "severity": "fehler",
+        "text": "Wie en-US.",
+        "evidence": "Prüfmappe history.l1.overview.html, observation, LISTENING_CHOICE alle Seeds."
+      }
+    ]
+  },
+  {
+    "kind": "lessons",
+    "id": "history.l1.overview.periods",
+    "contentVersion": 11,
+    "fingerprint": "58758f2e42e5d7ed55986ccddfcdc6365aafbbbc2822a562c05215597ae1e415",
+    "result": "bestanden",
+    "remark": "Titel und drei Karten fachlich korrekt (Fehler nur EN-Titel card-coexistence).",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "history.l1.overview.periods.exercises",
+    "contentVersion": 11,
+    "fingerprint": "9020dd29249ec869ab6415b1f66f4c1797a11a9b57bd67b27213fe412b782fff",
+    "result": "nachbessern",
+    "remark": "Spannen/Reihenfolge korrekt (64 Seeds, 0 Ordnungsfehler); ORDER-Text grammatisch zerbrochen (Vorlage + Satz).",
+    "findings": [
+      {
+        "area": "sprache-de",
+        "locale": "de",
+        "severity": "fehler",
+        "text": "ORDER-Frage, Hinweis 3 und Erklärung sind grammatisch zerbrochen: „Bringe alle Angaben in die Reihenfolge Ordne die Epochen von früher nach später.. Ordne nach …“ bzw. „Die richtige Reihenfolge Ordne die Epochen von früher nach später. lautet: …“ (doppelter Punkt, Satz im Satz). Betrifft alle 64 geprüften Seeds und jede Fehlerwiederholung.",
+        "evidence": "Ursache im Code: Vorlage exercise.question_ORDER = „Bringe alle Angaben in die Reihenfolge {{direction}}. {{rule}}“ und orderExplanation erwarten eine Wendung („von tief zu hoch“, so bei pitches/noteValues), order_periods_ascending/_descending sind aber ganze Sätze (packages/i18n/src/messages/de.ts Z. 1448 f., 1591, 1709; feedback.ts Z. 1193). Vorschlag: „von früher nach später“ / „von später nach früher“."
+      },
+      {
+        "area": "sprache-en-us",
+        "locale": "en-US",
+        "severity": "fehler",
+        "text": "Gleicher Fehler EN: „Put all the items in order Order the periods from earlier to later.. Order by …“ und „The correct order Order the periods from earlier to later. is: …“.",
+        "evidence": "en-us.ts Z. 1414 f., 1558, 1674; Vorschlag „from earlier to later“ / „from later to earlier“."
+      },
+      {
+        "area": "sprache-en-gb",
+        "locale": "en-GB",
+        "severity": "fehler",
+        "text": "Wie en-US (en-GB erbt die Texte).",
+        "evidence": "Prüfmappe history.l1.overview.html, Übungssatz periods, ORDER Seeds 1–8."
+      },
+      {
+        "area": "sprache-en-us",
+        "locale": "en-US",
+        "severity": "hinweis",
+        "text": "Option „music since 1900“ kleingeschrieben neben „Middle Ages“, „Baroque“; als Zeilenanfang in Hinweis 3 „music since 1900: …“.",
+        "evidence": "glossary.ts musicSince1900 en.term."
+      }
+    ]
+  },
+  {
+    "kind": "units",
+    "id": "history.l1.sources",
+    "contentVersion": 3,
+    "fingerprint": "abb1e27e40ab824fc092484446131d5daf14a7c8f0202b62f8598c252ce4dcdc",
+    "result": "bestanden",
+    "remark": "Einheitstitel korrekt; Folge Klangerzeuger → Dokumente → Kontext schlüssig.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeArticles",
+    "id": "history.l1.sources.article",
+    "contentVersion": 12,
+    "fingerprint": "941adf583833ceabcbb219e9394744a0bcf9c468352eadf4c14897b0f4b89c1f",
+    "result": "bestanden",
+    "remark": "Wortgleich mit den neun Karten; keine Fehler, Hinweise siehe Karten (Sampler, Notentext, Aufnahme, Ort).",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "history.l1.sources.card-dates",
+    "contentVersion": 11,
+    "fingerprint": "b302bb3e86f4701a372fb913274cf8b638f039687acad91e3da4bd77fcfb9aa7",
+    "result": "bestanden",
+    "remark": "Komposition/Aufführung/Aufnahme getrennt datiert; „2026“ als fiktiver Termin gekennzeichnet.",
+    "findings": [
+      {
+        "area": "sprache-en-us",
+        "locale": "en-US",
+        "severity": "hinweis",
+        "text": "„The time asks when …“ (DE „Die Zeit fragt“) personifiziert die Kategorie; idiomatischer „The question of time asks …“.",
+        "evidence": "Eigene Sprachprüfung; gilt analog card-place."
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "history.l1.sources.card-medium",
+    "contentVersion": 11,
+    "fingerprint": "1b5cd0d9d37222acd6b9fc55ab6ab9b0703748992530bd36a1214d3d6221eae1",
+    "result": "bestanden",
+    "remark": "Aufnahme = Wiedergabemedium korrekt. Sampler-Zweifel kein Fehler; Präzisierung empfohlen.",
+    "findings": [
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "„eigens erstellte Klavier-Lehrmodelle“ verschweigt, dass die Töne als gespeicherte Klavieraufnahmen (Salamander Grand Piano) per Software abgespielt werden – wäre selbst ein gutes Beispiel für „Erzeugung vs. Wiedergabe“.",
+        "evidence": "docs/plan/notation-audio-eingabe.md Z. 182–199 (Sampler, Salamander Grand Piano, CC BY 3.0)."
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "history.l1.sources.card-mixture",
+    "contentVersion": 11,
+    "fingerprint": "cb4b742b338b91738ed8d0b03a4c291f19d33096c9ff05532e059f41fe142b2d",
+    "result": "bestanden",
+    "remark": "Stimme + Instrument + Medium sauber getrennt; Chor als mehrere Singende korrekt.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "history.l1.sources.card-notation-source",
+    "contentVersion": 11,
+    "fingerprint": "bc3b3e67eb89be38a1107c96cd8bda467a1799f82ee9618a21e8dae5e0fd7173",
+    "result": "bestanden",
+    "remark": "Notentext klingt nicht selbst, Aufführung trifft Entscheidungen: korrekt. Zweifel „nachträgliche Niederschrift“: kein Fehler, Hinweis.",
+    "findings": [
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "„legt … fest“/„specifies“ beschreibt präskriptive Notation; Transkriptionen (deskriptive Niederschrift einer Aufführung) sind mitgemeint, wenn „hält … fest“/„records or specifies“ gewählt wird.",
+        "evidence": "Seeger 1958 (prescriptive/descriptive) laut Vorprüfung W5; eigener Fachabgleich."
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "history.l1.sources.card-occasion-author",
+    "contentVersion": 12,
+    "fingerprint": "fd715fdbb86a351fd819741335c555c0ee841ceff9829610ce769e9767c2b071",
+    "result": "bestanden",
+    "remark": "Anlass/Urheberschaft korrekt getrennt; EN-Satzanfänge jetzt großgeschrieben (Vorbefund behoben); „Benefizkonzert“ fiktiv gekennzeichnet.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "history.l1.sources.card-place",
+    "contentVersion": 11,
+    "fingerprint": "3c2e5100a8e2dae976676c260e12c8d1e51750fbedbee12fef27764b6a079a71",
+    "result": "bestanden",
+    "remark": "Fiktive Ortsangabe „Stadtsaal“ klar gekennzeichnet; Ort-Zweifel kein Fehler, Hinweis auf Asymmetrie.",
+    "findings": [
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "„Der Ort fragt nach dem Wo einer Aufführung“ ist enger als die Zeitkarte (Komposition/Aufführung/Aufnahme); Quellen nennen auch Entstehungs- oder Aufnahmeort. Vorschlag: „… eines bestimmten Ereignisses, etwa einer Aufführung oder Aufnahme“.",
+        "evidence": "Vergleich mit card-dates (gleiche Einheit); Vorprüfung history.md card-place."
+      },
+      {
+        "area": "sprache-en-us",
+        "locale": "en-US",
+        "severity": "hinweis",
+        "text": "„The place asks where …“ personifiziert die Kategorie.",
+        "evidence": "Eigene Sprachprüfung."
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "history.l1.sources.card-producer",
+    "contentVersion": 11,
+    "fingerprint": "71d356eaeb9e2f6c0482cc3f7ffd87db5be77fa03d5cc92513117f59b34e5b18",
+    "result": "bestanden",
+    "remark": "Stimmlippen (vocal folds), Saite/Membran/Luftsäule als Beispiele, Elektronik: korrekt; nicht ausschließende Kategorien ausdrücklich genannt.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "history.l1.sources.card-recorded-source",
+    "contentVersion": 11,
+    "fingerprint": "87f866ec0f82bf961006ace347b8d6d3e14ff3a51965ae723f0576dd2cf95842",
+    "result": "bestanden",
+    "remark": "Text nennt Schnitt/Bearbeitung; Titel-Zweifel kein Fehler, „meist“ empfohlen.",
+    "findings": [
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Titel „Eine Aufnahme dokumentiert eine Darbietung“ trifft montierte Studio- oder rein elektronische Produktionen nicht; der Fließtext relativiert. Vorschlag: „… dokumentiert meist eine Darbietung“.",
+        "evidence": "Vorprüfung W8 (Studioaufnahmen aus mehreren Takes); Kartentext selbst („Bearbeitung, Schnitt …“)."
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "history.l1.sources.card-word-source",
+    "contentVersion": 11,
+    "fingerprint": "d23ef70719eabf4172460bcd5fe70c7c04f51e569ebce1db0fd1c1ad7948fe55",
+    "result": "bestanden",
+    "remark": "Bericht/Programmzettel korrekt; US program/labeled, GB programme/labelled korrekt; fiktives Programm gekennzeichnet.",
+    "findings": []
+  },
+  {
+    "kind": "lessons",
+    "id": "history.l1.sources.context",
+    "contentVersion": 12,
+    "fingerprint": "0dd50a386cdba3ffefd2dd0b14ba5eca96baa11395b6e24895f84b8c262566d2",
+    "result": "bestanden",
+    "remark": "Titel korrekt; Ort-Zweifel kein Fehler (siehe card-place).",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "history.l1.sources.context.exercises",
+    "contentVersion": 11,
+    "fingerprint": "8b63f2f5b8a32ff9dae6ac3f8e95074aa2350a822cb8b4008eb9dd48b8979551",
+    "result": "bestanden",
+    "remark": "64 Seeds je Spezifikation, Fehlerwiederholung stets mit neuer Antwort; Definitionen eindeutig.",
+    "findings": [
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Ortsdefinition „Wo fand die Aufführung statt“ enger als Zeitdefinition „Wann fand das Ereignis statt“ (Registerzweifel, kein Fehler).",
+        "evidence": "Prüfmappe context.exercises MC/MATCH."
+      },
+      {
+        "area": "sprache-de",
+        "locale": "de",
+        "severity": "hinweis",
+        "text": "„nicht automatisch dieselbe Person wie die Ausführenden“ – Numerus uneinheitlich; besser „… wie eine ausführende Person“.",
+        "evidence": "Eigene Sprachprüfung."
+      }
+    ]
+  },
+  {
+    "kind": "lessons",
+    "id": "history.l1.sources.documents",
+    "contentVersion": 11,
+    "fingerprint": "124e01caa78f3ce22bd5147fd918a6c306ed5b6d110cb41d20925b2bd14d5d40",
+    "result": "bestanden",
+    "remark": "Titel korrekt; Zweifel Notentext/Aufnahme: kein Fehler (Hinweise an den Karten).",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "history.l1.sources.documents.exercises",
+    "contentVersion": 11,
+    "fingerprint": "113cbc1aaad05ba0cb3d0cbcafc0390b52d14ac17a52ab120d1c99f7024c2f05",
+    "result": "bestanden",
+    "remark": "64 Seeds: vier Definitionen trennscharf, Fehlerwiederholung stets neue Antwort; US program / GB programme korrekt.",
+    "findings": [
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Definitionen „legt … Spielanweisungen fest“ (Notentext) und „dokumentiert eine bestimmte klingende Darbietung“ (Aufnahme) sind Vereinfachungen (Transkription, Studiomontage); für die Unterscheidung der vier Quellenarten eindeutig.",
+        "evidence": "Siehe card-notation-source, card-recorded-source."
+      }
+    ]
+  },
+  {
+    "kind": "lessons",
+    "id": "history.l1.sources.sound",
+    "contentVersion": 11,
+    "fingerprint": "ed0e92f061dd28435a7cccaa2031d404a40b1d034876a1e4fabf357fa089cccb",
+    "result": "bestanden",
+    "remark": "Titel korrekt. Zweifel „Erzeugung und Medium in einer Begriffsgruppe“: kein Fehler, die Fähigkeit verlangt genau diese Unterscheidung.",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "history.l1.sources.sound.exercises",
+    "contentVersion": 11,
+    "fingerprint": "6dc68a571e7aa900bec43d712f84b2677fb896044ef70545635733da72d08b6f",
+    "result": "bestanden",
+    "remark": "64 Seeds je Spezifikation; Definitionen disjunkt (erzeugen vs. „gespeicherter Klang wird wiedergegeben“), keine mehrdeutige Lösung; Fehlerwiederholung stets neue Antwort.",
+    "findings": []
+  },
+  {
+    "kind": "skills",
+    "id": "history.listening-observation",
+    "contentVersion": 3,
+    "fingerprint": "2601f9c6a95553c8d0f419a87bed275a9ddbd63ffef2e154c9f344c6f8787671",
+    "result": "bestanden",
+    "remark": "G6 zutreffend, kein Fehler: Kante → source-types ist über context implizit (context ← source-types), unschädlich als sichtbare Voraussetzung.",
+    "findings": [
+      {
+        "area": "didaktik",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Redundante direkte Kante → history.source-types (über history.context erreichbar); bewusst dokumentieren oder entfernen.",
+        "evidence": "Graph aus der Prüfmappe: listening-observation ← {source-types, context}, context ← source-types; docs/quality/fachpruefung-stufe-1/graph-stufe-1.md G6."
+      }
+    ]
+  },
+  {
+    "kind": "skills",
+    "id": "history.sound-source",
+    "contentVersion": 3,
+    "fingerprint": "3656f87581b15a26455c837c2140bbb3c0e439505e268969867e0612e48a728a",
+    "result": "bestanden",
+    "remark": "Titel „Klangerzeuger … von der Aufnahme als Wiedergabemedium unterscheiden“ trennt Erzeugung/Wiedergabe sauber; EN „Tell … from …“ idiomatisch. Wurzel, keine Voraussetzung.",
+    "findings": []
+  },
+  {
+    "kind": "skills",
+    "id": "history.source-types",
+    "contentVersion": 3,
+    "fingerprint": "505041004b35642a55e23814baee50243c983fcab5140a7b0150eafc036d25be",
+    "result": "bestanden",
+    "remark": "Titel nennt alle vier Quellenarten; US programs/recognize, GB programmes/recognise korrekt. G6 betrifft die Nachfolgerkante zu listening-observation: kein Fehler.",
+    "findings": []
+  }
+]

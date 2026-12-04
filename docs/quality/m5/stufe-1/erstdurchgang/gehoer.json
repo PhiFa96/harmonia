@@ -1,0 +1,493 @@
+[
+  {
+    "kind": "units",
+    "id": "aural.l1.pitch-intervals",
+    "contentVersion": 2,
+    "fingerprint": "b0752743c946ffa3cb31343c6aa62c20d4ab198288021d5193d247ceffefb04c",
+    "result": "bestanden",
+    "remark": "Titel korrekt; Lektionsfolge direction → melodies → intervals schlüssig. Fehler liegen im Übungssatz intervals und in den Fähigkeitsvoraussetzungen.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeArticles",
+    "id": "aural.l1.pitch-intervals.article",
+    "contentVersion": 11,
+    "fingerprint": "c9b92e61bbd8b5d082fed2fe38a4f0d13c2e0f537b1aa46cd5e2b16a1370d9f5",
+    "result": "bestanden",
+    "remark": "Textgleich mit den neun Karten; alle Beispiele geprüft (MIDI eigene Tabelle + tonal). Z5 ist behoben („Both are thirds“).",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "aural.l1.pitch-intervals.card-changed-note",
+    "contentVersion": 11,
+    "fingerprint": "b92d753de5551f76c1699e6b6380e255bb8e37970d6b7bcbfa142dfdeae92119",
+    "result": "bestanden",
+    "remark": "A F G A G / B F A A G: nur Platz 2 weicht ab. Z3 kein Fehler („in diesen Beispielen“ betrifft die Karte; „jeden Platz der Reihe nach vergleichen“); Zusatz zu variabler Position empfohlen.",
+    "findings": [
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Aufgaben ändern Platz 1–4 etwa gleich oft (525/483/508/484 von 2000); Kartentext könnte das ausdrücklich sagen.",
+        "evidence": "own.ts, 2000 Seeds melody-compare"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "aural.l1.pitch-intervals.card-fourth-fifth",
+    "contentVersion": 11,
+    "fingerprint": "de445efa50293fffe8773c1c641688df0820a0f12b5421b6f290081972f181ef",
+    "result": "bestanden",
+    "remark": "E4–A4 = 4 Stammtöne/5 HT = P4; E4–B4 = 5/7 = P5 (eigene Tabelle, tonal, mt21c 5.2). h¹/B4 richtig lokalisiert.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "aural.l1.pitch-intervals.card-higher",
+    "contentVersion": 11,
+    "fingerprint": "487f76808df27f4fe993af3b938b1ea55f3ecc438f3d6735b3fb856d70c44f2c",
+    "result": "bestanden",
+    "remark": "F4 (65) → A4 (69) höher; Aussagen zu Lautstärke/Dauer/absolutem Gehör korrekt.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "aural.l1.pitch-intervals.card-interval-choice",
+    "contentVersion": 11,
+    "fingerprint": "c563d05ee5c6db611d32f127a8d0e525a23a8bd482f56c5385c13b2eee305a22",
+    "result": "bestanden",
+    "remark": "G4–B4 = 3/4 = M3 korrekt; „aufwärts, natürliche Töne, neuer Klang bei Wiederholung“ stimmt (Generator).",
+    "findings": [
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Die Karte kündigt nur Auswahlfragen an; die Lektion enthält auch SING_INTERVAL und SIGHT_SING, die keine Karte einführt.",
+        "evidence": "catalogue.json intervals.exercises Spezifikationen 4–5"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "aural.l1.pitch-intervals.card-lower",
+    "contentVersion": 11,
+    "fingerprint": "a9d585d3e215ebbe104c21070d23ef42ad59cdd9bb98cb4ef998c5c58443c25a",
+    "result": "bestanden",
+    "remark": "A4 → F4 tiefer korrekt; verborgenes Notenbild vor dem Prüfen stimmt.",
+    "findings": [
+      {
+        "area": "sprache-de",
+        "locale": "de",
+        "severity": "hinweis",
+        "text": "„Stelle dir keine leisere Lautstärke als tiefere Tonhöhe vor“ holprig; z. B. „Verwechsle ‚leiser‘ nicht mit ‚tiefer‘“.",
+        "evidence": "Sprachprüfung"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "aural.l1.pitch-intervals.card-memory",
+    "contentVersion": 11,
+    "fingerprint": "6997972effef8c5bc3bb92e6a6ec0c4f25e6b58d4e7001919e58d06443156512",
+    "result": "bestanden",
+    "remark": "G4 E4 F4 G4 = Anfang g¹, Mitte e¹–f¹, Ende g¹ korrekt.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "aural.l1.pitch-intervals.card-repeat",
+    "contentVersion": 11,
+    "fingerprint": "dc1f5dc86c4a42ee086aa2dc9bc5163300e4a5648031f940f6962b6458e10717",
+    "result": "bestanden",
+    "remark": "F4/2 F4/2: zwei Einsätze ohne Haltebogen; korrekt.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "aural.l1.pitch-intervals.card-same",
+    "contentVersion": 11,
+    "fingerprint": "c7e8782b5e76c2570edf3d6fdaad49151462794939ea64981cb2a628133743f5",
+    "result": "bestanden",
+    "remark": "A = B = F G A G; Definition „gleich“ (Tonhöhen, Reihenfolge, Dauern) entspricht Engine (soundKey mit MIDI).",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "aural.l1.pitch-intervals.card-thirds",
+    "contentVersion": 11,
+    "fingerprint": "7e4b31923c5fae28c8a086b7cc471705eabaea3cde8e29382f6baf501f5b02bd",
+    "result": "bestanden",
+    "remark": "E4–G4 = 3 HT = m3, F4–A4 = 4 HT = M3 (eigene Tabelle, tonal, mt21c 5.2). Z5 behoben: US/GB „Both are thirds“.",
+    "findings": []
+  },
+  {
+    "kind": "lessons",
+    "id": "aural.l1.pitch-intervals.direction",
+    "contentVersion": 11,
+    "fingerprint": "d70700044f5f060536cab5545ccda1ee53e56da7b5544b9a429eaeaab319537d",
+    "result": "bestanden",
+    "remark": "Titel/Karten korrekt. Z6 kein Sachfehler (Hörschwierigkeit offen); Z7 kein Fehler, Verbesserung empfohlen.",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "aural.l1.pitch-intervals.direction.exercises",
+    "contentVersion": 11,
+    "fingerprint": "57ec2a0f705d60ecabd04efdc4fea562902f34b321249648e67658a53609e974",
+    "result": "bestanden",
+    "remark": "Richtung = Vorzeichen der MIDI-Differenz: 0 Abweichungen (eigene Rechnung, 4000 Items); kleinster Abstand 1 HT; Wiederholung wechselt Antwort; H1–H2 ohne Lösung.",
+    "findings": [
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Hinweis 2 (Z7) nennt Rhythmus/Notenbild/historische Quellen – für Tonrichtung unspezifisch; kein Sachfehler.",
+        "evidence": "Text T21"
+      }
+    ]
+  },
+  {
+    "kind": "lessons",
+    "id": "aural.l1.pitch-intervals.intervals",
+    "contentVersion": 14,
+    "fingerprint": "28300032f91ecadfdfd6042d50d69f27739115df728479cb4c685b43a1826373",
+    "result": "bestanden",
+    "remark": "Titel und Kartenfolge korrekt. Z1 trifft zu, der Fehler sitzt aber im Hinweis 2 des Übungssatzes (dort nachbessern).",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "aural.l1.pitch-intervals.intervals.exercises",
+    "contentVersion": 14,
+    "fingerprint": "d41fb94ece114a9fecfe73030c0e82f07b4665ca458d7f9af30f9629c7dd82ee",
+    "result": "nachbessern",
+    "remark": "Hinweis 2 nennt die Halbtonzahl und macht die Hörfrage mit der Karte ohne Hören lösbar (Z1). EN-Erklärung „The interval is major third.“ ohne Artikel.",
+    "findings": [
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "fehler",
+        "text": "Hinweis 2 der INTERVAL_IDENTIFY_AURAL-Aufgaben („Der Klangabstand beträgt 4 Halbtöne“ / „4 half steps“ / „4 semitones“) liefert zusammen mit den Karten (m3=3, M3=4, P4=5, P5=7) die Lösung ohne Hören; Hinweise 1–2 zählen nach F11 zur 80-%-Quote. In 192/192 Hinweistexten je Spezifikation (64 Seeds × 3 Sprachen) enthalten.",
+        "evidence": "check.ts (Regex auf Hinweis 1–2, 64 Seeds); de.ts intervalHint2; mt21c 5.2 Halbtontabelle; ADR/F11-Regel CLAUDE.md"
+      },
+      {
+        "area": "sprache-en-us",
+        "locale": "en-US",
+        "severity": "fehler",
+        "text": "Hinweis 3/Erklärung: „The interval is major third.“ – Artikel fehlt („is a major third“ / „a perfect fourth“).",
+        "evidence": "en-us.ts intervalExplanation „The interval is {{answer}}.“"
+      },
+      {
+        "area": "sprache-en-gb",
+        "locale": "en-GB",
+        "severity": "fehler",
+        "text": "Gleicher Artikelfehler in en-GB (Text erbt en-US).",
+        "evidence": "Prüfmappe T51/T84"
+      },
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "SING_INTERVAL Hinweis 1 „wie viele Tonnamen du nach oben zählst“ lässt offen, ob der Ausgangston mitzählt (Quarte von C: C D E F); „einschließlich des Ausgangstons“ ergänzen.",
+        "evidence": "eigene Zählung; Hinweis T87"
+      },
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "SIGHT_SING „Singe die notierte Tonhöhe“ setzt Violinschlüssel-Lesen voraus, das weder die Karten noch die Fähigkeitsvoraussetzungen sichern (lösbar nur über den Hilfeton in Hinweis 2).",
+        "evidence": "learning-path.ts; Fähigkeit aural.third-fourth-fifth nur ← aural.pitch-direction"
+      },
+      {
+        "area": "sprache-de",
+        "locale": "de",
+        "severity": "hinweis",
+        "text": "„singe von dort das Intervall reine Quarte aufwärts“ – Apposition ohne Anführung holprig („eine reine Quarte“).",
+        "evidence": "Sprachprüfung T86"
+      }
+    ]
+  },
+  {
+    "kind": "lessons",
+    "id": "aural.l1.pitch-intervals.melodies",
+    "contentVersion": 11,
+    "fingerprint": "8f235e02f1c53be541bfb2fc70bb78b6b04ad2759bb0eb99e14ca41e6487e8c9",
+    "result": "bestanden",
+    "remark": "Titel/Karten korrekt. Z3 kein Fehler; Z6/Hörbarkeit kleiner Unterschiede kein Sachfehler, offen für Geräte-/Betatest.",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "aural.l1.pitch-intervals.melodies.exercises",
+    "contentVersion": 11,
+    "fingerprint": "7ef4fd9c866830285c8eaebafe84eb230891536db0df62509ca847b21cc403a8",
+    "result": "bestanden",
+    "remark": "Gleich/verschieden nach MIDI-Folge: 0 Abweichungen (eigene Rechnung, 2000 Seeds), stets höchstens eine Änderung; Wiederholung wechselt Antwort; H1–H2 ohne Lösung.",
+    "findings": [
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "14 % der „verschieden“-Fälle unterscheiden sich nur um 1 Halbton, 33 % mit gleicher Kontur (Z6) – Hörschwierigkeit offen, kein Sachfehler.",
+        "evidence": "own.ts: 282/2000 und 663/2000"
+      }
+    ]
+  },
+  {
+    "kind": "units",
+    "id": "aural.l1.pulse-rhythm",
+    "contentVersion": 2,
+    "fingerprint": "a72d9cbfc32047cd7f610cee4c46fcad5f60b296d6dd42a19351a24655e41233",
+    "result": "bestanden",
+    "remark": "Titel DE/US/GB korrekt; drei Lektionen pulse/compare/choice in fachlich schlüssiger Folge.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeArticles",
+    "id": "aural.l1.pulse-rhythm.article",
+    "contentVersion": 11,
+    "fingerprint": "0f3347b1a46557cc18204d2bb264c62b51cd97c61ca658223f691f6a580a2f6d",
+    "result": "bestanden",
+    "remark": "Textgleich mit den neun Karten (gleiche Textnummern); Beispiele wie Karten geprüft. Hinweise der Karten card-steady/card-values gelten hier mit.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "aural.l1.pulse-rhythm.card-changed",
+    "contentVersion": 11,
+    "fingerprint": "f3f43a0e80d3dffff6be7e8c505dc7a2842414ab0dab85d75bb863cd35076f86",
+    "result": "bestanden",
+    "remark": "A: Achtel bei 0/½ (Zählzeit 1), B: bei 1/1½ (Zählzeit 2); je 5 Einsätze, 4/4 voll. Glossar US/GB korrekt.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "aural.l1.pulse-rhythm.card-compare",
+    "contentVersion": 11,
+    "fingerprint": "ee954170418f57c10cc66e2c26e79ddb8399bb2b6a6178b73a3c04bd9bf09091",
+    "result": "bestanden",
+    "remark": "A = B = G4/4 G4/8 G4/8 G4/4 G4/4; zweite Zählzeit geteilt, Bildunterschriften stimmen.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "aural.l1.pulse-rhythm.card-group-start",
+    "contentVersion": 11,
+    "fingerprint": "77cd49cb9d9c0e5bc6a5e176b25f1d62796dd8890cdb3e2946377a969daa14e4",
+    "result": "bestanden",
+    "remark": "Zählregel 1–2–3–4 korrekt. Z2 kein Fehler: Lautstärke/Höhe ausdrücklich auf das Kartenbeispiel („hier“) bezogen; die Aufgabe nennt selbst den höheren Startklang.",
+    "findings": [
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Übungsaufgabe spielt Gruppenanfang nur als höheren Klavierton (C6 statt G5), ohne Lautstärkeakzent; Satz „In den Aufgaben markiert nur die höhere Tonhöhe den Anfang“ wäre klarer.",
+        "evidence": "apps/mobile/src/exercises/play-listening.ts (playPitch ohne Velocity); listening.ts generateListening pulse"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "aural.l1.pulse-rhythm.card-match",
+    "contentVersion": 11,
+    "fingerprint": "da320fac3111e74c257a4ffff9eefe2b9f34246c4d1084e9cfdf4f609aae3a49",
+    "result": "bestanden",
+    "remark": "G4/4 G4/4 G4/8 G4/8 G4/4: Achtel bei Zählzeit 3 und 3½; Aussage „genau ein vollständiger Takt, drei verschiedene Rhythmen“ stimmt mit Generator.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "aural.l1.pulse-rhythm.card-pulse-rhythm",
+    "contentVersion": 11,
+    "fingerprint": "fd5d246c27c11c7fa522d1ddebf55bb51852c9af0691ea0e9acd4fbe1cfc3d2c",
+    "result": "bestanden",
+    "remark": "Vier Viertel bzw. Achtelpaar auf Zählzeit 1 korrekt beschrieben; Puls = Schlag nach mt21c 4.4.",
+    "findings": [
+      {
+        "area": "sprache-en-us",
+        "locale": "en-US",
+        "severity": "hinweis",
+        "text": "„several starts within a pulse beat and silent passages“ ist syntaktisch mehrdeutig (silent passages within a beat?); Umstellung empfohlen. Gilt auch en-GB.",
+        "evidence": "Lesart des Satzes"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "aural.l1.pulse-rhythm.card-rest-choice",
+    "contentVersion": 11,
+    "fingerprint": "ab514721341ccfbe15253b9d5a4ac90e1cd4fc46d182991ed724db81e05b899d",
+    "result": "bestanden",
+    "remark": "G4/4 r/8 G4/8…: Achtelpause nach erster Viertel korrekt; alle sechs Generator-Rhythmen beginnen mit Ton, ohne Punktierung/Vorzeichen. Z4: fachlich kein Fehler, Hörbarkeit offen.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "aural.l1.pulse-rhythm.card-silence",
+    "contentVersion": 11,
+    "fingerprint": "1aa8fa548295f1b87869b911f26702482331a53db6ba4e794fd37e14fd0d2648",
+    "result": "bestanden",
+    "remark": "Viertelpause von Zählzeit 3 bis 4 (Einsätze 0, ½, 1, 3); Pause = notierte Stille (Wikipedia „Rest (music)“). Korrekt.",
+    "findings": []
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "aural.l1.pulse-rhythm.card-steady",
+    "contentVersion": 11,
+    "fingerprint": "14878cc8a852f43e449fdf85c2a750423256c98b23d4bd7980a640ecf016e7ef",
+    "result": "bestanden",
+    "remark": "2/4- und 3/4-Gruppen korrekt; Puls als regelmäßiger Schlag (mt21c 4.4). Z2 kein Fehler.",
+    "findings": [
+      {
+        "area": "sprache-de",
+        "locale": "de",
+        "severity": "hinweis",
+        "text": "„Zwischen zwei Gruppenanfängen zählen alle Schläge derselben Gruppe“ ist holprig; klarer: „gehören alle Schläge zur selben Gruppe“ (wie EN).",
+        "evidence": "Sprachprüfung"
+      }
+    ]
+  },
+  {
+    "kind": "knowledgeCards",
+    "id": "aural.l1.pulse-rhythm.card-values",
+    "contentVersion": 11,
+    "fingerprint": "fe8ca352153b9c3049bc8cde30f5c9997fa63124fc651387615a96b6921db0da",
+    "result": "bestanden",
+    "remark": "Viertel = ein Pulsschlag, zwei Achtel teilen ihn; Summe 8/8. Glossar US/GB korrekt.",
+    "findings": [
+      {
+        "area": "sprache-de",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "„Alle Bilder bilden denselben vollständigen Vier-Viertel-Takt“: die Bilder zeigen verschiedene Rhythmen; gemeint ist „je einen vollständigen 4/4-Takt“. EN „the same complete four-four measure/bar“ ebenso.",
+        "evidence": "Eigene Rechnung: drei Kandidaten mit verschiedenen Einsatzmustern, je 8 Achtel"
+      }
+    ]
+  },
+  {
+    "kind": "lessons",
+    "id": "aural.l1.pulse-rhythm.choice",
+    "contentVersion": 11,
+    "fingerprint": "ed84cd4b7fab168c794c7cbd9896b6349421905f962614936b7b93d6a099ab44",
+    "result": "bestanden",
+    "remark": "Titel und Kartenfolge (match, values, rest-choice) schlüssig. Z4 fachlich kein Fehler; Lücken-Hörbarkeit offen (Klang nicht bewertet).",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "aural.l1.pulse-rhythm.choice.exercises",
+    "contentVersion": 11,
+    "fingerprint": "b722d16b0462cc1de6b00774bae42d379a98f77210ed20405d6c1a1340926d3a",
+    "result": "bestanden",
+    "remark": "64 Seeds + Wiederholung: Engine-Lösung = eigene Bruchrechnung der 6 Quellrhythmen (0 Abweichungen, 2000 Seeds); drei Kandidaten stets paarweise verschieden; H1–H2 allgemein, verraten nichts.",
+    "findings": []
+  },
+  {
+    "kind": "lessons",
+    "id": "aural.l1.pulse-rhythm.compare",
+    "contentVersion": 11,
+    "fingerprint": "d2330425f07237e08f7c9f3701378f0d489acb8921f82bb91adcddf94cd21874",
+    "result": "bestanden",
+    "remark": "Titel und Karten compare/changed/silence fachlich korrekt und aufeinander aufbauend.",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "aural.l1.pulse-rhythm.compare.exercises",
+    "contentVersion": 11,
+    "fingerprint": "693d9f1d2fbfc7514f6de234473d4176c0dce1a7691d85617309aed6020f0a95",
+    "result": "bestanden",
+    "remark": "Gleich/verschieden nach Einsatz+Dauer: 0 Abweichungen eigene Rechnung (2000 Seeds); Wiederholung wechselt stets Antwort; Trennpause 0,75 s gehört nicht zum Takt; H1–H2 ohne Lösung.",
+    "findings": []
+  },
+  {
+    "kind": "lessons",
+    "id": "aural.l1.pulse-rhythm.pulse",
+    "contentVersion": 11,
+    "fingerprint": "99c45ba9bc4a9c575f6ac9dac4ac486d0e61e3d24eeec7025419793260683ea4",
+    "result": "bestanden",
+    "remark": "Titel/Karten passen. Z2 kein Fehler; Z7 kein Fehler (Hinweis 2 sachlich richtig, aber unspezifisch – Verbesserung empfohlen).",
+    "findings": []
+  },
+  {
+    "kind": "exerciseSets",
+    "id": "aural.l1.pulse-rhythm.pulse.exercises",
+    "contentVersion": 11,
+    "fingerprint": "8301352252689d38210de8f38b14d6c67190de747296ed4ef4cb40e8576d7853",
+    "result": "bestanden",
+    "remark": "Gruppengröße = Zahl der Töne bis zum nächsten C6 (MIDI 84), Taktangabe n/4: 0 Abweichungen; Wiederholung wechselt Antwort. H1–H2 verraten nichts.",
+    "findings": [
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "hinweis",
+        "text": "Hinweis 2 (listeningHint2) erwähnt Melodie, Notenbild und historische Quellen – für Pulsgruppen ohne Bezug (Z7). Kein Sachfehler; typspezifischer Hinweis empfohlen.",
+        "evidence": "feedback.ts hintText, Text T21"
+      }
+    ]
+  },
+  {
+    "kind": "skills",
+    "id": "aural.pitch-direction",
+    "contentVersion": 3,
+    "fingerprint": "c23d64018f9b084da3809c0b12fe695e9a0f56946da61ee8edc5dd4994233200",
+    "result": "bestanden",
+    "remark": "Titel korrekt; Wurzel ohne Voraussetzung sachgerecht. Zweites Mittel nachgeholt (eigene MIDI-Rechnung 4000 Items + Engine).",
+    "findings": []
+  },
+  {
+    "kind": "skills",
+    "id": "aural.pulse",
+    "contentVersion": 3,
+    "fingerprint": "8daa9a7a3760fe4ef5b8206481c53af84b2268e76ebdecaa3e9835a50a67627e",
+    "result": "bestanden",
+    "remark": "Titel DE/US/GB korrekt; Wurzelfähigkeit ohne Notationsvoraussetzung vertretbar (Gruppen per Tonhöhenakzent).",
+    "findings": []
+  },
+  {
+    "kind": "skills",
+    "id": "aural.rhythm-choice-basic",
+    "contentVersion": 3,
+    "fingerprint": "cb45b76d7dfc21f021035740fe9ad47cf11539979e4fe4bf0d76e4149d2f7070",
+    "result": "bestanden",
+    "remark": "Titel nennt Viertel/Achtel/Pausen wie die sechs Quellrhythmen; Kanten same-different-rhythm und rhythm.read-basic sachgerecht. US quarter/eighth, GB crotchet/quaver.",
+    "findings": []
+  },
+  {
+    "kind": "skills",
+    "id": "aural.same-different-melody",
+    "contentVersion": 2,
+    "fingerprint": "0f9b660040219b6008b52d764132dc6018051da29793dd1c2bf39a19e8e49ee4",
+    "result": "bestanden",
+    "remark": "Titel korrekt, Kante pitch-direction plausibel. Zweites Mittel nachgeholt: höchstens eine Tonänderung in 2000 Fällen (eigene Rechnung).",
+    "findings": []
+  },
+  {
+    "kind": "skills",
+    "id": "aural.same-different-rhythm",
+    "contentVersion": 2,
+    "fingerprint": "048910ab3705efa574dc95a56557b1e50bb865dd5d772dd09f23c451f95d0945",
+    "result": "bestanden",
+    "remark": "Titel korrekt; Kante aural.pulse plausibel.",
+    "findings": []
+  },
+  {
+    "kind": "skills",
+    "id": "aural.third-fourth-fifth",
+    "contentVersion": 2,
+    "fingerprint": "0b684d6f5588586a4345d2eaf4482bd9040e473a17b609cabc32b7a1ae8d6062",
+    "result": "nachbessern",
+    "remark": "Titel korrekt, aber Voraussetzungen unvollständig: Inhalte setzen Halbton, Stammtonzählung und Notenlesen voraus; Einheit ist ohne Intervall-/Notationseinheiten offen.",
+    "findings": [
+      {
+        "area": "fachlich",
+        "locale": "alle",
+        "severity": "fehler",
+        "text": "Einzige Voraussetzung aural.pitch-direction. Karten (card-thirds, card-fourth-fifth) und Hinweise verwenden Halbtonzahlen und Stammtonzählung, SIGHT_SING verlangt Notenlesen; keine Karte führt diese Begriffe ein. Lernpfad öffnet aural.l1.pitch-intervals ohne Intervall-/Notationseinheiten. Kante zu interval.generic-size/interval.semitone-distance ergänzen oder Begriffe auf den Karten einführen.",
+        "evidence": "learning-path.ts (Freischaltung nur über Skill-Prerequisites); catalogue.json skills; graph-stufe-1.md G2"
+      }
+    ]
+  }
+]

@@ -2,7 +2,7 @@
 
 <!-- Erzeugt mit pnpm curriculum:render; Änderungen an Katalog, Plan oder Übersetzungen vornehmen. -->
 
-Katalog-/Planversion 33. 18 Bereiche, 39 Bereichsstufen, 66 Einheiten und 200 Fähigkeiten.
+Katalog-/Planversion 34. 18 Bereiche, 39 Bereichsstufen, 66 Einheiten und 200 Fähigkeiten.
 
 Pfeile zeigen von der Voraussetzung zum folgenden Lernziel. Die Reihenfolge ist eine mögliche Reihenfolge für die Planung; unabhängige Zweige bleiben im Graphen unabhängig. Die Tabellen zeigen alle direkten Voraussetzungen, auch über Bereichsgrenzen hinweg.
 
@@ -168,6 +168,7 @@ flowchart TD
   u1 --> u8
   u7 --> u8
   u6 --> u9
+  u8 --> u10
   u11 --> u12
   u1 --> u13
   u3 --> u13
@@ -545,7 +546,7 @@ flowchart TD
 ```mermaid
 flowchart TD
   subgraph level2["Stufe 2"]
-    s59["Dur-Tonartvorzeichnungen mit bis zu zwei Kreuze oder b im Violinschlüssel zuordnen"]
+    s59["Dur-Tonartvorzeichnungen im Violinschlüssel zuordnen, die höchstens zwei Kreuze oder b enthalten"]
     s60["Ganz- und Halbtonfolge einer Dur-Tonleiter zuordnen"]
     s61["Dur-Tonleitern mit bis zu drei Vorzeichen (Kreuzen oder b) schreiben"]
     s62["Grundton und Tonleiterstufen einer Dur-Tonleiter zuordnen"]
@@ -598,7 +599,7 @@ flowchart TD
 
 | Stufe / Einheit | Fähigkeit (DE) | Skill-ID | Ziel (EN-US / EN-GB) | Direkte Voraussetzungen | Status |
 |---|---|---|---|---|---|
-| 2 · Tonartvorzeichnungen im Violinschlüssel | Dur-Tonartvorzeichnungen mit bis zu zwei Kreuze oder b im Violinschlüssel zuordnen | `key.signature-read-treble` | Identify major key signatures with up to two sharps or flats in the treble clef | `notation.treble-natural`, `notation.accidentals`, `notation.octave-register` | entwurf |
+| 2 · Tonartvorzeichnungen im Violinschlüssel | Dur-Tonartvorzeichnungen im Violinschlüssel zuordnen, die höchstens zwei Kreuze oder b enthalten | `key.signature-read-treble` | Identify major key signatures with up to two sharps or flats in the treble clef | `notation.treble-natural`, `notation.accidentals`, `notation.octave-register` | entwurf |
 | 2 · Dur aufbauen | Ganz- und Halbtonfolge einer Dur-Tonleiter zuordnen | `scale.major-pattern` | Identify the whole step and half step pattern of a major scale / Identify the tone and semitone pattern of a major scale | `notation.semitone`, `interval.generic-size` | entwurf |
 | 2 · Dur aufbauen | Dur-Tonleitern mit bis zu drei Vorzeichen (Kreuzen oder b) schreiben | `scale.major-build` | Write major scales with up to three sharps or flats | `scale.major-pattern`, `notation.write-pitch` | entwurf |
 | 2 · Dur aufbauen | Grundton und Tonleiterstufen einer Dur-Tonleiter zuordnen | `scale.tonic` | Identify the tonic and scale degrees of a major scale | `scale.major-build` | entwurf |
@@ -719,19 +720,23 @@ flowchart TD
     s172["Bass singen"]
   end
   s21["Kurze Rhythmen mit Viertelnoten, Achtelnoten und Pausen lesen · anderer Bereich"]
+  s26["Kleine und große Terzen im Notenbild unterscheiden · anderer Bereich"]
+  s27["Reine Quarte, Quinte und Oktave im Notenbild bestimmen · anderer Bereich"]
   s46["Einfach punktierte Notenwerte zusammensetzen · anderer Bereich"]
   s51["Zweiteilige und dreiteilige Zählzeiten in 3/4 und 6/8 unterscheiden · anderer Bereich"]
   s74["Grundstellung, erste und zweite Umkehrung bestimmen · anderer Bereich"]
   s134["Septakkordumkehrungen schreiben · anderer Bereich"]
   s5["Stammtöne von e¹ bis f² im Violinschlüssel lesen · anderer Bereich"]
   s43["Geltung von Versetzungszeichen im selben Takt beachten (gleicher Ton, gleiche Oktavlage) · anderer Bereich"]
-  s59["Dur-Tonartvorzeichnungen mit bis zu zwei Kreuze oder b im Violinschlüssel zuordnen · anderer Bereich"]
+  s59["Dur-Tonartvorzeichnungen im Violinschlüssel zuordnen, die höchstens zwei Kreuze oder b enthalten · anderer Bereich"]
   s40["Stammtöne von c bis c¹ im Bassschlüssel lesen · anderer Bereich"]
   s28 --> s29
   s29 --> s30
   s21 -.-> s30
   s31 --> s32
   s31 --> s33
+  s26 -.-> s33
+  s27 -.-> s33
   s30 --> s76
   s46 -.-> s76
   s28 --> s77
@@ -784,7 +789,7 @@ flowchart TD
 | 1 · Puls und Rhythmus hören | Gehörten Rhythmus aus Vierteln, Achteln und Pausen einem Notenbild zuordnen | `aural.rhythm-choice-basic` | Match a heard rhythm of quarter notes, eighth notes and rests to notation / Match a heard rhythm of crotchets, quavers and rests to notation | `aural.same-different-rhythm`, `rhythm.read-basic` | entwurf |
 | 1 · Tonhöhen und erste Intervalle hören | Höher, tiefer oder gleich: Tonrichtung nach Gehör unterscheiden | `aural.pitch-direction` | Distinguish higher, lower and repeated pitches by ear | — | entwurf |
 | 1 · Tonhöhen und erste Intervalle hören | Gleiche und verschiedene kurze Tonfolgen hören | `aural.same-different-melody` | Hear whether two short melodies are the same or different | `aural.pitch-direction` | entwurf |
-| 1 · Tonhöhen und erste Intervalle hören | Kleine und große Terz sowie reine Quarte und Quinte aufwärts hören | `aural.third-fourth-fifth` | Recognize ascending minor and major thirds, perfect fourths and fifths / Recognise ascending minor and major thirds, perfect fourths and fifths | `aural.pitch-direction` | entwurf |
+| 1 · Tonhöhen und erste Intervalle hören | Kleine und große Terz sowie reine Quarte und Quinte aufwärts hören | `aural.third-fourth-fifth` | Recognize ascending minor and major thirds, perfect fourths and fifths / Recognise ascending minor and major thirds, perfect fourths and fifths | `aural.pitch-direction`, `interval.thirds`, `interval.perfect-fourth-fifth-octave` | entwurf |
 | 2 · Rhythmus genauer hören | Gehörte punktierte Rhythmen einem Notenbild zuordnen | `aural.rhythm-choice-dotted` | Match heard dotted rhythms to notation | `aural.rhythm-choice-basic`, `rhythm.dotted-values` | entwurf |
 | 2 · Rhythmus genauer hören | Zwei- und dreiteilige Zählzeiten hören | `aural.simple-compound-pulse` | Hear duple and triple beat subdivisions | `aural.pulse`, `rhythm.compound-meter` | entwurf |
 | 2 · Rhythmus genauer hören | Fehlenden Rhythmusbaustein nach Gehör auswählen | `aural.rhythm-completion` | Choose a missing rhythm pattern by ear | `aural.rhythm-choice-dotted`, `rhythm.read-basic` | entwurf |

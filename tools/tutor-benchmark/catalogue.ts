@@ -308,8 +308,15 @@ export function buildBenchmarkCatalogue(): BenchmarkCatalogue {
   });
   const seen = new Set<string>();
   const entries: { source: ReportSource; item: ExerciseItem }[] = [];
-  // P2.18 is a frozen comparison. Stage-three cases get their own calibration in P3.18.
-  for (const record of course.lessons.filter((lesson) => lesson.contentVersion < 15)) {
+  // P2.18 is a frozen comparison of levels 1–2. Stage-three cases get their own calibration in P3.18.
+  // Select by level, not content version: corrected level-1/2 lessons keep a higher version (M5-K1).
+  const levelOf = new Map(
+    course.units.map((unit) => [
+      unit.id,
+      course.levels.find((level) => level.id === unit.levelId)?.number,
+    ]),
+  );
+  for (const record of course.lessons.filter((lesson) => (levelOf.get(lesson.unitId) ?? 99) <= 2)) {
     const lesson = resolveLesson(course, record.id);
     if (!lesson) throw new Error('Lektion fehlt');
     const seed = 'tutor-catalogue-v1',

@@ -3,6 +3,7 @@ import { onboard, audit, noOverflow } from './helpers.mjs';
 import { RESOURCES } from '../../packages/i18n/src/resources.ts';
 import { historyJourneyMessages } from '../../packages/i18n/src/history-journey-draft.ts';
 import { historyStops } from '../../packages/content/src/history-journey-draft.ts';
+import { catalogue } from '../../packages/content/src/authoring.ts';
 import { createHistoryJourneyText } from '../../packages/i18n/src/history-journey-text.ts';
 
 const production = process.env.HARMONIA_QA_VARIANT === 'production';
@@ -140,7 +141,12 @@ for (const locale of ['de-DE', 'en-US', 'en-GB']) {
           await expect(page.getByText(articleUi.draft, { exact: true })).toBeVisible();
           const source = new URL(page.url()).searchParams;
           expect(source.get('articleId')).toBe(stop.source.articleId);
-          expect(source.get('version')).toBe('30');
+          expect(source.get('version')).toBe(
+            String(
+              catalogue.knowledgeArticles.find((article) => article.id === stop.source.articleId)
+                ?.contentVersion,
+            ),
+          );
           expect(source.get('locale')).toBe(language);
           expect(source.get('section')).toBe(String(stop.source.section));
           expect(source.get('digest')).toMatch(/^[a-f0-9]{64}$/);

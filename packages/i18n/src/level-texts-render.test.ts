@@ -116,7 +116,9 @@ describe('Stufe 1–2 Korrekturen', () => {
     const i18n = instance(locale);
     expect(i18n.t('content.historySourcesStart.card9Body' as never)).toContain('Authorship asks');
     expect(i18n.t('content.historyOverviewStart.card6Body' as never)).toContain('Function asks');
-    expect(i18n.t('content.historyOverviewStart.card8Body' as never)).toMatch(/^Source label may/);
+    expect(i18n.t('content.historyOverviewStart.card8Body' as never)).toMatch(
+      /^A source label may/,
+    );
   });
 });
 

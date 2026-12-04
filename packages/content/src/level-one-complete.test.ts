@@ -92,28 +92,25 @@ describe('Vollständige interne Stufe 1', () => {
     });
   });
   it('vier Einheiten haben je 8/10/12 Aufgaben, neun Karten und eigene vollständige Beispiele', () => {
-    const revisedHistory = [
-      'history.l1.sources.context',
-      'history.l1.overview.genre',
-      'history.l1.overview.observation',
-    ];
+    const revised = new Map([
+      ['history.l1.sources.context', 12],
+      ['history.l1.overview.periods', 34],
+      ['history.l1.overview.genre', 34],
+      ['history.l1.overview.observation', 34],
+      ['aural.l1.pitch-intervals.intervals', 34],
+    ]);
     expect(newLessons).toHaveLength(12);
     for (const unit of units) {
       const lessons = newLessons.filter((l) => l.unitId === unit);
       expect(lessons.map((l) => required(resolveLesson(catalogue, l.id)).exercises.length)).toEqual(
         [8, 10, 12],
       );
-      expect(
-        lessons.every(
-          (l) =>
-            l.contentVersion ===
-              (l.id === 'aural.l1.pitch-intervals.intervals'
-                ? 14
-                : revisedHistory.includes(l.id)
-                  ? 12
-                  : 11) && l.status === 'entwurf',
-        ),
-      ).toBe(true);
+      for (const lesson of lessons) {
+        expect(lesson).toMatchObject({
+          status: 'entwurf',
+          contentVersion: revised.get(lesson.id) ?? 11,
+        });
+      }
       expect(catalogue.knowledgeCards.filter((c) => c.id.startsWith(unit + '.'))).toHaveLength(9);
       expect(
         catalogue.knowledgeArticles.find((a) => a.id === unit + '.article')?.sections,

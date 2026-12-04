@@ -10,6 +10,7 @@ import {
 import plan from '../packages/content/src/curriculum-plan.json' with { type: 'json' };
 import { RESOURCES, checkTranslations } from '../packages/i18n/src/index.ts';
 import { createProtocol } from './content-review/protocol.mjs';
+import { checkContentLanguage } from './check-content-language.mjs';
 import {
   contentMessages,
   messages,
@@ -41,6 +42,8 @@ async function run() {
   );
   const translations = checkTranslations(authoredResources);
   if (translations.length > 0) throw new Error(translations.join('\n'));
+  const languageProblems = checkContentLanguage(catalogue, contentMessages);
+  if (languageProblems.length > 0) throw new Error(languageProblems.join('\n'));
   const published = publicCatalogue(catalogue);
   const values = [
     published,

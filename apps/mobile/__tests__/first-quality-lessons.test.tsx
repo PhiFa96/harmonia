@@ -101,7 +101,7 @@ describe('Erste Intervallqualitäten im Lektionsspieler', () => {
     ['distance', 8],
     ['thirds', 10],
     ['perfect', 12],
-  ] as const)('%s speichert %s echte visuelle Antworten in Version 10', async (name, newCount) => {
+  ] as const)('%s speichert %s visuelle Antworten versioniert', async (name, newCount) => {
     await renderRouter('./src/app', {
       initialUrl: `/lesson?id=intervals.l1.first-qualities.${name}`,
     });
@@ -123,7 +123,7 @@ describe('Erste Intervallqualitäten im Lektionsspieler', () => {
     const saved = required(mockSave.mock.calls[0]?.[0]);
     expect(saved.session.lesson).toMatchObject({
       id: `intervals.l1.first-qualities.${name}`,
-      contentVersion: 10,
+      contentVersion: name === 'distance' ? 10 : 34,
     });
     expect(saved.summary).toMatchObject({ answered: count, correct: count, skipped: 0 });
     expect(saved.session.initial.records.map((r) => r.result.answer)).toEqual(

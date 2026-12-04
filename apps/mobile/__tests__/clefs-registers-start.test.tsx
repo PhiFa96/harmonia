@@ -114,7 +114,7 @@ async function answer(item: ExerciseItem, wrong = false) {
 }
 describe('Bassschlüssel und Oktavnamen im App-Spieler', () => {
   it.each(['bass', 'grand', 'names'])(
-    '%s: vollständig bearbeiten und als Version 12 speichern',
+    '%s: vollständig bearbeiten und mit aktueller Version speichern',
     async (name) => {
       const id = unit + '.' + name;
       await renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
@@ -128,7 +128,7 @@ describe('Bassschlüssel und Oktavnamen im App-Spieler', () => {
         expect(mockSave).toHaveBeenCalledTimes(1);
       });
       const saved = required(mockSave.mock.calls[0]?.[0]);
-      expect(saved.session.lesson).toMatchObject({ id, contentVersion: 12 });
+      expect(saved.session.lesson).toMatchObject({ id, contentVersion: name === 'bass' ? 34 : 12 });
       expect(saved.summary).toMatchObject({
         correct: session.initial.items.length,
         answered: session.initial.items.length,
