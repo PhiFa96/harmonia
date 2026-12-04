@@ -1,0 +1,884 @@
+[
+ {
+  "kind": "skills",
+  "id": "rhythm.barlines",
+  "contentVersion": 3,
+  "fingerprint": "99278a26bd9eee93e6ae829f67fb163a9bf69066d1315264a6ef5549febbd21e",
+  "result": "bestanden",
+  "remark": "Titel „Taktstriche und Schlussstrich lesen“ deckt Inhalt (2 Begriffe). Register: Wiederholungszeichen-Lücke und G3 kein Fehler (Titel bereits gekürzt, Struktur dokumentiert).",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Register „Wiederholungszeichen bleiben Aufgabenlücke“: kein Fehler, da der Titel seit Katalog 17 keine Wiederholung mehr verspricht. G3 (gleiche Lektionsmenge wie measure-fill): kein Fehler, strukturell.",
+    "evidence": "graph-stufe-1.md Zeile 42/86; Titel T16"
+   }
+  ]
+ },
+ {
+  "kind": "skills",
+  "id": "rhythm.beat-group",
+  "contentVersion": 2,
+  "fingerprint": "21288ff6a8326bf89eabe0749ae18a96477f8d450a45d30b538c104dd75b2446",
+  "result": "bestanden",
+  "remark": "Titel korrekt. Zweites Mittel erbracht: OMT (Gruppierung 2/3/4, betonter Taktanfang) plus Generatorprüfung. Gewichtung von Zählzeit 3 wird nicht behauptet.",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Register „zweites Inhaltsmittel“: kein Fehler. Inhalt lehrt nur betonte 1 und unbetonte übrige Zählzeiten; OMT nennt in 4/4 Zählzeit 3 mittelstark – vereinfachte, nicht widersprechende Darstellung für Stufe 1.",
+    "evidence": "OMT meter.md (Gruppierung), protonotation.md (Downbeat stark, Viertaktschlag 3 mittel): https://raw.githubusercontent.com/openmusictheory/openmusictheory.github.io/a907aa015f7ec54b925ddb070d2d36aecd0dc705/protonotation.md; Eigene Prüfung: 8400 erzeugte Aufgaben (21 Spezifikationen × Seeds 0–399), Python-Bruchrechnung"
+   }
+  ]
+ },
+ {
+  "kind": "skills",
+  "id": "rhythm.count-in",
+  "contentVersion": 3,
+  "fingerprint": "1bdbe4eaa9772e70d1bd734ac749898caf8a80b6112f7937b0f2db193f36de66",
+  "result": "bestanden",
+  "remark": "Titel DE/US/GB korrekt: US „pickup“, GB „upbeat“ (Glossar). Inhalt: voller Einzähltakt und Auftaktbestimmung.",
+  "findings": []
+ },
+ {
+  "kind": "units",
+  "id": "rhythm.l1.pulse",
+  "contentVersion": 2,
+  "fingerprint": "4020c6b93cf55a57718ce736472f69022153125097686a00c9828c9c1db08010",
+  "result": "bestanden",
+  "remark": "Einheitentitel DE/US/GB korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeArticles",
+  "id": "rhythm.l1.pulse.article",
+  "contentVersion": 6,
+  "fingerprint": "2c64f05e6518ba9dfa9562b73454ecdc1f1d9733fd4db677fa3178150d714bc8",
+  "result": "nachbessern",
+  "remark": "Fachlich korrekt (60/BPM: 1 s, 2/3 s, 0,5 s). EN-Titel und zwei Abschnitte beginnen klein (US und GB).",
+  "findings": [
+   {
+    "area": "sprache-en-us",
+    "locale": "en-US, en-GB",
+    "severity": "fehler",
+    "text": "Artikeltitel „pulse, tempo and beat groups“ sowie Abschnittstexte „pulse and rhythm have different roles …“ und „tempo is the speed …“ beginnen klein.",
+    "evidence": "pulseStart.articleTitle/rhythmArticle/tempoArticle mit $t(glossary:…) ohne _cap; Prüftext T150, T152, T153"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.pulse.card-bpm",
+  "contentVersion": 6,
+  "fingerprint": "7d626d8300a827e9ae44422458871af35347cc357b73f64e33c9ceab0a852535",
+  "result": "bestanden",
+  "remark": "Aussagen und Zeiten nachgerechnet (60/BPM; Klickabstände 1000/833/714/667/625/556/500 ms) und mit MT21C 4.4 abgeglichen; DE/US/GB stimmen überein.",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.pulse.card-compare",
+  "contentVersion": 6,
+  "fingerprint": "3090c36bedf33bf3cecc1240d8cbcbaf8a55ffea8c17571c31b279437ae52b08",
+  "result": "bestanden",
+  "remark": "Aussagen und Zeiten nachgerechnet (60/BPM; Klickabstände 1000/833/714/667/625/556/500 ms) und mit MT21C 4.4 abgeglichen; DE/US/GB stimmen überein.",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.pulse.card-count-in",
+  "contentVersion": 6,
+  "fingerprint": "c518e1e8aedc31887391631a747d756589f5f5b1e7e7f62084f9aa5fd276e260",
+  "result": "bestanden",
+  "remark": "Aussagen und Zeiten nachgerechnet (60/BPM; Klickabstände 1000/833/714/667/625/556/500 ms) und mit MT21C 4.4 abgeglichen; DE/US/GB stimmen überein.",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.pulse.card-groups",
+  "contentVersion": 6,
+  "fingerprint": "0a8043a7074ee40383b530251bc2d47729847df8cf7225d708432e16bccdab37",
+  "result": "bestanden",
+  "remark": "Aussagen und Zeiten nachgerechnet (60/BPM; Klickabstände 1000/833/714/667/625/556/500 ms) und mit MT21C 4.4 abgeglichen; DE/US/GB stimmen überein.",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.pulse.card-pulse",
+  "contentVersion": 6,
+  "fingerprint": "2416b0880dcb45d35fc272ae564f66a305baf8ef75c8c58ed78e727969280915",
+  "result": "bestanden",
+  "remark": "Aussagen und Zeiten nachgerechnet (60/BPM; Klickabstände 1000/833/714/667/625/556/500 ms) und mit MT21C 4.4 abgeglichen; DE/US/GB stimmen überein.",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.pulse.card-rhythm",
+  "contentVersion": 6,
+  "fingerprint": "8d9dc2181ece446602242ae936ad61bb4ce8802c8eb8af92636cdd853361b339",
+  "result": "nachbessern",
+  "remark": "Fachlich korrekt. EN-Text beginnt klein („rhythm is …“).",
+  "findings": [
+   {
+    "area": "sprache-en-us",
+    "locale": "en-US, en-GB",
+    "severity": "fehler",
+    "text": "Satzanfang klein: „rhythm is the sequence of sounds and rests in time.“ (Glossarverweis ohne _cap am Satzanfang).",
+    "evidence": "authored-content.json pulseStart.rhythmBody (en-US/en-GB) beginnt mit $t(glossary:rhythm_one); Prüftext rhythm.l1.pulse T12"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.pulse.card-strategy",
+  "contentVersion": 6,
+  "fingerprint": "9d40fcc9fae68370656d7273394e9c0a99bd1cb8cb95bb07826079c9a665b2a9",
+  "result": "bestanden",
+  "remark": "Fachlich korrekt. Stilhinweis: EN „record again without a score“ mehrdeutig (Notenbild vs. Bewertung).",
+  "findings": [
+   {
+    "area": "sprache-en-us",
+    "locale": "en-US, en-GB",
+    "severity": "hinweis",
+    "text": "„record again without a score“ kann als „ohne Notenbild“ gelesen werden; gemeint ist ohne Wertung („unscored“/„without grading“).",
+    "evidence": "Prüftext pulse T107"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.pulse.card-tempo",
+  "contentVersion": 6,
+  "fingerprint": "eae411f6bac694c10fa2908ddb38ce926f54fa628bdbe463a3de244ba1187dec",
+  "result": "nachbessern",
+  "remark": "Fachlich korrekt (60 BPM = 1 s, 120 BPM = 0,5 s). EN-Text beginnt klein („tempo tells you …“).",
+  "findings": [
+   {
+    "area": "sprache-en-us",
+    "locale": "en-US, en-GB",
+    "severity": "fehler",
+    "text": "Satzanfang klein: „tempo tells you how fast the underlying beats move.“",
+    "evidence": "pulseStart.tempoBody beginnt mit $t(glossary:tempo); Prüftext T48"
+   }
+  ]
+ },
+ {
+  "kind": "lessons",
+  "id": "rhythm.l1.pulse.groups",
+  "contentVersion": 6,
+  "fingerprint": "8585e568d0b8e6f57fa77c830a07a93d33c9fcb3258335aad322d88e1770a0b5",
+  "result": "bestanden",
+  "remark": "Lektionstitel korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "exerciseSets",
+  "id": "rhythm.l1.pulse.groups.exercises",
+  "contentVersion": 6,
+  "fingerprint": "2b962949bb2fec64819497bdafb2df0dfc01de94bbc638e6f14d7868ddb4003f",
+  "result": "bestanden",
+  "remark": "Begriffsfragen und Tippaufgaben (72/96/108 BPM) korrekt; Fehlerwiederholung ändert Gruppengröße. Stil: Optionen uneinheitlich groß, „beat group of four beats“ redundant.",
+  "findings": [
+   {
+    "area": "sprache-en-us",
+    "locale": "en-US, en-GB",
+    "severity": "hinweis",
+    "text": "Optionsbeschriftungen uneinheitlich (z. B. „First beat“ groß, andere klein); „beat group of four beats“ redundant.",
+    "evidence": "Prüftext pulse, Übungssatz groups"
+   },
+   {
+    "area": "didaktik",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Hinweis 3 der Tippaufgabe liest sich wie ein Ergebnisbericht („4 von 4 Schlägen innerhalb ±160 ms“); als Lösungserklärung zulässig.",
+    "evidence": "Prüftext T40/T44"
+   }
+  ]
+ },
+ {
+  "kind": "lessons",
+  "id": "rhythm.l1.pulse.steady",
+  "contentVersion": 6,
+  "fingerprint": "328f9c95d91a08563c34401635a0565432fdb358669456b8c10fd4e69c9ff7a9",
+  "result": "bestanden",
+  "remark": "Lektionstitel korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "exerciseSets",
+  "id": "rhythm.l1.pulse.steady.exercises",
+  "contentVersion": 6,
+  "fingerprint": "263c44239cadfa26231ecb26f8919b1e408068f6cc31f033bb3becda2dd7405b",
+  "result": "bestanden",
+  "remark": "Puls-Begriffsfragen korrekt; Tippaufgaben 3/4, 4/4 bei 72 BPM: Zielzeiten 0/833/1667/2500 ms nachgerechnet. Hinweise verraten nichts.",
+  "findings": []
+ },
+ {
+  "kind": "lessons",
+  "id": "rhythm.l1.pulse.tempo",
+  "contentVersion": 6,
+  "fingerprint": "72547ef83248e1c42b3af2e10dbe195b9b39741e75c7c839185fbc37b5e5728f",
+  "result": "bestanden",
+  "remark": "Lektionstitel korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "exerciseSets",
+  "id": "rhythm.l1.pulse.tempo.exercises",
+  "contentVersion": 6,
+  "fingerprint": "b61ca7cc9abe1ee8ebfa7887a01c8c51378c7d1c81216764541497dd94f6678e",
+  "result": "bestanden",
+  "remark": "Tempo-Begriffe und Tippaufgaben bei 60/90/120 BPM korrekt. Stil: „Lower tempo“ vs. „tempo“, doppelter Doppelpunkt im DE-Hinweis 3.",
+  "findings": [
+   {
+    "area": "sprache-de",
+    "locale": "de",
+    "severity": "hinweis",
+    "text": "Hinweis 3 „Höheres Tempo: Mehr Grundschläge pro Minute als zuvor: Die Abstände …“ mit zwei Doppelpunkten.",
+    "evidence": "Prüftext T61"
+   },
+   {
+    "area": "sprache-en-us",
+    "locale": "en-US, en-GB",
+    "severity": "hinweis",
+    "text": "Optionen uneinheitlich groß („Lower tempo“ / „tempo“).",
+    "evidence": "Prüftext T56"
+   }
+  ]
+ },
+ {
+  "kind": "units",
+  "id": "rhythm.l1.simple-meter",
+  "contentVersion": 2,
+  "fingerprint": "7385e246e50831ea67e91396adaaa99794879ac2d03110f7cbde4f6b58a291c4",
+  "result": "bestanden",
+  "remark": "Einheitentitel korrekt (GB „metres“).",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeArticles",
+  "id": "rhythm.l1.simple-meter.article",
+  "contentVersion": 8,
+  "fingerprint": "55653781d3ed9747a610bd5c17bf858cac5eca9607116774b6a634ee8eeb170e",
+  "result": "bestanden",
+  "remark": "Wiederholt Kartentexte; alle Dauern nachgerechnet (z. B. Auftakt 3/4: 4 Viertel = 2,667 s bei 90 BPM). Z2–Z4 kein Fehler, Stilhinweise siehe Karten.",
+  "findings": [
+   {
+    "area": "sprache-de",
+    "locale": "de",
+    "severity": "hinweis",
+    "text": "Unterschrift „Erste Achtelhälfte still“ missverständlich (gemeint: erste Hälfte des Schlags bzw. erstes Achtel); EN „First half of the beat silent“ klar.",
+    "evidence": "Score r/8 G4/8 G4/4; Kartentext T126"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.simple-meter.card-complete",
+  "contentVersion": 8,
+  "fingerprint": "5f1cef26b9fb6909f0874d6a001422c1581c519762f7cb6ccc7cff19089d79ea",
+  "result": "bestanden",
+  "remark": "3 Viertel vor dem ersten Taktstrich = voller 3/4-Takt, kein Auftakt: korrekt. Stil US „is no pickup“ → „is not a pickup“.",
+  "findings": [
+   {
+    "area": "sprache-en-us",
+    "locale": "en-US, en-GB",
+    "severity": "hinweis",
+    "text": "Titel „A full first measure is no pickup“ wenig idiomatisch („is not a pickup“).",
+    "evidence": "Prüftext T61"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.simple-meter.card-count",
+  "contentVersion": 8,
+  "fingerprint": "c8281ec74c95f24e522476d2c9dfe1871a796a083a8989667152657c0e9a9b0a",
+  "result": "bestanden",
+  "remark": "Einzähltakt 2/3/4 Schläge korrekt; Zeiten 2,000 s (3/4) und 1,333 s (2/4) bei 90 BPM nachgerechnet.",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.simple-meter.card-eighth",
+  "contentVersion": 8,
+  "fingerprint": "e39b1f82e78e62c9f24265bd0bc0b4ef8265173fe5dcc52ff2d0fcf3ad92e123",
+  "result": "bestanden",
+  "remark": "Zwei Achtel = ein Viertelschlag (MT21C 4.2, OMT rhythmicValues); Notenanfänge 1/„und“/2 im Beispiel korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.simple-meter.card-four",
+  "contentVersion": 8,
+  "fingerprint": "3765e68c3d8b2d6f90d2ef3ce66641a438dbfc17e30792b46f5031ebb32f4462",
+  "result": "bestanden",
+  "remark": "Untere 4 = Viertel als Einheit, nicht Tempo: korrekt (OMT meter, einfache Takte).",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.simple-meter.card-pickup",
+  "contentVersion": 8,
+  "fingerprint": "81ceca688a3c949dc9f887e00430d958636d87ccaf932df973fb34ff248ce49f",
+  "result": "bestanden",
+  "remark": "Auftakt 1 Viertel (3/4) bzw. 2 Achtel (4/4) vor dem ersten Taktstrich korrekt; US pickup, GB upbeat. Z3 kein Fehler.",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Z3: kein Fehler. Die Schlusstakt-Ergänzung fehlt, wird aber nicht falsch behauptet; GB „upbeat“ ist als Entsprechung von Auftakt belegt. Optional „anacrusis“ als Fachwort nennen.",
+    "evidence": "Elson, Music Dictionary 1905, archive.org cu31924021631340, Einträge „Auftakt“ (= up-beat) und „Bar“"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.simple-meter.card-read",
+  "contentVersion": 8,
+  "fingerprint": "85d126d66477efb91064f1673d8d8d658644ceb0e5c7bd37a7ba3dccf1f8323f",
+  "result": "bestanden",
+  "remark": "Beispiele nachgerechnet (8+8+4r+4+4 = 4/4; 4r+8+8+4 = 3/4); Zählpositionen stimmen. Z4 kein Fehler (Stil).",
+  "findings": [
+   {
+    "area": "sprache-de",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Z4: Zählsilbe „und“ in „auf 1 und, dann …“ ohne Anführungszeichen; Karte card-rests setzt sie bereits.",
+    "evidence": "Prüftext T129/T130 vs. T126"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.simple-meter.card-rests",
+  "contentVersion": 8,
+  "fingerprint": "3834ed123222229285301f53c166cc9e63ec100ecf9561d7ce3227e3e5ea86f7",
+  "result": "bestanden",
+  "remark": "Viertelpause = 1 Schlag, Achtelpause = halber Schlag; 3/4: Tippen auf 1 und 3 korrekt. DE-Unterschrift „Erste Achtelhälfte still“ missverständlich (Hinweis).",
+  "findings": [
+   {
+    "area": "sprache-de",
+    "locale": "de",
+    "severity": "hinweis",
+    "text": "„Erste Achtelhälfte still“ besser „Erste Schlaghälfte still“ oder „Erstes Achtel still“.",
+    "evidence": "Score r/8 G4/8 G4/4"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.simple-meter.card-three",
+  "contentVersion": 8,
+  "fingerprint": "a6f5c303f3008f151919b95853e6df9b7b9cd23f5430841ca39dd95028cd296b",
+  "result": "bestanden",
+  "remark": "3/4 = drei Viertelwerte korrekt. Z2 kein Fehler: Text betrifft geschriebene Akzente; metrische Schwere der 1 könnte ergänzt werden.",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Z2: kein Fehler. „Notenbild schreibt keine zusätzliche Betonung vor“ stimmt für Akzentzeichen; Literatur beschreibt die 1 als metrisch stärkste Zählzeit – Ergänzung empfohlen.",
+    "evidence": "https://raw.githubusercontent.com/openmusictheory/openmusictheory.github.io/a907aa015f7ec54b925ddb070d2d36aecd0dc705/protonotation.md (Downbeat stärker); https://musictheory.pugetsound.edu/mt21c/meter.html"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.simple-meter.card-two",
+  "contentVersion": 8,
+  "fingerprint": "c5bb59536ae3e91afbb197461b89e308bffa228fef55f9303c047784dfab3c83",
+  "result": "bestanden",
+  "remark": "Oberer Wert = Zahl, unterer = Einheit (MT21C 4.1); G8 G8 G4 = 2/4 nachgerechnet. Z4-Stil („auf 1 und,“).",
+  "findings": []
+ },
+ {
+  "kind": "lessons",
+  "id": "rhythm.l1.simple-meter.count-in",
+  "contentVersion": 8,
+  "fingerprint": "05046ad2c69c6a0146ff5ab0119ba195e3f8d0e02d52715cf4b2f095fb8ae69f",
+  "result": "bestanden",
+  "remark": "Lektionstitel korrekt (US pickup, GB upbeat).",
+  "findings": []
+ },
+ {
+  "kind": "exerciseSets",
+  "id": "rhythm.l1.simple-meter.count-in.exercises",
+  "contentVersion": 8,
+  "fingerprint": "365aaf662859b24fb1ce064018c08f1d267ed8b7af24c790bb411eb9e990d2d7",
+  "result": "nachbessern",
+  "remark": "Auftaktfragen korrekt (Hinweis 2 verrät nichts). Taktartfragen: Hinweis 2 „1 + 1 + 1“ verrät die Schlagzahl und damit die Lösung.",
+  "findings": [
+   {
+    "area": "didaktik",
+    "locale": "alle",
+    "severity": "fehler",
+    "text": "METER_IDENTIFY (einfache Taktarten): Hinweis 2 „Gruppiere die Einheiten so: 1 + 1 + 1. Jede Gruppe bildet einen Grundschlag.“ nennt die Zahl der Grundschläge; da sich die drei Optionen nur in dieser Zahl unterscheiden (2/3/4 × Viertel), verrät Hinweis 2 die Lösung. Hinweise 1–2 zählen nach F11 zum Bestehen.",
+    "evidence": "Prüftext simple-meter T33/T36/T39 gegen Optionen T29–T31; Seeds 0–8 durchgesehen; alle 400 Seeds: Optionen unterscheiden sich nur in der Schlagzahl"
+   },
+   {
+    "area": "didaktik",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Z1: Hinweis 1 nennt 6/8, 9/8, 12/8 bzw. Punktierung vor deren Einführung; fachlich richtig, nur Vorgriff.",
+    "evidence": "Prüftext T32; MT21C 4.4 Meter (https://musictheory.pugetsound.edu/mt21c/meter.html): zusammengesetzte Takte mit punktiertem Grundschlag"
+   }
+  ]
+ },
+ {
+  "kind": "lessons",
+  "id": "rhythm.l1.simple-meter.meter",
+  "contentVersion": 8,
+  "fingerprint": "d7a779d0f88ae8ccf425fc60dd31b56b6463bbbee213ef46d86341617f34f3b7",
+  "result": "bestanden",
+  "remark": "Lektionstitel korrekt. Z1 kein Fehler (fachlich richtiger Vorgriff auf 6/8 in Hinweis 1).",
+  "findings": [
+   {
+    "area": "didaktik",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Z1: Hinweis 1 nennt 6/8, 9/8, 12/8 bzw. Punktierung vor deren Einführung; fachlich richtig, nur Vorgriff.",
+    "evidence": "Prüftext T32; MT21C 4.4 Meter (https://musictheory.pugetsound.edu/mt21c/meter.html): zusammengesetzte Takte mit punktiertem Grundschlag"
+   }
+  ]
+ },
+ {
+  "kind": "exerciseSets",
+  "id": "rhythm.l1.simple-meter.meter.exercises",
+  "contentVersion": 8,
+  "fingerprint": "743446434bd358b3497745673324247c99451cae34fea0b4ec7e0bcbbca2a7dd",
+  "result": "nachbessern",
+  "remark": "Engine-Lösungen, Optionen, Erklärung und Fehlerwiederholung korrekt; Hinweis 2 „Gruppiere … 1 + 1 + 1“ verrät die Lösung (Optionen unterscheiden sich nur in der Schlagzahl).",
+  "findings": [
+   {
+    "area": "didaktik",
+    "locale": "alle",
+    "severity": "fehler",
+    "text": "METER_IDENTIFY (einfache Taktarten): Hinweis 2 „Gruppiere die Einheiten so: 1 + 1 + 1. Jede Gruppe bildet einen Grundschlag.“ nennt die Zahl der Grundschläge; da sich die drei Optionen nur in dieser Zahl unterscheiden (2/3/4 × Viertel), verrät Hinweis 2 die Lösung. Hinweise 1–2 zählen nach F11 zum Bestehen.",
+    "evidence": "Prüftext simple-meter T33/T36/T39 gegen Optionen T29–T31; Seeds 0–8 durchgesehen; alle 400 Seeds: Optionen unterscheiden sich nur in der Schlagzahl"
+   },
+   {
+    "area": "didaktik",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Z1: Hinweis 1 nennt 6/8, 9/8, 12/8 bzw. Punktierung vor deren Einführung; fachlich richtig, nur Vorgriff.",
+    "evidence": "Prüftext T32; MT21C 4.4 Meter (https://musictheory.pugetsound.edu/mt21c/meter.html): zusammengesetzte Takte mit punktiertem Grundschlag"
+   }
+  ]
+ },
+ {
+  "kind": "lessons",
+  "id": "rhythm.l1.simple-meter.read",
+  "contentVersion": 8,
+  "fingerprint": "770d5db4cd9fe4f9a3d73ea86f4ce02ff7d21e902a7b4d9ee27a97e6a9c8e103",
+  "result": "bestanden",
+  "remark": "Lektionstitel korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "exerciseSets",
+  "id": "rhythm.l1.simple-meter.read.exercises",
+  "contentVersion": 8,
+  "fingerprint": "26e72d44c6b3a9abdcf8a2dc4ee3d7888fb48ee03948d4b00a84779bedfd3cfb",
+  "result": "nachbessern",
+  "remark": "Notenanfänge und Pausen in 400 Seeds korrekt. Hinweis „Dieser Takt enthält 1 Notenanfänge“ / „has 1 note onsets“ ohne Singular (15 % der Seeds).",
+  "findings": [
+   {
+    "area": "sprache-de",
+    "locale": "de, en-US, en-GB",
+    "severity": "fehler",
+    "text": "Zahl ohne Pluralbehandlung: „Dieser Takt enthält 1 Notenanfänge.“ / „This measure has 1 note onsets.“ (GB „This bar has 1 note onsets.“) – in 61 von 400 Seeds der Mittipp-Spezifikation (ein einziger Notenanfang).",
+    "evidence": "Prüftext read T151; packages/i18n/src/messages/de.ts:1770 und en-us.ts:1735 ohne _one/_other; Zählung über erzeugte Aufgaben"
+   },
+   {
+    "area": "sprache-en-us",
+    "locale": "en-US, en-GB",
+    "severity": "hinweis",
+    "text": "Ergebnistext „1 of 1 note onsets“ ebenfalls ohne Singular; vertretbar, besser pluralisieren.",
+    "evidence": "en-us.ts:1726"
+   }
+  ]
+ },
+ {
+  "kind": "units",
+  "id": "rhythm.l1.values",
+  "contentVersion": 2,
+  "fingerprint": "8d05d3228411516c25df1a7805aaf160858d67a741655996b47aa84d6916ac66",
+  "result": "bestanden",
+  "remark": "Einheitentitel korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeArticles",
+  "id": "rhythm.l1.values.article",
+  "contentVersion": 7,
+  "fingerprint": "294806d78edbab13d0d017819791d1d17c551589ec04e93704a9e8d3148f8b8f",
+  "result": "nachbessern",
+  "remark": "Fachlich korrekt (Dauern, Pausenlage, Schlussstrich). Übernimmt Kartenfehler: US „A eighth note“, GB „On the staff“, kleine EN-Unterschrift. Z6 kein Fehler.",
+  "findings": [
+   {
+    "area": "sprache-en-us",
+    "locale": "en-US",
+    "severity": "fehler",
+    "text": "Falscher Artikel: „A eighth note has one flag …“ und „… a quarter note, a eighth note and two sixteenth notes“ (richtig: an eighth note).",
+    "evidence": "valuesStart.shapesBody en-US: „A $t(glossary:notes.eighth_one)“; Prüftext rhythm.l1.values T25"
+   },
+   {
+    "area": "sprache-en-gb",
+    "locale": "en-GB",
+    "severity": "fehler",
+    "text": "Falscher UK-Begriff: „On the staff, the first hangs from the fourth line …“ – im en-GB-Text fest eingetragen statt Glossar „stave“.",
+    "evidence": "valuesStart.longRestsBody en-GB; glossary.ts staff → en-GB „stave“ (Z. 256–261); CLAUDE.md staff/stave; Prüftext T77"
+   },
+   {
+    "area": "sprache-en-us",
+    "locale": "en-US, en-GB",
+    "severity": "fehler",
+    "text": "Bildunterschrift beginnt klein: „quarter rest, eighth rest and sixteenth rest, alternating with sounds“ / GB „crotchet rest, …“; alle übrigen Unterschriften beginnen groß.",
+    "evidence": "Prüftext rhythm.l1.values T81"
+   },
+   {
+    "area": "fachlich",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Z6: kein Fehler, siehe card-barlines.",
+    "evidence": "Elson, Music Dictionary 1905, archive.org cu31924021631340"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.values.card-barlines",
+  "contentVersion": 7,
+  "fingerprint": "ed3c05425f7820d304d39066918b86111d8c6a4efdd2faa5417d46b19e1db7a0",
+  "result": "bestanden",
+  "remark": "Taktstrich ohne Dauer, Schlussstrich dünn+dick; 2 Takte 4/4 = 5,333 s bei 90 BPM. Z6 kein Fehler; „oder Satzes“ wäre präziser als „Abschnitts“.",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Z6: kein Fehler. Schlussstrich am Ende eines Stücks/Satzes ist Standard; „abgeschlossener Abschnitt“ grenzt nicht vom Doppelstrich ab, der hier aber nicht gelehrt wird. Präzisierung „Stück oder Satz“ empfohlen.",
+    "evidence": "Elson, Music Dictionary 1905, archive.org cu31924021631340, Einträge „Bar, double“ und „Double bar“"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.values.card-capacity",
+  "contentVersion": 7,
+  "fingerprint": "606f0a92d243f88b201947eb195066cd298e8d6dfebc8227ce6b92c686cdba3d",
+  "result": "bestanden",
+  "remark": "2 + 1 + 1 = 4 Viertelwerte in 4/4 nachgerechnet; DE/US/GB übereinstimmend.",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.values.card-complete",
+  "contentVersion": 7,
+  "fingerprint": "cf0f8e2b90eb3a966f97146f2676a624d06bff252904489ea7698b267204bb9a",
+  "result": "bestanden",
+  "remark": "Fehlender Wert aus Summen nachgerechnet (3½ bzw. 3¾ Viertel → ½ bzw. ¼).",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.values.card-long",
+  "contentVersion": 7,
+  "fingerprint": "0947cf10311ce6cd7f7b6610ce6451ff69468b72700ca663b8e5aa8065f88202",
+  "result": "bestanden",
+  "remark": "Ganze = 4, Halbe = 2, Viertel = 1 Schlag; Halbierung (MT21C 4.2, OMT rhythmicValues). Zeiten 2,667 s nachgerechnet.",
+  "findings": []
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.values.card-long-rests",
+  "contentVersion": 7,
+  "fingerprint": "41b390605b69ecc67ff20e0f97fff598863af48f28f794e296e86c6dec17b424",
+  "result": "nachbessern",
+  "remark": "Lage der Pausen korrekt (ganze hängt an 4. Linie, halbe sitzt auf 3.). GB-Text verwendet „staff“ statt „stave“.",
+  "findings": [
+   {
+    "area": "sprache-en-gb",
+    "locale": "en-GB",
+    "severity": "fehler",
+    "text": "Falscher UK-Begriff: „On the staff, the first hangs from the fourth line …“ – im en-GB-Text fest eingetragen statt Glossar „stave“.",
+    "evidence": "valuesStart.longRestsBody en-GB; glossary.ts staff → en-GB „stave“ (Z. 256–261); CLAUDE.md staff/stave; Prüftext T77"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.values.card-shapes",
+  "contentVersion": 7,
+  "fingerprint": "92bea0c0089a7ac97c9a0f9e969a314a89301ebb6cf1d287d029f64e01afdfcc",
+  "result": "nachbessern",
+  "remark": "Kopf/Hals/Fähnchen korrekt (OMT rhythmicValues). US: zweimal „a eighth note“ statt „an eighth note“.",
+  "findings": [
+   {
+    "area": "sprache-en-us",
+    "locale": "en-US",
+    "severity": "fehler",
+    "text": "Falscher Artikel: „A eighth note has one flag …“ und „… a quarter note, a eighth note and two sixteenth notes“ (richtig: an eighth note).",
+    "evidence": "valuesStart.shapesBody en-US: „A $t(glossary:notes.eighth_one)“; Prüftext rhythm.l1.values T25"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.values.card-short",
+  "contentVersion": 7,
+  "fingerprint": "d6e54f4f73e1d4dee30edaae0f45b2c6238ae39231aef6ff2325971865de5dde",
+  "result": "bestanden",
+  "remark": "8 Achtel = 16 Sechzehntel = 1 Ganze nachgerechnet. Stil Z7: „eine Viertel-Viertel“.",
+  "findings": [
+   {
+    "area": "sprache-de",
+    "locale": "de",
+    "severity": "hinweis",
+    "text": "Z7: „Viertel-Viertel“ holprig.",
+    "evidence": "docs/quality/fachpruefung-stufe-1/rhythm.md Z7"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.values.card-short-rests",
+  "contentVersion": 7,
+  "fingerprint": "162434c63e8ce0f1e63deb7c3baed6bddb91e79cba284234344dcb15c32bdb9e",
+  "result": "nachbessern",
+  "remark": "Werte korrekt (Summe 1). EN-Unterschrift beginnt klein (US/GB). Stil Z7 „Pausen werden nicht durch Balken verbunden“.",
+  "findings": [
+   {
+    "area": "sprache-en-us",
+    "locale": "en-US, en-GB",
+    "severity": "fehler",
+    "text": "Bildunterschrift beginnt klein: „quarter rest, eighth rest and sixteenth rest, alternating with sounds“ / GB „crotchet rest, …“; alle übrigen Unterschriften beginnen groß.",
+    "evidence": "Prüftext rhythm.l1.values T81"
+   },
+   {
+    "area": "sprache-de",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Z7: „Pausen werden nicht durch Balken verbunden“ besser „Pausenzeichen tragen selbst keine Balken“.",
+    "evidence": "MT21C 4.6 (https://musictheory.pugetsound.edu/mt21c/CommonRhythmicNotationErrors.html)"
+   }
+  ]
+ },
+ {
+  "kind": "knowledgeCards",
+  "id": "rhythm.l1.values.card-silence",
+  "contentVersion": 7,
+  "fingerprint": "ab43484f52ff6b86dd3096fc56ab6636028693e91964f7601744005c032f78c8",
+  "result": "bestanden",
+  "remark": "G r G r und G/2 r/2 = je ein 4/4-Takt nachgerechnet; Pausen tragen Dauer (OMT rhythmicValues).",
+  "findings": []
+ },
+ {
+  "kind": "lessons",
+  "id": "rhythm.l1.values.fill",
+  "contentVersion": 7,
+  "fingerprint": "1968f2d69916fb58c9c64009884c68dcedbe81073e8f3c25eb0533d8e6d2a49f",
+  "result": "bestanden",
+  "remark": "Lektionstitel korrekt.",
+  "findings": []
+ },
+ {
+  "kind": "exerciseSets",
+  "id": "rhythm.l1.values.fill.exercises",
+  "contentVersion": 7,
+  "fingerprint": "2ad6420634556419bc8c08bbb4ddeb67304c2a8271927b8bcc1a497621436545",
+  "result": "bestanden",
+  "remark": "Taktlücken: 800 Seeds, Summe + Antwort = 1, Antwort eindeutig. Taktstrichfragen korrekt, aber nur 2 Optionen (Hinweis 2 wirkungslos). Z5 als Hinweis bestätigt.",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Z5: Generator erzeugt unübliche Satzbilder (Halbe auf Nicht-Halbe-Position in 112/400, benachbarte Pausen in 211/400, nur Pausen in 25/400 Seeds); Arithmetik korrekt.",
+    "evidence": "Eigene Prüfung: 8400 erzeugte Aufgaben (21 Spezifikationen × Seeds 0–399), Python-Bruchrechnung; https://musictheory.pugetsound.edu/mt21c/CommonRhythmicNotationErrors.html (Schläge sichtbar machen)"
+   },
+   {
+    "area": "didaktik",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Taktstrich/Schlussstrich: zwei Optionen, 50 % Ratequote; Hinweis 2 „Grenze auf diese beiden Begriffe ein“ ohne Wirkung.",
+    "evidence": "Prüftext T149/T153"
+   }
+  ]
+ },
+ {
+  "kind": "lessons",
+  "id": "rhythm.l1.values.notes",
+  "contentVersion": 7,
+  "fingerprint": "3af14b6db3c806d2d6ab390428fe24d7f339f245c0f1136d992dc6ffaddcb9c9",
+  "result": "bestanden",
+  "remark": "Lektionstitel korrekt. Z1 kein Fehler (Punktierung im Hinweis fachlich richtig, Vorgriff).",
+  "findings": [
+   {
+    "area": "didaktik",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Z1: kein Fehler; Hinweise/ORDER-Prompt erwähnen Punktierung, obwohl maxDots 0. Aussage „Punkt verlängert um die Hälfte“ korrekt.",
+    "evidence": "https://musictheory.pugetsound.edu/mt21c/DotsAndTies.html (4.3); https://raw.githubusercontent.com/openmusictheory/openmusictheory.github.io/a907aa015f7ec54b925ddb070d2d36aecd0dc705/rhythmicValues.md"
+   }
+  ]
+ },
+ {
+  "kind": "exerciseSets",
+  "id": "rhythm.l1.values.notes.exercises",
+  "contentVersion": 7,
+  "fingerprint": "9c17c4aa4680f03c590fe009d912a4a4488cfdd37034855b9d8a42018e1ac136",
+  "result": "bestanden",
+  "remark": "Symbolfragen, Wissensfragen und ORDER (4 Werte, beide Richtungen) in 400 Seeds korrekt, ohne Punktierung. Stil: ORDER-Prompt nennt Punktierung (Z1).",
+  "findings": [
+   {
+    "area": "didaktik",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Z1: ORDER-Prompt „einschließlich Punktierung“ und Punkt-Hinweise bei maxDots 0; fachlich richtig, Vorgriff.",
+    "evidence": "Eigene Prüfung: 8400 erzeugte Aufgaben (21 Spezifikationen × Seeds 0–399), Python-Bruchrechnung; https://musictheory.pugetsound.edu/mt21c/DotsAndTies.html"
+   }
+  ]
+ },
+ {
+  "kind": "lessons",
+  "id": "rhythm.l1.values.rests",
+  "contentVersion": 7,
+  "fingerprint": "47759483a01fb59be98f578e2e0b388d308a170e3640cc084a43cd8525709de9",
+  "result": "bestanden",
+  "remark": "Lektionstitel korrekt. Z1 kein Fehler (wie notes).",
+  "findings": [
+   {
+    "area": "didaktik",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Z1: kein Fehler; Vorgriff auf Punktierung.",
+    "evidence": "https://musictheory.pugetsound.edu/mt21c/DotsAndTies.html"
+   }
+  ]
+ },
+ {
+  "kind": "exerciseSets",
+  "id": "rhythm.l1.values.rests.exercises",
+  "contentVersion": 7,
+  "fingerprint": "da42bc35461d460e9aa9a1bb174d9f3a2026a366e4f3d694ca094ac2145e2eae",
+  "result": "bestanden",
+  "remark": "Pausensymbole und MATCH (3 Paare) korrekt. Stil: „1/1 × ganze Note“ holprig, Großschreibung nach Gedankenstrich in MATCH-Hinweis 2.",
+  "findings": [
+   {
+    "area": "sprache-de",
+    "locale": "de",
+    "severity": "hinweis",
+    "text": "Z7: „1/1 × ganze Note“ holprig; MATCH-Hinweis 2 mit Großbuchstaben nach Gedankenstrich.",
+    "evidence": "Prüftext values, Übungssatz rests"
+   }
+  ]
+ },
+ {
+  "kind": "skills",
+  "id": "rhythm.measure-fill",
+  "contentVersion": 2,
+  "fingerprint": "b683f120b426742e043d1104e44be4b2ac86b2d91f80f50ec6d10bb4a8d60641",
+  "result": "bestanden",
+  "remark": "Titel korrekt. G3/G6 kein Fehler: gleiche Lektionsmenge und redundante Kante sind strukturell und dokumentiert.",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "G3 und G6: kein Fehler; Graphstruktur, keine Inhaltsaussage.",
+    "evidence": "graph-stufe-1.md G3/G6"
+   }
+  ]
+ },
+ {
+  "kind": "skills",
+  "id": "rhythm.meter-simple",
+  "contentVersion": 3,
+  "fingerprint": "037dff5359981735bd68cd9032fa8f6c11bf0121153d58aca101f24ef8bfd2be",
+  "result": "bestanden",
+  "remark": "Titel „2/4, 3/4 und 4/4 mit Zählzeiten verbinden“ korrekt (MT21C 4.4; OMT meter: einfache Takte, unterer Wert = Grundschlag).",
+  "findings": []
+ },
+ {
+  "kind": "skills",
+  "id": "rhythm.note-values",
+  "contentVersion": 3,
+  "fingerprint": "41c15f547b09d5abae68d88eb56c27c96f843cd711ac580c04a23465a4637f83",
+  "result": "bestanden",
+  "remark": "Titel nennt nun Ganze bis Sechzehntel (frühere Graphbefund behoben). G6 kein Fehler.",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "G6: kein Fehler (redundante Kante, unschädlich).",
+    "evidence": "graph-stufe-1.md G6"
+   }
+  ]
+ },
+ {
+  "kind": "skills",
+  "id": "rhythm.pulse",
+  "contentVersion": 2,
+  "fingerprint": "a6a57706f0a6007cea9a19f48201870414f40784d220ce95233ba2a273ed9a12",
+  "result": "bestanden",
+  "remark": "Titel korrekt. Zweites Mittel erbracht: MT21C 4.4 (Puls = Beat) plus Generatorprüfung (nur Viertel, 3/4 und 4/4, 72 BPM).",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Register „zweites Inhaltsmittel“: kein Fehler; Pulsaufgaben enthalten in 400 Seeds nur gleichmäßige Viertel, Takte 3/4 und 4/4.",
+    "evidence": "https://musictheory.pugetsound.edu/mt21c/meter.html (4.4); Eigene Prüfung: 8400 erzeugte Aufgaben (21 Spezifikationen × Seeds 0–399), Python-Bruchrechnung"
+   }
+  ]
+ },
+ {
+  "kind": "skills",
+  "id": "rhythm.read-basic",
+  "contentVersion": 2,
+  "fingerprint": "0c8f7ece145783867fe49f0d2f91109e2f86349a463c2fec2d6bbea55ddb3fcd",
+  "result": "bestanden",
+  "remark": "Titel korrekt. Zweites Mittel erbracht: Generatorprüfung (Viertel/Achtel/Pausen, keine Punktierung, Notenanfänge korrekt) und OMT rhythmicValues (Pausen).",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Register „zweites Inhaltsmittel“: kein Fehler.",
+    "evidence": "https://raw.githubusercontent.com/openmusictheory/openmusictheory.github.io/a907aa015f7ec54b925ddb070d2d36aecd0dc705/rhythmicValues.md; Eigene Prüfung: 8400 erzeugte Aufgaben (21 Spezifikationen × Seeds 0–399), Python-Bruchrechnung"
+   }
+  ]
+ },
+ {
+  "kind": "skills",
+  "id": "rhythm.rests",
+  "contentVersion": 3,
+  "fingerprint": "c2c1848a7596aaa8ad2b4da052caf0502b13dc4de8101bf1a1dfb6642701ab0d",
+  "result": "bestanden",
+  "remark": "Titel „Ganze bis Sechzehntelpausen den Notenwerten zuordnen“ deckt die Aufgaben (Sechzehntelpause enthalten).",
+  "findings": []
+ },
+ {
+  "kind": "skills",
+  "id": "rhythm.tempo",
+  "contentVersion": 2,
+  "fingerprint": "eba1ab80c1f7e9c12e9c87e94daaab744a949a96f26c9745587923ed87fe0aab",
+  "result": "bestanden",
+  "remark": "Titel korrekt. Zweites Mittel erbracht (MT21C: Tempo = Geschwindigkeit des Beats, bpm). Fehlender Nachfolger kein Fehler.",
+  "findings": [
+   {
+    "area": "fachlich",
+    "locale": "alle",
+    "severity": "hinweis",
+    "text": "Register „Tempi und fehlende Nachfolger“: kein Fehler; Tempi 60/90/120 rechnen 1000/667/500 ms; Sackgasse im Graphen unschädlich.",
+    "evidence": "https://musictheory.pugetsound.edu/mt21c/meter.html (4.4: 60 bpm = 1 Schlag pro Sekunde); Eigene Prüfung: 8400 erzeugte Aufgaben (21 Spezifikationen × Seeds 0–399), Python-Bruchrechnung"
+   }
+  ]
+ }
+]
