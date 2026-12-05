@@ -163,14 +163,15 @@ Verwendet wurden Node 22.23.3, pnpm 10.34.6, Chromium 151.0.7922.173 und FFmpeg.
 | --- | --- |
 | `NODE_OPTIONS=--max-old-space-size=8192 pnpm lint` | Erfolgreich, einschließlich Paketabhängigkeiten |
 | `npm_config_workspace_concurrency=1 pnpm typecheck` | Erfolgreich für Workspace, Werkzeuge und Supabase-Funktionen |
-| `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium pnpm test:tools` | 413 Tests erfolgreich vor der FLAC-Korrektur. Der anschließende Lauf `node --test tools/content-review/sound.test.mjs` meldete 6/6, einschließlich des neuen FLAC-Tests. |
+| `pnpm test` | Erfolgreich im Wiederholungslauf. 4.042 Pakettests, 831 App-Tests in 108 Suites und 414 Werkzeugtests. Die Umgebungsvariablen stehen unter der Tabelle. |
+| `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium pnpm test:tools` | 414 Tests erfolgreich im Wiederholungslauf von `pnpm test`, einschließlich des neuen FLAC-Tests. Der gezielte Aufruf `node --test tools/content-review/sound.test.mjs` meldete 6/6. |
 | `pnpm format:check` | Erfolgreich |
 | `pnpm check:content` | Erfolgreich, 200 Fähigkeiten, 195 interne Lektionen und 0 freigegebene Lektionen |
 | `pnpm check:curriculum` | Erfolgreich, 200 Fähigkeiten vollständig zugeordnet |
 | `pnpm check:i18n` | Erfolgreich, Übersetzungen vollständig |
 | `pnpm check:content:fingerprint` | Erfolgreich, gleiche Schema-2-Prüfwerte in Node und Deno |
 
-Der erste Gesamtlauf mit `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium VITEST_MAX_WORKERS=1 npm_config_workspace_concurrency=1 NODE_OPTIONS=--max-old-space-size=4096 pnpm test` hatte beim parallel laufenden Klangexport zwei Zeitüberschreitungen in der App (829/831 App-Tests erfolgreich, 4.042 Pakettests erfolgreich). Beide App-Tests liefen anschließend isoliert erfolgreich. Der gezielte Wiederholungslauf verwendete `NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter @harmonia/mobile exec jest --runInBand --runTestsByPath __tests__/lesson.test.tsx __tests__/level-two-complete.test.tsx --testNamePattern 'öffnet aus Lernen die Einführung|chords\.l2\.inversions\.apply vollständig'`.
+Beide Gesamtläufe verwendeten `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium VITEST_MAX_WORKERS=1 npm_config_workspace_concurrency=1 NODE_OPTIONS=--max-old-space-size=4096 pnpm test`. Beim ersten Lauf mit gleichzeitigem Klangexport überschritten zwei App-Tests das Zeitlimit. Beide waren im gezielten Wiederholungslauf mit `NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter @harmonia/mobile exec jest --runInBand --runTestsByPath __tests__/lesson.test.tsx __tests__/level-two-complete.test.tsx --testNamePattern 'öffnet aus Lernen die Einführung|chords\.l2\.inversions\.apply vollständig'` erfolgreich. Der zweite Gesamtlauf nach Abschluss des Klangexports endete mit Exitcode 0.
 
 ## Grenzen der technischen Prüfung
 
