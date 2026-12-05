@@ -1,7 +1,7 @@
 import type { ResolvedKnowledgeArticle, KnowledgeLocale } from '@harmonia/content';
 import { pulseExample } from '@harmonia/exercises';
 import { engineLanguage } from '@harmonia/i18n';
-import { parseScore } from '@harmonia/notation';
+import { parseScore, usesGrandStaffImage } from '@harmonia/notation';
 import { ScoreView, GrandStaffView } from '@harmonia/notation/native';
 import { SPACE } from '@harmonia/ui';
 import { AppText, Button, Card, MusicText, useUiTheme } from '@harmonia/ui/native';
@@ -11,7 +11,6 @@ import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { EXAMPLE_BPM } from '@/exercises/play-example';
 import { KeyboardExample } from './keyboard-example';
 import { PulseExample } from './pulse-example';
-import { usesGrandStaffImage } from './example-staff-layout';
 import { useExercisePlayback } from './use-exercise-playback';
 
 export function ArticleExample({
