@@ -11,6 +11,7 @@ import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { EXAMPLE_BPM } from '@/exercises/play-example';
 import { KeyboardExample } from './keyboard-example';
 import { PulseExample } from './pulse-example';
+import { usesGrandStaffImage } from './example-staff-layout';
 import { useExercisePlayback } from './use-exercise-playback';
 
 export function ArticleExample({
@@ -19,16 +20,13 @@ export function ArticleExample({
 }: {
   readonly example: Pick<
     ResolvedKnowledgeArticle['sections'][number]['examples'][number],
-    'score' | 'caption' | 'pulse' | 'keyboard'
+    'score' | 'caption' | 'pulse' | 'keyboard' | 'staffPresentation'
   >;
   readonly locale: KnowledgeLocale;
 }) {
   const { t } = useTranslation(),
     { colors } = useUiTheme();
   const score = useMemo(() => parseScore(example.score), [example.score]);
-  const polyphonic = score.staves.some((staff) =>
-    staff.measures.some((measure) => measure.voices.length > 1),
-  );
   const pulse = useMemo(
     () => (example.pulse ? pulseExample(score, example.pulse.bpm) : undefined),
     [score, example.pulse],
@@ -63,7 +61,7 @@ export function ArticleExample({
             }}
             {...(Platform.OS === 'web' && scrollable ? { tabIndex: 0 } : {})}
           >
-            {score.staves.length === 2 && !polyphonic ? (
+            {usesGrandStaffImage(score, example.staffPresentation) ? (
               <View accessible role="img" aria-label={example.caption}>
                 <GrandStaffView score={score} staffSpace={14} color={colors.text} />
               </View>
