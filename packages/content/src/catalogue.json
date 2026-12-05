@@ -5,25 +5,25 @@
     {
       "id": "fundament",
       "contentVersion": 1,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.firstLesson.areaTitle"
     },
     {
       "id": "area.notation",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.areas.notation"
     },
     {
       "id": "area.rhythm",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.areas.rhythm"
     },
     {
       "id": "area.intervals",
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.areas.intervals"
     },
     {
@@ -41,13 +41,13 @@
     {
       "id": "area.aural",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.areas.aural"
     },
     {
       "id": "area.history",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.areas.history"
     },
     {
@@ -115,7 +115,7 @@
     {
       "id": "fundament.level-1",
       "contentVersion": 1,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.firstLesson.levelTitle",
       "areaId": "fundament",
       "number": 1
@@ -123,7 +123,7 @@
     {
       "id": "notation.level-1",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.levels.entry",
       "areaId": "area.notation",
       "number": 1
@@ -139,7 +139,7 @@
     {
       "id": "rhythm.level-1",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.levels.entry",
       "areaId": "area.rhythm",
       "number": 1
@@ -155,7 +155,7 @@
     {
       "id": "intervals.level-1",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.levels.entry",
       "areaId": "area.intervals",
       "number": 1
@@ -187,7 +187,7 @@
     {
       "id": "aural.level-1",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.levels.entry",
       "areaId": "area.aural",
       "number": 1
@@ -203,7 +203,7 @@
     {
       "id": "history.level-1",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.levels.entry",
       "areaId": "area.history",
       "number": 1
@@ -429,91 +429,91 @@
     {
       "id": "fundament.reading-and-listening",
       "contentVersion": 1,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.firstLesson.unitTitle",
       "levelId": "fundament.level-1"
     },
     {
       "id": "notation.l1.staff",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.units.notationStaff",
       "levelId": "notation.level-1"
     },
     {
       "id": "notation.l1.keyboard",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.units.notationKeyboard",
       "levelId": "notation.level-1"
     },
     {
       "id": "notation.l1.register",
       "contentVersion": 32,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.units.notationRegister",
       "levelId": "notation.level-1"
     },
     {
       "id": "rhythm.l1.pulse",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.units.rhythmPulse",
       "levelId": "rhythm.level-1"
     },
     {
       "id": "rhythm.l1.values",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.units.rhythmValues",
       "levelId": "rhythm.level-1"
     },
     {
       "id": "rhythm.l1.simple-meter",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.units.rhythmSimpleMeter",
       "levelId": "rhythm.level-1"
     },
     {
       "id": "intervals.l1.size",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.units.intervalSize",
       "levelId": "intervals.level-1"
     },
     {
       "id": "intervals.l1.first-qualities",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.units.intervalFirstQualities",
       "levelId": "intervals.level-1"
     },
     {
       "id": "aural.l1.pulse-rhythm",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.units.auralPulseRhythm",
       "levelId": "aural.level-1"
     },
     {
       "id": "aural.l1.pitch-intervals",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.units.auralPitchIntervals",
       "levelId": "aural.level-1"
     },
     {
       "id": "history.l1.sources",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.units.historySources",
       "levelId": "history.level-1"
     },
     {
       "id": "history.l1.overview",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.units.historyOverview",
       "levelId": "history.level-1"
     },
@@ -894,7 +894,7 @@
     {
       "id": "notation.note-name",
       "contentVersion": 1,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.firstLesson.notesTitle",
       "areaId": "fundament",
       "prerequisites": []
@@ -902,7 +902,7 @@
     {
       "id": "interval.identify.visual",
       "contentVersion": 1,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.firstLesson.intervalsTitle",
       "areaId": "fundament",
       "prerequisites": ["notation.note-name"]
@@ -910,7 +910,7 @@
     {
       "id": "interval.identify.aural",
       "contentVersion": 1,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.firstLesson.hearingTitle",
       "areaId": "fundament",
       "prerequisites": ["interval.identify.visual"]
@@ -918,7 +918,7 @@
     {
       "id": "notation.staff",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.staff",
       "areaId": "area.notation",
       "prerequisites": []
@@ -926,7 +926,7 @@
     {
       "id": "notation.treble-clef",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.trebleClef",
       "areaId": "area.notation",
       "prerequisites": ["notation.staff"]
@@ -934,7 +934,7 @@
     {
       "id": "notation.treble-natural",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.trebleNatural",
       "areaId": "area.notation",
       "prerequisites": ["notation.treble-clef"]
@@ -942,7 +942,7 @@
     {
       "id": "notation.keyboard-layout",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.keyboardLayout",
       "areaId": "area.notation",
       "prerequisites": []
@@ -950,7 +950,7 @@
     {
       "id": "notation.semitone",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.semitone",
       "areaId": "area.notation",
       "prerequisites": ["notation.keyboard-layout"]
@@ -958,7 +958,7 @@
     {
       "id": "notation.accidentals",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.accidentals",
       "areaId": "area.notation",
       "prerequisites": ["notation.treble-natural", "notation.semitone"]
@@ -966,7 +966,7 @@
     {
       "id": "notation.octave-register",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.octaveRegister",
       "areaId": "area.notation",
       "prerequisites": ["notation.treble-natural"]
@@ -974,7 +974,7 @@
     {
       "id": "notation.ledger-lines",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.ledgerLines",
       "areaId": "area.notation",
       "prerequisites": ["notation.staff", "notation.octave-register"]
@@ -982,7 +982,7 @@
     {
       "id": "notation.pitch-match",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.pitchMatch",
       "areaId": "area.notation",
       "prerequisites": [
@@ -994,7 +994,7 @@
     {
       "id": "rhythm.pulse",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.pulse",
       "areaId": "area.rhythm",
       "prerequisites": []
@@ -1002,7 +1002,7 @@
     {
       "id": "rhythm.tempo",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.tempo",
       "areaId": "area.rhythm",
       "prerequisites": ["rhythm.pulse"]
@@ -1010,7 +1010,7 @@
     {
       "id": "rhythm.beat-group",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.beatGroup",
       "areaId": "area.rhythm",
       "prerequisites": ["rhythm.pulse"]
@@ -1018,7 +1018,7 @@
     {
       "id": "rhythm.note-values",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.noteValues",
       "areaId": "area.rhythm",
       "prerequisites": ["rhythm.pulse"]
@@ -1026,7 +1026,7 @@
     {
       "id": "rhythm.rests",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.rests",
       "areaId": "area.rhythm",
       "prerequisites": ["rhythm.note-values"]
@@ -1034,7 +1034,7 @@
     {
       "id": "rhythm.measure-fill",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.measureFill",
       "areaId": "area.rhythm",
       "prerequisites": ["rhythm.note-values", "rhythm.rests"]
@@ -1042,7 +1042,7 @@
     {
       "id": "rhythm.barlines",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.barlines",
       "areaId": "area.rhythm",
       "prerequisites": ["rhythm.measure-fill"]
@@ -1050,7 +1050,7 @@
     {
       "id": "rhythm.meter-simple",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.meterSimple",
       "areaId": "area.rhythm",
       "prerequisites": ["rhythm.beat-group", "rhythm.note-values", "rhythm.measure-fill"]
@@ -1058,7 +1058,7 @@
     {
       "id": "rhythm.count-in",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.countIn",
       "areaId": "area.rhythm",
       "prerequisites": ["rhythm.meter-simple", "rhythm.barlines"]
@@ -1066,7 +1066,7 @@
     {
       "id": "rhythm.read-basic",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.readBasicRhythm",
       "areaId": "area.rhythm",
       "prerequisites": ["rhythm.meter-simple", "rhythm.rests"]
@@ -1074,7 +1074,7 @@
     {
       "id": "interval.generic-size",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.genericSize",
       "areaId": "area.intervals",
       "prerequisites": ["notation.treble-natural"]
@@ -1082,7 +1082,7 @@
     {
       "id": "interval.direction",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.intervalDirection",
       "areaId": "area.intervals",
       "prerequisites": ["interval.generic-size"]
@@ -1090,7 +1090,7 @@
     {
       "id": "interval.steps-leaps",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.stepsLeaps",
       "areaId": "area.intervals",
       "prerequisites": ["interval.direction"]
@@ -1098,7 +1098,7 @@
     {
       "id": "interval.semitone-distance",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.semitoneDistance",
       "areaId": "area.intervals",
       "prerequisites": ["notation.semitone", "notation.treble-natural"]
@@ -1106,7 +1106,7 @@
     {
       "id": "interval.thirds",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.thirds",
       "areaId": "area.intervals",
       "prerequisites": ["interval.generic-size", "interval.semitone-distance"]
@@ -1114,7 +1114,7 @@
     {
       "id": "interval.perfect-fourth-fifth-octave",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.perfectIntervals",
       "areaId": "area.intervals",
       "prerequisites": ["interval.generic-size", "interval.semitone-distance"]
@@ -1122,7 +1122,7 @@
     {
       "id": "aural.pulse",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.hearPulse",
       "areaId": "area.aural",
       "prerequisites": []
@@ -1130,7 +1130,7 @@
     {
       "id": "aural.same-different-rhythm",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.sameDifferentRhythm",
       "areaId": "area.aural",
       "prerequisites": ["aural.pulse"]
@@ -1138,7 +1138,7 @@
     {
       "id": "aural.rhythm-choice-basic",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.rhythmChoiceBasic",
       "areaId": "area.aural",
       "prerequisites": ["aural.same-different-rhythm", "rhythm.read-basic"]
@@ -1146,7 +1146,7 @@
     {
       "id": "aural.pitch-direction",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.hearPitchDirection",
       "areaId": "area.aural",
       "prerequisites": []
@@ -1154,7 +1154,7 @@
     {
       "id": "aural.same-different-melody",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.sameDifferentMelody",
       "areaId": "area.aural",
       "prerequisites": ["aural.pitch-direction"]
@@ -1162,7 +1162,7 @@
     {
       "id": "aural.third-fourth-fifth",
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.hearFirstIntervals",
       "areaId": "area.aural",
       "prerequisites": [
@@ -1174,7 +1174,7 @@
     {
       "id": "history.sound-source",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.soundSource",
       "areaId": "area.history",
       "prerequisites": []
@@ -1182,7 +1182,7 @@
     {
       "id": "history.source-types",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.sourceTypes",
       "areaId": "area.history",
       "prerequisites": ["history.sound-source"]
@@ -1190,7 +1190,7 @@
     {
       "id": "history.context",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.historicalContext",
       "areaId": "area.history",
       "prerequisites": ["history.source-types"]
@@ -1198,7 +1198,7 @@
     {
       "id": "history.european-timeline",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.europeanTimeline",
       "areaId": "area.history",
       "prerequisites": ["history.context"]
@@ -1206,7 +1206,7 @@
     {
       "id": "history.genre-function",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.genreFunction",
       "areaId": "area.history",
       "prerequisites": ["history.context"]
@@ -1214,7 +1214,7 @@
     {
       "id": "history.listening-observation",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.listeningObservation",
       "areaId": "area.history",
       "prerequisites": ["history.source-types", "history.context"]
@@ -2561,7 +2561,7 @@
     {
       "id": "fundament.reading-and-listening.exercises",
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.firstLesson.title",
       "skillIds": ["notation.note-name", "interval.identify.visual", "interval.identify.aural"],
       "exercises": [
@@ -2721,7 +2721,7 @@
     },
     {
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.staff.anchor.exercises",
       "titleKey": "content.notationStart.anchorLesson",
       "skillIds": ["notation.staff", "notation.treble-clef", "notation.treble-natural"],
@@ -2744,7 +2744,7 @@
     },
     {
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.staff.positions.exercises",
       "titleKey": "content.notationStart.positionsLesson",
       "skillIds": ["notation.staff", "notation.treble-clef", "notation.treble-natural"],
@@ -2767,7 +2767,7 @@
     },
     {
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.staff.reading.exercises",
       "titleKey": "content.notationStart.readingLesson",
       "skillIds": ["notation.staff", "notation.treble-clef", "notation.treble-natural"],
@@ -2790,7 +2790,7 @@
     },
     {
       "contentVersion": 4,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.keyboard.keys.exercises",
       "titleKey": "content.keyboardStart.keysLesson",
       "skillIds": ["notation.keyboard-layout"],
@@ -2814,7 +2814,7 @@
     },
     {
       "contentVersion": 4,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.keyboard.steps.exercises",
       "titleKey": "content.keyboardStart.stepsLesson",
       "skillIds": ["notation.keyboard-layout", "notation.semitone"],
@@ -2847,7 +2847,7 @@
     },
     {
       "contentVersion": 4,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.keyboard.accidentals.exercises",
       "titleKey": "content.keyboardStart.accidentalsLesson",
       "skillIds": ["notation.keyboard-layout", "notation.semitone", "notation.accidentals"],
@@ -2895,7 +2895,7 @@
     },
     {
       "contentVersion": 5,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.register.octaves.exercises",
       "titleKey": "content.registerStart.octavesLesson",
       "skillIds": ["notation.octave-register"],
@@ -2919,7 +2919,7 @@
     },
     {
       "contentVersion": 5,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.register.ledger.exercises",
       "titleKey": "content.registerStart.ledgerLesson",
       "skillIds": ["notation.octave-register", "notation.ledger-lines"],
@@ -2943,7 +2943,7 @@
     },
     {
       "contentVersion": 5,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.register.match.exercises",
       "titleKey": "content.registerStart.matchLesson",
       "skillIds": ["notation.octave-register", "notation.ledger-lines", "notation.pitch-match"],
@@ -2967,7 +2967,7 @@
     },
     {
       "contentVersion": 6,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.steady.exercises",
       "titleKey": "content.pulseStart.steadyLesson",
       "skillIds": ["rhythm.pulse"],
@@ -2998,7 +2998,7 @@
     },
     {
       "contentVersion": 6,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.tempo.exercises",
       "titleKey": "content.pulseStart.tempoLesson",
       "skillIds": ["rhythm.pulse", "rhythm.tempo"],
@@ -3029,7 +3029,7 @@
     },
     {
       "contentVersion": 6,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.groups.exercises",
       "titleKey": "content.pulseStart.groupsLesson",
       "skillIds": ["rhythm.pulse", "rhythm.tempo", "rhythm.beat-group"],
@@ -3060,7 +3060,7 @@
     },
     {
       "contentVersion": 7,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.values.notes.exercises",
       "titleKey": "content.valuesStart.notesLesson",
       "skillIds": ["rhythm.note-values"],
@@ -3102,7 +3102,7 @@
     },
     {
       "contentVersion": 7,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.values.rests.exercises",
       "titleKey": "content.valuesStart.restsLesson",
       "skillIds": ["rhythm.note-values", "rhythm.rests"],
@@ -3133,7 +3133,7 @@
     },
     {
       "contentVersion": 7,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.values.fill.exercises",
       "titleKey": "content.valuesStart.fillLesson",
       "skillIds": ["rhythm.note-values", "rhythm.rests", "rhythm.measure-fill", "rhythm.barlines"],
@@ -3173,7 +3173,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.simple-meter.meter.exercises",
       "titleKey": "content.simpleMeterStart.meterLesson",
       "skillIds": ["rhythm.meter-simple"],
@@ -3203,7 +3203,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.simple-meter.count-in.exercises",
       "titleKey": "content.simpleMeterStart.countInLesson",
       "skillIds": ["rhythm.meter-simple", "rhythm.count-in"],
@@ -3243,7 +3243,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.simple-meter.read.exercises",
       "titleKey": "content.simpleMeterStart.readLesson",
       "skillIds": ["rhythm.meter-simple", "rhythm.count-in", "rhythm.read-basic"],
@@ -3274,7 +3274,7 @@
     },
     {
       "contentVersion": 9,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.size.numbers.exercises",
       "titleKey": "content.intervalSizeStart.numbersLesson",
       "skillIds": ["interval.generic-size"],
@@ -3317,7 +3317,7 @@
     },
     {
       "contentVersion": 9,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.size.direction.exercises",
       "titleKey": "content.intervalSizeStart.directionLesson",
       "skillIds": ["interval.generic-size", "interval.direction"],
@@ -3360,7 +3360,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.size.motion.exercises",
       "titleKey": "content.intervalSizeStart.motionLesson",
       "skillIds": ["interval.generic-size", "interval.direction", "interval.steps-leaps"],
@@ -3403,7 +3403,7 @@
     },
     {
       "contentVersion": 10,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.first-qualities.distance.exercises",
       "titleKey": "content.firstQualityStart.distanceLesson",
       "skillIds": ["interval.semitone-distance"],
@@ -3446,7 +3446,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.first-qualities.thirds.exercises",
       "titleKey": "content.firstQualityStart.thirdsLesson",
       "skillIds": ["interval.semitone-distance", "interval.thirds"],
@@ -3489,7 +3489,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.first-qualities.perfect.exercises",
       "titleKey": "content.firstQualityStart.perfectLesson",
       "skillIds": ["interval.semitone-distance", "interval.perfect-fourth-fifth-octave"],
@@ -3549,7 +3549,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.pulse.exercises",
       "titleKey": "content.auralRhythmStart.lesson1",
       "skillIds": ["aural.pulse"],
@@ -3568,7 +3568,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.compare.exercises",
       "titleKey": "content.auralRhythmStart.lesson2",
       "skillIds": ["aural.same-different-rhythm"],
@@ -3587,7 +3587,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.choice.exercises",
       "titleKey": "content.auralRhythmStart.lesson3",
       "skillIds": ["aural.rhythm-choice-basic"],
@@ -3606,7 +3606,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pitch-intervals.direction.exercises",
       "titleKey": "content.auralPitchStart.lesson1",
       "skillIds": ["aural.pitch-direction"],
@@ -3625,7 +3625,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pitch-intervals.melodies.exercises",
       "titleKey": "content.auralPitchStart.lesson2",
       "skillIds": ["aural.same-different-melody"],
@@ -3644,7 +3644,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pitch-intervals.intervals.exercises",
       "titleKey": "content.auralPitchStart.lesson3",
       "skillIds": ["aural.third-fourth-fifth"],
@@ -3732,7 +3732,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.sources.sound.exercises",
       "titleKey": "content.historySourcesStart.lesson1",
       "skillIds": ["history.sound-source"],
@@ -3760,7 +3760,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.sources.documents.exercises",
       "titleKey": "content.historySourcesStart.lesson2",
       "skillIds": ["history.source-types"],
@@ -3788,7 +3788,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.sources.context.exercises",
       "titleKey": "content.historySourcesStart.lesson3",
       "skillIds": ["history.context"],
@@ -3816,7 +3816,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.overview.periods.exercises",
       "titleKey": "content.historyOverviewStart.lesson1",
       "skillIds": ["history.european-timeline"],
@@ -3845,7 +3845,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.overview.genre.exercises",
       "titleKey": "content.historyOverviewStart.lesson2",
       "skillIds": ["history.genre-function"],
@@ -3873,7 +3873,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.overview.observation.exercises",
       "titleKey": "content.historyOverviewStart.lesson3",
       "skillIds": ["history.listening-observation"],
@@ -8149,7 +8149,7 @@
     {
       "id": "fundament.reading-and-listening.card-1",
       "contentVersion": 1,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.firstLesson.notesTitle",
       "skillIds": ["notation.note-name"],
       "bodyKey": "content.firstLesson.notesBody",
@@ -8163,7 +8163,7 @@
     {
       "id": "fundament.reading-and-listening.card-2",
       "contentVersion": 1,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.firstLesson.intervalsTitle",
       "skillIds": ["interval.identify.visual"],
       "bodyKey": "content.firstLesson.intervalsBody",
@@ -8181,7 +8181,7 @@
     {
       "id": "fundament.reading-and-listening.card-3",
       "contentVersion": 1,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.firstLesson.hearingTitle",
       "skillIds": ["interval.identify.aural"],
       "bodyKey": "content.firstLesson.hearingBody",
@@ -8198,7 +8198,7 @@
     },
     {
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.staff.card-staff",
       "titleKey": "content.notationStart.staffTitle",
       "skillIds": ["notation.staff"],
@@ -8212,7 +8212,7 @@
     },
     {
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.staff.card-anchor",
       "titleKey": "content.notationStart.anchorTitle",
       "skillIds": ["notation.treble-clef"],
@@ -8226,7 +8226,7 @@
     },
     {
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.staff.card-neighbors",
       "titleKey": "content.notationStart.neighborsTitle",
       "skillIds": ["notation.treble-natural"],
@@ -8240,7 +8240,7 @@
     },
     {
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.staff.card-lines",
       "titleKey": "content.notationStart.linesTitle",
       "skillIds": ["notation.treble-natural"],
@@ -8254,7 +8254,7 @@
     },
     {
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.staff.card-spaces",
       "titleKey": "content.notationStart.spacesTitle",
       "skillIds": ["notation.treble-natural"],
@@ -8268,7 +8268,7 @@
     },
     {
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.staff.card-names",
       "titleKey": "content.notationStart.namesTitle",
       "skillIds": ["notation.treble-natural"],
@@ -8282,7 +8282,7 @@
     },
     {
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.staff.card-reading",
       "titleKey": "content.notationStart.readingTitle",
       "skillIds": ["notation.staff", "notation.treble-clef", "notation.treble-natural"],
@@ -8296,7 +8296,7 @@
     },
     {
       "contentVersion": 4,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.keyboard.card-groups",
       "titleKey": "content.keyboardStart.groupsTitle",
       "skillIds": ["notation.keyboard-layout"],
@@ -8314,7 +8314,7 @@
     },
     {
       "contentVersion": 4,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.keyboard.card-white",
       "titleKey": "content.keyboardStart.whiteTitle",
       "skillIds": ["notation.keyboard-layout"],
@@ -8332,7 +8332,7 @@
     },
     {
       "contentVersion": 4,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.keyboard.card-find",
       "titleKey": "content.keyboardStart.findTitle",
       "skillIds": ["notation.keyboard-layout"],
@@ -8350,7 +8350,7 @@
     },
     {
       "contentVersion": 4,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.keyboard.card-steps",
       "titleKey": "content.keyboardStart.stepsTitle",
       "skillIds": ["notation.keyboard-layout", "notation.semitone"],
@@ -8368,7 +8368,7 @@
     },
     {
       "contentVersion": 4,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.keyboard.card-neighbors",
       "titleKey": "content.keyboardStart.neighborsTitle",
       "skillIds": ["notation.keyboard-layout", "notation.semitone"],
@@ -8394,7 +8394,7 @@
     },
     {
       "contentVersion": 4,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.keyboard.card-signs",
       "titleKey": "content.keyboardStart.signsTitle",
       "skillIds": ["notation.keyboard-layout", "notation.semitone", "notation.accidentals"],
@@ -8428,7 +8428,7 @@
     },
     {
       "contentVersion": 4,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.keyboard.card-names",
       "titleKey": "content.keyboardStart.namesTitle",
       "skillIds": ["notation.keyboard-layout", "notation.semitone", "notation.accidentals"],
@@ -8446,7 +8446,7 @@
     },
     {
       "contentVersion": 4,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.keyboard.card-same",
       "titleKey": "content.keyboardStart.sameTitle",
       "skillIds": ["notation.keyboard-layout", "notation.semitone", "notation.accidentals"],
@@ -8480,7 +8480,7 @@
     },
     {
       "contentVersion": 6,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.register.card-repetition",
       "titleKey": "content.registerStart.repetitionTitle",
       "bodyKey": "content.registerStart.repetitionBody",
@@ -8508,7 +8508,7 @@
     },
     {
       "contentVersion": 5,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.register.card-boundary",
       "titleKey": "content.registerStart.boundaryTitle",
       "bodyKey": "content.registerStart.boundaryBody",
@@ -8527,7 +8527,7 @@
     },
     {
       "contentVersion": 5,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.register.card-names",
       "titleKey": "content.registerStart.namesTitle",
       "bodyKey": "content.registerStart.namesBody",
@@ -8555,7 +8555,7 @@
     },
     {
       "contentVersion": 5,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.register.card-extend",
       "titleKey": "content.registerStart.extendTitle",
       "bodyKey": "content.registerStart.extendBody",
@@ -8574,7 +8574,7 @@
     },
     {
       "contentVersion": 5,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.register.card-lower",
       "titleKey": "content.registerStart.lowerTitle",
       "bodyKey": "content.registerStart.lowerBody",
@@ -8602,7 +8602,7 @@
     },
     {
       "contentVersion": 5,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.register.card-upper",
       "titleKey": "content.registerStart.upperTitle",
       "bodyKey": "content.registerStart.upperBody",
@@ -8630,7 +8630,7 @@
     },
     {
       "contentVersion": 6,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.register.card-match",
       "titleKey": "content.registerStart.matchTitle",
       "bodyKey": "content.registerStart.matchBody",
@@ -8658,7 +8658,7 @@
     },
     {
       "contentVersion": 5,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.register.card-strategy",
       "titleKey": "content.registerStart.strategyTitle",
       "bodyKey": "content.registerStart.strategyBody",
@@ -8677,7 +8677,7 @@
     },
     {
       "contentVersion": 6,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.card-pulse",
       "titleKey": "content.pulseStart.pulseTitle",
       "bodyKey": "content.pulseStart.pulseBody",
@@ -8701,7 +8701,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.card-rhythm",
       "titleKey": "content.pulseStart.rhythmTitle",
       "bodyKey": "content.pulseStart.rhythmBody",
@@ -8718,7 +8718,7 @@
     },
     {
       "contentVersion": 6,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.card-count-in",
       "titleKey": "content.pulseStart.countInTitle",
       "bodyKey": "content.pulseStart.countInBody",
@@ -8735,7 +8735,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.card-tempo",
       "titleKey": "content.pulseStart.tempoTitle",
       "bodyKey": "content.pulseStart.tempoBody",
@@ -8759,7 +8759,7 @@
     },
     {
       "contentVersion": 6,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.card-bpm",
       "titleKey": "content.pulseStart.bpmTitle",
       "bodyKey": "content.pulseStart.bpmBody",
@@ -8776,7 +8776,7 @@
     },
     {
       "contentVersion": 6,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.card-compare",
       "titleKey": "content.pulseStart.compareTitle",
       "bodyKey": "content.pulseStart.compareBody",
@@ -8800,7 +8800,7 @@
     },
     {
       "contentVersion": 6,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.card-groups",
       "titleKey": "content.pulseStart.groupsTitle",
       "bodyKey": "content.pulseStart.groupsBody",
@@ -8831,7 +8831,7 @@
     },
     {
       "contentVersion": 6,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.card-strategy",
       "titleKey": "content.pulseStart.strategyTitle",
       "bodyKey": "content.pulseStart.strategyBody",
@@ -8848,7 +8848,7 @@
     },
     {
       "contentVersion": 7,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.values.card-long",
       "titleKey": "content.valuesStart.longTitle",
       "bodyKey": "content.valuesStart.longBody",
@@ -8870,7 +8870,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.values.card-shapes",
       "titleKey": "content.valuesStart.shapesTitle",
       "bodyKey": "content.valuesStart.shapesBody",
@@ -8884,7 +8884,7 @@
     },
     {
       "contentVersion": 7,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.values.card-short",
       "titleKey": "content.valuesStart.shortTitle",
       "bodyKey": "content.valuesStart.shortBody",
@@ -8902,7 +8902,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.values.card-long-rests",
       "titleKey": "content.valuesStart.longRestsTitle",
       "bodyKey": "content.valuesStart.longRestsBody",
@@ -8920,7 +8920,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.values.card-short-rests",
       "titleKey": "content.valuesStart.shortRestsTitle",
       "bodyKey": "content.valuesStart.shortRestsBody",
@@ -8934,7 +8934,7 @@
     },
     {
       "contentVersion": 7,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.values.card-silence",
       "titleKey": "content.valuesStart.silenceTitle",
       "bodyKey": "content.valuesStart.silenceBody",
@@ -8952,7 +8952,7 @@
     },
     {
       "contentVersion": 7,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.values.card-capacity",
       "titleKey": "content.valuesStart.capacityTitle",
       "bodyKey": "content.valuesStart.capacityBody",
@@ -8966,7 +8966,7 @@
     },
     {
       "contentVersion": 7,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.values.card-barlines",
       "titleKey": "content.valuesStart.barlinesTitle",
       "bodyKey": "content.valuesStart.barlinesBody",
@@ -8980,7 +8980,7 @@
     },
     {
       "contentVersion": 7,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.values.card-complete",
       "titleKey": "content.valuesStart.completeTitle",
       "bodyKey": "content.valuesStart.completeBody",
@@ -8998,7 +8998,7 @@
     },
     {
       "contentVersion": 8,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.simple-meter.card-two",
       "titleKey": "content.simpleMeterStart.twoTitle",
       "bodyKey": "content.simpleMeterStart.twoBody",
@@ -9016,7 +9016,7 @@
     },
     {
       "contentVersion": 8,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.simple-meter.card-three",
       "titleKey": "content.simpleMeterStart.threeTitle",
       "bodyKey": "content.simpleMeterStart.threeBody",
@@ -9030,7 +9030,7 @@
     },
     {
       "contentVersion": 8,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.simple-meter.card-four",
       "titleKey": "content.simpleMeterStart.fourTitle",
       "bodyKey": "content.simpleMeterStart.fourBody",
@@ -9044,7 +9044,7 @@
     },
     {
       "contentVersion": 8,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.simple-meter.card-count",
       "titleKey": "content.simpleMeterStart.countTitle",
       "bodyKey": "content.simpleMeterStart.countBody",
@@ -9062,7 +9062,7 @@
     },
     {
       "contentVersion": 8,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.simple-meter.card-pickup",
       "titleKey": "content.simpleMeterStart.pickupTitle",
       "bodyKey": "content.simpleMeterStart.pickupBody",
@@ -9080,7 +9080,7 @@
     },
     {
       "contentVersion": 8,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.simple-meter.card-complete",
       "titleKey": "content.simpleMeterStart.completeTitle",
       "bodyKey": "content.simpleMeterStart.completeBody",
@@ -9094,7 +9094,7 @@
     },
     {
       "contentVersion": 8,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.simple-meter.card-eighth",
       "titleKey": "content.simpleMeterStart.eighthTitle",
       "bodyKey": "content.simpleMeterStart.eighthBody",
@@ -9112,7 +9112,7 @@
     },
     {
       "contentVersion": 8,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.simple-meter.card-rests",
       "titleKey": "content.simpleMeterStart.restsTitle",
       "bodyKey": "content.simpleMeterStart.restsBody",
@@ -9130,7 +9130,7 @@
     },
     {
       "contentVersion": 8,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.simple-meter.card-read",
       "titleKey": "content.simpleMeterStart.readTitle",
       "bodyKey": "content.simpleMeterStart.readBody",
@@ -9148,7 +9148,7 @@
     },
     {
       "contentVersion": 9,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.size.card-count",
       "titleKey": "content.intervalSizeStart.countTitle",
       "bodyKey": "content.intervalSizeStart.countBody",
@@ -9162,7 +9162,7 @@
     },
     {
       "contentVersion": 9,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.size.card-small",
       "titleKey": "content.intervalSizeStart.smallTitle",
       "bodyKey": "content.intervalSizeStart.smallBody",
@@ -9180,7 +9180,7 @@
     },
     {
       "contentVersion": 9,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.size.card-large",
       "titleKey": "content.intervalSizeStart.largeTitle",
       "bodyKey": "content.intervalSizeStart.largeBody",
@@ -9202,7 +9202,7 @@
     },
     {
       "contentVersion": 9,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.size.card-up",
       "titleKey": "content.intervalSizeStart.upTitle",
       "bodyKey": "content.intervalSizeStart.upBody",
@@ -9216,7 +9216,7 @@
     },
     {
       "contentVersion": 9,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.size.card-down",
       "titleKey": "content.intervalSizeStart.downTitle",
       "bodyKey": "content.intervalSizeStart.downBody",
@@ -9230,7 +9230,7 @@
     },
     {
       "contentVersion": 9,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.size.card-same",
       "titleKey": "content.intervalSizeStart.sameTitle",
       "bodyKey": "content.intervalSizeStart.sameBody",
@@ -9244,7 +9244,7 @@
     },
     {
       "contentVersion": 9,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.size.card-repeat",
       "titleKey": "content.intervalSizeStart.repeatTitle",
       "bodyKey": "content.intervalSizeStart.repeatBody",
@@ -9258,7 +9258,7 @@
     },
     {
       "contentVersion": 9,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.size.card-step",
       "titleKey": "content.intervalSizeStart.stepTitle",
       "bodyKey": "content.intervalSizeStart.stepBody",
@@ -9276,7 +9276,7 @@
     },
     {
       "contentVersion": 9,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.size.card-leap",
       "titleKey": "content.intervalSizeStart.leapTitle",
       "bodyKey": "content.intervalSizeStart.leapBody",
@@ -9298,7 +9298,7 @@
     },
     {
       "contentVersion": 10,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.first-qualities.card-transitions",
       "titleKey": "content.firstQualityStart.transitionsTitle",
       "bodyKey": "content.firstQualityStart.transitionsBody",
@@ -9324,7 +9324,7 @@
     },
     {
       "contentVersion": 10,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.first-qualities.card-black-keys",
       "titleKey": "content.firstQualityStart.blackKeysTitle",
       "bodyKey": "content.firstQualityStart.blackKeysBody",
@@ -9350,7 +9350,7 @@
     },
     {
       "contentVersion": 10,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.first-qualities.card-larger",
       "titleKey": "content.firstQualityStart.largerTitle",
       "bodyKey": "content.firstQualityStart.largerBody",
@@ -9376,7 +9376,7 @@
     },
     {
       "contentVersion": 10,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.first-qualities.card-third-number",
       "titleKey": "content.firstQualityStart.thirdNumberTitle",
       "bodyKey": "content.firstQualityStart.thirdNumberBody",
@@ -9394,7 +9394,7 @@
     },
     {
       "contentVersion": 10,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.first-qualities.card-minor",
       "titleKey": "content.firstQualityStart.minorTitle",
       "bodyKey": "content.firstQualityStart.minorBody",
@@ -9412,7 +9412,7 @@
     },
     {
       "contentVersion": 10,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.first-qualities.card-major",
       "titleKey": "content.firstQualityStart.majorTitle",
       "bodyKey": "content.firstQualityStart.majorBody",
@@ -9438,7 +9438,7 @@
     },
     {
       "contentVersion": 10,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.first-qualities.card-perfect",
       "titleKey": "content.firstQualityStart.perfectTitle",
       "bodyKey": "content.firstQualityStart.perfectBody",
@@ -9464,7 +9464,7 @@
     },
     {
       "contentVersion": 10,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.first-qualities.card-octave",
       "titleKey": "content.firstQualityStart.octaveTitle",
       "bodyKey": "content.firstQualityStart.octaveBody",
@@ -9482,7 +9482,7 @@
     },
     {
       "contentVersion": 10,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.first-qualities.card-tritone",
       "titleKey": "content.firstQualityStart.tritoneTitle",
       "bodyKey": "content.firstQualityStart.tritoneBody",
@@ -9508,7 +9508,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.card-steady",
       "titleKey": "content.auralRhythmStart.card1Title",
       "bodyKey": "content.auralRhythmStart.card1Body",
@@ -9532,7 +9532,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.card-pulse-rhythm",
       "titleKey": "content.auralRhythmStart.card2Title",
       "bodyKey": "content.auralRhythmStart.card2Body",
@@ -9550,7 +9550,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.card-group-start",
       "titleKey": "content.auralRhythmStart.card3Title",
       "bodyKey": "content.auralRhythmStart.card3Body",
@@ -9567,7 +9567,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.card-compare",
       "titleKey": "content.auralRhythmStart.card4Title",
       "bodyKey": "content.auralRhythmStart.card4Body",
@@ -9585,7 +9585,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.card-changed",
       "titleKey": "content.auralRhythmStart.card5Title",
       "bodyKey": "content.auralRhythmStart.card5Body",
@@ -9603,7 +9603,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.card-silence",
       "titleKey": "content.auralRhythmStart.card6Title",
       "bodyKey": "content.auralRhythmStart.card6Body",
@@ -9621,7 +9621,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.card-match",
       "titleKey": "content.auralRhythmStart.card7Title",
       "bodyKey": "content.auralRhythmStart.card7Body",
@@ -9635,7 +9635,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.card-values",
       "titleKey": "content.auralRhythmStart.card8Title",
       "bodyKey": "content.auralRhythmStart.card8Body",
@@ -9649,7 +9649,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.card-rest-choice",
       "titleKey": "content.auralRhythmStart.card9Title",
       "bodyKey": "content.auralRhythmStart.card9Body",
@@ -9663,7 +9663,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pitch-intervals.card-higher",
       "titleKey": "content.auralPitchStart.card1Title",
       "bodyKey": "content.auralPitchStart.card1Body",
@@ -9677,7 +9677,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pitch-intervals.card-lower",
       "titleKey": "content.auralPitchStart.card2Title",
       "bodyKey": "content.auralPitchStart.card2Body",
@@ -9691,7 +9691,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pitch-intervals.card-repeat",
       "titleKey": "content.auralPitchStart.card3Title",
       "bodyKey": "content.auralPitchStart.card3Body",
@@ -9705,7 +9705,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pitch-intervals.card-same",
       "titleKey": "content.auralPitchStart.card4Title",
       "bodyKey": "content.auralPitchStart.card4Body",
@@ -9723,7 +9723,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pitch-intervals.card-changed-note",
       "titleKey": "content.auralPitchStart.card5Title",
       "bodyKey": "content.auralPitchStart.card5Body",
@@ -9741,7 +9741,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pitch-intervals.card-memory",
       "titleKey": "content.auralPitchStart.card6Title",
       "bodyKey": "content.auralPitchStart.card6Body",
@@ -9755,7 +9755,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pitch-intervals.card-thirds",
       "titleKey": "content.auralPitchStart.card7Title",
       "bodyKey": "content.auralPitchStart.card7Body",
@@ -9773,7 +9773,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pitch-intervals.card-fourth-fifth",
       "titleKey": "content.auralPitchStart.card8Title",
       "bodyKey": "content.auralPitchStart.card8Body",
@@ -9791,7 +9791,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pitch-intervals.card-interval-choice",
       "titleKey": "content.auralPitchStart.card9Title",
       "bodyKey": "content.auralPitchStart.card9Body",
@@ -9805,7 +9805,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.sources.card-producer",
       "titleKey": "content.historySourcesStart.card1Title",
       "bodyKey": "content.historySourcesStart.card1Body",
@@ -9819,7 +9819,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.sources.card-medium",
       "titleKey": "content.historySourcesStart.card2Title",
       "bodyKey": "content.historySourcesStart.card2Body",
@@ -9833,7 +9833,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.sources.card-mixture",
       "titleKey": "content.historySourcesStart.card3Title",
       "bodyKey": "content.historySourcesStart.card3Body",
@@ -9847,7 +9847,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.sources.card-notation-source",
       "titleKey": "content.historySourcesStart.card4Title",
       "bodyKey": "content.historySourcesStart.card4Body",
@@ -9861,7 +9861,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.sources.card-recorded-source",
       "titleKey": "content.historySourcesStart.card5Title",
       "bodyKey": "content.historySourcesStart.card5Body",
@@ -9875,7 +9875,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.sources.card-word-source",
       "titleKey": "content.historySourcesStart.card6Title",
       "bodyKey": "content.historySourcesStart.card6Body",
@@ -9889,7 +9889,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.sources.card-place",
       "titleKey": "content.historySourcesStart.card7Title",
       "bodyKey": "content.historySourcesStart.card7Body",
@@ -9903,7 +9903,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.sources.card-dates",
       "titleKey": "content.historySourcesStart.card8Title",
       "bodyKey": "content.historySourcesStart.card8Body",
@@ -9917,7 +9917,7 @@
     },
     {
       "contentVersion": 12,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.sources.card-occasion-author",
       "titleKey": "content.historySourcesStart.card9Title",
       "bodyKey": "content.historySourcesStart.card9Body",
@@ -9931,7 +9931,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.overview.card-sequence",
       "titleKey": "content.historyOverviewStart.card1Title",
       "bodyKey": "content.historyOverviewStart.card1Body",
@@ -9945,7 +9945,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.overview.card-boundaries",
       "titleKey": "content.historyOverviewStart.card2Title",
       "bodyKey": "content.historyOverviewStart.card2Body",
@@ -9959,7 +9959,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.overview.card-coexistence",
       "titleKey": "content.historyOverviewStart.card3Title",
       "bodyKey": "content.historyOverviewStart.card3Body",
@@ -9973,7 +9973,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.overview.card-genre",
       "titleKey": "content.historyOverviewStart.card4Title",
       "bodyKey": "content.historyOverviewStart.card4Body",
@@ -9987,7 +9987,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.overview.card-forces",
       "titleKey": "content.historyOverviewStart.card5Title",
       "bodyKey": "content.historyOverviewStart.card5Body",
@@ -10001,7 +10001,7 @@
     },
     {
       "contentVersion": 12,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.overview.card-purpose",
       "titleKey": "content.historyOverviewStart.card6Title",
       "bodyKey": "content.historyOverviewStart.card6Body",
@@ -10015,7 +10015,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.overview.card-hear",
       "titleKey": "content.historyOverviewStart.card7Title",
       "bodyKey": "content.historyOverviewStart.card7Body",
@@ -10033,7 +10033,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.overview.card-evidence",
       "titleKey": "content.historyOverviewStart.card8Title",
       "bodyKey": "content.historyOverviewStart.card8Body",
@@ -10047,7 +10047,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.overview.card-uncertain",
       "titleKey": "content.historyOverviewStart.card9Title",
       "bodyKey": "content.historyOverviewStart.card9Body",
@@ -14237,7 +14237,7 @@
   "knowledgeArticles": [
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.staff.article",
       "titleKey": "content.notationStart.articleTitle",
       "skillIds": ["notation.staff", "notation.treble-clef", "notation.treble-natural"],
@@ -14286,7 +14286,7 @@
     },
     {
       "contentVersion": 4,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.keyboard.article",
       "titleKey": "content.keyboardStart.articleTitle",
       "skillIds": ["notation.keyboard-layout", "notation.semitone", "notation.accidentals"],
@@ -14397,7 +14397,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.register.article",
       "titleKey": "content.registerStart.articleTitle",
       "skillIds": ["notation.octave-register", "notation.ledger-lines", "notation.pitch-match"],
@@ -14517,7 +14517,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.article",
       "titleKey": "content.pulseStart.articleTitle",
       "skillIds": ["rhythm.pulse", "rhythm.tempo", "rhythm.beat-group"],
@@ -14619,7 +14619,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.values.article",
       "titleKey": "content.valuesStart.articleTitle",
       "skillIds": ["rhythm.note-values", "rhythm.rests", "rhythm.measure-fill", "rhythm.barlines"],
@@ -14742,7 +14742,7 @@
     },
     {
       "contentVersion": 8,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.simple-meter.article",
       "titleKey": "content.simpleMeterStart.articleTitle",
       "skillIds": ["rhythm.meter-simple", "rhythm.count-in", "rhythm.read-basic"],
@@ -14865,7 +14865,7 @@
     },
     {
       "contentVersion": 9,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.size.article",
       "titleKey": "content.intervalSizeStart.articleTitle",
       "skillIds": ["interval.generic-size", "interval.direction", "interval.steps-leaps"],
@@ -14988,7 +14988,7 @@
     },
     {
       "contentVersion": 10,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.first-qualities.article",
       "titleKey": "content.firstQualityStart.articleTitle",
       "skillIds": [
@@ -15175,7 +15175,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.article",
       "titleKey": "content.auralRhythmStart.articleTitle",
       "skillIds": ["aural.pulse", "aural.same-different-rhythm", "aural.rhythm-choice-basic"],
@@ -15303,7 +15303,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pitch-intervals.article",
       "titleKey": "content.auralPitchStart.articleTitle",
       "skillIds": [
@@ -15422,7 +15422,7 @@
     },
     {
       "contentVersion": 12,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.sources.article",
       "titleKey": "content.historySourcesStart.articleTitle",
       "skillIds": ["history.sound-source", "history.source-types", "history.context"],
@@ -15521,7 +15521,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.overview.article",
       "titleKey": "content.historyOverviewStart.articleTitle",
       "skillIds": [
@@ -15628,7 +15628,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "fundament.reading-and-listening.article",
       "titleKey": "content.firstLesson.title",
       "skillIds": ["notation.note-name", "interval.identify.visual", "interval.identify.aural"],
@@ -19091,7 +19091,7 @@
     {
       "id": "fundament.reading-and-listening.1",
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.firstLesson.title",
       "unitId": "fundament.reading-and-listening",
       "skillIds": ["notation.note-name", "interval.identify.visual", "interval.identify.aural"],
@@ -19104,7 +19104,7 @@
     },
     {
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.staff.anchor",
       "titleKey": "content.notationStart.anchorLesson",
       "unitId": "notation.l1.staff",
@@ -19118,7 +19118,7 @@
     },
     {
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.staff.positions",
       "titleKey": "content.notationStart.positionsLesson",
       "unitId": "notation.l1.staff",
@@ -19128,7 +19128,7 @@
     },
     {
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.staff.reading",
       "titleKey": "content.notationStart.readingLesson",
       "unitId": "notation.l1.staff",
@@ -19138,7 +19138,7 @@
     },
     {
       "contentVersion": 4,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.keyboard.keys",
       "titleKey": "content.keyboardStart.keysLesson",
       "unitId": "notation.l1.keyboard",
@@ -19152,7 +19152,7 @@
     },
     {
       "contentVersion": 4,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.keyboard.steps",
       "titleKey": "content.keyboardStart.stepsLesson",
       "unitId": "notation.l1.keyboard",
@@ -19165,7 +19165,7 @@
     },
     {
       "contentVersion": 4,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.keyboard.accidentals",
       "titleKey": "content.keyboardStart.accidentalsLesson",
       "unitId": "notation.l1.keyboard",
@@ -19179,7 +19179,7 @@
     },
     {
       "contentVersion": 6,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.register.octaves",
       "titleKey": "content.registerStart.octavesLesson",
       "unitId": "notation.l1.register",
@@ -19193,7 +19193,7 @@
     },
     {
       "contentVersion": 5,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.register.ledger",
       "titleKey": "content.registerStart.ledgerLesson",
       "unitId": "notation.l1.register",
@@ -19207,7 +19207,7 @@
     },
     {
       "contentVersion": 6,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l1.register.match",
       "titleKey": "content.registerStart.matchLesson",
       "unitId": "notation.l1.register",
@@ -19220,7 +19220,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.steady",
       "titleKey": "content.pulseStart.steadyLesson",
       "unitId": "rhythm.l1.pulse",
@@ -19234,7 +19234,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.tempo",
       "titleKey": "content.pulseStart.tempoLesson",
       "unitId": "rhythm.l1.pulse",
@@ -19248,7 +19248,7 @@
     },
     {
       "contentVersion": 6,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.groups",
       "titleKey": "content.pulseStart.groupsLesson",
       "unitId": "rhythm.l1.pulse",
@@ -19258,7 +19258,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.values.notes",
       "titleKey": "content.valuesStart.notesLesson",
       "unitId": "rhythm.l1.values",
@@ -19272,7 +19272,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.values.rests",
       "titleKey": "content.valuesStart.restsLesson",
       "unitId": "rhythm.l1.values",
@@ -19286,7 +19286,7 @@
     },
     {
       "contentVersion": 7,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.values.fill",
       "titleKey": "content.valuesStart.fillLesson",
       "unitId": "rhythm.l1.values",
@@ -19300,7 +19300,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.simple-meter.meter",
       "titleKey": "content.simpleMeterStart.meterLesson",
       "unitId": "rhythm.l1.simple-meter",
@@ -19314,7 +19314,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.simple-meter.count-in",
       "titleKey": "content.simpleMeterStart.countInLesson",
       "unitId": "rhythm.l1.simple-meter",
@@ -19328,7 +19328,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l1.simple-meter.read",
       "titleKey": "content.simpleMeterStart.readLesson",
       "unitId": "rhythm.l1.simple-meter",
@@ -19342,7 +19342,7 @@
     },
     {
       "contentVersion": 9,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.size.numbers",
       "titleKey": "content.intervalSizeStart.numbersLesson",
       "unitId": "intervals.l1.size",
@@ -19356,7 +19356,7 @@
     },
     {
       "contentVersion": 9,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.size.direction",
       "titleKey": "content.intervalSizeStart.directionLesson",
       "unitId": "intervals.l1.size",
@@ -19370,7 +19370,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.size.motion",
       "titleKey": "content.intervalSizeStart.motionLesson",
       "unitId": "intervals.l1.size",
@@ -19384,7 +19384,7 @@
     },
     {
       "contentVersion": 10,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.first-qualities.distance",
       "titleKey": "content.firstQualityStart.distanceLesson",
       "unitId": "intervals.l1.first-qualities",
@@ -19398,7 +19398,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.first-qualities.thirds",
       "titleKey": "content.firstQualityStart.thirdsLesson",
       "unitId": "intervals.l1.first-qualities",
@@ -19412,7 +19412,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "intervals.l1.first-qualities.perfect",
       "titleKey": "content.firstQualityStart.perfectLesson",
       "unitId": "intervals.l1.first-qualities",
@@ -19426,7 +19426,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.pulse",
       "titleKey": "content.auralRhythmStart.lesson1",
       "unitId": "aural.l1.pulse-rhythm",
@@ -19440,7 +19440,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.compare",
       "titleKey": "content.auralRhythmStart.lesson2",
       "unitId": "aural.l1.pulse-rhythm",
@@ -19454,7 +19454,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.choice",
       "titleKey": "content.auralRhythmStart.lesson3",
       "unitId": "aural.l1.pulse-rhythm",
@@ -19468,7 +19468,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pitch-intervals.direction",
       "titleKey": "content.auralPitchStart.lesson1",
       "unitId": "aural.l1.pitch-intervals",
@@ -19482,7 +19482,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pitch-intervals.melodies",
       "titleKey": "content.auralPitchStart.lesson2",
       "unitId": "aural.l1.pitch-intervals",
@@ -19496,7 +19496,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l1.pitch-intervals.intervals",
       "titleKey": "content.auralPitchStart.lesson3",
       "unitId": "aural.l1.pitch-intervals",
@@ -19510,7 +19510,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.sources.sound",
       "titleKey": "content.historySourcesStart.lesson1",
       "unitId": "history.l1.sources",
@@ -19524,7 +19524,7 @@
     },
     {
       "contentVersion": 11,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.sources.documents",
       "titleKey": "content.historySourcesStart.lesson2",
       "unitId": "history.l1.sources",
@@ -19538,7 +19538,7 @@
     },
     {
       "contentVersion": 12,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.sources.context",
       "titleKey": "content.historySourcesStart.lesson3",
       "unitId": "history.l1.sources",
@@ -19552,7 +19552,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.overview.periods",
       "titleKey": "content.historyOverviewStart.lesson1",
       "unitId": "history.l1.overview",
@@ -19566,7 +19566,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.overview.genre",
       "titleKey": "content.historyOverviewStart.lesson2",
       "unitId": "history.l1.overview",
@@ -19580,7 +19580,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l1.overview.observation",
       "titleKey": "content.historyOverviewStart.lesson3",
       "unitId": "history.l1.overview",

@@ -1,14 +1,26 @@
 import { RELEASE_SCHEMA_VERSION } from '../../packages/content/src/release-log-schema.ts';
 import { APP_LOCALES } from '../../packages/i18n/src/index.ts';
 import {
+  feedbackMedia,
   formatPitch,
+  inputTarget,
+  intervalReadingKeyboardRange,
   isAuralExercise,
+  isIntervalReadingItem,
   pitchInputLabel,
+  signatureNoteLabel,
 } from '../../packages/exercises/src/index.ts';
+import { notationSystem } from '../../packages/i18n/src/index.ts';
 import {
   durationSymbolLayout,
+  keyboardLabel,
+  keyboardLayout,
+  keyboardMidi,
+  keyboardPitch,
   layoutScore,
   parseScore,
+  PRACTICE_RANGE,
+  PIANO_RANGE,
   scoreTimeline,
 } from '../../packages/notation/src/index.ts';
 import { layoutToSvg } from '../../packages/notation/src/svg.ts';
@@ -37,6 +49,92 @@ const title = (record, translations) => columns(translations.columns(record.titl
 function scoreSvg(score, options) {
   return `<div class="score">${layoutToSvg(layoutScore(score, options))}</div>`;
 }
+/**
+ * Statische Nachbildung von KeyboardExample/PianoKeyboard aus derselben Layoutfunktion:
+ * markierte Tasten aus dem Notenbild beziehungsweise der Zieltaste, Beschriftung je Sprache.
+ */
+function keyboardSvg(pitches, range, { showOctaves = false } = {}) {
+  const layout = keyboardLayout(range);
+  const active = new Set(pitches.map(keyboardMidi));
+  const ordered = [
+    ...layout.keys.filter((key) => !key.black),
+    ...layout.keys.filter((key) => key.black),
+  ];
+  return `<div class="keyboards">${APP_LOCALES.map((locale, i) => {
+    const keys = ordered
+      .map((key) => {
+        const marked = active.has(key.midi);
+        const height = key.black ? layout.blackHeight : layout.height;
+        const pitch = keyboardPitch(key.midi);
+        const label = showOctaves
+          ? keyboardLabel(pitch, notationSystem(locale))
+          : signatureNoteLabel(pitch, locale);
+        return `<rect x="${key.left}" width="${key.width}" height="${height}" fill="${marked ? '#154b89' : key.black ? '#192637' : '#ffffff'}" stroke="${marked ? '#ffffff' : '#4b546b'}" stroke-width="2"${marked ? ' data-marked="1"' : ''}/>${
+          marked
+            ? `<circle cx="${key.left + key.width / 2}" cy="${height - (key.black ? 24 : 40)}" r="8" fill="#ffffff"/>`
+            : ''
+        }${
+          key.black
+            ? ''
+            : `<text x="${key.left + key.width / 2}" y="${height - 12}" text-anchor="middle" font-size="28" font-weight="bold" fill="${marked ? '#ffffff' : '#192637'}">${escape(label)}</text>`
+        }`;
+      })
+      .join('');
+    return `<figure lang="${locale}"><figcaption class="locale">${labels[i]}</figcaption><svg xmlns="http://www.w3.org/2000/svg" role="img" class="keyboard" viewBox="0 0 ${layout.width} ${layout.height}" width="${Math.min(layout.width, 640)}">${keys}</svg></figure>`;
+  }).join('')}</div>`;
+}
+const scorePitches = (score) => scoreTimeline(score, { bpm: 90 }).tones.map(({ pitch }) => pitch);
+
+/** Ansichten, die die App erst nach der Wertung oder mit Hinweis 3 beziehungsweise als Eingabe zeigt. */
+function answerViews(item) {
+  const views = [];
+  if (item.type === 'LISTENING_CHOICE' && !item.candidates)
+    views.push(
+      ...item.clips.map(
+        (score, i) =>
+          `<figure>${scoreSvg(
+            score,
+            item.question === 'rhythm-completion'
+              ? { endBarline: 'none', showTimeSignature: false }
+              : { endBarline: 'final' },
+          )}<figcaption>Ausschnitt ${i + 1} (nach Wertung)</figcaption></figure>`,
+      ),
+    );
+  if (isIntervalReadingItem(item) && item.question === 'semitones')
+    views.push(
+      `<figure>${keyboardSvg(scorePitches(item.score), intervalReadingKeyboardRange(item))}<figcaption>Klaviatur zur Halbtonfrage</figcaption></figure>`,
+    );
+  if (item.type === 'KEY_FIND') {
+    const target = inputTarget(item);
+    const midi = keyboardMidi(target);
+    const range =
+      item.keyboardRange ??
+      (midi >= PRACTICE_RANGE.first && midi <= PRACTICE_RANGE.last
+        ? PRACTICE_RANGE
+        : midi >= 48 && midi <= 84
+          ? { first: 48, last: 84 }
+          : PIANO_RANGE);
+    views.push(
+      `<figure>${keyboardSvg([target], range)}<figcaption>Eingabeklaviatur ${range.first}–${range.last}, markiert: Zieltaste der Korrekturansicht</figcaption></figure>`,
+    );
+  }
+  if (
+    'score' in item &&
+    isAuralExercise(item) &&
+    item.type !== 'LISTENING_CHOICE' &&
+    !['RHYTHM_TAP', 'SIGHT_SING', 'SING_INTERVAL', 'CHOIR_PART'].includes(item.type)
+  )
+    views.push(
+      `<figure>${scoreSvg(item.score, { endBarline: 'final' })}<figcaption>Notenbild nach Wertung</figcaption></figure>`,
+    );
+  const media = feedbackMedia(item);
+  if (media.score)
+    views.push(
+      `<figure>${scoreSvg(media.score, { endBarline: 'final' })}<figcaption>Lösungsbild nach Wertung</figcaption></figure>`,
+    );
+  return views.length ? `<h5>Ansichten nach Wertung und Eingabe</h5>${views.join('')}` : '';
+}
+
 function timeline({ role, bpm, tones, durationSeconds, incomplete }) {
   if (incomplete) return `<p>${role}: unvollständiges Notenbild ohne abspielbare Partitur.</p>`;
   return `<details><summary>${role} · ${bpm} BPM · ${durationSeconds.toFixed(3)} s</summary>
@@ -57,7 +155,12 @@ function exampleHtml(example, translations, audio) {
     example.staffPresentation === 'parts'
       ? score.staves.map((staff) => scoreSvg({ staves: [staff] })).join('')
       : scoreSvg(score);
-  return `<figure>${visual}<figcaption>${columns(translations.columns(example.captionKey))}</figcaption>
+  const keyboard = example.keyboard
+    ? keyboardSvg(scorePitches(score), example.keyboard, {
+        showOctaves: example.keyboard.showOctaves ?? false,
+      })
+    : '';
+  return `<figure>${keyboard}${visual}<figcaption>${columns(translations.columns(example.captionKey))}</figcaption>
   ${timeline({ role: example.pulse ? 'Partiturquelle des Pulsbeispiels' : 'Notenbeispiel', bpm, ...scoreTimeline(score, { bpm }) })}
   ${audio}
   <details><summary>Quelle und Parameter</summary><pre>${escape(JSON.stringify(example, null, 2))}</pre></details></figure>`;
@@ -98,6 +201,7 @@ function questionImages(item) {
 function task(evidence, audio) {
   const { item, answer, options, text, sound } = evidence;
   return `<div class="question">${questionImages(item)}
+  ${answerViews(item)}
   ${columns(text.map((locale) => locale.prompt))}
   ${text.some((locale) => locale.context) ? columns(text.map((locale) => locale.context)) : ''}
   ${sound
@@ -154,7 +258,7 @@ section,article,.question,figure{padding:.8rem;margin:.75rem 0;background:white;
 .columns>div{border:1px solid #ced9e4;border-radius:.25rem;padding:.45rem;background:#fff}
 .columns>.difference{background:#fff3cb;border-color:#bf8b17}
 .locale{font-size:.77rem;font-weight:bold;color:#4b546b}.copy{white-space:pre-wrap;overflow-wrap:anywhere}
-.score{overflow:auto}.symbols{display:flex;align-items:center;gap:1rem}code,pre{overflow-wrap:anywhere;white-space:pre-wrap}
+.score{overflow:auto}.keyboards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}.keyboards svg{max-width:100%;height:auto}.symbols{display:flex;align-items:center;gap:1rem}code,pre{overflow-wrap:anywhere;white-space:pre-wrap}
 details{margin:.5rem 0}summary{cursor:pointer;font-weight:600}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.3rem;border-bottom:1px solid #ced9e4}
 @media (max-width:580px){body{padding:.5rem}.columns>div{padding:.2rem}.columns{font-size:.86rem;gap:.2rem}}

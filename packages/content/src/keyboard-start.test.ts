@@ -29,7 +29,7 @@ describe('Zweite Notationseinheit: Klaviatur und Vorzeichen', () => {
     '%s: %s Aufgaben mit korrekten Voraussetzungen, neuen Wiederholungen und 150 Seeds',
     (name, count, cards) => {
       const lesson = required(resolveLesson(catalogue, `notation.l1.keyboard.${name}`));
-      expect(lesson).toMatchObject({ contentVersion: 4, status: 'entwurf' });
+      expect(lesson).toMatchObject({ contentVersion: 4, status: 'in_pruefung' });
       expect(lesson.introduction).toHaveLength(cards);
       expect(lesson.exercises).toHaveLength(count);
       fc.assert(
