@@ -93,6 +93,8 @@ Für `einsatz-fehlt` gibt es keinen Hinweis auf einen falschen Inhalt. Ob schnel
 
 Für freie Eingaben setzt `tools/content-review/fingerprint.ts` das Lösungsfeld des gebundenen Prüftexts über `choiceLabel` auf „Unbekannte Antwort“ / „Unknown answer“. Betroffen sind `KEY_FIND` mit `key:<MIDI>`, `RHYTHM_TAP` mit `taps:<…>` sowie `SING_INTERVAL` und `SIGHT_SING` mit `voice:<…>`. Die App zeigt dieses Feld nicht, weil `choiceLabel` dort nur für Auswahlantworten verwendet wird. Die tatsächliche Lösung steht in der Mappe als `data-answer` und in den Bildern. Der Prüfwert bindet damit für diese Typen eine bedeutungslose Zeichenkette statt einer lesbaren Lösung. Eine Korrektur würde alle betroffenen Prüfwerte ändern. Sie gehört deshalb in ein eigenes Werkzeugpaket vor dem Zweitdurchgang und wird hier nicht vorgenommen. Danach brauchen die betroffenen Übungssätze und ihre Lektionen einen neuen Erstdurchgangseintrag auf dem neuen Prüfwert. Inhaltlich ist für sie dann nur das Lösungsfeld neu zu lesen.
 
+**Nachtrag 05.12.2026:** W ist behoben. Betroffen waren 13 Typen statt der hier genannten vier. Die 36 Datensätze mit neuem Prüfwert sind neu eingetragen: [Nachtrag W](w-loesungstexte.md).
+
 ## 5. Grenzen
 
 - Kein menschliches Hören, keine Geräte und keine Screenreader. Die Schriftdarstellung ist nur in Chromium geprüft.
