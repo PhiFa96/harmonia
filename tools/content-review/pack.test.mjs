@@ -9,18 +9,27 @@ import { contentMessages } from '../../packages/i18n/src/authoring-content-messa
 import { reviewSheetSchema } from '../../packages/content/src/release-log-schema.ts';
 import {
   answerLabel,
+  chordSolutionScore,
   createRng,
   generateExercise,
   evaluateExercise,
   expectedAnswer,
   exerciseHints,
   hintText,
+  inputSolutionScore,
   exerciseFeedback,
   exercisePrompt,
   choiceLabel,
   lessonReviewItem,
+  scaleSolutionScore,
 } from '../../packages/exercises/src/index.ts';
 import { APP_LOCALES } from '../../packages/i18n/src/index.ts';
+import {
+  layoutGrandStaff,
+  layoutScore,
+  layoutToSvg,
+  parseScore,
+} from '../../packages/notation/src/index.ts';
 import { buildPack, escape, PACK_MARKER } from './pack.mjs';
 import { fixtureCatalogue, fixtureMessages } from './fixture.ts';
 import { readJson, root } from './repository.mjs';
@@ -61,6 +70,13 @@ test('Prüfmappe der Fixture ist byteidentisch, scriptfrei und mit leerem kompat
   assert.equal(sheet.rows.length, 9);
   assert.ok(sheet.rows.every(({ result, remark }) => result === null && remark === ''));
   assert.equal(first.counts.examples, 8);
+  const extended = await buildPack({ ...options, seeds: [1, 64] });
+  assert.equal(extended.counts.examples, 2);
+  assert.match(extended.files.get('m5-test.unit.html'), /data-example="[^"]+:64"/u);
+  assert.equal(
+    extended.files.get('pruefbogen-stufe-1.json'),
+    first.files.get('pruefbogen-stufe-1.json'),
+  );
 });
 
 test('zehn Stichproben aus beiden echten Prüfmappen stimmen mit direkter Generator- und Engineprüfung überein', async () => {
@@ -94,7 +110,7 @@ test('zehn Stichproben aus beiden echten Prüfmappen stimmen mit direkter Genera
       assert.match(html('notation.l1.keyboard'), /Lösungsbild nach Wertung/u);
       assert.match(html('aural.l1.pulse-rhythm'), /Ausschnitt 1 \(nach Wertung\)/u);
       assert.match(html('aural.l1.pitch-intervals'), /Notenbild nach Wertung/u);
-    }
+    } else assertStageTwoViews(files, samples);
     for (let selection = 0; selection < 5; selection++) {
       const row = rng.pick(samples);
       samples.splice(samples.indexOf(row), 1);
@@ -131,6 +147,57 @@ test('zehn Stichproben aus beiden echten Prüfmappen stimmen mit direkter Genera
     }
   }
 });
+
+function assertStageTwoViews(files, samples) {
+  const firstView = (predicate) => {
+    for (const { id, markup } of samples) {
+      const [setId, index, seed] = id.split(':');
+      if (seed !== '1') continue;
+      const { spec } = catalogue.exerciseSets.find((entry) => entry.id === setId).exercises[index];
+      if (predicate(spec)) return { item: generateExercise(spec, createRng(1)), markup };
+    }
+    assert.fail('Spezifikation fehlt in der Mappe der Stufe 2');
+  };
+  const grand = firstView(
+    (spec) => spec.type === 'KEY_FIND' && spec.params.presentation === 'grand-staff',
+  );
+  assert.ok(
+    grand.markup.includes(
+      `data-view="grand-staff">${layoutToSvg(layoutGrandStaff(grand.item.score))}`,
+    ),
+  );
+  const twoStaves = catalogue.knowledgeCards
+    .filter((card) => card.id.startsWith('notation.l2.clefs-registers.'))
+    .flatMap((card) => card.examples)
+    .map(({ score }) => parseScore(score))
+    .find((score) => score.staves.length === 2);
+  assert.ok(twoStaves);
+  assert.ok(
+    files
+      .get('notation.l2.clefs-registers.html')
+      .includes(layoutToSvg(layoutGrandStaff(twoStaves))),
+  );
+
+  for (const [type, solution] of [
+    ['NOTE_PLACE', inputSolutionScore],
+    ['INTERVAL_BUILD', inputSolutionScore],
+    ['CHORD_BUILD', chordSolutionScore],
+    ['SCALE_BUILD', scaleSolutionScore],
+  ]) {
+    const { item, markup } = firstView((spec) => spec.type === type);
+    const image = layoutToSvg(layoutScore(solution(item), { endBarline: 'final' }));
+    assert.ok(markup.includes(`data-view="solution"><div class="score">${image}`), type);
+  }
+  const completion = firstView(
+    (spec) => spec.type === 'LISTENING_CHOICE' && spec.params.question === 'rhythm-completion',
+  );
+  for (const score of completion.item.candidates) {
+    const cell = layoutToSvg(layoutScore(score, { endBarline: 'none', showTimeSignature: false }));
+    assert.ok(
+      completion.markup.includes(`data-view="listening-option"><div class="score">${cell}`),
+    );
+  }
+}
 
 test('Register belegt die verlangten Quelldateien und verweist auf reale Katalog-IDs', () => {
   const register = readJson(join(root, 'docs/quality/m5/offene-zweifel.json'));

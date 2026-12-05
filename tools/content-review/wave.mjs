@@ -33,6 +33,26 @@ export function wavBytes(pcm) {
   data.writeUInt32LE(pcm.length, 4);
   return Buffer.concat([header, label, data, pcm]);
 }
+
+function withFlacSampleCount(flac, sampleCount) {
+  if (
+    flac.length < 42 ||
+    flac.toString('ascii', 0, 4) !== 'fLaC' ||
+    (flac[4] & 0x7f) !== 0 ||
+    flac.readUIntBE(5, 3) !== 34
+  )
+    throw new Error('FLAC STREAMINFO fehlt');
+  if (!Number.isSafeInteger(sampleCount) || sampleCount < 1 || sampleCount >= 2 ** 36)
+    throw new RangeError(`Ungültige FLAC-Samplezahl: ${sampleCount}`);
+
+  // FFmpeg cannot update STREAMINFO on a pipe. Its lower 36 bits store the total samples.
+  const sampleMask = (1n << 36n) - 1n;
+  const fields = flac.readBigUInt64BE(18);
+  const output = Buffer.from(flac);
+  output.writeBigUInt64BE((fields & ~sampleMask) | BigInt(sampleCount), 18);
+  return output;
+}
+
 export function flacBytes(pcm) {
   const result = spawnSync(
     'ffmpeg',
@@ -61,5 +81,5 @@ export function flacBytes(pcm) {
   );
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error(result.stderr.toString());
-  return result.stdout;
+  return withFlacSampleCount(result.stdout, pcm.length / 2);
 }

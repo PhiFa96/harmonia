@@ -1,14 +1,18 @@
 import { RELEASE_SCHEMA_VERSION } from '../../packages/content/src/release-log-schema.ts';
 import { APP_LOCALES } from '../../packages/i18n/src/index.ts';
 import {
+  chordSolutionScore,
   feedbackMedia,
   formatPitch,
+  inputSolutionScore,
   inputTarget,
   intervalReadingKeyboardRange,
   isAuralExercise,
   isIntervalReadingItem,
   pitchInputLabel,
+  scaleSolutionScore,
   signatureNoteLabel,
+  signatureSolutionScore,
 } from '../../packages/exercises/src/index.ts';
 import { notationSystem } from '../../packages/i18n/src/index.ts';
 import {
@@ -17,6 +21,7 @@ import {
   keyboardLayout,
   keyboardMidi,
   keyboardPitch,
+  layoutGrandStaff,
   layoutScore,
   parseScore,
   PRACTICE_RANGE,
@@ -48,6 +53,25 @@ function columns(values) {
 const title = (record, translations) => columns(translations.columns(record.titleKey));
 function scoreSvg(score, options) {
   return `<div class="score">${layoutToSvg(layoutScore(score, options))}</div>`;
+}
+function grandStaffSvg(score) {
+  return `<div class="score" data-view="grand-staff">${layoutToSvg(layoutGrandStaff(score))}</div>`;
+}
+
+function solutionScore(item) {
+  switch (item.type) {
+    case 'NOTE_PLACE':
+    case 'INTERVAL_BUILD':
+      return inputSolutionScore(item);
+    case 'SCALE_BUILD':
+      return scaleSolutionScore(item);
+    case 'KEYSIG_BUILD':
+      return signatureSolutionScore(item);
+    case 'CHORD_BUILD':
+      return chordSolutionScore(item);
+    default:
+      return feedbackMedia(item).score;
+  }
 }
 /**
  * Statische Nachbildung von KeyboardExample/PianoKeyboard aus derselben Layoutfunktion:
@@ -127,10 +151,10 @@ function answerViews(item) {
     views.push(
       `<figure>${scoreSvg(item.score, { endBarline: 'final' })}<figcaption>Notenbild nach Wertung</figcaption></figure>`,
     );
-  const media = feedbackMedia(item);
-  if (media.score)
+  const solution = solutionScore(item);
+  if (solution)
     views.push(
-      `<figure>${scoreSvg(media.score, { endBarline: 'final' })}<figcaption>Lösungsbild nach Wertung</figcaption></figure>`,
+      `<figure data-view="solution">${scoreSvg(solution, { endBarline: 'final' })}<figcaption>Lösungsbild nach Wertung</figcaption></figure>`,
     );
   return views.length ? `<h5>Ansichten nach Wertung und Eingabe</h5>${views.join('')}` : '';
 }
@@ -148,22 +172,27 @@ function timeline({ role, bpm, tones, durationSeconds, incomplete }) {
     .join('')}</tbody></table></details>`;
 }
 
-function exampleHtml(example, translations, audio) {
+function exampleHtml(example, translations, audio, id) {
   const score = parseScore(example.score);
   const bpm = example.pulse?.bpm ?? DEFAULT_BPM;
+  const grandStaff =
+    score.staves.length === 2 &&
+    !score.staves.some((staff) => staff.measures.some((measure) => measure.voices.length > 1));
   const visual =
     example.staffPresentation === 'parts'
       ? score.staves.map((staff) => scoreSvg({ staves: [staff] })).join('')
-      : scoreSvg(score);
+      : grandStaff
+        ? grandStaffSvg(score)
+        : scoreSvg(score);
   const keyboard = example.keyboard
     ? keyboardSvg(scorePitches(score), example.keyboard, {
         showOctaves: example.keyboard.showOctaves ?? false,
       })
     : '';
-  return `<figure>${keyboard}${visual}<figcaption>${columns(translations.columns(example.captionKey))}</figcaption>
+  return `<figure data-example-source="${escape(id)}">${keyboard}${visual}<figcaption>${columns(translations.columns(example.captionKey))}</figcaption>
   ${timeline({ role: example.pulse ? 'Partiturquelle des Pulsbeispiels' : 'Notenbeispiel', bpm, ...scoreTimeline(score, { bpm }) })}
   ${audio}
-  <details><summary>Quelle und Parameter</summary><pre>${escape(JSON.stringify(example, null, 2))}</pre></details></figure>`;
+  <details><summary>Quelle und Parameter</summary><pre>${escape(JSON.stringify(example, null, 2))}</pre></details></figure><!-- Ende des Beispiels -->`;
 }
 
 function questionImages(item) {
@@ -171,9 +200,17 @@ function questionImages(item) {
     return [
       ...(item.promptScore ? [scoreSvg(item.promptScore, { endBarline: 'none' })] : []),
       ...(item.candidates ?? []).map(
-        (score, i) => `<figure>${scoreSvg(score)}<figcaption>${i + 1}</figcaption></figure>`,
+        (score, i) =>
+          `<figure data-view="listening-option">${scoreSvg(
+            score,
+            item.question === 'rhythm-completion'
+              ? { endBarline: 'none', showTimeSignature: false }
+              : { endBarline: 'final' },
+          )}<figcaption>${i + 1}</figcaption></figure>`,
       ),
     ].join('');
+  if (item.type === 'KEY_FIND' && item.presentation === 'grand-staff')
+    return grandStaffSvg(item.score);
   if (item.type === 'CONTEXT_CHOICE')
     return item.source.kind === 'score' ? scoreSvg(item.source.score, { endBarline: 'final' }) : '';
   if (item.type === 'KNOWLEDGE_MC') {
@@ -198,9 +235,9 @@ function questionImages(item) {
   return scoreSvg(item.score, { endBarline: 'final' });
 }
 
-function task(evidence, audio) {
+function task(evidence, audio, phase) {
   const { item, answer, options, text, sound } = evidence;
-  return `<div class="question">${questionImages(item)}
+  return `<div class="question" data-phase="${phase}">${questionImages(item)}
   ${answerViews(item)}
   ${columns(text.map((locale) => locale.prompt))}
   ${text.some((locale) => locale.context) ? columns(text.map((locale) => locale.context)) : ''}
@@ -232,14 +269,14 @@ function task(evidence, audio) {
     .map((_, i) => `<li>${columns(text.map((locale) => locale.hints[i]))}</li>`)
     .join('')}</ol>
   <h5>Erklärung</h5>${columns(text.map((locale) => `${locale.explanation.title}\n${locale.explanation.message}`))}
-  </div>`;
+  </div><!-- Ende der Aufgabenansicht -->`;
 }
 
 function exampleTask(setId, index, spec, seed, audio) {
   const { initial, retry } = sampleExercise(spec, seed);
   return `<details class="task" data-example="${escape(`${setId}:${index}:${seed}`)}"><summary>Seed ${seed}</summary>
-  ${task(initial, audio(setId, `s${index + 1}-seed${seed}-erst`, taskCues(initial.item), seed))}<details class="retry"><summary>Fehlerwiederholung</summary>
-  ${'unavailable' in retry ? `<p>${escape(retry.unavailable)}</p>` : task(retry, audio(setId, `s${index + 1}-seed${seed}-wiederholung`, taskCues(retry.item), seed))}</details></details>`;
+  ${task(initial, audio(setId, `s${index + 1}-seed${seed}-erst`, taskCues(initial.item), seed), 'erst')}<details class="retry"><summary>Fehlerwiederholung</summary>
+  ${'unavailable' in retry ? `<p>${escape(retry.unavailable)}</p>` : task(retry, audio(setId, `s${index + 1}-seed${seed}-wiederholung`, taskCues(retry.item), seed), 'wiederholung')}</details></details>`;
 }
 
 function document(heading, text, font) {
@@ -273,6 +310,7 @@ export async function buildPack({
   level,
   unitId,
   font,
+  seeds = PACK_SEEDS,
   soundIndex,
   soundPrefix = 'klang',
 }) {
@@ -351,13 +389,21 @@ export async function buildPack({
   }
   function meta(record) {
     const row = byId.get(record.id);
-    return `<p>${inline(row.id)} · v${row.contentVersion}<br>SHA-256 ${inline(row.fingerprint)}</p>
+    return `<p data-record="${escape(row.id)}">${inline(row.id)} · v${row.contentVersion}<br>SHA-256 ${inline(row.fingerprint)}</p>
     ${doubtList(doubts.entries.filter((doubt) => doubt.ids.includes(record.id)))}`;
+  }
+  function recordExample(record, example, token) {
+    return exampleHtml(
+      example,
+      translations,
+      audio(record.id, token, [exampleCue(example)]),
+      `${record.id}:${token}`,
+    );
   }
   function cardHtml(card) {
     return `<article><h4>Einführungskarte</h4>${title(card, translations)}${meta(card)}
     ${columns(translations.columns(card.bodyKey))}
-    ${card.examples.map((example, i) => exampleHtml(example, translations, audio(card.id, `beispiel${i + 1}`, [exampleCue(example)]))).join('')}</article>`;
+    ${card.examples.map((example, i) => recordExample(card, example, `beispiel${i + 1}`)).join('')}</article>`;
   }
   function articleHtml(article) {
     return `<article><h3>Wissensartikel</h3>${title(article, translations)}${meta(article)}
@@ -365,7 +411,7 @@ export async function buildPack({
       .map(
         (section, sectionIndex) => `<section>${columns(translations.columns(section.headingKey))}
     ${columns(translations.columns(section.bodyKey))}
-    ${section.examples.map((example, i) => exampleHtml(example, translations, audio(article.id, `abschnitt${sectionIndex + 1}-beispiel${i + 1}`, [exampleCue(example)]))).join('')}</section>`,
+    ${section.examples.map((example, i) => recordExample(article, example, `abschnitt${sectionIndex + 1}-beispiel${i + 1}`)).join('')}</section>`,
       )
       .join('')}</article>`;
   }
@@ -393,7 +439,7 @@ export async function buildPack({
         .map(
           ({ index, spec, count }) =>
             `<section><h4>${escape(spec.type)} · Spezifikation ${index + 1} · ${count} im Übungssatz</h4>
-        ${PACK_SEEDS.map((seed) => exampleTask(id, index, spec, seed, audio)).join('')}</section>`,
+        ${seeds.map((seed) => exampleTask(id, index, spec, seed, audio)).join('')}</section>`,
         )
         .join('')}</article>`;
       })
@@ -430,7 +476,7 @@ export async function buildPack({
     articles: byKind('knowledgeArticles').length,
     rows: rows.length,
   };
-  counts.examples = counts.specifications * PACK_SEEDS.length;
+  counts.examples = counts.specifications * seeds.length;
   const sheetName = `pruefbogen-stufe-${level}.json`;
   const sheet = {
     schemaVersion: RELEASE_SCHEMA_VERSION,

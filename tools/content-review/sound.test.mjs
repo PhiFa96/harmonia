@@ -9,7 +9,7 @@ import { createFingerprints, reviewText } from './fingerprint.ts';
 import { fixtureCatalogue, fixtureMessages } from './fixture.ts';
 import { analyzeSound } from './sound-analysis.mjs';
 import { SAMPLE_RATE } from './sound-plan.ts';
-import { wavBytes } from './wave.mjs';
+import { flacBytes, wavBytes } from './wave.mjs';
 import { root } from './repository.mjs';
 import {
   releaseLogSchema,
@@ -17,6 +17,28 @@ import {
 } from '../../packages/content/src/release-log-schema.ts';
 
 const core = ['fachlich', 'sprache-de', 'sprache-en-us', 'sprache-en-gb'];
+
+test('FLAC-Export bindet die Samplezahl und bewahrt die Tonspur', (t) => {
+  const ffmpeg = spawnSync('ffmpeg', ['-version']);
+  if (ffmpeg.error?.code === 'ENOENT') return t.skip('FFmpeg ist nicht installiert');
+  assert.equal(ffmpeg.status, 0, ffmpeg.stderr?.toString());
+
+  const frames = 4801;
+  const pcm = Buffer.alloc(frames * 2);
+  pcm.writeInt16LE(1500, 0);
+  pcm.writeInt16LE(-2300, pcm.length - 2);
+  const flac = flacBytes(pcm);
+  assert.equal(flac.toString('ascii', 0, 4), 'fLaC');
+  const streamInfo = flac.readBigUInt64BE(18);
+  assert.equal(Number(streamInfo & 0xfffffffffn), frames);
+  assert.equal(Number(streamInfo >> 44n), SAMPLE_RATE);
+
+  const decoded = spawnSync('ffmpeg', ['-v', 'error', '-i', 'pipe:0', '-f', 's16le', 'pipe:1'], {
+    input: flac,
+  });
+  assert.equal(decoded.status, 0, decoded.stderr?.toString());
+  assert.deepEqual(decoded.stdout, pcm);
+});
 
 test('Anwendbare Bereiche aller acht Arten folgen Beispielen und erzeugten Aufgaben', () => {
   for (const kind of ['areas', 'levels', 'units', 'skills', 'knowledgeArticles'])
