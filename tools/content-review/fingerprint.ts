@@ -12,6 +12,7 @@ import { APP_LOCALES, createContentI18n } from '../../packages/i18n/src/index.ts
 import type { AppLocale } from '../../packages/i18n/src/index.ts';
 import type { MessageTree } from '../../packages/i18n/src/messages/types.ts';
 import {
+  answerLabel,
   choiceLabel,
   contextSourceText,
   evaluateExercise,
@@ -132,7 +133,8 @@ export function exerciseEvidence(item: ExerciseItem) {
       prompt: exercisePrompt(item, locale),
       context: item.type === 'CONTEXT_CHOICE' ? contextSourceText(item, locale) : '',
       options: item.choices.map((option) => choiceLabel(item, option, locale)),
-      solution: choiceLabel(item, answer, locale),
+      // Freie Eingaben haben keine Auswahl; ihre Lösung wird aus der Antwort-ID beschrieben.
+      solution: answerLabel(item, answer, locale),
       hints: hints.map((hint) => hintText(item, hint, locale)),
       explanation: exerciseFeedback(item, result, locale),
     })),

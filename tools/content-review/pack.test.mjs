@@ -8,6 +8,7 @@ import { catalogue } from '../../packages/content/src/authoring.ts';
 import { contentMessages } from '../../packages/i18n/src/authoring-content-messages.ts';
 import { reviewSheetSchema } from '../../packages/content/src/release-log-schema.ts';
 import {
+  answerLabel,
   createRng,
   generateExercise,
   evaluateExercise,
@@ -80,6 +81,10 @@ test('zehn Stichproben aus beiden echten Prüfmappen stimmen mit direkter Genera
         samples.push({ id: match[1], markup: html.slice(match.index, matches[index + 1]?.index) });
     }
     assert.equal(samples.length, counts.examples);
+    // Werkzeugbefund W: Auch freie Eingaben haben einen lesbaren Lösungstext.
+    for (const [file, text] of files)
+      if (file.endsWith('.html'))
+        assert.doesNotMatch(text, /Unbekannte Antwort|Unknown answer/u, file);
     if (level === 1) {
       // Ansichten, die die App erst bei der Eingabe oder nach der Wertung zeigt.
       const html = (name) => files.get(`${name}.html`);
@@ -116,7 +121,7 @@ test('zehn Stichproben aus beiden echten Prüfmappen stimmen mit direkter Genera
       const feedback = exerciseFeedback(item, result, locale);
       for (const proof of [
         exercisePrompt(item, locale),
-        choiceLabel(item, result.expected, locale),
+        answerLabel(item, result.expected, locale),
         ...item.choices.map((id) => choiceLabel(item, id, locale)),
         ...[1, 2, 3].map((level) => hintText(item, exerciseHints(item, level), locale)),
         feedback.title,

@@ -18,18 +18,20 @@ import {
 import type { NoteName, Pitch } from '@harmonia/theory';
 import { octaveName, octaveNamePitch } from './octave-names.ts';
 import { grandStaffTarget } from '@harmonia/notation';
-import { inputTarget } from './pitch-input.ts';
+import { answerPitch, inputTarget, isPitchInput } from './pitch-input.ts';
 import { listeningAnswer } from './listening.ts';
 import {
   isVoiceItem,
   voiceDeviations,
   voiceIntervalName,
   voiceOctaveShifted,
+  voiceAnswerId,
+  voiceAnswerValues,
   voiceTargets,
 } from './voice.ts';
 import { isHistoryTopic } from './knowledge.ts';
 import { cadenceAnswer, functionAnswer, functionChoiceLabel } from './harmony-exercises.ts';
-import { isDictationItem } from './dictation.ts';
+import { dictationDurationId, dictationInputValues, isDictationItem } from './dictation.ts';
 import {
   diatonicIndex,
   intervalBetween,
@@ -67,6 +69,8 @@ import {
   knowledgeFactId,
   orderedValues,
   orderValueId,
+  matchAnswerValues,
+  orderAnswerValues,
 } from './knowledge.ts';
 import type {
   KnowledgeFact,
@@ -85,9 +89,17 @@ import {
   tonalityFromId,
   MVP_SCALE_TYPES,
   scaleChoiceId,
+  scaleAnswerPitches,
+  signatureAnswerNotes,
 } from './tonality.ts';
 import type { ChordItem, KeySignatureItem, ScaleItem, RhythmItem } from './types.ts';
-import { chordFromId, chordTargets, isChordItem, resolvedChord } from './chords.ts';
+import {
+  chordAnswerPitches,
+  chordFromId,
+  chordTargets,
+  isChordItem,
+  resolvedChord,
+} from './chords.ts';
 import {
   assessRhythm,
   isRhythmItem,
@@ -316,6 +328,98 @@ export function choiceLabel(item: ExerciseItem, answer: string, locale: TextLoca
   const [letter, alter] = answer.split(':');
   const pitch = { ...item.pitch, letter: letter as Pitch['letter'], alter: Number(alter) };
   return noteName(pitch, locale, false);
+}
+/**
+ * Lesbare Fassung jeder Antwort-ID, auch für freie Eingaben ohne Auswahlmöglichkeiten
+ * (Notenschreiben, Klaviatur, Zuordnen, Ordnen, Diktat, Mittippen, Singen/Nachspielen).
+ * Auswahlantworten verwenden unverändert `choiceLabel`. Ungültige IDs bleiben „unbekannt“.
+ */
+export function answerLabel(item: ExerciseItem, answer: string, locale: TextLocale): string {
+  const unknown = () => translate(locale, 'exercise.unknownAnswer');
+  const names = (pitches: readonly Pitch[], separator: string) =>
+    pitches.map((pitch) => pitchInputLabel(pitch, locale)).join(separator);
+  if (isPitchInput(item)) {
+    const pitch = answerPitch(item, answer);
+    if (!pitch) return unknown();
+    // Eine Taste hat keine Schreibweise; trifft sie das Ziel, gilt dessen Schreibweise.
+    const target = inputTarget(item);
+    return pitchInputLabel(
+      item.type === 'KEY_FIND' && midi(target) === midi(pitch) ? target : pitch,
+      locale,
+    );
+  }
+  if (item.type === 'CHORD_BUILD') {
+    const pitches = chordAnswerPitches(item, answer);
+    return pitches?.every((pitch): pitch is Pitch => pitch !== null)
+      ? names(pitches, ', ')
+      : unknown();
+  }
+  if (item.type === 'SCALE_BUILD') {
+    const pitches = scaleAnswerPitches(item, answer);
+    return pitches?.every((pitch): pitch is Pitch => pitch !== null)
+      ? names(pitches, ' → ')
+      : unknown();
+  }
+  if (item.type === 'KEYSIG_BUILD') {
+    const notes = signatureAnswerNotes(answer);
+    if (!notes) return unknown();
+    return (
+      notes.map((note) => signatureNoteLabel(note, locale)).join(' → ') ||
+      translate(locale, 'exercise.signatureEmpty')
+    );
+  }
+  if (isDictationItem(item)) {
+    const values = dictationInputValues(item, answer);
+    if (!values?.length) return unknown();
+    if (item.type === 'MELODY_DICTATION') return names(values.map(parsePitch), ' → ');
+    const durations = values.map((value) =>
+      item.inputDurations.find((entry) => dictationDurationId(entry) === value),
+    );
+    return durations.every((entry) => entry !== undefined)
+      ? durations.map((entry) => durationName(entry, engineLanguage(locale))).join(' → ')
+      : unknown();
+  }
+  if (item.type === 'RHYTHM_TAP') {
+    const taps = rhythmAnswerTaps(item, answer);
+    if (!taps) return unknown();
+    // Pulsaufgaben zeigen keine Notenwerte, sondern gleichmäßige Schläge (mindestens zwei).
+    const count = translate(
+      locale,
+      item.presentation === 'pulse' && taps.length > 1
+        ? 'exercise.rhythmSteadyBeatCount'
+        : 'exercise.rhythmOnsetCount',
+      { count: taps.length },
+    );
+    return taps.length ? `${count}: ${taps.join(', ')} ms` : count;
+  }
+  if (isVoiceItem(item)) {
+    const targets = voiceTargets(item);
+    if (answer === voiceAnswerId(targets)) return names(targets, ' → ');
+    const values = voiceAnswerValues(answer, targets.length);
+    return values
+      ? values.map((value) => pitchInputMidiLabel(Math.round(value / 100), locale)).join(' → ')
+      : unknown();
+  }
+  if (item.type === 'MATCH') {
+    const values = matchAnswerValues(item, answer);
+    if (!values) return unknown();
+    return item.facts
+      .map((fact, index) => {
+        const id = values[index],
+          chosen = id ? knowledgeChoiceFact(item, id) : undefined;
+        return `${knowledgeFactLabel(fact, locale)} – ${chosen ? knowledgeDefinition(chosen, locale) : '—'}`;
+      })
+      .join(' · ');
+  }
+  if (item.type === 'ORDER') {
+    const values = orderAnswerValues(item, answer);
+    if (!values) return unknown();
+    return values
+      .map((id) => item.values.find((value) => orderValueId(value) === id))
+      .map((value) => (value ? orderValueLabel(value, locale) : unknown()))
+      .join(' → ');
+  }
+  return choiceLabel(item, answer, locale);
 }
 export function choirKeyName(item: ChoirItem, locale: TextLocale): string {
   return keyName(keyFromFifths(item.params.fifths ?? 0), engineLanguage(locale));
