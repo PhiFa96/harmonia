@@ -15,7 +15,7 @@ type Area = (typeof REVIEW_AREAS)[number];
 const always = REVIEW_AREAS.filter((area) => area !== 'notation' && area !== 'klang');
 const specificationAreas = new WeakMap<ContentCatalogue, Map<string, readonly Area[]>>();
 
-function itemAreas(item: ExerciseItem): readonly Area[] {
+export function itemAreas(item: ExerciseItem): readonly Area[] {
   const question = questionMedium(item);
   const notation =
     question === 'score' ||
