@@ -8,6 +8,17 @@ import { stepOf } from './input.ts';
 import { glyphMetrics, layoutScore } from './layout.ts';
 import type { LayoutItem, ScoreLayout } from './layout.ts';
 
+/**
+ * Gemeinsame Darstellungsregel für Katalogbeispiele (Einführungskarten, Wissensartikel und
+ * Prüfmappe): Nur unmarkierte einstimmige Beispiele mit genau zwei Systemen werden als begrenztes
+ * großes Lernbild gezeichnet. Mehrstimmige Takte und ausdrücklich getrennte Stimmen
+ * (`staffPresentation: 'parts'`, ADR 0074) verwenden den allgemeinen Notensatz.
+ */
+export function usesGrandStaffImage(score: Score, staffPresentation: 'parts' | undefined): boolean {
+  if (staffPresentation === 'parts' || score.staves.length !== 2) return false;
+  return !score.staves.some((staff) => staff.measures.some((measure) => measure.voices.length > 1));
+}
+
 export function grandStaffExample(pitch: Pitch, clef: 'treble' | 'bass'): Score {
   const score: Score = {
     staves: (['treble', 'bass'] as const).flatMap(

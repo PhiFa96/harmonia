@@ -29,8 +29,9 @@ import {
   layoutScore,
   layoutToSvg,
   parseScore,
+  usesGrandStaffImage,
 } from '../../packages/notation/src/index.ts';
-import { buildPack, escape, PACK_MARKER } from './pack.mjs';
+import { buildPack, escape, exampleVisual, PACK_MARKER } from './pack.mjs';
 import { fixtureCatalogue, fixtureMessages } from './fixture.ts';
 import { readJson, root } from './repository.mjs';
 
@@ -228,4 +229,32 @@ test('Bundle-Prüfung sperrt versehentlich kopierte Prüfmappe', (t) => {
   });
   assert.equal(result.status, 1);
   assert.match(result.stderr.toString(), /Interne M5-Prüfmappe im öffentlichen Export/u);
+});
+
+test('Prüfmappe zeichnet Katalogbeispiele nach derselben Regel wie Einführung und Artikel', () => {
+  const examples = [
+    ...catalogue.knowledgeCards.flatMap((card) => card.examples),
+    ...catalogue.knowledgeArticles.flatMap((article) =>
+      article.sections.flatMap((section) => section.examples),
+    ),
+  ];
+  const parts = examples.filter((example) => example.staffPresentation === 'parts');
+  // Vier Kontrapunkt- und ein Prozessbeispiel, je als Karte und im Artikel.
+  assert.equal(parts.length, 10);
+  let grand = 0;
+  for (const example of examples) {
+    const score = parseScore(example.score);
+    const html = exampleVisual(score, example.staffPresentation);
+    // Ein gemeinsames Notenbild wie GrandStaffView beziehungsweise ScoreView in der App.
+    assert.equal(html.match(/<svg\b/gu)?.length, 1, example.captionKey);
+    const expected = usesGrandStaffImage(score, example.staffPresentation);
+    assert.equal(html.includes('class="score grand-staff"'), expected, example.captionKey);
+    if (expected) grand++;
+  }
+  assert.ok(grand > 0);
+  for (const example of parts)
+    assert.doesNotMatch(exampleVisual(parseScore(example.score), 'parts'), /grand-staff/u);
+  const single = parseScore('treble | 4/4 | C4/1\nbass | 4/4 | r/1');
+  assert.match(exampleVisual(single, undefined), /class="score grand-staff"/u);
+  assert.doesNotMatch(exampleVisual(single, 'parts'), /grand-staff/u);
 });
