@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { parsePitch } from '@harmonia/theory';
-import { grandStaffExample, grandStaffTarget, layoutGrandStaff } from './grand-staff.ts';
+import {
+  grandStaffExample,
+  grandStaffTarget,
+  layoutGrandStaff,
+  usesGrandStaffImage,
+} from './grand-staff.ts';
 import { parseScore, validateScore, keyboardMidi } from './index.ts';
 import { scoreTimeline } from './timeline.ts';
 
@@ -49,5 +54,22 @@ describe('Begrenztes großes Lernsystem', () => {
     'treble | 4/4 | C4/1\nbass | 3/4 | r/2.',
   ])('weist nicht unterstützte oder mehrdeutige Quellen ab: %s', (source) => {
     expect(() => layoutGrandStaff(parseScore(source))).toThrow(RangeError);
+  });
+});
+
+describe('usesGrandStaffImage', () => {
+  const single = parseScore('treble | 4/4 | C4/1\nbass | 4/4 | r/1');
+  it('keeps the bounded grand staff only for unmarked single-voice two-staff examples', () => {
+    expect(usesGrandStaffImage(single, undefined)).toBe(true);
+    expect(usesGrandStaffImage(single, 'parts')).toBe(false);
+    expect(usesGrandStaffImage(parseScore('treble | 4/4 | C4/1'), undefined)).toBe(false);
+    expect(
+      usesGrandStaffImage(parseScore('treble | 4/4 | C5/1 & E4/1\nbass | 4/4 | r/1'), undefined),
+    ).toBe(false);
+  });
+  it('separate parts never reach the bounded layout, which rejects them', () => {
+    const parts = parseScore('treble | 4/4 | G4/1 | A4/1\ntreble | 4/4 | C4/1 | D4/1');
+    expect(usesGrandStaffImage(parts, 'parts')).toBe(false);
+    expect(() => layoutGrandStaff(parts)).toThrow(RangeError);
   });
 });

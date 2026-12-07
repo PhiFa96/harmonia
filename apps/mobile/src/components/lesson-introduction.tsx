@@ -1,7 +1,7 @@
 import { PASS_PERCENT } from '@harmonia/content';
 import type { LessonContent } from '@harmonia/content';
 import { engineLanguage } from '@harmonia/i18n';
-import { parseScore } from '@harmonia/notation';
+import { parseScore, usesGrandStaffImage } from '@harmonia/notation';
 import { pulseExample } from '@harmonia/exercises';
 import { ScoreView, GrandStaffView } from '@harmonia/notation/native';
 import { SPACE } from '@harmonia/ui';
@@ -15,7 +15,6 @@ import { useExercisePlayback } from './use-exercise-playback';
 import { EXAMPLE_BPM } from '@/exercises/play-example';
 import { KeyboardExample } from './keyboard-example';
 import { PulseExample } from './pulse-example';
-import { usesGrandStaffImage } from './example-staff-layout';
 export function LessonIntroduction({
   lesson,
   onStart,

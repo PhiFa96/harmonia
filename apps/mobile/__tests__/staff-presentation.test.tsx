@@ -1,10 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { catalogue } from '@harmonia/content/authoring';
 import { resolveLesson } from '@harmonia/content';
-import { parseScore } from '@harmonia/notation';
+import { parseScore, usesGrandStaffImage } from '@harmonia/notation';
 import { UiProvider } from '@harmonia/ui/native';
 import { ArticleExample } from '@/components/article-example';
-import { usesGrandStaffImage } from '@/components/example-staff-layout';
 import { LessonIntroduction } from '@/components/lesson-introduction';
 import { i18n } from '@/i18n';
 import type { ReactNode } from 'react';
@@ -37,18 +36,6 @@ const articleParts = catalogue.knowledgeArticles.flatMap((article) =>
       .map((example) => ({ articleId: article.id, example })),
   ),
 );
-
-describe('usesGrandStaffImage', () => {
-  it('keeps the bounded grand staff only for unmarked single-voice two-staff examples', () => {
-    const single = parseScore(SINGLE_TARGET);
-    expect(usesGrandStaffImage(single, undefined)).toBe(true);
-    expect(usesGrandStaffImage(single, 'parts')).toBe(false);
-    expect(usesGrandStaffImage(parseScore('treble | 4/4 | C4/1'), undefined)).toBe(false);
-    expect(
-      usesGrandStaffImage(parseScore('treble | 4/4 | C5/1 & E4/1\nbass | 4/4 | r/1'), undefined),
-    ).toBe(false);
-  });
-});
 
 describe('ArticleExample', () => {
   it('covers the five separate-part examples in Stufe-5 articles', () => {

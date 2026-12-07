@@ -17,11 +17,13 @@ import {
   keyboardLayout,
   keyboardMidi,
   keyboardPitch,
+  layoutGrandStaff,
   layoutScore,
   parseScore,
   PRACTICE_RANGE,
   PIANO_RANGE,
   scoreTimeline,
+  usesGrandStaffImage,
 } from '../../packages/notation/src/index.ts';
 import { layoutToSvg } from '../../packages/notation/src/svg.ts';
 import { authoredSpecs, DEFAULT_BPM, SAMPLE_SEEDS, sampleExercise } from './fingerprint.ts';
@@ -148,13 +150,20 @@ function timeline({ role, bpm, tones, durationSeconds, incomplete }) {
     .join('')}</tbody></table></details>`;
 }
 
+/**
+ * Gleiche Darstellungsregel wie LessonIntroduction/ArticleExample: begrenztes großes Lernbild
+ * (GrandStaffView) oder allgemeiner Notensatz (ScoreView mit Schlussstrich).
+ */
+export function exampleVisual(score, staffPresentation) {
+  return usesGrandStaffImage(score, staffPresentation)
+    ? `<div class="score grand-staff">${layoutToSvg(layoutGrandStaff(score))}</div>`
+    : scoreSvg(score, { endBarline: 'final' });
+}
+
 function exampleHtml(example, translations, audio) {
   const score = parseScore(example.score);
   const bpm = example.pulse?.bpm ?? DEFAULT_BPM;
-  const visual =
-    example.staffPresentation === 'parts'
-      ? score.staves.map((staff) => scoreSvg({ staves: [staff] })).join('')
-      : scoreSvg(score);
+  const visual = exampleVisual(score, example.staffPresentation);
   const keyboard = example.keyboard
     ? keyboardSvg(scorePitches(score), example.keyboard, {
         showOctaves: example.keyboard.showOctaves ?? false,
