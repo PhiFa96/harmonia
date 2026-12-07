@@ -1,9 +1,10 @@
 import {
-  grandStaffTarget,
+  layoutGrandStaff,
   layoutScore,
   keyboardMidi,
   parseScore,
   scoreTimeline,
+  usesGrandStaffImage,
   validateScore,
 } from '../packages/notation/src/index.ts';
 import { pulseExample } from '../packages/exercises/src/index.ts';
@@ -19,13 +20,11 @@ export function validateContentExample(source, keyboard, pulse, staffPresentatio
   )
     throw new Error('Separate Stimmen benötigen zwei Systeme ohne Klaviatur-Zielbild');
   if (score.staves.length === 2) {
-    const polyphonic = score.staves.some((staff) =>
-      staff.measures.some((measure) => measure.voices.length > 1),
-    );
-    // Keyboard learning images retain their single-target contract. Polyphonic
-    // reading examples use the same general layout as the app.
-    if ((polyphonic || staffPresentation === 'parts') && !keyboard) layoutScore(score);
-    else grandStaffTarget(score);
+    // Dieselbe Regel wie Einführung, Artikel und Prüfmappe; geprüft wird das tatsächlich
+    // gezeichnete Layout. Klaviatur-Zielbilder behalten ihren Einzelton-Vertrag und müssen
+    // deshalb immer als großes Lernbild zeichenbar sein.
+    if (keyboard || usesGrandStaffImage(score, staffPresentation)) layoutGrandStaff(score);
+    else layoutScore(score);
   }
   if (pulse) pulseExample(score, pulse.bpm);
   if (
