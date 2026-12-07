@@ -1,5 +1,6 @@
 import type { KeyboardLabels, KeyboardRange, PianoKey, Pitch } from '@harmonia/notation';
 import {
+  MIDDLE_PIANO_RANGE,
   PIANO_RANGE,
   PRACTICE_RANGE,
   keyboardHit,
@@ -41,7 +42,7 @@ export interface PianoKeyboardProps {
   /** Die Übung bestimmt die Schreibweise, nicht die Beschriftung der Klaviatur. */
   readonly spellPitch?: (midi: number) => Pitch;
   readonly enabled?: boolean;
-  readonly initialRange?: 'practice' | 'middle' | 'full';
+  readonly initialRange?: KeyboardRange;
   /** Fester Lern-Ausschnitt, ohne Wechsel auf weitere Oktaven. */
   readonly fixedRange?: KeyboardRange;
 }
@@ -49,7 +50,7 @@ export interface PianoKeyboardProps {
 type RangeName = 'practice' | 'middle' | 'full';
 const RANGES: Readonly<Record<RangeName, KeyboardRange>> = {
   practice: PRACTICE_RANGE,
-  middle: { first: 48, last: 84 },
+  middle: MIDDLE_PIANO_RANGE,
   full: PIANO_RANGE,
 };
 const KEY_WIDTHS = [80, 96, 112] as const;
@@ -61,7 +62,7 @@ export function PianoKeyboard({
   highlights = [],
   spellPitch,
   enabled = true,
-  initialRange = 'practice',
+  initialRange = PRACTICE_RANGE,
   fixedRange,
 }: PianoKeyboardProps) {
   const { t } = useTranslation();
@@ -69,7 +70,13 @@ export function PianoKeyboard({
   const { colors, reduceMotion } = useUiTheme();
   const pianoStatus = usePianoStatus((state) => state.status);
   const [labels, setLabels] = useState<KeyboardLabels>(locale === 'de' ? 'de' : 'intl');
-  const [rangeName, setRangeName] = useState<RangeName>(initialRange);
+  const [rangeName, setRangeName] = useState<RangeName>(
+    () =>
+      (Object.keys(RANGES) as RangeName[]).find(
+        (name) =>
+          RANGES[name].first === initialRange.first && RANGES[name].last === initialRange.last,
+      ) ?? 'practice',
+  );
   const [zoom, setZoom] = useState(0);
   const [scrollMode, setScrollMode] = useState(false);
   const [sheet, setSheet] = useState<'settings' | 'labels' | 'range' | 'midi' | null>(null);

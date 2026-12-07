@@ -1,10 +1,18 @@
 // Sprachneutrale freie Antworten. Notenschreiben bewahrt die Schreibweise, Tasten die MIDI-Höhe.
-import { grandStaffTarget } from '@harmonia/notation';
-import type { EventRef } from '@harmonia/notation';
+import {
+  grandStaffTarget,
+  keyboardMidi,
+  parseScore,
+  usesGrandStaffImage,
+  MIDDLE_PIANO_RANGE,
+  PIANO_RANGE,
+  PRACTICE_RANGE,
+} from '@harmonia/notation';
+import type { EventRef, KeyboardRange } from '@harmonia/notation';
 import { MAX_STEP, MIN_STEP, setPitch, stepOf } from '@harmonia/notation';
 import type { Pitch } from '@harmonia/theory';
 import { formatPitch, fromMidi, midi, parsePitch } from '@harmonia/theory';
-import type { ExerciseItem, PitchInputItem } from './types.ts';
+import type { ExerciseItem, KeyFindItem, PitchInputItem } from './types.ts';
 import type { ExerciseClef } from './types.ts';
 
 export function isPitchInput(item: ExerciseItem): item is PitchInputItem {
@@ -22,6 +30,21 @@ export function inputTarget(item: PitchInputItem): Pitch {
     : item.type === 'KEY_FIND' && item.presentation === 'grand-staff'
       ? grandStaffTarget(item.score).pitch
       : item.pitch;
+}
+/** Eingeschränkter Notensatz für zweisystemige Klaviatur-Lernbilder im Katalog. */
+export function assertKeyboardExampleScore(source: string): void {
+  const score = parseScore(source);
+  if (usesGrandStaffImage(score, undefined, true)) grandStaffTarget(score);
+}
+
+export function keyFindKeyboardRange(item: KeyFindItem): KeyboardRange {
+  if (item.keyboardRange) return item.keyboardRange;
+  const target = keyboardMidi(inputTarget(item));
+  return (
+    [PRACTICE_RANGE, MIDDLE_PIANO_RANGE].find(
+      ({ first, last }) => first <= target && target <= last,
+    ) ?? PIANO_RANGE
+  );
 }
 export function inputSlot(item: PitchInputItem): EventRef {
   return { measure: item.type === 'INTERVAL_BUILD' ? 1 : 0, event: 0 };

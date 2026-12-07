@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { ExerciseSpec } from '@harmonia/exercises';
 import {
+  assertKeyboardExampleScore,
   createRng,
   generateExercise,
   MVP_SCALE_TYPES,
@@ -548,7 +549,27 @@ export const exampleSchema = z
       .optional(),
   })
   .strict()
-  .refine((value) => !(value.pulse && value.keyboard), 'Ein Beispiel hat nur eine Darstellungsart');
+  .refine((value) => !(value.pulse && value.keyboard), 'Ein Beispiel hat nur eine Darstellungsart')
+  .superRefine(({ score: source, keyboard, staffPresentation }, context) => {
+    if (!keyboard) return;
+    if (staffPresentation === 'parts') {
+      context.addIssue({
+        code: 'custom',
+        path: ['staffPresentation'],
+        message: 'Separate Stimmen benötigen zwei Systeme ohne Klaviatur-Zielbild',
+      });
+      return;
+    }
+    try {
+      assertKeyboardExampleScore(source);
+    } catch (error) {
+      context.addIssue({
+        code: 'custom',
+        path: ['score'],
+        message: error instanceof Error ? error.message : 'Ungültiges Klaviatur-Zielbild',
+      });
+    }
+  });
 export const introductionSchema = z
   .object({
     titleKey: contentTextKeySchema,

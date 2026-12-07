@@ -6,6 +6,7 @@ import {
   formatPitch,
   inputSolutionScore,
   inputTarget,
+  keyFindKeyboardRange,
   intervalReadingKeyboardRange,
   isAuralExercise,
   isIntervalReadingItem,
@@ -17,6 +18,7 @@ import {
 import { notationSystem } from '../../packages/i18n/src/index.ts';
 import {
   durationSymbolLayout,
+  keyboardExampleTargets,
   keyboardLabel,
   keyboardLayout,
   keyboardMidi,
@@ -24,8 +26,6 @@ import {
   layoutGrandStaff,
   layoutScore,
   parseScore,
-  PRACTICE_RANGE,
-  PIANO_RANGE,
   scoreTimeline,
   usesGrandStaffImage,
 } from '../../packages/notation/src/index.ts';
@@ -78,9 +78,9 @@ function solutionScore(item) {
  * Statische Nachbildung von KeyboardExample/PianoKeyboard aus derselben Layoutfunktion:
  * markierte Tasten aus dem Notenbild beziehungsweise der Zieltaste, Beschriftung je Sprache.
  */
-function keyboardSvg(pitches, range, { showOctaves = false } = {}) {
+function keyboardSvg(midi, range, { showOctaves = false } = {}) {
   const layout = keyboardLayout(range);
-  const active = new Set(pitches.map(keyboardMidi));
+  const active = new Set(midi);
   const ordered = [
     ...layout.keys.filter((key) => !key.black),
     ...layout.keys.filter((key) => key.black),
@@ -108,10 +108,9 @@ function keyboardSvg(pitches, range, { showOctaves = false } = {}) {
     return `<figure lang="${locale}"><figcaption class="locale">${labels[i]}</figcaption><svg xmlns="http://www.w3.org/2000/svg" role="img" class="keyboard" viewBox="0 0 ${layout.width} ${layout.height}" width="${Math.min(layout.width, 640)}">${keys}</svg></figure>`;
   }).join('')}</div>`;
 }
-const scorePitches = (score) => scoreTimeline(score, { bpm: 90 }).tones.map(({ pitch }) => pitch);
 
 /** Ansichten, die die App erst nach der Wertung oder mit Hinweis 3 beziehungsweise als Eingabe zeigt. */
-function answerViews(item) {
+export function answerViews(item) {
   const views = [];
   if (item.type === 'LISTENING_CHOICE' && !item.candidates)
     views.push(
@@ -125,22 +124,16 @@ function answerViews(item) {
           )}<figcaption>Ausschnitt ${i + 1} (nach Wertung)</figcaption></figure>`,
       ),
     );
-  if (isIntervalReadingItem(item) && item.question === 'semitones')
+  if (isIntervalReadingItem(item) && item.question === 'semitones') {
+    const range = intervalReadingKeyboardRange(item);
     views.push(
-      `<figure>${keyboardSvg(scorePitches(item.score), intervalReadingKeyboardRange(item))}<figcaption>Klaviatur zur Halbtonfrage</figcaption></figure>`,
+      `<figure>${keyboardSvg(keyboardExampleTargets(item.score, range).midi, range)}<figcaption>Klaviatur zur Halbtonfrage</figcaption></figure>`,
     );
+  }
   if (item.type === 'KEY_FIND') {
-    const target = inputTarget(item);
-    const midi = keyboardMidi(target);
-    const range =
-      item.keyboardRange ??
-      (midi >= PRACTICE_RANGE.first && midi <= PRACTICE_RANGE.last
-        ? PRACTICE_RANGE
-        : midi >= 48 && midi <= 84
-          ? { first: 48, last: 84 }
-          : PIANO_RANGE);
+    const range = keyFindKeyboardRange(item);
     views.push(
-      `<figure>${keyboardSvg([target], range)}<figcaption>Eingabeklaviatur ${range.first}–${range.last}, markiert: Zieltaste der Korrekturansicht</figcaption></figure>`,
+      `<figure>${keyboardSvg([keyboardMidi(inputTarget(item))], range)}<figcaption>Eingabeklaviatur ${range.first}–${range.last}, markiert: Zieltaste der Korrekturansicht</figcaption></figure>`,
     );
   }
   if (
@@ -177,18 +170,18 @@ function timeline({ role, bpm, tones, durationSeconds, incomplete }) {
  * Gleiche Darstellungsregel wie LessonIntroduction/ArticleExample: begrenztes großes Lernbild
  * (GrandStaffView) oder allgemeiner Notensatz (ScoreView mit Schlussstrich).
  */
-export function exampleVisual(score, staffPresentation) {
-  return usesGrandStaffImage(score, staffPresentation)
+export function exampleVisual(score, staffPresentation, keyboard) {
+  return usesGrandStaffImage(score, staffPresentation, Boolean(keyboard))
     ? grandStaffSvg(score)
     : scoreSvg(score, { endBarline: 'final' });
 }
 
-function exampleHtml(example, translations, audio, id) {
+export function exampleHtml(example, translations, audio, id) {
   const score = parseScore(example.score);
   const bpm = example.pulse?.bpm ?? DEFAULT_BPM;
-  const visual = exampleVisual(score, example.staffPresentation);
+  const visual = exampleVisual(score, example.staffPresentation, example.keyboard);
   const keyboard = example.keyboard
-    ? keyboardSvg(scorePitches(score), example.keyboard, {
+    ? keyboardSvg(keyboardExampleTargets(score, example.keyboard).midi, example.keyboard, {
         showOctaves: example.keyboard.showOctaves ?? false,
       })
     : '';
