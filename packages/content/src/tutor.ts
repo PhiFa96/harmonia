@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { reportSourceSchema } from './content-reports.ts';
 
 export const TUTOR_PROMPT_VERSION = 5;
-export const TUTOR_TOOL_VERSION = 3;
+export const TUTOR_TOOL_VERSION = 4;
 /** A receipt of server grading, not a learner identity or a learning/reward event. */
 export const tutorAttemptProofSchema = z
   .object({
