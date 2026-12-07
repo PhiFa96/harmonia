@@ -5,13 +5,12 @@ import {
   inputSolutionScore,
   inputTarget,
   keyAnswerId,
+  keyFindKeyboardRange,
   pitchAnswerId,
 } from '@harmonia/exercises';
 import { engineLanguage } from '@harmonia/i18n';
 import type { EventRef, Pitch, Score, StaffHit } from '@harmonia/notation';
 import {
-  PRACTICE_RANGE,
-  keyboardMidi,
   describeEvent,
   eventAt,
   moveByStep,
@@ -84,14 +83,7 @@ export function PitchAnswerInput({ item, answer, result, showSolution, onSelect 
         <PianoKeyboard
           enabled={enabled}
           {...(item.keyboardRange ? { fixedRange: item.keyboardRange } : {})}
-          initialRange={
-            keyboardMidi(target) >= PRACTICE_RANGE.first &&
-            keyboardMidi(target) <= PRACTICE_RANGE.last
-              ? 'practice'
-              : keyboardMidi(target) >= 48 && keyboardMidi(target) <= 84
-                ? 'middle'
-                : 'full'
-          }
+          initialRange={keyFindKeyboardRange(item)}
           {...(placed ? { selected: placed } : {})}
           onPitch={(pitch: Pitch) => {
             if (enabled) onSelect(keyAnswerId(pitch));

@@ -60,7 +60,7 @@ export function ArticleExample({
             }}
             {...(Platform.OS === 'web' && scrollable ? { tabIndex: 0 } : {})}
           >
-            {usesGrandStaffImage(score, example.staffPresentation) ? (
+            {usesGrandStaffImage(score, example.staffPresentation, Boolean(example.keyboard)) ? (
               <View accessible role="img" aria-label={example.caption}>
                 <GrandStaffView score={score} staffSpace={14} color={colors.text} />
               </View>

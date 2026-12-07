@@ -2,6 +2,9 @@
 import type { Pitch } from '@harmonia/theory';
 import { fromMidi, midi, pitchName, spokenPitchName } from '@harmonia/theory';
 
+import type { Score } from './score.ts';
+import { scoreTimeline } from './timeline.ts';
+
 export type KeyboardLabels = 'none' | 'de' | 'intl';
 export interface KeyboardRange {
   readonly first: number;
@@ -22,6 +25,14 @@ export interface KeyboardLayout {
 
 export const PIANO_RANGE: KeyboardRange = { first: 21, last: 108 };
 export const PRACTICE_RANGE: KeyboardRange = { first: 60, last: 76 };
+export const MIDDLE_PIANO_RANGE: KeyboardRange = { first: 48, last: 84 };
+
+/** Eine Liste für Markierungen und Bereichsprüfung, mit originaler Schreibweise für die Ansage. */
+export function keyboardExampleTargets(score: Score, range: KeyboardRange) {
+  const pitches = scoreTimeline(score, { bpm: 90 }).tones.map(({ pitch }) => pitch);
+  const midi = [...new Set(pitches.map(keyboardMidi))];
+  return { pitches, midi, outside: midi.filter((key) => key < range.first || key > range.last) };
+}
 
 /** Alle 88 Tasten; schwarze Tasten mindestens 48 pt breit bei whiteWidth >= 80. */
 export function keyboardLayout(range: KeyboardRange, whiteWidth = 80): KeyboardLayout {

@@ -5,9 +5,8 @@ import { notationSystem } from '@harmonia/i18n';
 import {
   keyboardLabel,
   keyboardLayout,
-  keyboardMidi,
+  keyboardExampleTargets,
   keyboardPitch,
-  scoreTimeline,
 } from '@harmonia/notation';
 import { COLORS, FONT_FAMILIES, SPACE } from '@harmonia/ui';
 import { AppText, useUiTheme } from '@harmonia/ui/native';
@@ -35,11 +34,8 @@ export function KeyboardExample({
   const locale = sourceLocale ?? currentLocale;
   const [width, setWidth] = useState(0);
   const layout = useMemo(() => keyboardLayout(range), [range]);
-  const pitches = useMemo(
-    () => scoreTimeline(score, { bpm: 90 }).tones.map(({ pitch }) => pitch),
-    [score],
-  );
-  const active = new Set(pitches.map(keyboardMidi));
+  const { midi, pitches } = useMemo(() => keyboardExampleTargets(score, range), [score, range]);
+  const active = new Set(midi);
   const notes = [...new Set(pitches.map((pitch) => keyboardLabel(pitch, notationSystem(locale))))];
   const whiteWidth = layout.keys.find((key) => !key.black)?.width ?? SPACE.xxxl;
   const svgWidth = width

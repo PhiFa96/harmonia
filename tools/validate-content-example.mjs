@@ -1,9 +1,8 @@
 import {
   layoutGrandStaff,
   layoutScore,
-  keyboardMidi,
+  keyboardExampleTargets,
   parseScore,
-  scoreTimeline,
   usesGrandStaffImage,
   validateScore,
 } from '../packages/notation/src/index.ts';
@@ -19,20 +18,12 @@ export function validateContentExample(source, keyboard, pulse, staffPresentatio
     (staffPresentation !== 'parts' || score.staves.length !== 2 || keyboard)
   )
     throw new Error('Separate Stimmen benötigen zwei Systeme ohne Klaviatur-Zielbild');
-  if (score.staves.length === 2) {
-    // Dieselbe Regel wie Einführung, Artikel und Prüfmappe; geprüft wird das tatsächlich
-    // gezeichnete Layout. Klaviatur-Zielbilder behalten ihren Einzelton-Vertrag und müssen
-    // deshalb immer als großes Lernbild zeichenbar sein.
-    if (keyboard || usesGrandStaffImage(score, staffPresentation)) layoutGrandStaff(score);
-    else layoutScore(score);
-  }
+  const grand = usesGrandStaffImage(score, staffPresentation, Boolean(keyboard));
+  if (grand) layoutGrandStaff(score);
+  else if (score.staves.length === 2) layoutScore(score);
   if (pulse) pulseExample(score, pulse.bpm);
-  if (
-    keyboard &&
-    scoreTimeline(score, { bpm: 90 }).tones.some(({ pitch }) => {
-      const midi = keyboardMidi(pitch);
-      return midi < keyboard.first || midi > keyboard.last;
-    })
-  )
+  const targets = keyboard ? keyboardExampleTargets(score, keyboard) : undefined;
+  if (targets?.outside.length)
     throw new Error('Notenbeispiel liegt außerhalb des Klaviatur-Ausschnitts');
+  return { image: grand ? 'grand' : 'score', midi: targets?.midi ?? [] };
 }

@@ -10,12 +10,18 @@ import type { LayoutItem, ScoreLayout } from './layout.ts';
 
 /**
  * Gemeinsame Darstellungsregel für Katalogbeispiele (Einführungskarten, Wissensartikel und
- * Prüfmappe): Nur unmarkierte einstimmige Beispiele mit genau zwei Systemen werden als begrenztes
- * großes Lernbild gezeichnet. Mehrstimmige Takte und ausdrücklich getrennte Stimmen
- * (`staffPresentation: 'parts'`, ADR 0074) verwenden den allgemeinen Notensatz.
+ * Prüfmappe und Validierung): Klaviaturbeispiele mit zwei Systemen sind nur
+ * im Format des großen Lernbilds zulässig. Ohne Klaviatur verwenden mehrstimmige Takte
+ * und ausdrücklich getrennte Stimmen den allgemeinen Notensatz.
  */
-export function usesGrandStaffImage(score: Score, staffPresentation: 'parts' | undefined): boolean {
-  if (staffPresentation === 'parts' || score.staves.length !== 2) return false;
+export function usesGrandStaffImage(
+  score: Score,
+  staffPresentation: 'parts' | undefined,
+  keyboard = false,
+): boolean {
+  if (score.staves.length !== 2) return false;
+  if (keyboard) return true;
+  if (staffPresentation === 'parts') return false;
   return !score.staves.some((staff) => staff.measures.some((measure) => measure.voices.length > 1));
 }
 
