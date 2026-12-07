@@ -131,7 +131,7 @@
     {
       "id": "notation.level-2",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.levels.foundation",
       "areaId": "area.notation",
       "number": 2
@@ -520,14 +520,14 @@
     {
       "id": "notation.l2.clefs-registers",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.units.notationClefsRegisters",
       "levelId": "notation.level-2"
     },
     {
       "id": "notation.l2.spelling",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.units.notationSpelling",
       "levelId": "notation.level-2"
     },
@@ -1222,7 +1222,7 @@
     {
       "id": "notation.bass-natural",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.bassNatural",
       "areaId": "area.notation",
       "prerequisites": [
@@ -1234,7 +1234,7 @@
     {
       "id": "notation.grand-staff",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.grandStaff",
       "areaId": "area.notation",
       "prerequisites": ["notation.treble-natural", "notation.bass-natural", "notation.pitch-match"]
@@ -1242,7 +1242,7 @@
     {
       "id": "notation.octave-systems",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.octaveSystems",
       "areaId": "area.notation",
       "prerequisites": ["notation.octave-register"]
@@ -1250,7 +1250,7 @@
     {
       "id": "notation.accidental-scope",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.accidentalScope",
       "areaId": "area.notation",
       "prerequisites": ["notation.accidentals", "rhythm.barlines", "notation.octave-register"]
@@ -1258,7 +1258,7 @@
     {
       "id": "notation.enharmonic-spelling",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.enharmonicSpelling",
       "areaId": "area.notation",
       "prerequisites": ["notation.accidentals", "notation.semitone"]
@@ -1266,7 +1266,7 @@
     {
       "id": "notation.write-pitch",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.writePitch",
       "areaId": "area.notation",
       "prerequisites": [
@@ -3901,7 +3901,7 @@
     },
     {
       "contentVersion": 12,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.bass.exercises",
       "titleKey": "content.clefsStart.bassLesson",
       "skillIds": ["notation.bass-natural"],
@@ -4021,7 +4021,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.spelling.foundation.exercises",
       "titleKey": "content.levelTwoSpelling.lesson0",
       "skillIds": ["notation.accidental-scope"],
@@ -4039,7 +4039,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.spelling.practice.exercises",
       "titleKey": "content.levelTwoSpelling.lesson1",
       "skillIds": ["notation.enharmonic-spelling"],
@@ -10089,7 +10089,7 @@
     },
     {
       "contentVersion": 12,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.card-ladder",
       "titleKey": "content.clefsStart.ladderTitle",
       "bodyKey": "content.clefsStart.ladderBody",
@@ -10220,7 +10220,7 @@
     },
     {
       "contentVersion": 12,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.card-helm",
       "titleKey": "content.clefsStart.helmTitle",
       "bodyKey": "content.clefsStart.helmBody",
@@ -10267,7 +10267,7 @@
     },
     {
       "contentVersion": 12,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.card-letters",
       "titleKey": "content.clefsStart.lettersTitle",
       "bodyKey": "content.clefsStart.lettersBody",
@@ -10286,7 +10286,7 @@
     },
     {
       "contentVersion": 13,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.spelling.card-scope",
       "titleKey": "content.levelTwoSpelling.scopeTitle",
       "bodyKey": "content.levelTwoSpelling.scopeBody",
@@ -10300,7 +10300,7 @@
     },
     {
       "contentVersion": 13,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.spelling.card-reset",
       "titleKey": "content.levelTwoSpelling.resetTitle",
       "bodyKey": "content.levelTwoSpelling.resetBody",
@@ -10314,7 +10314,7 @@
     },
     {
       "contentVersion": 13,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.spelling.card-natural",
       "titleKey": "content.levelTwoSpelling.naturalTitle",
       "bodyKey": "content.levelTwoSpelling.naturalBody",
@@ -10328,7 +10328,7 @@
     },
     {
       "contentVersion": 13,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.spelling.card-enharmonic",
       "titleKey": "content.levelTwoSpelling.enharmonicTitle",
       "bodyKey": "content.levelTwoSpelling.enharmonicBody",
@@ -10356,7 +10356,7 @@
     },
     {
       "contentVersion": 13,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.spelling.card-spelling",
       "titleKey": "content.levelTwoSpelling.spellingTitle",
       "bodyKey": "content.levelTwoSpelling.spellingBody",
@@ -10370,7 +10370,7 @@
     },
     {
       "contentVersion": 13,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.spelling.card-write",
       "titleKey": "content.levelTwoSpelling.writeTitle",
       "bodyKey": "content.levelTwoSpelling.writeBody",
@@ -10384,7 +10384,7 @@
     },
     {
       "contentVersion": 13,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.spelling.card-bass",
       "titleKey": "content.levelTwoSpelling.bassTitle",
       "bodyKey": "content.levelTwoSpelling.bassBody",
@@ -10398,7 +10398,7 @@
     },
     {
       "contentVersion": 13,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.spelling.card-check",
       "titleKey": "content.levelTwoSpelling.checkTitle",
       "bodyKey": "content.levelTwoSpelling.checkBody",
@@ -19594,7 +19594,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.bass",
       "titleKey": "content.clefsStart.bassLesson",
       "unitId": "notation.l2.clefs-registers",
@@ -19636,7 +19636,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.spelling.foundation",
       "titleKey": "content.levelTwoSpelling.lesson0",
       "unitId": "notation.l2.spelling",
@@ -19650,7 +19650,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.spelling.practice",
       "titleKey": "content.levelTwoSpelling.lesson1",
       "unitId": "notation.l2.spelling",
