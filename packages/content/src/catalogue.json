@@ -147,7 +147,7 @@
     {
       "id": "rhythm.level-2",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.levels.foundation",
       "areaId": "area.rhythm",
       "number": 2
@@ -534,14 +534,14 @@
     {
       "id": "rhythm.l2.dotted-tied",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.units.rhythmDottedTied",
       "levelId": "rhythm.level-2"
     },
     {
       "id": "rhythm.l2.subdivision",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.units.rhythmSubdivision",
       "levelId": "rhythm.level-2"
     },
@@ -1278,7 +1278,7 @@
     {
       "id": "rhythm.dotted-values",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.dottedValues",
       "areaId": "area.rhythm",
       "prerequisites": ["rhythm.note-values"]
@@ -1286,7 +1286,7 @@
     {
       "id": "rhythm.ties",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.ties",
       "areaId": "area.rhythm",
       "prerequisites": ["rhythm.note-values"]
@@ -1294,7 +1294,7 @@
     {
       "id": "rhythm.dotted-and-tied",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.dottedAndTied",
       "areaId": "area.rhythm",
       "prerequisites": ["rhythm.dotted-values", "rhythm.ties", "rhythm.barlines"]
@@ -1302,7 +1302,7 @@
     {
       "id": "rhythm.syncopation-basic",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.syncopationBasic",
       "areaId": "area.rhythm",
       "prerequisites": ["rhythm.dotted-and-tied", "rhythm.meter-simple"]
@@ -1310,7 +1310,7 @@
     {
       "id": "rhythm.triplet",
       "contentVersion": 3,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.triplet",
       "areaId": "area.rhythm",
       "prerequisites": ["rhythm.note-values", "rhythm.read-basic"]
@@ -1318,7 +1318,7 @@
     {
       "id": "rhythm.compound-meter",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.compoundMeter",
       "areaId": "area.rhythm",
       "prerequisites": ["rhythm.meter-simple", "rhythm.dotted-values"]
@@ -1326,7 +1326,7 @@
     {
       "id": "rhythm.group-6-8",
       "contentVersion": 2,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.curriculum.skills.groupSixEight",
       "areaId": "area.rhythm",
       "prerequisites": ["rhythm.compound-meter", "rhythm.read-basic"]
@@ -4191,7 +4191,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.subdivision.apply.exercises",
       "titleKey": "content.levelTwoSubdivision.lesson2",
       "skillIds": ["rhythm.group-6-8"],
@@ -10454,7 +10454,7 @@
     },
     {
       "contentVersion": 13,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.dotted-tied.card-tie",
       "titleKey": "content.levelTwoDottedTied.tieTitle",
       "bodyKey": "content.levelTwoDottedTied.tieBody",
@@ -10468,7 +10468,7 @@
     },
     {
       "contentVersion": 13,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.dotted-tied.card-chain",
       "titleKey": "content.levelTwoDottedTied.chainTitle",
       "bodyKey": "content.levelTwoDottedTied.chainBody",
@@ -10524,7 +10524,7 @@
     },
     {
       "contentVersion": 13,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.dotted-tied.card-count",
       "titleKey": "content.levelTwoDottedTied.countTitle",
       "bodyKey": "content.levelTwoDottedTied.countBody",
@@ -10552,7 +10552,7 @@
     },
     {
       "contentVersion": 13,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.subdivision.card-equal",
       "titleKey": "content.levelTwoSubdivision.equalTitle",
       "bodyKey": "content.levelTwoSubdivision.equalBody",
@@ -10566,7 +10566,7 @@
     },
     {
       "contentVersion": 13,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.subdivision.card-tap",
       "titleKey": "content.levelTwoSubdivision.tapTitle",
       "bodyKey": "content.levelTwoSubdivision.tapBody",
@@ -10594,7 +10594,7 @@
     },
     {
       "contentVersion": 13,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.subdivision.card-compound",
       "titleKey": "content.levelTwoSubdivision.compoundTitle",
       "bodyKey": "content.levelTwoSubdivision.compoundBody",
@@ -10608,7 +10608,7 @@
     },
     {
       "contentVersion": 13,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.subdivision.card-same-total",
       "titleKey": "content.levelTwoSubdivision.sameTotalTitle",
       "bodyKey": "content.levelTwoSubdivision.sameTotalBody",
@@ -10636,7 +10636,7 @@
     },
     {
       "contentVersion": 13,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.subdivision.card-rests",
       "titleKey": "content.levelTwoSubdivision.restsTitle",
       "bodyKey": "content.levelTwoSubdivision.restsBody",
@@ -19748,7 +19748,7 @@
     },
     {
       "contentVersion": 34,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.subdivision.apply",
       "titleKey": "content.levelTwoSubdivision.lesson2",
       "unitId": "rhythm.l2.subdivision",
