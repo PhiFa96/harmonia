@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { catalogue } from '../packages/content/src/authoring.ts';
 import {
+  exampleSchema,
   parseCatalogue,
   publicCatalogue,
   publicMessages,
@@ -9,6 +10,7 @@ import {
 } from '../packages/content/src/index.ts';
 import { contentMessages } from '../packages/i18n/src/authoring-content-messages.ts';
 import {
+  keyboardExampleTargets,
   keyboardMidi,
   layoutGrandStaff,
   layoutScore,
@@ -1214,6 +1216,30 @@ test('M5-K1 F1: Vorzeichnungen mit bis zu zwei Zeichen in DE/US/GB', () => {
       locale === 'de'
         ? /höchstens zwei Kreuze oder b enthalten$/
         : /with up to two sharps or flats in the treble clef$/,
+    );
+  }
+});
+
+test('Klaviaturbeispiele lehnen Töne außerhalb des Ausschnitts ab', () => {
+  const source = 'treble | 4/4 | C4/1';
+  const range = { first: 61, last: 72 };
+  assert.deepEqual(keyboardExampleTargets(parseScore(source), range).outside, [60]);
+  assert.throws(() => validateContentExample(source, range), /außerhalb/u);
+});
+
+test('das Katalogschema und die Validierung lehnen getrennte oder mehrstimmige Klaviatur-Lernbilder ab', () => {
+  const examples = [
+    { score: 'treble | 4/4 | C4/1\nbass | 4/4 | r/1', staffPresentation: 'parts' },
+    { score: 'treble | 4/4 | C5/1 & E4/1\nbass | 4/4 | r/1' },
+  ];
+  for (const example of examples) {
+    const keyboard = { first: 48, last: 84 };
+    assert.equal(
+      exampleSchema.safeParse({ ...example, keyboard, captionKey: 'content.test.caption' }).success,
+      false,
+    );
+    assert.throws(() =>
+      validateContentExample(example.score, keyboard, undefined, example.staffPresentation),
     );
   }
 });

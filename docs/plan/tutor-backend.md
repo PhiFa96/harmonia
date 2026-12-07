@@ -1,6 +1,6 @@
 # P2.15 – Tutor-Backend
 
-Aktueller Vertragsstand für M2 ist Prompt 5 und Werkzeuge 3. Der Inhaltskatalog hat Stand 32, der v2-Testkatalog umfasst 315 Fälle. Die echte Kalibrierung steht aus.
+Aktueller Vertragsstand für M2 ist Prompt 5 und Werkzeuge 4. Der Inhaltskatalog hat Stand 34, der v2-Testkatalog umfasst 315 Fälle. Das Kontextwerkzeug liefert für freie Eingaben denselben lokalisierten Lösungstext wie die Prüfmappe. Werkzeugversion 4 erfordert eine neue echte Kalibrierung.
 
 **Nachtrag 13.11.2026:** Die [Tutor-Sicherheitsnacharbeit](tutor-sicherheitsnacharbeit.md) ist für Versuchsnachweise und deren Betrieb maßgeblich: eigene serverseitige Konfiguration `TUTOR_ATTEMPT_SECRET`, additive Migration `20261113090000_tutor_attempt_security.sql`, kontogebundenes Prüfbudget und Abruf gespeicherter Altanfragen vor der Nachweispflicht. `--tutor-test` verwendet nur ein synthetisches Testsecret. Keine entfernte Bereitstellung oder Live-Modellabnahme in diesem Auftrag.
 

@@ -2301,3 +2301,24 @@ Die Werkzeuge binden beide Prüfdurchgänge an denselben aktuellen Prüfwert und
 ## M5-V2 – Klangbelege und anwendbare Prüfbereiche (04.12.2026)
 
 Die Stufenmappen enthalten offline gerenderte Aufnahmen mit der App-Wiedergabe und dem Klavier-Sampler. Messbefunde und Hörliste dokumentieren offene Beobachtungen für Claude und M6. Prüfbogen und Protokoll verwenden Schema 2 mit je Datensatz ermittelten Prüfbereichen. Der Katalog führt 1.171 Entwürfe. [Übergabe](../m5/pr-beschreibung-v2.md) · [Ablauf](../../plan/m5-freigabeverfahren.md)
+
+## T-Flake-3 – Begrenzte Tutor-Welle (07.12.2026)
+
+Die 60 Nachweisanfragen laufen mit sechs parallelen Anfragen. Beim lokalen Versuch mit zehn endete eine Welle mit zwei 500ern ohne Retirement-Kennung. Beide blieben Fehler. `HARMONIA_TUTOR_WAVE_CONCURRENCY` erlaubt ganzzahlige Werte von 1 bis 12. Pro Anfrage wiederholt der Test höchstens zweimal sequenziell einen erkannten Worker-Retirement-500er oder einen leeren 503er ohne Edge-Runtime-Kennung. Andere Status, ungültige Nachweise und fehlerhafte Ratenantworten brechen die Welle ab.
+
+Der PostgreSQL-Zähler muss 30 betragen. Die Anzahl gültiger 200er darf 30 nicht übersteigen. Die Welle prüft die Signatur jedes Nachweises für das Testkonto und die konkrete Aufgabe. Jede 429 enthält `rate` und `Retry-After` von 1 bis 60 Sekunden. Eine Differenz zwischen Zähler und Nachweisen ist nur bis zur Zahl der beobachteten Infrastrukturfehler zulässig. Zusammenfassung und Trace enthalten Wiederholungen und die Differenz.
+
+Sechs Node-Tests mit simulierten Antworten liefen erfolgreich. Die lokale Integration nutzte CLI 3.5.0, Edge Runtime v1.80.0, die offiziellen Slim-Images und die direkten Loopback-Healthchecks aus T7b.
+
+| Parallelität | Lokale Aufrufe | Bestandene Wellen | Fehler in der Welle | Abbruch vor der Welle |
+| --- | ---: | ---: | ---: | ---: |
+| 10 | 12 | 10 | 1 | 1 |
+| 6 | 20 | 17 | 3 | 0 |
+
+Bei sechs parallelen Anfragen traten acht nicht klassifizierte 500er in drei Wellen auf. Der Antworttext meldete nur „Internal Server Error“. Das Edge-Protokoll zeigte Retirement in denselben Zeitfenstern. Die Antworten enthielten kein eindeutiges Signal für die Klassifikation einzelner Anfragen. In zwei erfolgreichen Wellen wurden drei leere 503er wiederholt. Beide Wellen endeten mit Zähler 30. Die Differenzen von eins und zwei gültigen Nachweisen sind im Trace ausgewiesen.
+
+In einer weiteren Serie ohne parallele Prüfläufe bestanden die ersten zehn Aufrufe. Aufruf elf scheiterte ebenfalls an einem 500er ohne Retirement-Kennung. Vor der Ergänzung um den generischen Laufzeit-500er war die lokale Abnahme offen. Claude Code startet die fünf aufeinanderfolgenden Supabase-CI-Läufe am finalen Head. [PR-Beschreibung](t-flake-3-pr-beschreibung.md).
+
+### Ergänzung zu Variante B
+
+Der exakte generische HTTP-500 der CLI führt als `runtime_generic_500` zu höchstens zwei Wiederholungen. Die abschließende lokale Serie bestand 20 von 20 Läufen. Die Diagnose erfasste 1 generische 500er, 0 Retirement-500er und 7 leere 503er. Alle Wellen endeten mit Zähler 30. [Codesuche, Klassifikation und vollständige Auswertung](t-flake-3-pr-beschreibung.md).

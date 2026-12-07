@@ -7,6 +7,12 @@ import pg from 'pg';
 import { LOCAL_TUTOR_ATTEMPT_SECRET } from './tutor-attempt-fixture.mjs';
 import { tutorFailureExcerpt } from './tutor-parallel-diagnostics.mjs';
 import {
+  assertTutorWaveBudget,
+  runTutorWave,
+  tutorWaveAccounting,
+  tutorWaveConcurrency,
+} from './tutor-wave.mjs';
+import {
   DEFAULT_TUTOR_POLICY,
   tutorPolicySchema,
   tutorAccountSchema,
@@ -18,6 +24,7 @@ import { catalogue } from '../packages/content/src/authoring.ts';
 import { expectedAnswer } from '../packages/exercises/src/index.ts';
 import {
   issueTutorAttempt,
+  tutorAttemptError,
   TUTOR_ATTEMPT_TTL_MS,
 } from '../supabase/functions/_shared/tutor-attempt.ts';
 const status = JSON.parse(
@@ -40,6 +47,7 @@ const expect = (value, expected, label) => {
 };
 const endpoint = '/functions/v1/tutor';
 const waveTrace = process.env.HARMONIA_TUTOR_WAVE_TRACE === '1';
+const waveConcurrency = tutorWaveConcurrency(process.env.HARMONIA_TUTOR_WAVE_CONCURRENCY);
 const waveArtifacts = new URL('../artifacts/tutor-wave/', import.meta.url);
 async function raw(path, { token, admin = false, method = 'POST', body, signal, probe } = {}) {
   return fetch(new URL(path, api), {
@@ -72,7 +80,9 @@ async function call(path, options) {
     data: unexpected || events.length ? null : text ? JSON.parse(text) : null,
     events,
     ...(options?.waveDiagnostics ? { elapsedMs: Math.round(performance.now() - start) } : {}),
-    ...(unexpected ? { diagnostic: tutorFailureExcerpt(text, response.headers) } : {}),
+    ...(unexpected
+      ? { diagnostic: tutorFailureExcerpt(text, response.headers, response.status) }
+      : {}),
   };
 }
 const payload = (extra = {}) => ({
@@ -88,11 +98,11 @@ const payload = (extra = {}) => ({
 });
 const send = (token, body) => call(endpoint, { token, body });
 const table = (name, options = {}) => call('/rest/v1/' + name, { method: 'GET', ...options });
-function saveWaveTrace(wave, entries, counts, charged) {
+function saveWaveTrace(wave, entries, counts, charged, accounting) {
   mkdirSync(waveArtifacts, { recursive: true, mode: 0o700 });
   appendFileSync(
     new URL('requests.ndjson', waveArtifacts),
-    JSON.stringify({ wave, entries, counts, charged }) + '\n',
+    JSON.stringify({ wave, entries, counts, charged, ...accounting }) + '\n',
     { mode: 0o600 },
   );
 }
@@ -1030,26 +1040,55 @@ try {
   await raw(`/rest/v1/tutor_attempt_limits?user_id=eq.${a.id}`, { admin: true, method: 'DELETE' });
   const traceWaveId = waveTrace ? randomUUID() : null;
   const traceEntries = [];
-  const wave = await Promise.all(
-    Array.from({ length: 60 }, async (_, index) => {
-      const probe = traceWaveId ? `${traceWaveId}-${index}` : null;
-      const sentAt = probe ? Date.now() : null;
-      const response = await call(endpoint + '?view=attempt', {
-        token: a.token,
-        body: { source: gradingSource, answer: gradingAnswer },
-        waveDiagnostics: true,
-        probe,
-      });
-      if (probe)
-        traceEntries.push({
+  const wave = [];
+  let waveFailure;
+  try {
+    await runTutorWave({
+      concurrency: waveConcurrency,
+      responses: wave,
+      send: async (index, retry, retryOf) => {
+        const probe = traceWaveId
+          ? `${traceWaveId}-${index}${retry ? `-retry-${retry}` : ''}`
+          : null;
+        const sentAt = probe ? Date.now() : null;
+        const response = await call(endpoint + '?view=attempt', {
+          token: a.token,
+          body: { source: gradingSource, answer: gradingAnswer },
+          waveDiagnostics: true,
           probe,
-          sentAt,
-          receivedAt: Date.now(),
-          status: response.status,
         });
-      return response;
-    }),
-  );
+        if (probe)
+          traceEntries.push({
+            probe,
+            sentAt,
+            receivedAt: Date.now(),
+            status: response.status,
+            retry,
+            retryOf,
+            infrastructureClass: response.diagnostic?.infrastructureClass,
+          });
+        return response;
+      },
+      validateProof: async (response) => {
+        const proof = tutorAttemptResponseSchema.parse(response.data).proof;
+        assert.equal(
+          await tutorAttemptError(
+            a.id,
+            {
+              mode: 'explain',
+              attemptProof: proof,
+              context: { source: gradingSource, answer: gradingAnswer },
+            },
+            LOCAL_TUTOR_ATTEMPT_SECRET,
+          ),
+          null,
+          'Gültiger signierter Nachweis für das Testkonto',
+        );
+      },
+    });
+  } catch (error) {
+    waveFailure = error;
+  }
   const unexpected = wave.flatMap((r) =>
     r.diagnostic ? [{ status: r.status, elapsedMs: r.elapsedMs, ...r.diagnostic }] : [],
   );
@@ -1058,44 +1097,29 @@ try {
     return totals;
   }, {});
   const charged =
-    waveTrace || unexpected.length || process.argv.includes('--wave-diagnostics')
-      ? await waveBudget(a.id)
-      : null;
-  if (traceWaveId) saveWaveTrace(traceWaveId, traceEntries, counts, charged);
+    (await waveBudget(a.id)) ??
+    (await table(`tutor_attempt_limits?user_id=eq.${a.id}`, { admin: true })).data?.[0]?.requests ??
+    null;
+  const accounting = tutorWaveAccounting(wave, charged);
+  if (traceWaveId) saveWaveTrace(traceWaveId, traceEntries, counts, charged, accounting);
   const timings = wave.map((r) => r.elapsedMs).sort((a, b) => a - b);
   const waveStatuses = JSON.stringify({
+    concurrency: waveConcurrency,
     counts,
     unexpected,
     charged,
+    ...accounting,
     medianMs: timings[Math.floor(timings.length / 2)],
     maxMs: timings.at(-1),
   });
   if (process.argv.includes('--wave-diagnostics')) console.log('Tutor wave: ' + waveStatuses);
-  expect(
-    wave.filter((r) => r.status === 200).length,
-    30,
-    `Parallele Nachweisausgabe gewährt genau 30 Prüfungen ${waveStatuses}`,
-  );
-  expect(
-    wave.filter((r) => r.status === 429).length,
-    30,
-    `Weitere parallele Prüfungen werden gedrosselt ${waveStatuses}`,
-  );
-  for (const denied of wave.filter((r) => r.status === 429)) {
-    expect(denied.data.error, 'rate', 'Eindeutiger Ratenfehler');
-    expect(
-      Number(denied.headers.get('Retry-After')) >= 1 &&
-        Number(denied.headers.get('Retry-After')) <= 60,
-      true,
-      'Begrenzte Wiederholungsfrist',
-    );
-    expect('proof' in denied.data, false, 'Keine Nachweise bei überschrittenem Limit');
+  try {
+    if (waveFailure) throw waveFailure;
+    assertTutorWaveBudget(charged, accounting);
+  } catch (error) {
+    throw new Error(`Tutor-Welle: ${error.message} ${waveStatuses}`, { cause: error });
   }
-  expect(
-    (await table(`tutor_attempt_limits?user_id=eq.${a.id}`, { admin: true })).data[0].requests,
-    30,
-    'Zähler bleibt begrenzt',
-  );
+  checks++;
   expect(
     (
       await call(endpoint + '?view=attempt', {

@@ -17,6 +17,7 @@ import {
   exerciseHints,
   hintText,
   inputSolutionScore,
+  keyFindKeyboardRange,
   exerciseFeedback,
   exercisePrompt,
   choiceLabel,
@@ -25,15 +26,27 @@ import {
 } from '../../packages/exercises/src/index.ts';
 import { APP_LOCALES } from '../../packages/i18n/src/index.ts';
 import {
+  keyboardExampleTargets,
+  keyboardLayout,
   layoutGrandStaff,
   layoutScore,
   layoutToSvg,
   parseScore,
   usesGrandStaffImage,
 } from '../../packages/notation/src/index.ts';
-import { buildPack, escape, exampleVisual, PACK_MARKER } from './pack.mjs';
+import {
+  answerViews,
+  buildPack,
+  escape,
+  exampleHtml,
+  exampleVisual,
+  PACK_MARKER,
+} from './pack.mjs';
 import { fixtureCatalogue, fixtureMessages } from './fixture.ts';
 import { readJson, root } from './repository.mjs';
+
+import { SAMPLE_SEEDS, seedItems } from './exercise-specs.ts';
+import { validateContentExample } from '../validate-content-example.mjs';
 
 const doubts = {
   schemaVersion: 1,
@@ -258,3 +271,82 @@ test('Prüfmappe zeichnet Katalogbeispiele nach derselben Regel wie Einführung 
   assert.match(exampleVisual(single, undefined), /class="score grand-staff"/u);
   assert.doesNotMatch(exampleVisual(single, 'parts'), /grand-staff/u);
 });
+
+test('alle Katalog-Klaviaturen zeigen in App, Prüfmappe und Validierung dasselbe Lernbild', () => {
+  const examples = [
+    ...catalogue.knowledgeCards.flatMap(({ examples }) => examples),
+    ...catalogue.knowledgeArticles.flatMap(({ sections }) =>
+      sections.flatMap(({ examples }) => examples),
+    ),
+  ].filter(({ keyboard }) => keyboard);
+  assert.ok(examples.some(({ score }) => parseScore(score).staves.length === 2));
+  assert.ok(examples.some(({ score }) => parseScore(score).staves.length === 1));
+  for (const example of examples) {
+    const { score: source, keyboard, staffPresentation, pulse, captionKey } = example;
+    const score = parseScore(source);
+    // Diese Auswahl und Tastenliste verwenden LessonIntroduction, ArticleExample und KeyboardExample.
+    const image = usesGrandStaffImage(score, staffPresentation, true) ? 'grand' : 'score';
+    const { midi, outside } = keyboardExampleTargets(score, keyboard);
+    assert.deepEqual(outside, [], captionKey);
+    assert.deepEqual(
+      validateContentExample(source, keyboard, pulse, staffPresentation),
+      {
+        image,
+        midi,
+      },
+      captionKey,
+    );
+    const html = exampleHtml(example, { columns: () => [] }, '', captionKey);
+    assert.equal(html.includes('data-view="grand-staff"'), image === 'grand', captionKey);
+    assertReviewKeyboard(html, keyboard, midi, captionKey);
+  }
+});
+
+test('alle 64 Prüfseeds der KEY_FIND-Sätze haben in App und Prüfmappe denselben Eingabeausschnitt', () => {
+  let checked = 0;
+  for (const set of catalogue.exerciseSets) {
+    for (const { spec } of set.exercises) {
+      if (spec.type !== 'KEY_FIND') continue;
+      for (const seed of SAMPLE_SEEDS) {
+        const { initial, retry } = seedItems(spec, seed);
+        for (const item of [initial, retry]) {
+          if (item.type !== 'KEY_FIND') continue;
+          const range = keyFindKeyboardRange(item);
+          const target = Number(expectedAnswer(item).slice('key:'.length));
+          const legacyRange =
+            item.keyboardRange ??
+            (target >= 60 && target <= 76
+              ? { first: 60, last: 76 }
+              : target >= 48 && target <= 84
+                ? { first: 48, last: 84 }
+                : { first: 21, last: 108 });
+          const label = `${set.id}:${seed}`;
+          assert.deepEqual(range, legacyRange, label);
+          const html = answerViews(item);
+          assert.ok(html.includes(`Eingabeklaviatur ${range.first}–${range.last},`), label);
+          assertReviewKeyboard(html, range, [target], label);
+          checked++;
+        }
+      }
+    }
+  }
+  assert.ok(checked >= 64);
+});
+
+function assertReviewKeyboard(html, range, midi, label) {
+  const { keys } = keyboardLayout(range);
+  const ordered = [...keys.filter(({ black }) => !black), ...keys.filter(({ black }) => black)];
+  const keyboards = [...html.matchAll(/class="keyboard"[^>]*>(.*?)<\/svg>/gsu)];
+  assert.equal(keyboards.length, APP_LOCALES.length, label);
+  for (const [, keyboard] of keyboards) {
+    const rects = [...keyboard.matchAll(/<rect\b[^>]*>/gu)];
+    assert.equal(rects.length, ordered.length, label);
+    assert.deepEqual(
+      rects
+        .flatMap(([rect], i) => (rect.includes('data-marked="1"') ? [ordered[i].midi] : []))
+        .sort((a, b) => a - b),
+      [...midi].sort((a, b) => a - b),
+      label,
+    );
+  }
+}

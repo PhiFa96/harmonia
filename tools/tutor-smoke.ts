@@ -14,6 +14,7 @@ import {
   PRACTICE_SETS,
   PRACTICE_CONTENT_VERSION,
   expectedAnswer,
+  answerLabel,
   createLessonSession,
   lessonReviewItem,
   satbAnswerId,
@@ -479,6 +480,49 @@ function checkTaskPolicy(
   }
 }
 
+const freeAnswerTypes = new Set<ExerciseItem['type']>([
+  'KEY_FIND',
+  'NOTE_PLACE',
+  'INTERVAL_BUILD',
+  'CHORD_BUILD',
+  'SCALE_BUILD',
+  'MELODY_DICTATION',
+  'RHYTHM_DICTATION',
+  'RHYTHM_TAP',
+  'SIGHT_SING',
+  'SING_INTERVAL',
+  'PLAY_BACK',
+  'MATCH',
+  'ORDER',
+]);
+const checkedFreeAnswerTypes = new Set<ExerciseItem['type']>();
+function checkSolutionLabel(
+  item: ExerciseItem,
+  boundRequest: TutorRequest,
+  context: ReturnType<typeof exerciseContext>,
+) {
+  if (!freeAnswerTypes.has(item.type)) return;
+  const output = executeTutorTool('get_exercise_context', {}, boundRequest, context);
+  const label =
+    output.ok &&
+    'context' in output &&
+    typeof output.context === 'object' &&
+    output.context !== null &&
+    'solutionLabel' in output.context
+      ? output.context.solutionLabel
+      : undefined;
+  const caseLabel = item.type + ' ' + boundRequest.locale;
+  equal(
+    label,
+    answerLabel(item, expectedAnswer(item), boundRequest.locale),
+    'Solution label ' + caseLabel,
+  );
+  check(
+    Boolean(label) && label !== 'Unbekannte Antwort' && label !== 'Unknown answer',
+    'Known solution label ' + caseLabel,
+  );
+  checkedFreeAnswerTypes.add(item.type);
+}
 const seenTypes = new Set<string>();
 for (const entry of catalogue.lessons) {
   const lesson = resolveLesson(catalogue, entry.id);
@@ -496,12 +540,14 @@ for (const entry of catalogue.lessons) {
       index,
     };
     for (const locale of ['de', 'en-US', 'en-GB'] as const) {
-      const checked = exerciseContext(catalogue, {
+      const checkedRequest = {
         ...request,
         locale,
-        mode: 'explain',
+        mode: 'explain' as const,
         context: { source, answer: expectedAnswer(item), checked: true },
-      });
+      };
+      const checked = exerciseContext(catalogue, checkedRequest);
+      checkSolutionLabel(item, checkedRequest, checked);
       check(
         'evaluation' in checked &&
           checked.evaluation.correct &&
@@ -564,12 +610,14 @@ for (const set of PRACTICE_SETS.filter((value) => value !== 'harmony')) {
       index,
     };
     for (const locale of ['de', 'en-US', 'en-GB'] as const) {
-      const checked = exerciseContext(catalogue, {
+      const checkedRequest = {
         ...request,
         locale,
-        mode: 'explain',
+        mode: 'explain' as const,
         context: { source, answer: expectedAnswer(item), checked: true },
-      });
+      };
+      const checked = exerciseContext(catalogue, checkedRequest);
+      checkSolutionLabel(item, checkedRequest, checked);
       check(
         'evaluation' in checked &&
           checked.evaluation.correct &&
@@ -593,6 +641,11 @@ for (const set of PRACTICE_SETS.filter((value) => value !== 'harmony')) {
 }
 // Die drei Mikrofontypen werden bereits in Entwurfslektionen rekonstruiert;
 // der eingefrorene 19-Typen-Katalog für P2.18 bleibt davon getrennt.
+equal(
+  [...checkedFreeAnswerTypes].sort(),
+  [...freeAnswerTypes].sort(),
+  'All affected answer types exercised',
+);
 equal(seenTypes.size, 28, 'Every current course exercise type reconstructed');
 for (const locale of ['de', 'en-US', 'en-GB'] as const) {
   const prompt = tutorSystemPrompt({ ...request, locale });
