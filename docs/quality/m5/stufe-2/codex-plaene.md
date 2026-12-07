@@ -7,7 +7,7 @@ Vier Aufträge aus den Erstdurchgängen [Notation](erstdurchgang/notation.md) un
 | 1 | `codex/m5-k2-stufe-2-korrekturen` | Inhaltskorrekturen N1–N7 und R1–R9, Katalog 34 → 35 | ja | keine; die Befunde der vier offenen Pakete können vor dem PR ergänzt werden |
 | 2 | `codex/keyboard-target-rule` | Klaviatur-Zielbilder über eine gemeinsame Regel | nein (Ziel) | keine |
 | 3 | `codex/tutor-solution-label` | Befund T: `solutionLabel` mit `answerLabel`, Werkzeuge v4 | nein | keine |
-| 4 | `codex/t-flake-3-tutor-wave` | T-Flake-3: Paralleltest des Tutor-Nachweises stabilisieren | nein | Entscheidung D1 unten |
+| 4 | `codex/t-flake-3-tutor-wave` | T-Flake-3: Paralleltest des Tutor-Nachweises stabilisieren | nein | keine (D1 entschieden: Variante B) |
 
 Für alle vier gilt (AGENTS.md):
 - Codex übergibt einen getesteten Arbeitsbranch und eine PR-Beschreibung unter `docs/quality/…`. PR, CI, Review und Merge übernimmt Claude Code.
@@ -122,9 +122,9 @@ Heute stimmen die Ergebnisse überein: 104 Katalogbeispiele mit Klaviatur, davon
 
 Die Ursache ist eingegrenzt ([T-Flake](../../m2-befunde/triage.md#tutor-paralleltest--ursache-02122026), [T-Flake-2](../../m2-befunde/triage.md#t-flake-2--runtime-grenzen-02122026)): Die lokale Edge Runtime (Supabase CLI 3.5.0, `per_worker`) mustert Worker am CPU-Softlimit aus (500 `WorkerAlreadyRetired`) und bricht Verbindungen ab (leere 503). Ein unterstützter Schalter für das CPU-Limit ist für die CLI nicht belegt; der Upstream-Bericht liegt bei Phillip. Die Atomizität des Budgets prüft unabhängig davon `db:test:tutor:attempts` direkt in PostgreSQL.
 
-**Entscheidung D1 (vor der Umsetzung durch Phillip oder Claude zu treffen).** Empfehlung: Variante B.
+**Entscheidung D1 (Phillip, 07.12.2026): Variante B.** Die Varianten zur Einordnung:
 - A – Nur Wiederholung: Infrastrukturfehler der Welle (500 mit `worker_retired`, 503 ohne Body und ohne `servedBy: edge_runtime`) danach einzeln wiederholen. Lauf 47297689031 (53 Fehler) zeigt, dass das allein nicht reicht.
-- B – Begrenzte Parallelität plus Wiederholung: weiterhin 60 Anfragen, aber über einen Pool mit fester Parallelität (z. B. 10–12) statt 60 auf einmal. Danach Infrastrukturfehler wie in A. Die Rennen um das Budget bleiben möglich, die CPU-Spitze sinkt.
+- B – **gewählt.** Begrenzte Parallelität plus Wiederholung: weiterhin 60 Anfragen, aber über einen Pool mit fester Parallelität (z. B. 10–12) statt 60 auf einmal. Danach Infrastrukturfehler wie in A. Die Rennen um das Budget bleiben möglich, die CPU-Spitze sinkt.
 - C – Welle aus dem Pflichtjob in einen eigenen, nicht erforderlichen Job verschieben. Nicht empfohlen: Der Pflichtjob verlöre die einzige HTTP-Prüfung des Limits unter Parallelität.
 
 **Schritte (Variante B).**
