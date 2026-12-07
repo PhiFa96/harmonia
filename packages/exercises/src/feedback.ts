@@ -104,6 +104,7 @@ import {
   assessRhythm,
   isRhythmItem,
   meterFromId,
+  SUBDIVISION_BEAT_DISTRACTORS,
   rhythmAnswerTaps,
   rhythmBeat,
   rhythmBeatCount,
@@ -302,6 +303,11 @@ export function choiceLabel(item: ExerciseItem, answer: string, locale: TextLoca
         locale,
         answer === 'pickup:yes' ? 'exercise.pickupYes' : 'exercise.pickupNo',
       );
+    if (answer === 'beat:6:eighth' || answer === 'beat:3:eighth')
+      return translate(locale, 'exercise.meterOption', {
+        count: SUBDIVISION_BEAT_DISTRACTORS[answer],
+        beat: durationName(duration('eighth'), engineLanguage(locale)),
+      });
     const meter = meterFromId(answer),
       value = {
         ...item,
@@ -799,7 +805,10 @@ function hasRevealingMeterGrouping(item: RhythmItem): boolean {
   const grouping = meter.grouping.join('+');
   const answer = expectedAnswer(item);
   return item.choices.every(
-    (choice) => choice === answer || meterFromId(choice).grouping.join('+') !== grouping,
+    (choice) =>
+      choice === answer ||
+      Object.hasOwn(SUBDIVISION_BEAT_DISTRACTORS, choice) ||
+      meterFromId(choice).grouping.join('+') !== grouping,
   );
 }
 

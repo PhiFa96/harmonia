@@ -132,7 +132,9 @@ export function layoutGrandStaff(score: Score): ScoreLayout {
       };
     });
   });
-  // Gemeinsamer Anfang und Taktstrich; eckige Verbindung der beiden Lernsysteme.
+  // Die SMuFL-Klammer reicht von der obersten bis zur untersten Notenlinie.
+  const brace = glyphMetrics('brace');
+  const braceScale = (staffOffset + 4) / (brace.bBoxNE[1] - brace.bBoxSW[1]);
   items.push(
     {
       kind: 'line',
@@ -152,16 +154,13 @@ export function layoutGrandStaff(score: Score): ScoreLayout {
       y2: staffOffset,
       thickness: 0.16,
     },
-    { kind: 'line', role: 'barline', x1: 0.5, x2: 0.5, y1: 0, y2: staffOffset + 4, thickness: 0.3 },
-    { kind: 'line', role: 'barline', x1: 0.5, x2: 1.3, y1: 0, y2: 0, thickness: 0.3 },
     {
-      kind: 'line',
-      role: 'barline',
-      x1: 0.5,
-      x2: 1.3,
-      y1: staffOffset + 4,
-      y2: staffOffset + 4,
-      thickness: 0.3,
+      kind: 'glyph',
+      glyph: 'brace',
+      role: 'brace',
+      x: indent - 0.25 - brace.bBoxNE[0] * braceScale,
+      y: brace.bBoxNE[1] * braceScale,
+      scale: braceScale,
     },
   );
   return {

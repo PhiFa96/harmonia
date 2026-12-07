@@ -128,7 +128,7 @@ describe('Bassschlüssel und Oktavnamen im App-Spieler', () => {
         expect(mockSave).toHaveBeenCalledTimes(1);
       });
       const saved = required(mockSave.mock.calls[0]?.[0]);
-      expect(saved.session.lesson).toMatchObject({ id, contentVersion: name === 'bass' ? 34 : 12 });
+      expect(saved.session.lesson).toMatchObject({ id, contentVersion: 35 });
       expect(saved.summary).toMatchObject({
         correct: session.initial.items.length,
         answered: session.initial.items.length,

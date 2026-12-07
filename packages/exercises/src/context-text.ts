@@ -1,4 +1,5 @@
-import { layoutScore } from '@harmonia/notation';
+import { layoutScore, scoreTimeline } from '@harmonia/notation';
+import type { Score } from '@harmonia/notation';
 import type { TextLocale, Messages } from '@harmonia/i18n';
 import {
   capitalizeFirst,
@@ -154,7 +155,8 @@ export function contextChoiceLabel(item: ContextItem, answer: string, locale: Te
     );
   if (kind === 'interval')
     return intervalName(parseInterval(value), { ...engineLanguage(locale), showDirection: false });
-  if (kind === 'quarters') return t(locale, 'exercise.contextFraction', { fraction: value });
+  if (kind === 'quarters')
+    return t(locale, 'exercise.contextFraction', { fraction: value.replace(/\/1$/u, '') });
   if (kind === 'pattern')
     return t(locale, 'exercise.contextPattern', { pattern: value.replaceAll(',', '–') });
   if (kind === 'degree') return t(locale, 'exercise.contextDegree', { count: Number(value) });
@@ -206,13 +208,35 @@ export function contextChoiceLabel(item: ContextItem, answer: string, locale: Te
   const label = labels[answer];
   return label ? t(locale, label) : t(locale, 'exercise.unknownAnswer');
 }
+function syncopationExplanation(score: Score, locale: TextLocale) {
+  const offbeats = scoreTimeline(score, { bpm: 60 }).tones.filter(
+    ({ onsetSeconds }) => onsetSeconds % 1 !== 0,
+  );
+  const crossing = offbeats.find(
+    ({ onsetSeconds, durationSeconds }) =>
+      onsetSeconds + durationSeconds > Math.floor(onsetSeconds) + 1 + 1e-9,
+  );
+  const onset = crossing ?? offbeats[0];
+  if (!onset) return t(locale, 'exercise.contextSyncopationOnBeat');
+  return t(
+    locale,
+    crossing ? 'exercise.contextSyncopationCrossed' : 'exercise.contextSyncopationEnded',
+    {
+      onset: `${String(Math.floor(onset.onsetSeconds) + 1)}+`,
+      beat: Math.floor(onset.onsetSeconds) + 2,
+    },
+  );
+}
+
 export function contextExplanation(item: ContextItem, locale: TextLocale) {
   const ending =
     item.topic === 'counterpoint-check' && item.source.kind === 'score'
       ? counterpointCantusEnding(item.source.score)
       : undefined;
   const explanation = [
-    t(locale, `exercise.contextExplain_${item.topic}`, contextValues(item, locale)),
+    item.topic === 'syncopation' && item.source.kind === 'score' && item.source.explainSyncopation
+      ? syncopationExplanation(item.source.score, locale)
+      : t(locale, `exercise.contextExplain_${item.topic}`, contextValues(item, locale)),
     ...(ending
       ? [
           t(locale, `exercise.counterpointCantus_${ending.kind}`, {

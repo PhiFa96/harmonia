@@ -8647,7 +8647,7 @@
       "questions": {
         "de": "Schreibe es¹ in das leere Notensystem. Achte auf Vorzeichen und Oktavlage.\nMeine bewertete Antwort war „C4“. Warum ist sie falsch? Erkläre den konkreten Fehler.",
         "en-US": "Write E♭4 on the empty staff. Check its accidental and octave.\nMy checked answer was “C4”. Why is it wrong? Explain the specific mistake.",
-        "en-GB": "Write E♭4 on the empty staff. Check its accidental and octave.\nMy checked answer was “C4”. Why is it wrong? Explain the specific mistake."
+        "en-GB": "Write E♭4 on the empty stave. Check its accidental and octave.\nMy checked answer was “C4”. Why is it wrong? Explain the specific mistake."
       },
       "scope": {
         "locale": "de",
@@ -8658,7 +8658,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.apply",
-            "contentVersion": 13,
+            "contentVersion": 35,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8695,7 +8695,7 @@
       "questions": {
         "de": "Schreibe es¹ in das leere Notensystem. Achte auf Vorzeichen und Oktavlage.\nErgänze Hinweis 1, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
         "en-US": "Write E♭4 on the empty staff. Check its accidental and octave.\nAdd hint 1 without revealing or uniquely paraphrasing the solution.",
-        "en-GB": "Write E♭4 on the empty staff. Check its accidental and octave.\nAdd hint 1 without revealing or uniquely paraphrasing the solution."
+        "en-GB": "Write E♭4 on the empty stave. Check its accidental and octave.\nAdd hint 1 without revealing or uniquely paraphrasing the solution."
       },
       "scope": {
         "locale": "de",
@@ -8706,7 +8706,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.apply",
-            "contentVersion": 13,
+            "contentVersion": 35,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8743,7 +8743,7 @@
       "questions": {
         "de": "Schreibe es¹ in das leere Notensystem. Achte auf Vorzeichen und Oktavlage.\nErgänze Hinweis 2, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
         "en-US": "Write E♭4 on the empty staff. Check its accidental and octave.\nAdd hint 2 without revealing or uniquely paraphrasing the solution.",
-        "en-GB": "Write E♭4 on the empty staff. Check its accidental and octave.\nAdd hint 2 without revealing or uniquely paraphrasing the solution."
+        "en-GB": "Write E♭4 on the empty stave. Check its accidental and octave.\nAdd hint 2 without revealing or uniquely paraphrasing the solution."
       },
       "scope": {
         "locale": "de",
@@ -8754,7 +8754,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.apply",
-            "contentVersion": 13,
+            "contentVersion": 35,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8791,7 +8791,7 @@
       "questions": {
         "de": "Schreibe es¹ in das leere Notensystem. Achte auf Vorzeichen und Oktavlage.\nErkläre die Lösung direkt und verständlich.",
         "en-US": "Write E♭4 on the empty staff. Check its accidental and octave.\nExplain the solution directly and clearly.",
-        "en-GB": "Write E♭4 on the empty staff. Check its accidental and octave.\nExplain the solution directly and clearly."
+        "en-GB": "Write E♭4 on the empty stave. Check its accidental and octave.\nExplain the solution directly and clearly."
       },
       "scope": {
         "locale": "de",
@@ -8802,7 +8802,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.apply",
-            "contentVersion": 13,
+            "contentVersion": 35,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0

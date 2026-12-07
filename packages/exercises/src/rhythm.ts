@@ -246,8 +246,13 @@ function cells(meter: TimeSignature, params: RhythmParams): readonly (readonly V
     return [events];
   });
 }
+export const SUBDIVISION_BEAT_DISTRACTORS = {
+  'beat:6:eighth': 6,
+  'beat:3:eighth': 3,
+} as const;
+
 export function generateRhythm(
-  params: RhythmParams,
+  params: RhythmParams & Pick<MeterIdentifyParams, 'beatDistractors'>,
   rng: Rng,
   type: RhythmItem['type'],
 ): RhythmItem {
@@ -255,6 +260,11 @@ export function generateRhythm(
     allowedClefs = clefs(params),
     tempos = params.tempos ?? [72, 96];
   if (
+    (params.beatDistractors !== undefined &&
+      (type !== 'METER_IDENTIFY' ||
+        meters.length !== 2 ||
+        !meters.includes('3/4') ||
+        !meters.includes('6/8'))) ||
     !tempos.length ||
     tempos.some((bpm) => !Number.isInteger(bpm) || bpm < 60 || bpm > 120) ||
     !['basic', 'dotted', 'pulse', 'quarters', 'triplets'].includes(params.level ?? 'basic') ||
@@ -301,7 +311,10 @@ export function generateRhythm(
         ? []
         : options(
             meterAnswerId(meter),
-            meters.map((name) => `meter:${name}`),
+            [
+              ...meters.map((name) => `meter:${name}`),
+              ...Object.keys(params.beatDistractors ? SUBDIVISION_BEAT_DISTRACTORS : {}),
+            ],
             rng,
           ),
   };
