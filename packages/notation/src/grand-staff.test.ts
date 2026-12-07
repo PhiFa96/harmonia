@@ -7,6 +7,7 @@ import {
   usesGrandStaffImage,
 } from './grand-staff.ts';
 import { parseScore, validateScore, keyboardMidi } from './index.ts';
+import { layoutToSvg, svgScene } from './svg.ts';
 import { scoreTimeline } from './timeline.ts';
 
 // Unabhängige Tabelle: C4 liegt unter dem Violinsystem, aber über dem Basssystem.
@@ -42,6 +43,23 @@ describe('Begrenztes großes Lernsystem', () => {
       }
     },
   );
+  it('N7: setzt die Bravura-Klammer über beide Systeme und teilt die Glyphe mit dem SVG-Renderer', () => {
+    const score = grandStaffExample(parsePitch('C4'), 'bass');
+    const layout = layoutGrandStaff(score);
+    const brace = layout.items.filter((item) => item.kind === 'glyph' && item.role === 'brace');
+    expect(brace).toHaveLength(1);
+    expect(brace[0]).toMatchObject({ kind: 'glyph', glyph: 'brace', y: 14 });
+    expect(
+      svgScene(layout).elements.filter(
+        (element) => element.kind === 'text' && element.text === '\uE000',
+      ),
+    ).toHaveLength(1);
+    expect(layoutToSvg(layout).match(/&#xE000;/gu)).toMatchInlineSnapshot(`
+      [
+        "&#xE000;",
+      ]
+    `);
+  });
   it.each([
     'treble | 4/4 | C4/1',
     'bass | 4/4 | C4/1\ntreble | 4/4 | r/1',

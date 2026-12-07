@@ -113,13 +113,13 @@ export const enGB = {
     contextQuestion_syncopation:
       'Does a note start between crotchet beats and continue past the next beat?',
     contextHint2_syncopation:
-      'An quaver on the second half alone is insufficient: its sound must cross the following beat.',
+      'A quaver on the second half alone is insufficient: its sound must cross the following beat.',
     contextExplain_syncopation:
       'This introductory question checks whether a pitch starting between beats continues across the following crotchet beat.',
     'contextQuestion_triplet-duration':
       'How many crotchet values do the first three quavers under the triplet number 3 occupy together?',
     'contextHint1_triplet-duration':
-      'An quaver triplet has three equal quavers in the time of two ordinary quavers.',
+      'A quaver triplet has three equal quavers in the time of two ordinary quavers.',
     'contextHint2_triplet-duration':
       'Each triplet quaver is 1/3 of a crotchet. Add the three triplet notes, excluding the following note.',
     'contextExplain_triplet-duration':
@@ -127,8 +127,14 @@ export const enGB = {
     'contextHint1_scale-pattern': 'Count piano-key steps: tone = 2, semitone = 1.',
     'contextHint2_scale-pattern': 'A major scale has its semitones between degrees 3–4 and 7–8.',
     // Ende Stufe 2.
+    question_NOTE_PLACE:
+      'Write {{note}} on the empty $t(glossary:staff_one). Check its accidental and octave.',
+    grandStaffHint1:
+      'Find the $t(glossary:staff_one) containing the note. The upper $t(glossary:staff_one) uses the $t(glossary:trebleClef_one); the lower one uses the $t(glossary:bassClef_one).',
+    grandStaffHint2:
+      'C4/c¹ lies on the first $t(glossary:ledgerLine_one) below the upper $t(glossary:staff_one) and the first above the lower $t(glossary:staff_one). Both spellings belong to the same key.',
     grandStaffDescription:
-      'Grand stave: treble clef above, bass clef below. {{description}} The stave in {{silent}} contains a rest for the entire bar.',
+      'Grand stave: treble clef above, bass clef below. {{description}} The $t(glossary:staff_one) in {{silent}} contains a whole-bar rest.',
     type_interval_semitones: 'Count semitones',
     question_interval_semitones:
       'How many semitones separate the two written pitches? Count the moves between adjacent piano keys. The starting key counts as 0.',

@@ -1246,6 +1246,9 @@ export const enUS = {
     contextHint1_syncopation: 'Find an onset between two beats.',
     contextHint2_syncopation:
       'An eighth on the second half alone is insufficient: its sound must cross the following beat.',
+    contextSyncopationCrossed: 'The note starting on {{onset}} sounds past beat {{beat}}.',
+    contextSyncopationEnded: 'The onset on {{onset}} does not sound past beat {{beat}}.',
+    contextSyncopationOnBeat: 'All notes start on a beat.',
     contextExplain_syncopation:
       'This introductory question checks whether a pitch starting between beats continues across the following quarter-note beat.',
     'contextQuestion_triplet-duration':

@@ -49,10 +49,9 @@ describe('Erste Stufe-2-Einheit', () => {
     ['names', 12],
   ] as const)('%s: %i Fragen und neue Zielhöhe nach jedem Fehler in 100 Seeds', (name, count) => {
     const lesson = required(resolveLesson(catalogue, unit + '.' + name));
-    // M5 Stufe 2, Erstdurchgang Notation: bass bestanden; grand (N5/N7) und names (N6) nachbessern.
     expect(lesson).toMatchObject({
-      status: name === 'bass' ? 'in_pruefung' : 'entwurf',
-      contentVersion: name === 'bass' ? 34 : 12,
+      status: 'entwurf',
+      contentVersion: 35,
     });
     expect(lesson.exercises).toHaveLength(count);
     expect(lesson.introduction).toHaveLength(3);

@@ -58,9 +58,11 @@ export type LayoutItem =
   | {
       readonly kind: 'glyph';
       readonly glyph: GlyphName;
+      readonly scale?: number;
       readonly x: number;
       readonly y: number;
       readonly role:
+        | 'brace'
         | 'clef'
         | 'keySignature'
         | 'timeSignature'

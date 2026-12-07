@@ -22,7 +22,7 @@ import historyDraft from '../packages/i18n/src/history-journey-draft.json' with 
 import { historyStops } from '../packages/content/src/history-journey-draft.ts';
 import { historyJourneyMessages } from '../packages/i18n/src/history-journey-draft.ts';
 import { APP_LOCALES, createContentI18n } from '../packages/i18n/src/index.ts';
-import { checkContentLanguage } from './check-content-language.mjs';
+import { britishMusicProblems, checkContentLanguage } from './check-content-language.mjs';
 import { createHistoryJourneyText } from '../packages/i18n/src/history-journey-text.ts';
 import {
   createRng,
@@ -1019,6 +1019,117 @@ test('15 Notenwert-Beispiele: unabhängige Viertel-Tabelle prüft Klang, Stille 
       assert.ok(Math.abs(tone.durationSeconds - expected[i][1]) < 1e-10);
     });
   });
+});
+
+test('K2 N1–N4, R1, R9: Korrekturen in den aufgelösten Katalogtexten', () => {
+  const de = createContentI18n('de', contentMessages);
+  const us = createContentI18n('en-US', contentMessages);
+  const gb = createContentI18n('en-GB', contentMessages);
+  assert.match(de.t('content.clefsStart.anchorBody'), /des Bassschlüssels/u);
+  assert.match(us.t('content.clefsStart.findBody'), /Here you practice/u);
+  assert.match(gb.t('content.clefsStart.findBody'), /Here you practise/u);
+  assert.match(us.t('content.levelTwoSpelling.edgesBody'), /key color/u);
+  for (const i18n of [de, us, gb]) {
+    assert.match(i18n.t('content.clefsStart.middleBody'), /Ein Teil der Fragen|Some questions/u);
+    assert.match(i18n.t('content.clefsStart.scienceBody'), /beide Richtungen|both directions/u);
+    assert.match(
+      i18n.t('content.levelTwoDottedTied.crossbarBody'),
+      /Auch sein Versetzungszeichen gilt über die Bindung hinweg weiter|Its accidental also carries through the tie/u,
+    );
+  }
+  assert.match(
+    de.t('content.levelTwoDottedTied.syncopationCaption'),
+    /Einsatz auf der zweiten Achtel, gehalten über die nächste Viertel/u,
+  );
+  for (const [group, key, expected] of [
+    ['levelTwoDottedTied', 'fractionBody', 'three quarters of one crotchet value'],
+    ['levelTwoDottedTied', 'fractionBody', 'explicitly measure duration'],
+    ['levelTwoDottedTied', 'fractionBody', 'A dotted minim'],
+    ['levelTwoDottedTied', 'fractionCaption', 'Dotted minim'],
+    ['levelTwoDottedTied', 'eighthBody', 'three semiquavers to one'],
+    ['levelTwoDottedTied', 'dotBody', 'metre'],
+    ['levelTwoDottedTied', 'lesson2', 'Bar lines and syncopation'],
+    ['levelTwoSubdivision', 'groupCaption', 'Crotchet plus quaver, then quaver plus crotchet'],
+    ['levelTwoSubdivision', 'threeBody', 'metre'],
+    ['levelTwoSubdivision', 'simpleBody', 'metre'],
+    ['levelTwoSubdivision', 'distinguishBody', 'metre'],
+  ])
+    assert.ok(gb.t(`content.${group}.${key}`).includes(expected), expected);
+  assert.match(gb.t('exercise.contextHint2_syncopation'), /^A quaver/u);
+  assert.match(gb.t('exercise.contextHint1_triplet-duration'), /^A quaver/u);
+});
+
+test('K2 R2: britische Sprachprüfung erkennt falsche Artikel und Notenwertnamen', () => {
+  for (const text of [
+    'An quaver',
+    'An quaver triplet',
+    'an unison',
+    'an unit',
+    'an uniform',
+    'an unique',
+    'an universal',
+    'an useful tool',
+    'an one-bar group',
+    'quarter note',
+    'eighth note',
+    'half note',
+    'sixteenth',
+    'dotted half',
+    'dotted quarter',
+    'dotted eighth',
+    'Quarter plus quaver',
+    'check the meter',
+  ])
+    assert.equal(britishMusicProblems(text).length, 1, text);
+  for (const text of [
+    'A quaver',
+    'An eighth sound',
+    'An hour',
+    'An honest source',
+    'A unison, a unit, a uniform, a unique note, a universal rule, a useful clue and a one-bar group',
+    'three quarters of one crotchet value',
+    'explicitly measure duration',
+    'one sixteenth of a semibreve in the sixteenth century',
+    'Time signature {{meter}}',
+  ])
+    assert.deepEqual(britishMusicProblems(text), [], text);
+  const broken = structuredClone(contentMessages);
+  broken['en-GB'].levelTwoDottedTied.eighthBody = 'Use an $t(glossary:notes.eighth_one).';
+  assert.ok(
+    checkContentLanguage(catalogue, broken).some(
+      (problem) => problem.includes('eighthBody') && problem.includes('an quaver'),
+    ),
+  );
+});
+
+test('K2 R3: die Vergleichskarte und der Artikel halten die Taktmitte sichtbar', () => {
+  const card = catalogue.knowledgeCards.find(
+    ({ id }) => id === 'rhythm.l2.dotted-tied.card-compare',
+  );
+  const article = catalogue.knowledgeArticles.find(
+    ({ id }) => id === 'rhythm.l2.dotted-tied.article',
+  );
+  assert.ok(card && article);
+  const examples = [
+    ...card.examples,
+    ...article.sections.flatMap(({ examples }) =>
+      examples.filter(({ captionKey }) => captionKey.endsWith('.compareCaption')),
+    ),
+  ];
+  assert.equal(examples.length, 2);
+  for (const { score, captionKey } of examples) {
+    assert.equal(score, 'treble | 4/4 | G4/4. r/8 A4/4~ A4/8 r/8', captionKey);
+    const parsed = parseScore(score);
+    assert.deepEqual(validateScore(parsed), []);
+    const { tones } = scoreTimeline(parsed, { bpm: 60 });
+    assert.deepEqual(
+      tones.map(({ onsetSeconds, durationSeconds }) => [onsetSeconds, durationSeconds]),
+      [
+        [0, 1.5],
+        [2, 1.5],
+      ],
+    );
+  }
 });
 
 test('M5-K1 C/D2: Katalogtitel, Satzanfänge und englische Artikel sind aufgelöst korrekt', () => {

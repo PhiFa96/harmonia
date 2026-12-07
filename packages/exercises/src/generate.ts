@@ -83,6 +83,8 @@ export function generateNote(params: NoteNameParams, rng: Rng): NoteItem {
     (!params.presentation || !['helmholtz', 'scientific', 'both'].includes(params.sourceSystem))
   )
     throw new RangeError('Ungültiges Quellsystem');
+  if (params.feedbackClef && params.presentation !== 'octave-name')
+    throw new RangeError('Lagenabhängiger Lösungsschlüssel nur für Oktavnamen');
   if (params.presentation === 'octave-name') {
     if (params.includeOctave === false || (params.maxAccidentals ?? 0) !== 0)
       throw new RangeError('Oktavnamen brauchen vollständige natürliche Tonhöhen');
@@ -99,7 +101,12 @@ export function generateNote(params: NoteNameParams, rng: Rng): NoteItem {
       params.sourceSystem === undefined || params.sourceSystem === 'both'
         ? rng.pick(['helmholtz', 'scientific'] as const)
         : params.sourceSystem;
-    return { ...item, presentation: 'octave-name', sourceSystem };
+    return {
+      ...item,
+      presentation: 'octave-name',
+      sourceSystem,
+      ...(params.feedbackClef ? { feedbackClef: params.feedbackClef } : {}),
+    };
   }
   if (![undefined, true, false].includes(params.includeOctave))
     throw new RangeError('Ungültige Oktav-Antwortvorgabe');

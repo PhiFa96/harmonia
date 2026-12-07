@@ -81,6 +81,7 @@ export interface ContextParams {
   readonly years?: readonly number[];
   readonly modes?: readonly Mode[];
   readonly rootPosition?: boolean;
+  readonly rhythmNotation?: 'visible-beats';
 }
 export type ContextSource =
   | {
@@ -89,6 +90,7 @@ export type ContextSource =
       readonly target?: number;
       readonly role?: 'root' | 'third' | 'fifth';
       readonly focus?: Pitch;
+      readonly explainSyncopation?: true;
     }
   | {
       readonly kind: 'key';
@@ -525,9 +527,13 @@ export function generateContext(params: ContextParams, rng: Rng): ContextItem {
       filler =
         choice === 'half'
           ? [rest(duration('quarter'))]
-          : choice === 'quarter'
-            ? [rest(duration('quarter')), rest(duration('quarter', 1))]
-            : [rest(duration('sixteenth')), rest(duration('half', 1))];
+          : params.rhythmNotation === 'visible-beats'
+            ? choice === 'quarter'
+              ? [rest(duration('eighth')), rest(duration('half'))]
+              : [rest(duration('sixteenth')), rest(duration('quarter')), rest(duration('half'))]
+            : choice === 'quarter'
+              ? [rest(duration('quarter')), rest(duration('quarter', 1))]
+              : [rest(duration('sixteenth')), rest(duration('half', 1))];
     source = { kind: 'score', score: singleStaffScore([[note(p(), value), ...filler]]) };
     available = fractionChoices;
   } else if (topic === 'tied-duration' || topic === 'crossbar-duration') {
@@ -538,13 +544,13 @@ export function generateContext(params: ContextParams, rng: Rng): ContextItem {
         rng.pick(
           topic === 'crossbar-duration'
             ? [
-                `treble | 4/4 | r/2 r/4 ${name}/4~ | ${name}/4 r/2 r/4`,
+                `treble | 4/4 | r/2 r/4 ${name}/4~ | ${name}/4 ${params.rhythmNotation ? 'r/4 r/2' : 'r/2 r/4'}`,
                 `treble | 4/4 | r/2 r/4 ${name}/4~ | ${name}/2 r/2`,
                 `treble | 4/4 | r/2 r/4 ${name}/4~ | ${name}/2. r/4`,
               ]
             : [
                 `treble | 4/4 | ${name}/4~ ${name}/4 r/2`,
-                `treble | 4/4 | ${name}/8~ ${name}/4 r/4 r/4.`,
+                `treble | 4/4 | ${name}/8~ ${name}/4 ${params.rhythmNotation ? 'r/8 r/2' : 'r/4 r/4.'}`,
                 `treble | 4/4 | r/2 r/4 ${name}/4~ | ${name}/2 r/2`,
               ],
         ),
@@ -552,16 +558,35 @@ export function generateContext(params: ContextParams, rng: Rng): ContextItem {
     };
     available = fractionChoices;
   } else if (topic === 'syncopation') {
-    source = {
-      kind: 'score',
-      score: parseScore(
-        rng.pick([
-          'treble | 4/4 | r/8 C4/8~ C4/4 C4/2',
-          'treble | 4/4 | C4/4 C4/4 C4/2',
-          'treble | 4/4 | C4/8 C4/8 C4/4 C4/2',
-        ]),
-      ),
-    };
+    if (params.rhythmNotation === 'visible-beats') {
+      const pattern = rng.pick([
+        'r/8 X/8~ X/4 X/2',
+        'X/4 r/8 X/8~ X/4 X/4',
+        'X/2 r/8 X/8~ X/4',
+        'X/8 X/4 X/8 X/2',
+        'X/4 X/4 X/2',
+        'X/8 X/8 X/4 X/2',
+        'X/4. X/8 X/2',
+        'X/4 r/8 X/8 X/2',
+        'X/4~ X/4 X/2',
+      ]);
+      source = {
+        kind: 'score',
+        score: parseScore(`treble | 4/4 | ${pattern.replaceAll('X', formatPitch(p()))}`),
+        explainSyncopation: true,
+      };
+    } else {
+      source = {
+        kind: 'score',
+        score: parseScore(
+          rng.pick([
+            'treble | 4/4 | r/8 C4/8~ C4/4 C4/2',
+            'treble | 4/4 | C4/4 C4/4 C4/2',
+            'treble | 4/4 | C4/8 C4/8 C4/4 C4/2',
+          ]),
+        ),
+      };
+    }
     available = ['boolean:yes', 'boolean:no'];
   } else if (topic === 'triplet-duration') {
     const pitch = p();

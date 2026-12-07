@@ -469,7 +469,7 @@ describe('Aufgaben-Screen', () => {
       await Promise.resolve();
     });
     expect(screen.getByText('Place notes')).toBeTruthy();
-    expect(screen.getByText(/Write .* on the empty staff/)).toBeTruthy();
+    expect(screen.getByText(/Write .* on the empty stave/)).toBeTruthy();
     await fireEvent.press(screen.getByText('Hint 1'));
     expect(screen.getByText('Your hint')).toBeTruthy();
     expect(screen.queryByText('Noten setzen')).toBeNull();

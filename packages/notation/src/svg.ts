@@ -127,7 +127,7 @@ function element(
         x: x(item.x),
         y: y(item.y),
         text: String.fromCodePoint(glyphMetrics(item.glyph).codepoint),
-        fontSize: 4 * scale,
+        fontSize: 4 * scale * (item.scale ?? 1),
       };
     case 'line':
       return {

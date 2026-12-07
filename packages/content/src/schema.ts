@@ -48,8 +48,12 @@ const rhythmParams = meterParams
   })
   .strict();
 const meterIdentifyParams = meterParams
-  .extend({ presentation: z.literal('pickup').optional() })
-  .strict();
+  .extend({
+    presentation: z.literal('pickup').optional(),
+    beatDistractors: z.literal('simple-compound').optional(),
+  })
+  .strict()
+  .refine(({ presentation, beatDistractors }) => !(presentation && beatDistractors));
 const maxDots = z.union([z.literal(0), z.literal(1)]).optional();
 const knowledgeParams = z
   .object({
@@ -149,6 +153,7 @@ export const exerciseSpecSchema = z
               .nonempty()
               .optional(),
             rootPosition: z.boolean().optional(),
+            rhythmNotation: z.literal('visible-beats').optional(),
           })
           .strict(),
       })
@@ -244,6 +249,7 @@ export const exerciseSpecSchema = z
             includeOctave: z.boolean().optional(),
             presentation: z.literal('octave-name').optional(),
             sourceSystem: z.enum(['helmholtz', 'scientific', 'both']).optional(),
+            feedbackClef: z.literal('register').optional(),
           })
           .strict(),
       })
@@ -317,6 +323,7 @@ export const exerciseSpecSchema = z
         type: value.type,
         params: {
           topics: value.params.topics,
+          ...(value.params.rhythmNotation ? { rhythmNotation: value.params.rhythmNotation } : {}),
           ...(value.params.years ? { years: value.params.years } : {}),
           ...(value.params.modes ? { modes: value.params.modes } : {}),
           ...(value.params.rootPosition === undefined
@@ -410,6 +417,9 @@ export const exerciseSpecSchema = z
         params: {
           meters: value.params.meters,
           ...(value.params.clefs ? { clefs: value.params.clefs } : {}),
+          ...(value.type === 'METER_IDENTIFY' && value.params.beatDistractors
+            ? { beatDistractors: value.params.beatDistractors }
+            : {}),
           ...(value.type === 'METER_IDENTIFY' && value.params.presentation
             ? { presentation: value.params.presentation }
             : {}),
@@ -480,6 +490,7 @@ export const exerciseSpecSchema = z
           ...base,
           ...(value.params.presentation ? { presentation: value.params.presentation } : {}),
           ...(value.params.sourceSystem ? { sourceSystem: value.params.sourceSystem } : {}),
+          ...(value.params.feedbackClef ? { feedbackClef: value.params.feedbackClef } : {}),
           ...(value.params.includeOctave === undefined
             ? {}
             : { includeOctave: value.params.includeOctave }),

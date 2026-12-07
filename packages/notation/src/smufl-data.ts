@@ -20,6 +20,11 @@ export const ENGRAVING_DEFAULTS = {
 } as const;
 
 export const GLYPHS = {
+  brace: {
+    codepoint: 57344,
+    bBoxNE: [0.328, 3.988],
+    bBoxSW: [0.008, 0],
+  },
   gClef: {
     codepoint: 57424,
     bBoxNE: [2.684, 4.392],

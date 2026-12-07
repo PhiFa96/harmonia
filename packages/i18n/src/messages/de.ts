@@ -1277,6 +1277,10 @@ export const de = {
     contextHint1_syncopation: 'Suche einen Einsatz zwischen zwei Grundschlägen.',
     contextHint2_syncopation:
       'Eine Achtel auf der zweiten Hälfte allein reicht nicht: Ihr Klang muss die nächste Zählzeit überbrücken.',
+    contextSyncopationCrossed:
+      'Der auf {{onset}} beginnende Ton klingt über Schlag {{beat}} hinaus.',
+    contextSyncopationEnded: 'Der Einsatz auf {{onset}} klingt nicht über Schlag {{beat}} hinaus.',
+    contextSyncopationOnBeat: 'Alle Töne setzen auf einem Grundschlag ein.',
     contextExplain_syncopation:
       'Diese Einstiegsfrage prüft genau die Überbrückung eines Viertel-Grundschlags durch einen zuvor zwischen den Schlägen begonnenen Ton.',
     'contextQuestion_triplet-duration':

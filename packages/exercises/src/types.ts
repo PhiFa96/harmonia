@@ -61,6 +61,7 @@ export interface NoteNameParams extends NoteParams {
   readonly includeOctave?: boolean;
   readonly presentation?: 'octave-name';
   readonly sourceSystem?: 'helmholtz' | 'scientific' | 'both';
+  readonly feedbackClef?: 'register';
 }
 export interface KeyFindParams extends NoteParams {
   /** Namen innerhalb eines festen Ausschnitts; Notenbild bleibt der bisherige Standard. */
@@ -116,6 +117,7 @@ export interface MeterParams {
 export interface MeterIdentifyParams extends MeterParams {
   /** Auftakt aus zwei sichtbaren Takten anhand der Dauer vor dem ersten Taktstrich erkennen. */
   readonly presentation?: 'pickup';
+  readonly beatDistractors?: 'simple-compound';
 }
 export interface RhythmParams extends MeterParams {
   /** Tempo des tatsächlichen Grundschlags, auch der punktierten Viertel in 6/8. */
@@ -462,6 +464,7 @@ export interface NoteItem extends ItemBase {
   readonly includeOctave?: true;
   readonly presentation?: 'octave-name';
   readonly sourceSystem?: 'helmholtz' | 'scientific';
+  readonly feedbackClef?: 'register';
 }
 export interface IntervalItem extends ItemBase {
   readonly type: 'INTERVAL_IDENTIFY_VISUAL' | 'INTERVAL_IDENTIFY_AURAL';

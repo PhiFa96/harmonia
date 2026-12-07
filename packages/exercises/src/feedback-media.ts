@@ -1,6 +1,6 @@
 import { note, singleStaffScore } from '@harmonia/notation';
 import type { Score } from '@harmonia/notation';
-import { buildScale, duration } from '@harmonia/theory';
+import { buildScale, duration, midi } from '@harmonia/theory';
 import type { Key } from '@harmonia/theory';
 import type { ExerciseItem } from './types.ts';
 import { isKeySignatureItem, signatureKey } from './tonality.ts';
@@ -38,6 +38,13 @@ export function feedbackMedia(item: ExerciseItem): {
   }
   if (item.type === 'SING_INTERVAL' || item.type === 'PLAY_BACK' || item.type === 'SIGHT_SING')
     return { audio: item.score };
+  if (item.type === 'NOTE_NAME' && item.feedbackClef === 'register') {
+    const clef = midi(item.pitch) < 60 ? 'bass' : 'treble';
+    return {
+      score: singleStaffScore([[note(item.pitch, duration('whole'))]], { clef }),
+      audio: item.score,
+    };
+  }
   if (
     (item.type === 'NOTE_NAME' && item.presentation === 'octave-name') ||
     (item.type === 'KEY_FIND' && item.presentation === 'name')
