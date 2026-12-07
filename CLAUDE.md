@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+**M5-Befund T, Werkzeuge 4 (07.12.2026)** – Das Tutor-Kontextwerkzeug verwendet für den lokalisierten Lösungstext `answerLabel`. Promptversion 5 gilt weiter. Für Werkzeuge 4 ist eine neue echte Kalibrierung erforderlich. [Übergabe](docs/quality/m5/tutor-solution-label-pr-beschreibung.md).
+
 **M5-S2 Notation, Erstdurchgang (07.12.2026)** – `claude/loving-pascal-07hp44` auf `main@07d837d`. 41 Zeilen sind eingetragen: 26 bestanden, jetzt `in_pruefung`, und 15 `nachbessern`, die `entwurf` bleiben. Zehn weitere Datensätze haben ihren Eintrag aus Stufe 1 mit unverändertem Prüfwert. Die 1.152 Aufgaben aus 64 Seeds wurden unabhängig vom Notenbild aus nachgerechnet, ohne Abweichung. Befunde N1–N7: drei Sprachfehler, eine Reihenfolgezusage trotz adaptivem Ablauf, die en-GB-Vorlagen mit „staff“, das Lösungsbild C3–F3 im Violinschlüssel und die eckige statt geschweifte Klammer im großen System. Die übrigen fünf Prüfpakete sind offen. [Bericht](docs/quality/m5/stufe-2/erstdurchgang/notation.md).
 
 **M5-S2-V (05.12.2026)** – `codex/m5-stufe-2-vorbereitung` auf `main@0312095`. Die technische Vorprüfung der 377 Schema-2-Zeilen umfasst 64 Seeds, unabhängige Nachrechnungen, Notation und Klangmessungen. Die sechs Prüfpakete sind für Claudes fachlichen Erstdurchgang vorbereitet. Der Prüfbogen ist leer. [Übergabe](docs/quality/m5/stufe-2/vorbereitung.md).

@@ -48,7 +48,7 @@ import {
   expectedAnswer,
   evaluateExercise,
   exerciseFeedback,
-  choiceLabel,
+  answerLabel,
   isAuralExercise,
   checkSatb,
   satbAnswer,
@@ -172,7 +172,7 @@ export function exerciseContext(catalogue: ContentCatalogue, request: TutorReque
     answer: shown,
     answerValid: evaluated.validAnswer,
     solution,
-    solutionLabel: choiceLabel(item, solution, request.locale),
+    solutionLabel: answerLabel(item, solution, request.locale),
     evaluation,
     feedback: exerciseFeedback(item, evaluated, request.locale),
   };
