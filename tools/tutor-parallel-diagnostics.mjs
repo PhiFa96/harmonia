@@ -70,7 +70,7 @@ export function tutorFailureExcerpt(text, headers) {
   return {
     contentType,
     servedBy: edgeRuntime ? 'edge_runtime' : servedBy ? 'other' : null,
-    body: body.length ? body : excerpt.trim() ? ['unclassified'] : [],
+    body: body.length ? body : text.length ? ['unclassified'] : [],
     signals: signals(excerpt),
   };
 }

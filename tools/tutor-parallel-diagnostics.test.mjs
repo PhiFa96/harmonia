@@ -1,5 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {
+  assertTutorWaveBudget,
+  isTutorWaveInfrastructureError,
+  runTutorWave,
+  tutorWaveAccounting,
+  tutorWaveConcurrency,
+} from './tutor-wave.mjs';
 import { runtimeLogSummary, tutorFailureExcerpt } from './tutor-parallel-diagnostics.mjs';
 
 test('runtime diagnostics identify signals and never output neighbouring log text', () => {
@@ -50,4 +57,104 @@ test('worker retirement and connection aborts are reported as fixed runtime clas
     { line: 5, event: 'request_body_aborted' },
   ]);
   assert.ok(!JSON.stringify(summary).includes('private-'));
+});
+
+test('the wave retries only worker retirement and empty non-runtime 503 responses', () => {
+  for (const [status, text, servedBy, retry] of [
+    [500, 'WorkerAlreadyRetired', 'edge_runtime', true],
+    [500, '{"error":"server"}', 'edge_runtime', false],
+    [500, '', null, false],
+    [429, 'WorkerAlreadyRetired', null, false],
+    [503, '', null, true],
+    [503, '', 'gateway', true],
+    [503, '', 'edge_runtime', false],
+    [503, ' ', null, false],
+    [503, '{"error":"unavailable"}', null, false],
+  ]) {
+    const headers = new Headers(servedBy ? { 'x-served-by': servedBy } : {});
+    assert.equal(
+      isTutorWaveInfrastructureError({ status, diagnostic: tutorFailureExcerpt(text, headers) }),
+      retry,
+    );
+  }
+});
+
+const proof = { status: 200, data: { proof: 'valid' } };
+const denied = {
+  status: 429,
+  data: { error: 'rate' },
+  headers: new Headers({ 'Retry-After': '60' }),
+};
+const retired = {
+  status: 500,
+  diagnostic: tutorFailureExcerpt('WorkerAlreadyRetired', new Headers()),
+};
+const validateProof = ({ data }) => assert.equal(data?.proof, 'valid', 'invalid proof');
+
+test('pool bounds overlap and runs retries sequentially in the same slot', async () => {
+  assert.equal(tutorWaveConcurrency(), 6);
+  assert.equal(tutorWaveConcurrency('12'), 12);
+  for (const value of ['0', '13', '1.2', 'invalid'])
+    assert.throws(() => tutorWaveConcurrency(value));
+  const responses = [];
+  const active = new Set();
+  const requests = [];
+  let peak = 0;
+  await runTutorWave({
+    concurrency: 3,
+    responses,
+    validateProof,
+    async send(index, retry) {
+      assert.ok(!active.has(index));
+      const slot = active.size;
+      active.add(index);
+      peak = Math.max(peak, slot + 1);
+      requests.push([index, retry]);
+      await new Promise((resolve) => setImmediate(resolve));
+      active.delete(index);
+      if (index === 0 && retry < 2) return retired;
+      return index < 29 ? proof : denied;
+    },
+  });
+  assert.equal(peak, 3);
+  assert.equal(requests.filter(([, retry]) => retry === 0).length, 60);
+  assert.deepEqual(
+    requests.filter(([index]) => index === 0),
+    [
+      [0, 0],
+      [0, 1],
+      [0, 2],
+    ],
+  );
+  const accounting = tutorWaveAccounting(responses, 30);
+  assert.deepEqual(accounting, { proofs: 29, retries: 2, infrastructureErrors: 2, lostProofs: 1 });
+  assert.doesNotThrow(() => assertTutorWaveBudget(30, accounting));
+  assert.throws(() => assertTutorWaveBudget(29, tutorWaveAccounting(responses, 29)), /Zähler/);
+  assert.throws(
+    () => assertTutorWaveBudget(30, { ...accounting, infrastructureErrors: 0 }),
+    /Differenz/,
+  );
+});
+
+test('exhausted retries and invalid application responses fail the wave immediately', async () => {
+  for (const [reply, error, attempts] of [
+    [retired, /zwei Wiederholungen/, 3],
+    [{ status: 500 }, /Status/, 1],
+    [{ status: 200 }, /invalid proof/, 1],
+    [{ ...denied, data: { error: 'unavailable' } }, /Ratenfehler/, 1],
+    [{ ...denied, data: { error: 'rate', proof: 'leak' } }, /Keine Nachweise/, 1],
+    [{ ...denied, headers: new Headers() }, /Wiederholungsfrist/, 1],
+    [{ ...denied, headers: new Headers({ 'Retry-After': '61' }) }, /Wiederholungsfrist/, 1],
+  ]) {
+    const responses = [];
+    await assert.rejects(
+      runTutorWave({ concurrency: 1, send: () => reply, validateProof, responses }),
+      error,
+    );
+    assert.equal(responses.length, attempts);
+  }
+  await assert.rejects(
+    runTutorWave({ concurrency: 1, send: () => proof, validateProof, responses: [] }),
+    /überschreitet das Budget/,
+  );
 });
