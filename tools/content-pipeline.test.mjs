@@ -10,9 +10,11 @@ import {
 import { contentMessages } from '../packages/i18n/src/authoring-content-messages.ts';
 import {
   keyboardMidi,
+  layoutGrandStaff,
   layoutScore,
   parseScore,
   scoreTimeline,
+  usesGrandStaffImage,
   validateScore,
 } from '../packages/notation/src/index.ts';
 import { validateContentExample } from './validate-content-example.mjs';
@@ -216,6 +218,47 @@ test('Polyphonic examples require valid rhythm and renderer support; keyboard ta
     /voice|Stimm/i,
   );
   validateContentExample('treble | 4/4 | C4/1\nbass | 4/4 | r/1', { first: 48, last: 72 });
+});
+
+test('Validierung folgt der gemeinsamen Darstellungsregel von App und Prüfmappe', () => {
+  const examples = [
+    ...catalogue.knowledgeCards.flatMap((card) => card.examples),
+    ...catalogue.knowledgeArticles.flatMap((article) =>
+      article.sections.flatMap((section) => section.examples),
+    ),
+  ];
+  let grand = 0;
+  let general = 0;
+  for (const example of examples) {
+    validateContentExample(
+      example.score,
+      example.keyboard,
+      example.pulse,
+      example.staffPresentation,
+    );
+    const score = parseScore(example.score);
+    if (score.staves.length !== 2) continue;
+    if (usesGrandStaffImage(score, example.staffPresentation)) {
+      // Was die App als großes Lernbild zeichnet, ist im begrenzten Layout zeichenbar.
+      layoutGrandStaff(score);
+      grand++;
+    } else {
+      // Zwei Systeme mit Klaviatur bleiben immer großes Lernbild.
+      assert.equal(example.keyboard, undefined, example.captionKey);
+      general++;
+    }
+  }
+  assert.ok(grand > 0 && general > 0);
+  const single = 'treble | 4/4 | C4/1\nbass | 4/4 | r/1';
+  const parts = 'treble | 4/4 | G4/1 | A4/1\ntreble | 4/4 | C4/1 | D4/1';
+  validateContentExample(single);
+  validateContentExample(single, undefined, undefined, 'parts');
+  validateContentExample(parts, undefined, undefined, 'parts');
+  assert.throws(() => validateContentExample(parts), /Großes Lernsystem/);
+  assert.throws(
+    () => validateContentExample(single, { first: 48, last: 72 }, undefined, 'parts'),
+    /Separate Stimmen/,
+  );
 });
 
 test('Pulsbeispiele entsprechen unabhängigen Zähl- und Tempotabellen; Klangdauer folgt dem BPM', () => {
