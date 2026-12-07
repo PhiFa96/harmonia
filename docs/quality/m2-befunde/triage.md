@@ -2317,4 +2317,8 @@ Sechs Node-Tests mit simulierten Antworten liefen erfolgreich. Die lokale Integr
 
 Bei sechs parallelen Anfragen traten acht nicht klassifizierte 500er in drei Wellen auf. Der Antworttext meldete nur „Internal Server Error“. Das Edge-Protokoll zeigte Retirement in denselben Zeitfenstern. Die Antworten enthielten kein eindeutiges Signal für die Klassifikation einzelner Anfragen. In zwei erfolgreichen Wellen wurden drei leere 503er wiederholt. Beide Wellen endeten mit Zähler 30. Die Differenzen von eins und zwei gültigen Nachweisen sind im Trace ausgewiesen.
 
-In einer weiteren Serie ohne parallele Prüfläufe bestanden die ersten zehn Aufrufe. Aufruf elf scheiterte ebenfalls an einem 500er ohne Retirement-Kennung. Die lokale Abnahme von 20 fehlerfreien Wellen steht aus. Claude Code startet die fünf aufeinanderfolgenden Supabase-CI-Läufe am finalen Head. [PR-Beschreibung](t-flake-3-pr-beschreibung.md).
+In einer weiteren Serie ohne parallele Prüfläufe bestanden die ersten zehn Aufrufe. Aufruf elf scheiterte ebenfalls an einem 500er ohne Retirement-Kennung. Vor der Ergänzung um den generischen Laufzeit-500er war die lokale Abnahme offen. Claude Code startet die fünf aufeinanderfolgenden Supabase-CI-Läufe am finalen Head. [PR-Beschreibung](t-flake-3-pr-beschreibung.md).
+
+### Ergänzung zu Variante B
+
+Der exakte generische HTTP-500 der CLI führt als `runtime_generic_500` zu höchstens zwei Wiederholungen. Die abschließende lokale Serie bestand 20 von 20 Läufen. Die Diagnose erfasste 1 generische 500er, 0 Retirement-500er und 7 leere 503er. Alle Wellen endeten mit Zähler 30. [Codesuche, Klassifikation und vollständige Auswertung](t-flake-3-pr-beschreibung.md).

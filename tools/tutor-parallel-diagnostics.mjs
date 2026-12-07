@@ -49,9 +49,34 @@ const safeErrors = [
   'WorkerRequestCancelled',
 ];
 
-export function tutorFailureExcerpt(text, headers) {
-  // Inspect only the first 200 characters. Neither arbitrary response text nor header
-  // values are published: a runtime response can contain environment or request details.
+const genericServerError = 'Internal Server Error';
+// Match the entire JSON body so an error code or a duplicate field cannot be
+// hidden behind a matching message.
+const genericServerErrorJson =
+  /^\s*(?:"Internal Server Error"|\{\s*"(?:msg|message|error)"\s*:\s*"Internal Server Error"\s*\})\s*$/u;
+const cliGenericServerError = JSON.stringify({
+  code: genericServerError,
+  message: 'Request failed due to an internal server error',
+});
+const functionErrorCode = /"error"\s*:\s*"[a-z][a-z0-9_]*"/u;
+
+function infrastructureClass(status, text, servedBy, events) {
+  if (status === 500 && !functionErrorCode.test(text)) {
+    if (events.includes('worker_retired')) return 'worker_retired';
+    if (
+      text === genericServerError ||
+      text === cliGenericServerError ||
+      genericServerErrorJson.test(text)
+    )
+      return 'runtime_generic_500';
+  }
+  if (status === 503 && text === '' && servedBy !== 'edge_runtime') return 'runtime_empty_503';
+  return null;
+}
+
+export function tutorFailureExcerpt(text, headers, status) {
+  // Limit the diagnostic excerpt to 200 characters. Neither arbitrary response
+  // text nor header values are published.
   const excerpt = text.slice(0, 200);
   const body = safeErrors.filter((message) => {
     const escaped = JSON.stringify(message);
@@ -65,13 +90,17 @@ export function tutorFailureExcerpt(text, headers) {
     : mime
       ? 'other'
       : null;
-  const servedBy = headers.get('x-served-by');
-  const edgeRuntime = servedBy && /\bedge[-_]runtime\b/i.test(servedBy);
+  const header = headers.get('x-served-by');
+  const servedBy =
+    header && /\bedge[-_]runtime\b/i.test(header) ? 'edge_runtime' : header ? 'other' : null;
+  const events = signals(excerpt);
+  const retryClass = infrastructureClass(status, text, servedBy, events);
   return {
     contentType,
-    servedBy: edgeRuntime ? 'edge_runtime' : servedBy ? 'other' : null,
+    servedBy,
     body: body.length ? body : text.length ? ['unclassified'] : [],
-    signals: signals(excerpt),
+    signals: events,
+    ...(retryClass ? { infrastructureClass: retryClass } : {}),
   };
 }
 

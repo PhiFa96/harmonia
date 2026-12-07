@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   assertTutorWaveBudget,
-  isTutorWaveInfrastructureError,
   runTutorWave,
   tutorWaveAccounting,
   tutorWaveConcurrency,
@@ -59,23 +58,40 @@ test('worker retirement and connection aborts are reported as fixed runtime clas
   assert.ok(!JSON.stringify(summary).includes('private-'));
 });
 
-test('the wave retries only worker retirement and empty non-runtime 503 responses', () => {
-  for (const [status, text, servedBy, retry] of [
-    [500, 'WorkerAlreadyRetired', 'edge_runtime', true],
-    [500, '{"error":"server"}', 'edge_runtime', false],
-    [500, '', null, false],
-    [429, 'WorkerAlreadyRetired', null, false],
-    [503, '', null, true],
-    [503, '', 'gateway', true],
-    [503, '', 'edge_runtime', false],
-    [503, ' ', null, false],
-    [503, '{"error":"unavailable"}', null, false],
+test('only the specified runtime responses get a retry class', () => {
+  for (const [status, text, servedBy, expected] of [
+    [500, 'WorkerAlreadyRetired', 'edge_runtime', 'worker_retired'],
+    [500, 'Internal Server Error', null, 'runtime_generic_500'],
+    [500, '"Internal Server Error"', null, 'runtime_generic_500'],
+    [500, '{"msg":"Internal Server Error"}', null, 'runtime_generic_500'],
+    [500, '{"message":"Internal Server Error"}', null, 'runtime_generic_500'],
+    [500, '{"error":"Internal Server Error"}', null, 'runtime_generic_500'],
+    [
+      500,
+      '{"code":"Internal Server Error","message":"Request failed due to an internal server error"}',
+      null,
+      'runtime_generic_500',
+    ],
+    [500, '{"error":"server"}', 'edge_runtime', undefined],
+    [500, '{"error":"server","msg":"WorkerAlreadyRetired"}', null, undefined],
+    [500, '{"error":"server","msg":"Internal Server Error"}', null, undefined],
+    [500, '{"error":"server","error":"Internal Server Error"}', null, undefined],
+    [500, '{"msg":"Internal Server Error","code":"server"}', null, undefined],
+    [500, '{"code":"Internal Server Error","message":"different details"}', null, undefined],
+    [500, '{"msg":"Internal Server Error","details":"x"}', null, undefined],
+    [500, 'prefix Internal Server Error', null, undefined],
+    [500, 'Internal Server Error\n', null, undefined],
+    [500, '', null, undefined],
+    [429, 'WorkerAlreadyRetired', null, undefined],
+    [503, 'Internal Server Error', null, undefined],
+    [503, '', null, 'runtime_empty_503'],
+    [503, '', 'gateway', 'runtime_empty_503'],
+    [503, '', 'edge_runtime', undefined],
+    [503, ' ', null, undefined],
+    [503, '{"error":"unavailable"}', null, undefined],
   ]) {
     const headers = new Headers(servedBy ? { 'x-served-by': servedBy } : {});
-    assert.equal(
-      isTutorWaveInfrastructureError({ status, diagnostic: tutorFailureExcerpt(text, headers) }),
-      retry,
-    );
+    assert.equal(tutorFailureExcerpt(text, headers, status).infrastructureClass, expected, text);
   }
 });
 
@@ -85,10 +101,12 @@ const denied = {
   data: { error: 'rate' },
   headers: new Headers({ 'Retry-After': '60' }),
 };
-const retired = {
-  status: 500,
-  diagnostic: tutorFailureExcerpt('WorkerAlreadyRetired', new Headers()),
-};
+const failure = (status, body) => ({
+  status,
+  diagnostic: tutorFailureExcerpt(body, new Headers(), status),
+});
+const retired = failure(500, 'WorkerAlreadyRetired');
+const generic = failure(500, '{"msg":"Internal Server Error"}');
 const validateProof = ({ data }) => assert.equal(data?.proof, 'valid', 'invalid proof');
 
 test('pool bounds overlap and runs retries sequentially in the same slot', async () => {
@@ -104,15 +122,16 @@ test('pool bounds overlap and runs retries sequentially in the same slot', async
     concurrency: 3,
     responses,
     validateProof,
-    async send(index, retry) {
+    async send(index, retry, retryOf) {
       assert.ok(!active.has(index));
       const slot = active.size;
       active.add(index);
       peak = Math.max(peak, slot + 1);
-      requests.push([index, retry]);
+      requests.push([index, retry, retryOf]);
       await new Promise((resolve) => setImmediate(resolve));
       active.delete(index);
-      if (index === 0 && retry < 2) return retired;
+      if (index === 0 && retry === 0) return retired;
+      if ((index === 0 && retry === 1) || (index === 29 && retry === 0)) return generic;
       return index < 29 ? proof : denied;
     },
   });
@@ -121,13 +140,27 @@ test('pool bounds overlap and runs retries sequentially in the same slot', async
   assert.deepEqual(
     requests.filter(([index]) => index === 0),
     [
-      [0, 0],
-      [0, 1],
-      [0, 2],
+      [0, 0, undefined],
+      [0, 1, 'worker_retired'],
+      [0, 2, 'runtime_generic_500'],
+    ],
+  );
+  assert.deepEqual(
+    requests.filter(([index]) => index === 29),
+    [
+      [29, 0, undefined],
+      [29, 1, 'runtime_generic_500'],
     ],
   );
   const accounting = tutorWaveAccounting(responses, 30);
-  assert.deepEqual(accounting, { proofs: 29, retries: 2, infrastructureErrors: 2, lostProofs: 1 });
+  assert.deepEqual(accounting, {
+    proofs: 29,
+    retries: 3,
+    infrastructureErrors: 3,
+    infrastructureByClass: { worker_retired: 1, runtime_generic_500: 2 },
+    retriesByClass: { worker_retired: 1, runtime_generic_500: 2 },
+    lostProofs: 1,
+  });
   assert.doesNotThrow(() => assertTutorWaveBudget(30, accounting));
   assert.throws(() => assertTutorWaveBudget(29, tutorWaveAccounting(responses, 29)), /Zähler/);
   assert.throws(
@@ -138,7 +171,10 @@ test('pool bounds overlap and runs retries sequentially in the same slot', async
 
 test('exhausted retries and invalid application responses fail the wave immediately', async () => {
   for (const [reply, error, attempts] of [
-    [retired, /zwei Wiederholungen/, 3],
+    [retired, /zwei Wiederholungen: worker_retired/, 3],
+    [generic, /zwei Wiederholungen: runtime_generic_500/, 3],
+    [failure(500, '{"error":"server"}'), /Status/, 1],
+    [failure(503, '{"error":"server"}'), /Status/, 1],
     [{ status: 500 }, /Status/, 1],
     [{ status: 200 }, /invalid proof/, 1],
     [{ ...denied, data: { error: 'unavailable' } }, /Ratenfehler/, 1],
@@ -157,4 +193,27 @@ test('exhausted retries and invalid application responses fail the wave immediat
     runTutorWave({ concurrency: 1, send: () => proof, validateProof, responses: [] }),
     /überschreitet das Budget/,
   );
+});
+
+test('a retried request still needs a proof or a valid rate response', async () => {
+  for (const [lastResponse, error] of [
+    [{ status: 200 }, /invalid proof/],
+    [{ ...denied, headers: new Headers() }, /Wiederholungsfrist/],
+    [failure(500, '{"error":"server"}'), /Status/],
+  ]) {
+    const responses = [];
+    await assert.rejects(
+      runTutorWave({
+        concurrency: 1,
+        send: (_index, retry) => (retry === 0 ? generic : lastResponse),
+        validateProof,
+        responses,
+      }),
+      error,
+    );
+    assert.equal(responses.length, 2);
+    assert.deepEqual(tutorWaveAccounting(responses, null).retriesByClass, {
+      runtime_generic_500: 1,
+    });
+  }
 });

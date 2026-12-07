@@ -14,14 +14,6 @@ export function tutorWaveConcurrency(value) {
   return count;
 }
 
-export function isTutorWaveInfrastructureError({ status, diagnostic }) {
-  if (!diagnostic) return false;
-  return (
-    (status === 500 && diagnostic.signals.includes('worker_retired')) ||
-    (status === 503 && diagnostic.body.length === 0 && diagnostic.servedBy !== 'edge_runtime')
-  );
-}
-
 export async function runTutorWave({ concurrency, send, validateProof, responses }) {
   let next = 0;
   let failure;
@@ -30,12 +22,18 @@ export async function runTutorWave({ concurrency, send, validateProof, responses
     while (!failure && next < WAVE_SIZE) {
       const index = next++;
       try {
+        let retryOf;
         for (let retry = 0; retry <= MAX_RETRIES; retry++) {
-          const response = await send(index, retry);
-          responses.push({ ...response, retry });
-          if (isTutorWaveInfrastructureError(response)) {
-            assert.ok(retry < MAX_RETRIES, 'Infrastrukturfehler nach zwei Wiederholungen');
+          const response = await send(index, retry, retryOf);
+          responses.push({ ...response, retry, retryOf });
+          const infrastructure = response.diagnostic?.infrastructureClass;
+          if (infrastructure) {
+            assert.ok(
+              retry < MAX_RETRIES,
+              `Infrastrukturfehler nach zwei Wiederholungen: ${infrastructure}`,
+            );
             if (failure) return;
+            retryOf = infrastructure;
             continue;
           }
           if (response.status === 200) {
@@ -64,10 +62,23 @@ export async function runTutorWave({ concurrency, send, validateProof, responses
 
 export function tutorWaveAccounting(responses, charged) {
   const proofs = responses.filter(({ status }) => status === 200).length;
+  const infrastructureByClass = {};
+  const retriesByClass = {};
+  let infrastructureErrors = 0;
+  for (const { diagnostic, retryOf } of responses) {
+    const infrastructure = diagnostic?.infrastructureClass;
+    if (infrastructure) {
+      infrastructureErrors++;
+      infrastructureByClass[infrastructure] = (infrastructureByClass[infrastructure] ?? 0) + 1;
+    }
+    if (retryOf) retriesByClass[retryOf] = (retriesByClass[retryOf] ?? 0) + 1;
+  }
   return {
     proofs,
     retries: responses.filter(({ retry }) => retry > 0).length,
-    infrastructureErrors: responses.filter(isTutorWaveInfrastructureError).length,
+    infrastructureErrors,
+    infrastructureByClass,
+    retriesByClass,
     lostProofs: Number.isInteger(charged) ? charged - proofs : null,
   };
 }

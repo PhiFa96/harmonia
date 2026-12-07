@@ -80,7 +80,9 @@ async function call(path, options) {
     data: unexpected || events.length ? null : text ? JSON.parse(text) : null,
     events,
     ...(options?.waveDiagnostics ? { elapsedMs: Math.round(performance.now() - start) } : {}),
-    ...(unexpected ? { diagnostic: tutorFailureExcerpt(text, response.headers) } : {}),
+    ...(unexpected
+      ? { diagnostic: tutorFailureExcerpt(text, response.headers, response.status) }
+      : {}),
   };
 }
 const payload = (extra = {}) => ({
@@ -1044,7 +1046,7 @@ try {
     await runTutorWave({
       concurrency: waveConcurrency,
       responses: wave,
-      send: async (index, retry) => {
+      send: async (index, retry, retryOf) => {
         const probe = traceWaveId
           ? `${traceWaveId}-${index}${retry ? `-retry-${retry}` : ''}`
           : null;
@@ -1062,6 +1064,8 @@ try {
             receivedAt: Date.now(),
             status: response.status,
             retry,
+            retryOf,
+            infrastructureClass: response.diagnostic?.infrastructureClass,
           });
         return response;
       },
