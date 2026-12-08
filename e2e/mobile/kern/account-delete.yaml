@@ -1,13 +1,14 @@
 appId: ${APP_ID}
 ---
 # Nur für das eigene entbehrliche Staging-Testkonto. Der Standardlauf löscht nichts.
-- assertTrue: ${CONFIRM_STAGING_DELETION == 'yes'}
+- assertTrue: ${CONFIRM_STAGING_DELETION == 'yes' && /^[^@ ]+@[^@ ]+$/.test(TEST_EMAIL)}
+- evalScript: '${output.accountLabel = "^Konto, Angemeldet: " + TEST_EMAIL.replace(/[^A-Za-z0-9@_-]/g, c => "\\" + c) + "$"}'
 - launchApp
 - tapOn: Profil
 - scrollUntilVisible:
-    element: "Konto.*Angemeldet: ${TEST_EMAIL}.*"
+    element: "${output.accountLabel}"
     direction: DOWN
-- assertVisible: "Konto.*Angemeldet: ${TEST_EMAIL}.*"
+- assertVisible: "${output.accountLabel}"
 - scrollUntilVisible:
     element: Datenschutz und Daten
     direction: DOWN
