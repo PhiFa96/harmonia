@@ -92,12 +92,17 @@ describe('Vollständige interne Stufe 1', () => {
     });
   });
   it('vier Einheiten haben je 8/10/12 Aufgaben, neun Karten und eigene vollständige Beispiele', () => {
-    const revised = new Map([
-      ['history.l1.sources.context', 12],
-      ['history.l1.overview.periods', 34],
-      ['history.l1.overview.genre', 34],
-      ['history.l1.overview.observation', 34],
-      ['aural.l1.pitch-intervals.intervals', 34],
+    const revised = new Set([
+      'aural.l1.pulse-rhythm.pulse',
+      'aural.l1.pulse-rhythm.choice',
+      'aural.l1.pitch-intervals.direction',
+      'aural.l1.pitch-intervals.intervals',
+      'history.l1.sources.sound',
+      'history.l1.sources.documents',
+      'history.l1.sources.context',
+      'history.l1.overview.periods',
+      'history.l1.overview.genre',
+      'history.l1.overview.observation',
     ]);
     expect(newLessons).toHaveLength(12);
     for (const unit of units) {
@@ -107,8 +112,8 @@ describe('Vollständige interne Stufe 1', () => {
       );
       for (const lesson of lessons) {
         expect(lesson).toMatchObject({
-          status: 'in_pruefung',
-          contentVersion: revised.get(lesson.id) ?? 11,
+          status: revised.has(lesson.id) ? 'entwurf' : 'in_pruefung',
+          contentVersion: revised.has(lesson.id) ? 36 : 11,
         });
       }
       expect(catalogue.knowledgeCards.filter((c) => c.id.startsWith(unit + '.'))).toHaveLength(9);

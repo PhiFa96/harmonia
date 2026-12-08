@@ -47,7 +47,7 @@ export function feedbackMedia(item: ExerciseItem): {
   }
   if (
     (item.type === 'NOTE_NAME' && item.presentation === 'octave-name') ||
-    (item.type === 'KEY_FIND' && item.presentation === 'name')
+    (item.type === 'KEY_FIND' && (item.presentation === 'name' || item.presentation === 'step'))
   )
     return { score: item.score, audio: item.score };
   return {};

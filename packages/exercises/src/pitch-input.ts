@@ -1,4 +1,5 @@
 // Sprachneutrale freie Antworten. Notenschreiben bewahrt die Schreibweise, Tasten die MIDI-Höhe.
+import { sourcePitch } from './staff-keyboard.ts';
 import {
   grandStaffTarget,
   keyboardMidi,
@@ -25,6 +26,7 @@ export function keyAnswerId(pitch: Pitch): string {
   return `key:${String(midi(pitch))}`;
 }
 export function inputTarget(item: PitchInputItem): Pitch {
+  if (item.type === 'KEY_FIND' && item.presentation === 'step') return sourcePitch(item.score, 1);
   return item.type === 'INTERVAL_BUILD'
     ? item.to
     : item.type === 'KEY_FIND' && item.presentation === 'grand-staff'

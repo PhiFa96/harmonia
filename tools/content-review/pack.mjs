@@ -192,6 +192,11 @@ export function exampleHtml(example, translations, audio, id) {
 }
 
 function questionImages(item) {
+  if (item.type === 'KEY_FIND' && item.presentation === 'step')
+    return keyboardSvg(
+      [keyboardMidi(item.score.staves[0].measures[0].voices[0].events[0].pitch)],
+      keyFindKeyboardRange(item),
+    );
   if (item.type === 'LISTENING_CHOICE')
     return [
       ...(item.promptScore ? [scoreSvg(item.promptScore, { endBarline: 'none' })] : []),

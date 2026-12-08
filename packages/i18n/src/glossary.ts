@@ -433,6 +433,16 @@ export const GLOSSARY = {
     en: { term: 'key signature', plural: 'key signatures' },
     note: 'Auch Generalvorzeichen oder Vorzeichnung.',
   },
+  staffLine: {
+    category: 'notation',
+    de: { term: 'Linie', gender: 'f', plural: 'Linien' },
+    en: { term: 'line', plural: 'lines' },
+  },
+  staffSpace: {
+    category: 'notation',
+    de: { term: 'Zwischenraum', gender: 'm', plural: 'Zwischenräume' },
+    en: { term: 'space', plural: 'spaces' },
+  },
   barline: {
     category: 'notation',
     de: { term: 'Taktstrich', gender: 'm', plural: 'Taktstriche' },

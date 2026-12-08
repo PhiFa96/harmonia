@@ -1109,8 +1109,35 @@ export const de = {
     type_SING_INTERVAL: 'Intervall singen',
     type_PLAY_BACK: 'Melodie nachsingen',
     question_SIGHT_SING: 'Singe die notierte Tonhöhe.',
-    question_SING_INTERVAL:
-      'Höre den Ausgangston und singe von dort das Intervall {{interval}} aufwärts.',
+    staffLine: '{{ordinal}} $t(glossary:staffLine_one)',
+    staffSpace: '{{ordinal}} $t(glossary:staffSpace_one)',
+    question_staffPosition: 'Wo steht die Note?',
+    question_natural: 'Wie heißt die zweite Note?',
+    keyStepUp: 'Finde die Taste einen {{distance}} über der markierten Taste.',
+    keyStepDown: 'Finde die Taste einen {{distance}} unter der markierten Taste.',
+    staffPositionExplanation: 'Von unten gezählt steht die Note hier auf Position „{{answer}}“.',
+    naturalExplanation:
+      'Das Auflösungszeichen hebt das vorherige Versetzungszeichen auf. Die zweite Note heißt {{answer}}.',
+    keyStepExplanation:
+      'Die markierte Taste ist {{start}}. Der gefragte Schritt führt zu {{answer}}.',
+    staffPositionHint: 'Zähle von unten. Achte darauf, ob eine Linie durch den Notenkopf geht.',
+    naturalHint: 'Lies die Zeichen vor beiden Notenköpfen in ihrer Reihenfolge.',
+    keyStepHint1: 'Beginne bei der markierten Taste und prüfe die gefragte Richtung.',
+    keyStepHint2:
+      'Zähle jede Taste mit, auch die schwarzen. Ein Ganzton umfasst zwei Halbtonschritte.',
+    keyStepDescription: 'Die Ausgangstaste {{start}} ist markiert.',
+    naturalDescription:
+      'Violinschlüssel. Beide Notenköpfe stehen {{steps}} Notenschritte über der untersten Linie. Vor der ersten Note steht {{sign}}, vor der zweiten ein Auflösungszeichen.',
+    auralStrategy:
+      'Singe den ersten Ton innerlich nach und dann den zweiten. Vergleiche den Sprung mit den Klangbeispielen der Karten dieser Lektion.',
+    chordListeningStrategy:
+      'Höre die Töne einzeln nach. Vergleiche den Abstand vom Grundton zur Terz mit den Beispielen dieser Lektion.',
+    perfectStrategy:
+      'Bestimme zuerst die Intervallnummer. Zähle dann alle Tastenschritte und prüfe den Abstand anhand der Beispiele dieser Lektion.',
+    thirdStrategy:
+      'Zähle die Tastenschritte vom unteren zum oberen Ton. Achte auf E–F und H–C. Dort liegen die weißen Tasten direkt nebeneinander.',
+    barlineStrategy: 'Vergleiche Anzahl und Dicke der Striche und achte auf Punkte.',
+    question_SING_INTERVAL: 'Höre den Ausgangston und singe von dort eine {{interval}} aufwärts.',
     question_PLAY_BACK: 'Höre die kurze Melodie und singe ihre drei Töne nacheinander nach.',
     voiceExplanation:
       'Zieltöne: {{notes}}. Zulässige Abweichung je Ton: ±{{tolerance}} Cent; die Oktavlage ist frei wählbar, wenn alle Töne gleich verschoben sind.',

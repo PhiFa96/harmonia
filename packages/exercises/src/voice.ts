@@ -1,6 +1,6 @@
 import { note, singleStaffScore } from '@harmonia/notation';
 import { duration, midi, intervalBetween, intervalName } from '@harmonia/theory';
-import type { IntervalNameOptions, Pitch, Rng } from '@harmonia/theory';
+import type { Interval, IntervalNameOptions, Pitch, Rng } from '@harmonia/theory';
 import { generateNote, generateVisualInterval } from './generate.ts';
 import { accidentalLimit, pitchPool, rangeFor } from './parameters.ts';
 import type { ExerciseItem, VoiceItem, VoiceParams, VoiceSequenceParams } from './types.ts';
@@ -130,11 +130,15 @@ export function generateVoiceSequence(
   };
 }
 
+export function intervalPhrase(interval: Interval, options: IntervalNameOptions): string {
+  const name = intervalName(interval, { ...options, showDirection: false });
+  if (options.language !== 'en') return name;
+  if (interval.quality === 'P' && interval.number === 8) return 'an octave';
+  return `${interval.quality === 'A' ? 'an' : 'a'} ${name}`;
+}
+
 export function voiceIntervalName(item: VoiceItem, options: IntervalNameOptions = {}): string {
   return item.type === 'SING_INTERVAL'
-    ? intervalName(intervalBetween(pitchAt(item.pitches, 0), pitchAt(item.pitches, 1)), {
-        ...options,
-        showDirection: false,
-      })
+    ? intervalPhrase(intervalBetween(pitchAt(item.pitches, 0), pitchAt(item.pitches, 1)), options)
     : '';
 }

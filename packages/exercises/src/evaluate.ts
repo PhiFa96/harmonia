@@ -1,3 +1,4 @@
+import { sourcePitch, staffPositionId } from './staff-keyboard.ts';
 import { choirExpected, evaluateChoir } from './choir.ts';
 import { satbAnswerId, evaluateSatb } from './voice-leading.ts';
 import { contextAnswer } from './context.ts';
@@ -96,6 +97,10 @@ export function expectedAnswer(item: ExerciseItem): string {
     return item.type === 'KEY_FIND'
       ? keyAnswerId(inputTarget(item))
       : pitchAnswerId(inputTarget(item));
+  if (item.type === 'NOTE_NAME' && item.question === 'staff-position')
+    return staffPositionId(sourcePitch(item.score));
+  if (item.type === 'NOTE_NAME' && item.presentation === 'natural')
+    return noteAnswerId(sourcePitch(item.score, 1));
   return item.type === 'NOTE_NAME'
     ? item.includeOctave
       ? pitchAnswerId(item.presentation === 'octave-name' ? octaveNamePitch(item) : item.pitch)

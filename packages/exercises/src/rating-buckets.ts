@@ -12,6 +12,7 @@ export const RATING_PARAMETERS = {
     'range',
     'maxAccidentals',
     'includeOctave',
+    'question',
     'presentation',
     'sourceSystem',
     'feedbackClef',

@@ -7,7 +7,7 @@ export function questionMedium(item: ExerciseItem, showSolution = false) {
   if (item.type === 'RHYTHM_TAP' && item.presentation === 'pulse') return 'pulse';
   if (
     isKnowledgeItem(item) ||
-    (item.type === 'KEY_FIND' && item.presentation === 'name') ||
+    (item.type === 'KEY_FIND' && (item.presentation === 'name' || item.presentation === 'step')) ||
     (item.type === 'NOTE_NAME' && item.presentation === 'octave-name') ||
     [
       'NOTE_PLACE',

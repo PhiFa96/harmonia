@@ -248,7 +248,8 @@ export const exerciseSpecSchema = z
         params: noteParams
           .extend({
             includeOctave: z.boolean().optional(),
-            presentation: z.literal('octave-name').optional(),
+            presentation: z.enum(['octave-name', 'natural']).optional(),
+            question: z.literal('staff-position').optional(),
             sourceSystem: z.enum(['helmholtz', 'scientific', 'both']).optional(),
             feedbackClef: z.literal('register').optional(),
           })
@@ -260,7 +261,9 @@ export const exerciseSpecSchema = z
       .object({
         type: z.literal('KEY_FIND'),
         params: noteParams
-          .extend({ presentation: z.enum(['notation', 'name', 'score', 'grand-staff']).optional() })
+          .extend({
+            presentation: z.enum(['notation', 'name', 'score', 'grand-staff', 'step']).optional(),
+          })
           .strict(),
       })
       .strict(),

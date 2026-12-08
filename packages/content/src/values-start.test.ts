@@ -24,8 +24,8 @@ describe('Notenwerte, Pausen und Taktfüllung', () => {
   ] as const)('%s: %s Aufgaben und neue Fehlerwiederholungen in 150 Seeds', (name, count) => {
     const lesson = required(resolveLesson(catalogue, `rhythm.l1.values.${name}`));
     expect(lesson).toMatchObject({
-      contentVersion: name === 'fill' ? 7 : 34,
-      status: 'in_pruefung',
+      contentVersion: name === 'rests' ? 34 : 36,
+      status: name === 'rests' ? 'in_pruefung' : 'entwurf',
     });
     expect(lesson.introduction).toHaveLength(3);
     expect(lesson.exercises).toHaveLength(count);
