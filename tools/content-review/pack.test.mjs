@@ -46,6 +46,7 @@ import { fixtureCatalogue, fixtureMessages } from './fixture.ts';
 import { recordReview } from './protocol.mjs';
 import { paths, readJson, root } from './repository.mjs';
 import { subsetSheet } from './subset-sheet.mjs';
+import { auditBarMiddle } from './stage-two-oracle.mjs';
 
 import { SAMPLE_SEEDS, seedItems } from './exercise-specs.ts';
 import { validateContentExample } from '../validate-content-example.mjs';
@@ -421,5 +422,29 @@ test('K2-Teilbogen behält die Originalzeilen und der Import weist veraltete Tes
     assert.ok(readFileSync(paths.log).equals(logBytes));
   } finally {
     rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test('Taktmitte im 4/4: Halbe und punktierte Halbe auf Zählzeit 2 sind zulässig, verdeckende Pausen und Synkopen nicht', () => {
+  const audit = (source) => auditBarMiddle(parseScore(`treble | 4/4 | ${source}`));
+  for (const allowed of [
+    'G4/8. G4/16 G4/2.',
+    'G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/2.',
+    'G4/4 G4/2 G4/4',
+    'G4/2. G4/4',
+    'G4/2 G4/2',
+    'G4/4 G4/8 G4/8~ G4/2',
+    'r/1',
+  ])
+    assert.deepEqual(audit(allowed), [], allowed);
+  for (const [hidden, kind, startQuarter] of [
+    ['G4/4 G4/8 r/4 G4/8 G4/4', 'rest', 1.5],
+    ['G4/4 r/2 G4/4', 'rest', 1],
+    ['G4/4 G4/8 G4/4 G4/8 G4/4', 'note', 1.5],
+  ]) {
+    const violations = audit(hidden);
+    assert.equal(violations.length, 1, hidden);
+    assert.equal(violations[0].kind, kind, hidden);
+    assert.equal(violations[0].startQuarter, startQuarter, hidden);
   }
 });

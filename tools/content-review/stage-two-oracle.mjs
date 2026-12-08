@@ -188,10 +188,16 @@ export function auditBarMiddle(score) {
             start < 2 * quarter &&
             end > 2 * quarter
           ) {
+            // Pausen zeigen Zählzeit 3 immer (außer der Ganztaktpause). Ungebundene Noten
+            // dürfen die Taktmitte überdecken, wenn sie auf Zählzeit 1 oder 2 beginnen:
+            // Halbe und punktierte Halbe auf Zählzeit 2 sind übliche Notation (Newton,
+            // Portland State University, „Notes, Rests & Beaming in Common Time“;
+            // Wake Forest University, Kapitel „Notation of Rhythm“, Abb. I-17a/I-19a).
             const hidden =
               event.kind === 'rest'
                 ? start !== 0 || end !== 4 * quarter
                 : start !== 0 &&
+                  start !== quarter &&
                   notes.some(({ pitch }) => {
                     const note = scientific(pitch);
                     return !incoming.has(note) && !outgoing.has(note);

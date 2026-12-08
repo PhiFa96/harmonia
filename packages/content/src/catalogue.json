@@ -3939,7 +3939,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.grand.exercises",
       "titleKey": "content.clefsStart.grandLesson",
       "skillIds": ["notation.bass-natural", "notation.grand-staff"],
@@ -3978,7 +3978,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.names.exercises",
       "titleKey": "content.clefsStart.namesLesson",
       "skillIds": ["notation.octave-systems"],
@@ -4059,7 +4059,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.spelling.apply.exercises",
       "titleKey": "content.levelTwoSpelling.lesson2",
       "skillIds": ["notation.write-pitch"],
@@ -4082,7 +4082,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.dotted-tied.foundation.exercises",
       "titleKey": "content.levelTwoDottedTied.lesson0",
       "skillIds": ["rhythm.dotted-values"],
@@ -4101,7 +4101,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.dotted-tied.practice.exercises",
       "titleKey": "content.levelTwoDottedTied.lesson1",
       "skillIds": ["rhythm.ties"],
@@ -4120,7 +4120,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.dotted-tied.apply.exercises",
       "titleKey": "content.levelTwoDottedTied.lesson2",
       "skillIds": ["rhythm.dotted-and-tied", "rhythm.syncopation-basic"],
@@ -4149,7 +4149,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.subdivision.foundation.exercises",
       "titleKey": "content.levelTwoSubdivision.lesson0",
       "skillIds": ["rhythm.triplet"],
@@ -4179,7 +4179,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.subdivision.practice.exercises",
       "titleKey": "content.levelTwoSubdivision.lesson1",
       "skillIds": ["rhythm.compound-meter"],
@@ -10068,7 +10068,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.card-anchor",
       "titleKey": "content.clefsStart.anchorTitle",
       "bodyKey": "content.clefsStart.anchorBody",
@@ -10124,7 +10124,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.card-middle",
       "titleKey": "content.clefsStart.middleTitle",
       "bodyKey": "content.clefsStart.middleBody",
@@ -10152,7 +10152,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.card-pair",
       "titleKey": "content.clefsStart.pairTitle",
       "bodyKey": "content.clefsStart.pairBody",
@@ -10171,7 +10171,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.card-shared",
       "titleKey": "content.clefsStart.sharedTitle",
       "bodyKey": "content.clefsStart.sharedBody",
@@ -10199,7 +10199,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.card-find",
       "titleKey": "content.clefsStart.findTitle",
       "bodyKey": "content.clefsStart.findBody",
@@ -10255,7 +10255,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.card-science",
       "titleKey": "content.clefsStart.scienceTitle",
       "bodyKey": "content.clefsStart.scienceBody",
@@ -10349,7 +10349,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.spelling.card-edges",
       "titleKey": "content.levelTwoSpelling.edgesTitle",
       "bodyKey": "content.levelTwoSpelling.edgesBody",
@@ -10419,7 +10419,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.dotted-tied.card-dot",
       "titleKey": "content.levelTwoDottedTied.dotTitle",
       "bodyKey": "content.levelTwoDottedTied.dotBody",
@@ -10433,7 +10433,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.dotted-tied.card-eighth",
       "titleKey": "content.levelTwoDottedTied.eighthTitle",
       "bodyKey": "content.levelTwoDottedTied.eighthBody",
@@ -10447,7 +10447,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.dotted-tied.card-fraction",
       "titleKey": "content.levelTwoDottedTied.fractionTitle",
       "bodyKey": "content.levelTwoDottedTied.fractionBody",
@@ -10489,7 +10489,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.dotted-tied.card-compare",
       "titleKey": "content.levelTwoDottedTied.compareTitle",
       "bodyKey": "content.levelTwoDottedTied.compareBody",
@@ -10503,7 +10503,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.dotted-tied.card-crossbar",
       "titleKey": "content.levelTwoDottedTied.crossbarTitle",
       "bodyKey": "content.levelTwoDottedTied.crossbarBody",
@@ -10517,7 +10517,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.dotted-tied.card-syncopation",
       "titleKey": "content.levelTwoDottedTied.syncopationTitle",
       "bodyKey": "content.levelTwoDottedTied.syncopationBody",
@@ -10545,7 +10545,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.subdivision.card-three",
       "titleKey": "content.levelTwoSubdivision.threeTitle",
       "bodyKey": "content.levelTwoSubdivision.threeBody",
@@ -10587,7 +10587,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.subdivision.card-simple",
       "titleKey": "content.levelTwoSubdivision.simpleTitle",
       "bodyKey": "content.levelTwoSubdivision.simpleBody",
@@ -10629,7 +10629,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.subdivision.card-group",
       "titleKey": "content.levelTwoSubdivision.groupTitle",
       "bodyKey": "content.levelTwoSubdivision.groupBody",
@@ -10657,7 +10657,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.subdivision.card-distinguish",
       "titleKey": "content.levelTwoSubdivision.distinguishTitle",
       "bodyKey": "content.levelTwoSubdivision.distinguishBody",
@@ -15682,7 +15682,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.article",
       "titleKey": "content.clefsStart.articleTitle",
       "skillIds": ["notation.bass-natural", "notation.grand-staff", "notation.octave-systems"],
@@ -15880,7 +15880,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.spelling.article",
       "titleKey": "content.levelTwoSpelling.articleTitle",
       "skillIds": [
@@ -15983,7 +15983,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.dotted-tied.article",
       "titleKey": "content.levelTwoDottedTied.articleTitle",
       "skillIds": [
@@ -16087,7 +16087,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.subdivision.article",
       "titleKey": "content.levelTwoSubdivision.articleTitle",
       "skillIds": ["rhythm.triplet", "rhythm.compound-meter", "rhythm.group-6-8"],
@@ -19601,7 +19601,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.bass",
       "titleKey": "content.clefsStart.bassLesson",
       "unitId": "notation.l2.clefs-registers",
@@ -19615,7 +19615,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.grand",
       "titleKey": "content.clefsStart.grandLesson",
       "unitId": "notation.l2.clefs-registers",
@@ -19629,7 +19629,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.names",
       "titleKey": "content.clefsStart.namesLesson",
       "unitId": "notation.l2.clefs-registers",
@@ -19657,7 +19657,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.spelling.practice",
       "titleKey": "content.levelTwoSpelling.lesson1",
       "unitId": "notation.l2.spelling",
@@ -19671,7 +19671,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "notation.l2.spelling.apply",
       "titleKey": "content.levelTwoSpelling.lesson2",
       "unitId": "notation.l2.spelling",
@@ -19685,7 +19685,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.dotted-tied.foundation",
       "titleKey": "content.levelTwoDottedTied.lesson0",
       "unitId": "rhythm.l2.dotted-tied",
@@ -19699,7 +19699,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.dotted-tied.practice",
       "titleKey": "content.levelTwoDottedTied.lesson1",
       "unitId": "rhythm.l2.dotted-tied",
@@ -19713,7 +19713,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.dotted-tied.apply",
       "titleKey": "content.levelTwoDottedTied.lesson2",
       "unitId": "rhythm.l2.dotted-tied",
@@ -19727,7 +19727,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.subdivision.foundation",
       "titleKey": "content.levelTwoSubdivision.lesson0",
       "unitId": "rhythm.l2.subdivision",
@@ -19741,7 +19741,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.subdivision.practice",
       "titleKey": "content.levelTwoSubdivision.lesson1",
       "unitId": "rhythm.l2.subdivision",
@@ -19755,7 +19755,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "rhythm.l2.subdivision.apply",
       "titleKey": "content.levelTwoSubdivision.lesson2",
       "unitId": "rhythm.l2.subdivision",
