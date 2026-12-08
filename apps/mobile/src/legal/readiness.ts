@@ -8,7 +8,7 @@ export interface LegalReadiness {
   documents: Record<string, { reviewed: boolean; reviewReference: string | null } | undefined>;
   approvals: Record<string, { approved: boolean; evidenceReference: string | null } | undefined>;
 }
-export function legalReleaseMissing(input: LegalReadiness) {
+export function legalReleaseMissing(input: LegalReadiness, { tutor = true } = {}) {
   const missing: string[] = [];
   for (const [key, value] of Object.entries(input.operator))
     if (!value?.trim()) missing.push('operator.' + key);
@@ -25,7 +25,7 @@ export function legalReleaseMissing(input: LegalReadiness) {
       missing.push('documents.' + key);
   for (const key of [
     'supabaseDpa',
-    'anthropicDpa',
+    ...(tutor ? ['anthropicDpa'] : []),
     'revenuecatDpa',
     'expoDpa',
     'transferReview',
