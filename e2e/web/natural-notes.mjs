@@ -8,9 +8,10 @@ export async function visibleStaffSignature(page) {
 }
 
 // Read the visible staff, like a learner. No seed/answer state or test hook in the app.
+// Answers both note-name questions and the line/space question (K3, counted from the bottom).
 export async function answerVisibleNaturalNote(page, locale) {
   await page.getByTestId('exercise-question').waitFor();
-  const name = await page.locator('svg:visible').evaluateAll((svgs) => {
+  const steps = await page.locator('svg:visible').evaluateAll((svgs) => {
     const svg = svgs.find((node) =>
       [...node.querySelectorAll('text')].some((text) =>
         ['\uE0A2', '\uE0A3', '\uE0A4'].includes(text.textContent),
@@ -34,9 +35,16 @@ export async function answerVisibleNaturalNote(page, locale) {
     if (ys.length !== 5) throw new Error('Expected five visible staff lines');
     const steps = Math.round((ys[4] - Number(head.getAttribute('y'))) / ((ys[1] - ys[0]) / 2));
     if (steps < 0 || steps > 8) throw new Error('Expected an in-staff treble note');
-    return ['E', 'F', 'G', 'A', 'B', 'C', 'D'][steps % 7];
+    return steps;
   });
-  await page.getByTestId('answer-' + name + ':0').click();
+  const position = steps % 2 === 0 ? 'line:' + (steps / 2 + 1) : 'space:' + (steps + 1) / 2;
+  const name = ['E', 'F', 'G', 'A', 'B', 'C', 'D'][steps % 7] + ':0';
+  const positionChoice = page.getByTestId('answer-' + position);
+  await (
+    (await page.locator('[data-testid^="answer-line:"], [data-testid^="answer-space:"]').count())
+      ? positionChoice
+      : page.getByTestId('answer-' + name)
+  ).click();
   await page.getByRole('button', { name: copy(locale).check, exact: true }).click();
   await page.getByTestId('exercise-next').click();
 }
