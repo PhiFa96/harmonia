@@ -807,19 +807,24 @@ test('Ohne EAS-Projekt sind keine OTA-Verbindungen aktiviert', () => {
     assert.equal(config.extra.eas, undefined);
   });
 });
-test('Ein explizites EAS-Projekt wird an Updates und eine App-Version gebunden', () => {
-  const id = '11111111-1111-4111-8111-111111111111';
-  withConfigEnv('preview', id, (make) => {
+test('Die native Laufzeit ist an den Fingerprint des Builds gebunden', () => {
+  withConfigEnv('preview', undefined, (make) => {
     const config = make();
-    assert.equal(config.updates.enabled, true);
-    assert.equal(config.updates.url, `https://u.expo.dev/${id}`);
-    assert.equal(config.extra.eas.projectId, id);
-    assert.deepEqual(config.runtimeVersion, { policy: 'appVersion' });
+    assert.deepEqual(config.runtimeVersion, { policy: 'fingerprint' });
+    assert.equal(config.updates.enabled, false);
     assert.equal(config.extra.variant, 'preview');
   });
 });
-test('Ungültige EAS-Projekt-ID wird nicht in eine Update-URL übernommen', () => {
-  withConfigEnv('production', 'invalid/project', (make) => assert.throws(make, /EAS_PROJECT_ID/));
+test('Store-Konfiguration verlangt eine hinterlegte öffentliche Projektbindung', () => {
+  const prior = process.env.EAS_BUILD_PROFILE;
+  try {
+    process.env.EAS_BUILD_PROFILE = 'production';
+    withConfigEnv('production', 'invalid/project', (make) => assert.throws(make, /EAS_PROJECT_ID/));
+    withConfigEnv('production', undefined, (make) => assert.throws(make, /Projektbindung/));
+  } finally {
+    if (prior === undefined) delete process.env.EAS_BUILD_PROFILE;
+    else process.env.EAS_BUILD_PROFILE = prior;
+  }
 });
 test('Unbekannte App-Variante wird zurückgewiesen', () => {
   withConfigEnv('unknown', undefined, (make) => assert.throws(make, /APP_VARIANT/));

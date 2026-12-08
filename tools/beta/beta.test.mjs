@@ -170,7 +170,7 @@ test('EAS beta uses production content and a draft internal Play submission; hoo
     process.env.APP_VARIANT = 'preview';
     assert.throws(() => appConfig({ config: {} }), /Produktionskatalog/);
     process.env.APP_VARIANT = 'production';
-    assert.equal(appConfig({ config: {} }).extra.variant, 'production');
+    assert.throws(() => appConfig({ config: {} }), /Projektbindung/);
   } finally {
     for (const [key, value] of [
       ['EAS_BUILD_PROFILE', original.profile],
