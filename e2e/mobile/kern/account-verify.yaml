@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+---
+- assertVisible:
+    id: email-code
+- tapOn:
+    id: email-code
+- inputText: ${TEST_OTP}
+- hideKeyboard
+- tapOn: Adresse bestätigen
+- extendedWaitUntil:
+    visible: Profil
+    timeout: 15000

@@ -1,0 +1,47 @@
+# Same disposable preview install. No purchase or external provider action.
+appId: ${APP_ID}
+---
+- runFlow: onboarding.yaml
+- tapOn: Lernen
+- scrollUntilVisible:
+    element:
+      text: 'Lektionen in .* anzeigen'
+    direction: DOWN
+- tapOn:
+    text: 'Lektionen in .* anzeigen'
+    index: 0
+- tapOn: Lektion ansehen
+- repeat:
+    times: 2
+    commands:
+      - tapOn: Nächste Einführungskarte
+- tapOn: 'Mit .* Aufgaben starten'
+- assertVisible:
+    id: exercise-question
+- tapOn:
+    id: ${WRONG_ANSWER_ID}
+- tapOn: Prüfen
+- assertVisible: Noch nicht ganz
+- tapOn:
+    id: exercise-next
+- assertVisible:
+    id: exercise-question
+- pressKey: Home
+- launchApp
+- assertVisible:
+    id: exercise-question
+- stopApp
+- launchApp
+- tapOn: Lernen
+- scrollUntilVisible:
+    element:
+      text: 'Lektionen in .* anzeigen'
+    direction: DOWN
+- tapOn:
+    text: 'Lektionen in .* anzeigen'
+    index: 0
+- tapOn: Lektion ansehen
+- assertVisible: Deine Lektion wartet
+- tapOn: Lektion fortsetzen
+- assertVisible:
+    id: exercise-question

@@ -25,7 +25,8 @@
       "channel": "beta",
       "distribution": "store",
       "env": {
-        "APP_VARIANT": "production"
+        "APP_VARIANT": "production",
+        "RELEASE_SCOPE": "kern-v1"
       }
     },
     "production": {

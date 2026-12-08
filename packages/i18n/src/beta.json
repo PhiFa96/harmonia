@@ -2,18 +2,18 @@
   "de-DE": {
     "title": "Dein Test hilft Harmonia wachsen.",
     "label": "Geschlossene Beta",
-    "intro": "Teste in deinem eigenen Tempo. Der freigegebene Lernumfang kann während der Beta wachsen. Manche Funktionen sind noch eingeschränkt; ein Beta-Zugang ist kein kostenpflichtiges Abo.",
+    "intro": "Teste in deinem eigenen Tempo. Der freigegebene Lernumfang kann während der Beta wachsen. Die Beta enthält die ersten zwei Stufen. Der Zugang beinhaltet kein kostenpflichtiges Abo.",
     "start": "App öffnen",
     "tasksTitle": "Das kannst du ausprobieren",
     "tasks": [
       "Starte als Gast oder mit deinem eigenen Testkonto. Prüfe Sprache, Instrument und Lernziel sowie den optionalen Einstufungstest.",
       "Öffne eine freigeschaltete Lektion. Probiere Noten, Klang und Hinweise aus. Für den nächsten Lernschritt zählen mindestens 80 % richtige Erstversuchsantworten; Hinweise 1–2 sind erlaubt.",
       "Unterbrich eine Lektion und kehre zurück. Probiere Wiederholung, Tagesziel und deine bevorzugten Bedienhilfen aus.",
-      "Prüfe mit deinem Testkonto Export und Löschung. Käufe nur im ausdrücklich eingerichteten Store-Testmodus testen. Tutor-Verfügbarkeit und Grenzen hängen von der Beta-Konfiguration ab."
+      "Prüfe mit deinem Testkonto Export und Löschung. Käufe nur im ausdrücklich eingerichteten Store-Testmodus testen."
     ],
     "feedbackTitle": "Sag uns, was passiert ist",
     "feedback": "Notiere die Schritte, deine Erwartung und das tatsächliche Ergebnis. Nenne Plattform, Betriebssystem, App-Version und Sprache. Entferne Namen, E-Mails, Zugangscodes, private Gespräche und Zahlungsdaten aus Texten und Bildern.",
-    "content": "Fehler in einer Aufgabe meldest du direkt über „Problem melden“. Gastmeldungen bleiben auf dem Gerät und werden erst nach Anmeldung gesendet. Tutor-Antworten haben einen eigenen Meldeweg.",
+    "content": "Fehler in einer Aufgabe meldest du direkt über „Problem melden“. Gastmeldungen bleiben auf dem Gerät und werden erst nach Anmeldung gesendet.",
     "contact": "Allgemeines Beta-Feedback per E-Mail",
     "pending": "Der Feedback-Kontakt wird vor dem Beta-Start eingerichtet.",
     "template": "Vorlage herunterladen",
@@ -24,18 +24,18 @@
   "en-US": {
     "title": "Help Harmonia grow through practice.",
     "label": "Closed beta",
-    "intro": "Explore at your own pace. The reviewed learning content may grow during the beta. Some features are still limited; beta access is not a paid subscription.",
+    "intro": "Explore at your own pace. The reviewed learning content may grow during the beta. The beta includes the first two levels. Access does not include a paid subscription.",
     "start": "Open the app",
     "tasksTitle": "Things to try",
     "tasks": [
       "Start as a guest or with your own test account. Check your language, instrument and learning goal, and try the optional placement test.",
       "Open an unlocked lesson. Try the notation, audio and hints. Moving forward requires at least 80% correct first attempts; hints 1–2 are allowed.",
       "Pause a lesson and return. Try review practice, your daily goal and your preferred accessibility tools.",
-      "Use your test account to check export and deletion. Only test purchases in an explicitly configured store sandbox. Tutor availability and limits depend on the beta configuration."
+      "Use your test account to check export and deletion. Only test purchases in an explicitly configured store sandbox."
     ],
     "feedbackTitle": "Tell us what happened",
     "feedback": "Describe the steps, what you expected and what actually happened. Include your platform, operating system, app version and language. Remove names, emails, access codes, private conversations and payment details from text and images.",
-    "content": "Report exercise errors directly with “Report a problem.” Guest reports stay on the device until sign-in. Tutor answers have their own reporting option.",
+    "content": "Report exercise errors directly with “Report a problem.” Guest reports stay on the device until sign-in.",
     "contact": "Email general beta feedback",
     "pending": "The feedback contact will be configured before the beta starts.",
     "template": "Download the template",
@@ -46,18 +46,18 @@
   "en-GB": {
     "title": "Help Harmonia grow through practice.",
     "label": "Closed beta",
-    "intro": "Explore at your own pace. The reviewed learning content may grow during the beta. Some features are still limited; beta access is not a paid subscription.",
+    "intro": "Explore at your own pace. The reviewed learning content may grow during the beta. The beta includes the first two levels. Access does not include a paid subscription.",
     "start": "Open the app",
     "tasksTitle": "Things to try",
     "tasks": [
       "Start as a guest or with your own test account. Check your language, instrument and learning goal, and try the optional placement test.",
       "Open an unlocked lesson. Try the notation, audio and hints. Moving forward requires at least 80% correct first attempts; hints 1–2 are allowed.",
       "Pause a lesson and return. Try revision practice, your daily goal and your preferred accessibility tools.",
-      "Use your test account to check export and deletion. Only test purchases in an explicitly configured store sandbox. Tutor availability and limits depend on the beta configuration."
+      "Use your test account to check export and deletion. Only test purchases in an explicitly configured store sandbox."
     ],
     "feedbackTitle": "Tell us what happened",
     "feedback": "Describe the steps, what you expected and what actually happened. Include your platform, operating system, app version and language. Remove names, emails, access codes, private conversations and payment details from text and images.",
-    "content": "Report exercise errors directly with “Report a problem”. Guest reports stay on the device until sign-in. Tutor answers have their own reporting option.",
+    "content": "Report exercise errors directly with “Report a problem”. Guest reports stay on the device until sign-in.",
     "contact": "Email general beta feedback",
     "pending": "The feedback contact will be configured before the beta starts.",
     "template": "Download the template",

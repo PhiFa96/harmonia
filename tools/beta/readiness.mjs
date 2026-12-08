@@ -1,4 +1,3 @@
-import { aiActReleaseProblems } from '../ai-act/model.mjs';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { legalReleaseMissing } from '../../apps/mobile/src/legal/readiness.ts';
@@ -8,13 +7,14 @@ import { missingDeviceEvidence } from '../qa/release.mjs';
 import { validateConfig as validateWebsite, publicOrigin } from '../storefront/model.mjs';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
+export const betaReleaseScope = 'kern-v1';
 export const readiness = read('./readiness.json');
 export const platforms = ['ios', 'android', 'web'];
 const approvals = [
   'participantNotice',
   'feedbackPrivacyAndRetention',
   'backendAuthAndSmtp',
-  'providerSandboxAndTutor',
+  'checkoutReadiness',
   'privacyOperations',
   'weeklyTriageAndSupport',
   'rollbackDrill',
@@ -93,9 +93,15 @@ export function betaStartProblems(config, platform, evidence = {}) {
     missing.push('content.publishedLessons');
   return missing;
 }
-export function runtimeProblems({ native = false, betaBuild = false, config = readiness } = {}) {
+export function runtimeProblems({
+  native = false,
+  betaBuild = false,
+  config = readiness,
+  releaseScope = process.env.RELEASE_SCOPE,
+} = {}) {
   const missing = [];
   if (process.env.APP_VARIANT !== 'production') missing.push('APP_VARIANT.production');
+  if (releaseScope !== betaReleaseScope) missing.push('RELEASE_SCOPE.kern-v1');
   const auth = configuredAuth();
   if (!auth || !auth.url.startsWith('https://')) missing.push('remoteAuth');
   if (auth && auth.url !== config.bindings.supabaseOrigin) missing.push('boundBetaSupabaseProject');
@@ -116,9 +122,14 @@ export function runtimeProblems({ native = false, betaBuild = false, config = re
 }
 export function actualBetaProblems(
   platform,
-  { native = platform !== 'web', betaBuild = false } = {},
+  { native = platform !== 'web', betaBuild = false, releaseScope } = {},
 ) {
   const website = read('../../website/readiness.json');
+  const published = read('../../packages/content/src/published.json');
+  const levels = new Set(published.levels.filter(({ number }) => number <= 2).map(({ id }) => id));
+  const units = new Set(
+    published.units.filter(({ levelId }) => levels.has(levelId)).map(({ id }) => id),
+  );
   validateWebsite(website);
   const websiteMissing = [];
   for (const key of ['publicOrigin', 'supportEmail'])
@@ -126,14 +137,11 @@ export function actualBetaProblems(
   for (const key of ['brand', 'domain', ...(native ? ['currentStoreRequirements'] : [])])
     if (!approved(website.approvals[key])) websiteMissing.push('approvals.' + key);
   return betaStartProblems(readiness, platform, {
-    legal: [
-      ...legalReleaseMissing(read('../../apps/mobile/legal-readiness.json')),
-      ...aiActReleaseProblems().map((p) => 'aiAct.' + p),
-    ],
+    legal: legalReleaseMissing(read('../../apps/mobile/legal-readiness.json'), betaReleaseScope),
     device: missingDeviceEvidence(read('../qa/device-readiness.json')),
     website: websiteMissing,
-    runtime: runtimeProblems({ native, betaBuild }),
-    publishedLessons: read('../../packages/content/src/published.json').lessons.length,
+    runtime: runtimeProblems({ native, betaBuild, releaseScope }),
+    publishedLessons: published.lessons.filter(({ unitId }) => units.has(unitId)).length,
   });
 }
 export function assertBetaReady(platform, options) {

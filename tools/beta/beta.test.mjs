@@ -382,6 +382,7 @@ test('candidate verification binds all assets to production content/commit and r
     version: 1,
     campaignId: readiness.campaignId,
     variant: 'production',
+    releaseScope: 'kern-v1',
     sourceDirty: false,
     sourceCommit: commit,
     contentSha256: sha256(new URL('../../packages/content/src/published.json', import.meta.url)),
@@ -393,6 +394,10 @@ test('candidate verification binds all assets to production content/commit and r
   try {
     assert.equal(verifyCandidate(root, commit).sourceCommit, commit);
     assert.throws(() => verifyCandidate(root, 'b'.repeat(40)), /stale/);
+    manifest.releaseScope = 'full-v1';
+    save();
+    assert.throws(() => verifyCandidate(root, commit), /Invalid/);
+    manifest.releaseScope = 'kern-v1';
     manifest.variant = 'preview';
     save();
     assert.throws(() => verifyCandidate(root, commit), /Invalid/);

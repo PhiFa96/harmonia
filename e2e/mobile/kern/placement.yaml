@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+---
+- runFlow: onboarding.yaml
+- tapOn: Lernen
+- scrollUntilVisible:
+    element: Einstufung ansehen
+    direction: DOWN
+- tapOn: Einstufung ansehen
+- tapOn: Test beginnen
+- assertVisible:
+    id: exercise-question
+- scrollUntilVisible:
+    element: Pausieren und zurück
+    direction: DOWN
+- tapOn: Pausieren und zurück
+- scrollUntilVisible:
+    element: Test fortsetzen
+    direction: DOWN
+- tapOn: Test fortsetzen
+- assertVisible:
+    id: exercise-question
