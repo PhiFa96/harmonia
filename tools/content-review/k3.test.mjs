@@ -237,15 +237,24 @@ test('K3 C1–C3: unabhängige Nachrechnung aus Notenbild und Tastatur', () => {
 });
 
 test('K3 A9: Glossarbegriffe am Anfang der Erklärung und von Hinweis 3', () => {
-  const spec = specFor('history.l1.overview.genre.exercises', (s) => s.type === 'KNOWLEDGE_MC');
-  for (const seed of SAMPLE_SEEDS)
-    for (const item of Object.values(seedItems(spec, seed)))
-      for (const locale of locales) {
-        const result = evaluateExercise(item, expectedAnswer(item));
-        const message = exerciseFeedback(item, result, locale).message;
-        assert.match(message, /^\p{Lu}/u);
-        assert.equal(hintText(item, exerciseHints(item, 3), locale), message);
-      }
+  for (const topic of [
+    'soundSources',
+    'sourceTypes',
+    'context',
+    'periods',
+    'genreContext',
+    'evidence',
+  ]) {
+    const spec = { type: 'KNOWLEDGE_MC', params: { topics: [topic] } };
+    for (const seed of SAMPLE_SEEDS)
+      for (const item of Object.values(seedItems(spec, seed)))
+        for (const locale of locales) {
+          const result = evaluateExercise(item, expectedAnswer(item));
+          const message = exerciseFeedback(item, result, locale).message;
+          assert.match(message, /^\p{Lu}/u);
+          assert.equal(hintText(item, exerciseHints(item, 3), locale), message);
+        }
+  }
 });
 
 test('K3 A8: Orts-, Zeit-, Anlass- und Urheberfragen bleiben eindeutig', () => {
@@ -286,6 +295,30 @@ test('K3 A8: Orts-, Zeit-, Anlass- und Urheberfragen bleiben eindeutig', () => {
           assert.match(prompt, expected[item.fact.kind]);
         }
       }
+});
+
+test('K3 A4, A9 und A10: Kernaussagen der jeweils übrigen Sprachfassungen', () => {
+  const resolved = reviewText(contentMessages);
+  const english = ['en-US', 'en-GB'];
+  const passages = [
+    [['de'], 'intervalSizeStart.wholeStepCaption', 'Tonschritt mit einem Ganzton Abstand'],
+    [['de'], 'historyOverviewStart.card1Body', 'keine historische Stilprobe'],
+    [['de'], 'pulseStart.strategyBody', 'ungewertet neu aufnehmen'],
+    [['de'], 'simpleMeterStart.completeTitle', 'kein Auftakt'],
+    [english, 'valuesStart.shortBody', 'one half and one quarter of that beat unit'],
+    [english, 'auralRhythmStart.card1Body', 'All beats between two beginnings belong to one group'],
+    [['en-US'], 'auralRhythmStart.card8Body', 'complete four-four measure'],
+    [['en-GB'], 'auralRhythmStart.card8Body', 'complete four-four bar'],
+    [english, 'auralPitchStart.card2Body', 'Do not equate a quieter sound with a lower pitch'],
+    [['de'], 'auralRhythmStart.card2Body', 'mehrere Einsätze innerhalb eines Pulsschlags'],
+  ];
+  for (const [languages, key, words] of passages)
+    for (const locale of languages) {
+      assert.ok(
+        resolved.trace(locale, 'content.' + key).resolved.includes(words),
+        locale + ' ' + key,
+      );
+    }
 });
 
 const wording = [
