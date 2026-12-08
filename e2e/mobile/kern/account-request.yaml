@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+---
+- launchApp
+- tapOn: Profil
+- scrollUntilVisible:
+    element: "Konto(?:, .*)?"
+    direction: DOWN
+- tapOn: "Konto(?:, .*)?"
+- tapOn:
+    id: email-address
+- inputText: ${TEST_EMAIL}
+- hideKeyboard
+- tapOn: Code senden
+- extendedWaitUntil:
+    visible:
+      id: email-code
+    timeout: 15000

@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+---
+# Nach lesson-resume die erste Runde bis zur Wiederholungsübersicht beantworten.
+- assertVisible: Übe deine Fehler noch einmal
+- tapOn: Wiederholung starten
+- assertVisible:
+    id: exercise-question

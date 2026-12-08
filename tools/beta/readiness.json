@@ -8,7 +8,7 @@
     "participantNotice": { "approved": false, "evidenceReference": null },
     "feedbackPrivacyAndRetention": { "approved": false, "evidenceReference": null },
     "backendAuthAndSmtp": { "approved": false, "evidenceReference": null },
-    "providerSandboxAndTutor": { "approved": false, "evidenceReference": null },
+    "checkoutReadiness": { "approved": false, "evidenceReference": null },
     "privacyOperations": { "approved": false, "evidenceReference": null },
     "weeklyTriageAndSupport": { "approved": false, "evidenceReference": null },
     "rollbackDrill": { "approved": false, "evidenceReference": null }

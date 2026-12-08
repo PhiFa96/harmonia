@@ -1,0 +1,5 @@
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+    visible: 'Die Datei wurde zum Speichern oder Teilen übergeben\.'
+    timeout: 15000
