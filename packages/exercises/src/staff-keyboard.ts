@@ -44,7 +44,10 @@ export function generateStaffNote(params: NoteNameParams, rng: Rng): NoteItem {
   const pitch = rng.pick(pitchPool(range, 0));
   const clef = 'treble';
   if (natural) {
-    const altered = { ...pitch, alter: rng.pick([-1, 1]) };
+    const alterations = [-1, 1].filter(
+      (change) => midi(pitch) + change >= range.minMidi && midi(pitch) + change <= range.maxMidi,
+    );
+    const altered = { ...pitch, alter: rng.pick(alterations) };
     const distractors = rng
       .shuffle(LETTERS.filter((letter) => letter !== pitch.letter))
       .slice(0, 2);

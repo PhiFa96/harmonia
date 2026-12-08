@@ -1098,8 +1098,11 @@ export const enUS = {
     keyStepHint2:
       'Count every key, including black keys. A $t(glossary:wholeTone_one) is two $t(glossary:semitone_other).',
     keyStepDescription: 'The starting key {{start}} is marked.',
+    staffOffset_one: 'The notehead lies {{count}} step above the bottom line.',
+    staffOffset_other: 'The notehead lies {{count}} steps above the bottom line.',
+    staffPositionDescription: '$t(glossary:trebleClef_one_cap). {{offset}}',
     naturalDescription:
-      'Treble clef. Both noteheads are {{steps}} steps above the bottom line. The first has {{sign}} and the second has a natural.',
+      '$t(glossary:trebleClef_one_cap). Both noteheads are at the same height. {{offset}} The first sign is a {{sign}} and the second is a $t(glossary:natural_one).',
     auralStrategy:
       'Sing the first note in your head, then the second. Compare the leap with the sound examples on this lesson’s cards.',
     chordListeningStrategy:

@@ -128,6 +128,7 @@ import {
 const translations = new Map<string, ReturnType<typeof createI18n>>();
 type TextKey =
   | `exercise.${keyof Messages['exercise']}`
+  | 'exercise.staffOffset'
   | 'exercise.noteSteps'
   | 'exercise.halfSteps'
   | 'exercise.diatonicCount'
@@ -466,7 +467,7 @@ export function exercisePrompt(item: ExerciseItem, locale: TextLocale): string {
     return translate(locale, `exercise.question_${item.type}`, { count: item.pitches.length });
   if (isVoiceItem(item))
     return translate(locale, `exercise.question_${item.type}`, {
-      interval: voiceIntervalName(item, engineLanguage(locale)),
+      interval: voiceIntervalName(item, engineLanguage(locale), true),
     });
   if (item.type === 'NOTE_NAME' && item.question === 'staff-position')
     return translate(locale, 'exercise.question_staffPosition');
@@ -884,6 +885,14 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
       return { level, key: 'exercise.auralStrategy', values: {} };
     if (item.type === 'INTERVAL_IDENTIFY_VISUAL' && item.question === 'quality')
       return { level, key: 'exercise.thirdStrategy', values: {} };
+    if (item.type === 'INTERVAL_IDENTIFY_VISUAL' && !item.question)
+      return { level, key: 'exercise.visualHint1', values: {} };
+    if (
+      item.type === 'METER_IDENTIFY' &&
+      item.presentation !== 'pickup' &&
+      hasRevealingMeterGrouping(item)
+    )
+      return { level, key: 'exercise.meterHint1', values: {} };
     if (item.type === 'KNOWLEDGE_MC' && item.fact.topic === 'barlines')
       return { level, key: 'exercise.barlineStrategy', values: {} };
   }
@@ -1238,14 +1247,21 @@ export function exerciseDescription(item: ExerciseItem, locale: TextLocale): str
     return translate(locale, 'exercise.keyStepDescription', {
       start: noteName(sourcePitch(item.score), locale),
     });
-  if (item.type === 'NOTE_NAME' && item.presentation === 'natural')
-    return translate(locale, 'exercise.naturalDescription', {
-      steps: diatonicIndex(sourcePitch(item.score)) - diatonicIndex(parsePitch('E4')),
-      sign: translate(
-        locale,
-        sourcePitch(item.score).alter === 1 ? 'glossary:sharp_one' : 'glossary:flat_one',
-      ),
+  if (
+    item.type === 'NOTE_NAME' &&
+    (item.question === 'staff-position' || item.presentation === 'natural')
+  ) {
+    const first = sourcePitch(item.score);
+    const offset = translate(locale, 'exercise.staffOffset', {
+      count: diatonicIndex(first) - diatonicIndex(parsePitch('E4')),
     });
+    if (item.question === 'staff-position')
+      return translate(locale, 'exercise.staffPositionDescription', { offset });
+    return translate(locale, 'exercise.naturalDescription', {
+      offset,
+      sign: translate(locale, first.alter === 1 ? 'glossary:sharp_one' : 'glossary:flat_one'),
+    });
+  }
   const grand =
     item.type === 'KEY_FIND' && item.presentation === 'grand-staff'
       ? grandStaffTarget(item.score)

@@ -1126,8 +1126,13 @@ export const de = {
     keyStepHint2:
       'Zähle jede Taste mit, auch die schwarzen. Ein Ganzton umfasst zwei Halbtonschritte.',
     keyStepDescription: 'Die Ausgangstaste {{start}} ist markiert.',
+    staffOffset_one:
+      'Der Abstand von der untersten Linie zur Mitte des Notenkopfs beträgt {{count}} Notenschritt.',
+    staffOffset_other:
+      'Der Abstand von der untersten Linie zur Mitte des Notenkopfs beträgt {{count}} Notenschritte.',
+    staffPositionDescription: '$t(glossary:trebleClef_one_cap). {{offset}}',
     naturalDescription:
-      'Violinschlüssel. Beide Notenköpfe stehen {{steps}} Notenschritte über der untersten Linie. Vor der ersten Note steht {{sign}}, vor der zweiten ein Auflösungszeichen.',
+      '$t(glossary:trebleClef_one_cap). Beide Notenköpfe stehen auf derselben Höhe. {{offset}} Die erste Note trägt das Vorzeichen „{{sign}}“, die zweite ein $t(glossary:natural_one).',
     auralStrategy:
       'Singe den ersten Ton innerlich nach und dann den zweiten. Vergleiche den Sprung mit den Klangbeispielen der Karten dieser Lektion.',
     chordListeningStrategy:
@@ -1135,7 +1140,7 @@ export const de = {
     perfectStrategy:
       'Bestimme zuerst die Intervallnummer. Zähle dann alle Tastenschritte und prüfe den Abstand anhand der Beispiele dieser Lektion.',
     thirdStrategy:
-      'Zähle die Tastenschritte vom unteren zum oberen Ton. Achte auf E–F und H–C. Dort liegen die weißen Tasten direkt nebeneinander.',
+      'Zähle die Tastenschritte vom unteren zum oberen Ton. Achte auf E–F und H–C. Der Abstand zwischen diesen weißen Tasten ist ein $t(glossary:semitone_one).',
     barlineStrategy: 'Vergleiche Anzahl und Dicke der Striche und achte auf Punkte.',
     question_SING_INTERVAL: 'Höre den Ausgangston und singe von dort eine {{interval}} aufwärts.',
     question_PLAY_BACK: 'Höre die kurze Melodie und singe ihre drei Töne nacheinander nach.',

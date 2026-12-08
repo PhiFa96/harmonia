@@ -9,6 +9,7 @@ it('liest die Lösung der Auflösungsfrage unabhängig als MIDI-Ton der zweiten 
     const event = item.score.staves[0]?.measures[0]?.voices[0]?.events[1];
     if (event?.kind !== 'note') throw new Error('Zweite Note fehlt');
     const [letter, alter] = expectedAnswer(item).split(':');
+    if (!letter) throw new Error('Stammton der Lösung fehlt');
     expect(alter).toBe('0');
     expect(Note.midi(formatPitch(event.pitch))).toBe(
       Note.midi(`${letter}${String(event.pitch.octave)}`),

@@ -137,8 +137,14 @@ export function intervalPhrase(interval: Interval, options: IntervalNameOptions)
   return `${interval.quality === 'A' ? 'an' : 'a'} ${name}`;
 }
 
-export function voiceIntervalName(item: VoiceItem, options: IntervalNameOptions = {}): string {
-  return item.type === 'SING_INTERVAL'
-    ? intervalPhrase(intervalBetween(pitchAt(item.pitches, 0), pitchAt(item.pitches, 1)), options)
-    : '';
+export function voiceIntervalName(
+  item: VoiceItem,
+  options: IntervalNameOptions = {},
+  withArticle = false,
+): string {
+  if (item.type !== 'SING_INTERVAL') return '';
+  const interval = intervalBetween(pitchAt(item.pitches, 0), pitchAt(item.pitches, 1));
+  return withArticle
+    ? intervalPhrase(interval, options)
+    : intervalName(interval, { ...options, showDirection: false });
 }

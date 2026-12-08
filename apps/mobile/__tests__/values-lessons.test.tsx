@@ -129,7 +129,7 @@ describe('Notenwerte und Pausen im Lektionsspieler', () => {
     const saved = required(mockSave.mock.calls[0]?.[0]);
     expect(saved.session.lesson).toMatchObject({
       id: `rhythm.l1.values.${name}`,
-      contentVersion: name === 'fill' ? 7 : 34,
+      contentVersion: name === 'rests' ? 34 : 36,
     });
     expect(saved.summary).toMatchObject({ correct: count, answered: count, skipped: 0 });
     expect(saved.session.initial.records.map((r) => r.result.answer)).toEqual(

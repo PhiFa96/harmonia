@@ -493,6 +493,7 @@ export const exerciseSpecSchema = z
         params: {
           ...base,
           ...(value.params.presentation ? { presentation: value.params.presentation } : {}),
+          ...(value.params.question ? { question: value.params.question } : {}),
           ...(value.params.sourceSystem ? { sourceSystem: value.params.sourceSystem } : {}),
           ...(value.params.feedbackClef ? { feedbackClef: value.params.feedbackClef } : {}),
           ...(value.params.includeOctave === undefined

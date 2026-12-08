@@ -8,23 +8,28 @@ import {
   midi,
   transposeBy,
 } from '../../packages/theory/src/index.ts';
-import { layoutScore } from '../../packages/notation/src/index.ts';
+import { glyphMetrics, layoutScore } from '../../packages/notation/src/index.ts';
 import {
   choiceLabel,
   createRng,
   evaluateExercise,
   exerciseHints,
+  exerciseFeedback,
+  exerciseDescription,
   exercisePrompt,
   expectedAnswer,
   generateExercise,
   hintText,
+  knowledgeDefinition,
+  knowledgeFactId,
+  matchAnswerId,
 } from '../../packages/exercises/src/index.ts';
 import { reviewText } from './fingerprint.ts';
-import { contentMessages, readJson, paths } from './repository.mjs';
+import { contentMessages, readJson, paths, validate } from './repository.mjs';
 import { SAMPLE_SEEDS, seedItems } from './exercise-specs.ts';
 
 const locales = ['de', 'en-US', 'en-GB'];
-const sets = readJson(paths.catalogue).exerciseSets;
+const sets = validate(readJson(paths.catalogue)).exerciseSets;
 const specFor = (id, match) =>
   sets
     .find((set) => set.id === id)
@@ -40,7 +45,7 @@ test('K3 A11: Artikel aller Intervallqualitäten und Namen bis zur Doppeloktave'
     for (const q of ['dd', 'd', 'm', 'M', 'P', 'A', 'AA']) {
       if (!isValidInterval(n, q)) continue;
       const source = interval(n, q);
-      // Fis als Ausgangston ermöglicht auch doppelt verminderte Intervalle mit regulären Zielnamen.
+      // Cis als Ausgangston ermöglicht auch doppelt verminderte Intervalle mit regulären Zielnamen.
       const from = parsePitch(q === 'dd' ? 'C#3' : 'C3');
       const item = { ...voice, pitches: [from, transposeBy(from, source)] };
       for (const locale of locales) {
@@ -110,6 +115,29 @@ test('K3 B: alle Katalogspezifikationen, 64 Seeds, Erstaufgabe und Wiederholung 
     }
 });
 
+test('K3 B: alle 1.152 früheren Zweiervorauswahlen der Stufe 1 erhalten Strategien', () => {
+  const counts = { 'exercise.auralStrategy': 0, 'exercise.thirdStrategy': 0 };
+  for (const id of [
+    'aural.l1.pitch-intervals.intervals.exercises',
+    'intervals.l1.first-qualities.thirds.exercises',
+  ]) {
+    for (const { spec } of sets.find((set) => set.id === id).exercises) {
+      for (const seed of SAMPLE_SEEDS)
+        for (const item of Object.values(seedItems(spec, seed))) {
+          if (
+            item.choices?.length !== 2 ||
+            !(item.type === 'INTERVAL_IDENTIFY_AURAL' || item.question === 'quality')
+          )
+            continue;
+          const key = exerciseHints(item, 2).key;
+          assert.ok(Object.hasOwn(counts, key));
+          counts[key] += locales.length;
+        }
+    }
+  }
+  assert.deepEqual(counts, { 'exercise.auralStrategy': 768, 'exercise.thirdStrategy': 384 });
+});
+
 test('K3 C1–C3: unabhängige Nachrechnung aus Notenbild und Tastatur', () => {
   const staff = specFor(
     'notation.l1.staff.positions.exercises',
@@ -152,6 +180,14 @@ test('K3 C1–C3: unabhängige Nachrechnung aus Notenbild und Tastatur', () => {
           keys.add(start + '-' + end);
           continue;
         }
+        for (const locale of locales) {
+          const description = exerciseDescription(item, locale);
+          const withIncorrectMetadata = { ...item, pitch: parsePitch('C2') };
+          assert.equal(exerciseDescription(withIncorrectMetadata, locale), description);
+          assert.doesNotMatch(description, /\$t\(|glossary:|positionBottom/);
+          if (spec === staff)
+            assert.ok(!description.includes(choiceLabel(item, answer, locale)), description);
+        }
         const { items } = layoutScore(item.score);
         assert.equal(new Set(item.choices).size, 4);
         if (spec === staff) {
@@ -164,13 +200,33 @@ test('K3 C1–C3: unabhängige Nachrechnung aus Notenbild und Tastatur', () => {
           const space = lines.findIndex((y, i) => i < 4 && head.y === (y + lines[i + 1]) / 2);
           assert.ok(line >= 0 || space >= 0);
           assert.equal(answer, line >= 0 ? 'line:' + (line + 1) : 'space:' + (space + 1));
+          const ordered = [
+            'line:1',
+            'space:1',
+            'line:2',
+            'space:2',
+            'line:3',
+            'space:3',
+            'line:4',
+            'space:4',
+            'line:5',
+          ];
+          const at = ordered.indexOf(answer);
+          for (const neighbor of [ordered[at - 1], ordered[at + 1]].filter(Boolean))
+            assert.ok(item.choices.includes(neighbor));
           positions.add(answer);
         } else {
           assert.ok(items.some((i) => i.glyph === 'accidentalNatural' && i.ref.event === 1));
+          assert.ok(notes.every((note) => midi(note.pitch) >= 64 && midi(note.pitch) <= 77));
           assert.equal(notes[1].pitch.alter, 0);
           assert.equal(notes[0].pitch.letter, notes[1].pitch.letter);
           assert.ok(item.choices.includes(notes[0].pitch.letter + ':' + notes[0].pitch.alter));
           assert.equal(answer, notes[1].pitch.letter + ':0');
+          assert.equal(
+            midi(parsePitch(answer.split(':')[0] + notes[1].pitch.octave)),
+            midi(notes[1].pitch),
+          );
+          assert.equal(glyphMetrics('accidentalNatural').codepoint, 0xe261);
           alterations.add(notes[0].pitch.alter);
         }
       }
@@ -180,12 +236,42 @@ test('K3 C1–C3: unabhängige Nachrechnung aus Notenbild und Tastatur', () => {
   assert.ok(keys.has('64-65') && keys.has('64-66'));
 });
 
+test('K3 A9: Glossarbegriffe am Anfang der Erklärung und von Hinweis 3', () => {
+  const spec = specFor('history.l1.overview.genre.exercises', (s) => s.type === 'KNOWLEDGE_MC');
+  for (const seed of SAMPLE_SEEDS)
+    for (const item of Object.values(seedItems(spec, seed)))
+      for (const locale of locales) {
+        const result = evaluateExercise(item, expectedAnswer(item));
+        const message = exerciseFeedback(item, result, locale).message;
+        assert.match(message, /^\p{Lu}/u);
+        assert.equal(hintText(item, exerciseHints(item, 3), locale), message);
+      }
+});
+
 test('K3 A8: Orts-, Zeit-, Anlass- und Urheberfragen bleiben eindeutig', () => {
   const set = sets.find((s) => s.id === 'history.l1.sources.context.exercises');
   for (const { spec } of set.exercises)
     for (const seed of SAMPLE_SEEDS)
       for (const item of Object.values(seedItems(spec, seed))) {
-        if (item.type !== 'KNOWLEDGE_MC') continue;
+        if (item.type === 'MATCH') {
+          const ids = item.facts.map(knowledgeFactId);
+          const solutions = ids.flatMap((a) =>
+            ids
+              .filter((b) => b !== a)
+              .map((b) => matchAnswerId([a, b, ids.find((c) => c !== a && c !== b)])),
+          );
+          assert.equal(
+            solutions.filter((answer) => evaluateExercise(item, answer).correct).length,
+            1,
+          );
+          for (const locale of locales)
+            assert.equal(
+              new Set(item.facts.map((fact) => knowledgeDefinition(fact, locale))).size,
+              ids.length,
+            );
+          continue;
+        }
+        assert.equal(item.type, 'KNOWLEDGE_MC');
         for (const locale of locales) {
           const labels = item.choices.map((id) => choiceLabel(item, id, locale));
           assert.equal(new Set(labels).size, labels.length);
