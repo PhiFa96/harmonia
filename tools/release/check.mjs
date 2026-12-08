@@ -39,6 +39,12 @@ export function validateReleaseConfig(input) {
     !/^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(input.productionEasProjectId)
   )
     throw Error('Production EAS project');
+  for (const id of Object.values(input.nativeApplicationIds ?? {}))
+    if (
+      id !== null &&
+      (typeof id !== 'string' || !/^[A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z][A-Za-z0-9]*){2,}$/u.test(id))
+    )
+      throw Error('Native application ID');
   if (
     input.dailyTutorBudgetNanoUsd !== null &&
     (typeof input.dailyTutorBudgetNanoUsd !== 'string' ||
@@ -73,6 +79,8 @@ export function releaseProblems(
     'owner',
   ])
     if (!input[key]) missing.push(key);
+  for (const platform of ['ios', 'android'])
+    if (!input.nativeApplicationIds?.[platform]) missing.push('nativeApplicationIds.' + platform);
   for (const key of approvalKeys)
     if (!input.approvals[key].approved || !input.approvals[key].evidenceReference?.trim())
       missing.push('approvals.' + key);

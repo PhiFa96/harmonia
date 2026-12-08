@@ -1,5 +1,5 @@
 // Expo-Konfiguration mit drei Umgebungen über APP_VARIANT: development (Standard), preview, production.
-// Die Bundle-IDs sind Platzhalter, bis Name und Domain feststehen (F16); vor dem ersten Store-Build festlegen.
+// Native App-IDs stammen aus der öffentlichen Betreiberbindung.
 
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 import { configuredAuth } from './src/auth/config.ts';
@@ -7,15 +7,17 @@ import { configuredInviteOrigin } from './src/social/invite-link.ts';
 import { billingConfig } from './src/billing/config.ts';
 
 import readiness from './legal-readiness.json' with { type: 'json' };
+import release from '../../tools/release/readiness.json' with { type: 'json' };
+import beta from '../../tools/beta/readiness.json' with { type: 'json' };
 import { legalReleaseMissing } from './src/legal/readiness.ts';
 import { legalConfig } from './src/legal/config.ts';
 
 type Variant = 'development' | 'preview' | 'production';
 
-const VARIANTS: Readonly<Record<Variant, { name: string; id: string }>> = {
-  development: { name: 'Harmonia (Dev)', id: 'app.harmonia.mobile.dev' },
-  preview: { name: 'Harmonia (Vorschau)', id: 'app.harmonia.mobile.preview' },
-  production: { name: 'Harmonia', id: 'app.harmonia.mobile' },
+const NAMES: Readonly<Record<Variant, string>> = {
+  development: 'Harmonia (Dev)',
+  preview: 'Harmonia (Vorschau)',
+  production: 'Harmonia',
 };
 
 function currentVariant(): Variant {
@@ -43,32 +45,43 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     throw new Error('Beta-Builds verwenden ausschließlich den freigegebenen Produktionskatalog.');
   const inviteOrigin = configuredInviteOrigin();
   const inviteHost = inviteOrigin ? new URL(inviteOrigin).hostname : undefined;
-  const { name, id } = VARIANTS[variant];
-  // Öffentliche Projekt-ID, keine Zugangsdaten. Ohne Bindung bleiben OTA-Updates deaktiviert.
-  const rawProjectId: unknown = process.env['EAS_PROJECT_ID'];
-  const projectId =
-    typeof rawProjectId === 'string' && rawProjectId !== '' ? rawProjectId : undefined;
-  if (
-    projectId &&
-    !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(projectId)
-  ) {
-    throw new Error('EAS_PROJECT_ID muss eine gültige UUID sein.');
-  }
+  const profile: unknown = process.env['EAS_BUILD_PROFILE'];
+  const storeBuild = profile === 'production' || profile === 'beta';
+  const projectId: string | null =
+    profile === 'production'
+      ? release.productionEasProjectId
+      : profile === 'beta'
+        ? beta.bindings.easProjectId
+        : variant === 'production'
+          ? release.productionEasProjectId
+          : null;
+  if (projectId && !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/iu.test(projectId))
+    throw new Error('Das öffentliche EAS-Projekt muss eine gültige UUID sein.');
+  const requested: unknown = process.env['EAS_PROJECT_ID'];
+  if (storeBuild && requested && requested !== projectId)
+    throw new Error('EAS_PROJECT_ID stimmt nicht mit der freigegebenen Projektbindung überein.');
+  const ids = release.nativeApplicationIds;
+  const validId = (id: string) => /^[A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z][A-Za-z0-9]*){2,}$/u.test(id);
+  for (const id of [ids.ios, ids.android])
+    if (id !== null && !validId(id)) throw new Error('Ungültige native App-ID in readiness.json');
+  if (storeBuild && (!projectId || !ids.ios || !ids.android))
+    throw new Error('Store-Build benötigt Projektbindung und native App-IDs.');
+  const suffix = variant === 'development' ? '.dev' : variant === 'preview' ? '.preview' : '';
   return {
     ...config,
-    name,
+    name: NAMES[variant],
     slug: 'harmonia',
     scheme: 'harmonia',
     version: '0.1.0',
-    runtimeVersion: { policy: 'appVersion' },
+    runtimeVersion: { policy: 'fingerprint' },
     updates: {
-      enabled: projectId !== undefined,
+      enabled: projectId !== null,
       ...(projectId ? { url: `https://u.expo.dev/${projectId}` } : {}),
     },
     orientation: 'default',
     userInterfaceStyle: 'automatic',
     ios: {
-      bundleIdentifier: id,
+      ...(ids.ios ? { bundleIdentifier: ids.ios + suffix } : {}),
       supportsTablet: true,
       infoPlist: { ...config.ios?.infoPlist, CFBundleAllowMixedLocalizations: true },
       ...(inviteHost
@@ -78,7 +91,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         : {}),
     },
     android: {
-      package: id,
+      ...(ids.android ? { package: ids.android + suffix } : {}),
       ...(inviteHost
         ? {
             intentFilters: [
