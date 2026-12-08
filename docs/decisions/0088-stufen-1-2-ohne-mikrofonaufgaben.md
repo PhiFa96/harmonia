@@ -29,7 +29,7 @@ Bestehensregel (80 % der Erstaufgaben, ADR 0011), Hinweise, Importe und alle üb
 ## Begründung
 
 - Alle drei Lektionen üben eine **Erkennungs**fähigkeit. Die Singaufgaben waren eine produktive Ergänzung, keine eigene Fähigkeit im Graphen. Weitere Erkennungsaufgaben derselben Spezifikation belegen genau die Fähigkeit, die die Lektion ausweist.
-- Nur vorhandene, bereits geprüfte Parameter: keine neue Aufgabenform, keine neue Engine-Logik.
+- Nur vorhandene, bereits geprüfte Parameter und keine neue Aufgabenform. Einzige neue Logik ist das unten beschriebene Neuziehen doppelter Aufgaben.
 - Ein gemeinsamer Katalog vermeidet zwei Fassungen derselben Lektion mit getrennten Prüfwerten, Planschlüsseln und Importregeln. Was geprüft wird, ist genau das, was ausgeliefert wird.
 - Die Längen 12/8/12 bleiben erhalten. Variante B hätte `aural.l2.melody.foundation` unter die Mindestlänge 8 gedrückt, Variante C hätte Fortschrittsanzeige und Nenner auseinanderlaufen lassen.
 - Die Lektionstexte und Einführungskarten nennen das Singen nicht; sie bleiben gültig.
@@ -37,6 +37,7 @@ Bestehensregel (80 % der Erstaufgaben, ADR 0011), Hinweise, Importe und alle üb
 ## Folgen
 
 - Katalog und Fähigkeitsplan 36 → 37; die drei Übungssätze und Lektionen sowie alle Lektionen, deren Mischplan daraus importiert, erhalten neue Versionen und Planschlüssel. Die geänderten Datensätze brauchen einen neuen Erstdurchgang.
+- Die drei Lektionen tragen `distinctTasks: true` (Umsetzung durch Codex, im Review angenommen): Der Lektionsspieler zieht eine Aufgabe neu, wenn ihre Variante im Durchgang schon vorkam, höchstens 256-mal. Mischpläne übernehmen das Feld, App und Server-Nachrechnung erzeugen deshalb dieselbe Folge. Über je 64 Seeds gibt es keine doppelte Aufgabe pro Durchgang.
 - Die Mikrofon-Aufgabentypen, ihre Engine und Oberfläche bleiben im Code. Stufen 3–4 behalten ihre Mikrofonaufgaben; sie gehören nicht zum Kern-Umfang.
 - Wenn das Mikrofon später aktiviert wird, kommen Sing- und Nachspielaufgaben als eigene Lektionen oder Übungssätze zurück, mit eigener Fachprüfung und echter Geräteabnahme (ADR 0037 gilt dann weiter).
 - Das Kern-Gate prüft, dass die veröffentlichte Hülle der Stufen 1–2 keinen Mikrofon-Aufgabentyp enthält.
