@@ -1,3 +1,4 @@
+import { releaseRoute } from '@/components/release-route';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
@@ -27,7 +28,7 @@ function timeLabel(ms: number): string {
   return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-export default function ExamScreen() {
+function ExamScreen() {
   const { t } = useTranslation();
   const locale = useLocale();
   const contentText = useContentText();
@@ -363,3 +364,5 @@ const styles = StyleSheet.create({
   content: { width: '100%', maxWidth: LAYOUT.maxContentWidth, alignSelf: 'center', gap: SPACE.m },
   card: { gap: SPACE.s },
 });
+
+export default releaseRoute('exam', ExamScreen);

@@ -26,7 +26,7 @@ function successorOf(available: readonly MidiDevice[]): MidiDevice | undefined {
   return available.length === 1 ? available[0] : undefined;
 }
 
-export function useMidiInput(onNote: (note: number) => void, enabled: boolean) {
+export function useMidiInput(onNote: (note: number) => void, enabled: boolean, available = true) {
   const [access, setAccess] = useState<MIDIAccess | null>(null);
   const [devices, setDevices] = useState<readonly MidiDevice[]>([]);
   const [selected, setSelected] = useState<string | null>(preferredInput);
@@ -53,15 +53,17 @@ export function useMidiInput(onNote: (note: number) => void, enabled: boolean) {
 
   useEffect(() => {
     mounted.current = true;
+    if (!available) return;
     void currentMidiAccess()?.then((value) => {
       if (mounted.current) attach(value);
     });
     return () => {
       mounted.current = false;
     };
-  }, [attach]);
+  }, [attach, available]);
 
   const connect = async () => {
+    if (!available) return;
     setStatus('connecting');
     try {
       const next = await requestMidiAccess();

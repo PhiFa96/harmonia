@@ -1,3 +1,4 @@
+import { releaseRoute } from '@/components/release-route';
 import { useRef } from 'react';
 import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { ScrollView, View } from 'react-native';
@@ -16,7 +17,7 @@ import { useAuthState } from '@/auth';
 import { useDeviceState } from '@/state/device';
 
 /** Owner changes unmount the old preview immediately; pending writes retain their old owner. */
-export default function LevelFiveScreen() {
+function LevelFiveScreen() {
   const owner = useAuthState((s) => s.session?.user.id ?? 'guest');
   const memory = useDeviceState((s) => s.storage === 'memory');
   return <LevelFivePreview key={`${owner}:${String(memory)}`} owner={owner} memory={memory} />;
@@ -219,3 +220,5 @@ function LevelFivePreview({ owner, memory }: { readonly owner: string; readonly 
     </ScrollView>
   );
 }
+
+export default releaseRoute('phaseFour', LevelFiveScreen);

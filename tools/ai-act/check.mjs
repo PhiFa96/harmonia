@@ -28,10 +28,13 @@ export function checkMain(args) {
       writePrivate('artifacts/ai-act', locale + '.html', reviewHtml(inventory, result, locale));
   }
   if (flags.has('--json')) console.log(JSON.stringify({ ...result, scope }, null, 2));
-  else
+  else {
+    for (const { requirement, reason } of result.notApplicable)
+      console.log(requirement + ' · ' + reason);
     console.log(
       `AI Act preparation: ${result.componentCount} features, ${Object.keys(result.fileDigests).length} bound files; ${scope}: ${missing.length} open evidence fields. No legal approval inferred.`,
     );
+  }
   if (flags.has('--release') && missing.length) {
     console.error('AI Act release blocked: ' + missing.join(', '));
     return 1;

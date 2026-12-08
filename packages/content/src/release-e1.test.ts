@@ -31,7 +31,7 @@ it.each(lessons)(
       expect(new Set(lesson.initial.items.map(itemVariantKey)).size).toBe(plan.exercises.length);
       for (const item of lesson.initial.items) {
         expect(isVoiceItem(item)).toBe(false);
-        const wrong = item.choices?.find((id) => id !== expectedAnswer(item));
+        const wrong = item.choices.find((id) => id !== expectedAnswer(item));
         if (!wrong) throw new Error('Auswahlaufgabe fehlt');
         lesson = nextLessonExercise(answerLesson(lesson, wrong));
       }

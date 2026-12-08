@@ -1,3 +1,10 @@
+import {
+  applicableProblems,
+  gateScope,
+  publishedScopeProblems,
+  scopeExclusions,
+} from '../release/scope.mjs';
+import { parseCatalogue } from '../../packages/content/src/catalogue.ts';
 import { aiActReleaseProblems } from '../ai-act/model.mjs';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -95,6 +102,7 @@ export function betaStartProblems(config, platform, evidence = {}) {
 }
 export function runtimeProblems({ native = false, betaBuild = false, config = readiness } = {}) {
   const missing = [];
+  if (!process.env.RELEASE_SCOPE) missing.push('configured release scope');
   if (process.env.APP_VARIANT !== 'production') missing.push('APP_VARIANT.production');
   const auth = configuredAuth();
   if (!auth || !auth.url.startsWith('https://')) missing.push('remoteAuth');
@@ -125,7 +133,9 @@ export function actualBetaProblems(
     if (!hasText(website[key])) websiteMissing.push(key);
   for (const key of ['brand', 'domain', ...(native ? ['currentStoreRequirements'] : [])])
     if (!approved(website.approvals[key])) websiteMissing.push('approvals.' + key);
-  return betaStartProblems(readiness, platform, {
+  const published = parseCatalogue(read('../../packages/content/src/published.json'));
+  const scope = gateScope();
+  const problems = betaStartProblems(readiness, platform, {
     legal: [
       ...legalReleaseMissing(read('../../apps/mobile/legal-readiness.json')),
       ...aiActReleaseProblems().map((p) => 'aiAct.' + p),
@@ -133,8 +143,12 @@ export function actualBetaProblems(
     device: missingDeviceEvidence(read('../qa/device-readiness.json')),
     website: websiteMissing,
     runtime: runtimeProblems({ native, betaBuild }),
-    publishedLessons: read('../../packages/content/src/published.json').lessons.length,
+    publishedLessons: published.lessons.length,
   });
+  return applicableProblems(
+    [...problems, ...(scope === 'kern-v1' ? publishedScopeProblems(scope, published) : [])],
+    scope,
+  );
 }
 export function assertBetaReady(platform, options) {
   const missing = actualBetaProblems(platform, options);
@@ -148,6 +162,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     else {
       for (const platform of platforms)
         console.log(`${platform}: ${actualBetaProblems(platform).length} open beta prerequisites.`);
+      for (const { requirement, reason } of scopeExclusions(gateScope()))
+        if (requirement.startsWith('legal.') || requirement.startsWith('aiAct.'))
+          console.log(requirement + ' · ' + reason);
       console.log('Preparation checked; no tester, approval or deployment inferred.');
     }
   } catch (error) {

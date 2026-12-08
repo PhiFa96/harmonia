@@ -1,3 +1,4 @@
+import { releaseRoute } from '@/components/release-route';
 import {
   createHistoryQuestion,
   createHistoryInterview,
@@ -32,7 +33,7 @@ import { useLocale } from '@/i18n';
 type Step = 'scene' | 'interview' | 'knowledge' | 'listening' | 'complete';
 const STEPS: readonly Step[] = ['scene', 'interview', 'knowledge', 'listening', 'complete'];
 
-export default function HistoryJourneyScreen() {
+function HistoryJourneyScreen() {
   const { t } = useTranslation();
   const locale = useLocale();
   const historyText = useMemo(
@@ -393,3 +394,5 @@ const styles = StyleSheet.create({
   content: { width: '100%', maxWidth: LAYOUT.maxContentWidth, alignSelf: 'center', gap: SPACE.m },
   actions: { flexDirection: 'row', gap: SPACE.m, flexWrap: 'wrap' },
 });
+
+export default releaseRoute('phaseFour', HistoryJourneyScreen);

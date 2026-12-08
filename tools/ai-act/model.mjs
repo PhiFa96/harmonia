@@ -1,3 +1,5 @@
+import { gateScope, scopeExclusions } from '../release/scope-policy.mjs';
+import { releaseManifest } from '../../packages/content/src/release-scope.ts';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -280,11 +282,26 @@ export function snapshotHash(input, digests = runtimeDigests(input)) {
   const bound = Object.fromEntries(
     Object.entries(validateInventory(input)).filter(([key]) => key !== 'reviews'),
   );
-  return sha(JSON.stringify(canonical({ inventory: bound, files: digests })));
+  const scope = gateScope();
+  return sha(
+    JSON.stringify(
+      canonical({
+        inventory: bound,
+        files: digests,
+        ...(scope === 'kern-v1' ? { releaseScope: scope, manifest: releaseManifest(scope) } : {}),
+      }),
+    ),
+  );
 }
 function activeComponents(data, scope) {
+  const excluded = new Set(
+    scopeExclusions(gateScope())
+      .filter(({ requirement }) => requirement.startsWith('aiAct.'))
+      .map(({ requirement }) => requirement.split('.')[1]),
+  );
   return data.components.filter(
     (c) =>
+      !excluded.has(c.id) &&
       c.scopes.includes(scope) &&
       (c.deployment !== 'planned' || (c.id === 'certificates' && scope === 'certificates')),
   );
@@ -359,6 +376,10 @@ export function inspectInventory(
     documents,
     sourceCount: data.sources.length,
     componentCount: data.components.length,
+    releaseScope: gateScope(),
+    notApplicable: scopeExclusions(gateScope()).filter(({ requirement }) =>
+      requirement.startsWith('aiAct.'),
+    ),
     scopes: Object.fromEntries(
       SCOPES.map((s) => {
         const missing = releaseProblems(data, s, hash, { now, documents });

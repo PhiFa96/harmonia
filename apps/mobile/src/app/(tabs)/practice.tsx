@@ -1,3 +1,4 @@
+import { enabledInRelease } from '@/content/release-scope';
 import { ChoirEntry } from '@/components/choir-entry';
 import { LevelFiveEntry } from '@/components/level-five-entry';
 import { PartWritingEntry } from '@/components/part-writing-entry';
@@ -130,17 +131,17 @@ export default function PracticeScreen() {
             <AppText variant="title1">{t('exercise.title')}</AppText>
             <AppText tone="muted">{t('exercise.intro')}</AppText>
             <EnergyCard />
-            <RushEntry />
-            <ExamEntry />
-            <DuelEntry />
-            <DailyPuzzleEntry />
-            <FriendsEntry />
-            <LevelFiveEntry />
-            <TunerEntry />
-            <PartWritingEntry />
-            <ChoirEntry />
+            {enabledInRelease('rush') ? <RushEntry /> : null}
+            {enabledInRelease('exam') ? <ExamEntry /> : null}
+            {enabledInRelease('duel') ? <DuelEntry /> : null}
+            {enabledInRelease('dailyPuzzle') ? <DailyPuzzleEntry /> : null}
+            {enabledInRelease('friends') ? <FriendsEntry /> : null}
+            {enabledInRelease('phaseFour') ? <LevelFiveEntry /> : null}
+            {enabledInRelease('microphone') ? <TunerEntry /> : null}
+            {enabledInRelease('phaseFour') ? <PartWritingEntry /> : null}
+            {enabledInRelease('phaseFour') ? <ChoirEntry /> : null}
             <ReviewEntry />
-            {historyStops.length ? (
+            {enabledInRelease('phaseFour') && historyStops.length ? (
               <Card>
                 <Button
                   variant="secondary"

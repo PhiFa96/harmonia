@@ -1,3 +1,4 @@
+import { enabledInRelease } from '@/content/release-scope';
 import type { KeyboardLabels, KeyboardRange, PianoKey, Pitch } from '@harmonia/notation';
 import {
   MIDDLE_PIANO_RANGE,
@@ -97,15 +98,20 @@ export function PianoKeyboard({
     ...(spellPitch ? { spellPitch } : {}),
   });
   const [midiOutOfRange, setMidiOutOfRange] = useState(false);
-  const midi = useMidiInput((number) => {
-    // Der feste Ausschnitt ist Teil des Aufgabenvertrags: MIDI darf ihn nicht umgehen.
-    if (fixedRange && (number < fixedRange.first || number > fixedRange.last)) {
-      setMidiOutOfRange(true);
-      return;
-    }
-    setMidiOutOfRange(false);
-    onPitch(keyboardPitch(number, spellPitch?.(number)));
-  }, enabled);
+  const midiEnabled = enabledInRelease('midi');
+  const midi = useMidiInput(
+    (number) => {
+      // Der feste Ausschnitt ist Teil des Aufgabenvertrags: MIDI darf ihn nicht umgehen.
+      if (fixedRange && (number < fixedRange.first || number > fixedRange.last)) {
+        setMidiOutOfRange(true);
+        return;
+      }
+      setMidiOutOfRange(false);
+      onPitch(keyboardPitch(number, spellPitch?.(number)));
+    },
+    enabled,
+    midiEnabled,
+  );
   useWebPianoInput(canvas, { changeSource, stop, enabled, scrollMode, layout });
   const selectedNote = useRef(selectedMidi);
   selectedNote.current = selectedMidi;
@@ -305,15 +311,17 @@ export function PianoKeyboard({
               : t(`piano.range_${rangeName}`)}
           </AppText>
           <View style={styles.controls}>
-            <Button
-              style={styles.compactButton}
-              size="medium"
-              variant="secondary"
-              label={t('piano.midiDevice')}
-              onPress={() => {
-                setSheet('midi');
-              }}
-            />
+            {midiEnabled ? (
+              <Button
+                style={styles.compactButton}
+                size="medium"
+                variant="secondary"
+                label={t('piano.midiDevice')}
+                onPress={() => {
+                  setSheet('midi');
+                }}
+              />
+            ) : null}
             <Button
               style={styles.compactButton}
               size="medium"

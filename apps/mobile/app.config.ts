@@ -1,12 +1,20 @@
 // Expo-Konfiguration mit drei Umgebungen über APP_VARIANT: development (Standard), preview, production.
 // Die Bundle-IDs sind Platzhalter, bis Name und Domain feststehen (F16); vor dem ersten Store-Build festlegen.
 
+import {
+  buildReleaseScope,
+  microphoneExercise,
+  releaseFeature,
+  releaseManifest,
+} from '../../packages/content/src/release-scope.ts';
 import type { ConfigContext, ExpoConfig } from 'expo/config';
+import type { ContentCatalogue } from '../../packages/content/src/catalogue-schema.ts';
 import { configuredAuth } from './src/auth/config.ts';
 import { configuredInviteOrigin } from './src/social/invite-link.ts';
 import { billingConfig } from './src/billing/config.ts';
 
 import readiness from './legal-readiness.json' with { type: 'json' };
+import published from '../../packages/content/src/published.json' with { type: 'json' };
 import { legalReleaseMissing } from './src/legal/readiness.ts';
 import { legalConfig } from './src/legal/config.ts';
 
@@ -41,7 +49,24 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   const variant = currentVariant();
   if (process.env['EAS_BUILD_PROFILE'] === 'beta' && variant !== 'production')
     throw new Error('Beta-Builds verwenden ausschließlich den freigegebenen Produktionskatalog.');
-  const inviteOrigin = configuredInviteOrigin();
+  const releaseScope = buildReleaseScope(process.env['RELEASE_SCOPE'], variant === 'production');
+  const microphone = releaseFeature(releaseScope, 'microphone');
+  if (releaseScope === 'kern-v1' && variant !== 'production')
+    throw new Error('kern-v1 verwendet den Produktionskatalog');
+  const content: Pick<ContentCatalogue, 'levels' | 'exerciseSets'> = published;
+  if (
+    variant === 'production' &&
+    (content.levels.some(({ number }) => number > releaseManifest(releaseScope).maximumLevel) ||
+      (!microphone &&
+        content.exerciseSets.some(({ exercises }) =>
+          exercises.some(({ spec }) => microphoneExercise(spec.type)),
+        )))
+  )
+    throw new Error('Öffentlicher Katalog überschreitet den Release-Umfang');
+  const remotePush = releaseFeature(releaseScope, 'remotePush');
+  const inviteOrigin = releaseFeature(releaseScope, 'friends')
+    ? configuredInviteOrigin()
+    : undefined;
   const inviteHost = inviteOrigin ? new URL(inviteOrigin).hostname : undefined;
   const { name, id } = VARIANTS[variant];
   // Öffentliche Projekt-ID, keine Zugangsdaten. Ohne Bindung bleiben OTA-Updates deaktiviert.
@@ -79,6 +104,11 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     },
     android: {
       package: id,
+      blockedPermissions: [
+        ...(config.android?.blockedPermissions ?? []),
+        ...(!microphone ? ['android.permission.RECORD_AUDIO'] : []),
+        ...(!remotePush ? ['com.google.android.c2dm.permission.RECEIVE'] : []),
+      ],
       ...(inviteHost
         ? {
             intentFilters: [
@@ -93,7 +123,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
           }
         : {}),
     },
-    locales: { de: './locales/de.json', en: './locales/en.json' },
+    ...(microphone ? { locales: { de: './locales/de.json', en: './locales/en.json' } } : {}),
     web: { output: 'single', bundler: 'metro' },
     plugins: [
       // Die automatische Routenübersicht /_sitemap gehört nicht in die ausgelieferte App.
@@ -103,7 +133,11 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       'expo-secure-store',
       [
         'expo-notifications',
-        { defaultChannel: 'learning', enableBackgroundRemoteNotifications: false },
+        {
+          defaultChannel: 'learning',
+          enableRemoteNotifications: remotePush,
+          enableBackgroundRemoteNotifications: false,
+        },
       ],
       [
         'react-native-audio-api',
@@ -112,12 +146,13 @@ export default ({ config }: ConfigContext): ExpoConfig => {
           // Beides bräuchte eine Begründung im App-Review und eine Benachrichtigung auf Android.
           iosBackgroundMode: false,
           androidForegroundService: false,
-          androidPermissions: ['android.permission.RECORD_AUDIO'],
-          iosMicrophonePermission:
-            'Harmonia uses the microphone only while you tune a note. Audio stays on this device and is not saved or uploaded.',
+          androidPermissions: microphone ? ['android.permission.RECORD_AUDIO'] : [],
+          iosMicrophonePermission: microphone
+            ? 'Harmonia uses the microphone only while you tune a note. Audio stays on this device and is not saved or uploaded.'
+            : false,
         },
       ],
     ],
-    extra: { variant, ...(projectId ? { eas: { projectId } } : {}) },
+    extra: { variant, releaseScope, ...(projectId ? { eas: { projectId } } : {}) },
   };
 };

@@ -783,6 +783,8 @@ const { default: appConfig } = await import('../apps/mobile/app.config.ts');
 function withConfigEnv(variant, projectId, check) {
   const savedVariant = process.env.APP_VARIANT;
   const savedProjectId = process.env.EAS_PROJECT_ID;
+  const savedScope = process.env.RELEASE_SCOPE;
+  process.env.RELEASE_SCOPE = 'full-v1';
   try {
     process.env.APP_VARIANT = variant;
     if (projectId === undefined) delete process.env.EAS_PROJECT_ID;
@@ -791,6 +793,8 @@ function withConfigEnv(variant, projectId, check) {
   } finally {
     if (savedVariant === undefined) delete process.env.APP_VARIANT;
     else process.env.APP_VARIANT = savedVariant;
+    if (savedScope === undefined) delete process.env.RELEASE_SCOPE;
+    else process.env.RELEASE_SCOPE = savedScope;
     if (savedProjectId === undefined) delete process.env.EAS_PROJECT_ID;
     else process.env.EAS_PROJECT_ID = savedProjectId;
   }

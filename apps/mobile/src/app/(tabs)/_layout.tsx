@@ -1,3 +1,4 @@
+import { enabledInRelease } from '@/content/release-scope';
 import { FONT_FAMILIES } from '@harmonia/ui';
 import type { IconName } from '@harmonia/ui/native';
 import { Icon, useUiTheme } from '@harmonia/ui/native';
@@ -29,14 +30,18 @@ export default function TabLayout() {
         name="practice"
         options={{ title: t('tabs.practice'), tabBarIcon: tabIcon('metronome') }}
       />
-      <Tabs.Screen
-        name="tutor"
-        options={{ title: t('tutor.title'), tabBarIcon: tabIcon('sparkle') }}
-      />
-      <Tabs.Screen
-        name="leagues"
-        options={{ title: t('leagues.title'), tabBarIcon: tabIcon('crown') }}
-      />
+      <Tabs.Protected guard={enabledInRelease('tutor')} redirectTo="/unavailable">
+        <Tabs.Screen
+          name="tutor"
+          options={{ title: t('tutor.title'), tabBarIcon: tabIcon('sparkle') }}
+        />
+      </Tabs.Protected>
+      <Tabs.Protected guard={enabledInRelease('leagues')} redirectTo="/unavailable">
+        <Tabs.Screen
+          name="leagues"
+          options={{ title: t('leagues.title'), tabBarIcon: tabIcon('crown') }}
+        />
+      </Tabs.Protected>
       <Tabs.Screen
         name="profile"
         options={{ title: t('tabs.profile'), tabBarIcon: tabIcon('person') }}
