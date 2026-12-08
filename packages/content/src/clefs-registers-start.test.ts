@@ -50,7 +50,7 @@ describe('Erste Stufe-2-Einheit', () => {
   ] as const)('%s: %i Fragen und neue Zielhöhe nach jedem Fehler in 100 Seeds', (name, count) => {
     const lesson = required(resolveLesson(catalogue, unit + '.' + name));
     expect(lesson).toMatchObject({
-      status: 'entwurf',
+      status: 'in_pruefung',
       contentVersion: 35,
     });
     expect(lesson.exercises).toHaveLength(count);
