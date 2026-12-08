@@ -7,7 +7,7 @@ Die Prüfmappen wurden mit dem E1-Stand (Katalog 37) neu erzeugt. Die erste Stuf
 | 1 | 13 | 37 | 624 | 259 |
 | 2 | 17 | 49 | 456 | 377 |
 
-Die Klangmappen werden mit `content:sound-pack --level 1` und `content:sound-pack --level 2` erzeugt. Tondateien, Analyse, Hörliste und HTML liegen unter `artifacts/quality/m5-pruefmappe/stufe-{1,2}/klang/`. Die K3-Liste mit 60 automatischen Fundstellen verweist auf den historischen Lauf. Klangbefunde gehen zur Hörprüfung. [K3-Klangbefunde](../quality/m5/k3-klangbefunde-release-a.md)
+Die lokalen Läufe von `content:sound-pack` erzeugten 1.421 Einträge für Stufe 1 und 1.206 für Stufe 2. Die automatischen Analysen markierten 138 bzw. 105 Einträge als Befund und 2 bzw. 140 als nicht prüfbar. Tondateien, Analyse, Hörliste und HTML liegen unter `artifacts/quality/m5-pruefmappe/stufe-{1,2}/klang/`. Die K3-Liste mit 60 automatischen Fundstellen verweist auf den historischen Lauf. Klangbefunde gehen zur Hörprüfung. [K3-Klangbefunde](../quality/m5/k3-klangbefunde-release-a.md)
 
 ## Trockenlauf und Zweitbogen
 
@@ -34,3 +34,10 @@ RELEASE_SCOPE=kern-v1 pnpm p2:status
 ```
 
 Der bestehende Freigabebefehl prüft die Nachweise erneut und übernimmt Status sowie öffentliche Artefakte in einer Transaktion. Danach den öffentlichen Diff mit der Kern-Hülle abgleichen und den geprüften Commit referenzieren. Für den geprüften Ausgangsstand bleiben Freigabelog, Autorenstatus und öffentliche Artefakte unverändert.
+
+## Integration der vorbereiteten Paketbranches
+
+R1–R7 liegen jeweils auf `main@984c426`. Eine lokale Kombination wurde in der vorgesehenen Reihenfolge geprüft. Beim Übernehmen der Paketbranches sind zwei überlappende Änderungen zusammenzuführen.
+
+- R3, `apps/mobile/app.config.ts`: Katalogimport von R1 neben EAS- und Betreiberbindung aus R3 behalten. Android übernimmt die öffentliche Paket-ID und zugleich die von R1 gesetzten Sperren für Mikrofon und Remote-Push. R5 verwendet den Release-Umfang bei der Rechtsprüfung.
+- R6, `tools/beta/readiness.mjs`: R6 bindet diese Beta an `kern-v1` und benennt die Checkout-Freigabe. Für die Inhaltsprüfung die von R1 bereitgestellten Funktionen `parseCatalogue` und `publishedScopeProblems` behalten. Rechts- und KI-Prüfpunkte nach Kern-Umfang filtern und die konkrete Build-Bindung an `runtimeProblems` weiterreichen.
