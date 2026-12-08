@@ -24,10 +24,10 @@ describe('Notenwerte, Pausen und Taktfüllung', () => {
   ] as const)('%s: %s Aufgaben und neue Fehlerwiederholungen in 150 Seeds', (name, count) => {
     const lesson = required(resolveLesson(catalogue, `rhythm.l1.values.${name}`));
     expect(lesson).toMatchObject({
-      contentVersion: name === 'fill' ? 7 : 34,
-      status: 'in_pruefung',
+      contentVersion: name === 'rests' ? 34 : 36,
+      status: name === 'rests' ? 'in_pruefung' : 'entwurf',
     });
-    expect(lesson.introduction).toHaveLength(3);
+    expect(lesson.introduction).toHaveLength(name === 'fill' ? 4 : 3);
     expect(lesson.exercises).toHaveLength(count);
     for (let seed = 0; seed < 150; seed++) {
       let session = createLessonSession(lesson, seed);
@@ -65,15 +65,15 @@ describe('Notenwerte, Pausen und Taktfüllung', () => {
       expect(JSON.parse(JSON.stringify(session))).toEqual(session);
     }
   });
-  it('neun Karten, 15 vollständige Hörbeispiele und ein Artikel bleiben Entwurf', () => {
+  it('zehn Karten, 16 vollständige Hörbeispiele und ein Artikel bleiben Entwurf', () => {
     expect(curriculumPlan.contentVersion).toBe(catalogue.contentVersion);
     expect(catalogue.lessons).toHaveLength(195);
     const cards = catalogue.knowledgeCards.filter((c) => c.id.startsWith('rhythm.l1.values.'));
-    expect(cards).toHaveLength(9);
-    expect(cards.flatMap((c) => c.examples)).toHaveLength(15);
+    expect(cards).toHaveLength(10);
+    expect(cards.flatMap((c) => c.examples)).toHaveLength(16);
     expect(
       catalogue.knowledgeArticles.find((a) => a.id === 'rhythm.l1.values.article')?.sections,
-    ).toHaveLength(9);
+    ).toHaveLength(10);
     expect(publicCatalogue(catalogue)).toMatchObject({
       lessons: [],
       knowledgeCards: [],

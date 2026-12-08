@@ -33,6 +33,11 @@ function verifyNarrowing(item: ExerciseItem, distinguishingQuantity: RegExp) {
     const candidates = item.choices
       .map((choice) => choiceLabel(item, choice, locale))
       .filter((label) => hint2.includes(label));
+    if (item.choices.length === 2) {
+      expect(candidates).toHaveLength(0);
+      expect(hint2).not.toMatch(distinguishingQuantity);
+      continue;
+    }
     expect(candidates).toHaveLength(2);
     expect(candidates).toContain(answerLabel);
     const prose = candidates.reduce((text, label) => text.replace(label, ''), hint2);

@@ -1109,8 +1109,40 @@ export const de = {
     type_SING_INTERVAL: 'Intervall singen',
     type_PLAY_BACK: 'Melodie nachsingen',
     question_SIGHT_SING: 'Singe die notierte Tonhöhe.',
-    question_SING_INTERVAL:
-      'Höre den Ausgangston und singe von dort das Intervall {{interval}} aufwärts.',
+    staffLine: '{{ordinal}} $t(glossary:staffLine_one)',
+    staffSpace: '{{ordinal}} $t(glossary:staffSpace_one)',
+    question_staffPosition: 'Wo steht die Note?',
+    question_natural: 'Wie heißt die zweite Note?',
+    keyStepUp: 'Finde die Taste einen {{distance}} über der markierten Taste.',
+    keyStepDown: 'Finde die Taste einen {{distance}} unter der markierten Taste.',
+    staffPositionExplanation: 'Von unten gezählt steht die Note hier auf Position „{{answer}}“.',
+    naturalExplanation:
+      'Das Auflösungszeichen hebt das vorherige Versetzungszeichen auf. Die zweite Note heißt {{answer}}.',
+    keyStepExplanation:
+      'Die markierte Taste ist {{start}}. Der gefragte Schritt führt zu {{answer}}.',
+    staffPositionHint: 'Zähle von unten. Achte darauf, ob eine Linie durch den Notenkopf geht.',
+    naturalHint: 'Lies die Zeichen vor beiden Notenköpfen in ihrer Reihenfolge.',
+    keyStepHint1: 'Beginne bei der markierten Taste und prüfe die gefragte Richtung.',
+    keyStepHint2:
+      'Zähle jede Taste mit, auch die schwarzen. Ein Ganzton umfasst zwei Halbtonschritte.',
+    keyStepDescription: 'Die Ausgangstaste {{start}} ist markiert.',
+    staffOffset_one:
+      'Der Abstand von der untersten Linie zur Mitte des Notenkopfs beträgt {{count}} Notenschritt.',
+    staffOffset_other:
+      'Der Abstand von der untersten Linie zur Mitte des Notenkopfs beträgt {{count}} Notenschritte.',
+    staffPositionDescription: '$t(glossary:trebleClef_one_cap). {{offset}}',
+    naturalDescription:
+      '$t(glossary:trebleClef_one_cap). Beide Notenköpfe stehen auf derselben Höhe. {{offset}} Die erste Note trägt das Vorzeichen „{{sign}}“, die zweite ein $t(glossary:natural_one).',
+    auralStrategy:
+      'Singe den ersten Ton innerlich nach und dann den zweiten. Vergleiche den Sprung mit den Klangbeispielen der Karten dieser Lektion.',
+    chordListeningStrategy:
+      'Höre die Töne einzeln nach. Vergleiche den Abstand vom Grundton zur Terz mit den Beispielen dieser Lektion.',
+    perfectStrategy:
+      'Bestimme zuerst die Intervallnummer. Zähle dann alle Tastenschritte und prüfe den Abstand anhand der Beispiele dieser Lektion.',
+    thirdStrategy:
+      'Zähle die Tastenschritte vom unteren zum oberen Ton. Achte auf E–F und H–C. Der Abstand zwischen diesen weißen Tasten ist ein $t(glossary:semitone_one).',
+    barlineStrategy: 'Vergleiche Anzahl und Dicke der Striche und achte auf Punkte.',
+    question_SING_INTERVAL: 'Höre den Ausgangston und singe von dort eine {{interval}} aufwärts.',
     question_PLAY_BACK: 'Höre die kurze Melodie und singe ihre drei Töne nacheinander nach.',
     voiceExplanation:
       'Zieltöne: {{notes}}. Zulässige Abweichung je Ton: ±{{tolerance}} Cent; die Oktavlage ist frei wählbar, wenn alle Töne gleich verschoben sind.',
@@ -1556,6 +1588,18 @@ export const de = {
     measureGapHint2:
       'Eine Halbe zählt zwei Viertel, zwei Achtel zählen ein Viertel, vier Sechzehntel zählen ein Viertel. Der fehlende Wert muss genau passen.',
     knowledgeRestDuration: 'Stille für {{value}} × die Dauer einer ganzen Note.',
+    question_barlineSymbol: 'Welches Zeichen siehst du?',
+    knowledge_barlines_repeatStart: '$t(glossary:repeatSign_one) (Anfang)',
+    knowledge_barlines_repeatEnd: '$t(glossary:repeatSign_one) (Ende)',
+    knowledgeDefinition_barlines_repeatStart:
+      'Hier beginnt der Abschnitt, der noch einmal gespielt wird.',
+    knowledgeDefinition_barlines_repeatEnd:
+      'Spiele den Abschnitt noch einmal. Fehlt das Anfangszeichen, beginne am Stückanfang.',
+    barlineShape_repeatLeft:
+      'Zwei senkrechte Striche, links dick und rechts dünn. Rechts stehen zwei Punkte.',
+    barlineShape_repeatRight: 'Zwei Punkte, danach ein dünner und ein dicker senkrechter Strich.',
+    barlineShape_barlineFinal: 'Ein dünner und ein dicker senkrechter Strich.',
+    barlineShape_barlineSingle: 'Ein einzelner dünner senkrechter Strich.',
     knowledge_barlines_single: '$t(glossary:barline_one)',
     knowledge_barlines_final: '$t(glossary:finalBarline_one)',
     knowledgeDefinition_barlines_single:

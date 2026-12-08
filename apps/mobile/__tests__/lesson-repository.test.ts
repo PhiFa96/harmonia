@@ -188,7 +188,7 @@ describe('Lokale Ergebnisse mit echter SQLite', () => {
       ).toEqual(attempt);
       expect(await repository.latest(id)).toMatchObject({
         lesson_id: id,
-        content_version: id.includes('.keyboard.') ? 4 : 3,
+        content_version: content.contentVersion,
         correct: content.exercises.length,
         answered: content.exercises.length,
       });
@@ -196,7 +196,7 @@ describe('Lokale Ergebnisse mit echter SQLite', () => {
     expect(db.prepare('SELECT COUNT(*) AS n FROM lesson_attempts').get()?.['n']).toBe(4);
     expect(db.prepare('PRAGMA user_version').get()?.['user_version']).toBe(1);
   });
-  it('trennt drei neue Lektionen mit Version 3 von der bisherigen Lektion und ihren neuesten Ergebnissen', async () => {
+  it('trennt die drei Notationslektionen mit ihrer jeweiligen Version von der bisherigen Lektion und ihren neuesten Ergebnissen', async () => {
     await initializeLessonDatabase(adapter(db));
     const repository = createLessonRepository(adapter(db));
     await repository.save(createLessonAttempt('previous-lesson', completed(), START, END));
@@ -221,7 +221,7 @@ describe('Lokale Ergebnisse mit echter SQLite', () => {
       expect(await repository.latest(content.id)).toMatchObject({
         id: `notation-${name}`,
         lesson_id: content.id,
-        content_version: 3,
+        content_version: content.contentVersion,
         answered: count,
         correct: count,
       });

@@ -1082,7 +1082,37 @@ export const enUS = {
     type_SING_INTERVAL: 'Sing an interval',
     type_PLAY_BACK: 'Sing back a melody',
     question_SIGHT_SING: 'Sing the written pitch.',
-    question_SING_INTERVAL: 'Listen to the starting pitch, then sing the ascending {{interval}}.',
+    staffLine: '{{ordinal}} $t(glossary:staffLine_one)',
+    staffSpace: '{{ordinal}} $t(glossary:staffSpace_one)',
+    question_staffPosition: 'Where is the note on the $t(glossary:staff_one)?',
+    question_natural: 'What is the name of the second note?',
+    keyStepUp: 'Find the key a {{distance}} above the marked key.',
+    keyStepDown: 'Find the key a {{distance}} below the marked key.',
+    staffPositionExplanation: 'Counting from the bottom gives this position: {{answer}}.',
+    naturalExplanation:
+      'The natural cancels the previous accidental. The second note is {{answer}}.',
+    keyStepExplanation: 'The marked key is {{start}}. The requested step leads to {{answer}}.',
+    staffPositionHint: 'Count from the bottom. Look for a line passing through the notehead.',
+    naturalHint: 'Read the signs before the two noteheads from left to right.',
+    keyStepHint1: 'Start at the marked key and check which direction to move.',
+    keyStepHint2:
+      'Count every key, including black keys. A $t(glossary:wholeTone_one) is two $t(glossary:semitone_other).',
+    keyStepDescription: 'The starting key {{start}} is marked.',
+    staffOffset_one: 'The notehead lies {{count}} step above the bottom line.',
+    staffOffset_other: 'The notehead lies {{count}} steps above the bottom line.',
+    staffPositionDescription: '$t(glossary:trebleClef_one_cap). {{offset}}',
+    naturalDescription:
+      '$t(glossary:trebleClef_one_cap). Both noteheads are at the same height. {{offset}} The first sign is a {{sign}} and the second is a $t(glossary:natural_one).',
+    auralStrategy:
+      'Sing the first note in your head, then the second. Compare the leap with the sound examples on this lesson’s cards.',
+    chordListeningStrategy:
+      'Listen for each note in turn. Compare the distance from the root to the third with the examples in this lesson.',
+    perfectStrategy:
+      'Find the interval number first. Then count every key move and check the distance against the examples in this lesson.',
+    thirdStrategy:
+      'Count the key moves from the lower note to the upper note. Look for E–F or B–C, where adjacent white keys are a $t(glossary:semitone_one) apart.',
+    barlineStrategy: 'Compare the number and thickness of the lines and look for dots.',
+    question_SING_INTERVAL: 'Listen to the starting pitch, then sing {{interval}} upwards.',
     question_PLAY_BACK: 'Listen to the short melody, then sing its three notes in order.',
     voiceExplanation:
       'Target notes: {{notes}}. Allowed difference per note: ±{{tolerance}} cents; any octave is fine if all notes are shifted equally.',
@@ -1418,92 +1448,92 @@ export const enUS = {
     order_periods_descending: 'from later to earlier',
     knowledgeHint_soundSources:
       'Read the described property carefully. Distinguish the term from related categories and consider the limits of the source.',
-    knowledgeHistory_soundSources_voice: '$t(glossary:voice_one)',
+    knowledgeHistory_soundSources_voice: '$t(glossary:voice_one_cap)',
     knowledgeHistoryDefinition_soundSources_voice:
       'Sound is produced by the vibrating vocal folds of a singing person.',
-    knowledgeHistory_soundSources_instrument: '$t(glossary:instrument_one)',
+    knowledgeHistory_soundSources_instrument: '$t(glossary:instrument_one_cap)',
     knowledgeHistoryDefinition_soundSources_instrument:
       'A performer sets a string or a column of air, for example, into vibration.',
-    knowledgeHistory_soundSources_recording: '$t(glossary:recording_one)',
+    knowledgeHistory_soundSources_recording: '$t(glossary:recording_one_cap)',
     knowledgeHistoryDefinition_soundSources_recording:
       'Stored sound is played back; it can contain voices, instruments or electronic sounds.',
-    knowledgeHistory_soundSources_electronic: '$t(glossary:electronicSound)',
+    knowledgeHistory_soundSources_electronic: '$t(glossary:electronicSound_cap)',
     knowledgeHistoryDefinition_soundSources_electronic:
       'An electronic device or program generates the audio signal.',
     knowledgeHint_sourceTypes:
       'Read the described property carefully. Distinguish the term from related categories and consider the limits of the source.',
-    knowledgeHistory_sourceTypes_score: '$t(glossary:scoreSource_one)',
+    knowledgeHistory_sourceTypes_score: '$t(glossary:scoreSource_one_cap)',
     knowledgeHistoryDefinition_sourceTypes_score:
       'A written source specifies pitches, durations and other performance instructions; it is not itself a sounding performance.',
-    knowledgeHistory_sourceTypes_recording: '$t(glossary:recording_one)',
+    knowledgeHistory_sourceTypes_recording: '$t(glossary:recording_one_cap)',
     knowledgeHistoryDefinition_sourceTypes_recording:
       'This source documents a particular sounding performance, including its interpretation.',
-    knowledgeHistory_sourceTypes_report: '$t(glossary:report_one)',
+    knowledgeHistory_sourceTypes_report: '$t(glossary:report_one_cap)',
     knowledgeHistoryDefinition_sourceTypes_report:
       'A person describes a musical event in words; their perspective and memory need to be examined.',
-    knowledgeHistory_sourceTypes_programme: '$t(glossary:programmeSource_one)',
+    knowledgeHistory_sourceTypes_programme: '$t(glossary:programmeSource_one_cap)',
     knowledgeHistoryDefinition_sourceTypes_programme:
       'An announcement lists works, performers, venue and date, for example; it alone does not prove that everything happened as announced.',
     knowledgeHint_context:
       'Read the described property carefully. Distinguish the term from related categories and consider the limits of the source.',
-    knowledgeHistory_context_place: '$t(glossary:place_one)',
+    knowledgeHistory_context_place: '$t(glossary:place_one_cap)',
     knowledgeHistoryDefinition_context_place:
       'The question is: where did the performance take place, for example in a concert hall?',
-    knowledgeHistory_context_time: '$t(glossary:time_one)',
+    knowledgeHistory_context_time: '$t(glossary:time_one_cap)',
     knowledgeHistoryDefinition_context_time:
       'The question is: when did the event take place? Composition and recording dates can differ.',
-    knowledgeHistory_context_occasion: '$t(glossary:occasion_one)',
+    knowledgeHistory_context_occasion: '$t(glossary:occasion_one_cap)',
     knowledgeHistoryDefinition_context_occasion:
       'The question is: what event was the music part of, for example a wedding?',
-    knowledgeHistory_context_author: '$t(glossary:author)',
+    knowledgeHistory_context_author: '$t(glossary:author_cap)',
     knowledgeHistoryDefinition_context_author:
       'The question is: who wrote the music or the report? This is not automatically the same person as the performer.',
     knowledgeHint_periods:
       'Read the described property carefully. Distinguish the term from related categories and consider the limits of the source.',
-    knowledgeHistory_periods_medieval: '$t(glossary:medieval)',
+    knowledgeHistory_periods_medieval: '$t(glossary:medieval_cap)',
     knowledgeHistoryDefinition_periods_medieval:
       'In this broad overview of European art music, roughly 500–1400; boundaries vary by region and topic.',
-    knowledgeHistory_periods_renaissance: '$t(glossary:renaissance)',
+    knowledgeHistory_periods_renaissance: '$t(glossary:renaissance_cap)',
     knowledgeHistoryDefinition_periods_renaissance:
       'In this broad overview of European art music, roughly 1400–1600, after the Middle Ages and before the Baroque.',
-    knowledgeHistory_periods_baroque: '$t(glossary:baroque)',
+    knowledgeHistory_periods_baroque: '$t(glossary:baroque_cap)',
     knowledgeHistoryDefinition_periods_baroque:
       'In this broad overview of European art music, roughly 1600–1750, after the Renaissance and before the Classical period.',
-    knowledgeHistory_periods_classical: '$t(glossary:classicalPeriod)',
+    knowledgeHistory_periods_classical: '$t(glossary:classicalPeriod_cap)',
     knowledgeHistoryDefinition_periods_classical:
       'In this broad overview of European art music, roughly 1750–1820; overlap with Romanticism is possible.',
-    knowledgeHistory_periods_romantic: '$t(glossary:romanticPeriod)',
+    knowledgeHistory_periods_romantic: '$t(glossary:romanticPeriod_cap)',
     knowledgeHistoryDefinition_periods_romantic:
       'In this broad overview of European art music, mainly the nineteenth century, approximately 1800–1900.',
-    knowledgeHistory_periods_since1900: '$t(glossary:musicSince1900)',
+    knowledgeHistory_periods_since1900: '$t(glossary:musicSince1900_cap)',
     knowledgeHistoryDefinition_periods_since1900:
       'In this overview, the twentieth and twenty-first centuries with many coexisting styles; not a single sound style.',
     knowledgeHint_genreContext:
       'Read the described property carefully. Distinguish the term from related categories and consider the limits of the source.',
-    knowledgeHistory_genreContext_genre: '$t(glossary:genre_one)',
+    knowledgeHistory_genreContext_genre: '$t(glossary:genre_one_cap)',
     knowledgeHistoryDefinition_genreContext_genre:
       'The question is: what kind of work is it, for example an opera or a symphony?',
-    knowledgeHistory_genreContext_forces: '$t(glossary:performingForces_one)',
+    knowledgeHistory_genreContext_forces: '$t(glossary:performingForces_one_cap)',
     knowledgeHistoryDefinition_genreContext_forces:
       'The question is: which voices or instruments take part, for example a choir or a string quartet?',
-    knowledgeHistory_genreContext_occasion: '$t(glossary:occasion_one)',
+    knowledgeHistory_genreContext_occasion: '$t(glossary:occasion_one_cap)',
     knowledgeHistoryDefinition_genreContext_occasion:
       'The question is: at which specific event was music performed, for example a wedding ceremony?',
-    knowledgeHistory_genreContext_function: '$t(glossary:function_one)',
+    knowledgeHistory_genreContext_function: '$t(glossary:function_one_cap)',
     knowledgeHistoryDefinition_genreContext_function:
       'The question is: what purpose did the music serve, for example dancing, worship or focused listening?',
     knowledgeHint_evidence:
       'Read the described property carefully. Distinguish the term from related categories and consider the limits of the source.',
-    knowledgeHistory_evidence_observation: '$t(glossary:observation_one)',
+    knowledgeHistory_evidence_observation: '$t(glossary:observation_one_cap)',
     knowledgeHistoryDefinition_evidence_observation:
       'A statement describes something directly heard, for example two pitches sounding at the same time.',
-    knowledgeHistory_evidence_metadata: '$t(glossary:sourceInformation_one)',
+    knowledgeHistory_evidence_metadata: '$t(glossary:sourceInformation_one_cap)',
     knowledgeHistoryDefinition_evidence_metadata:
       'A labeled source gives authorship, place or date, for example; its reliability must be checked separately.',
-    knowledgeHistory_evidence_inference: '$t(glossary:inference_one)',
+    knowledgeHistory_evidence_inference: '$t(glossary:inference_one_cap)',
     knowledgeHistoryDefinition_evidence_inference:
       'An informed conclusion is drawn from observations and sources; it is not identical to direct perception.',
-    knowledgeHistory_evidence_uncertainty: '$t(glossary:uncertainty)',
+    knowledgeHistory_evidence_uncertainty: '$t(glossary:uncertainty_cap)',
     knowledgeHistoryDefinition_evidence_uncertainty:
       'Missing or conflicting evidence is explicitly identified; sound alone does not establish a certain place or date of origin.',
     question_durationSymbol: 'What value does this {{kind}} symbol have?',
@@ -1523,6 +1553,18 @@ export const enUS = {
       'One $t(glossary:notes.half_one) equals two $t(glossary:notes.quarter_other); two $t(glossary:notes.eighth_other) or four $t(glossary:notes.sixteenth_other) equal one $t(glossary:notes.quarter_one). The missing value must fit exactly.',
     knowledgeRestDuration:
       'Silence for {{value}} × the duration of a $t(glossary:notes.whole_one).',
+    question_barlineSymbol: 'Which sign is shown?',
+    knowledge_barlines_repeatStart: 'Start $t(glossary:repeatSign_one)',
+    knowledge_barlines_repeatEnd: 'End $t(glossary:repeatSign_one)',
+    knowledgeDefinition_barlines_repeatStart: 'The section to be played again begins here.',
+    knowledgeDefinition_barlines_repeatEnd:
+      'Play the section once more. If there is no opening sign, begin again at the start of the piece.',
+    barlineShape_repeatLeft:
+      'Two vertical lines, thick on the left and thin on the right, with two dots to their right.',
+    barlineShape_repeatRight:
+      'Two dots followed by a thin vertical line and a thick vertical line.',
+    barlineShape_barlineFinal: 'A thin vertical line followed by a thick vertical line.',
+    barlineShape_barlineSingle: 'One thin vertical line.',
     knowledge_barlines_single: '$t(glossary:barline_one)',
     knowledge_barlines_final: '$t(glossary:finalBarline_one)',
     knowledgeDefinition_barlines_single:

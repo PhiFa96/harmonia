@@ -1,3 +1,4 @@
+import { sourcePitch, staffPositionId } from './staff-keyboard.ts';
 import { choirExpected, evaluateChoir } from './choir.ts';
 import { satbAnswerId, evaluateSatb } from './voice-leading.ts';
 import { contextAnswer } from './context.ts';
@@ -6,7 +7,7 @@ import { listeningAnswer } from './listening.ts';
 import { equals, intervalBetween, keySignature } from '@harmonia/theory';
 import {
   knowledgeFactId,
-  measureGapFact,
+  questionFact,
   matchAnswerId,
   matchAnswerValues,
   orderedValues,
@@ -70,8 +71,7 @@ export function expectedAnswer(item: ExerciseItem): string {
   if (item.type === 'CONTEXT_CHOICE') return contextAnswer(item);
   if (item.type === 'LISTENING_CHOICE') return listeningAnswer(item);
   if (isIntervalReadingItem(item)) return intervalReadingAnswer(item);
-  if (item.type === 'KNOWLEDGE_MC')
-    return knowledgeFactId(item.gap ? measureGapFact(item.gap) : item.fact);
+  if (item.type === 'KNOWLEDGE_MC') return knowledgeFactId(questionFact(item));
   if (item.type === 'MATCH') return matchAnswerId(item.facts.map(knowledgeFactId));
   if (item.type === 'ORDER') return orderAnswerId(orderedValues(item).map(orderValueId));
   if (isRhythmItem(item))
@@ -96,6 +96,10 @@ export function expectedAnswer(item: ExerciseItem): string {
     return item.type === 'KEY_FIND'
       ? keyAnswerId(inputTarget(item))
       : pitchAnswerId(inputTarget(item));
+  if (item.type === 'NOTE_NAME' && item.question === 'staff-position')
+    return staffPositionId(sourcePitch(item.score));
+  if (item.type === 'NOTE_NAME' && item.presentation === 'natural')
+    return noteAnswerId(sourcePitch(item.score, 1));
   return item.type === 'NOTE_NAME'
     ? item.includeOctave
       ? pitchAnswerId(item.presentation === 'octave-name' ? octaveNamePitch(item) : item.pitch)

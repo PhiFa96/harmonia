@@ -90,7 +90,7 @@ describe('Klaviaturlektionen im vorhandenen Spieler', () => {
     ['steps', 10],
     ['accidentals', 12],
   ] as const)(
-    '%s speichert alle %s Aufgaben unter ihrer eigenen ID und Version 4',
+    '%s speichert alle %s Aufgaben unter ihrer eigenen ID und Inhaltsversion',
     async (name, newCount) => {
       await renderRouter('./src/app', { initialUrl: `/lesson?id=notation.l1.keyboard.${name}` });
       const state = await intro(name);
@@ -106,7 +106,7 @@ describe('Klaviaturlektionen im vorhandenen Spieler', () => {
       const attempt = required(mockSave.mock.calls[0])[0];
       expect(attempt.session.lesson).toMatchObject({
         id: `notation.l1.keyboard.${name}`,
-        contentVersion: 4,
+        contentVersion: name === 'keys' ? 4 : 36,
       });
       expect(attempt.summary).toMatchObject({ correct: count, answered: count, reviewTotal: 0 });
     },

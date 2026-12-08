@@ -29,7 +29,10 @@ describe('Zweite Notationseinheit: Klaviatur und Vorzeichen', () => {
     '%s: %s Aufgaben mit korrekten Voraussetzungen, neuen Wiederholungen und 150 Seeds',
     (name, count, cards) => {
       const lesson = required(resolveLesson(catalogue, `notation.l1.keyboard.${name}`));
-      expect(lesson).toMatchObject({ contentVersion: 4, status: 'in_pruefung' });
+      expect(lesson).toMatchObject({
+        contentVersion: name === 'keys' ? 4 : 36,
+        status: name === 'keys' ? 'in_pruefung' : 'entwurf',
+      });
       expect(lesson.introduction).toHaveLength(cards);
       expect(lesson.exercises).toHaveLength(count);
       fc.assert(
@@ -41,7 +44,7 @@ describe('Zweite Notationseinheit: Klaviatur und Vorzeichen', () => {
             name === 'keys'
               ? Array<string>(8).fill('KEY_FIND')
               : name === 'steps'
-                ? [...Array<string>(6).fill('KNOWLEDGE_MC'), ...Array<string>(4).fill('KEY_FIND')]
+                ? [...Array<string>(4).fill('KNOWLEDGE_MC'), ...Array<string>(6).fill('KEY_FIND')]
                 : [
                     ...Array<string>(4).fill('KNOWLEDGE_MC'),
                     ...Array<string>(4).fill('NOTE_NAME'),
@@ -50,12 +53,12 @@ describe('Zweite Notationseinheit: Klaviatur und Vorzeichen', () => {
           );
           for (const item of session.initial.items) {
             if (item.type === 'KEY_FIND') {
-              expect(item.presentation).toBe('name');
-              expect(item.keyboardRange).toEqual({ first: 60, last: 71 });
-              expect(item.pitch.octave).toBe(4);
-              expect(Math.abs(item.pitch.alter)).toBeLessThanOrEqual(
-                name === 'accidentals' ? 1 : 0,
+              expect(item.presentation).toBe(name === 'steps' ? 'step' : 'name');
+              expect(item.keyboardRange).toEqual(
+                name === 'steps' ? { first: 60, last: 72 } : { first: 60, last: 71 },
               );
+              if (name !== 'steps') expect(item.pitch.octave).toBe(4);
+              expect(Math.abs(item.pitch.alter)).toBeLessThanOrEqual(name === 'keys' ? 0 : 1);
             } else if (item.type === 'NOTE_NAME') {
               expect(item.clef).toBe('treble');
               expect(Math.abs(item.pitch.alter)).toBeLessThanOrEqual(1);

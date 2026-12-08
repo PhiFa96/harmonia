@@ -20,7 +20,7 @@ import {
 } from '@harmonia/theory';
 
 import type { Clef, Score, Staff, VoiceEvent } from './score.ts';
-import { eventPitches, slurs, ties } from './score.ts';
+import { eventPitches, repeatSection, slurs, ties } from './score.ts';
 import { ENGRAVING_DEFAULTS, GLYPHS } from './smufl-data.ts';
 
 export type GlyphName = keyof typeof GLYPHS;
@@ -62,6 +62,7 @@ export type LayoutItem =
       readonly x: number;
       readonly y: number;
       readonly role:
+        | 'barline'
         | 'brace'
         | 'clef'
         | 'keySignature'
@@ -150,6 +151,7 @@ const { stemThickness, beamThickness, beamSpacing, legerLineExtension } = ENGRAV
 
 /** Berechnet das Layout einer Partitur. Wirft einen RangeError bei Elementen, die Layout v1 noch nicht kann. */
 export function layoutScore(score: Score, options: LayoutOptions = {}): ScoreLayout {
+  repeatSection(score);
   if (score.staves.length > 1) return layoutMultipleStaves(score, options);
   const staff = checkPhaseOne(score);
   const items: LayoutItem[] = [];
@@ -165,7 +167,11 @@ export function layoutScore(score: Score, options: LayoutOptions = {}): ScoreLay
   const events = prepareEvents(score, staff);
   const placed = new Map<string, PlacedEvent>();
 
-  staff.measures.forEach((_, measureIndex) => {
+  staff.measures.forEach((measure, measureIndex) => {
+    if (measure.repeatStart) {
+      items.push(glyph('repeatLeft', x, 4, 'barline'));
+      x += glyphWidth('repeatLeft') + MEASURE_PADDING;
+    }
     const measureEvents = events.filter((e) => e.measure === measureIndex);
     const wholeMeasureRest = isWholeMeasureRest(measureEvents, staff.timeSignature);
     if (wholeMeasureRest) {
@@ -195,7 +201,10 @@ export function layoutScore(score: Score, options: LayoutOptions = {}): ScoreLay
       }
     }
     const last = measureIndex === staff.measures.length - 1;
-    if (!last) {
+    if (measure.repeatEnd) {
+      items.push(glyph('repeatRight', x, 4, 'barline'));
+      x += glyphWidth('repeatRight') + (last ? 0 : MEASURE_PADDING);
+    } else if (!last && !staff.measures[measureIndex + 1]?.repeatStart) {
       items.push(barline(x));
       x += MEASURE_PADDING;
     }
@@ -207,7 +216,7 @@ export function layoutScore(score: Score, options: LayoutOptions = {}): ScoreLay
   layoutSlurs(score, placed, items);
 
   const end = options.endBarline ?? 'single';
-  const width = layoutEndBarline(end, x, items);
+  const width = staff.measures.at(-1)?.repeatEnd ? x : layoutEndBarline(end, x, items);
   const staffLines: LayoutItem[] = [0, 1, 2, 3, 4].map((line) => ({
     kind: 'line',
     x1: 0,

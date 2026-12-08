@@ -1,3 +1,4 @@
+import type { BarlineGlyph, BarlineKind } from '@harmonia/notation';
 import type { ChoirItem, ChoirParams } from './choir.ts';
 import type { VoiceLeadingItem, VoiceLeadingParams } from './voice-leading.ts';
 import type { ContextItem, ContextParams } from './context.ts';
@@ -59,13 +60,14 @@ export interface NoteParams {
 export interface NoteNameParams extends NoteParams {
   /** Vollständige Tonhöhen statt allein Stammton und Vorzeichen. Standard: false. */
   readonly includeOctave?: boolean;
-  readonly presentation?: 'octave-name';
+  readonly presentation?: 'octave-name' | 'natural';
+  readonly question?: 'staff-position';
   readonly sourceSystem?: 'helmholtz' | 'scientific' | 'both';
   readonly feedbackClef?: 'register';
 }
 export interface KeyFindParams extends NoteParams {
   /** Namen innerhalb eines festen Ausschnitts; Notenbild bleibt der bisherige Standard. */
-  readonly presentation?: 'notation' | 'name' | 'score' | 'grand-staff';
+  readonly presentation?: 'notation' | 'name' | 'score' | 'grand-staff' | 'step';
 }
 export interface VisualIntervalParams extends NoteParams {
   /** Positive Kurzschreibweise, z. B. m3/M3/P5; Richtung separat. */
@@ -220,6 +222,7 @@ export interface DurationLimits {
   readonly maxDots?: 0 | 1;
 }
 export interface KnowledgeParams extends DurationLimits {
+  readonly includeRepeats?: true;
   readonly topics: readonly KnowledgeTopic[];
   /** Einfache Zeichen oder zusätzlich doppelte Vorzeichen. Standard: 2. */
   readonly maxAccidentals?: 1 | 2;
@@ -415,7 +418,7 @@ export type KnowledgeFact =
     }
   | { readonly topic: 'accidentals'; readonly alter: -2 | -1 | 0 | 1 | 2 }
   | { readonly topic: 'noteValues' | 'rests'; readonly duration: Duration }
-  | { readonly topic: 'barlines'; readonly kind: 'single' | 'final' }
+  | { readonly topic: 'barlines'; readonly kind: BarlineKind }
   | { readonly topic: 'intervals'; readonly interval: Interval }
   | { readonly topic: 'triads'; readonly triad: TriadType }
   | { readonly topic: 'scales'; readonly scale: MvpScaleType }
@@ -462,7 +465,8 @@ export interface NoteItem extends ItemBase {
   readonly type: 'NOTE_NAME';
   readonly pitch: Pitch;
   readonly includeOctave?: true;
-  readonly presentation?: 'octave-name';
+  readonly presentation?: 'octave-name' | 'natural';
+  readonly question?: 'staff-position';
   readonly sourceSystem?: 'helmholtz' | 'scientific';
   readonly feedbackClef?: 'register';
 }
@@ -481,7 +485,7 @@ export interface NotePlaceItem extends ItemBase {
 export interface KeyFindItem extends ItemBase {
   readonly type: 'KEY_FIND';
   readonly pitch: Pitch;
-  readonly presentation?: 'name' | 'score' | 'grand-staff';
+  readonly presentation?: 'name' | 'score' | 'grand-staff' | 'step';
   readonly keyboardRange?: KeyboardRange;
 }
 export interface IntervalBuildItem extends ItemBase {
@@ -558,6 +562,7 @@ export interface MeasureGap {
   readonly missingKind: 'note' | 'rest';
 }
 export interface KnowledgeItem {
+  readonly barlineGlyph?: BarlineGlyph;
   readonly type: 'KNOWLEDGE_MC';
   readonly fact: KnowledgeFact;
   readonly presentation?: 'symbol' | 'measure-gap';

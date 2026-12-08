@@ -77,6 +77,8 @@ export function PitchAnswerInput({ item, answer, result, showSolution, onSelect 
   };
   const target = inputTarget(item);
   const event = eventAt(score, slot);
+  const start =
+    item.type === 'KEY_FIND' && item.presentation === 'step' ? pitchAt(score, slot) : undefined;
   return (
     <View style={styles.container}>
       {item.type === 'KEY_FIND' ? (
@@ -94,7 +96,9 @@ export function PitchAnswerInput({ item, answer, result, showSolution, onSelect 
                   { pitch: placed, kind: result.correct ? 'correct' : 'wrong' },
                   ...(!result.correct ? [{ pitch: target, kind: 'correct' as const }] : []),
                 ]
-              : []
+              : start
+                ? [{ pitch: start, kind: 'active' }]
+                : []
           }
         />
       ) : (

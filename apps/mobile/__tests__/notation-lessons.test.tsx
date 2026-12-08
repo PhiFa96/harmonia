@@ -113,7 +113,7 @@ describe('Auswahl und Wiedergabe der Notationslektionen', () => {
       const attempt = required(mockSave.mock.calls[0])[0];
       expect(attempt.session.lesson).toMatchObject({
         id: `notation.l1.staff.${name}`,
-        contentVersion: 3,
+        contentVersion: name === 'positions' ? 36 : 3,
       });
       expect(attempt.summary).toMatchObject({ correct: count, answered: count, reviewTotal: 0 });
       expect(attempt.session.initial.records).toHaveLength(count);

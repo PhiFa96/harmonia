@@ -14,4 +14,5 @@ export * from './grand-staff.ts';
 export { ENGRAVING_DEFAULTS, FONT } from './smufl-data.ts';
 
 export * from './duration-symbol.ts';
+export * from './barline-symbol.ts';
 export * from './grand-staff.ts';

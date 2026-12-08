@@ -9,7 +9,7 @@ import {
   subtractFractions,
 } from '@harmonia/theory';
 import type { Score } from './score.ts';
-import { validateScore } from './score.ts';
+import { repeatSection, validateScore } from './score.ts';
 
 interface Tone {
   readonly pitch: Pitch;
@@ -33,7 +33,11 @@ export function scoreTimeline(score: Score, tempo: Tempo): ScoreTimeline {
     held = new Map<string, Map<string, Tone>>();
   let measureStart = fraction(0);
   const measureCount = Math.max(...score.staves.map((staff) => staff.measures.length));
-  for (let measure = 0; measure < measureCount; measure++) {
+  const repeat = repeatSection(score);
+  const measures = Array.from({ length: measureCount }, (_, index) => index);
+  if (repeat) measures.splice(repeat.end + 1, 0, ...measures.slice(repeat.start, repeat.end + 1));
+  for (const [pass, measure] of measures.entries()) {
+    if (repeat && pass === repeat.end + 1) held.clear();
     let measureLength = fraction(0);
     score.staves.forEach((staff, staffIndex) => {
       staff.measures[measure]?.voices.forEach((voice, voiceIndex) => {

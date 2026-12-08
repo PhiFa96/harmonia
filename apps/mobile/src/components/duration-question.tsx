@@ -1,6 +1,6 @@
 import { durationSymbolDescription, exerciseDescription } from '@harmonia/exercises';
 import type { KnowledgeItem } from '@harmonia/exercises';
-import { DurationSymbol } from '@harmonia/notation/native';
+import { BarlineSymbol, DurationSymbol } from '@harmonia/notation/native';
 import { SPACE, TOUCH } from '@harmonia/ui';
 import { AppText, useUiTheme } from '@harmonia/ui/native';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +11,16 @@ export function DurationQuestion({ item }: { readonly item: KnowledgeItem }) {
   const { t } = useTranslation(),
     { colors } = useUiTheme(),
     locale = useLocale();
+  if (item.barlineGlyph)
+    return (
+      <View style={styles.symbol} testID="barline-symbol">
+        <BarlineSymbol
+          glyph={item.barlineGlyph}
+          color={colors.text}
+          label={exerciseDescription(item, locale)}
+        />
+      </View>
+    );
   if (item.presentation === 'symbol' && 'duration' in item.fact) {
     return (
       <View style={styles.symbol} testID="duration-symbol">

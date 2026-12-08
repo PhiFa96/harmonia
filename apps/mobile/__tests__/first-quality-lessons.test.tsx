@@ -123,7 +123,7 @@ describe('Erste Intervallqualitäten im Lektionsspieler', () => {
     const saved = required(mockSave.mock.calls[0]?.[0]);
     expect(saved.session.lesson).toMatchObject({
       id: `intervals.l1.first-qualities.${name}`,
-      contentVersion: name === 'distance' ? 10 : 34,
+      contentVersion: name === 'distance' ? 10 : 36,
     });
     expect(saved.summary).toMatchObject({ answered: count, correct: count, skipped: 0 });
     expect(saved.session.initial.records.map((r) => r.result.answer)).toEqual(

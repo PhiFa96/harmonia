@@ -1,3 +1,4 @@
+import { generateStaffNote, generateKeyboardStep } from './staff-keyboard.ts';
 import { generateChoir } from './choir.ts';
 import { generateVoiceLeading } from './voice-leading.ts';
 import { generateContext } from './context.ts';
@@ -76,6 +77,8 @@ function choosePitch(params: NoteParams, rng: Rng, editable = false, naturalInRa
   return { clef: pool.clef, pitch, limit };
 }
 export function generateNote(params: NoteNameParams, rng: Rng): NoteItem {
+  if (params.question === 'staff-position' || params.presentation === 'natural')
+    return generateStaffNote(params, rng);
   if (![undefined, 'octave-name'].includes(params.presentation))
     throw new RangeError('Unbekannte Oktavnamens-Vorgabe');
   if (
@@ -191,6 +194,7 @@ export function generateNotePlace(params: NoteParams, rng: Rng): NotePlaceItem {
   };
 }
 export function generateKeyFind(params: KeyFindParams, rng: Rng): KeyFindItem {
+  if (params.presentation === 'step') return generateKeyboardStep(params, rng);
   if (params.presentation === 'grand-staff') {
     if ((params.maxAccidentals ?? 0) !== 0)
       throw new RangeError('Der Einstieg ins große System verwendet natürliche Töne');

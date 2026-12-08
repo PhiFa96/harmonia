@@ -7314,7 +7314,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.steps",
-            "contentVersion": 4,
+            "contentVersion": 36,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7362,7 +7362,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.steps",
-            "contentVersion": 4,
+            "contentVersion": 36,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7410,7 +7410,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.steps",
-            "contentVersion": 4,
+            "contentVersion": 36,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7458,7 +7458,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.steps",
-            "contentVersion": 4,
+            "contentVersion": 36,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7698,7 +7698,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.notes",
-            "contentVersion": 34,
+            "contentVersion": 36,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7746,7 +7746,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.notes",
-            "contentVersion": 34,
+            "contentVersion": 36,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7794,7 +7794,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.notes",
-            "contentVersion": 34,
+            "contentVersion": 36,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7842,7 +7842,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.notes",
-            "contentVersion": 34,
+            "contentVersion": 36,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -8274,7 +8274,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "aural.l1.pulse-rhythm.pulse",
-            "contentVersion": 11,
+            "contentVersion": 36,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8322,7 +8322,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "aural.l1.pulse-rhythm.pulse",
-            "contentVersion": 11,
+            "contentVersion": 36,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8370,7 +8370,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "aural.l1.pulse-rhythm.pulse",
-            "contentVersion": 11,
+            "contentVersion": 36,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8418,7 +8418,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "aural.l1.pulse-rhythm.pulse",
-            "contentVersion": 11,
+            "contentVersion": 36,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0

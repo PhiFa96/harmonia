@@ -1,3 +1,4 @@
+import { expectedAnswer } from './evaluate.ts';
 import { contextAnswer, contextVariantKey } from './context.ts';
 import { inputTarget } from './pitch-input.ts';
 import { octaveNamePitch } from './octave-names.ts';
@@ -90,7 +91,7 @@ export function itemVariantKey(item: ExerciseItem): string {
   if (isIntervalReadingItem(item))
     return JSON.stringify([item.type, item.question, intervalReadingAnswer(item)]);
   if (item.type === 'KNOWLEDGE_MC')
-    return JSON.stringify([item.type, knowledgeFactId(item.fact), ...(item.gap ? [item.gap] : [])]);
+    return JSON.stringify([item.type, expectedAnswer(item), ...(item.gap ? [item.gap] : [])]);
   if (item.type === 'MATCH')
     return JSON.stringify([item.type, item.facts.map(knowledgeFactId).sort()]);
   if (item.type === 'ORDER')
@@ -204,6 +205,13 @@ function newVariant(lesson: LessonSession, index: number): ExerciseItem {
         },
       };
     const item = generateExercise(variantSpec, rng);
+    if (
+      ((item.type === 'NOTE_NAME' &&
+        (item.question === 'staff-position' || item.presentation === 'natural')) ||
+        (item.type === 'KEY_FIND' && item.presentation === 'step')) &&
+      expectedAnswer(item) === expectedAnswer(original)
+    )
+      continue;
     if (
       itemVariantKey(item) !== itemVariantKey(original) &&
       (item.type !== 'CHOIR_PART' ||

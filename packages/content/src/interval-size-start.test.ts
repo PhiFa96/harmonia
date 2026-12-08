@@ -26,8 +26,8 @@ describe('Intervallgröße, Richtung und Schritt/Sprung', () => {
   ] as const)('%s: %s Aufgaben und 150 vollständige Fehlerdurchgänge', (name, count) => {
     const lesson = required(resolveLesson(catalogue, `intervals.l1.size.${name}`));
     expect(lesson).toMatchObject({
-      contentVersion: name === 'motion' ? 34 : 9,
-      status: 'in_pruefung',
+      contentVersion: name === 'numbers' ? 9 : 36,
+      status: name === 'numbers' ? 'in_pruefung' : 'entwurf',
     });
     expect(lesson.introduction).toHaveLength(3);
     expect(lesson.exercises).toHaveLength(count);

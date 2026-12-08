@@ -1,3 +1,4 @@
+import { sourcePitch } from './staff-keyboard.ts';
 import { assessChoir, type ChoirItem } from './choir.ts';
 import { checkSatb, satbAnswer } from './voice-leading.ts';
 import type { ContextItem } from './context.ts';
@@ -24,6 +25,7 @@ import {
   isVoiceItem,
   voiceDeviations,
   voiceIntervalName,
+  intervalPhrase,
   voiceOctaveShifted,
   voiceAnswerId,
   voiceAnswerValues,
@@ -65,6 +67,7 @@ import {
 import {
   isKnowledgeItem,
   measureGapFact,
+  questionFact,
   knowledgeChoiceFact,
   knowledgeFactId,
   orderedValues,
@@ -126,6 +129,7 @@ import {
 const translations = new Map<string, ReturnType<typeof createI18n>>();
 type TextKey =
   | `exercise.${keyof Messages['exercise']}`
+  | 'exercise.staffOffset'
   | 'exercise.noteSteps'
   | 'exercise.halfSteps'
   | 'exercise.diatonicCount'
@@ -328,6 +332,17 @@ export function choiceLabel(item: ExerciseItem, answer: string, locale: TextLoca
   if (isKeySignatureItem(item)) return keyName(tonalityFromId(answer), engineLanguage(locale));
   if (item.type !== 'NOTE_NAME')
     return intervalName(parseInterval(answer), { ...engineLanguage(locale), showDirection: false });
+  if (item.question === 'staff-position') {
+    const [kind, n] = answer.split(':');
+    const index = Number(n);
+    const ordinal =
+      textLocale(locale) === 'de'
+        ? `${String(index)}.`
+        : `${String(index)}${['th', 'st', 'nd', 'rd'][index] ?? 'th'}`;
+    return translate(locale, kind === 'line' ? 'exercise.staffLine' : 'exercise.staffSpace', {
+      ordinal,
+    });
+  }
   if (item.presentation === 'octave-name')
     return octaveName(item, locale, false, parsePitch(answer));
   if (item.includeOctave) return noteName(parsePitch(answer), locale);
@@ -453,8 +468,23 @@ export function exercisePrompt(item: ExerciseItem, locale: TextLocale): string {
     return translate(locale, `exercise.question_${item.type}`, { count: item.pitches.length });
   if (isVoiceItem(item))
     return translate(locale, `exercise.question_${item.type}`, {
-      interval: voiceIntervalName(item, engineLanguage(locale)),
+      interval: voiceIntervalName(item, engineLanguage(locale), true),
     });
+  if (item.type === 'NOTE_NAME' && item.question === 'staff-position')
+    return translate(locale, 'exercise.question_staffPosition');
+  if (item.type === 'NOTE_NAME' && item.presentation === 'natural')
+    return translate(locale, 'exercise.question_natural');
+  if (item.type === 'KEY_FIND' && item.presentation === 'step') {
+    const delta = midi(inputTarget(item)) - midi(sourcePitch(item.score));
+    return translate(locale, delta > 0 ? 'exercise.keyStepUp' : 'exercise.keyStepDown', {
+      distance: translate(
+        locale,
+        Math.abs(delta) === 1
+          ? 'exercise.knowledgeKeyboard_semitone'
+          : 'exercise.knowledgeKeyboard_wholeTone',
+      ),
+    });
+  }
   if (item.type === 'CONTEXT_CHOICE') return contextPrompt(item, locale);
   if (item.type === 'NOTE_NAME' && item.presentation === 'octave-name')
     return translate(locale, 'exercise.question_octaveName', {
@@ -472,6 +502,8 @@ export function exercisePrompt(item: ExerciseItem, locale: TextLocale): string {
     return translate(locale, `exercise.question_listening_${item.question}`);
   if (isIntervalReadingItem(item))
     return translate(locale, `exercise.question_interval_${item.question}`);
+  if (item.type === 'KNOWLEDGE_MC' && item.barlineGlyph)
+    return translate(locale, 'exercise.question_barlineSymbol');
   if (item.type === 'KNOWLEDGE_MC' && item.presentation)
     return translate(
       locale,
@@ -654,7 +686,21 @@ export function exerciseFeedback(
           : item.durations.map((value) => durationName(value, engineLanguage(locale))).join(' · '),
     });
   else if (item.type === 'CONTEXT_CHOICE') message = contextExplanation(item, locale);
-  else if (item.type === 'NOTE_NAME' && item.presentation === 'octave-name') {
+  else if (
+    item.type === 'NOTE_NAME' &&
+    (item.question === 'staff-position' || item.presentation === 'natural')
+  ) {
+    message = translate(
+      locale,
+      item.question ? 'exercise.staffPositionExplanation' : 'exercise.naturalExplanation',
+      { answer: choiceLabel(item, expectedAnswer(item), locale) },
+    );
+  } else if (item.type === 'KEY_FIND' && item.presentation === 'step') {
+    message = translate(locale, 'exercise.keyStepExplanation', {
+      start: noteName(sourcePitch(item.score), locale),
+      answer: noteName(inputTarget(item), locale),
+    });
+  } else if (item.type === 'NOTE_NAME' && item.presentation === 'octave-name') {
     const pitch = octaveNamePitch(item);
     message = translate(locale, 'exercise.octaveNameExplanation', {
       source: octaveName(item, locale),
@@ -683,7 +729,7 @@ export function exerciseFeedback(
         ? translate(locale, 'exercise.measureGapExplanation', knowledgeValues(item, locale))
         : item.type === 'ORDER'
           ? translate(locale, 'exercise.orderExplanation', knowledgeValues(item, locale))
-          : (item.type === 'MATCH' ? item.facts : [item.fact])
+          : (item.type === 'MATCH' ? item.facts : [questionFact(item)])
               .map((fact) =>
                 translate(locale, 'exercise.knowledgeExplanation', {
                   term: knowledgeFactLabel(fact, locale),
@@ -772,13 +818,7 @@ export function exerciseFeedback(
   } else {
     const interval = intervalBetween(item.from, item.to);
     const language = engineLanguage(locale);
-    const name = intervalName(interval, { ...language, showDirection: false });
-    const answer =
-      language.language === 'de'
-        ? name
-        : interval.quality === 'P' && interval.number === 8
-          ? 'an octave'
-          : `${interval.quality === 'A' ? 'an' : 'a'} ${name}`;
+    const answer = intervalPhrase(interval, language);
     message = translate(locale, 'exercise.intervalExplanation', {
       from: noteName(item.from, locale),
       to: noteName(item.to, locale),
@@ -817,6 +857,48 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
   if (item.type === 'CHOIR_PART') return { level, key: 'exercise.choirHint', values: {} };
   if (item.type === 'CONTEXT_CHOICE') return { level, key: 'solution', values: {} };
   if (level === 3) return { level, key: 'solution', values: {} };
+  if (
+    item.type === 'NOTE_NAME' &&
+    (item.question === 'staff-position' || item.presentation === 'natural')
+  )
+    return {
+      level,
+      key:
+        level === 2
+          ? 'exercise.choiceHint2'
+          : item.question
+            ? 'exercise.staffPositionHint'
+            : 'exercise.naturalHint',
+      values: {},
+    };
+  if (item.type === 'KEY_FIND' && item.presentation === 'step')
+    return {
+      level,
+      key: level === 1 ? 'exercise.keyStepHint1' : 'exercise.keyStepHint2',
+      values: {},
+    };
+  if (level === 2 && item.choices.length === 2) {
+    if (item.type === 'CHORD_IDENTIFY' && item.presentation === 'aural')
+      return { level, key: 'exercise.chordListeningStrategy', values: {} };
+    if (item.type === 'INTERVAL_IDENTIFY_VISUAL' && item.question === 'semitones')
+      return { level, key: 'exercise.thirdStrategy', values: {} };
+    if (item.type === 'INTERVAL_IDENTIFY_VISUAL' && item.question === 'perfect')
+      return { level, key: 'exercise.perfectStrategy', values: {} };
+    if (item.type === 'INTERVAL_IDENTIFY_AURAL')
+      return { level, key: 'exercise.auralStrategy', values: {} };
+    if (item.type === 'INTERVAL_IDENTIFY_VISUAL' && item.question === 'quality')
+      return { level, key: 'exercise.thirdStrategy', values: {} };
+    if (item.type === 'INTERVAL_IDENTIFY_VISUAL' && !item.question)
+      return { level, key: 'exercise.visualHint1', values: {} };
+    if (
+      item.type === 'METER_IDENTIFY' &&
+      item.presentation !== 'pickup' &&
+      hasRevealingMeterGrouping(item)
+    )
+      return { level, key: 'exercise.meterHint1', values: {} };
+    if (item.type === 'KNOWLEDGE_MC' && item.fact.topic === 'barlines')
+      return { level, key: 'exercise.barlineStrategy', values: {} };
+  }
   if (item.type === 'VOICE_LEADING')
     return { level, key: level === 1 ? 'exercise.satbHint1' : 'exercise.satbHint2', values: {} };
   if (item.type === 'FUNCTION_ANALYSIS' && item.notation === 'function' && level === 2)
@@ -857,6 +939,12 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
       values: {},
     };
   }
+  if (item.type === 'KNOWLEDGE_MC' && item.barlineGlyph)
+    return {
+      level,
+      key: level === 1 ? 'exercise.barlineStrategy' : 'exercise.choiceHint2',
+      values: {},
+    };
   if (item.type === 'KNOWLEDGE_MC' && item.presentation)
     return {
       level,
@@ -1059,6 +1147,7 @@ export function hintText(item: ExerciseItem, hint: ExerciseHint, locale: TextLoc
     (item.type === 'KEY_FIND' && item.presentation === 'grand-staff')
   )
     return translate(locale, hint.key, hint.values);
+  if (item.type === 'KEY_FIND' && item.presentation === 'step') return translate(locale, hint.key);
   if (item.type === 'KEY_FIND' && hint.level === 2)
     return translate(locale, 'exercise.keyHint2', {
       natural: noteName({ ...inputTarget(item), alter: 0 }, locale, item.presentation !== 'name'),
@@ -1111,6 +1200,8 @@ export function exerciseDescription(item: ExerciseItem, locale: TextLocale): str
   if (isVoiceItem(item)) return exercisePrompt(item, locale);
   if (item.type === 'CONTEXT_CHOICE') return contextPrompt(item, locale);
   if (item.type === 'LISTENING_CHOICE') return exercisePrompt(item, locale);
+  if (item.type === 'KNOWLEDGE_MC' && item.barlineGlyph)
+    return translate(locale, `exercise.barlineShape_${item.barlineGlyph}`);
   if (item.type === 'KNOWLEDGE_MC' && item.presentation === 'symbol' && 'duration' in item.fact)
     return durationSymbolDescription(
       { kind: item.fact.topic === 'rests' ? 'rest' : 'note', duration: item.fact.duration },
@@ -1163,6 +1254,25 @@ export function exerciseDescription(item: ExerciseItem, locale: TextLocale): str
     });
   if (item.type === 'NOTE_NAME' && item.presentation === 'octave-name')
     return exercisePrompt(item, locale);
+  if (item.type === 'KEY_FIND' && item.presentation === 'step')
+    return translate(locale, 'exercise.keyStepDescription', {
+      start: noteName(sourcePitch(item.score), locale),
+    });
+  if (
+    item.type === 'NOTE_NAME' &&
+    (item.question === 'staff-position' || item.presentation === 'natural')
+  ) {
+    const first = sourcePitch(item.score);
+    const offset = translate(locale, 'exercise.staffOffset', {
+      count: diatonicIndex(first) - diatonicIndex(parsePitch('E4')),
+    });
+    if (item.question === 'staff-position')
+      return translate(locale, 'exercise.staffPositionDescription', { offset });
+    return translate(locale, 'exercise.naturalDescription', {
+      offset,
+      sign: translate(locale, first.alter === 1 ? 'glossary:sharp_one' : 'glossary:flat_one'),
+    });
+  }
   const grand =
     item.type === 'KEY_FIND' && item.presentation === 'grand-staff'
       ? grandStaffTarget(item.score)

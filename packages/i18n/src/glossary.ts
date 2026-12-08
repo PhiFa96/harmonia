@@ -433,6 +433,16 @@ export const GLOSSARY = {
     en: { term: 'key signature', plural: 'key signatures' },
     note: 'Auch Generalvorzeichen oder Vorzeichnung.',
   },
+  staffLine: {
+    category: 'notation',
+    de: { term: 'Linie', gender: 'f', plural: 'Linien' },
+    en: { term: 'line', plural: 'lines' },
+  },
+  staffSpace: {
+    category: 'notation',
+    de: { term: 'Zwischenraum', gender: 'm', plural: 'Zwischenräume' },
+    en: { term: 'space', plural: 'spaces' },
+  },
   barline: {
     category: 'notation',
     de: { term: 'Taktstrich', gender: 'm', plural: 'Taktstriche' },
@@ -445,6 +455,16 @@ export const GLOSSARY = {
     en: { term: 'pickup', plural: 'pickups' },
     enGB: { term: 'upbeat', plural: 'upbeats' },
     note: 'Ein unvollständiger erster Takt vor dem ersten Taktstrich.',
+  },
+  repeatSign: {
+    category: 'notation',
+    de: {
+      term: 'Wiederholungszeichen',
+      gender: 'n',
+      genitive: 'Wiederholungszeichens',
+      plural: 'Wiederholungszeichen',
+    },
+    en: { term: 'repeat sign', plural: 'repeat signs' },
   },
   finalBarline: {
     category: 'notation',

@@ -4,6 +4,8 @@ import { View } from 'react-native';
 import Svg from 'react-native-svg';
 import type { Duration } from '@harmonia/theory';
 import { durationSymbolLayout } from '../duration-symbol.ts';
+import { barlineSymbolLayout, type BarlineGlyph } from '../barline-symbol.ts';
+import type { ScoreLayout } from '../layout.ts';
 import { svgScene } from '../svg.ts';
 import { draw } from './score-view.tsx';
 
@@ -19,10 +21,33 @@ export function DurationSymbol({
   readonly color: ColorValue;
   readonly label: string;
 }) {
-  const scene = useMemo(
-    () => svgScene(durationSymbolLayout(duration, kind), { scale: 12 }),
-    [duration, kind],
-  );
+  const layout = useMemo(() => durationSymbolLayout(duration, kind), [duration, kind]);
+  return <SymbolView layout={layout} color={color} label={label} />;
+}
+
+export function BarlineSymbol({
+  glyph,
+  color,
+  label,
+}: {
+  readonly glyph: BarlineGlyph;
+  readonly color: ColorValue;
+  readonly label: string;
+}) {
+  const layout = useMemo(() => barlineSymbolLayout(glyph), [glyph]);
+  return <SymbolView layout={layout} color={color} label={label} />;
+}
+
+function SymbolView({
+  layout,
+  color,
+  label,
+}: {
+  readonly layout: ScoreLayout;
+  readonly color: ColorValue;
+  readonly label: string;
+}) {
+  const scene = useMemo(() => svgScene(layout, { scale: 12 }), [layout]);
   return (
     <View accessible role="img" aria-label={label}>
       <View aria-hidden importantForAccessibility="no-hide-descendants">
