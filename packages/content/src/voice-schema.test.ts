@@ -45,7 +45,7 @@ describe('Mikrofon-Aufgabenschema', () => {
   });
 
   it('reproduziert einzeln übersprungene Mikrofonaufgaben ohne Fehlerwertung', () => {
-    const id = 'aural.l1.pitch-intervals.intervals';
+    const id = 'aural.l3.dictation.lesson3';
     const lesson = resolveLesson(catalogue, id);
     if (!lesson) throw new Error('Lektion fehlt');
     let state = createLessonSession(lesson, 'microphone-skip');
