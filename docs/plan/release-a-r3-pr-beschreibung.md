@@ -8,7 +8,7 @@ Native Store-Builds beziehen die App-IDs und Projektbindung aus den Readiness-Da
 
 ## Wie wurde es geprüft?
 
-Fünf gezielte App-Konfigurations- und Beta-Prüfungen sowie sechs Betriebs- und Gate-Tests bestanden. Der lokale Kopfzeilentest bestätigte COOP und COEP am tatsächlichen Kern-Web-Export. Der isolierte Export liefert keinen eigenständigen WASM-Pfad. Für bereitgestellte WASM-Dateien prüft das Werkzeug zusätzlich den MIME-Typ. Der Plan enthält in beiden Umgebungen 51 Basismigrationen, elf Functions aus R1 und einen vorgeschlagenen Retention-Termin. Die lokale Rollback-Probe hat den passenden Kern-Export akzeptiert und abweichende Bytes zurückgewiesen. Echte Restore-, OTA- und Hosting-Bindungen sind offen.
+Fünf gezielte App-Konfigurations- und Beta-Prüfungen sowie sechs Betriebs- und Gate-Tests bestanden. Der lokale Kopfzeilentest bestätigte COOP und COEP am tatsächlichen Kern-Web-Export. Der isolierte Export liefert keinen eigenständigen WASM-Pfad. Für bereitgestellte WASM-Dateien prüft das Werkzeug zusätzlich den MIME-Typ. Der Plan enthält in beiden Umgebungen 51 Basismigrationen, elf Functions aus R1 und einen vorgeschlagenen Retention-Termin. Die lokale Rollback-Probe hat den passenden Kern-Export akzeptiert und abweichende Bytes zurückgewiesen. Ein zusätzlicher lokaler Konfigurationslauf prüfte fehlende und ungültige Bindungen sowie unterschiedliche, synthetische EAS-Projekte für Produktion und Beta. Echte Restore-, OTA- und Hosting-Bindungen sind offen.
 
 ## Definition of Done
 
