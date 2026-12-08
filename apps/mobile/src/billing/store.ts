@@ -17,7 +17,12 @@ export function premiumCheckoutAvailable(billing: BillingState, owner: string) {
     billing.phase === 'ready' &&
     billing.status?.configured === true &&
     !billing.status.simulation &&
+    !billing.busy &&
+    !billing.customer?.active &&
+    !billing.status.entitlements.some((entitlement) => entitlement.active) &&
     billing.notice !== 'error' &&
+    billing.notice !== 'pending' &&
+    billing.notice !== 'storePending' &&
     billing.offers.some((offer) => offer.tier === 'premium')
   );
 }

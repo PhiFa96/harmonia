@@ -504,6 +504,7 @@ export const enUS = {
     loading: 'Checking access …',
     accessError: 'Access could not be checked. Check your connection and try starting again.',
     compare: 'Free, Premium and Max',
+    compare_core: 'Free and Premium',
     reason_settings: 'Choose the option that fits your learning.',
     reason_onboarding: 'You can start for free and skip this choice.',
     reason_limit:

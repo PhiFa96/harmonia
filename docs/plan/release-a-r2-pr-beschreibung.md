@@ -28,7 +28,7 @@ Für jeden Fall iOS, Android und Web getrennt erfassen: Build und Commit, Scope,
 ## Wie wurde es geprüft?
 
 - Inhaltsregression für die Energie- und Zugangsdaten: 5 Tests bestanden.
-- App-Tests zum lokalen Zugriff, zur Reservierung und zum Billing-Controller: 40 Tests bestanden.
+- App-Tests zum lokalen Zugriff, zur Reservierung und zum Billing-Controller: 40 Tests bestanden. Anschließend bestanden alle fünf Fälle der Zugangssuite erneut, einschließlich eines Übergangs von verfügbarer Kaufmöglichkeit auf ausstehende Store-Zahlung. Die englischen und deutschen Paywall-Texte für Kern nennen nur Free und Premium.
 - Beide SQL-Migrationen wurden in isoliertem PostgreSQL/WASM ausgeführt. Geprüft wurden der geschlossene, geöffnete und wieder geschlossene Checkout, leeres Guthaben, Wiederholung derselben Reservierung und Quellenkonflikte.
 - Anbieter-Sandbox und echte Supabase-Betriebsprüfung sind offen.
 

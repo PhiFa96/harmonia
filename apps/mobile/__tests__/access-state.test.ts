@@ -123,6 +123,44 @@ it('opens new core runs on a signed-in device during an outage and retains prior
   });
 });
 
+it('lets the same core run start when a previously available purchase becomes pending', async () => {
+  mockConfigured = true;
+  const depleted = {
+    ...status(),
+    policy: { ...DEFAULT_ACCESS_POLICY, checkoutEnabled: true },
+    remaining: 0,
+  };
+  fetchSpy.mockImplementation((_url: unknown, init?: RequestInit) =>
+    Promise.resolve(
+      response(
+        init?.method === 'POST'
+          ? { ...grant('pending'), allowed: false, reason: 'limit', status: depleted }
+          : depleted,
+      ),
+    ),
+  );
+  useAuthState.setState({ session: session('account-a') });
+  useBilling.setState({
+    actor: 'account-a',
+    phase: 'ready',
+    busy: false,
+    notice: null,
+    customer: null,
+    status: { configured: true, simulation: false, entitlements: [] },
+    offers: [{ id: 'fixture', tier: 'premium', period: 'monthly', price: 'fixture' }],
+  });
+  await refreshAccess();
+  await expect(authorizeStart('pending', source)).resolves.toMatchObject({
+    allowed: false,
+    reason: 'limit',
+  });
+  useBilling.setState({ notice: 'storePending' });
+  await expect(authorizeStart('pending', source)).resolves.toMatchObject({
+    allowed: true,
+    status: { remaining: null },
+  });
+});
+
 it('defers auth-triggered energy initialization until device storage is ready', async () => {
   useDeviceState.setState({ phase: 'loading' });
   mockConfigured = true;

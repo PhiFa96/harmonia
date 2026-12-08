@@ -511,6 +511,7 @@ export const de = {
     accessError:
       'Der Zugang konnte nicht geprüft werden. Prüfe deine Verbindung und versuche den Start erneut.',
     compare: 'Gratis, Premium und Max',
+    compare_core: 'Gratis und Premium',
     reason_settings: 'Wähle das Angebot, das zu deinem Lernen passt.',
     reason_onboarding: 'Du kannst gratis beginnen und diese Auswahl überspringen.',
     reason_limit:

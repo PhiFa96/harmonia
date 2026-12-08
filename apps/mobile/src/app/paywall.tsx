@@ -7,6 +7,7 @@ import { LAYOUT, SPACE } from '@harmonia/ui';
 import { AppText, Button, Card } from '@harmonia/ui/native';
 import { useBilling, purchaseBilling, restoreBilling, refreshBilling } from '@/billing/state';
 import { useAccess, refreshAccess } from '@/access/state';
+import { premiumCheckoutAvailable } from '@/billing/store';
 import { legalConfig, legalReady } from '@/legal/config';
 import { useLocale } from '@/i18n';
 import { EnergyCard } from '@/components/energy-card';
@@ -36,10 +37,13 @@ export default function PaywallScreen() {
     trackAnalytics({ name: 'paywall_viewed', reason });
   }, [reason]);
   const active = access.status?.tier !== 'free' && !!access.status;
-  const checkout = access.status?.policy.checkoutEnabled === true;
+  const checkout =
+    access.status?.policy.checkoutEnabled === true &&
+    (!core || premiumCheckoutAvailable(billing, access.owner));
+  const offers = billing.offers.filter((offer) => !core || offer.tier === 'premium');
   const canBuy =
     legalReady() &&
-    access.status?.policy.checkoutEnabled &&
+    checkout &&
     billing.phase === 'ready' &&
     billing.status?.configured &&
     !billing.busy &&
@@ -69,7 +73,7 @@ export default function PaywallScreen() {
             onPress={close}
           />
           <EnergyCard offer={false} />
-          <AppText variant="title2">{t('paywall.compare')}</AppText>
+          <AppText variant="title2">{t(core ? 'paywall.compare_core' : 'paywall.compare')}</AppText>
           <View style={styles.compare}>
             {tiers.map((tier) => (
               <Card key={tier} style={styles.column}>
@@ -124,8 +128,8 @@ export default function PaywallScreen() {
               )}
             </AppText>
           ) : null}
-          {billing.offers
-            .filter((o) => o.period === period && (!core || o.tier === 'premium'))
+          {offers
+            .filter((offer) => offer.period === period)
             .map((offer) => (
               <Card key={offer.id}>
                 <AppText variant="title3">{t(`billing.tier_${offer.tier}`)}</AppText>
@@ -147,7 +151,7 @@ export default function PaywallScreen() {
                 />
               </Card>
             ))}
-          {!billing.offers.length ? <AppText>{t('billing.noOffers')}</AppText> : null}
+          {!offers.length ? <AppText>{t('billing.noOffers')}</AppText> : null}
           {billing.notice ? (
             <AppText aria-live="polite">{t(`billing.${billing.notice}`)}</AppText>
           ) : null}
