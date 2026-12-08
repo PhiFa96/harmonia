@@ -26,7 +26,7 @@ Die Tests in `tools/content-review/k3.test.mjs` verwenden den validierten Katalo
 | A10 | `rhythm.l1.pulse.card-strategy` | Wertung auf der Strategiekarte. Außerdem `rhythm.l1.simple-meter.card-complete`, `rhythm.l1.values.card-short`, `aural.l1.pulse-rhythm.card-steady`, `aural.l1.pulse-rhythm.card-values`, `aural.l1.pitch-intervals.card-lower` und `aural.l1.pulse-rhythm.card-pulse-rhythm`. Lerntexte und mitverwendende Artikel siehe Prüfwertdiff |
 | A11 | `aural.l1.pitch-intervals.intervals.exercises` | Singfrage mit „eine“, „a“ oder „an“ aus dem K1-Artikelmechanismus |
 | B | `exerciseHints` | 64 Seeds je unterschiedlicher Spezifikation aller fünf Stufen, Erstfrage und Fehlerwiederholung in drei Sprachen. Optionsnamen, Halbtonzahlen, Eingrenzung und Lösung geprüft |
-| C1 | `notation.l1.staff.positions.exercises` | 6 Namens- und 4 Positionsfragen. 128 Layouts gegen Notenkopf-y, benachbarte Linien und Zwischenräume, alle 9 Zielpositionen |
+| C1 | `notation.l1.staff.positions.exercises` | 6 Namens- und 4 Positionsfragen. 128 Layouts gegen Notenkopf-y, benachbarte Linien und Zwischenräume, alle 9 Zielpositionen. Am oberen und unteren Rand gibt es je einen zulässigen Nachbarn. Zwei weitere unterschiedliche Positionen ergänzen dort die Auswahl |
 | C2 | `notation.l1.keyboard.steps.exercises` | 4 Wissens- und 6 Schrittfragen. 128 MIDI-Differenzen im Fenster 60–71 mit E→F und E→Fis |
 | C3 | `notation.l1.keyboard.accidentals.exercises` | Je 2 bisherige Namens- und Auflösungsfragen. 128 Layouts mit ♮ am zweiten Ton, U+E261, korrekte MIDI-Lösung, beide Vorzeichen und alterierter Distraktor. Zusätzliche Gegenrechnung in `staff-keyboard.tonal.test.ts` |
 
