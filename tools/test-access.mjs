@@ -94,7 +94,11 @@ try {
   check(publicPolicy.data.policy.model, 'energy', 'Chosen model');
   check(publicPolicy.data.policy.checkoutEnabled, false, 'Checkout closed by default');
   check(publicPolicy.data.policy.adsEnabled, false, 'No ads SDK');
-  check((await own(a)).data.remaining, 30, 'Initial full energy');
+  check((await own(a)).data.remaining, null, 'No limit while checkout is closed');
+  check((await reserve(a, 'before-checkout')).status, 200, 'A free launch allows a new session');
+  check((await own(a)).data.used, 0, 'Checkout closed spends no balance');
+  sql("update access_policy set policy=jsonb_set(policy,'{checkoutEnabled}','true') where id;");
+  check((await own(a)).data.remaining, 30, 'Initial full energy once checkout opens');
   check((await call('/functions/v1/access')).status, 401, 'Guest cannot reserve server energy');
   const one = await Promise.all([reserve(a, 'a'), reserve(a, 'a')]);
   check(
@@ -266,6 +270,7 @@ try {
     'Access/cancellation: ' + checks + ' real local API checks passed. No payment or email sent.',
   );
 } finally {
+  sql("update access_policy set policy=jsonb_set(policy,'{checkoutEnabled}','false') where id;");
   for (const id of receipts) sql("delete from cancellation_requests where id='" + id + "';");
   for (const id of users)
     check(

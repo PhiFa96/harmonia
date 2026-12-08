@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { catalogue } from './authoring.ts';
 import { lessonPlan } from './lesson-flow.ts';
 import {
-  DEFAULT_ACCESS_POLICY as policy,
+  DEFAULT_ACCESS_POLICY,
   refillEnergy,
   guestAccessStatus,
   accessSourceDetails,
@@ -10,6 +10,7 @@ import {
   preparedAdSlot,
 } from './access.ts';
 import { cancellationRequestSchema } from './cancellation.ts';
+const policy = { ...DEFAULT_ACCESS_POLICY, checkoutEnabled: true };
 describe('Regenerating energy and canonical access', () => {
   it('preserves fractions, clamps full energy and rejects backward-clock refills', () => {
     const state = { balance: 0, refilledAt: 0, revision: 1 };

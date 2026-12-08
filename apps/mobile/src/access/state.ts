@@ -5,11 +5,14 @@ import {
   accessGrantSchema,
   accessStatusSchema,
   accessSourceDetails,
+  guestAccessStatus,
 } from '@harmonia/content';
 import type { AccessSource, AccessStatus, AccessGrant } from '@harmonia/content';
 import { useAuthState } from '@/auth';
 import { useDeviceState } from '@/state/device';
 import { configuredAuth } from '@/auth/config';
+import { premiumCheckoutAvailable, useBilling } from '@/billing/store';
+import { legalReady } from '@/legal/config';
 import { getAccessRepository } from './storage.ts';
 export const useAccess = create<{
   owner: string;
@@ -23,6 +26,12 @@ export const accessOwner = () => {
 };
 let generation = 0,
   previous: string | undefined;
+function configuredCheckout(owner: string) {
+  return (
+    owner !== 'guest' && legalReady() && premiumCheckoutAvailable(useBilling.getState(), owner)
+  );
+}
+
 async function request(path: string, body?: unknown) {
   const config = configuredAuth(),
     owner = accessOwner(),
@@ -65,8 +74,9 @@ export async function refreshAccess() {
           revision = cached.revision;
         }
       }
-      status = await repo.guestStatus(policy, Date.now(), revision);
+      status = await repo.guestStatus({ ...policy, checkoutEnabled: false }, Date.now(), revision);
     } else status = accessStatusSchema.parse(await request(''));
+    if (!configuredCheckout(owner)) status = { ...status, used: 0, remaining: null };
     await repo.saveStatus(owner, status);
     if (token === generation && owner === accessOwner())
       useAccess.setState({ status, loading: false, error: false });
@@ -88,7 +98,7 @@ export function initializeAccess() {
   }
 }
 useAuthState.subscribe(initializeAccess);
-/** Existing authorized runs can finish offline; new account starts require a server decision. */
+/** Core practice stays available offline. Higher levels retain the server's entitlement decision. */
 export async function authorizeStart(id: string, source: AccessSource): Promise<AccessGrant> {
   const owner = accessOwner(),
     repo = await getAccessRepository(),
@@ -96,24 +106,50 @@ export async function authorizeStart(id: string, source: AccessSource): Promise<
   if (owner !== accessOwner()) throw new Error('Access identity');
   if (cached) return cached;
   let grant: AccessGrant;
+  const { cost, level } = accessSourceDetails(catalogue, source);
+  const allowWithoutCheckout = () => {
+    const current = useAccess.getState();
+    const previous = current.owner === owner ? current.status : null;
+    const policy = { ...(previous?.policy ?? DEFAULT_ACCESS_POLICY), checkoutEnabled: false };
+    if (level > policy.freeMaxLevel) throw new Error('Access unavailable');
+    return accessGrantSchema.parse({
+      allowed: true,
+      reason: 'allowed',
+      id,
+      cost,
+      status: {
+        ...guestAccessStatus(policy, null, Date.now(), previous?.revision ?? 1),
+        tier: previous?.tier ?? 'free',
+      },
+    });
+  };
   if (owner === 'guest') {
     let current = useAccess.getState().status;
     if (!current) {
       await refreshAccess();
       current = useAccess.getState().status;
     }
-    if (!current) throw new Error('Access unavailable');
-    const { cost, level } = accessSourceDetails(catalogue, source);
+    const status = current ?? guestAccessStatus(DEFAULT_ACCESS_POLICY, null, Date.now());
     grant = await repo.reserveGuest(
       id,
       source,
       cost,
       level,
-      current.policy,
+      { ...status.policy, checkoutEnabled: false },
       Date.now(),
-      current.revision,
+      status.revision,
     );
-  } else grant = accessGrantSchema.parse(await request('', { id, source }));
+  } else if (level <= DEFAULT_ACCESS_POLICY.freeMaxLevel && !configuredCheckout(owner)) {
+    grant = allowWithoutCheckout();
+  } else {
+    try {
+      grant = accessGrantSchema.parse(await request('', { id, source }));
+      if (grant.reason === 'limit' && !configuredCheckout(owner)) grant = allowWithoutCheckout();
+    } catch (error) {
+      if (level > DEFAULT_ACCESS_POLICY.freeMaxLevel || owner !== accessOwner()) throw error;
+      grant = allowWithoutCheckout();
+    }
+  }
   if (owner !== accessOwner()) throw new Error('Access identity');
   await repo.save(owner, source, grant);
   await repo.saveStatus(owner, grant.status);

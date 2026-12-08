@@ -1,3 +1,4 @@
+import Constants from 'expo-constants';
 import { useEffect, useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
@@ -6,6 +7,7 @@ import { LAYOUT, SPACE } from '@harmonia/ui';
 import { AppText, Button, Card } from '@harmonia/ui/native';
 import { useBilling, purchaseBilling, restoreBilling, refreshBilling } from '@/billing/state';
 import { useAccess, refreshAccess } from '@/access/state';
+import { premiumCheckoutAvailable } from '@/billing/store';
 import { legalConfig, legalReady } from '@/legal/config';
 import { useLocale } from '@/i18n';
 import { EnergyCard } from '@/components/energy-card';
@@ -19,12 +21,13 @@ export default function PaywallScreen() {
     access = useAccess();
   const [period, setPeriod] = useState<'monthly' | 'annual'>('monthly'),
     [linkError, setLinkError] = useState(false);
+  const core = Constants.expoConfig?.extra?.['releaseScope'] === 'kern-v1';
+  const tiers = core ? (['free', 'premium'] as const) : (['free', 'premium', 'max'] as const);
   const legal = legalConfig(),
     reason =
       params.reason === 'onboarding' ||
       params.reason === 'limit' ||
-      params.reason === 'premium' ||
-      params.reason === 'tutor'
+      (!core && (params.reason === 'premium' || params.reason === 'tutor'))
         ? params.reason
         : 'settings';
   useEffect(() => {
@@ -34,9 +37,13 @@ export default function PaywallScreen() {
     trackAnalytics({ name: 'paywall_viewed', reason });
   }, [reason]);
   const active = access.status?.tier !== 'free' && !!access.status;
+  const checkout =
+    access.status?.policy.checkoutEnabled === true &&
+    (!core || premiumCheckoutAvailable(billing, access.owner));
+  const offers = billing.offers.filter((offer) => !core || offer.tier === 'premium');
   const canBuy =
     legalReady() &&
-    access.status?.policy.checkoutEnabled &&
+    checkout &&
     billing.phase === 'ready' &&
     billing.status?.configured &&
     !billing.busy &&
@@ -66,16 +73,16 @@ export default function PaywallScreen() {
             onPress={close}
           />
           <EnergyCard offer={false} />
-          <AppText variant="title2">{t('paywall.compare')}</AppText>
+          <AppText variant="title2">{t(core ? 'paywall.compare_core' : 'paywall.compare')}</AppText>
           <View style={styles.compare}>
-            {(['free', 'premium', 'max'] as const).map((tier) => (
+            {tiers.map((tier) => (
               <Card key={tier} style={styles.column}>
                 <AppText variant="title3">{t(`billing.tier_${tier}`)}</AppText>
-                <AppText>{t(`paywall.course_${tier}`)}</AppText>
+                <AppText>{t(core ? 'paywall.course_free' : `paywall.course_${tier}`)}</AppText>
                 <AppText>
-                  {t(tier === 'free' ? 'paywall.energyLimited' : 'paywall.unlimited')}
+                  {t(tier === 'free' && checkout ? 'paywall.energyLimited' : 'paywall.unlimited')}
                 </AppText>
-                <AppText>{t(`paywall.tutor_${tier}`)}</AppText>
+                {core ? null : <AppText>{t(`paywall.tutor_${tier}`)}</AppText>}
                 {tier === 'max' ? (
                   <AppText variant="footnote" tone="muted">
                     {t('paywall.maxPreparing')}
@@ -121,8 +128,8 @@ export default function PaywallScreen() {
               )}
             </AppText>
           ) : null}
-          {billing.offers
-            .filter((o) => o.period === period)
+          {offers
+            .filter((offer) => offer.period === period)
             .map((offer) => (
               <Card key={offer.id}>
                 <AppText variant="title3">{t(`billing.tier_${offer.tier}`)}</AppText>
@@ -144,7 +151,7 @@ export default function PaywallScreen() {
                 />
               </Card>
             ))}
-          {!billing.offers.length ? <AppText>{t('billing.noOffers')}</AppText> : null}
+          {!offers.length ? <AppText>{t('billing.noOffers')}</AppText> : null}
           {billing.notice ? (
             <AppText aria-live="polite">{t(`billing.${billing.notice}`)}</AppText>
           ) : null}

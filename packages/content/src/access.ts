@@ -172,8 +172,8 @@ export function guestAccessStatus(
     fullAt: new Date(
       energy.refilledAt + (policy.energyCapacity - energy.balance) * interval,
     ).toISOString(),
-    used: policy.energyCapacity - energy.balance,
-    remaining: energy.balance,
+    used: policy.checkoutEnabled ? policy.energyCapacity - energy.balance : 0,
+    remaining: policy.checkoutEnabled ? energy.balance : null,
   };
 }
 /** Future ad insertion points: never render during an exercise and never for paid learners. */
