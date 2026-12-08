@@ -4,7 +4,7 @@ Verwendet den integrierten Kern-Build aus R1–R5. E5 lässt den Rhythmus-Übung
 
 ## Maestro auf iOS und Android
 
-Die Abläufe in `e2e/mobile/kern/` verwenden die installierte App-ID über `APP_ID` und wählen Deutsch. Zuerst eine entbehrliche Staging-Installation mit integrierten R1–R5 und die Geräte-ID auswählen. Der Onboarding-Ablauf und die ihn aufrufenden Abläufe leeren die lokalen App-Daten. Für Einstufung und Lektion braucht der Build einen Stufe-1-Katalog mit geeigneten Aufgaben, etwa einen privaten Prüfbau mit internen Daten. Für den verteilten Beta-Build gilt ausschließlich der öffentliche geprüfte Katalog.
+Die Abläufe in `e2e/mobile/kern/` verwenden die installierte App-ID über `APP_ID` und wählen Deutsch. Zuerst eine entbehrliche Staging-Installation mit integrierten R1–R5 und die Geräte-ID auswählen. Der Onboarding-Ablauf und die ihn aufrufenden Abläufe leeren die lokalen App-Daten. Einstufung und Lektion brauchen einen veröffentlichten Stufe-1-Katalog mit geeigneten Aufgaben. Bis zur Inhaltsfreigabe lassen sich diese Bedienabläufe im normalen Vorschau-Build mit internen Daten proben. Der tatsächliche Kern- und Beta-Build verwendet den gemeinsamen veröffentlichten Katalog.
 
 ```sh
 maestro --device "$HARMONIA_DEVICE" test -e APP_ID="$HARMONIA_APP_ID" e2e/mobile/kern/onboarding.yaml
@@ -52,4 +52,4 @@ VoiceOver am iPhone, TalkBack unter Android und mit Tastatur im Web NVDA mit Fir
 - iOS: EAS-Profil `beta` mit TestFlight-Gruppe, geprüftem Build und EAS-Bindung ausführen. Android: dasselbe Build-Profil verwenden und den konkreten Build im internen Test von Play als Entwurf prüfen.
 - Web: `beta:build:web` erstellt den Kandidaten mit `kern-v1`; `beta:serve:web` schützt App, Anleitungen und Assets über den bestehenden Zugang. Kandidat und Freigabe sind an Commit, öffentlichen Katalog und Umfang gebunden. Die Beta-Hinweise gibt es in DE, en-US und en-GB.
 
-Lokal geprüft wurden die Beta-Werkzeuge und lokalisierte Anleitungen. Native Maestro-Läufe benötigen eine installierte App, Geräte und eine Staging-Bindung.
+Lokal bestanden 15 Beta-Werkzeugtests. Die elf Maestro-Dateien wurden als YAML geprüft. Die vier Geräteplätze, Grenzwerte und ungültige Messreihen wurden mit synthetischen Eingaben geprüft. Native Maestro-Läufe benötigen eine installierte App, Geräte und eine Staging-Bindung.
