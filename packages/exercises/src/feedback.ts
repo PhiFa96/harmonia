@@ -67,6 +67,7 @@ import {
 import {
   isKnowledgeItem,
   measureGapFact,
+  questionFact,
   knowledgeChoiceFact,
   knowledgeFactId,
   orderedValues,
@@ -501,6 +502,8 @@ export function exercisePrompt(item: ExerciseItem, locale: TextLocale): string {
     return translate(locale, `exercise.question_listening_${item.question}`);
   if (isIntervalReadingItem(item))
     return translate(locale, `exercise.question_interval_${item.question}`);
+  if (item.type === 'KNOWLEDGE_MC' && item.barlineGlyph)
+    return translate(locale, 'exercise.question_barlineSymbol');
   if (item.type === 'KNOWLEDGE_MC' && item.presentation)
     return translate(
       locale,
@@ -726,7 +729,7 @@ export function exerciseFeedback(
         ? translate(locale, 'exercise.measureGapExplanation', knowledgeValues(item, locale))
         : item.type === 'ORDER'
           ? translate(locale, 'exercise.orderExplanation', knowledgeValues(item, locale))
-          : (item.type === 'MATCH' ? item.facts : [item.fact])
+          : (item.type === 'MATCH' ? item.facts : [questionFact(item)])
               .map((fact) =>
                 translate(locale, 'exercise.knowledgeExplanation', {
                   term: knowledgeFactLabel(fact, locale),
@@ -936,6 +939,12 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
       values: {},
     };
   }
+  if (item.type === 'KNOWLEDGE_MC' && item.barlineGlyph)
+    return {
+      level,
+      key: level === 1 ? 'exercise.barlineStrategy' : 'exercise.choiceHint2',
+      values: {},
+    };
   if (item.type === 'KNOWLEDGE_MC' && item.presentation)
     return {
       level,
@@ -1191,6 +1200,8 @@ export function exerciseDescription(item: ExerciseItem, locale: TextLocale): str
   if (isVoiceItem(item)) return exercisePrompt(item, locale);
   if (item.type === 'CONTEXT_CHOICE') return contextPrompt(item, locale);
   if (item.type === 'LISTENING_CHOICE') return exercisePrompt(item, locale);
+  if (item.type === 'KNOWLEDGE_MC' && item.barlineGlyph)
+    return translate(locale, `exercise.barlineShape_${item.barlineGlyph}`);
   if (item.type === 'KNOWLEDGE_MC' && item.presentation === 'symbol' && 'duration' in item.fact)
     return durationSymbolDescription(
       { kind: item.fact.topic === 'rests' ? 'rest' : 'note', duration: item.fact.duration },

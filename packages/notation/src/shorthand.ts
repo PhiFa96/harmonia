@@ -43,6 +43,7 @@ import {
   DEFAULT_KEY_SIGNATURE,
   DEFAULT_TIME_SIGNATURE,
   keySignature,
+  repeatSection,
   note,
   rest,
 } from './score.ts';
@@ -81,11 +82,13 @@ export function parseScore(text: string): Score {
   if (lines.length === 0) {
     throw new SyntaxError('Leere Kurzschreibweise');
   }
-  return {
+  const score = {
     staves: lines.map((line, i) =>
       parseStaff(line, lines.length > 1 ? `System ${String(i + 1)}: ` : ''),
     ),
   };
+  repeatSection(score);
+  return score;
 }
 
 function parseStaff(line: string, prefix: string): Staff {
@@ -112,10 +115,20 @@ function parseStaff(line: string, prefix: string): Staff {
       }
       return;
     }
-    const voices = segment.split('&').map((voiceText, v) => ({
+    const repeatStart = segment.startsWith(':');
+    const repeatEnd = segment.endsWith(':');
+    const music = segment.replace(/^:|:$/gu, '').trim();
+    if (!music || (repeatEnd && index === segments.length - 1 && !line.trimEnd().endsWith('|')))
+      throw new SyntaxError(`${where}: Wiederholungszeichen muss am Taktstrich stehen`);
+    const voices = music.split('&').map((voiceText, v) => ({
       events: parseEvents(voiceText.trim(), `${where}, Stimme ${String(v + 1)}`),
     }));
-    measures.push(hasChanges(pending) ? { changes: pending, voices } : { voices });
+    measures.push({
+      ...(hasChanges(pending) ? { changes: pending } : {}),
+      ...(repeatStart ? { repeatStart: true } : {}),
+      ...(repeatEnd ? { repeatEnd: true } : {}),
+      voices,
+    });
     pending = {};
   });
   if (hasChanges(pending)) {
@@ -302,6 +315,7 @@ function withSyntaxError<T>(action: () => T, where: string, token: string): T {
  * und bei Wechseln im ersten Takt (die gehören als Angaben zum System).
  */
 export function formatScore(score: Score): string {
+  repeatSection(score);
   return score.staves.map(formatStaff).join('\n');
 }
 
@@ -324,9 +338,14 @@ function formatStaff(staff: Staff): string {
           ...(m.changes.timeSignature ? [formatTime(m.changes.timeSignature)] : []),
         ]
       : [];
-    return [...changes, m.voices.map(formatVoice).join(' & ')];
+    const music = m.voices.map(formatVoice).join(' & ');
+    return [...changes, (m.repeatStart ? ': ' : '') + music + (m.repeatEnd ? ' :' : '')];
   });
-  return [...header, ...measures].join(' | ');
+  const source = [...header, ...measures]
+    .join(' | ')
+    .replace(/\| :/gu, '|:')
+    .replace(/: \|/gu, ':|');
+  return staff.measures.at(-1)?.repeatEnd ? source + '|' : source;
 }
 
 /** Ohne Tonart und ohne Vorzeichen lässt die Kopfzeile die Vorzeichnung weg; bei Wechseln wird sie immer geschrieben. */

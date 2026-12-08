@@ -982,7 +982,7 @@ test('Inhaltsreferenzen dürfen keine JavaScript-Prototypen als Textpfad verwend
   rejects(data, /Unzulässiger Textpfad/);
 });
 
-test('15 Notenwert-Beispiele: unabhängige Viertel-Tabelle prüft Klang, Stille und vollständige Takte', () => {
+test('16 Notenwert-Beispiele: unabhängige Viertel-Tabelle prüft Klang, Stille und vollständige Takte', () => {
   const patterns = [
     [4],
     [2, 2],
@@ -997,6 +997,7 @@ test('15 Notenwert-Beispiele: unabhängige Viertel-Tabelle prüft Klang, Stille 
     [2, -2],
     [2, -1, 1],
     [2, 2, 1, -1, 2],
+    [2, 2, 1, -1, 2, 1, -1, 2],
     [2, -1, 0.5, 0.5],
     [2, 1, 0.5, 0.25, -0.25],
   ];

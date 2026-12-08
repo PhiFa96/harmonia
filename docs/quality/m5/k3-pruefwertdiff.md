@@ -1,8 +1,8 @@
 # M5 K3 – Prüfwertdiff
 
-Vergleich aller 1171 bisherigen Datensätze mit dem kumulativen Stand von A–C3 gegen `4eff36d`. Beide Stände wurden mit dem jeweiligen normalisierten Katalog und `createProtocol(…).subject(…)` berechnet.
+Vergleich aller 1171 bisherigen Datensätze mit dem kumulativen Stand von A–C4 gegen `4eff36d`. Beide Stände wurden mit dem jeweiligen normalisierten Katalog und `createProtocol(…).subject(…)` berechnet.
 
-Verglichen wurden 1171 Datensätze. Geänderte bestehende Prüfwerte **74**, neue Datensätze **0**, identische Prüfwerte **1097**. Jede geänderte oder neue Zeile steht auf Version 36 und `entwurf`. Das Freigabeprotokoll ist bytegleich.
+Verglichen wurden 1172 Datensätze. Geänderte bestehende Prüfwerte **74**, neue Datensätze **1**, identische Prüfwerte **1097**. Jede geänderte oder neue Zeile steht auf Version 36 und `entwurf`. Das Freigabeprotokoll ist bytegleich.
 
 | Datensatz | Version | SHA-256 vorher | SHA-256 nachher | Grund |
 | --- | --- | --- | --- | --- |
@@ -71,15 +71,27 @@ Verglichen wurden 1171 Datensätze. Geänderte bestehende Prüfwerte **74**, neu
 | `rhythm.l1.simple-meter.card-rests` | 8 → 36 | `dce5ca62e4e51682ee6cb863c75a585ef2e508a91409b727532a915f3b0a8bda` | `74d282706f2ac531e2b2aa6db143907e6645ea0a21d4c8e338571ce0c2a7f783` | A1 · `content.simpleMeterStart.restsEighthCaption` |
 | `rhythm.l1.simple-meter.count-in` | 34 → 36 | `7eeff2aac946e46736ca426b950ed0d78ca1abeb7e88e437e073f09328559aee` | `fe788a8eb0be9fbaab7cbc2567de4e9d8eaef5d3d85a360ce8ed983c14da85e7` | Geänderte Quellen `rhythm.l1.simple-meter.card-complete` |
 | `rhythm.l1.simple-meter.read` | 34 → 36 | `a52925cd5e73bb4453efb8a372f9335ac85f4f6b1dcb59dfe8b22daca51ac894` | `a42edb85b2677049f0632501a1010e5d3f59da6ec654fe541cc4ebc477f9f618` | Geänderte Quellen `rhythm.l1.simple-meter.card-rests` |
-| `rhythm.l1.values.article` | 34 → 36 | `c3ca24f8e1e105dbb1291a4756a90d639a6e3160d18c0f8b749b6b6b93c680ed` | `60275afdd9d0e711a7dd0151b8522c59d5cda46cdfbfd4311e83ec610c6a5c66` | A10 · `content.valuesStart.shortBody` |
+| `rhythm.l1.values.article` | 34 → 36 | `c3ca24f8e1e105dbb1291a4756a90d639a6e3160d18c0f8b749b6b6b93c680ed` | `bf3c25d2198782cd1c1e9b83780fc3b63a6f36401de24eb9e4598e114b4a4213` | A10 · `content.valuesStart.shortBody`, C4 · neues Wiederholungsbeispiel und Lerntext |
+| `rhythm.l1.values.card-repeat` | neu → 36 | — | `fd23ae1b3d18d9769d93045024352ffd0922072ab3f954faba6de9b14ca64e63` | C4 · neues Wiederholungsbeispiel und Lerntext |
 | `rhythm.l1.values.card-short` | 7 → 36 | `56748fb98656ed6d70340756ff69f560e5078e5aa6de12328371499765ba6476` | `59b9a7c9ffbe998bd45354f776d43a5cd7dd0cab30d22c1c756702ed95b58285` | A10 · `content.valuesStart.shortBody` |
-| `rhythm.l1.values.fill` | 7 → 36 | `613135845fb031fd2bd9e666258149d54ff1ccae9990d8a33c8fe656298a016e` | `09b2764c70e0eccfd808bbf30154254d99495166e4df30d96ba1799db25735bb` | Geänderte Quellen `rhythm.l1.values.fill.exercises` |
-| `rhythm.l1.values.fill.exercises` | 7 → 36 | `0a68463a281dd5749966bfe93265d401f9a042ab2ce66b17cde34cf11abe5e15` | `5ec8cc223a3bf6a5aa3c3a61775505d0abd26370390e9aa90813af156c68a4d9` | B · Strategie für zwei Taktstrichbegriffe |
+| `rhythm.l1.values.fill` | 7 → 36 | `613135845fb031fd2bd9e666258149d54ff1ccae9990d8a33c8fe656298a016e` | `8ad943ad49dce9a144aedbeaf9bc939ce62faf5cb2f314e3c894825b6eb68455` | Geänderte Quellen `rhythm.l1.values.card-repeat`, `rhythm.l1.values.fill.exercises` |
+| `rhythm.l1.values.fill.exercises` | 7 → 36 | `0a68463a281dd5749966bfe93265d401f9a042ab2ce66b17cde34cf11abe5e15` | `9f1c0e1d4c54308c4daee35ff61181f874bd58f76dfdee90dab1af463add737e` | C4 · vier gezeichnete Taktstriche und Eingrenzung |
 | `rhythm.l1.values.notes` | 34 → 36 | `3a8cae43b4a127f22b293089179711381e6cf631f613e1fb6a8d2d126be39ad6` | `f93e108a6b7181cb2ab53da775ae942b7ab3fe92c5a93c7c13aeec6377dbd070` | Geänderte Quellen `rhythm.l1.values.card-short` |
 | `world.l5.context.lesson2` | 31 → 36 | `023312295beba32a030975d9a91cd0eccc4d84bad86466f6a806d29450ee74f8` | `b372712d1814b38ebb09ede4b578df548f0c5a282e18065f26056754c7b44899` | Geänderte Quellen `world.l5.context.lesson2.exercises` |
 | `world.l5.context.lesson2.exercises` | 31 → 36 | `f583a9d623e212295d8e950fc569069dc65e1028f76f0aa947251b544913631c` | `56c840ab1cc8d9190ccd4515e03a2de09c78c5fc76edea775adf777bb13fa4d5` | A9 · Großschreibung der englischen Geschichtsbegriffe in Antworten und Rückmeldung |
 | `world.l5.context.lesson3` | 31 → 36 | `ae6373c56212e020a799b9cefbf857463e78ac8fab3bcf1f2290fbf5dedbe2f8` | `a0e2e35bd5f26385fe7fa64216d56cffc57b367a3aff112e4560a17a8eb73415` | Geänderte Quellen `world.l5.context.lesson3.exercises` |
 | `world.l5.context.lesson3.exercises` | 31 → 36 | `8327f376377c46eb2a6d705129c7dcee620a1318e4c1248dd23f8f2435f1bab4` | `76fa2cc33bb2974855544ca089d6e979d939ff3f290cbd1f3d3771ed25953c05` | A9 · Großschreibung der englischen Geschichtsbegriffe in Antworten und Rückmeldung |
+
+## C4 gegenüber dem K3-Arbeitsbranch
+
+Diese vier Zeilen unterscheiden die beiden Arbeitsbranches. Die Lektionsversion 36 und der feste Planschlüssel von `rhythm.l1.values.fill` sind auf beiden Branches gleich. Den kumulativen Stand von Version 36 gemeinsam ausliefern. Testdurchgänge von `rhythm.l1.values.fill`, die bereits auf dem Zwischenbranch mit Version 36 begonnen wurden, vor der C4-Prüfung neu starten.
+
+| Datensatz | SHA-256 A–C3 | SHA-256 A–C4 |
+| --- | --- | --- |
+| `rhythm.l1.values.article` | `60275afdd9d0e711a7dd0151b8522c59d5cda46cdfbfd4311e83ec610c6a5c66` | `bf3c25d2198782cd1c1e9b83780fc3b63a6f36401de24eb9e4598e114b4a4213` |
+| `rhythm.l1.values.card-repeat` | neu | `fd23ae1b3d18d9769d93045024352ffd0922072ab3f954faba6de9b14ca64e63` |
+| `rhythm.l1.values.fill` | `09b2764c70e0eccfd808bbf30154254d99495166e4df30d96ba1799db25735bb` | `8ad943ad49dce9a144aedbeaf9bc939ce62faf5cb2f314e3c894825b6eb68455` |
+| `rhythm.l1.values.fill.exercises` | `5ec8cc223a3bf6a5aa3c3a61775505d0abd26370390e9aa90813af156c68a4d9` | `9f1c0e1d4c54308c4daee35ff61181f874bd58f76dfdee90dab1af463add737e` |
 
 ## Feste Mischpläne und laufende Lektionen
 

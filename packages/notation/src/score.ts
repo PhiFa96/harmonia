@@ -66,6 +66,8 @@ export interface MeasureChanges {
 }
 
 export interface Measure {
+  readonly repeatStart?: true;
+  readonly repeatEnd?: true;
   readonly changes?: MeasureChanges;
   readonly voices: readonly Voice[];
 }
@@ -79,6 +81,33 @@ export interface Staff {
 
 export interface Score {
   readonly staves: readonly Staff[];
+}
+
+/** Eine einfache Wiederholung. Ein alleinstehendes Endzeichen verweist auf den Stückanfang. */
+export function repeatSection(score: Score): { start: number; end: number } | undefined {
+  let start: number | undefined;
+  let end: number | undefined;
+  for (const staff of score.staves) {
+    for (const [index, measure] of staff.measures.entries()) {
+      if (measure.repeatStart) {
+        if (start !== undefined || end !== undefined)
+          throw new RangeError('Nur ein Wiederholungsabschnitt ist möglich');
+        start = index;
+      }
+      if (measure.repeatEnd) {
+        if (end !== undefined) throw new RangeError('Mehrere Wiederholungsenden');
+        end = index;
+      }
+    }
+  }
+  if (start === undefined && end === undefined) return undefined;
+  if (
+    end === undefined ||
+    score.staves.length !== 1 ||
+    score.staves[0]?.measures.some((m) => m.voices.length !== 1)
+  )
+    throw new RangeError('Wiederholungen brauchen ein Endzeichen, ein System und eine Stimme');
+  return { start: start ?? 0, end };
 }
 
 // ---------------------------------------------------------------------------

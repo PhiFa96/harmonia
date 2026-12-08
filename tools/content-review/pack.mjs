@@ -18,6 +18,7 @@ import {
 import { notationSystem } from '../../packages/i18n/src/index.ts';
 import {
   durationSymbolLayout,
+  barlineSymbolLayout,
   keyboardExampleTargets,
   keyboardLabel,
   keyboardLayout,
@@ -215,6 +216,7 @@ function questionImages(item) {
   if (item.type === 'CONTEXT_CHOICE')
     return item.source.kind === 'score' ? scoreSvg(item.source.score, { endBarline: 'final' }) : '';
   if (item.type === 'KNOWLEDGE_MC') {
+    if (item.barlineGlyph) return layoutToSvg(barlineSymbolLayout(item.barlineGlyph));
     if (item.presentation === 'symbol' && 'duration' in item.fact)
       return layoutToSvg(
         durationSymbolLayout(item.fact.duration, item.fact.topic === 'rests' ? 'rest' : 'note'),

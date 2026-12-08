@@ -456,6 +456,16 @@ export const GLOSSARY = {
     enGB: { term: 'upbeat', plural: 'upbeats' },
     note: 'Ein unvollständiger erster Takt vor dem ersten Taktstrich.',
   },
+  repeatSign: {
+    category: 'notation',
+    de: {
+      term: 'Wiederholungszeichen',
+      gender: 'n',
+      genitive: 'Wiederholungszeichens',
+      plural: 'Wiederholungszeichen',
+    },
+    en: { term: 'repeat sign', plural: 'repeat signs' },
+  },
   finalBarline: {
     category: 'notation',
     de: { term: 'Schlussstrich', gender: 'm', plural: 'Schlussstriche' },

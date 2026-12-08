@@ -25,6 +25,26 @@ export const GLYPHS = {
     bBoxNE: [0.328, 3.988],
     bBoxSW: [0.008, 0],
   },
+  barlineSingle: {
+    codepoint: 57392,
+    bBoxNE: [0.144, 4],
+    bBoxSW: [0, 0],
+  },
+  barlineFinal: {
+    codepoint: 57394,
+    bBoxNE: [0.912, 4],
+    bBoxSW: [0, 0],
+  },
+  repeatLeft: {
+    codepoint: 57408,
+    bBoxNE: [1.464, 4],
+    bBoxSW: [0, 0],
+  },
+  repeatRight: {
+    codepoint: 57409,
+    bBoxNE: [1.468, 4],
+    bBoxSW: [0.004, 0],
+  },
   gClef: {
     codepoint: 57424,
     bBoxNE: [2.684, 4.392],

@@ -59,6 +59,7 @@ const maxDots = z.union([z.literal(0), z.literal(1)]).optional();
 const knowledgeParams = z
   .object({
     topics: z.array(z.enum(KNOWLEDGE_TOPICS)).nonempty(),
+    includeRepeats: z.literal(true).optional(),
     maxDots,
     maxAccidentals: z.union([z.literal(1), z.literal(2)]).optional(),
   })
@@ -347,6 +348,7 @@ export const exerciseSpecSchema = z
       return {
         type: value.type,
         params: {
+          ...(value.params.includeRepeats ? { includeRepeats: true as const } : {}),
           ...(value.params.presentation ? { presentation: value.params.presentation } : {}),
           topics: value.params.topics,
           ...(value.params.maxDots === undefined ? {} : { maxDots: value.params.maxDots }),
@@ -359,6 +361,7 @@ export const exerciseSpecSchema = z
       return {
         type: value.type,
         params: {
+          ...(value.params.includeRepeats ? { includeRepeats: true as const } : {}),
           topics: value.params.topics,
           ...(value.params.maxDots === undefined ? {} : { maxDots: value.params.maxDots }),
           ...(value.params.count === undefined ? {} : { count: value.params.count }),
@@ -565,8 +568,17 @@ export const exampleSchema = z
   })
   .strict()
   .refine((value) => !(value.pulse && value.keyboard), 'Ein Beispiel hat nur eine Darstellungsart')
-  .superRefine(({ score: source, keyboard, staffPresentation }, context) => {
-    if (!keyboard) return;
+  .superRefine(({ score: source, keyboard, pulse, staffPresentation }, context) => {
+    const repeat = /\|\s*:|:\s*\|/u.test(source);
+    if (!keyboard && !repeat) return;
+    if (repeat && pulse) {
+      context.addIssue({
+        code: 'custom',
+        path: ['pulse'],
+        message: 'Pulsübungen haben keine Wiederholungszeichen',
+      });
+      return;
+    }
     if (staffPresentation === 'parts') {
       context.addIssue({
         code: 'custom',

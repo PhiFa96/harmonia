@@ -1,3 +1,4 @@
+import { BARLINE_SIGNS, barlineKind } from '@harmonia/notation';
 import {
   addFractions,
   fraction,
@@ -144,6 +145,7 @@ export function isKnowledgeItem(item: ExerciseItem): item is KnowledgeExerciseIt
 export function knowledgeFacts(
   topic: KnowledgeTopic,
   maxAccidentals: 1 | 2 = 2,
+  includeRepeats = false,
 ): readonly KnowledgeFact[] {
   if (![1, 2].includes(maxAccidentals)) throw new RangeError('Ungültiger Wissens-Vorzeichenumfang');
   if (isHistoryTopic(topic)) return HISTORY_FACTS[topic].map((kind) => ({ topic, kind }));
@@ -167,7 +169,11 @@ export function knowledgeFacts(
         .filter((alter) => Math.abs(alter) <= maxAccidentals)
         .map((alter) => ({ topic, alter }));
     case 'barlines':
-      return (['single', 'final'] as const).map((kind) => ({ topic, kind }));
+      return (
+        includeRepeats
+          ? (['single', 'final', 'repeatStart', 'repeatEnd'] as const)
+          : (['single', 'final'] as const)
+      ).map((kind) => ({ topic, kind }));
     case 'rests':
     case 'noteValues':
       return VALUES.flatMap((value) =>
@@ -232,6 +238,8 @@ export function knowledgeFactId(fact: KnowledgeFact): string {
 function topics(params: KnowledgeParams): readonly KnowledgeTopic[] {
   if (!params.topics.length || params.topics.some((topic) => !KNOWLEDGE_TOPICS.includes(topic)))
     throw new RangeError('Ungültige Wissensthemen');
+  if (params.includeRepeats && params.topics.some((topic) => topic !== 'barlines'))
+    throw new RangeError('Wiederholungsbegriffe gehören zu Taktstrichen');
   return [...new Set(params.topics)];
 }
 function durationLimit(params: DurationLimits, allowed: readonly string[]) {
@@ -243,7 +251,7 @@ function durationLimit(params: DurationLimits, allowed: readonly string[]) {
     throw new RangeError('Punktierungsgrenze nur für Noten- und Pausenwerte');
 }
 function factsFor(topic: KnowledgeTopic, params: KnowledgeParams) {
-  return knowledgeFacts(topic, params.maxAccidentals).filter(
+  return knowledgeFacts(topic, params.maxAccidentals, params.includeRepeats).filter(
     (fact) => !('duration' in fact) || fact.duration.dots <= (params.maxDots ?? 1),
   );
 }
@@ -301,6 +309,7 @@ export function generateKnowledge(params: KnowledgeMcParams, rng: Rng): Knowledg
   durationLimit(params, allowed);
   if (
     params.presentation !== undefined &&
+    !(params.presentation === 'symbol' && params.includeRepeats) &&
     (!['symbol', 'measure-gap'].includes(params.presentation) ||
       allowed.some((topic) => !['noteValues', 'rests'].includes(topic)) ||
       params.maxDots !== 0)
@@ -316,6 +325,9 @@ export function generateKnowledge(params: KnowledgeMcParams, rng: Rng): Knowledg
   return {
     type: 'KNOWLEDGE_MC',
     fact,
+    ...(params.presentation === 'symbol' && fact.topic === 'barlines'
+      ? { barlineGlyph: BARLINE_SIGNS[fact.kind] }
+      : {}),
     ...(params.presentation ? { presentation: params.presentation } : {}),
     ...(gap ? { gap } : {}),
     choices: options(knowledgeFactId(fact), facts.map(knowledgeFactId), rng),
@@ -433,13 +445,26 @@ export function orderAnswerValues(item: OrderItem, answer: string): readonly str
     ? values
     : undefined;
 }
+export function questionFact(item: KnowledgeItem): KnowledgeFact {
+  if (item.barlineGlyph) return { topic: 'barlines', kind: barlineKind(item.barlineGlyph) };
+  return item.gap ? measureGapFact(item.gap) : item.fact;
+}
+
 export function knowledgeChoiceFact(
   item: KnowledgeItem | MatchItem,
   id: string,
 ): KnowledgeFact | undefined {
-  return (item.type === 'MATCH' ? item.facts : knowledgeFacts(item.fact.topic)).find(
-    (fact) => knowledgeFactId(fact) === id,
-  );
+  return (
+    item.type === 'MATCH'
+      ? item.facts
+      : knowledgeFacts(
+          questionFact(item).topic,
+          2,
+          item.choices.some(
+            (choice) => choice === 'barlines:repeatStart' || choice === 'barlines:repeatEnd',
+          ),
+        )
+  ).find((fact) => knowledgeFactId(fact) === id);
 }
 export function knowledgeStatuses(item: MatchItem | OrderItem, answer: string): readonly boolean[] {
   const expected =

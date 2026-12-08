@@ -116,8 +116,10 @@ describe('Notenwerte und Pausen im Lektionsspieler', () => {
     const count = session.initial.items.length;
     expect(lessonPlan(catalogue, session.lesson.id)?.newCount).toBe(newCount);
     for (const item of session.initial.items) {
-      if (item.type === 'KNOWLEDGE_MC' && item.presentation)
-        expect(screen.getByTestId(item.gap ? 'measure-gap' : 'duration-symbol')).toBeTruthy();
+      if (item.type === 'KNOWLEDGE_MC' && item.presentation) {
+        const symbol = item.barlineGlyph ? 'barline-symbol' : 'duration-symbol';
+        expect(screen.getByTestId(item.gap ? 'measure-gap' : symbol)).toBeTruthy();
+      }
       expect(screen.queryByRole('button', { name: 'Gerade nicht hören' })).toBeNull();
       await answer(item);
       expect(screen.getByText('Richtig!')).toBeTruthy();

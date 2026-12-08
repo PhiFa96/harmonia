@@ -1553,6 +1553,18 @@ export const enUS = {
       'One $t(glossary:notes.half_one) equals two $t(glossary:notes.quarter_other); two $t(glossary:notes.eighth_other) or four $t(glossary:notes.sixteenth_other) equal one $t(glossary:notes.quarter_one). The missing value must fit exactly.',
     knowledgeRestDuration:
       'Silence for {{value}} × the duration of a $t(glossary:notes.whole_one).',
+    question_barlineSymbol: 'Which sign is shown?',
+    knowledge_barlines_repeatStart: 'Start $t(glossary:repeatSign_one)',
+    knowledge_barlines_repeatEnd: 'End $t(glossary:repeatSign_one)',
+    knowledgeDefinition_barlines_repeatStart: 'The section to be played again begins here.',
+    knowledgeDefinition_barlines_repeatEnd:
+      'Play the section once more. If there is no opening sign, begin again at the start of the piece.',
+    barlineShape_repeatLeft:
+      'Two vertical lines, thick on the left and thin on the right, with two dots to their right.',
+    barlineShape_repeatRight:
+      'Two dots followed by a thin vertical line and a thick vertical line.',
+    barlineShape_barlineFinal: 'A thin vertical line followed by a thick vertical line.',
+    barlineShape_barlineSingle: 'One thin vertical line.',
     knowledge_barlines_single: '$t(glossary:barline_one)',
     knowledge_barlines_final: '$t(glossary:finalBarline_one)',
     knowledgeDefinition_barlines_single:

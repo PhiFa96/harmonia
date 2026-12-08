@@ -91,7 +91,7 @@ export function itemVariantKey(item: ExerciseItem): string {
   if (isIntervalReadingItem(item))
     return JSON.stringify([item.type, item.question, intervalReadingAnswer(item)]);
   if (item.type === 'KNOWLEDGE_MC')
-    return JSON.stringify([item.type, knowledgeFactId(item.fact), ...(item.gap ? [item.gap] : [])]);
+    return JSON.stringify([item.type, expectedAnswer(item), ...(item.gap ? [item.gap] : [])]);
   if (item.type === 'MATCH')
     return JSON.stringify([item.type, item.facts.map(knowledgeFactId).sort()]);
   if (item.type === 'ORDER')

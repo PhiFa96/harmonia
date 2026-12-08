@@ -7,7 +7,7 @@ import { listeningAnswer } from './listening.ts';
 import { equals, intervalBetween, keySignature } from '@harmonia/theory';
 import {
   knowledgeFactId,
-  measureGapFact,
+  questionFact,
   matchAnswerId,
   matchAnswerValues,
   orderedValues,
@@ -71,8 +71,7 @@ export function expectedAnswer(item: ExerciseItem): string {
   if (item.type === 'CONTEXT_CHOICE') return contextAnswer(item);
   if (item.type === 'LISTENING_CHOICE') return listeningAnswer(item);
   if (isIntervalReadingItem(item)) return intervalReadingAnswer(item);
-  if (item.type === 'KNOWLEDGE_MC')
-    return knowledgeFactId(item.gap ? measureGapFact(item.gap) : item.fact);
+  if (item.type === 'KNOWLEDGE_MC') return knowledgeFactId(questionFact(item));
   if (item.type === 'MATCH') return matchAnswerId(item.facts.map(knowledgeFactId));
   if (item.type === 'ORDER') return orderAnswerId(orderedValues(item).map(orderValueId));
   if (isRhythmItem(item))

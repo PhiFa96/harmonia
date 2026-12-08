@@ -1588,6 +1588,18 @@ export const de = {
     measureGapHint2:
       'Eine Halbe zählt zwei Viertel, zwei Achtel zählen ein Viertel, vier Sechzehntel zählen ein Viertel. Der fehlende Wert muss genau passen.',
     knowledgeRestDuration: 'Stille für {{value}} × die Dauer einer ganzen Note.',
+    question_barlineSymbol: 'Welches Zeichen siehst du?',
+    knowledge_barlines_repeatStart: '$t(glossary:repeatSign_one) (Anfang)',
+    knowledge_barlines_repeatEnd: '$t(glossary:repeatSign_one) (Ende)',
+    knowledgeDefinition_barlines_repeatStart:
+      'Hier beginnt der Abschnitt, der noch einmal gespielt wird.',
+    knowledgeDefinition_barlines_repeatEnd:
+      'Spiele den Abschnitt noch einmal. Fehlt das Anfangszeichen, beginne am Stückanfang.',
+    barlineShape_repeatLeft:
+      'Zwei senkrechte Striche, links dick und rechts dünn. Rechts stehen zwei Punkte.',
+    barlineShape_repeatRight: 'Zwei Punkte, danach ein dünner und ein dicker senkrechter Strich.',
+    barlineShape_barlineFinal: 'Ein dünner und ein dicker senkrechter Strich.',
+    barlineShape_barlineSingle: 'Ein einzelner dünner senkrechter Strich.',
     knowledge_barlines_single: '$t(glossary:barline_one)',
     knowledge_barlines_final: '$t(glossary:finalBarline_one)',
     knowledgeDefinition_barlines_single:

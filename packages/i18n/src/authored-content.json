@@ -338,7 +338,10 @@
       "barlinesCaption": "Zwei Takte, eine Grenze und ein Abschluss",
       "completeNoteCaption": "Die letzte Achtelnote vervollständigt den Takt",
       "completeRestCaption": "Die letzte Sechzehntelpause vervollständigt den Takt",
-      "articleTitle": "Notenwerte, Pausen und vollständige Takte"
+      "articleTitle": "Notenwerte, Pausen und vollständige Takte",
+      "repeatTitle": "Ein Abschnitt erklingt zweimal",
+      "repeatBody": "Am Anfang des Abschnitts stehen die Punkte des $t(glossary:repeatSign_one_gen) rechts neben den beiden Strichen. Am Ende stehen sie links. Spiele bis zum Endzeichen, springe zum Anfangszeichen zurück und spiele den Abschnitt ein zweites Mal. Fehlt das Anfangszeichen, beginne wieder am Anfang des Stücks. Nach dem zweiten Durchgang geht es hinter dem Endzeichen weiter.",
+      "repeatCaption": "Der erste Takt erklingt einmal, der zweite zweimal. Höre die Pause in beiden Durchgängen."
     },
     "simpleMeterStart": {
       "meterLesson": "Zweier-, Dreier- und Vierertakte lesen",
@@ -2268,7 +2271,10 @@
       "barlinesCaption": "Two $t(glossary:measure_other), one boundary and one ending",
       "completeNoteCaption": "The final $t(glossary:notes.eighth_one) completes the $t(glossary:measure_one)",
       "completeRestCaption": "The final $t(glossary:rests.sixteenth_one) completes the $t(glossary:measure_one)",
-      "articleTitle": "Note values, rests and complete measures"
+      "articleTitle": "Note values, rests and complete measures",
+      "repeatTitle": "A section is played twice",
+      "repeatBody": "At the start of the section, the dots of the $t(glossary:repeatSign_one) are to the right of the two lines. At the end they are to the left. Play up to the end sign, go back to the start sign and play the section a second time. If there is no start sign, go back to the beginning of the piece. After the second pass, continue past the end sign.",
+      "repeatCaption": "The first $t(glossary:measure_one) is played once and the second twice. Listen for the rest both times."
     },
     "simpleMeterStart": {
       "meterLesson": "Read simple meters",
@@ -4198,7 +4204,10 @@
       "barlinesCaption": "Two $t(glossary:measure_other), one boundary and one ending",
       "completeNoteCaption": "The final $t(glossary:notes.eighth_one) completes the $t(glossary:measure_one)",
       "completeRestCaption": "The final $t(glossary:rests.sixteenth_one) completes the $t(glossary:measure_one)",
-      "articleTitle": "Note values, rests and complete bars"
+      "articleTitle": "Note values, rests and complete bars",
+      "repeatTitle": "A section is played twice",
+      "repeatBody": "At the start of the section, the dots of the $t(glossary:repeatSign_one) are to the right of the two lines. At the end they are to the left. Play up to the end sign, go back to the start sign and play the section a second time. If there is no start sign, go back to the beginning of the piece. After the second pass, continue past the end sign.",
+      "repeatCaption": "The first $t(glossary:measure_one) is played once and the second twice. Listen for the rest both times."
     },
     "simpleMeterStart": {
       "meterLesson": "Read simple metres",

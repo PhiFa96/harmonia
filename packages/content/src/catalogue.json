@@ -3172,7 +3172,9 @@
           "spec": {
             "type": "KNOWLEDGE_MC",
             "params": {
-              "topics": ["barlines"]
+              "topics": ["barlines"],
+              "includeRepeats": true,
+              "presentation": "symbol"
             }
           },
           "count": 4
@@ -9016,6 +9018,20 @@
       ]
     },
     {
+      "contentVersion": 36,
+      "status": "entwurf",
+      "id": "rhythm.l1.values.card-repeat",
+      "titleKey": "content.valuesStart.repeatTitle",
+      "bodyKey": "content.valuesStart.repeatBody",
+      "skillIds": ["rhythm.barlines"],
+      "examples": [
+        {
+          "score": "treble | 4/4 | C4/2 E4/2 |: G4/4 r/4 E4/2 :|",
+          "captionKey": "content.valuesStart.repeatCaption"
+        }
+      ]
+    },
+    {
       "contentVersion": 7,
       "status": "in_pruefung",
       "id": "rhythm.l1.values.card-complete",
@@ -14774,6 +14790,16 @@
               "captionKey": "content.valuesStart.completeRestCaption"
             }
           ]
+        },
+        {
+          "headingKey": "content.valuesStart.repeatTitle",
+          "bodyKey": "content.valuesStart.repeatBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/2 E4/2 |: G4/4 r/4 E4/2 :|",
+              "captionKey": "content.valuesStart.repeatCaption"
+            }
+          ]
         }
       ]
     },
@@ -19331,6 +19357,7 @@
       "introductionCardIds": [
         "rhythm.l1.values.card-capacity",
         "rhythm.l1.values.card-barlines",
+        "rhythm.l1.values.card-repeat",
         "rhythm.l1.values.card-complete"
       ],
       "exerciseSetIds": ["rhythm.l1.values.fill.exercises"]

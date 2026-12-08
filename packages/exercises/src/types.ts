@@ -1,3 +1,4 @@
+import type { BarlineGlyph, BarlineKind } from '@harmonia/notation';
 import type { ChoirItem, ChoirParams } from './choir.ts';
 import type { VoiceLeadingItem, VoiceLeadingParams } from './voice-leading.ts';
 import type { ContextItem, ContextParams } from './context.ts';
@@ -221,6 +222,7 @@ export interface DurationLimits {
   readonly maxDots?: 0 | 1;
 }
 export interface KnowledgeParams extends DurationLimits {
+  readonly includeRepeats?: true;
   readonly topics: readonly KnowledgeTopic[];
   /** Einfache Zeichen oder zusätzlich doppelte Vorzeichen. Standard: 2. */
   readonly maxAccidentals?: 1 | 2;
@@ -416,7 +418,7 @@ export type KnowledgeFact =
     }
   | { readonly topic: 'accidentals'; readonly alter: -2 | -1 | 0 | 1 | 2 }
   | { readonly topic: 'noteValues' | 'rests'; readonly duration: Duration }
-  | { readonly topic: 'barlines'; readonly kind: 'single' | 'final' }
+  | { readonly topic: 'barlines'; readonly kind: BarlineKind }
   | { readonly topic: 'intervals'; readonly interval: Interval }
   | { readonly topic: 'triads'; readonly triad: TriadType }
   | { readonly topic: 'scales'; readonly scale: MvpScaleType }
@@ -560,6 +562,7 @@ export interface MeasureGap {
   readonly missingKind: 'note' | 'rest';
 }
 export interface KnowledgeItem {
+  readonly barlineGlyph?: BarlineGlyph;
   readonly type: 'KNOWLEDGE_MC';
   readonly fact: KnowledgeFact;
   readonly presentation?: 'symbol' | 'measure-gap';

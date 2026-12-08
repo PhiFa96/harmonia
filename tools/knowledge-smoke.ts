@@ -37,7 +37,7 @@ const preview = await currentKnowledgeSnapshot('preview'),
   published = await currentKnowledgeSnapshot('published');
 check(
   preview.articleCount === 63 &&
-    preview.chunks.length === 1119 &&
+    preview.chunks.length === 1122 &&
     preview.chunks.filter((chunk) => chunk.stage === 3).length === 144 &&
     preview.chunks.filter((chunk) => chunk.stage === 4).length === 156 &&
     preview.chunks.filter((chunk) => chunk.stage === 5).length === 96,

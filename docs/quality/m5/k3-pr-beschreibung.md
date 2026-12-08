@@ -1,12 +1,12 @@
-# M5 K3 – A–C3
+# M5 K3 – A–C4 einschließlich Wiederholungszeichen
 
 ## Umfang und Integration
 
-Dieser Branch umfasst A, B und C1–C3. Der darauf aufbauende Branch `codex/m5-k3-wiederholungszeichen` ergänzt C4. Für die Integration zuerst diesen Branch übernehmen.
+Aufbauend auf `codex/m5-k3-stufe-1-nacharbeit` ergänzt `codex/m5-k3-wiederholungszeichen` den einfachen Wiederholungsabschnitt in Kurzschrift, Layout, Zeitleiste, Wissen, App und Prüfmappen. Diese Beschreibung umfasst beide Branches.
 
 Basis ist `main@4eff36d`. Katalog und Fähigkeitsplan wechseln von 35 auf 36. Alle 195 Lektionen, ihre Längen und ihre Fähigkeitszuordnungen bleiben erhalten. Claude Code übernimmt PR, CI, Review, Erstdurchgänge und Merge. Der Zweitdurchgang folgt nach dem neuen Erstdurchgang der geänderten Zeilen.
 
-74 bestehende Prüfwerte geändert, 0 neu. Alle Datensatz-IDs, SHA-256-Werte, Änderungsgründe und 66 geänderten Planschlüssel stehen im [Prüfwertdiff](k3-pruefwertdiff.md).
+74 bestehende Prüfwerte geändert, 1 neu. Alle Datensatz-IDs, SHA-256-Werte, Änderungsgründe und 66 geänderten Planschlüssel stehen im [Prüfwertdiff](k3-pruefwertdiff.md).
 
 ## Zuordnung der Regressionen
 
@@ -29,10 +29,11 @@ Die Tests in `tools/content-review/k3.test.mjs` verwenden den validierten Katalo
 | C1 | `notation.l1.staff.positions.exercises` | 6 Namens- und 4 Positionsfragen. 128 Layouts gegen Notenkopf-y, benachbarte Linien und Zwischenräume, alle 9 Zielpositionen. Am oberen und unteren Rand gibt es je einen zulässigen Nachbarn. Zwei weitere unterschiedliche Positionen ergänzen dort die Auswahl |
 | C2 | `notation.l1.keyboard.steps.exercises` | 4 Wissens- und 6 Schrittfragen. 128 MIDI-Differenzen im Fenster 60–71 mit E→F und E→Fis |
 | C3 | `notation.l1.keyboard.accidentals.exercises` | Je 2 bisherige Namens- und Auflösungsfragen. 128 Layouts mit ♮ am zweiten Ton, U+E261, korrekte MIDI-Lösung, beide Vorzeichen und alterierter Distraktor. Zusätzliche Gegenrechnung in `staff-keyboard.tonal.test.ts` |
+| C4 | `rhythm.l1.values.fill.exercises` | 4 Symbolfragen und 8 Taktlücken ergeben 12 neue Aufgaben. Der bestehende Mischplan ergänzt 3 Wiederholungsfragen. Vier Taktstriche, abweichende Wiederholung und eigenes Ratingprofil in `packages/content/src/repeat.test.ts`. Die neue Karte und der Artikel verwenden dasselbe klingende Beispiel. |
 
 ## Hinweis 2 und alte Seeds
 
-Auf der Basis ergab die K1-Eingrenzung in Stufe 1 insgesamt 4.992 Hinweise. Davon nannten 768 Hörintervallhinweise und 384 visuelle Terzhinweise beide verfügbaren Antworten. Jetzt erhalten alle 1.152 einen Strategiehinweis, **0** nennen beide Optionen. Zu den Taktstrichen gab es zusätzlich 384 Zweierauswahlen aus einer eigenen Wissensvorlage. Sie erhalten einen Hinweis auf Striche und Punkte.
+Auf der Basis ergab die K1-Eingrenzung in Stufe 1 insgesamt 4.992 Hinweise. Davon nannten 768 Hörintervallhinweise und 384 visuelle Terzhinweise beide verfügbaren Antworten. Jetzt erhalten alle 1.152 einen Strategiehinweis, **0** nennen beide Optionen. Zu den Taktstrichen gab es zusätzlich 384 Zweierauswahlen aus einer eigenen Wissensvorlage. Die vier C4-Begriffe erlauben wieder eine Eingrenzung.
 
 Für bestehende Aufgaben mit mindestens drei Optionen gilt die K1-Eingrenzung dort, wo sie auf der Basis verwendet wurde. Bereits vorhandene Strategien etwa zum Notenlesen oder zur Taktlücke bleiben erhalten. Bei den bezeichneten Eingrenzungen stehen immer zwei Kandidaten zur Wahl, darunter die Lösung.
 
@@ -80,6 +81,13 @@ Der Vergleich mit der Basis umfasste 242 unterschiedliche alte Spezifikationen �
 
 - C2 verlangt zugleich ein festes Fenster C4–H4 und H→C zwischen weißen Tasten. H4→C5 liegt bei 71→72, H3→C4 bei 59→60. Der Generator hält das feste Fenster ein. Die Karte erklärt E–F und H–C. Für einen spielbaren H–C-Fall braucht es eine Entscheidung über die Tastaturgrenze.
 - B enthält eine allgemeine Abnahmeformulierung für jede Aufgabe ab drei Optionen. Der Arbeitsbranch bewahrt die fachlich gezielten Strategien aus K1. Bitte diese Auslegung im Review mitführen.
+- en-GB verwendet vorläufig „repeat sign“. Claude prüft im Erstdurchgang die Alternative „repeat mark“.
+
+## Wiederholungszeichen
+
+`|:` und `:|` markieren einen Abschnitt. Ein alleinstehendes Endzeichen wiederholt ab Stückanfang. Das Schema begrenzt die Schreibweise auf ein System, eine Stimme und einen einfachen Abschnitt. Die 64 Zeitleistentests prüfen Vorlauf, doppelte Abschnittsdauer, Nachlauf, sämtliche Einsätze und Pausen. Die Glyphen heißen `repeatLeft` (U+E040) und `repeatRight` (U+E041). Der Satz verwendet die Metriken von Bravura 1.392. [SMuFL-Zeichentabelle](https://github.com/w3c/smufl/blob/gh-pages/metadata/glyphnames.json)
+
+Das Kartenbeispiel dauert bei ♩ = 90 musikalisch 8,0 Sekunden. Die gerenderte Monoaufnahme bei 48 kHz dauert einschließlich Vor- und Nachlauf 8,4 Sekunden. Die Messung erfasste sechs Einsätze und zwei notierte Pausen. Die fünf aus den Einsatzabständen gemessenen Tempi liegen zwischen 89,82 und 90,09 BPM.
 
 ## Prüfmappen und Klangmessung
 
@@ -87,17 +95,19 @@ Die vollständigen Prüfmappen liegen unter `artifacts/quality/m5-pruefmappe/stu
 
 | Stufe | Zeilen | Beispiele | Aufnahmen | Messung ok | Messbefund | Nicht prüfbar |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 258 | 640 | 1.451 | 1.311 | 138 | 2 |
+| 1 | 259 | 640 | 1.453 | 1.313 | 138 | 2 |
 | 2 | 377 | 472 | 1.238 | 993 | 105 | 140 |
 
-Auf geänderte Quellen in Stufe 1 entfallen 374 technisch unauffällige Aufnahmen, 60 mit Messbefund und eine ohne einzeln messbare Tonhöhe. Der Detektor meldet bei 32 gehaltenen Tasteneingaben eine stille Passage. Bei den übrigen 28 Aufnahmen meldet er 25-mal einen fehlenden Einsatz, zweimal Nachklang und einmal beides. Die 16 Aufnahmen geänderter Stufe-2-Quellen liegen innerhalb der Messgrenzen. Die Hörliste und die einzelnen Analyse-JSONs sind Grundlage für die fachliche Sichtung. Menschliches Hören und Gerätetests stehen aus.
+Auf geänderte Quellen in Stufe 1 entfallen 376 technisch unauffällige Aufnahmen, 60 mit Messbefund und eine ohne einzeln messbare Tonhöhe. Der Detektor meldet bei 32 gehaltenen Tasteneingaben eine stille Passage. Bei den übrigen 28 Aufnahmen meldet er 25-mal einen fehlenden Einsatz, zweimal Nachklang und einmal beides. Die 16 Aufnahmen geänderter Stufe-2-Quellen liegen innerhalb der Messgrenzen. Die Hörliste und die einzelnen Analyse-JSONs sind Grundlage für die fachliche Sichtung. Menschliches Hören und Gerätetests stehen aus.
 
-Der Basisbranch verwendet 1.436 Stufe-1-Aufnahmen und alle 1.238 Stufe-2-Aufnahmen mit identischem Quellprüfwert aus demselben Renderdurchgang. Die 15 übrigen Aufnahmen wurden eigens für diesen Stand gerendert.
+Die vollständigen Klangpakete beider Stufen wurden mit `pnpm content:sound-pack` neu gerendert. Auf der Wiederholungskarte und im entsprechenden Artikelabschnitt erkennt der Detektor sechs Einsätze.
 
 ## Technische Abnahme
 
-Auf diesem Zwischenbranch bestanden die Paketprüfungen für Theorie (892), UI (14), Audio (50), Notation (255), i18n (574), Übungen (748) und Inhalte (1.527).
+Auf dem kumulativen Stand bestanden 4.067 Pakettests. Davon entfallen 1.529 auf Inhalte, 748 auf Übungen und 257 auf Notation. `pnpm test:tools` bestand separat mit 398 und 39 Fällen in den beiden Blöcken.
 
-Im App-Teil von `pnpm test` bestanden 107 von 109 Suiten im Sammellauf. Der Einführungstest überschritt sein 60-Sekunden-Limit und bestand einzeln. Der Jest-Worker erreichte in `level-two-complete.test.tsx` sein Standardlimit von rund 2 GiB. Die 43 Fälle dieser Suite bestanden in fünf getrennten Gruppen (9 + 9 + 9 + 9 + 7) mit je einem Worker. Damit sind alle 855 App-Fälle abgedeckt. Der Sammelbefehl meldete wegen dieser beiden Suiten einen Fehler. `pnpm test:tools` bestand separat mit 398 und 39 Tests in den beiden Blöcken.
+Der App-Sammellauf von `pnpm test` mit einem Node-Heap von 4.096 MiB umfasste 109 Suiten. 854 von 855 Fällen bestanden direkt. Die Symbolfrage wurde korrekt als Taktstrich gerendert. Ein Test suchte weiterhin das Element für ein Notenwertsymbol. Nach der Korrektur der Erwartung bestand auch dieser Fall im isolierten Nachlauf. Alle 43 Stufe-2-Lektionsfälle bestanden im Sammellauf.
 
-`pnpm typecheck`, `pnpm check:i18n`, `pnpm check:content` und `pnpm check:curriculum` wurden auch auf diesem Branch ausgeführt. Die ergänzenden Ergebnisse für Lint mit 8.192 MiB, Deno, Web-Export, Chromium und axe stehen in der Übergabe des darauf aufbauenden Wiederholungszeichen-Branches. Alle geänderten oder neuen Prüfzeilen brauchen einen Erstdurchgang durch Claude. Das Freigabeprotokoll hat auf beiden Ständen den Git-Blob `cadf3ab56f84f20548c574925a3d97faa7efe5fb`.
+Bestanden sind `NODE_OPTIONS=--max-old-space-size=8192 pnpm lint`, `pnpm typecheck`, `pnpm check:i18n`, `pnpm check:content`, `pnpm check:curriculum`, `pnpm check:deno` und der Web-Export mit `pnpm qa:build`. Der Vorschau-Wissensindex umfasst 63 Artikel und 374 Abschnitte je Sprache. Das Freigabeprotokoll hat denselben Git-Blob wie auf der Basis (`cadf3ab56f84f20548c574925a3d97faa7efe5fb`).
+
+`e2e/web/repeat.spec.mjs` öffnete die Einführung in Chromium über den Lektionsspieler. Alle drei Sprachfassungen bestanden die Browserprobe einschließlich axe und Überlaufprüfung bei 390 Pixeln Breite. Anfangs- und Endzeichen waren im horizontal scrollbaren Notenbild erreichbar. Nach dem Start erschien die Stopptaste. Die Screenshots liegen unter `artifacts/quality/k3-browser-final/`.

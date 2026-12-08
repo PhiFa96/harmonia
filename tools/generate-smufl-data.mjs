@@ -29,6 +29,10 @@ const glyphnames = JSON.parse(readFileSync(glyphnamesPath, 'utf8'));
 /** Glyphen, die das Layout braucht. Neue Glyphen hier eintragen und neu erzeugen. */
 const GLYPHS = [
   'brace',
+  'barlineSingle',
+  'barlineFinal',
+  'repeatLeft',
+  'repeatRight',
   'gClef',
   'fClef',
   'cClef',

@@ -80,7 +80,7 @@ describe('Vollständige interne Stufe 1', () => {
     ).toBe(370);
     expect(
       catalogue.knowledgeCards.filter((c) => c.skillIds.some((id) => firstSkills.has(id))),
-    ).toHaveLength(106);
+    ).toHaveLength(107);
     expect(
       catalogue.knowledgeArticles.filter((a) => a.skillIds.some((id) => firstSkills.has(id))),
     ).toHaveLength(13);
