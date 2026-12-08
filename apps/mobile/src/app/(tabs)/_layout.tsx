@@ -16,6 +16,18 @@ function tabIcon(name: IconName) {
 export default function TabLayout() {
   const { t } = useTranslation();
   const { colors } = useUiTheme();
+  const tutor = (
+    <Tabs.Screen
+      name="tutor"
+      options={{ title: t('tutor.title'), tabBarIcon: tabIcon('sparkle') }}
+    />
+  );
+  const leagues = (
+    <Tabs.Screen
+      name="leagues"
+      options={{ title: t('leagues.title'), tabBarIcon: tabIcon('crown') }}
+    />
+  );
   return (
     <Tabs
       screenOptions={{
@@ -30,18 +42,20 @@ export default function TabLayout() {
         name="practice"
         options={{ title: t('tabs.practice'), tabBarIcon: tabIcon('metronome') }}
       />
-      <Tabs.Protected guard={enabledInRelease('tutor')} redirectTo="/unavailable">
-        <Tabs.Screen
-          name="tutor"
-          options={{ title: t('tutor.title'), tabBarIcon: tabIcon('sparkle') }}
-        />
-      </Tabs.Protected>
-      <Tabs.Protected guard={enabledInRelease('leagues')} redirectTo="/unavailable">
-        <Tabs.Screen
-          name="leagues"
-          options={{ title: t('leagues.title'), tabBarIcon: tabIcon('crown') }}
-        />
-      </Tabs.Protected>
+      {enabledInRelease('tutor') ? (
+        tutor
+      ) : (
+        <Tabs.Protected guard={false} redirectTo="/unavailable">
+          {tutor}
+        </Tabs.Protected>
+      )}
+      {enabledInRelease('leagues') ? (
+        leagues
+      ) : (
+        <Tabs.Protected guard={false} redirectTo="/unavailable">
+          {leagues}
+        </Tabs.Protected>
+      )}
       <Tabs.Screen
         name="profile"
         options={{ title: t('tabs.profile'), tabBarIcon: tabIcon('person') }}
