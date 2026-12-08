@@ -19,11 +19,7 @@
     "google": "Bei Google Play ansehen",
     "visualTitle": "Sehen. Hören. Verstehen.",
     "visualBody": "Verbinde das Notenbild mit dem Klang und deiner eigenen Antwort.",
-    "visualTags": [
-      "Noten lesen",
-      "Genau hinhören",
-      "Selbst ausprobieren"
-    ],
+    "visualTags": ["Noten lesen", "Genau hinhören", "Selbst ausprobieren"],
     "featuresTitle": "Wissen, das du selbst ausprobierst.",
     "featuresIntro": "Lesen allein reicht nicht. Harmonia verbindet Erklärungen mit Aufgaben, in denen du Musik erkennst, hörst und eingibst.",
     "features": [
@@ -155,11 +151,7 @@
     "google": "View on Google Play",
     "visualTitle": "See. Hear. Understand.",
     "visualBody": "Connect the music on the staff with its sound and your own answer.",
-    "visualTags": [
-      "Read music",
-      "Listen closely",
-      "Try it yourself"
-    ],
+    "visualTags": ["Read music", "Listen closely", "Try it yourself"],
     "featuresTitle": "Knowledge you put into practice.",
     "featuresIntro": "Reading is only the beginning. Harmonia combines explanations with exercises in recognizing, hearing and entering music.",
     "features": [
@@ -291,11 +283,7 @@
     "google": "View on Google Play",
     "visualTitle": "See. Hear. Understand.",
     "visualBody": "Connect the music on the staff with its sound and your own answer.",
-    "visualTags": [
-      "Read music",
-      "Listen closely",
-      "Try it yourself"
-    ],
+    "visualTags": ["Read music", "Listen closely", "Try it yourself"],
     "featuresTitle": "Knowledge you put into practice.",
     "featuresIntro": "Reading is only the beginning. Harmonia combines explanations with exercises in recognising, hearing and entering music.",
     "features": [

@@ -6,9 +6,9 @@ appId: ${APP_ID}
 - launchApp
 - tapOn: Profil
 - scrollUntilVisible:
-    element: "${output.accountLabel}"
+    element: '${output.accountLabel}'
     direction: DOWN
-- assertVisible: "${output.accountLabel}"
+- assertVisible: '${output.accountLabel}'
 - scrollUntilVisible:
     element: Datenschutz und Daten
     direction: DOWN

@@ -6,4 +6,4 @@ appId: ${APP_ID}
     element: Auf diesem Gerät abmelden
     direction: DOWN
 - tapOn: Auf diesem Gerät abmelden
-- assertVisible: "Konto.*Konto derzeit abgemeldet.*"
+- assertVisible: 'Konto.*Konto derzeit abgemeldet.*'

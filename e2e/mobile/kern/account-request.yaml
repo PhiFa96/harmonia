@@ -3,9 +3,9 @@ appId: ${APP_ID}
 - launchApp
 - tapOn: Profil
 - scrollUntilVisible:
-    element: "Konto(?:, .*)?"
+    element: 'Konto(?:, .*)?'
     direction: DOWN
-- tapOn: "Konto(?:, .*)?"
+- tapOn: 'Konto(?:, .*)?'
 - tapOn:
     id: email-address
 - inputText: ${TEST_EMAIL}
