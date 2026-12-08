@@ -1,4 +1,5 @@
 import { buildReleaseScope, releaseFeature } from '../../packages/content/src/release-scope.ts';
+import { legalFeatureRequirements } from './legal-scope.mjs';
 
 export function gateScope() {
   return buildReleaseScope(process.env.RELEASE_SCOPE, false);
@@ -9,12 +10,7 @@ const exclusions = [
   ['tutor', 'dailyTutorBudgetNanoUsd'],
   ['tutor', 'approvals.tutorLiveCalibration'],
   ['tutor', 'tutor.current real accepted calibration'],
-  ['tutor', 'legal.approvals.anthropicDpa'],
-  ['tutor', 'aiAct.tutor.classification'],
-  ['phaseFour', 'aiAct.satb-feedback.classification'],
-  ['phaseFour', 'aiAct.history-fiction.classification'],
-  ['phaseFour', 'aiAct.advanced-analysis.classification'],
-  ['microphone', 'aiAct.voice-training.classification'],
+  ...legalFeatureRequirements,
 ];
 
 export function scopeExclusions(scope) {
