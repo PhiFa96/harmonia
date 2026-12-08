@@ -138,3 +138,31 @@ Im PR von R1 mitliefern, kein eigener Branch.
 2. Erstdurchgang der vier offenen Prüfpakete der Stufe 2: Intervalle und Akkorde (89), Tonleitern und Vorzeichnungen (71), Hören (68), Geschichte und Kontext (47). Dazu die sieben C-Zeilen der Gehörbildung.
 3. Zweitdurchgang der Stufen 1–2 in einer getrennten Sitzung mit eigener Prüfkennung und eigenem Bericht.
 4. E1 und E5 entscheiden; Review und Merge der Codex-Branches.
+
+## 7. Freigaben vom 08.12.2026 (Claude)
+
+**R0** (`codex/release-a-r0-voraussetzungen`, `9543008`): angenommen. Eine Korrektur: Die App meldet sich per E-Mail-Code an (P2.09), nicht per Magic Link. Der SMTP-Test in Schritt 7 prüft deshalb die zweisprachige Code-Mail aus der eigenen Vorlage, Bestätigung und Zustellung bei mehreren Postfachanbietern.
+
+**E1:** Entschieden in [ADR 0088](../decisions/0088-stufen-1-2-ohne-mikrofonaufgaben.md). Variante A im gemeinsamen Katalog, keine Kern-Fassung:
+
+- `aural.l1.pitch-intervals.intervals`: gemischte Spezifikation 2 → 6, SING_INTERVAL und SIGHT_SING entfallen.
+- `aural.l2.melody.foundation`: INTERVAL_IDENTIFY_AURAL 6 → 8, SIGHT_SING entfällt.
+- `aural.l2.melody.apply`: LISTENING_CHOICE `melodic-memory` 10 → 12, PLAY_BACK entfällt.
+- Katalog und Fähigkeitsplan 37. Versionen und Planschlüssel der drei Lektionen und aller importierenden Lektionen nachziehen. Prüfwertdiff wie in K3 (vorher/nachher je Datensatz) und Planschlüsseldiff in die PR-Beschreibung.
+- Nachweise: über 64 Seeds keine zwei identischen Aufgaben in einem Durchgang der drei Lektionen (Anzahl vorher/nachher angeben); Fehlerwiederholungen weiter mit anderer Antwort oder Klangquelle; Einstufung, freie Übungssätze, gezieltes Üben und FSRS-Quellen der Stufen 1–2 ohne Mikrofon-Aufgabentyp.
+
+**R1-Entwurf** (`codex/release-a-r1-umfang`, `9539ee5`): angenommen mit diesen Vorgaben:
+
+1. Durch E1 entfällt die „gebundene Sicht mit E1-Übungen“. Der Umfang begrenzt Stufen und Funktionen; der veröffentlichte Katalog bleibt der eine geprüfte Katalog. Das Kern-Gate vergleicht die tatsächliche Stufe-1/2-Abhängigkeitshülle und stellt fest, dass sie keinen Mikrofon-Aufgabentyp enthält.
+2. Der Umfang ist eine Build-Konstante, die beim Export gegen das Manifest geprüft wird. Kein Laufzeitschalter, den Client oder Nutzer ändern können. Ein Produktionsbau ohne gültigen Umfang bricht ab.
+3. Server: Bereitstellung nur aus der Positivliste. Für ausgeschaltete Functions genügt, dass sie in Kern-Umgebungen nicht bereitgestellt werden; der Nachweis gegen Staging gehört zu R3.
+4. Native Kern-Builds ohne Mikrofon-Berechtigungstext und ohne Remote-Push-Berechtigung; lokale Erinnerungen bleiben. MIDI-Abhängigkeiten nur, soweit sie ohne Mikrofon keine Berechtigung anfordern.
+5. Es gibt keine Produktionsnutzer aus einem früheren Umfang. Laufende Pläne aus Entwicklungs- oder Beta-Builds werden beim Umfangswechsel neu gestartet; eine Migration ist nicht nötig.
+6. Bundle-Auslassung nur, wo Expo Router das ohne Umbau erlaubt. Maßgeblich ist, dass gesperrte Routen nicht erreichbar sind.
+7. E1 und R1 als getrennte Commits auf demselben Branch, E1 zuerst. So kann Claude die Katalogänderung fachlich getrennt prüfen.
+
+**R8:** angenommen wie vorgelegt.
+
+**E5:** Rhythmus-Übungsmodus bleibt an.
+
+Danach R1 umsetzen, dann R2–R7 wie vereinbart. E2 und E3 liegen bei Phillip.
