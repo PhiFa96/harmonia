@@ -137,7 +137,7 @@ export function actualBetaProblems(
   for (const key of ['brand', 'domain', ...(native ? ['currentStoreRequirements'] : [])])
     if (!approved(website.approvals[key])) websiteMissing.push('approvals.' + key);
   return betaStartProblems(readiness, platform, {
-    legal: legalReleaseMissing(read('../../apps/mobile/legal-readiness.json'), betaReleaseScope),
+    legal: legalReleaseMissing(read('../../apps/mobile/legal-readiness.json'), { tutor: false }),
     device: missingDeviceEvidence(read('../qa/device-readiness.json')),
     website: websiteMissing,
     runtime: runtimeProblems({ native, betaBuild, releaseScope }),
