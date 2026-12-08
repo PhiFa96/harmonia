@@ -115,7 +115,7 @@ Aufgeführt sind eigene Version und geänderte Importversionen. Die Reihenfolge 
 - `microphone-answer-input.test.tsx` bestand mit drei simulierten Komponententests am Basiscommit.
 - Die E1-Regressionsgruppen ergeben 94 bestandene Inhaltstests. Der Abgleich erfasste alle 1.172 Prüfwerte.
 - Inhalts- und Sprachprüfungen, Curriculum und Typprüfung liefen lokal erfolgreich. Die Inhaltssuite des Gesamtlaufs bestand mit 1.533 Tests. Die Tutor-Simulation mit der neuen Katalogversion bestand 1.502 Prüfungen.
-- 32 Release-Werkzeugtests prüften den Kern-Umfang, die Positivliste und die nativen Berechtigungen. Der tatsächliche Kern-Export bestand die drei Chromium-/axe-Fälle in DE, en-US und en-GB. Der öffentliche Katalog und das Freigabelog des geprüften Stands wurden nicht geändert.
+- 32 Release-Werkzeugtests prüften den Kern-Umfang, die Positivliste und die nativen Berechtigungen. Der tatsächliche Kern-Export bestand die drei Chromium-/axe-Fälle in DE, en-US und en-GB. Das Freigabelog blieb unverändert. Im öffentlichen Katalog wurde ausschließlich die globale Versionsnummer auf 37 nachgezogen. Er enthält weiterhin keine freigegebenen Datensätze.
 
 ## Definition of Done
 
