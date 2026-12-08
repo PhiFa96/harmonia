@@ -35,7 +35,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   legalConfig();
   if (
     process.env.EXPO_PUBLIC_LEGAL_RELEASE_APPROVED === 'true' &&
-    legalReleaseMissing(readiness).length
+    legalReleaseMissing(readiness, { tutor: process.env['RELEASE_SCOPE'] !== 'kern-v1' }).length
   )
     throw new Error('Legal release evidence is incomplete');
   const variant = currentVariant();
