@@ -106,7 +106,7 @@ Die vollständigen Klangpakete beider Stufen wurden mit `pnpm content:sound-pack
 
 Auf dem kumulativen Stand bestanden 4.067 Pakettests. Davon entfallen 1.529 auf Inhalte, 748 auf Übungen und 257 auf Notation. `pnpm test:tools` bestand separat mit 398 und 39 Fällen in den beiden Blöcken.
 
-Der App-Sammellauf von `pnpm test` mit einem Node-Heap von 4.096 MiB umfasste 109 Suiten. 854 von 855 Fällen bestanden direkt. Die Symbolfrage wurde korrekt als Taktstrich gerendert. Ein Test suchte weiterhin das Element für ein Notenwertsymbol. Nach der Korrektur der Erwartung bestand auch dieser Fall im isolierten Nachlauf. Alle 43 Stufe-2-Lektionsfälle bestanden im Sammellauf.
+Der abschließende Lauf von `NODE_OPTIONS=--max-old-space-size=4096 pnpm test` am Implementierungscommit `d37bb7f` endete mit Exitcode 0. Alle 109 App-Suiten mit 855 Fällen und beide Werkzeugtest-Blöcke bestanden im selben Lauf. Dazu gehören die 43 Stufe-2-Lektionsfälle und die vollständige Taktstrichlektion mit dem gezeichneten Symbol.
 
 Bestanden sind `NODE_OPTIONS=--max-old-space-size=8192 pnpm lint`, `pnpm typecheck`, `pnpm check:i18n`, `pnpm check:content`, `pnpm check:curriculum`, `pnpm check:deno` und der Web-Export mit `pnpm qa:build`. Der Vorschau-Wissensindex umfasst 63 Artikel und 374 Abschnitte je Sprache. Das Freigabeprotokoll hat denselben Git-Blob wie auf der Basis (`cadf3ab56f84f20548c574925a3d97faa7efe5fb`).
 
