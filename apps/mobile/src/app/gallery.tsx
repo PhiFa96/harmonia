@@ -1,3 +1,4 @@
+import { releaseRoute } from '@/components/release-route';
 import { ContextQuestion } from '@/components/context-question';
 import { LOCALE_NAMES } from '@harmonia/i18n';
 import type { Evaluation } from '@harmonia/exercises';
@@ -59,7 +60,7 @@ const KEYBOARD_EXAMPLE = parseScore('treble | 4/4 | C4/2 E4/2');
 const GRAND_EXAMPLE = grandStaffExample({ letter: 'C', alter: 0, octave: 4 }, 'bass');
 const REGISTER_EXAMPLE = parseScore('treble | 4/4 | C4/2 C5/2');
 
-export default function GalleryScreen() {
+function GalleryScreen() {
   const { t } = useTranslation();
   const app = useUiTheme();
   const reduceMotion = useSettings((state) => state.reduceMotion);
@@ -392,3 +393,5 @@ const styles = StyleSheet.create({
   grow: { flex: 1 },
   banner: { borderRadius: RADIUS.card },
 });
+
+export default releaseRoute('diagnostics', GalleryScreen);

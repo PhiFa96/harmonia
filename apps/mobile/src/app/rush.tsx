@@ -1,3 +1,4 @@
+import { releaseRoute } from '@/components/release-route';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { router, useFocusEffect } from 'expo-router';
 import { randomUUID } from 'expo-crypto';
@@ -22,7 +23,7 @@ import {
   startRush,
   useRush,
 } from '@/state/rush';
-export default function RushScreen() {
+function RushScreen() {
   const { t } = useTranslation(),
     locale = useLocale();
   const owner = useAuthState((s) => s.session?.user.id ?? null),
@@ -415,3 +416,5 @@ const styles = StyleSheet.create({
   content: { width: '100%', maxWidth: LAYOUT.maxContentWidth, alignSelf: 'center', gap: SPACE.m },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.s },
 });
+
+export default releaseRoute('rush', RushScreen);

@@ -1,3 +1,4 @@
+import { appReleaseScope } from '@/content/release-scope';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { router } from 'expo-router';
 import { authorizeStart, accessOwner } from '@/access/state';
@@ -18,7 +19,9 @@ type Plan = NonNullable<ReturnType<typeof lessonPlan>>;
 export function useLessonFlow(plan: Plan) {
   const owner = useRef(useLearningState.getState().scope).current;
   const temporary = useRef(useLearningState.getState().memory).current;
-  const saved = useRef(useLearningState.getState().drafts[plan.id]).current;
+  const stored = useRef(useLearningState.getState().drafts[plan.id]).current;
+  const saved =
+    stored && (stored.releaseScope ?? 'full-v1') === appReleaseScope ? stored : undefined;
   const run = useRef(
     typeof saved?.seed === 'number' ? Math.max(0, saved.seed - Date.now() + 1) : 0,
   );
@@ -33,6 +36,7 @@ export function useLessonFlow(plan: Plan) {
         lessonId: plan.id,
         contentVersion: plan.contentVersion,
         planKey: plan.planKey,
+        releaseScope: appReleaseScope,
         selectionGroup: lessonSelectionGroup(owner),
         ...(experiment ? { selectionExperiment: experiment } : {}),
         seed: now + run.current++,

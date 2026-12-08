@@ -1,3 +1,4 @@
+import { releaseRoute } from '@/components/release-route';
 import { useRef, useState } from 'react';
 import { ScrollView } from 'react-native';
 import type { ViewInstance, ScrollViewInstance } from 'react-native';
@@ -21,7 +22,7 @@ import { LessonIntroduction } from '@/components/lesson-introduction';
 import { useContentText } from '@/content/use-content-text';
 
 /** Preview-only catalogue entry. No progress, rewards, persistence or public authoring import. */
-export default function PartWritingScreen() {
+function PartWritingScreen() {
   const { t } = useTranslation(),
     text = useContentText();
   const lessons = catalogue.lessons.filter(
@@ -147,3 +148,5 @@ export default function PartWritingScreen() {
     </ScrollView>
   );
 }
+
+export default releaseRoute('phaseFour', PartWritingScreen);

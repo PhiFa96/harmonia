@@ -1,3 +1,10 @@
+import {
+  applicableProblems,
+  gateScope,
+  publishedScopeProblems,
+  scopeExclusions,
+} from '../release/scope.mjs';
+import { parseCatalogue } from '../../packages/content/src/catalogue.ts';
 import { aiActReleaseProblems } from '../ai-act/model.mjs';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -8,13 +15,14 @@ import { missingDeviceEvidence } from '../qa/release.mjs';
 import { validateConfig as validateWebsite, publicOrigin } from '../storefront/model.mjs';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
+export const betaReleaseScope = 'kern-v1';
 export const readiness = read('./readiness.json');
 export const platforms = ['ios', 'android', 'web'];
 const approvals = [
   'participantNotice',
   'feedbackPrivacyAndRetention',
   'backendAuthAndSmtp',
-  'providerSandboxAndTutor',
+  'checkoutReadiness',
   'privacyOperations',
   'weeklyTriageAndSupport',
   'rollbackDrill',
@@ -93,9 +101,15 @@ export function betaStartProblems(config, platform, evidence = {}) {
     missing.push('content.publishedLessons');
   return missing;
 }
-export function runtimeProblems({ native = false, betaBuild = false, config = readiness } = {}) {
+export function runtimeProblems({
+  native = false,
+  betaBuild = false,
+  config = readiness,
+  releaseScope = process.env.RELEASE_SCOPE,
+} = {}) {
   const missing = [];
   if (process.env.APP_VARIANT !== 'production') missing.push('APP_VARIANT.production');
+  if (releaseScope !== betaReleaseScope) missing.push('RELEASE_SCOPE.kern-v1');
   const auth = configuredAuth();
   if (!auth || !auth.url.startsWith('https://')) missing.push('remoteAuth');
   if (auth && auth.url !== config.bindings.supabaseOrigin) missing.push('boundBetaSupabaseProject');
@@ -116,25 +130,35 @@ export function runtimeProblems({ native = false, betaBuild = false, config = re
 }
 export function actualBetaProblems(
   platform,
-  { native = platform !== 'web', betaBuild = false } = {},
+  { native = platform !== 'web', betaBuild = false, releaseScope } = {},
 ) {
   const website = read('../../website/readiness.json');
+  const published = parseCatalogue(read('../../packages/content/src/published.json'));
+  const levels = new Set(published.levels.filter(({ number }) => number <= 2).map(({ id }) => id));
+  const units = new Set(
+    published.units.filter(({ levelId }) => levels.has(levelId)).map(({ id }) => id),
+  );
   validateWebsite(website);
   const websiteMissing = [];
   for (const key of ['publicOrigin', 'supportEmail'])
     if (!hasText(website[key])) websiteMissing.push(key);
   for (const key of ['brand', 'domain', ...(native ? ['currentStoreRequirements'] : [])])
     if (!approved(website.approvals[key])) websiteMissing.push('approvals.' + key);
-  return betaStartProblems(readiness, platform, {
+  const scope = releaseScope ?? gateScope();
+  const problems = betaStartProblems(readiness, platform, {
     legal: [
       ...legalReleaseMissing(read('../../apps/mobile/legal-readiness.json')),
       ...aiActReleaseProblems().map((p) => 'aiAct.' + p),
     ],
     device: missingDeviceEvidence(read('../qa/device-readiness.json')),
     website: websiteMissing,
-    runtime: runtimeProblems({ native, betaBuild }),
-    publishedLessons: read('../../packages/content/src/published.json').lessons.length,
+    runtime: runtimeProblems({ native, betaBuild, releaseScope: scope }),
+    publishedLessons: published.lessons.filter(({ unitId }) => units.has(unitId)).length,
   });
+  return applicableProblems(
+    [...problems, ...(scope === 'kern-v1' ? publishedScopeProblems(scope, published) : [])],
+    scope,
+  );
 }
 export function assertBetaReady(platform, options) {
   const missing = actualBetaProblems(platform, options);
@@ -148,6 +172,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     else {
       for (const platform of platforms)
         console.log(`${platform}: ${actualBetaProblems(platform).length} open beta prerequisites.`);
+      for (const { requirement, reason } of scopeExclusions(gateScope()))
+        if (requirement.startsWith('legal.') || requirement.startsWith('aiAct.'))
+          console.log(requirement + ' · ' + reason);
       console.log('Preparation checked; no tester, approval or deployment inferred.');
     }
   } catch (error) {

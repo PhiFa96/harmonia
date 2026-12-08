@@ -104,11 +104,7 @@ const unitIds = new Set(
     .filter((unit) => stageTwo.has(unit.levelId) && !separatelyTestedUnits.has(unit.id))
     .map((unit) => unit.id),
 );
-const lessons = catalogue.lessons.filter(
-  (lesson) =>
-    unitIds.has(lesson.unitId) &&
-    !['aural.l2.melody.foundation', 'aural.l2.melody.apply'].includes(lesson.id),
-);
+const lessons = catalogue.lessons.filter((lesson) => unitIds.has(lesson.unitId));
 async function intro(id: string) {
   const lesson = required(lessonPlan(catalogue, id));
   for (let i = 1; i < lesson.introduction.length; i++)

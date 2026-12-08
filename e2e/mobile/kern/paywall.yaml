@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+---
+# Auf dem bereits geöffneten Lektionsintro mit einem Staging-Konto bei Energie 0 starten.
+- assertTrue: ${CHECKOUT_ACTIVE == 'yes'}
+- tapOn: 'Mit .* Aufgaben starten'
+- extendedWaitUntil:
+    visible: 'Für diesen neuen Durchgang reicht deine Energie noch nicht.*'
+    timeout: 15000
+- assertVisible: Abos vergleichen

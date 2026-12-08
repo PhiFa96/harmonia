@@ -1,3 +1,4 @@
+import { enabledInRelease } from '@/content/release-scope';
 import { router } from 'expo-router';
 import { leaguePushAllowed, changeLeagueConsent } from '../state/leagues.ts';
 import { setPrivacyConsent, privacyPushAllowed, usePrivacy } from '@/privacy/state';
@@ -174,6 +175,7 @@ export function reconcileReminders(): Promise<void> {
       const projectId: unknown =
         eas && typeof eas === 'object' && 'projectId' in eas ? eas.projectId : null;
       if (
+        enabledInRelease('remotePush') &&
         ready.permission === 'granted' &&
         privacyPushAllowed() &&
         (view.preferences.reminderConsent || leaguePushAllowed()) &&
@@ -191,7 +193,7 @@ export function reconcileReminders(): Promise<void> {
           /* Lokale Zeitplanung bleibt verfügbar. */
         }
       }
-      const remote = ready.data?.server?.remoteReminders === true;
+      const remote = enabledInRelease('remotePush') && ready.data?.server?.remoteReminders === true;
       const enabled =
         useDeviceState.getState().completed &&
         !ready.memory &&

@@ -8,6 +8,7 @@ export function EnergyCard({ offer = true }: { offer?: boolean }) {
     router = useRouter(),
     locale = useLocale(),
     { status, loading, error } = useAccess();
+  if (status && !status.policy.checkoutEnabled) return null;
   return (
     <Card>
       <AppText variant="title3">{t('paywall.energy')}</AppText>

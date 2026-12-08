@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+---
+- launchApp
+- tapOn: Profil
+- scrollUntilVisible:
+    element: Auf diesem Gerät abmelden
+    direction: DOWN
+- tapOn: Auf diesem Gerät abmelden
+- assertVisible: 'Konto.*Konto derzeit abgemeldet.*'

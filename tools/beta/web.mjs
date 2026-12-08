@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildSite } from '../storefront/build.mjs';
 import { sha256, verifiedAsset } from '../storefront/media.mjs';
 import { buildGuides } from './guide.mjs';
-import { assertBetaReady, readiness } from './readiness.mjs';
+import { assertBetaReady, betaReleaseScope, readiness } from './readiness.mjs';
 import { newPrivateOutput } from './paths.mjs';
 const repo = fileURLToPath(new URL('../../', import.meta.url));
 const manifestName = 'harmonia-beta-candidate.json';
@@ -52,6 +52,7 @@ export function verifyCandidate(root, expectedCommit = cleanSourceCommit()) {
   if (
     input.version !== 1 ||
     input.variant !== 'production' ||
+    input.releaseScope !== betaReleaseScope ||
     input.campaignId !== readiness.campaignId ||
     input.sourceDirty !== false ||
     !/^[a-f\d]{40}$/.test(input.sourceCommit) ||
@@ -71,11 +72,16 @@ export function verifyCandidate(root, expectedCommit = cleanSourceCommit()) {
   return input;
 }
 export function buildBetaWeb(output) {
-  assertBetaReady('web');
+  assertBetaReady('web', { releaseScope: betaReleaseScope });
   const sourceCommit = cleanSourceCommit();
   output = newPrivateOutput(output, 'candidates');
   // Do not consume .env files or substitute the internal QA fixture builder.
-  const env = { ...process.env, EXPO_NO_DOTENV: '1', APP_VARIANT: 'production' };
+  const env = {
+    ...process.env,
+    EXPO_NO_DOTENV: '1',
+    APP_VARIANT: 'production',
+    RELEASE_SCOPE: betaReleaseScope,
+  };
   execFileSync(
     'pnpm',
     [
@@ -111,6 +117,7 @@ export function buildBetaWeb(output) {
         version: 1,
         campaignId: readiness.campaignId,
         variant: 'production',
+        releaseScope: betaReleaseScope,
         sourceCommit,
         sourceDirty: false,
         contentSha256: sha256(

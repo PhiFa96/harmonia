@@ -1,3 +1,4 @@
+import { releaseRoute } from '@/components/release-route';
 import { useCallback, useEffect, useState } from 'react';
 import { Redirect, router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { randomUUID } from 'expo-crypto';
@@ -19,7 +20,7 @@ const codeFrom = (input: string) =>
 const validCode = (code: string) =>
   friendsRequestSchema.safeParse({ action: 'accept', token: code }).success;
 
-export default function FriendsScreen() {
+function FriendsScreen() {
   const { t } = useTranslation();
   const { colors } = useUiTheme();
   const params = useLocalSearchParams<{ invite?: string; kind?: string }>();
@@ -355,3 +356,5 @@ const styles = StyleSheet.create({
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.s },
   input: { borderWidth: 1, borderRadius: 8, padding: SPACE.m },
 });
+
+export default releaseRoute('friends', FriendsScreen);

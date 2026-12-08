@@ -1,3 +1,4 @@
+import { enabledInRelease } from '@/content/release-scope';
 import { RushLifecycle } from '@/components/rush-lifecycle';
 import { DuelLifecycle } from '@/components/duel-lifecycle';
 import { DailyPuzzleLifecycle } from '@/components/daily-puzzle-lifecycle';
@@ -72,11 +73,11 @@ export default function RootLayout() {
           <ProfileLifecycle />
           <ReportLifecycle />
           <MotivationLifecycle />
-          <LeagueLifecycle />
-          <RushLifecycle />
-          <DuelLifecycle />
-          <DailyPuzzleLifecycle />
-          <FriendsLifecycle />
+          {enabledInRelease('leagues') ? <LeagueLifecycle /> : null}
+          {enabledInRelease('rush') ? <RushLifecycle /> : null}
+          {enabledInRelease('duel') ? <DuelLifecycle /> : null}
+          {enabledInRelease('dailyPuzzle') ? <DailyPuzzleLifecycle /> : null}
+          {enabledInRelease('friends') ? <FriendsLifecycle /> : null}
           <BillingLifecycle />
           <AccessLifecycle />
           <PrivacyLifecycle />
@@ -140,6 +141,7 @@ export default function RootLayout() {
                 <Stack.Screen name="legal" />
                 <Stack.Screen name="privacy" />
                 <Stack.Screen name="auth/callback" />
+                <Stack.Screen name="unavailable" />
                 <Stack.Screen name="+not-found" />
               </Stack>
             )}

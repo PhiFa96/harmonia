@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 36,
+  "contentVersion": 37,
   "areas": [
     {
       "id": "fundament",
@@ -3675,7 +3675,7 @@
       ]
     },
     {
-      "contentVersion": 36,
+      "contentVersion": 37,
       "status": "entwurf",
       "id": "aural.l1.pitch-intervals.intervals.exercises",
       "titleKey": "content.auralPitchStart.lesson3",
@@ -3727,38 +3727,7 @@
               }
             }
           },
-          "count": 2
-        },
-        {
-          "spec": {
-            "type": "SING_INTERVAL",
-            "params": {
-              "level": 1,
-              "intervals": ["m3", "M3", "P4", "P5"],
-              "clefs": ["treble"],
-              "maxAccidentals": 0,
-              "range": {
-                "minMidi": 60,
-                "maxMidi": 76
-              }
-            }
-          },
-          "count": 2
-        },
-        {
-          "spec": {
-            "type": "SIGHT_SING",
-            "params": {
-              "level": 1,
-              "clefs": ["treble"],
-              "maxAccidentals": 0,
-              "range": {
-                "minMidi": 60,
-                "maxMidi": 76
-              }
-            }
-          },
-          "count": 2
+          "count": 6
         }
       ]
     },
@@ -4844,7 +4813,7 @@
       ]
     },
     {
-      "contentVersion": 34,
+      "contentVersion": 37,
       "status": "entwurf",
       "id": "aural.l2.melody.foundation.exercises",
       "titleKey": "content.levelTwoMelody.lesson0",
@@ -4864,22 +4833,7 @@
               "playback": "melodic-up"
             }
           },
-          "count": 6
-        },
-        {
-          "spec": {
-            "type": "SIGHT_SING",
-            "params": {
-              "level": 2,
-              "clefs": ["treble"],
-              "maxAccidentals": 0,
-              "range": {
-                "minMidi": 60,
-                "maxMidi": 76
-              }
-            }
-          },
-          "count": 2
+          "count": 8
         }
       ]
     },
@@ -4903,7 +4857,7 @@
       ]
     },
     {
-      "contentVersion": 14,
+      "contentVersion": 37,
       "status": "entwurf",
       "id": "aural.l2.melody.apply.exercises",
       "titleKey": "content.levelTwoMelody.lesson2",
@@ -4917,23 +4871,7 @@
               "tempos": [72, 90, 108]
             }
           },
-          "count": 10
-        },
-        {
-          "spec": {
-            "type": "PLAY_BACK",
-            "params": {
-              "level": 2,
-              "intervals": ["M2", "m3", "M3", "P4"],
-              "clefs": ["treble"],
-              "maxAccidentals": 0,
-              "range": {
-                "minMidi": 60,
-                "maxMidi": 76
-              }
-            }
-          },
-          "count": 2
+          "count": 12
         }
       ]
     },
@@ -19559,7 +19497,7 @@
       "exerciseSetIds": ["aural.l1.pitch-intervals.melodies.exercises"]
     },
     {
-      "contentVersion": 36,
+      "contentVersion": 37,
       "status": "entwurf",
       "id": "aural.l1.pitch-intervals.intervals",
       "titleKey": "content.auralPitchStart.lesson3",
@@ -19570,7 +19508,8 @@
         "aural.l1.pitch-intervals.card-fourth-fifth",
         "aural.l1.pitch-intervals.card-interval-choice"
       ],
-      "exerciseSetIds": ["aural.l1.pitch-intervals.intervals.exercises"]
+      "exerciseSetIds": ["aural.l1.pitch-intervals.intervals.exercises"],
+      "distinctTasks": true
     },
     {
       "contentVersion": 36,
@@ -20175,7 +20114,7 @@
       "exerciseSetIds": ["aural.l2.rhythm-detail.apply.exercises"]
     },
     {
-      "contentVersion": 34,
+      "contentVersion": 37,
       "status": "entwurf",
       "id": "aural.l2.melody.foundation",
       "titleKey": "content.levelTwoMelody.lesson0",
@@ -20186,10 +20125,11 @@
         "aural.l2.melody.card-thirds-sixths",
         "aural.l2.melody.card-frame"
       ],
-      "exerciseSetIds": ["aural.l2.melody.foundation.exercises"]
+      "exerciseSetIds": ["aural.l2.melody.foundation.exercises"],
+      "distinctTasks": true
     },
     {
-      "contentVersion": 13,
+      "contentVersion": 37,
       "status": "entwurf",
       "id": "aural.l2.melody.practice",
       "titleKey": "content.levelTwoMelody.lesson1",
@@ -20203,7 +20143,7 @@
       "exerciseSetIds": ["aural.l2.melody.practice.exercises"]
     },
     {
-      "contentVersion": 14,
+      "contentVersion": 37,
       "status": "entwurf",
       "id": "aural.l2.melody.apply",
       "titleKey": "content.levelTwoMelody.lesson2",
@@ -20214,10 +20154,11 @@
         "aural.l2.melody.card-locate",
         "aural.l2.melody.card-review-memory"
       ],
-      "exerciseSetIds": ["aural.l2.melody.apply.exercises"]
+      "exerciseSetIds": ["aural.l2.melody.apply.exercises"],
+      "distinctTasks": true
     },
     {
-      "contentVersion": 36,
+      "contentVersion": 37,
       "status": "entwurf",
       "id": "aural.l2.triads.foundation",
       "titleKey": "content.levelTwoTriads.lesson0",
@@ -20231,7 +20172,7 @@
       "exerciseSetIds": ["aural.l2.triads.foundation.exercises"]
     },
     {
-      "contentVersion": 13,
+      "contentVersion": 37,
       "status": "entwurf",
       "id": "aural.l2.triads.practice",
       "titleKey": "content.levelTwoTriads.lesson1",
@@ -20245,7 +20186,7 @@
       "exerciseSetIds": ["aural.l2.triads.practice.exercises"]
     },
     {
-      "contentVersion": 13,
+      "contentVersion": 37,
       "status": "entwurf",
       "id": "aural.l2.triads.apply",
       "titleKey": "content.levelTwoTriads.lesson2",
@@ -20581,7 +20522,7 @@
     },
     {
       "id": "aural.l3.dictation.lesson1",
-      "contentVersion": 16,
+      "contentVersion": 37,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.auralDictation.lesson1",
       "unitId": "aural.l3.dictation",
@@ -20596,7 +20537,7 @@
     },
     {
       "id": "aural.l3.dictation.lesson2",
-      "contentVersion": 16,
+      "contentVersion": 37,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.auralDictation.lesson2",
       "unitId": "aural.l3.dictation",
@@ -20611,7 +20552,7 @@
     },
     {
       "id": "aural.l3.dictation.lesson3",
-      "contentVersion": 16,
+      "contentVersion": 37,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.auralDictation.lesson3",
       "unitId": "aural.l3.dictation",
@@ -20977,7 +20918,7 @@
     },
     {
       "id": "rhythm.l4.complex.lesson1",
-      "contentVersion": 35,
+      "contentVersion": 37,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.complexRhythm.lesson1",
       "unitId": "rhythm.l4.complex",
@@ -20992,7 +20933,7 @@
     },
     {
       "id": "rhythm.l4.complex.lesson2",
-      "contentVersion": 35,
+      "contentVersion": 37,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.complexRhythm.lesson2",
       "unitId": "rhythm.l4.complex",
@@ -21007,7 +20948,7 @@
     },
     {
       "id": "rhythm.l4.complex.lesson3",
-      "contentVersion": 35,
+      "contentVersion": 37,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.complexRhythm.lesson3",
       "unitId": "rhythm.l4.complex",
@@ -21451,7 +21392,7 @@
     },
     {
       "id": "aural.l4.preparation.lesson1",
-      "contentVersion": 34,
+      "contentVersion": 37,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.lesson1",
       "unitId": "aural.l4.preparation",
@@ -21466,7 +21407,7 @@
     },
     {
       "id": "aural.l4.preparation.lesson2",
-      "contentVersion": 17,
+      "contentVersion": 37,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.lesson2",
       "unitId": "aural.l4.preparation",
@@ -21481,7 +21422,7 @@
     },
     {
       "id": "aural.l4.preparation.lesson3",
-      "contentVersion": 17,
+      "contentVersion": 37,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.lesson3",
       "unitId": "aural.l4.preparation",
@@ -21600,7 +21541,7 @@
       "exerciseSetIds": ["satz.l5.writing.functions.exercises"]
     },
     {
-      "contentVersion": 29,
+      "contentVersion": 37,
       "status": "entwurf",
       "id": "aural.l4.choir.soprano.lesson",
       "titleKey": "content.choir.soprano",
@@ -21611,7 +21552,7 @@
       "minimumChoirCorrect": 1
     },
     {
-      "contentVersion": 29,
+      "contentVersion": 37,
       "status": "entwurf",
       "id": "aural.l4.choir.alto.lesson",
       "titleKey": "content.choir.alto",
@@ -21622,7 +21563,7 @@
       "minimumChoirCorrect": 1
     },
     {
-      "contentVersion": 29,
+      "contentVersion": 37,
       "status": "entwurf",
       "id": "aural.l4.choir.tenor.lesson",
       "titleKey": "content.choir.tenor",
@@ -21633,7 +21574,7 @@
       "minimumChoirCorrect": 1
     },
     {
-      "contentVersion": 29,
+      "contentVersion": 37,
       "status": "entwurf",
       "id": "aural.l4.choir.bass.lesson",
       "titleKey": "content.choir.bass",

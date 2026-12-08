@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+---
+# Nur für das eigene entbehrliche Staging-Testkonto. Der Standardlauf löscht nichts.
+- assertTrue: ${CONFIRM_STAGING_DELETION == 'yes' && /^[^@ ]+@[^@ ]+$/.test(TEST_EMAIL)}
+- evalScript: '${output.accountLabel = "^Konto, Angemeldet: " + TEST_EMAIL.replace(/[^A-Za-z0-9@_-]/g, c => "\\" + c) + "$"}'
+- launchApp
+- tapOn: Profil
+- scrollUntilVisible:
+    element: '${output.accountLabel}'
+    direction: DOWN
+- assertVisible: '${output.accountLabel}'
+- scrollUntilVisible:
+    element: Datenschutz und Daten
+    direction: DOWN
+- tapOn: Datenschutz und Daten
+- scrollUntilVisible:
+    element: Kontolöschung öffnen
+    direction: DOWN
+- tapOn: Kontolöschung öffnen
+- assertVisible: 'Konto dauerhaft löschen\?'
+- tapOn: 'Ich weiß, dass die Kontolöschung laufende Abos nicht kündigt\.'
+- tapOn: Konto endgültig löschen
+- extendedWaitUntil:
+    visible: Konto und eigene Lerndaten gelöscht
+    timeout: 20000

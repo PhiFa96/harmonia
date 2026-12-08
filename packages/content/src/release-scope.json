@@ -1,0 +1,55 @@
+{
+  "kern-v1": {
+    "maximumLevel": 2,
+    "disabledFeatures": [
+      "tutor",
+      "leagues",
+      "rush",
+      "duel",
+      "dailyPuzzle",
+      "friends",
+      "microphone",
+      "midi",
+      "remotePush",
+      "phaseFour",
+      "exam",
+      "diagnostics"
+    ],
+    "functions": [
+      "access",
+      "analytics",
+      "apple-grant",
+      "billing",
+      "billing-webhook",
+      "cancellation",
+      "content-reports",
+      "learning-sync",
+      "motivation",
+      "privacy",
+      "privacy-retention"
+    ]
+  },
+  "full-v1": {
+    "maximumLevel": 5,
+    "disabledFeatures": [],
+    "functions": [
+      "access",
+      "analytics",
+      "apple-grant",
+      "billing",
+      "billing-webhook",
+      "cancellation",
+      "content-reports",
+      "daily-puzzle",
+      "duel",
+      "friends",
+      "learning-sync",
+      "motivation",
+      "privacy",
+      "privacy-retention",
+      "reminder-dispatch",
+      "rush",
+      "tutor"
+    ]
+  }
+}

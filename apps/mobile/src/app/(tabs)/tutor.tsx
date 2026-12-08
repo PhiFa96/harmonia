@@ -1,4 +1,7 @@
+import { releaseRoute } from '@/components/release-route';
 import { TutorScreen } from '@/components/tutor-screen';
-export default function TutorTab() {
+function TutorTab() {
   return <TutorScreen />;
 }
+
+export default releaseRoute('tutor', TutorTab);

@@ -1,3 +1,4 @@
+import { releaseRoute } from '@/components/release-route';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Stack, useFocusEffect } from 'expo-router';
 import { AppState, Platform, ScrollView, StyleSheet, View } from 'react-native';
@@ -16,7 +17,7 @@ import type { MicrophoneErrorReason, MicrophoneSession } from '@/microphone/type
 
 type Phase = 'idle' | 'requesting' | 'listening' | 'error';
 
-export default function TunerScreen() {
+function TunerScreen() {
   const { t } = useTranslation();
   const { colors } = useUiTheme();
   const musicLocale = useMusicLocale();
@@ -218,3 +219,5 @@ const styles = StyleSheet.create({
   center: { position: 'absolute', left: '50%', width: 1, height: 34 },
   needle: { position: 'absolute', width: 4, height: 34, borderRadius: 2, marginLeft: -2 },
 });
+
+export default releaseRoute('microphone', TunerScreen);

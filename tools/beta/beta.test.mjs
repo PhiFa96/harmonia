@@ -153,22 +153,29 @@ test('EAS beta uses production content and a draft internal Play submission; hoo
     readFileSync(new URL('../../apps/mobile/eas.json', import.meta.url), 'utf8'),
   );
   assert.equal(eas.build.beta.env.APP_VARIANT, 'production');
+  assert.equal(eas.build.beta.env.RELEASE_SCOPE, 'kern-v1');
   assert.equal(eas.build.beta.distribution, 'store');
   assert.equal(eas.build.beta.channel, 'beta');
   assert.equal(eas.submit.beta.android.track, 'internal');
   assert.equal(eas.submit.beta.android.releaseStatus, 'draft');
   const { default: appConfig } = await import('../../apps/mobile/app.config.ts');
-  const original = { profile: process.env.EAS_BUILD_PROFILE, variant: process.env.APP_VARIANT };
+  const original = {
+    profile: process.env.EAS_BUILD_PROFILE,
+    variant: process.env.APP_VARIANT,
+    scope: process.env.RELEASE_SCOPE,
+  };
   try {
     process.env.EAS_BUILD_PROFILE = 'beta';
+    process.env.RELEASE_SCOPE = eas.build.beta.env.RELEASE_SCOPE;
     process.env.APP_VARIANT = 'preview';
     assert.throws(() => appConfig({ config: {} }), /Produktionskatalog/);
     process.env.APP_VARIANT = 'production';
-    assert.equal(appConfig({ config: {} }).extra.variant, 'production');
+    assert.throws(() => appConfig({ config: {} }), /Projektbindung/);
   } finally {
     for (const [key, value] of [
       ['EAS_BUILD_PROFILE', original.profile],
       ['APP_VARIANT', original.variant],
+      ['RELEASE_SCOPE', original.scope],
     ]) {
       if (value === undefined) delete process.env[key];
       else process.env[key] = value;
@@ -382,6 +389,7 @@ test('candidate verification binds all assets to production content/commit and r
     version: 1,
     campaignId: readiness.campaignId,
     variant: 'production',
+    releaseScope: 'kern-v1',
     sourceDirty: false,
     sourceCommit: commit,
     contentSha256: sha256(new URL('../../packages/content/src/published.json', import.meta.url)),
@@ -393,6 +401,10 @@ test('candidate verification binds all assets to production content/commit and r
   try {
     assert.equal(verifyCandidate(root, commit).sourceCommit, commit);
     assert.throws(() => verifyCandidate(root, 'b'.repeat(40)), /stale/);
+    manifest.releaseScope = 'full-v1';
+    save();
+    assert.throws(() => verifyCandidate(root, commit), /Invalid/);
+    manifest.releaseScope = 'kern-v1';
     manifest.variant = 'preview';
     save();
     assert.throws(() => verifyCandidate(root, commit), /Invalid/);

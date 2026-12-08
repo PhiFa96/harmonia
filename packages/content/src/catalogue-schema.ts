@@ -74,6 +74,7 @@ export const catalogueLessonSchema = metadata
     introductionCardIds: ids,
     exerciseSetIds: ids.refine((values) => values.length > 0, 'Übungssatz fehlt'),
     minimumChoirCorrect: z.literal(1).optional(),
+    distinctTasks: z.literal(true).optional(),
   })
   .strict();
 export const catalogueSchema = z

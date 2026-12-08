@@ -7,6 +7,7 @@ const mode = process.argv.includes('--production') ? 'production' : 'preview';
 const at = process.argv.indexOf('--output');
 const output = resolve(at >= 0 ? process.argv[at + 1] : `artifacts/quality/web-${mode}`);
 const env = { ...process.env, EXPO_NO_DOTENV: '1', APP_VARIANT: mode };
+if (mode === 'production' && !env.RELEASE_SCOPE) env.RELEASE_SCOPE = 'kern-v1';
 for (const name of [
   'EXPO_PUBLIC_SUPABASE_URL',
   'EXPO_PUBLIC_SUPABASE_ANON_KEY',
@@ -36,5 +37,10 @@ execFileSync(
 buildSite(output);
 writeFileSync(
   join(output, 'harmonia-qa-fixture.json'),
-  JSON.stringify({ version: 1, variant: mode, isolatedGuest: true }) + '\n',
+  JSON.stringify({
+    version: 1,
+    variant: mode,
+    releaseScope: env.RELEASE_SCOPE ?? 'full-v1',
+    isolatedGuest: true,
+  }) + '\n',
 );

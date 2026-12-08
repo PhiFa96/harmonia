@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+---
+- launchApp
+- tapOn: Profil
+- scrollUntilVisible:
+    element: Datenschutz und Daten
+    direction: DOWN
+- tapOn: Datenschutz und Daten
+- scrollUntilVisible:
+    element: Daten herunterladen
+    direction: DOWN
+- tapOn: Daten herunterladen
+# Der Systemdialog wird je Plattform manuell geschlossen.

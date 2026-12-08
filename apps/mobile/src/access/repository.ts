@@ -139,8 +139,8 @@ export function createAccessRepository(db: LessonDatabase) {
         let reason: AccessGrant['reason'] = 'allowed';
         if (row && row.source !== sourceKey(source)) reason = 'conflict';
         else if (!row && level > policy.freeMaxLevel) reason = 'premium';
-        else if (!row && cost > current.balance) reason = 'limit';
-        if (!row && reason === 'allowed') {
+        else if (!row && policy.checkoutEnabled && cost > current.balance) reason = 'limit';
+        if (!row && reason === 'allowed' && policy.checkoutEnabled) {
           current.balance -= cost;
           await db.runAsync('UPDATE access_guest_energy SET balance=? WHERE id=1', current.balance);
         }

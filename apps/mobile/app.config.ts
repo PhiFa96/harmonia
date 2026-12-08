@@ -1,22 +1,41 @@
 // Expo-Konfiguration mit drei Umgebungen über APP_VARIANT: development (Standard), preview, production.
-// Die Bundle-IDs sind Platzhalter, bis Name und Domain feststehen (F16); vor dem ersten Store-Build festlegen.
+// Native App-IDs stammen aus der öffentlichen Betreiberbindung.
 
+import {
+  buildReleaseScope,
+  microphoneExercise,
+  releaseFeature,
+  releaseManifest,
+} from '../../packages/content/src/release-scope.ts';
 import type { ConfigContext, ExpoConfig } from 'expo/config';
+import type { ContentCatalogue } from '../../packages/content/src/catalogue-schema.ts';
 import { configuredAuth } from './src/auth/config.ts';
 import { configuredInviteOrigin } from './src/social/invite-link.ts';
 import { billingConfig } from './src/billing/config.ts';
 
 import readiness from './legal-readiness.json' with { type: 'json' };
+import published from '../../packages/content/src/published.json' with { type: 'json' };
+import release from '../../tools/release/readiness.json' with { type: 'json' };
+import beta from '../../tools/beta/readiness.json' with { type: 'json' };
 import { legalReleaseMissing } from './src/legal/readiness.ts';
 import { legalConfig } from './src/legal/config.ts';
 
 type Variant = 'development' | 'preview' | 'production';
 
-const VARIANTS: Readonly<Record<Variant, { name: string; id: string }>> = {
-  development: { name: 'Harmonia (Dev)', id: 'app.harmonia.mobile.dev' },
-  preview: { name: 'Harmonia (Vorschau)', id: 'app.harmonia.mobile.preview' },
-  production: { name: 'Harmonia', id: 'app.harmonia.mobile' },
+const NAMES: Readonly<Record<Variant, string>> = {
+  development: 'Harmonia (Dev)',
+  preview: 'Harmonia (Vorschau)',
+  production: 'Harmonia',
 };
+
+const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/iu;
+const applicationId = /^[A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z][A-Za-z0-9]*){2,}$/u;
+
+function configurationBinding(value: unknown, pattern: RegExp, message: string): string | null {
+  if (value === null) return null;
+  if (typeof value !== 'string' || !pattern.test(value)) throw new Error(message);
+  return value;
+}
 
 function currentVariant(): Variant {
   // process.env ist im React-Native-Umfeld als `any` deklariert, deshalb ausdrücklich prüfen.
@@ -35,40 +54,75 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   legalConfig();
   if (
     process.env.EXPO_PUBLIC_LEGAL_RELEASE_APPROVED === 'true' &&
-    legalReleaseMissing(readiness).length
+    legalReleaseMissing(readiness, { tutor: process.env['RELEASE_SCOPE'] !== 'kern-v1' }).length
   )
     throw new Error('Legal release evidence is incomplete');
   const variant = currentVariant();
   if (process.env['EAS_BUILD_PROFILE'] === 'beta' && variant !== 'production')
     throw new Error('Beta-Builds verwenden ausschließlich den freigegebenen Produktionskatalog.');
-  const inviteOrigin = configuredInviteOrigin();
-  const inviteHost = inviteOrigin ? new URL(inviteOrigin).hostname : undefined;
-  const { name, id } = VARIANTS[variant];
-  // Öffentliche Projekt-ID, keine Zugangsdaten. Ohne Bindung bleiben OTA-Updates deaktiviert.
-  const rawProjectId: unknown = process.env['EAS_PROJECT_ID'];
-  const projectId =
-    typeof rawProjectId === 'string' && rawProjectId !== '' ? rawProjectId : undefined;
+  const releaseScope = buildReleaseScope(process.env['RELEASE_SCOPE'], variant === 'production');
+  const microphone = releaseFeature(releaseScope, 'microphone');
+  if (releaseScope === 'kern-v1' && variant !== 'production')
+    throw new Error('kern-v1 verwendet den Produktionskatalog');
+  const content: Pick<ContentCatalogue, 'levels' | 'exerciseSets'> = published;
   if (
-    projectId &&
-    !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(projectId)
-  ) {
-    throw new Error('EAS_PROJECT_ID muss eine gültige UUID sein.');
-  }
+    variant === 'production' &&
+    (content.levels.some(({ number }) => number > releaseManifest(releaseScope).maximumLevel) ||
+      (!microphone &&
+        content.exerciseSets.some(({ exercises }) =>
+          exercises.some(({ spec }) => microphoneExercise(spec.type)),
+        )))
+  )
+    throw new Error('Öffentlicher Katalog überschreitet den Release-Umfang');
+  const remotePush = releaseFeature(releaseScope, 'remotePush');
+  const inviteOrigin = releaseFeature(releaseScope, 'friends')
+    ? configuredInviteOrigin()
+    : undefined;
+  const inviteHost = inviteOrigin ? new URL(inviteOrigin).hostname : undefined;
+  const profile: unknown = process.env['EAS_BUILD_PROFILE'];
+  const storeBuild = profile === 'production' || profile === 'beta';
+  const projectId = configurationBinding(
+    profile === 'beta'
+      ? beta.bindings.easProjectId
+      : profile === 'production' || variant === 'production'
+        ? release.productionEasProjectId
+        : null,
+    uuid,
+    'Das öffentliche EAS-Projekt muss eine gültige UUID sein.',
+  );
+  const requested: unknown = process.env['EAS_PROJECT_ID'];
+  if (storeBuild && requested && requested !== projectId)
+    throw new Error('EAS_PROJECT_ID stimmt nicht mit der freigegebenen Projektbindung überein.');
+  const ids = {
+    ios: configurationBinding(
+      release.nativeApplicationIds.ios,
+      applicationId,
+      'Ungültige iOS-App-ID in readiness.json',
+    ),
+    android: configurationBinding(
+      release.nativeApplicationIds.android,
+      applicationId,
+      'Ungültige Android-App-ID in readiness.json',
+    ),
+  };
+  if (storeBuild && (!projectId || !ids.ios || !ids.android))
+    throw new Error('Store-Build benötigt Projektbindung und native App-IDs.');
+  const suffix = variant === 'development' ? '.dev' : variant === 'preview' ? '.preview' : '';
   return {
     ...config,
-    name,
+    name: NAMES[variant],
     slug: 'harmonia',
     scheme: 'harmonia',
     version: '0.1.0',
-    runtimeVersion: { policy: 'appVersion' },
+    runtimeVersion: { policy: 'fingerprint' },
     updates: {
-      enabled: projectId !== undefined,
+      enabled: projectId !== null,
       ...(projectId ? { url: `https://u.expo.dev/${projectId}` } : {}),
     },
     orientation: 'default',
     userInterfaceStyle: 'automatic',
     ios: {
-      bundleIdentifier: id,
+      ...(ids.ios ? { bundleIdentifier: ids.ios + suffix } : {}),
       supportsTablet: true,
       infoPlist: { ...config.ios?.infoPlist, CFBundleAllowMixedLocalizations: true },
       ...(inviteHost
@@ -78,7 +132,12 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         : {}),
     },
     android: {
-      package: id,
+      ...(ids.android ? { package: ids.android + suffix } : {}),
+      blockedPermissions: [
+        ...(config.android?.blockedPermissions ?? []),
+        ...(!microphone ? ['android.permission.RECORD_AUDIO'] : []),
+        ...(!remotePush ? ['com.google.android.c2dm.permission.RECEIVE'] : []),
+      ],
       ...(inviteHost
         ? {
             intentFilters: [
@@ -93,7 +152,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
           }
         : {}),
     },
-    locales: { de: './locales/de.json', en: './locales/en.json' },
+    ...(microphone ? { locales: { de: './locales/de.json', en: './locales/en.json' } } : {}),
     web: { output: 'single', bundler: 'metro' },
     plugins: [
       // Die automatische Routenübersicht /_sitemap gehört nicht in die ausgelieferte App.
@@ -103,7 +162,11 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       'expo-secure-store',
       [
         'expo-notifications',
-        { defaultChannel: 'learning', enableBackgroundRemoteNotifications: false },
+        {
+          defaultChannel: 'learning',
+          enableRemoteNotifications: remotePush,
+          enableBackgroundRemoteNotifications: false,
+        },
       ],
       [
         'react-native-audio-api',
@@ -112,12 +175,13 @@ export default ({ config }: ConfigContext): ExpoConfig => {
           // Beides bräuchte eine Begründung im App-Review und eine Benachrichtigung auf Android.
           iosBackgroundMode: false,
           androidForegroundService: false,
-          androidPermissions: ['android.permission.RECORD_AUDIO'],
-          iosMicrophonePermission:
-            'Harmonia uses the microphone only while you tune a note. Audio stays on this device and is not saved or uploaded.',
+          androidPermissions: microphone ? ['android.permission.RECORD_AUDIO'] : [],
+          iosMicrophonePermission: microphone
+            ? 'Harmonia uses the microphone only while you tune a note. Audio stays on this device and is not saved or uploaded.'
+            : false,
         },
       ],
     ],
-    extra: { variant, ...(projectId ? { eas: { projectId } } : {}) },
+    extra: { variant, releaseScope, ...(projectId ? { eas: { projectId } } : {}) },
   };
 };

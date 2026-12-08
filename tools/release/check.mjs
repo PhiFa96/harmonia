@@ -1,3 +1,11 @@
+import {
+  applicableProblems,
+  gateScope,
+  publishedScopeProblems,
+  scopeExclusions,
+} from './scope.mjs';
+import { releaseFeature } from '../../packages/content/src/release-scope.ts';
+import { parseCatalogue } from '../../packages/content/src/catalogue.ts';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
@@ -39,6 +47,12 @@ export function validateReleaseConfig(input) {
     !/^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(input.productionEasProjectId)
   )
     throw Error('Production EAS project');
+  for (const id of Object.values(input.nativeApplicationIds ?? {}))
+    if (
+      id !== null &&
+      (typeof id !== 'string' || !/^[A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z][A-Za-z0-9]*){2,}$/u.test(id))
+    )
+      throw Error('Native application ID');
   if (
     input.dailyTutorBudgetNanoUsd !== null &&
     (typeof input.dailyTutorBudgetNanoUsd !== 'string' ||
@@ -62,6 +76,7 @@ export function releaseProblems(
     tutor = ['not evaluated'],
     runtime = ['not evaluated'],
     contentComplete = false,
+    scope = 'full-v1',
   } = {},
 ) {
   validateReleaseConfig(input);
@@ -73,24 +88,28 @@ export function releaseProblems(
     'owner',
   ])
     if (!input[key]) missing.push(key);
+  for (const platform of ['ios', 'android'])
+    if (!input.nativeApplicationIds?.[platform]) missing.push('nativeApplicationIds.' + platform);
   for (const key of approvalKeys)
     if (!input.approvals[key].approved || !input.approvals[key].evidenceReference?.trim())
       missing.push('approvals.' + key);
   for (const [group, fields] of Object.entries({ store, beta, tutor, runtime }))
     for (const field of fields) missing.push(group + '.' + field);
   if (!contentComplete) missing.push('complete published stages 1 and 2');
-  return missing;
+  return applicableProblems(missing, scope);
 }
 export async function actualProblems({ study = null, tutorEvaluation = null, media = null } = {}) {
-  const catalogue = read('../../packages/content/src/published.json');
-  const contentComplete = [
-    'units',
-    'skills',
-    'lessons',
-    'knowledgeCards',
-    'knowledgeArticles',
-  ].every((key) => catalogue[key]?.length > 0 && catalogue[key].length === plan[key]?.length);
+  const scope = gateScope();
+  const catalogue = parseCatalogue(read('../../packages/content/src/published.json'));
+  const scopeProblems = scope === 'kern-v1' ? publishedScopeProblems(scope, catalogue) : [];
+  const contentComplete =
+    scope === 'kern-v1'
+      ? !scopeProblems.includes('complete published stages 1 and 2')
+      : ['units', 'skills', 'lessons', 'knowledgeCards', 'knowledgeArticles'].every(
+          (key) => catalogue[key]?.length > 0 && catalogue[key].length === plan[key]?.length,
+        );
   const runtime = [];
+  if (!process.env.RELEASE_SCOPE) runtime.push('configured release scope');
   if (process.env.APP_VARIANT !== 'production') runtime.push('production variant');
   const auth = configuredAuth();
   if (!auth || auth.url !== config.productionSupabaseOrigin)
@@ -119,18 +138,24 @@ export async function actualProblems({ study = null, tutorEvaluation = null, med
     tutorEvaluation.catalogueApproved !== tutorEvaluation.total
   )
     tutor.push('current real accepted calibration');
-  else {
+  else if (releaseFeature(scope, 'tutor')) {
     const { runtimeHash } = await import('../tutor-benchmark.mjs');
     if (tutorEvaluation.runtimeHash !== (await runtimeHash()))
       tutor.push('current runtime/prompt hash');
   }
-  return releaseProblems(config, {
-    store: actualReleaseProblems('store', media),
-    beta: study ? betaCompletionProblems(study) : ['completed real beta journal'],
-    tutor,
-    runtime,
-    contentComplete,
-  });
+  return [
+    ...releaseProblems(config, {
+      scope,
+      store: actualReleaseProblems('store', media).filter(
+        (key) => key !== 'complete published stages 1 and 2',
+      ),
+      beta: study ? betaCompletionProblems(study) : ['completed real beta journal'],
+      tutor,
+      runtime,
+      contentComplete,
+    }),
+    ...scopeProblems.filter((key) => key !== 'complete published stages 1 and 2'),
+  ];
 }
 export function verifyGitHubRelease(pr, commit, checks) {
   const required = [
@@ -173,6 +198,8 @@ export async function releaseMain(args) {
             prerequisitesComplete: missing.length === 0,
             prAndCiChecked: false,
             openPrerequisites: missing,
+            releaseScope: gateScope(),
+            notApplicable: scopeExclusions(gateScope()),
           },
           null,
           2,
