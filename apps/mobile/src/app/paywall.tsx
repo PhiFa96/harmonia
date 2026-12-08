@@ -1,3 +1,4 @@
+import Constants from 'expo-constants';
 import { useEffect, useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
@@ -19,12 +20,13 @@ export default function PaywallScreen() {
     access = useAccess();
   const [period, setPeriod] = useState<'monthly' | 'annual'>('monthly'),
     [linkError, setLinkError] = useState(false);
+  const core = Constants.expoConfig?.extra?.['releaseScope'] === 'kern-v1';
+  const tiers = core ? (['free', 'premium'] as const) : (['free', 'premium', 'max'] as const);
   const legal = legalConfig(),
     reason =
       params.reason === 'onboarding' ||
       params.reason === 'limit' ||
-      params.reason === 'premium' ||
-      params.reason === 'tutor'
+      (!core && (params.reason === 'premium' || params.reason === 'tutor'))
         ? params.reason
         : 'settings';
   useEffect(() => {
@@ -34,6 +36,7 @@ export default function PaywallScreen() {
     trackAnalytics({ name: 'paywall_viewed', reason });
   }, [reason]);
   const active = access.status?.tier !== 'free' && !!access.status;
+  const checkout = access.status?.policy.checkoutEnabled === true;
   const canBuy =
     legalReady() &&
     access.status?.policy.checkoutEnabled &&
@@ -68,14 +71,14 @@ export default function PaywallScreen() {
           <EnergyCard offer={false} />
           <AppText variant="title2">{t('paywall.compare')}</AppText>
           <View style={styles.compare}>
-            {(['free', 'premium', 'max'] as const).map((tier) => (
+            {tiers.map((tier) => (
               <Card key={tier} style={styles.column}>
                 <AppText variant="title3">{t(`billing.tier_${tier}`)}</AppText>
-                <AppText>{t(`paywall.course_${tier}`)}</AppText>
+                <AppText>{t(core ? 'paywall.course_free' : `paywall.course_${tier}`)}</AppText>
                 <AppText>
-                  {t(tier === 'free' ? 'paywall.energyLimited' : 'paywall.unlimited')}
+                  {t(tier === 'free' && checkout ? 'paywall.energyLimited' : 'paywall.unlimited')}
                 </AppText>
-                <AppText>{t(`paywall.tutor_${tier}`)}</AppText>
+                {core ? null : <AppText>{t(`paywall.tutor_${tier}`)}</AppText>}
                 {tier === 'max' ? (
                   <AppText variant="footnote" tone="muted">
                     {t('paywall.maxPreparing')}
@@ -122,7 +125,7 @@ export default function PaywallScreen() {
             </AppText>
           ) : null}
           {billing.offers
-            .filter((o) => o.period === period)
+            .filter((o) => o.period === period && (!core || o.tier === 'premium'))
             .map((offer) => (
               <Card key={offer.id}>
                 <AppText variant="title3">{t(`billing.tier_${offer.tier}`)}</AppText>

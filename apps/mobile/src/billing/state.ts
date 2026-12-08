@@ -1,21 +1,12 @@
-import { create } from 'zustand';
 import { useAuthState } from '@/auth';
 import { configuredAuth } from '@/auth/config';
 import { BillingController } from './controller.ts';
-import type { BillingState } from './controller.ts';
 import { billingAvailable, createBillingSdk } from '@/billing/adapter';
 import { parseBillingStatus } from './model.ts';
 import { legalReady } from '@/legal/config';
 import { refreshAccess, useAccess } from '@/access/state';
-export const useBilling = create<BillingState>(() => ({
-  actor: null,
-  phase: 'guest',
-  busy: false,
-  offers: [],
-  customer: null,
-  status: null,
-  notice: null,
-}));
+import { useBilling } from './store.ts';
+export { useBilling } from './store.ts';
 const actor = () => {
   const user = useAuthState.getState().session?.user;
   return user && !user.is_anonymous ? user.id : null;

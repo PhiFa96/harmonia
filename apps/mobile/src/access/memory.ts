@@ -54,10 +54,10 @@ export function createMemoryAccessRepository(): ReturnType<typeof createAccessRe
           : 'conflict'
         : level > policy.freeMaxLevel
           ? 'premium'
-          : cost > energy.balance
+          : policy.checkoutEnabled && cost > energy.balance
             ? 'limit'
             : 'allowed';
-      if (!previous && reason === 'allowed') energy.balance -= cost;
+      if (!previous && reason === 'allowed' && policy.checkoutEnabled) energy.balance -= cost;
       const grant: AccessGrant = {
         allowed: reason === 'allowed',
         reason,

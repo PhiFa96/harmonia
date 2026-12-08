@@ -4,8 +4,10 @@ import type { AccessGrant, AccessSource } from '@harmonia/content';
 import { useAuthState } from '@/auth';
 import { useDeviceState } from '@/state/device';
 import { createAccessRepository, initializeAccessDatabase } from '@/access/repository';
+import { useBilling } from '@/billing/store';
 import { authorizeStart, useAccess, refreshAccess } from '@/access/state';
 jest.unmock('@/access/state');
+jest.mock('@/legal/config', () => ({ legalReady: () => true }));
 let mockRepo: ReturnType<typeof createAccessRepository>,
   mockConfigured = false,
   db: DatabaseSync;
@@ -64,11 +66,12 @@ afterEach(async () => {
   fetchSpy.mockRestore();
   db.close();
 });
-it('persists guest consumption and returns a saved grant offline without charging again', async () => {
+it('allows consecutive guest runs offline without charging energy or reusing the wrong source', async () => {
   const first = await authorizeStart('a', source);
-  expect(first.status.remaining).toBe(21);
+  expect(first.status.remaining).toBeNull();
   await authorizeStart('a', source);
-  expect((await mockRepo.guestStatus(DEFAULT_ACCESS_POLICY, Date.now())).remaining).toBe(21);
+  expect((await authorizeStart('b', source)).allowed).toBe(true);
+  expect((await mockRepo.guestStatus(DEFAULT_ACCESS_POLICY, Date.now())).remaining).toBeNull();
   await expect(authorizeStart('a', { ...source, seed: 2 })).rejects.toThrow('conflict');
   expect(fetchSpy).not.toHaveBeenCalled();
 });
@@ -83,6 +86,12 @@ it('discards a response after identity change before caching or publishing it', 
       : Promise.resolve(response(status())),
   );
   useAuthState.setState({ session: session('account-a') });
+  useBilling.setState({
+    actor: 'account-a',
+    phase: 'ready',
+    status: { configured: true, simulation: false, entitlements: [] },
+    offers: [{ id: 'fixture', tier: 'premium', period: 'monthly', price: 'fixture' }],
+  });
   await refreshAccess();
   const pending = authorizeStart('run', source);
   await new Promise<void>((value) => setTimeout(value, 0));
@@ -93,7 +102,7 @@ it('discards a response after identity change before caching or publishing it', 
   expect(await mockRepo.existing('account-a', 'run', source)).toBeNull();
   expect(useAccess.getState().owner).toBe('account-b');
 });
-it('requires the server for a new account run but retains previously authorized runs offline', async () => {
+it('opens new core runs on a signed-in device during an outage and retains prior grants', async () => {
   mockConfigured = true;
   fetchSpy.mockImplementation(() => Promise.resolve(response(status())));
   useAuthState.setState({ session: session('account-a') });
@@ -101,10 +110,17 @@ it('requires the server for a new account run but retains previously authorized 
   await mockRepo.save('account-a', source, grant('saved'));
   fetchSpy.mockRejectedValue(new Error('offline'));
   expect((await authorizeStart('saved', source)).allowed).toBe(true);
-  await expect(authorizeStart('new', source)).rejects.toThrow('offline');
+  await expect(authorizeStart('new', source)).resolves.toMatchObject({
+    allowed: true,
+    status: { remaining: null },
+  });
   useAuthState.setState({ session: session('account-b') });
   await refreshAccess();
-  await expect(authorizeStart('saved', source)).rejects.toThrow('offline');
+  expect(await mockRepo.existing('account-b', 'saved', source)).toBeNull();
+  await expect(authorizeStart('saved', { ...source, seed: 2 })).resolves.toMatchObject({
+    allowed: true,
+    status: { remaining: null },
+  });
 });
 
 it('defers auth-triggered energy initialization until device storage is ready', async () => {
