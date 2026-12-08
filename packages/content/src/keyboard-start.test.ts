@@ -54,8 +54,10 @@ describe('Zweite Notationseinheit: Klaviatur und Vorzeichen', () => {
           for (const item of session.initial.items) {
             if (item.type === 'KEY_FIND') {
               expect(item.presentation).toBe(name === 'steps' ? 'step' : 'name');
-              expect(item.keyboardRange).toEqual({ first: 60, last: 71 });
-              expect(item.pitch.octave).toBe(4);
+              expect(item.keyboardRange).toEqual(
+                name === 'steps' ? { first: 60, last: 72 } : { first: 60, last: 71 },
+              );
+              if (name !== 'steps') expect(item.pitch.octave).toBe(4);
               expect(Math.abs(item.pitch.alter)).toBeLessThanOrEqual(name === 'keys' ? 0 : 1);
             } else if (item.type === 'NOTE_NAME') {
               expect(item.clef).toBe('treble');

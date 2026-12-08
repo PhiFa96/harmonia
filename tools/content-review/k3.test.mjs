@@ -168,11 +168,19 @@ test('K3 C1–C3: unabhängige Nachrechnung aus Notenbild und Tastatur', () => {
           assert.ok(
             [1, 2].includes(Math.abs(delta)) &&
               start >= 60 &&
-              start <= 71 &&
+              start <= 72 &&
               end >= 60 &&
-              end <= 71,
+              end <= 72,
           );
           assert.equal(notes[0].pitch.alter, 0);
+          // Ganztöne stehen auf dem benachbarten Stammton (große Sekunde, z. B. F–Es).
+          const letters = 'CDEFGAB';
+          const letterSteps =
+            letters.indexOf(notes[1].pitch.letter) -
+            letters.indexOf(notes[0].pitch.letter) +
+            7 * (notes[1].pitch.octave - notes[0].pitch.octave);
+          if (Math.abs(delta) === 2) assert.equal(letterSteps, Math.sign(delta));
+          assert.ok(Math.abs(letterSteps) <= 1);
           const prompt = exercisePrompt(item, 'en-US');
           assert.ok(prompt.includes(Math.abs(delta) === 1 ? 'half step' : 'whole step'));
           assert.ok(prompt.includes(delta > 0 ? 'above' : 'below'));
@@ -454,6 +462,7 @@ const wording = [
     'original piano teaching models played with sampled piano sounds, not historical performances',
   ],
   ['de', 'historyOverviewStart.card6Body', 'ist deshalb weder', 'ist weder'],
+  ['de', 'auralRhythmStart.card8Body', '4/4-Takt; ihre Ereignisse', '4/4-Takt; seine Ereignisse'],
   ['en-US', 'historyOverviewStart.card6Body', 'are therefore neither', 'are neither'],
   ['en-GB', 'historyOverviewStart.card6Body', 'are therefore neither', 'are neither'],
   [

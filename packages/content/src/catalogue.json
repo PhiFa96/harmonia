@@ -2850,7 +2850,7 @@
               "clefs": ["treble"],
               "range": {
                 "minMidi": 60,
-                "maxMidi": 71
+                "maxMidi": 72
               },
               "maxAccidentals": 0,
               "presentation": "step"

@@ -79,28 +79,48 @@ export function generateStaffNote(params: NoteNameParams, rng: Rng): NoteItem {
   };
 }
 
+/**
+ * Ziel eines Tastenschritts. Ganztöne stehen auf dem benachbarten Stammton (F → Es, nicht Dis),
+ * damit Erklärung und Lösungsbild eine große Sekunde zeigen. Halbtöne behalten die bisherige
+ * Kreuzschreibung; beide Schreibweisen sind kleine Sekunden oder chromatische Halbtöne.
+ */
+export function keyboardStepTarget(start: Pitch, distance: -2 | -1 | 1 | 2): Pitch {
+  const target = midi(start) + distance;
+  if (Math.abs(distance) === 1) return fromMidi(target);
+  const index = LETTERS.indexOf(start.letter) + Math.sign(distance);
+  const letter = LETTERS[(index + LETTERS.length) % LETTERS.length];
+  if (!letter) throw new RangeError('Stammton fehlt');
+  const octave = start.octave + (index < 0 ? -1 : index >= LETTERS.length ? 1 : 0);
+  const pitch = { letter, alter: 0, octave };
+  return { ...pitch, alter: target - midi(pitch) };
+}
+
+/** Fester Ausschnitt C4–C5: So liegen beide Halbtöne zwischen weißen Tasten, E–F und H–C, im Bild. */
+export const KEYBOARD_STEP_RANGE = { minMidi: 60, maxMidi: 72 } as const;
+
 export function generateKeyboardStep(params: KeyFindParams, rng: Rng): KeyFindItem {
-  const range = { minMidi: 60, maxMidi: 71 };
+  const range = KEYBOARD_STEP_RANGE;
   if (
     params.maxAccidentals ||
     params.clefs?.some((clef) => clef !== 'treble') ||
-    (params.range && (params.range.minMidi !== 60 || params.range.maxMidi !== 71))
+    (params.range &&
+      (params.range.minMidi !== range.minMidi || params.range.maxMidi !== range.maxMidi))
   )
-    throw new RangeError('Tastenschritte beginnen auf einer weißen Taste im Ausschnitt C4–H4');
+    throw new RangeError('Tastenschritte beginnen auf einer weißen Taste im Ausschnitt C4–C5');
   const pairs = pitchPool(range, 0).flatMap((start) =>
-    [-2, -1, 1, 2]
-      .map((distance) => ({ start, target: midi(start) + distance }))
+    ([-2, -1, 1, 2] as const)
+      .map((distance) => ({ start, target: midi(start) + distance, distance }))
       .filter(({ target }) => target >= range.minMidi && target <= range.maxMidi),
   );
-  const { start, target } = rng.pick(pairs);
-  const pitch = fromMidi(target);
+  const { start, distance } = rng.pick(pairs);
+  const pitch = keyboardStepTarget(start, distance);
   return {
     type: 'KEY_FIND',
     presentation: 'step',
     clef: 'treble',
     pitch,
     choices: [],
-    keyboardRange: { first: 60, last: 71 },
+    keyboardRange: { first: range.minMidi, last: range.maxMidi },
     score: singleStaffScore([[note(start, duration('half')), note(pitch, duration('half'))]]),
   };
 }

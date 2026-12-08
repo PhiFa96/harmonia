@@ -27,7 +27,7 @@ Die Tests in `tools/content-review/k3.test.mjs` verwenden den validierten Katalo
 | A11 | `aural.l1.pitch-intervals.intervals.exercises` | Singfrage mit „eine“, „a“ oder „an“ aus dem K1-Artikelmechanismus |
 | B | `exerciseHints` | 64 Seeds je unterschiedlicher Spezifikation aller fünf Stufen, Erstfrage und Fehlerwiederholung in drei Sprachen. Optionsnamen, Halbtonzahlen, Eingrenzung und Lösung geprüft |
 | C1 | `notation.l1.staff.positions.exercises` | 6 Namens- und 4 Positionsfragen. 128 Layouts gegen Notenkopf-y, benachbarte Linien und Zwischenräume, alle 9 Zielpositionen. Am oberen und unteren Rand gibt es je einen zulässigen Nachbarn. Zwei weitere unterschiedliche Positionen ergänzen dort die Auswahl |
-| C2 | `notation.l1.keyboard.steps.exercises` | 4 Wissens- und 6 Schrittfragen. 128 MIDI-Differenzen im Fenster 60–71 mit E→F und E→Fis |
+| C2 | `notation.l1.keyboard.steps.exercises` | 4 Wissens- und 6 Schrittfragen. 128 MIDI-Differenzen im Fenster 60–72 mit E→F und E→Fis; Ganztöne auf dem benachbarten Stammton. `staff-keyboard.tonal.test.ts` prüft mit 400 Seeds gegen `tonal`, dass Ganztöne große Sekunden sind und E–F, H–C, C–H, F–Es, C–B, E–Fis vorkommen |
 | C3 | `notation.l1.keyboard.accidentals.exercises` | Je 2 bisherige Namens- und Auflösungsfragen. 128 Layouts mit ♮ am zweiten Ton, U+E261, korrekte MIDI-Lösung, beide Vorzeichen und alterierter Distraktor. Zusätzliche Gegenrechnung in `staff-keyboard.tonal.test.ts` |
 | C4 | `rhythm.l1.values.fill.exercises` | 4 Symbolfragen und 8 Taktlücken ergeben 12 neue Aufgaben. Der bestehende Mischplan ergänzt 3 Wiederholungsfragen. Vier Taktstriche, abweichende Wiederholung und eigenes Ratingprofil in `packages/content/src/repeat.test.ts`. Die neue Karte und der Artikel verwenden dasselbe klingende Beispiel. |
 
@@ -77,11 +77,15 @@ Der Vergleich mit der Basis umfasste 242 unterschiedliche alte Spezifikationen �
 | `exercise.knowledgeHistory_sourceTypes_report` | en-US / en-GB | `report_one` | `report_one_cap` |
 | `exercise.knowledgeHistory_sourceTypes_score` | en-US / en-GB | `scoreSource_one` | `scoreSource_one_cap` |
 
-## Offene Fachfragen für Claude
+## Fachliche Entscheidungen im Review (Claude, 08.12.2026)
 
-- C2 verlangt zugleich ein festes Fenster C4–H4 und H→C zwischen weißen Tasten. H4→C5 liegt bei 71→72, H3→C4 bei 59→60. Der Generator hält das feste Fenster ein. Die Karte erklärt E–F und H–C. Für einen spielbaren H–C-Fall braucht es eine Entscheidung über die Tastaturgrenze.
-- B enthält eine allgemeine Abnahmeformulierung für jede Aufgabe ab drei Optionen. Der Arbeitsbranch bewahrt die fachlich gezielten Strategien aus K1. Bitte diese Auslegung im Review mitführen.
-- en-GB verwendet vorläufig „repeat sign“. Claude prüft im Erstdurchgang die Alternative „repeat mark“.
+- **H–C (C2).** Die Schrittfrage verwendet den festen Ausschnitt C4–C5 (MIDI 60–72) statt C4–H4. Nur so kommen beide Halbtöne zwischen weißen Tasten, E–F und H–C, als Aufgabe vor; die Karte allein reicht dafür nicht. Die Namensfragen (`presentation: name`) behalten C4–H4. Generator, Spezifikation, `keyboardRange` und Tests sind angepasst.
+- **Schreibweise der Ganztöne (C2, Befund im Review).** `fromMidi` schrieb das Ziel immer mit Kreuz. Ein Ganzton abwärts von F hieß dadurch Dis, ein Ganzton abwärts von C5 hieß Ais. Beides wären verminderte Terzen, keine großen Sekunden, und so stand es in Erklärung und Lösungsbild. Die Wertung über `key:<MIDI>` war richtig. Ganztöne stehen jetzt auf dem benachbarten Stammton (`keyboardStepTarget`: F → Es, C5 → B4, E → Fis). Halbtöne behalten die Kreuzschreibung. Jede dieser Schreibweisen ist eine kleine Sekunde oder ein chromatischer Halbton.
+- **Hinweis 2 ab drei Optionen (B).** Die Auslegung ist übernommen: Gezielte Strategien aus K1 und früher bleiben erhalten. Die Zweiereingrenzung gilt nur dort, wo sie auf der Basis verwendet wurde.
+- **„repeat sign“ (en-GB).** Bleibt vorläufig. Geprüft wird es im Erstdurchgang der geänderten Zeilen.
+- **Sprachkorrektur.** `content.auralRhythmStart.card8Body` DE: „Jedes Bild zeigt einen vollständigen 4/4-Takt; seine Ereignisse …“ statt „ihre“. Regression in `k3.test.mjs`.
+
+Diese Korrekturen ändern die Prüfwerte von vier Zeilen, die schon im Diff stehen: `notation.l1.keyboard.steps`, `notation.l1.keyboard.steps.exercises`, `aural.l1.pulse-rhythm.card-values` und `aural.l1.pulse-rhythm.article`. Ihr Nachher-Wert ist im [Prüfwertdiff](k3-pruefwertdiff.md) aktualisiert. Nachgerechnet wurde mit `createProtocol(…).subject(…)` gegen einen sauber installierten Checkout von `4eff36d`. Ergebnis: 74 geänderte und 1 neue Zeile, alle aufgeführt, alle Vorher-Werte identisch. Die Planschlüssel ändern sich durch die Korrekturen nicht.
 
 ## Wiederholungszeichen
 
