@@ -3,6 +3,13 @@ create extension if not exists pgtap with schema extensions;
 set local search_path=public,extensions;
 select no_plan();
 insert into auth.users(id,email) values('a2200000-0000-4000-8000-000000000001','access@example.invalid');
+-- Release A/R2: without an available checkout the free limit must never block learning.
+select is((select (policy->>'checkoutEnabled')::boolean from access_policy),false,'Checkout closed by default');
+select is(access_status('a2200000-0000-4000-8000-000000000001')->>'remaining',null,'No energy limit without checkout');
+select is(reserve_access('a2200000-0000-4000-8000-000000000001','closed','{"kind":"fixture"}',200,1)->>'reason','allowed','Large run allowed without checkout');
+select is((select balance from access_energy where user_id='a2200000-0000-4000-8000-000000000001'),30,'No energy consumed without checkout');
+select is(reserve_access('a2200000-0000-4000-8000-000000000001','closed-higher','{"kind":"fixture"}',12,3)->>'reason','premium','Level boundary still applies without checkout');
+update access_policy set policy=jsonb_set(policy,'{checkoutEnabled}','true');
 select is(access_status('a2200000-0000-4000-8000-000000000001')->>'remaining','30','Initial energy');
 select is(reserve_access('a2200000-0000-4000-8000-000000000001','one','{"kind":"fixture"}',12,1)->>'reason','allowed','Canonical trusted reservation');
 select is(access_status('a2200000-0000-4000-8000-000000000001')->>'remaining','18','Balance consumed');
