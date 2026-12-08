@@ -208,6 +208,7 @@ jobs:
       - name: Produktions-Bundle mit öffentlichen Inhalten bauen
         env:
           APP_VARIANT: production
+          RELEASE_SCOPE: full-v1
         run: pnpm check:content && pnpm --filter @harmonia/mobile build:web
 
       - name: Statische Website neben der öffentlichen Web-App bauen
@@ -221,6 +222,15 @@ jobs:
           HARMONIA_QA_VARIANT: production
           HARMONIA_QA_OUTPUT: artifacts/quality/drafts-production
         run: pnpm qa:web e2e/web/history-journey.spec.mjs e2e/web/choir-production.spec.mjs
+
+      - name: Kern-Export und gesperrte Deep Links in drei Sprachen prüfen
+        env:
+          RELEASE_SCOPE: kern-v1
+          HARMONIA_QA_DIR: artifacts/quality/web-production
+          HARMONIA_QA_OUTPUT: artifacts/quality/kern-production
+        run: |
+          pnpm qa:build --production
+          pnpm qa:web e2e/web/release-scope.spec.mjs
 
       - name: Öffentliche Entwurfsprüfungen aufbewahren
         if: always()

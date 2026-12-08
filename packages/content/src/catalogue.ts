@@ -326,6 +326,7 @@ export function resolveLesson(catalogue: ContentCatalogue, id: string): LessonCo
     introduction,
     exercises,
     ...(lesson.minimumChoirCorrect ? { minimumChoirCorrect: lesson.minimumChoirCorrect } : {}),
+    ...(lesson.distinctTasks ? { distinctTasks: true } : {}),
   });
 }
 

@@ -31,7 +31,7 @@ function playWithoutMicrophone(lessonId: string, seed: number) {
 }
 
 describe('Mikrofonaufgaben ohne Mikrofon', () => {
-  it.each(['aural.l1.pitch-intervals.intervals', 'aural.l2.melody.foundation'])(
+  it.each(['aural.l3.dictation.lesson3', 'aural.l4.preparation.lesson3'])(
     '%s: Überspringen schadet der Bestehensquote nicht',
     (lessonId) => {
       for (const seed of [1, 2, 3]) {
@@ -49,7 +49,7 @@ describe('Mikrofonaufgaben ohne Mikrofon', () => {
   );
 
   it('verlangt weiterhin mindestens eine beantwortete Aufgabe', () => {
-    const lesson = required(resolveLesson(catalogue, 'aural.l1.pitch-intervals.intervals'));
+    const lesson = required(resolveLesson(catalogue, 'aural.l3.dictation.lesson3'));
     let state = createLessonSession(lesson, 5);
     for (let guard = 0; state.phase === 'initial' && guard < 100; guard++) {
       const item = required(currentItem(required(activeLessonSession(state))));

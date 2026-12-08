@@ -79,7 +79,7 @@ describe('internal choir lessons', () => {
           const source = {
             kind: 'lesson',
             lessonId: lesson.id,
-            contentVersion: 29,
+            contentVersion: lesson.contentVersion,
             seed,
             round: 'review',
             index,
@@ -115,7 +115,7 @@ describe('internal choir lessons', () => {
       const id = `aural.l4.choir.${voice}.lesson`;
       const lesson = resolveLesson(catalogue, id);
       if (!lesson) throw new Error('Missing choir lesson');
-      expect(lesson.contentVersion).toBe(29);
+      expect(lesson.contentVersion).toBe(37);
       expect(lesson.introduction).toHaveLength(1);
       expect(
         catalogue.knowledgeCards.find((card) => card.id === `aural.l4.choir.${voice}.card`),
@@ -135,7 +135,7 @@ describe('internal choir lessons', () => {
         const source = {
           kind: 'lesson',
           lessonId: id,
-          contentVersion: 29,
+          contentVersion: lesson.contentVersion,
           seed: 'choir-introduction',
           round: 'initial',
           index,

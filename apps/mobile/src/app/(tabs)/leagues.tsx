@@ -1,3 +1,4 @@
+import { releaseRoute } from '@/components/release-route';
 import { useCallback, useState } from 'react';
 import { router, useFocusEffect } from 'expo-router';
 import { Linking, Platform, ScrollView, StyleSheet, View } from 'react-native';
@@ -19,7 +20,7 @@ import {
   acknowledgeLeagueResult,
 } from '@/state/leagues';
 
-export default function LeaguesScreen() {
+function LeaguesScreen() {
   const { t } = useTranslation(),
     locale = useLocale(),
     { colors } = useUiTheme();
@@ -269,3 +270,5 @@ const styles = StyleSheet.create({
   row: { gap: SPACE.xs, padding: SPACE.m, borderRadius: RADIUS.input },
   level: { gap: SPACE.xs },
 });
+
+export default releaseRoute('leagues', LeaguesScreen);

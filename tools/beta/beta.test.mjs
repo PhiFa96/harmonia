@@ -153,14 +153,20 @@ test('EAS beta uses production content and a draft internal Play submission; hoo
     readFileSync(new URL('../../apps/mobile/eas.json', import.meta.url), 'utf8'),
   );
   assert.equal(eas.build.beta.env.APP_VARIANT, 'production');
+  assert.equal(eas.build.beta.env.RELEASE_SCOPE, 'kern-v1');
   assert.equal(eas.build.beta.distribution, 'store');
   assert.equal(eas.build.beta.channel, 'beta');
   assert.equal(eas.submit.beta.android.track, 'internal');
   assert.equal(eas.submit.beta.android.releaseStatus, 'draft');
   const { default: appConfig } = await import('../../apps/mobile/app.config.ts');
-  const original = { profile: process.env.EAS_BUILD_PROFILE, variant: process.env.APP_VARIANT };
+  const original = {
+    profile: process.env.EAS_BUILD_PROFILE,
+    variant: process.env.APP_VARIANT,
+    scope: process.env.RELEASE_SCOPE,
+  };
   try {
     process.env.EAS_BUILD_PROFILE = 'beta';
+    process.env.RELEASE_SCOPE = eas.build.beta.env.RELEASE_SCOPE;
     process.env.APP_VARIANT = 'preview';
     assert.throws(() => appConfig({ config: {} }), /Produktionskatalog/);
     process.env.APP_VARIANT = 'production';
@@ -169,6 +175,7 @@ test('EAS beta uses production content and a draft internal Play submission; hoo
     for (const [key, value] of [
       ['EAS_BUILD_PROFILE', original.profile],
       ['APP_VARIANT', original.variant],
+      ['RELEASE_SCOPE', original.scope],
     ]) {
       if (value === undefined) delete process.env[key];
       else process.env[key] = value;

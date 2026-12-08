@@ -1,3 +1,4 @@
+import { releaseRoute } from '@/components/release-route';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import type { ViewInstance, ScrollViewInstance } from 'react-native';
@@ -12,7 +13,7 @@ import { useAuthState } from '@/auth';
 import { deviceTimeZone } from '@/state/motivation';
 import { answerDailyPuzzle, refreshDailyPuzzle, useDailyPuzzle } from '@/state/daily-puzzle';
 
-export default function DailyPuzzleScreen() {
+function DailyPuzzleScreen() {
   const { t } = useTranslation();
   const actor = useAuthState((state) => state.session?.user.id ?? null);
   const state = useDailyPuzzle();
@@ -197,3 +198,5 @@ const styles = StyleSheet.create({
   container: { flexGrow: 1, padding: SPACE.l, alignItems: 'center' },
   content: { width: '100%', maxWidth: LAYOUT.maxContentWidth, gap: SPACE.m },
 });
+
+export default releaseRoute('dailyPuzzle', DailyPuzzleScreen);

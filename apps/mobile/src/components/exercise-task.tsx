@@ -1,3 +1,4 @@
+import { enabledInRelease } from '@/content/release-scope';
 import { ChoirAnswerInput } from './choir-answer-input';
 import { VoiceLeadingAnswerInput } from './voice-leading-answer-input';
 import type { ReportSource } from '@harmonia/content';
@@ -558,7 +559,9 @@ export function ExerciseTask({
               }}
             />
           ) : null}
-          {reportSource && (session.hintLevel === 1 || session.hintLevel === 2) ? (
+          {enabledInRelease('tutor') &&
+          reportSource &&
+          (session.hintLevel === 1 || session.hintLevel === 2) ? (
             <Button
               variant="ghost"
               size="medium"
@@ -649,7 +652,7 @@ export function ExerciseTask({
               onNext();
             }}
           />
-          {reportSource ? (
+          {enabledInRelease('tutor') && reportSource ? (
             <>
               <Button
                 variant="ghost"

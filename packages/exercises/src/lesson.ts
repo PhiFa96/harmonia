@@ -32,6 +32,7 @@ export interface LessonDefinition {
   readonly planKey?: string;
   /** Optional authored completion rule; mixed/review tasks cannot satisfy it. */
   readonly minimumChoirCorrect?: 1 | undefined;
+  readonly distinctTasks?: true | undefined;
   readonly repetitionIndices?: readonly number[];
 }
 export interface LessonSession {
@@ -48,12 +49,24 @@ export function createLessonSession(
   seed: string | number,
 ): LessonSession {
   const rng = createRng(seed);
+  const variants = new Set<string>();
+  const items = lesson.exercises.map((spec) => {
+    if (!lesson.distinctTasks) return generateExercise(spec, rng);
+    for (let attempt = 0; attempt < 256; attempt++) {
+      const item = generateExercise(spec, rng);
+      const variant = itemVariantKey(item);
+      if (variants.has(variant)) continue;
+      variants.add(variant);
+      return item;
+    }
+    throw new RangeError('Der Lektionsplan bietet zu wenige verschiedene Aufgaben');
+  });
   return {
     lesson,
     seed,
     phase: 'initial',
     reviewOrigins: [],
-    initial: createSession(lesson.exercises.map((spec) => generateExercise(spec, rng))),
+    initial: createSession(items),
   };
 }
 export function activeLessonSession(lesson: LessonSession): ExerciseSession | undefined {

@@ -8,7 +8,8 @@
     ".": "./src/index.ts",
     "./catalogue": "./src/published.ts",
     "./history-journey": "./src/history-journey-published.ts",
-    "./authoring": "./src/authoring.ts"
+    "./authoring": "./src/authoring.ts",
+    "./release-scope": "./src/release-scope.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

@@ -1,3 +1,4 @@
+import { releaseRoute } from '@/components/release-route';
 import type { AudioEngine, Playback, SequenceEvent } from '@harmonia/audio';
 import { formatNumber } from '@harmonia/i18n';
 import type { Pitch } from '@harmonia/notation';
@@ -27,7 +28,7 @@ const SCALE: readonly SequenceEvent[] = [
   { pitches: [pitch('C', 5)], beats: 2 },
 ];
 
-export default function AudioTestScreen() {
+function AudioTestScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const locale = useLocale();
@@ -124,3 +125,5 @@ const styles = StyleSheet.create({
   },
   label: { fontSize: 18 },
 });
+
+export default releaseRoute('diagnostics', AudioTestScreen);

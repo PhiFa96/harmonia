@@ -63,7 +63,7 @@ for (const lesson of catalogue.lessons.filter((entry) => entry.unitId === 'aural
     });
     expect(props?.reportSource).toMatchObject({
       lessonId: lesson.id,
-      contentVersion: 29,
+      contentVersion: lesson.contentVersion,
       index: 0,
     });
     await act(() => props?.onSkipVoice?.());
@@ -72,7 +72,7 @@ for (const lesson of catalogue.lessons.filter((entry) => entry.unitId === 'aural
       params: { voice: lesson.id.split('.')[3], piece: 'arch', fifths: 2 },
     });
     expect(mockTask.mock.calls.at(-1)?.[0].reportSource).toMatchObject({
-      contentVersion: 29,
+      contentVersion: lesson.contentVersion,
       index: 1,
     });
   });

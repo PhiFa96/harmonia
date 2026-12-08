@@ -382,6 +382,7 @@ export const lessonDraftSchema = z
     lessonId: z.string().min(1).max(128),
     contentVersion: z.number().int().positive(),
     planKey: z.string().min(1).max(4096),
+    releaseScope: z.enum(['kern-v1', 'full-v1']).optional(),
     selectionGroup: z.enum(['control', 'adaptive']).optional(),
     selectionExperiment: z.literal('p302-beta-v1').optional(),
     seed: z.union([z.string().min(1).max(128), time]),

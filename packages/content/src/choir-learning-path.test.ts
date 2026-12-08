@@ -118,7 +118,7 @@ describe('independent choir lessons with explicit prerequisites', () => {
     if (!bass) throw Error('Missing bass lesson');
     const receipt = {
       lessonId: bass.id,
-      contentVersion: 29,
+      contentVersion: bass.contentVersion,
       passed: true,
       eligibleCorrect: 2,
       total: 2,
@@ -203,7 +203,7 @@ describe.each(voices)('%s: independent mixed plan, offline replay and server evi
         schemaVersion: 1,
         id: 'synthetic-choir',
         lessonId: id,
-        contentVersion: 29,
+        contentVersion: plan.contentVersion,
         planKey: plan.planKey,
         seed: 'choir-offline',
         startedAt: 1000,
@@ -215,7 +215,7 @@ describe.each(voices)('%s: independent mixed plan, offline replay and server evi
         answer: null,
       };
       expect(restoreLessonDraft(catalogue, draft).session).toEqual(session);
-      for (const contentVersion of [25, 27])
+      for (const contentVersion of [25, 27, 29])
         expect(() => restoreLessonDraft(catalogue, { ...draft, contentVersion })).toThrow();
       session = applyLessonAction(session, { type: 'next' });
       actions.push({ type: 'next' });
@@ -224,11 +224,11 @@ describe.each(voices)('%s: independent mixed plan, offline replay and server evi
     const event = lessonEvent('synthetic-choir', session, 1000, 2000);
     expect(validateLearningEvent(catalogue, event).lesson).toMatchObject({
       lessonId: id,
-      contentVersion: 29,
+      contentVersion: plan.contentVersion,
       passed: true,
       eligibleCorrect: plan.exercises.length,
     });
-    for (const contentVersion of [25, 27])
+    for (const contentVersion of [25, 27, 29])
       expect(() => validateLearningEvent(catalogue, { ...event, contentVersion })).toThrow();
     expect(() => validateLearningEvent(publicCatalogue(catalogue), event)).toThrow();
   });

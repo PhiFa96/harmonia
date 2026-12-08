@@ -1,3 +1,4 @@
+import { releaseRoute } from '@/components/release-route';
 import { inviteLink as shareableInvite } from '@/social/invite-link';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -34,7 +35,7 @@ const DuelScoreAnnouncement = memo(function DuelScoreAnnouncement({
   return <AppText aria-live="polite">{t('duel.scores', { own, rival })}</AppText>;
 });
 
-export default function DuelScreen() {
+function DuelScreen() {
   const { t } = useTranslation(),
     { colors } = useUiTheme();
   const params = useLocalSearchParams<{ invite?: string }>();
@@ -442,3 +443,5 @@ const styles = StyleSheet.create({
   content: { width: '100%', maxWidth: LAYOUT.maxContentWidth, gap: SPACE.m },
   input: { borderWidth: 1, borderRadius: RADIUS.control, padding: SPACE.m },
 });
+
+export default releaseRoute('duel', DuelScreen);
