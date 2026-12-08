@@ -42,6 +42,7 @@ const midi = (pitch) =>
   12 * (pitch.octave + 1) + natural[letters.indexOf(pitch.letter)] + pitch.alter;
 const name = (pitch) => pitch.letter + (pitch.alter < 0 ? 'b' : '#').repeat(Math.abs(pitch.alter));
 const scientific = (pitch) => name(pitch) + pitch.octave;
+export const auditPitch = (pitch) => ({ name: scientific(pitch), midi: midi(pitch) });
 
 function spelled(position, height) {
   const pitch = { letter: letters[mod(position, 7)], octave: Math.floor(position / 7), alter: 0 };
@@ -80,7 +81,11 @@ const pitchesOf = (event) =>
 const pitches = (score) => events(score).flatMap(pitchesOf);
 
 function ticks({ value, dots, tuplet }) {
-  return values[value] * (2 - 2 ** -dots) * (tuplet ? tuplet.normal / tuplet.actual : 1);
+  const numerator = values[value] * (2 ** (dots + 1) - 1) * (tuplet?.normal ?? 1);
+  const denominator = 2 ** dots * (tuplet?.actual ?? 1);
+  if (!Number.isSafeInteger(numerator) || numerator % denominator !== 0)
+    throw new RangeError('Notenwert ist im exakten 96er-Raster nicht darstellbar');
+  return numerator / denominator;
 }
 
 function timing(score) {
@@ -103,6 +108,113 @@ function gcd(a, b) {
 function quarters(length) {
   const divisor = gcd(length, quarter);
   return `quarters:${length / divisor}/${quarter / divisor}`;
+}
+
+function tiedNotes(timed) {
+  const chains = [];
+  for (let index = 0; index < timed.length; index++) {
+    const first = timed[index];
+    if (first.event.kind !== 'note') continue;
+    let length = first.length;
+    while (timed[index].event.tie) {
+      const next = timed[++index];
+      if (
+        next?.event.kind !== 'note' ||
+        scientific(next.event.pitch) !== scientific(first.event.pitch)
+      )
+        throw new RangeError('Bindung endet ohne folgende Note gleicher Tonhöhe');
+      length += next.length;
+    }
+    chains.push({ start: first.start, length });
+  }
+  return chains;
+}
+
+export function auditSyncopation(score) {
+  const offbeats = tiedNotes(timing(score)).filter(({ start }) => start % quarter !== 0);
+  const crosses = ({ start, length }) =>
+    start + length > (Math.floor(start / quarter) + 1) * quarter;
+  const crossing = offbeats.find(crosses);
+  const onset = crossing ?? offbeats[0];
+  if (!onset) return { answer: 'boolean:no', reason: 'OnBeat' };
+  const beat = Math.floor(onset.start / quarter) + 1;
+  const fraction = onset.start % quarter;
+  if (fraction * 2 !== quarter) throw new RangeError('Einsatz auf der zweiten Achtel erwartet');
+  return {
+    answer: crossing ? 'boolean:yes' : 'boolean:no',
+    reason: crossing ? 'Crossed' : 'Ended',
+    onset: `${beat}+`,
+    beat: beat + 1,
+  };
+}
+
+export function rhythmSource(score) {
+  const denominators = Object.fromEntries(
+    Object.entries(values).map(([name, value]) => [name, (4 * quarter) / value]),
+  );
+  return score.staves[0].measures
+    .map(({ voices }) =>
+      voices[0].events
+        .map(
+          ({ kind, duration, tie }) =>
+            `${kind === 'rest' ? 'r' : 'X'}/${denominators[duration.value]}${'.'.repeat(duration.dots)}` +
+            (duration.tuplet ? `{${duration.tuplet.actual}:${duration.tuplet.normal}}` : '') +
+            (tie ? '~' : ''),
+        )
+        .join(' '),
+    )
+    .join(' | ');
+}
+
+export function auditBarMiddle(score) {
+  const violations = [];
+  for (const [staffIndex, staff] of score.staves.entries()) {
+    const voiceTies = new Map();
+    let signature = staff.timeSignature;
+    for (const [bar, measure] of staff.measures.entries()) {
+      signature = measure.changes?.timeSignature ?? signature;
+      for (const [voiceIndex, voice] of measure.voices.entries()) {
+        let start = 0;
+        let incoming = voiceTies.get(voiceIndex) ?? new Set();
+        for (const [index, event] of voice.events.entries()) {
+          const end = start + ticks(event.duration);
+          const notes = event.kind === 'note' ? [event] : event.kind === 'chord' ? event.notes : [];
+          const outgoing = new Set(
+            notes.filter(({ tie }) => tie).map(({ pitch }) => scientific(pitch)),
+          );
+          if (
+            signature.numerator === 4 &&
+            signature.denominator === 4 &&
+            start < 2 * quarter &&
+            end > 2 * quarter
+          ) {
+            const hidden =
+              event.kind === 'rest'
+                ? start !== 0 || end !== 4 * quarter
+                : start !== 0 &&
+                  notes.some(({ pitch }) => {
+                    const note = scientific(pitch);
+                    return !incoming.has(note) && !outgoing.has(note);
+                  });
+            if (hidden)
+              violations.push({
+                staff: staffIndex + 1,
+                bar: bar + 1,
+                voice: voiceIndex + 1,
+                event: index + 1,
+                kind: event.kind,
+                startQuarter: start / quarter,
+                endQuarter: end / quarter,
+              });
+          }
+          incoming = outgoing;
+          start = end;
+        }
+        voiceTies.set(voiceIndex, incoming);
+      }
+    }
+  }
+  return violations;
 }
 
 function fifths(key) {
@@ -230,23 +342,9 @@ function contextual(item, checks) {
       );
     case 'tied-duration':
     case 'crossbar-duration':
-    case 'syncopation': {
-      const timed = timing(score);
-      const chains = [];
-      for (let i = 0; i < timed.length; i++) {
-        const first = timed[i];
-        if (first.event.kind !== 'note') continue;
-        let length = first.length;
-        while (timed[i].event.tie) length += timed[++i].length;
-        chains.push({ start: first.start, length });
-      }
-      if (topic !== 'syncopation') return quarters(chains[0].length);
-      const crosses = chains.some(
-        ({ start, length }) =>
-          start % quarter !== 0 && start + length > (Math.floor(start / quarter) + 1) * quarter,
-      );
-      return `boolean:${crosses ? 'yes' : 'no'}`;
-    }
+      return quarters(tiedNotes(timing(score))[0].length);
+    case 'syncopation':
+      return auditSyncopation(score).answer;
     case 'interval-inversion': {
       const [a, b] = notes();
       const { number, quality } = intervalBetween(a, b, checks);

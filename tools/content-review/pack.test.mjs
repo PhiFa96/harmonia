@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { catalogue } from '../../packages/content/src/authoring.ts';
 import { contentMessages } from '../../packages/i18n/src/authoring-content-messages.ts';
@@ -43,7 +43,9 @@ import {
   PACK_MARKER,
 } from './pack.mjs';
 import { fixtureCatalogue, fixtureMessages } from './fixture.ts';
-import { readJson, root } from './repository.mjs';
+import { recordReview } from './protocol.mjs';
+import { paths, readJson, root } from './repository.mjs';
+import { subsetSheet } from './subset-sheet.mjs';
 
 import { SAMPLE_SEEDS, seedItems } from './exercise-specs.ts';
 import { validateContentExample } from '../validate-content-example.mjs';
@@ -350,3 +352,74 @@ function assertReviewKeyboard(html, range, midi, label) {
     );
   }
 }
+
+test('K2-Teilbogen behält die Originalzeilen und der Import weist veraltete Testwerte ab', async () => {
+  const temp = mkdtempSync(join(tmpdir(), 'harmonia-k2-sheet-'));
+  const logBytes = readFileSync(paths.log);
+  const existing = JSON.parse(logBytes);
+  try {
+    copyFileSync(paths.log, join(temp, 'release-log.json'));
+    for (const report of new Set(existing.entries.flatMap(({ reports }) => reports))) {
+      mkdirSync(dirname(join(temp, report)), { recursive: true });
+      copyFileSync(join(root, report), join(temp, report));
+    }
+    const report = 'docs/quality/m5/k2-import-test.md';
+    writeFileSync(join(temp, report), 'Temporärer, synthetischer Importtest\n');
+    const { files } = await buildPack({
+      catalogue,
+      messages: contentMessages,
+      doubts,
+      root,
+      level: 2,
+      font: '',
+      seeds: [],
+    });
+    const data = readJson(join(root, 'docs/quality/m5/stufe-2/k2-nachpruefung.json'));
+    const full = files.get('pruefbogen-stufe-2.json');
+    const fullRows = new Map(JSON.parse(full).rows.map((row) => [row.id, row]));
+    const selection = data.rows
+      .filter(
+        ({ class: classification, id }) => ['A', 'B'].includes(classification) && fullRows.has(id),
+      )
+      .map((row) => ({
+        ...row,
+        newFingerprint: fullRows.get(row.id).fingerprint,
+      }));
+    const subset = subsetSheet(full, selection);
+    const sheet = JSON.parse(subset);
+    assert.deepEqual(Object.keys(sheet), Object.keys(JSON.parse(full)));
+    assert.equal(sheet.rows.length, selection.length);
+    for (const row of sheet.rows)
+      assert.ok(
+        full.includes(
+          JSON.stringify(row, null, 2)
+            .split('\n')
+            .map((line) => '    ' + line)
+            .join('\n'),
+        ),
+      );
+    Object.assign(sheet, {
+      round: 'erst',
+      reviewer: 'import-test',
+      date: '2099-01-01',
+      reports: [report],
+    });
+    for (const row of sheet.rows) {
+      row.result = 'bestanden';
+      row.remark = 'Synthetischer Importtest';
+    }
+    const log = readJson(join(temp, 'release-log.json'));
+    const result = await recordReview(catalogue, contentMessages, log, temp, sheet);
+    assert.equal(result.count, sheet.rows.length);
+    assert.equal(result.log.entries.length, log.entries.length + result.count);
+    const id = sheet.rows[0].id;
+    sheet.rows[0].fingerprint = '0'.repeat(64);
+    await assert.rejects(recordReview(catalogue, contentMessages, log, temp, sheet), {
+      message: `Prüfbogen veraltet, unbekannt oder doppelt: ${id}`,
+    });
+    assert.ok(readFileSync(join(temp, 'release-log.json')).equals(logBytes));
+    assert.ok(readFileSync(paths.log).equals(logBytes));
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
