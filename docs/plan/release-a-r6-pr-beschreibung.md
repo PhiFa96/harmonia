@@ -53,3 +53,5 @@ VoiceOver am iPhone, TalkBack unter Android und mit Tastatur im Web NVDA mit Fir
 - Web: `beta:build:web` erstellt den Kandidaten mit `kern-v1`; `beta:serve:web` schützt App, Anleitungen und Assets über den bestehenden Zugang. Kandidat und Freigabe sind an Commit, öffentlichen Katalog und Umfang gebunden. Die Beta-Hinweise gibt es in DE, en-US und en-GB.
 
 Lokal bestanden 15 Beta-Werkzeugtests. Die elf Maestro-Dateien wurden als YAML geprüft. Die vier Geräteplätze, Grenzwerte und ungültige Messreihen wurden mit synthetischen Eingaben geprüft. Native Maestro-Läufe benötigen eine installierte App, Geräte und eine Staging-Bindung.
+
+Der isolierte Browser-Nachlauf im integrierten Vorschau-Build lag für den Start bei 2,04 s und für die Lektionsöffnung bei 0,72 s (p95 bei je fünf Messungen). Der Vergleich mit dem App-Stand von `main@984c426` ergab 1,98 s und 0,70 s. Bei parallel laufenden Browserprüfungen überschritt die integrierte Vorschau mit 4,82 s und 1,14 s beide Grenzen. Diese Werte betreffen Chromium im lokalen Container. Die vier physischen Geräteplätze bleiben offen.
