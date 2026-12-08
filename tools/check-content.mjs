@@ -1,6 +1,8 @@
 // Inhaltsprüfung und deterministische öffentliche Artefakte.
 import { readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { parseArgs } from 'node:util';
+import { inspectCandidate } from './content-review/release-candidate.mjs';
 import {
   publicCatalogue,
   publicMessages,
@@ -72,8 +74,19 @@ async function run() {
   );
 }
 
+const args = process.argv.slice(3).filter((arg) => arg !== '--');
 const lock = process.env.HARMONIA_CONTENT_PUBLISH_LOCK;
-if (mode !== '--write') await run();
+if (mode === '--write' && args[0] === '--dry-run') {
+  const { values } = parseArgs({
+    args: args.slice(1),
+    options: { source: { type: 'string' }, 'second-review-sheet': { type: 'boolean' } },
+  });
+  const result = await inspectCandidate(values.source ?? root, {
+    sheetOnly: values['second-review-sheet'],
+  });
+  console.log(JSON.stringify(result, null, 2));
+} else if (args.length) throw new Error('Unbekannte Optionen für die Inhaltsprüfung');
+else if (mode !== '--write') await run();
 else if (
   lock === resolve(root, 'artifacts/quality/m5-freigabe.lock') &&
   statSync(lock, { throwIfNoEntry: false })?.isDirectory()
