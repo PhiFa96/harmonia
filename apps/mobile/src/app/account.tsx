@@ -1,6 +1,6 @@
 import { LAYOUT, SPACE } from '@harmonia/ui';
 import { AppText, Button } from '@harmonia/ui/native';
-import { Stack, useRouter } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { EmailSignIn } from '@/components/email-sign-in';
@@ -9,7 +9,13 @@ import { updateOnboarding, useDeviceState } from '@/state/device';
 export default function AccountScreen() {
   const { t } = useTranslation(),
     router = useRouter(),
+    { paywall } = useLocalSearchParams<{ paywall?: string }>(),
     data = useDeviceState((s) => s.data);
+  const fromPaywall = paywall === 'onboarding' || paywall === 'settings';
+  const leaveAccount = () => {
+    if (fromPaywall) router.replace({ pathname: '/paywall', params: { reason: paywall } });
+    else router.replace('/profile');
+  };
   return (
     <>
       <Stack.Screen options={{ headerShown: true, title: t('auth.title') }} />
@@ -19,7 +25,7 @@ export default function AccountScreen() {
             ageConfirmed={data?.ageConfirmed ?? false}
             onVerified={(accountId) => {
               updateOnboarding((d) => ({ ...d, account: 'email', accountId }));
-              router.replace('/profile');
+              leaveAccount();
             }}
           />
           <AppText variant="footnote" tone="muted">
@@ -28,10 +34,8 @@ export default function AccountScreen() {
           <DeviceStatus />
           <Button
             variant="ghost"
-            label={t('auth.back')}
-            onPress={() => {
-              router.replace('/profile');
-            }}
+            label={t(fromPaywall ? 'paywall.title' : 'auth.back')}
+            onPress={leaveAccount}
           />
         </View>
       </ScrollView>
