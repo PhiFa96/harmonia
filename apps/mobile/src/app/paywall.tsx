@@ -37,13 +37,13 @@ export default function PaywallScreen() {
     trackAnalytics({ name: 'paywall_viewed', reason });
   }, [reason]);
   const active = access.status?.tier !== 'free' && !!access.status;
-  const checkout =
-    access.status?.policy.checkoutEnabled === true &&
-    (!core || premiumCheckoutAvailable(billing, access.owner));
+  const checkout = access.status?.policy.checkoutEnabled === true;
+  const guestCheckout = billing.phase === 'guest' && checkout;
+  const availableCheckout = checkout && (!core || premiumCheckoutAvailable(billing, access.owner));
   const offers = billing.offers.filter((offer) => !core || offer.tier === 'premium');
   const canBuy =
     legalReady() &&
-    checkout &&
+    availableCheckout &&
     billing.phase === 'ready' &&
     billing.status?.configured &&
     !billing.busy &&
@@ -80,7 +80,11 @@ export default function PaywallScreen() {
                 <AppText variant="title3">{t(`billing.tier_${tier}`)}</AppText>
                 <AppText>{t(core ? 'paywall.course_free' : `paywall.course_${tier}`)}</AppText>
                 <AppText>
-                  {t(tier === 'free' && checkout ? 'paywall.energyLimited' : 'paywall.unlimited')}
+                  {t(
+                    tier === 'free' && (guestCheckout || availableCheckout)
+                      ? 'paywall.energyLimited'
+                      : 'paywall.unlimited',
+                  )}
                 </AppText>
                 {core ? null : <AppText>{t(`paywall.tutor_${tier}`)}</AppText>}
                 {tier === 'max' ? (
@@ -112,12 +116,19 @@ export default function PaywallScreen() {
               <Button
                 label={t('billing.signIn')}
                 onPress={() => {
-                  router.push('/account');
+                  if (guestCheckout) {
+                    router.replace({
+                      pathname: '/account',
+                      params: { paywall: reason === 'onboarding' ? 'onboarding' : 'settings' },
+                    });
+                  } else {
+                    router.push('/account');
+                  }
                 }}
               />
             </>
           ) : null}
-          {!canBuy ? (
+          {!canBuy && !guestCheckout ? (
             <AppText aria-live="polite">
               {t(
                 active
@@ -151,7 +162,7 @@ export default function PaywallScreen() {
                 />
               </Card>
             ))}
-          {!offers.length ? <AppText>{t('billing.noOffers')}</AppText> : null}
+          {!offers.length && !guestCheckout ? <AppText>{t('billing.noOffers')}</AppText> : null}
           {billing.notice ? (
             <AppText aria-live="polite">{t(`billing.${billing.notice}`)}</AppText>
           ) : null}

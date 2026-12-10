@@ -1,12 +1,30 @@
-import { UiProvider } from '@harmonia/ui/native';
+import { Button as MockButton, UiProvider } from '@harmonia/ui/native';
+import Constants from 'expo-constants';
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import Paywall from '@/app/paywall';
+import Account from '@/app/account';
 import { useAccess } from '@/access/state';
 import { DEFAULT_ACCESS_POLICY, guestAccessStatus } from '@harmonia/content';
 import { i18n } from '@/i18n';
 import { useSettings } from '@/state/settings';
 import type { BillingState } from '@/billing/controller';
+jest.mock('expo-constants', () => {
+  const actual = jest.requireActual<{ default: object }>('expo-constants');
+  return { ...actual, __esModule: true, default: { ...actual.default, expoConfig: null } };
+});
 let mockState: BillingState;
+let mockConfirmAccount: () => void;
+jest.mock('@/components/email-sign-in', () => ({
+  EmailSignIn: ({ onVerified }: { onVerified: (id: string) => void }) => (
+    <MockButton
+      label="Testkonto bestätigen"
+      onPress={() => {
+        mockConfirmAccount();
+        onVerified('a');
+      }}
+    />
+  ),
+}));
 const mockBuy = jest.fn<Promise<void>, [string, string]>(() => Promise.resolve());
 jest.mock('@/billing/state', () => ({
   useBilling: () => mockState,
@@ -25,7 +43,7 @@ const vars = [
 ];
 function view(reason = 'settings') {
   return renderRouter(
-    { paywall: Paywall, index: () => null, account: () => null, subscription: () => null },
+    { paywall: Paywall, index: () => null, account: Account, subscription: () => null },
     {
       initialUrl: '/paywall?reason=' + reason,
       wrapper: ({ children }) => <UiProvider scheme="light">{children}</UiProvider>,
@@ -62,6 +80,7 @@ beforeEach(async () => {
   await i18n.changeLanguage('de');
 });
 afterEach(() => {
+  jest.restoreAllMocks();
   Reflect.deleteProperty(process.env, 'EXPO_PUBLIC_LEGAL_RELEASE_APPROVED');
   for (const name of vars) Reflect.deleteProperty(process.env, name);
 });
@@ -99,6 +118,41 @@ it('onboarding can be skipped without purchase or account', async () => {
   await fireEvent.press(screen.getByRole('button', { name: 'Gratis weiterlernen' }));
   expect(app.getPathname()).toBe('/');
   expect(mockBuy).not.toHaveBeenCalled();
+});
+it('offers a guest with depleted energy an account and returns to a purchasable paywall', async () => {
+  jest.replaceProperty(Constants, 'expoConfig', {
+    name: 'Harmonia',
+    slug: 'harmonia',
+    extra: { releaseScope: 'kern-v1' },
+  });
+  const account: BillingState = {
+    ...mockState,
+    status: { configured: true, simulation: false, entitlements: [] },
+  };
+  const current = guestAccessStatus(
+    { ...DEFAULT_ACCESS_POLICY, checkoutEnabled: true },
+    { balance: 0, refilledAt: Date.now(), revision: 1 },
+    Date.now(),
+  );
+  mockState = { ...account, actor: null, phase: 'guest', offers: [], status: null };
+  useAccess.setState({ owner: 'guest', status: current });
+  mockConfirmAccount = () => {
+    mockState = account;
+    useAccess.setState({ owner: 'a', status: current });
+  };
+  const app = await view('limit');
+  expect(screen.getByText('0 von 30 Energiepunkten')).toBeTruthy();
+  expect(screen.getByText(i18n.t('paywall.energyLimited'))).toBeTruthy();
+  expect(screen.queryByText(i18n.t('paywall.unavailable'))).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Premium monatlich abonnieren' })).toBeNull();
+
+  await fireEvent.press(screen.getByRole('button', { name: 'Zum Konto' }));
+  expect(app.getPathname()).toBe('/account');
+  await fireEvent.press(screen.getByRole('button', { name: 'Testkonto bestätigen' }));
+  expect(app.getPathname()).toBe('/paywall');
+  await fireEvent.press(screen.getByRole('button', { name: 'Premium monatlich abonnieren' }));
+  expect(mockBuy).toHaveBeenCalledWith('p:m', 'de');
+  expect(screen.queryByText(i18n.t('paywall.reason_limit'))).toBeNull();
 });
 it.each(['de', 'en-US', 'en-GB'] as const)(
   'offers localized comparison and legal links in %s',

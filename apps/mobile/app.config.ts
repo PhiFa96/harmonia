@@ -1,5 +1,5 @@
 // Expo-Konfiguration mit drei Umgebungen über APP_VARIANT: development (Standard), preview, production.
-// Native App-IDs stammen aus der öffentlichen Betreiberbindung.
+// Store-Builds beziehen native App-IDs aus der öffentlichen Betreiberbindung.
 
 import {
   buildReleaseScope,
@@ -28,6 +28,11 @@ const NAMES: Readonly<Record<Variant, string>> = {
   production: 'Harmonia',
 };
 
+const INTERNAL_APP_IDS = {
+  development: 'app.harmonia.mobile.dev',
+  preview: 'app.harmonia.mobile.preview',
+};
+
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/iu;
 const applicationId = /^[A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z][A-Za-z0-9]*){2,}$/u;
 
@@ -35,6 +40,24 @@ function configurationBinding(value: unknown, pattern: RegExp, message: string):
   if (value === null) return null;
   if (typeof value !== 'string' || !pattern.test(value)) throw new Error(message);
   return value;
+}
+
+function storeApplicationIds(bindings: {
+  productionEasProjectId: unknown;
+  nativeApplicationIds?: { ios?: unknown; android?: unknown };
+}) {
+  return {
+    ios: configurationBinding(
+      bindings.nativeApplicationIds?.ios ?? null,
+      applicationId,
+      'Ungültige iOS-App-ID in readiness.json',
+    ),
+    android: configurationBinding(
+      bindings.nativeApplicationIds?.android ?? null,
+      applicationId,
+      'Ungültige Android-App-ID in readiness.json',
+    ),
+  };
 }
 
 function currentVariant(): Variant {
@@ -58,8 +81,10 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   )
     throw new Error('Legal release evidence is incomplete');
   const variant = currentVariant();
-  if (process.env['EAS_BUILD_PROFILE'] === 'beta' && variant !== 'production')
-    throw new Error('Beta-Builds verwenden ausschließlich den freigegebenen Produktionskatalog.');
+  const profile: unknown = process.env['EAS_BUILD_PROFILE'];
+  const storeBuild = profile === 'production' || profile === 'beta';
+  if (storeBuild && variant !== 'production')
+    throw new Error('Store-Builds verwenden ausschließlich den freigegebenen Produktionskatalog.');
   const releaseScope = buildReleaseScope(process.env['RELEASE_SCOPE'], variant === 'production');
   const microphone = releaseFeature(releaseScope, 'microphone');
   if (releaseScope === 'kern-v1' && variant !== 'production')
@@ -79,8 +104,6 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     ? configuredInviteOrigin()
     : undefined;
   const inviteHost = inviteOrigin ? new URL(inviteOrigin).hostname : undefined;
-  const profile: unknown = process.env['EAS_BUILD_PROFILE'];
-  const storeBuild = profile === 'production' || profile === 'beta';
   const projectId = configurationBinding(
     profile === 'beta'
       ? beta.bindings.easProjectId
@@ -93,21 +116,14 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   const requested: unknown = process.env['EAS_PROJECT_ID'];
   if (storeBuild && requested && requested !== projectId)
     throw new Error('EAS_PROJECT_ID stimmt nicht mit der freigegebenen Projektbindung überein.');
-  const ids = {
-    ios: configurationBinding(
-      release.nativeApplicationIds.ios,
-      applicationId,
-      'Ungültige iOS-App-ID in readiness.json',
-    ),
-    android: configurationBinding(
-      release.nativeApplicationIds.android,
-      applicationId,
-      'Ungültige Android-App-ID in readiness.json',
-    ),
-  };
-  if (storeBuild && (!projectId || !ids.ios || !ids.android))
-    throw new Error('Store-Build benötigt Projektbindung und native App-IDs.');
-  const suffix = variant === 'development' ? '.dev' : variant === 'preview' ? '.preview' : '';
+  let ids: { ios?: string | null; android?: string | null } = {};
+  if (storeBuild) {
+    ids = storeApplicationIds(release);
+    if (!projectId || !ids.ios || !ids.android)
+      throw new Error('Store-Build benötigt Projektbindung und native App-IDs.');
+  } else if (variant !== 'production') {
+    ids = { ios: INTERNAL_APP_IDS[variant], android: INTERNAL_APP_IDS[variant] };
+  }
   return {
     ...config,
     name: NAMES[variant],
@@ -122,7 +138,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     orientation: 'default',
     userInterfaceStyle: 'automatic',
     ios: {
-      ...(ids.ios ? { bundleIdentifier: ids.ios + suffix } : {}),
+      ...(ids.ios ? { bundleIdentifier: ids.ios } : {}),
       supportsTablet: true,
       infoPlist: { ...config.ios?.infoPlist, CFBundleAllowMixedLocalizations: true },
       ...(inviteHost
@@ -132,7 +148,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         : {}),
     },
     android: {
-      ...(ids.android ? { package: ids.android + suffix } : {}),
+      ...(ids.android ? { package: ids.android } : {}),
       blockedPermissions: [
         ...(config.android?.blockedPermissions ?? []),
         ...(!microphone ? ['android.permission.RECORD_AUDIO'] : []),

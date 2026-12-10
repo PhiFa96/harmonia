@@ -74,9 +74,13 @@ export async function refreshAccess() {
           revision = cached.revision;
         }
       }
-      status = await repo.guestStatus({ ...policy, checkoutEnabled: false }, Date.now(), revision);
-    } else status = accessStatusSchema.parse(await request(''));
-    if (!configuredCheckout(owner)) status = { ...status, used: 0, remaining: null };
+      // Wie bei Konten: Ohne freigegebene Rechtstexte ist kein Kauf möglich, also keine Grenze.
+      policy = { ...policy, checkoutEnabled: policy.checkoutEnabled && legalReady() };
+      status = await repo.guestStatus(policy, Date.now(), revision);
+    } else {
+      status = accessStatusSchema.parse(await request(''));
+      if (!configuredCheckout(owner)) status = { ...status, used: 0, remaining: null };
+    }
     await repo.saveStatus(owner, status);
     if (token === generation && owner === accessOwner())
       useAccess.setState({ status, loading: false, error: false });
@@ -124,18 +128,23 @@ export async function authorizeStart(id: string, source: AccessSource): Promise<
     });
   };
   if (owner === 'guest') {
-    let current = useAccess.getState().status;
-    if (!current) {
+    let current = useAccess.getState();
+    if (current.owner !== owner || !current.status) {
       await refreshAccess();
-      current = useAccess.getState().status;
+      current = useAccess.getState();
     }
-    const status = current ?? guestAccessStatus(DEFAULT_ACCESS_POLICY, null, Date.now());
+    if (owner !== accessOwner()) throw new Error('Access identity');
+    const status =
+      current.status ??
+      (await repo.status(owner)) ??
+      guestAccessStatus(DEFAULT_ACCESS_POLICY, null, Date.now());
+    if (owner !== accessOwner()) throw new Error('Access identity');
     grant = await repo.reserveGuest(
       id,
       source,
       cost,
       level,
-      { ...status.policy, checkoutEnabled: false },
+      status.policy,
       Date.now(),
       status.revision,
     );

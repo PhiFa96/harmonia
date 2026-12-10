@@ -7,9 +7,10 @@ import { createAccessRepository, initializeAccessDatabase } from '@/access/repos
 import { useBilling } from '@/billing/store';
 import { authorizeStart, useAccess, refreshAccess } from '@/access/state';
 jest.unmock('@/access/state');
-jest.mock('@/legal/config', () => ({ legalReady: () => true }));
+jest.mock('@/legal/config', () => ({ legalReady: () => mockLegal }));
 let mockRepo: ReturnType<typeof createAccessRepository>,
   mockConfigured = false,
+  mockLegal = true,
   db: DatabaseSync;
 jest.mock('@/access/storage', () => ({ getAccessRepository: () => Promise.resolve(mockRepo) }));
 jest.mock('@/auth/config', () => ({
@@ -61,6 +62,7 @@ beforeEach(async () => {
 });
 afterEach(async () => {
   mockConfigured = false;
+  mockLegal = true;
   useAuthState.setState({ session: null });
   await refreshAccess();
   fetchSpy.mockRestore();
@@ -75,6 +77,62 @@ it('allows consecutive guest runs offline without charging energy or reusing the
   await expect(authorizeStart('a', { ...source, seed: 2 })).rejects.toThrow('conflict');
   expect(fetchSpy).not.toHaveBeenCalled();
 });
+it('uses the public checkout policy to charge guests and retains that limit offline', async () => {
+  const policy = { ...DEFAULT_ACCESS_POLICY, checkoutEnabled: true, energyCapacity: 24 };
+  mockConfigured = true;
+  fetchSpy.mockResolvedValue(response(guestAccessStatus(policy, null, Date.now(), 7)));
+  await refreshAccess();
+  expect(fetchSpy).toHaveBeenCalledWith(
+    'https://example.invalid/functions/v1/access?public=true',
+    expect.objectContaining({ method: 'GET', headers: { apikey: 'public-fixture' } }),
+  );
+  expect(useAccess.getState().status).toMatchObject({ remaining: 24, used: 0, revision: 7 });
+
+  const first = await authorizeStart('first', source);
+  expect(first).toMatchObject({ allowed: true, status: { remaining: 24 - first.cost } });
+  await authorizeStart('first', source);
+  expect(useAccess.getState().status?.remaining).toBe(24 - first.cost);
+
+  fetchSpy.mockRejectedValue(new Error('offline'));
+  useAccess.setState({ status: null });
+  await refreshAccess();
+  expect(useAccess.getState().status).toMatchObject({ remaining: 24 - first.cost, revision: 7 });
+  const funded = Math.floor(24 / first.cost);
+  for (let run = 1; run < funded; run++)
+    await expect(authorizeStart('run-' + String(run), source)).resolves.toMatchObject({
+      allowed: true,
+    });
+  const remaining = 24 % first.cost;
+  await expect(authorizeStart('blocked', source)).resolves.toMatchObject({
+    allowed: false,
+    reason: 'limit',
+    status: { remaining },
+  });
+
+  fetchSpy.mockResolvedValue(
+    response(guestAccessStatus({ ...policy, checkoutEnabled: false }, null, Date.now(), 8)),
+  );
+  await refreshAccess();
+  await expect(authorizeStart('blocked', source)).resolves.toMatchObject({
+    allowed: true,
+    status: { remaining: null, used: 0 },
+  });
+});
+
+it('keeps guests unlimited while legal texts block any purchase', async () => {
+  const policy = { ...DEFAULT_ACCESS_POLICY, checkoutEnabled: true };
+  mockConfigured = true;
+  mockLegal = false;
+  fetchSpy.mockResolvedValue(response(guestAccessStatus(policy, null, Date.now(), 7)));
+  await refreshAccess();
+  expect(useAccess.getState().status).toMatchObject({ remaining: null, used: 0, revision: 7 });
+  for (let run = 0; run < 5; run++)
+    await expect(authorizeStart('legal-' + String(run), source)).resolves.toMatchObject({
+      allowed: true,
+      status: { remaining: null, used: 0 },
+    });
+});
+
 it('discards a response after identity change before caching or publishing it', async () => {
   mockConfigured = true;
   let resolve!: (value: Response) => void;

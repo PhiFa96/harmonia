@@ -94,12 +94,27 @@ try {
   check(publicPolicy.data.policy.model, 'energy', 'Chosen model');
   check(publicPolicy.data.policy.checkoutEnabled, false, 'Checkout closed by default');
   check(publicPolicy.data.policy.adsEnabled, false, 'No ads SDK');
+  check(publicPolicy.data.remaining, null, 'Guest has no limit with checkout closed');
   check((await own(a)).data.remaining, null, 'No limit while checkout is closed');
   check((await reserve(a, 'before-checkout')).status, 200, 'A free launch allows a new session');
   check((await own(a)).data.used, 0, 'Checkout closed spends no balance');
   sql("update access_policy set policy=jsonb_set(policy,'{checkoutEnabled}','true') where id;");
   check((await own(a)).data.remaining, 30, 'Initial full energy once checkout opens');
-  check((await call('/functions/v1/access')).status, 401, 'Guest cannot reserve server energy');
+  const publicOpen = await call('/functions/v1/access?public=true');
+  check(publicOpen.status, 200, 'Guest can read the open energy policy');
+  check(publicOpen.data.policy.checkoutEnabled, true, 'Guest receives the active checkout flag');
+  check(
+    publicOpen.data.revision,
+    (await own(a)).data.revision,
+    'Same active revision as free account',
+  );
+  check(
+    publicOpen.data.remaining,
+    (await own(a)).data.remaining,
+    'Same starting energy as free account',
+  );
+  check((await call('/functions/v1/access')).status, 401, 'Guest cannot read an account balance');
+  check((await reserve({}, 'guest')).status, 401, 'Guest reserves only on the device');
   const one = await Promise.all([reserve(a, 'a'), reserve(a, 'a')]);
   check(
     one.map((r) => r.status),
