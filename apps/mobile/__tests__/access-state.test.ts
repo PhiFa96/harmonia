@@ -7,9 +7,10 @@ import { createAccessRepository, initializeAccessDatabase } from '@/access/repos
 import { useBilling } from '@/billing/store';
 import { authorizeStart, useAccess, refreshAccess } from '@/access/state';
 jest.unmock('@/access/state');
-jest.mock('@/legal/config', () => ({ legalReady: () => true }));
+jest.mock('@/legal/config', () => ({ legalReady: () => mockLegal }));
 let mockRepo: ReturnType<typeof createAccessRepository>,
   mockConfigured = false,
+  mockLegal = true,
   db: DatabaseSync;
 jest.mock('@/access/storage', () => ({ getAccessRepository: () => Promise.resolve(mockRepo) }));
 jest.mock('@/auth/config', () => ({
@@ -61,6 +62,7 @@ beforeEach(async () => {
 });
 afterEach(async () => {
   mockConfigured = false;
+  mockLegal = true;
   useAuthState.setState({ session: null });
   await refreshAccess();
   fetchSpy.mockRestore();
@@ -115,6 +117,20 @@ it('uses the public checkout policy to charge guests and retains that limit offl
     allowed: true,
     status: { remaining: null, used: 0 },
   });
+});
+
+it('keeps guests unlimited while legal texts block any purchase', async () => {
+  const policy = { ...DEFAULT_ACCESS_POLICY, checkoutEnabled: true };
+  mockConfigured = true;
+  mockLegal = false;
+  fetchSpy.mockResolvedValue(response(guestAccessStatus(policy, null, Date.now(), 7)));
+  await refreshAccess();
+  expect(useAccess.getState().status).toMatchObject({ remaining: null, used: 0, revision: 7 });
+  for (let run = 0; run < 5; run++)
+    await expect(authorizeStart('legal-' + String(run), source)).resolves.toMatchObject({
+      allowed: true,
+      status: { remaining: null, used: 0 },
+    });
 });
 
 it('discards a response after identity change before caching or publishing it', async () => {

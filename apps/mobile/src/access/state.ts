@@ -74,6 +74,8 @@ export async function refreshAccess() {
           revision = cached.revision;
         }
       }
+      // Wie bei Konten: Ohne freigegebene Rechtstexte ist kein Kauf möglich, also keine Grenze.
+      policy = { ...policy, checkoutEnabled: policy.checkoutEnabled && legalReady() };
       status = await repo.guestStatus(policy, Date.now(), revision);
     } else {
       status = accessStatusSchema.parse(await request(''));
