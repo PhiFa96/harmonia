@@ -118,7 +118,7 @@ Im PR von R1 mitliefern, kein eigener Branch.
 | --- | --- | --- |
 | E1 | Umgang mit den Mikrofonaufgaben in drei Übungssätzen der Stufen 1–2 | Claude, nach Codex' Entwurf in R1 |
 | E2 | Hosting für Web, Absturzüberwachung, E-Mail-Versand | Phillip, nach R0 |
-| E3 | Preise und Produkte (F08), Startzeitpunkt der Lernenergie | Phillip: Start mit Kauf entschieden am 10.12.2026 (Abschnitt 8); Preise und Produkte offen |
+| E3 | Preise und Produkte (F08), Startzeitpunkt der Lernenergie | Phillip, entschieden am 10.12.2026 (Abschnitt 8): Start mit Kauf, Premium 3,99 €/Monat und 29,99 €/Jahr |
 | E4 | Betreiber, Name, Domain, Supportadresse (F15/F16) | Phillip mit Beratung |
 | E5 | Rhythmus-Übungsmodus (P3.12): bleibt an, weil er Teil des bewerteten Rhythmusablaufs der Stufen 1–2 ist; Abnahme der Latenz in M6 | Claude (vorläufig: an) |
 
@@ -177,9 +177,19 @@ Danach R1 umsetzen, dann R2–R7 wie vereinbart. E2 und E3 liegen bei Phillip.
 
 Damit gehören zu den Startvoraussetzungen, nicht mehr zu einem späteren Update:
 
-1. Preise und Produkte F08 (Monat/Jahr) durch Phillip. Codex erfindet keine Preise.
+1. ~~Preise F08~~ entschieden (siehe unten). Produkte mit diesen Preisen anlegen; Codex erfindet keine Produktkennungen, bevor Name und App-IDs feststehen.
 2. Produkte in App Store Connect und Play Console, Angebote und Web-Checkout in RevenueCat, öffentliche SDK-Keys je Plattform, Webhook-Secret serverseitig ([Checkliste](release-a-voraussetzungen.md), Schritt 5).
 3. Rechtstexte für Kauf, Widerruf und Kündigung mit Abnahme (R5, `approvals.billingAndCancellation`).
 4. Echte Sandbox-Abnahme nach dem R2-Ablaufplan auf iOS, Android und Web.
 5. In der Produktions-Policy `checkoutEnabled: true` erst nach 1–4 setzen.
+
+### F08 Preise (10.12.2026, Phillip)
+
+Premium für Release A: **3,99 € im Monat, 29,99 € im Jahr** (Jahresabo etwa 37 % günstiger). Begründung: Premium hebt in `kern-v1` nur die Energiegrenze auf; ein niedriger Einstiegspreis passt dazu. Zur Orientierung lagen am 10.12.2026 nur Sekundärangaben vor: Duolingo Super (mit Musikkurs) rund 16,49 € im Monat, EarMaster rund 5,50 $ im Monat, Einzel-Apps wie Tenuto oder Complete Ear Trainer als Einmalkauf um 5–7 $. Diese Angaben sind nicht im Store geprüft.
+
+- Kein Probezeitraum zum Start; die regenerierende Gratisenergie übernimmt diese Rolle.
+- Keine Einmalkauf-Option in Release A (ADR 0019 sieht nur Monat/Jahr vor).
+- Mit Stufe 3+ oder Tutor ist ein neuer Preis vorgesehen. Bestehende Abos behalten dann ihren Preis.
+- Apple- und Google-Programm für kleine Entwickler (15 % Provision) vor dem Start beantragen.
+- Die Euro-Preise gelten für die Eurozone. Preise anderer Länder setzt Phillip im jeweiligen Store, ausgehend von diesen Werten.
 
