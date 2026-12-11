@@ -37,6 +37,8 @@ Diese Aufnahmen sind reproduzierbare Prüfbelege für die Klangberechnung. Gerä
 3. Mit `pnpm content:review --record <prüfbogen.json>` importieren. Der Import prüft jede Zeile auf den aktuellen Prüfwert. Als bestanden gilt für den Status ein Erstdurchgang mit den anwendbaren Bereichen der Zeile. Der Import trägt ihn im versionierten Protokoll ein und setzt den Datensatz bei Bedarf auf `in_pruefung`.
 4. Die unabhängige zweite Person verwendet `zweit`, eine eigene Prüfkennung, ein Datum ab der Erstprüfung und ihren eigenen Bericht. Den ausgefüllten Bogen über denselben Befehl importieren. Ein aktuelles `nachbessern` sperrt die Freigabe und nimmt einen Datensatz gegebenenfalls aus `in_pruefung`. Bei einem bereits veröffentlichten Datensatz blockiert der Eintrag die weitere Publikation. Die verantwortliche Person entscheidet über Rücknahme oder Korrektur des Inhalts und seiner Abhängigkeiten.
 
+Für den Zweitdurchgang der Stufen 1–2 durch eine Person gibt es eine Tabellenfassung: `pnpm content:second-round --prepare` erzeugt aus dem Zweitbogen der Kern-Hülle `pruefbogen-zweit.csv`, `--from-csv` wandelt die ausgefüllte Tabelle in einen Bogen für `content:review --record` zurück. [Anleitung](../quality/m5/zweitdurchgang/README.md)
+
 Wenn ein Prüfwert veraltet ist, die Mappe erneut erzeugen und die betroffenen Zeilen mit aktuellem Stand neu prüfen. Historische Einträge bleiben im Protokoll. Eine Freigabe unter dem veralteten Prüfwert scheitert in CI.
 
 ## Anwendbare Prüfbereiche
