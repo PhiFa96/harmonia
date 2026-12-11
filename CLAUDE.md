@@ -2,6 +2,14 @@
 
 **Release A, Umfang Kern (08.12.2026)** – Codex R0–R7 (`codex/release-a-r0` … `r7`, alle auf `main@984c426`), Integration durch Claude auf `claude/awesome-wozniak-735jch`. Erste App: Stufen 1–2 ohne Tutor, Ligen, Rush, Duelle, Rätsel, Freunde, Mikrofon, MIDI und Server-Push; iOS, Android und Web. Der Umfang `kern-v1` steht in `packages/content/src/release-scope.json` und gilt beim Build (`RELEASE_SCOPE`), für Functions und Gates. ADR 0088: Die acht Mikrofonaufgaben der Stufen 1–2 sind durch Erkennungsaufgaben ersetzt, Katalog 37, `distinctTasks` verhindert doppelte Aufgaben je Durchgang. Lernenergie greift nur bei verfügbarem Checkout, auch für Gäste. E3/F08 (10.12.): Start mit Kauf, Premium 3,99 €/Monat und 29,99 €/Jahr; Store-Produkte offen. Native App-IDs und EAS-Projekt kommen aus `tools/release/readiness.json`. Offen: E2/E3 bei Phillip, Rechts-, Inhalts-, Geräte- und Beta-Abnahmen. [Auftrag und Freigaben](docs/plan/codex-plan-release-a.md) · [Checkliste](docs/plan/release-a-voraussetzungen.md).
 
+**M5-K5 Stufe 2, Erstdurchgang (11.12.2026)** – `claude/awesome-wozniak-735jch` auf `main@a843a1b`. Die 14 Zeilen der Stufe 2, deren Prüfwert K5 geändert hat, sind unter `claude-code` eingetragen, als offen gekennzeichnete Selbstprüfung eigener Korrekturen. Alle 14 sind bestanden und stehen auf `in_pruefung`, darunter die fünf durch K5 zurückgefallenen Zeilen. Die 24 mitgeänderten Zeilen der Stufen 3 und 4 sind nicht bewertet. Ergebnisse:
+- Nachrechnung: 1.024 Aufgaben ohne Abweichung; die Gegenprobe fand alle 14 eingeschleusten falschen Antworten.
+- Hinweis 2: Die Regel gilt in allen 1.536 Erkennungsfällen.
+- Unverändert gegenüber `main@495f9d4`: Aufgaben, Partitur, Lösung und Optionen.
+- Klang neu aufgenommen, ohne neue Meldung.
+
+Keine neuen Befunde; H-7 und H-13 bleiben offen. Der Zweitdurchgang braucht eine andere Kennung. [Bericht](docs/quality/m5/stufe-2/erstdurchgang/k5-nacharbeit.md).
+
 **M5-K5 Stufe 2, Nacharbeit (11.12.2026)** – `claude/awesome-wozniak-735jch` auf `main@495f9d4`. Mangels Codex-Kapazität hat Claude die Befunde E-1, E-2 und E-3 sowie die Hinweise H-12 und H-14 selbst behoben. Katalog und Fähigkeitsplan stehen auf 39. Geändert sind 38 Prüfwerte, alle auf Version 39 und `entwurf`: 14 Zeilen der Stufe 2 und 24 der Stufen 3 und 4. Fünf `in_pruefung`-Zeilen fallen zurück: `chords.l2.qualities.apply.exercises`, `chords.l2.inversions.practice(.exercises)` und `aural.l2.triads.foundation(.exercises)`.
 - E-1: Ein Adjektiv am Satzanfang wird großgeschrieben („Verminderter Dreiklang …“). Moll-Tonartnamen wie „c-Moll-Dreiklang“ bleiben klein.
 - E-2: Der DE-Hinweis 1 zum Quintnachbarn folgt der Karte `fifthsBody`.

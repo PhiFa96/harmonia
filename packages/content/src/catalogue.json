@@ -4561,7 +4561,7 @@
     },
     {
       "contentVersion": 39,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "scales.l2.keys.practice.exercises",
       "titleKey": "content.levelTwoKeys.lesson1",
       "skillIds": ["key.fifths"],
@@ -4653,7 +4653,7 @@
     },
     {
       "contentVersion": 39,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "chords.l2.qualities.apply.exercises",
       "titleKey": "content.levelTwoQualities.lesson2",
       "skillIds": ["chord.diminished-augmented"],
@@ -4696,7 +4696,7 @@
     },
     {
       "contentVersion": 39,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "chords.l2.inversions.practice.exercises",
       "titleKey": "content.levelTwoInversions.lesson1",
       "skillIds": ["chord.inversions"],
@@ -4722,7 +4722,7 @@
     },
     {
       "contentVersion": 39,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "chords.l2.inversions.apply.exercises",
       "titleKey": "content.levelTwoInversions.lesson2",
       "skillIds": ["chord.diatonic-triads"],
@@ -4877,7 +4877,7 @@
     },
     {
       "contentVersion": 39,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l2.triads.foundation.exercises",
       "titleKey": "content.levelTwoTriads.lesson0",
       "skillIds": ["aural.triad-major-minor"],
@@ -4903,7 +4903,7 @@
     },
     {
       "contentVersion": 39,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l2.triads.practice.exercises",
       "titleKey": "content.levelTwoTriads.lesson1",
       "skillIds": ["aural.triad-quality"],
@@ -4929,7 +4929,7 @@
     },
     {
       "contentVersion": 39,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l2.triads.apply.exercises",
       "titleKey": "content.levelTwoTriads.lesson2",
       "skillIds": ["aural.triad-inversions"],
@@ -19961,7 +19961,7 @@
     },
     {
       "contentVersion": 39,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "scales.l2.keys.practice",
       "titleKey": "content.levelTwoKeys.lesson1",
       "unitId": "scales.l2.keys",
@@ -20017,7 +20017,7 @@
     },
     {
       "contentVersion": 39,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "chords.l2.qualities.apply",
       "titleKey": "content.levelTwoQualities.lesson2",
       "unitId": "chords.l2.qualities",
@@ -20045,7 +20045,7 @@
     },
     {
       "contentVersion": 39,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "chords.l2.inversions.practice",
       "titleKey": "content.levelTwoInversions.lesson1",
       "unitId": "chords.l2.inversions",
@@ -20059,7 +20059,7 @@
     },
     {
       "contentVersion": 39,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "chords.l2.inversions.apply",
       "titleKey": "content.levelTwoInversions.lesson2",
       "unitId": "chords.l2.inversions",
@@ -20159,7 +20159,7 @@
     },
     {
       "contentVersion": 39,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l2.triads.foundation",
       "titleKey": "content.levelTwoTriads.lesson0",
       "unitId": "aural.l2.triads",
@@ -20173,7 +20173,7 @@
     },
     {
       "contentVersion": 39,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l2.triads.practice",
       "titleKey": "content.levelTwoTriads.lesson1",
       "unitId": "aural.l2.triads",
@@ -20187,7 +20187,7 @@
     },
     {
       "contentVersion": 39,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l2.triads.apply",
       "titleKey": "content.levelTwoTriads.lesson2",
       "unitId": "aural.l2.triads",
