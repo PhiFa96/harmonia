@@ -114,12 +114,12 @@
     "ai:test": "node --test tools/ai-act/review.test.mjs tools/ai-act/complete.test.mjs"
   },
   "devDependencies": {
-    "@anthropic-ai/sdk": "1.14.0",
+    "@anthropic-ai/sdk": "1.18.0",
     "@axe-core/playwright": "4.14.1",
     "@eslint/js": "catalog:",
     "@harmonia/config": "workspace:*",
     "@pdf-lib/fontkit": "1.1.1",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "esbuild": "0.28.2",
     "eslint": "catalog:",
     "globals": "catalog:",
