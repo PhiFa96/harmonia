@@ -1197,7 +1197,9 @@ export const de = {
     listeningMajorScale: 'Durtonleiter',
     listeningMinorScale: 'Natürliches Moll',
     question_CHORD_DIATONIC:
-      'Baue den leitereigenen Dreiklang auf Stufe {{degree}} in {{key}}. Moll ist natürlich; vorgegebener Grundton: {{bass}}.',
+      'Baue den leitereigenen Dreiklang auf Stufe {{degree}} in {{key}}. Vorgegebener Grundton: {{bass}}.',
+    question_CHORD_DIATONIC_minor:
+      'Baue den leitereigenen Dreiklang auf Stufe {{degree}} in {{key}}. Verwende natürliches Moll; vorgegebener Grundton: {{bass}}.',
     'question_listening_rhythm-choice-dotted':
       'Welches vollständige Notenbild passt zum gehörten punktierten Rhythmus?',
     'question_listening_pulse-subdivision':
@@ -1246,10 +1248,12 @@ export const de = {
       'Fiktive Quelle im Jahr {{year}}: {{medium}}. Gefragt ist nur, was dieses Medium dokumentiert.',
     'contextComparison_same-event':
       'Zwei Berichte datieren dieselbe Aufführung auf {{year}} beziehungsweise {{secondYear}}. Über ihre Abhängigkeit ist nichts bekannt.',
+    'contextComparison_same-event_agree':
+      'Zwei Berichte datieren dieselbe Aufführung übereinstimmend auf {{year}}. Über ihre Abhängigkeit ist nichts bekannt.',
     'contextComparison_work-recording':
       'Quelle A nennt das Werkjahr {{year}}. Quelle B nennt das Aufnahmedatum {{secondYear}}.',
     'contextComparison_advertised-performed':
-      'Ein Programm aus {{year}} kündigt eine Besetzung an. Ein Aufführungsbericht aus {{secondYear}} beschreibt die tatsächlich aufgetretene Besetzung derselben Veranstaltung.',
+      'Ein Programm aus dem Jahr {{year}} kündigt eine Besetzung an. Ein Aufführungsbericht aus dem Jahr {{secondYear}} beschreibt die tatsächlich aufgetretene Besetzung derselben Veranstaltung.',
     contextFeature_monophony: '$t(glossary:monophony) im Gesang',
     contextFeature_imitation: '$t(glossary:imitation) in vokaler $t(glossary:polyphony)',
     contextFeature_continuo: '$t(glossary:continuo)',
@@ -1375,7 +1379,14 @@ export const de = {
     'contextHint2_chord-member':
       'Grundton, Terz und Quinte werden vom Akkordgrundton aus benannt. Der tiefste Ton kann eine andere Rolle haben.',
     'contextExplain_chord-member':
-      'Die Engine bestimmt den vollständigen geschriebenen Dreiklang und anschließend die gefragte Akkordtonrolle. Eine Umkehrung verändert diese Rollen nicht.',
+      'Aus den notierten Tönen ergibt sich der vollständige Dreiklang und daraus die gefragte Akkordtonrolle. Eine Umkehrung verändert diese Rollen nicht.',
+    'contextQuestion_chord-member_root': 'Welcher Ton ist hier {{role}} des Dreiklangs?',
+    'contextHint1_chord-member_root':
+      'Der Dreiklang steht in Grundstellung: Seine Töne liegen in Terzen übereinander.',
+    'contextHint2_chord-member_root':
+      'Grundton, Terz und Quinte werden vom Akkordgrundton aus benannt. In Grundstellung ist der tiefste Ton der Grundton.',
+    'contextExplain_chord-member_root':
+      'Aus den notierten Tönen ergibt sich der vollständige Dreiklang. Vom Grundton aus folgen Terz und Quinte.',
     'contextQuestion_chord-root': 'Was ist der Grundton dieses geschriebenen Dreiklangs?',
     'contextHint1_chord-root': 'Grundton und tiefster klingender Ton sind verschiedene Begriffe.',
     'contextHint2_chord-root':
@@ -1383,7 +1394,9 @@ export const de = {
     'contextExplain_chord-root':
       'Die Akkordidentität ergibt sich aus allen drei geschriebenen Tönen. Ein höher notierter Grundton bleibt der Grundton.',
     'contextQuestion_diatonic-triad':
-      'Welche Dreiklangart entsteht auf Stufe {{degree}} in {{key}}, wenn du nur Tonleitertöne in Terzen schichtest? Moll ist hier natürlich.',
+      'Welche Dreiklangart entsteht auf Stufe {{degree}} in {{key}}, wenn du nur Tonleitertöne in Terzen schichtest?',
+    'contextQuestion_diatonic-triad_minor':
+      'Welche Dreiklangart entsteht auf Stufe {{degree}} in {{key}}, wenn du nur Tonleitertöne in Terzen schichtest? Moll ist hier natürliches Moll.',
     'contextHint1_diatonic-triad':
       'Nimm Stufe n, n+2 und n+4; setze oberhalb der siebten Stufe die Tonleiter in der nächsten Oktave fort.',
     'contextHint2_diatonic-triad':
@@ -1924,6 +1937,8 @@ export const de = {
       'Welchen $t(glossary:chord_one) siehst du? Bestimme den $t(glossary:root_one), die Art und die $t(glossary:inversion_one).',
     question_CHORD_AURAL:
       'Du hörst zuerst den $t(glossary:root_one) {{root}}, dann den $t(glossary:triad_one). Welche Art und $t(glossary:inversion_one) hörst du?',
+    question_CHORD_AURAL_ROOT:
+      'Du hörst zuerst den $t(glossary:root_one) {{root}}, dann den $t(glossary:triad_one) in Grundstellung. Welche Art hörst du?',
     question_CHORD_AURAL_SEVENTH:
       'Du hörst zuerst den Grundton {{root}}, dann den Septakkord. Welche Art und Umkehrung hörst du?',
     chordExplanation:
@@ -1939,7 +1954,7 @@ export const de = {
     chordSeventhHint2:
       'Der Grundton ist {{root}}. Bestimme {{third}}, {{fifth}}{{extension}}. Der Basston {{bass}} zeigt die Umkehrung; setze die restlichen Töne möglichst nah darüber.',
     chordAuralHint1:
-      'Merke dir den ersten einzelnen Ton als $t(glossary:root_one). Höre danach auf den tiefsten Ton des $t(glossary:chord_one): Vergleiche ihn mit dem Bezugston, auch über Oktaven hinweg. Grundton, Terz oder Quinte im Bass bestimmen die Lage. Die Abstände zwischen den Tönen bestimmen die Dreiklangart.',
+      'Merke dir den ersten einzelnen Ton als $t(glossary:root_one). Höre danach auf den tiefsten Akkordton: Vergleiche ihn mit dem Bezugston, auch über Oktaven hinweg. Grundton, Terz oder Quinte im Bass bestimmen die Lage. Die Abstände zwischen den Tönen bestimmen die Dreiklangart.',
     chordSeventhAuralHint1:
       'Merke dir den ersten Ton als Grundton. Höre dann auf den Basston und die Septime des Akkords. Vergleiche Grundton, Terz, Quinte und Septime, um die Umkehrung zu bestimmen.',
     chordPreview: 'Dein $t(glossary:chord_one)',
@@ -1960,7 +1975,11 @@ export const de = {
     type_KEYSIG_BUILD: '$t(glossary:keySignature_other) aufbauen',
     type_KEYSIG_IDENTIFY: '$t(glossary:keySignature_other) erkennen',
     question_SCALE_BUILD:
-      'Schreibe {{type}} {{direction}} ab {{tonic}}, über eine Oktave mit acht Tönen. Der erste Ton ist vorgegeben.',
+      'Schreibe die {{scale}} {{direction}} ab {{tonic}}, über eine Oktave mit acht Tönen. Der erste Ton ist vorgegeben.',
+    scaleNoun_major: 'Durtonleiter',
+    scaleNoun_naturalMinor: 'natürliche Molltonleiter',
+    scaleNoun_harmonicMinor: 'harmonische Molltonleiter',
+    scaleNoun_melodicMinor: 'melodische Molltonleiter',
     question_SCALE_IDENTIFY:
       'Welche Tonleiterart siehst du? Die Folge beginnt auf {{tonic}} und geht {{direction}}.',
     question_KEYSIG_BUILD:
@@ -1970,7 +1989,7 @@ export const de = {
     scaleAscending: 'aufwärts',
     scaleDescending: 'abwärts',
     scaleExplanation:
-      '{{type}} {{direction}} ab {{tonic}}: {{notes}}. Die Abstände, gezählt als $t(glossary:semitone_other), sind {{pattern}}. Reihenfolge, Schreibweise und Oktavlage gehören zur Antwort.',
+      'Die {{scale}} {{direction}} ab {{tonic}}: {{notes}}. Die Abstände, gezählt als $t(glossary:semitone_other), sind {{pattern}}. Reihenfolge, Schreibweise und Oktavlage gehören zur Antwort.',
     melodicDescending:
       'In der klassischen Lehre wird melodisches Moll abwärts wie natürliches Moll geschrieben. Die sechste und siebte Stufe sind dabei nicht erhöht.',
     scaleHint1:

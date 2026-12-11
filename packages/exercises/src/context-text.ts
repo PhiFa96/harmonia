@@ -91,8 +91,22 @@ export function contextValues(
     medium: t(locale, `exercise.contextMedium_${source.medium}`),
   };
 }
+/** Die Spezifikation erzeugt nur Grundstellung (M5-K4 C-2): Texte ohne Umkehrungsbezug. */
+function rootPositionOnly(item: ContextItem) {
+  return item.topic === 'chord-member' && item.source.kind === 'score' && item.source.rootPosition;
+}
 export function contextPrompt(item: ContextItem, locale: TextLocale) {
-  return t(locale, `exercise.contextQuestion_${item.topic}`, contextValues(item, locale));
+  const values = contextValues(item, locale);
+  if (rootPositionOnly(item))
+    return t(locale, 'exercise.contextQuestion_chord-member_root', values);
+  // M5-K4 C-1: Der Hinweis auf natürliches Moll gehört nur zu Molltonarten.
+  if (
+    item.topic === 'diatonic-triad' &&
+    item.source.kind === 'key' &&
+    item.source.key.mode === 'minor'
+  )
+    return t(locale, 'exercise.contextQuestion_diatonic-triad_minor', values);
+  return t(locale, `exercise.contextQuestion_${item.topic}`, values);
 }
 export function contextSourceText(item: ContextItem, locale: TextLocale) {
   const source = item.source;
@@ -123,7 +137,10 @@ export function contextSourceText(item: ContextItem, locale: TextLocale) {
         : item.topic === 'period-context'
           ? 'exercise.contextDossier'
           : item.topic === 'source-comparison'
-            ? `exercise.contextComparison_${source.relation ?? 'same-event'}`
+            ? (source.relation ?? 'same-event') === 'same-event' &&
+              source.year === (source.secondYear ?? source.year)
+              ? 'exercise.contextComparison_same-event_agree'
+              : `exercise.contextComparison_${source.relation ?? 'same-event'}`
             : 'exercise.contextDocument',
     contextValues(item, locale),
   );
@@ -236,7 +253,9 @@ export function contextExplanation(item: ContextItem, locale: TextLocale) {
   const explanation = [
     item.topic === 'syncopation' && item.source.kind === 'score' && item.source.explainSyncopation
       ? syncopationExplanation(item.source.score, locale)
-      : t(locale, `exercise.contextExplain_${item.topic}`, contextValues(item, locale)),
+      : rootPositionOnly(item)
+        ? t(locale, 'exercise.contextExplain_chord-member_root', contextValues(item, locale))
+        : t(locale, `exercise.contextExplain_${item.topic}`, contextValues(item, locale)),
     ...(ending
       ? [
           t(locale, `exercise.counterpointCantus_${ending.kind}`, {
@@ -252,6 +271,14 @@ export function contextExplanation(item: ContextItem, locale: TextLocale) {
   });
 }
 export function contextHint(item: ContextItem, level: 1 | 2, locale: TextLocale) {
+  if (rootPositionOnly(item))
+    return t(
+      locale,
+      level === 1
+        ? 'exercise.contextHint1_chord-member_root'
+        : 'exercise.contextHint2_chord-member_root',
+      contextValues(item, locale),
+    );
   return t(
     locale,
     `exercise.contextHint${String(level) as '1' | '2'}_${item.topic}`,

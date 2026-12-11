@@ -149,3 +149,7 @@ Die genaue Zuordnung je Zeile mit den Befundnummern steht in den Bemerkungen des
 - Die historischen Sachaussagen der Karten (Jazzanfänge, Migration, Epochenmerkmale) habe ich gegen mein Fachwissen gelesen. Ein Primärliteraturabgleich fand in diesem Durchgang nicht statt. Die Texte formulieren durchgehend vorsichtig und kennzeichnen ihre Dossiers als fiktiv.
 - Der Klang wurde gemessen, nicht gehört.
 - Die Notenbilder wurden stichprobenweise angesehen (Abschnitt 1), nicht alle 64 Seeds jeder Seite.
+
+## 8. Nacharbeit
+
+Die Befunde C-1 bis G-3 sowie H-5 und H-8 sind in K4 behoben (11.12.2026). Siehe [PR-Beschreibung](../../k4-pr-beschreibung.md) und [Prüfwertdiff](../../k4-pruefwertdiff.md). Die 57 geänderten Zeilen stehen auf Version 38 und `entwurf`. Sie brauchen einen neuen Erstdurchgang.

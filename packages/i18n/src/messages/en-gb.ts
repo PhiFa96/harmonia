@@ -65,6 +65,15 @@ export const enGB = {
     ...levelThreeExercise['en-GB'],
     ...levelFourExercise['en-GB'],
     ...levelFiveExercise['en-GB'],
+    // M5-K4 S-5: en-US schreibt neighbor/program, en-GB behält die britischen Formen.
+    contextSocial_neighbourhood:
+      'Fictional neighbourhood report, {{year}}: African American musicians organise local performances and exchange musical ideas within their community.',
+    'contextComparison_advertised-performed':
+      'A programme from {{year}} advertises performing forces. A report from {{secondYear}} describes the forces that actually performed at the same event.',
+    'contextExplain_fifth-neighbour':
+      'Neighbouring circle-of-fifths positions differ by exactly one signature step. Tonic and mode are considered together.',
+    'contextHint2_jazz-source':
+      'A recording documents its recorded sound; a programme an announcement; a report its author’s view.',
     listeningExplanation_observation:
       'The statement ‘{{answer}}’ can be checked in the sound example. Date and performance venue cannot be established from it alone. This is an original piano teaching model, not a historical recording.',
     harmonyStart: 'Practise harmony and dictation',

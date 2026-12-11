@@ -91,6 +91,8 @@ export type ContextSource =
       readonly role?: 'root' | 'third' | 'fifth';
       readonly focus?: Pitch;
       readonly explainSyncopation?: true;
+      /** Die Spezifikation erzeugt nur Grundstellung; Texte erwähnen dann keine Umkehrung. */
+      readonly rootPosition?: true;
     }
   | {
       readonly kind: 'key';
@@ -668,6 +670,7 @@ export function generateContext(params: ContextParams, rng: Rng): ContextItem {
       kind: 'score',
       score: parseScore(`treble | 4/4 | (${pitches.map((p) => formatPitch(p)).join(' ')})/1`),
       ...(topic === 'chord-member' ? { role: rng.pick(['root', 'third', 'fifth'] as const) } : {}),
+      ...(topic === 'chord-member' && params.rootPosition ? { rootPosition: true as const } : {}),
     };
     available = pitches.map((v) => `note:${formatNoteName(v)}`);
   } else {
@@ -702,7 +705,8 @@ export function generateContext(params: ContextParams, rng: Rng): ContextItem {
       ),
       ...(topic === 'source-comparison'
         ? {
-            secondYear: year + rng.pick([0, 1, Math.min(100, 2026 - year)]),
+            // Zeitnahe Lehrfälle: gleiche Angabe oder höchstens zwei Jahre Abstand (M5-K4 G-2).
+            secondYear: year + rng.pick([0, 1, 2]),
             relation: rng.pick(['same-event', 'work-recording', 'advertised-performed'] as const),
           }
         : {}),

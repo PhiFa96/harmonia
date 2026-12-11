@@ -1153,7 +1153,7 @@ export const enUS = {
     'contextExplain_jazz-roots':
       'Classification follows the social activity explicitly described. African American musical practice, migration and media businesses interact but are not interchangeable.',
     contextSocial_neighbourhood:
-      'Fictional neighbourhood report, {{year}}: African American musicians organize local performances and exchange musical ideas within their community.',
+      'Fictional neighborhood report, {{year}}: African American musicians organize local performances and exchange musical ideas within their community.',
     contextSocial_migration:
       'Fictional travel account, {{year}}: musicians move from the southern United States to a northern city and build new musical networks there.',
     'contextSocial_recording-business':
@@ -1166,6 +1166,8 @@ export const enUS = {
     listeningMajorScale: 'Major scale',
     listeningMinorScale: 'Natural minor',
     question_CHORD_DIATONIC:
+      'Build the diatonic triad on degree {{degree}} in {{key}}. Given root: {{bass}}.',
+    question_CHORD_DIATONIC_minor:
       'Build the diatonic triad on degree {{degree}} in {{key}}. Use natural minor; given root: {{bass}}.',
     'question_listening_rhythm-choice-dotted':
       'Which complete score matches the dotted rhythm you heard?',
@@ -1214,10 +1216,12 @@ export const enUS = {
       'Fictional source dated {{year}}: {{medium}}. Consider only what this medium documents.',
     'contextComparison_same-event':
       'Two reports date the same performance to {{year}} and {{secondYear}}, respectively. Their independence is unknown.',
+    'contextComparison_same-event_agree':
+      'Two reports both date the same performance to {{year}}. Their independence is unknown.',
     'contextComparison_work-recording':
       'Source A gives composition year {{year}}. Source B gives recording date {{secondYear}}.',
     'contextComparison_advertised-performed':
-      'A programme from {{year}} advertises performing forces. A report from {{secondYear}} describes the forces that actually performed at the same event.',
+      'A program from {{year}} advertises performing forces. A report from {{secondYear}} describes the forces that actually performed at the same event.',
     contextFeature_monophony: '$t(glossary:monophony) in singing',
     contextFeature_imitation: '$t(glossary:imitation) in vocal $t(glossary:polyphony)',
     contextFeature_continuo: '$t(glossary:continuo)',
@@ -1325,7 +1329,7 @@ export const enUS = {
     'contextHint2_fifth-neighbour':
       'Downwards moves one step towards flats. This can first remove an existing sharp.',
     'contextExplain_fifth-neighbour':
-      'Neighbouring circle-of-fifths positions differ by exactly one signature step. Tonic and mode are considered together.',
+      'Neighboring circle-of-fifths positions differ by exactly one signature step. Tonic and mode are considered together.',
     'contextQuestion_relative-key': 'Which relative key shares the signature of {{key}}?',
     'contextHint1_relative-key':
       'Relative keys have different tonics and modes but share the same key signature.',
@@ -1339,7 +1343,14 @@ export const enUS = {
     'contextHint2_chord-member':
       'Root, third and fifth are named from the chord root. The lowest note may have a different role.',
     'contextExplain_chord-member':
-      'The engine identifies the complete written triad, then the queried chord-member role. Inversion does not change those roles.',
+      'From the notated pitches, the complete triad follows, and from it the queried chord-member role. Inversion does not change those roles.',
+    'contextQuestion_chord-member_root': 'Which note is the {{role}} of this triad?',
+    'contextHint1_chord-member_root':
+      'The triad is in root position: its notes are stacked in thirds.',
+    'contextHint2_chord-member_root':
+      'Root, third and fifth are named from the chord root. In root position, the lowest note is the root.',
+    'contextExplain_chord-member_root':
+      'From the notated pitches, the complete triad follows. The third and fifth are counted from its root.',
     'contextQuestion_chord-root': 'What is the root of this written triad?',
     'contextHint1_chord-root': 'Root and lowest sounding note are different concepts.',
     'contextHint2_chord-root':
@@ -1347,7 +1358,9 @@ export const enUS = {
     'contextExplain_chord-root':
       'Chord identity follows from all three written notes. A root written above the bass remains the root.',
     'contextQuestion_diatonic-triad':
-      'Which triad quality forms on degree {{degree}} in {{key}} when you stack only scale notes in thirds? Minor is natural here.',
+      'Which triad quality forms on degree {{degree}} in {{key}} when you stack only scale notes in thirds?',
+    'contextQuestion_diatonic-triad_minor':
+      'Which triad quality forms on degree {{degree}} in {{key}} when you stack only scale notes in thirds? Minor means natural minor here.',
     'contextHint1_diatonic-triad':
       'Take degrees n, n+2 and n+4; continue into the next octave above degree seven.',
     'contextHint2_diatonic-triad':
@@ -1367,7 +1380,7 @@ export const enUS = {
     'contextHint1_jazz-source':
       'Distinguish a documented performance from the origins of an entire musical tradition.',
     'contextHint2_jazz-source':
-      'A recording documents its recorded sound; a programme an announcement; a report its author’s view.',
+      'A recording documents its recorded sound; a program an announcement; a report its author’s view.',
     'contextExplain_jazz-source':
       'The medium limits the claim. The earliest surviving or commercially issued source does not establish the first musical origin.',
     'contextQuestion_popular-source':
@@ -1886,6 +1899,8 @@ export const enUS = {
       'Which $t(glossary:chord_one) do you see? Identify its $t(glossary:root_one), quality and $t(glossary:inversion_one).',
     question_CHORD_AURAL:
       'You hear $t(glossary:root_one) {{root}} first, then the $t(glossary:triad_one). Which quality and $t(glossary:inversion_one) do you hear?',
+    question_CHORD_AURAL_ROOT:
+      'You hear $t(glossary:root_one) {{root}} first, then the $t(glossary:triad_one) in root position. Which quality do you hear?',
     question_CHORD_AURAL_SEVENTH:
       'You hear the root {{root}} first, then the seventh chord. Which quality and inversion do you hear?',
     chordExplanation:
@@ -1922,7 +1937,11 @@ export const enUS = {
     type_KEYSIG_BUILD: 'Build $t(glossary:keySignature_other)',
     type_KEYSIG_IDENTIFY: 'Identify $t(glossary:keySignature_other)',
     question_SCALE_BUILD:
-      'Write {{type}} {{direction}} from {{tonic}}, over one octave with eight notes. The first note is given.',
+      'Write the {{scale}} {{direction}} from {{tonic}}, over one octave with eight notes. The first note is given.',
+    scaleNoun_major: 'major scale',
+    scaleNoun_naturalMinor: 'natural minor scale',
+    scaleNoun_harmonicMinor: 'harmonic minor scale',
+    scaleNoun_melodicMinor: 'melodic minor scale',
     question_SCALE_IDENTIFY:
       'Which scale type do you see? The sequence starts on {{tonic}} and goes {{direction}}.',
     question_KEYSIG_BUILD:
@@ -1932,7 +1951,7 @@ export const enUS = {
     scaleAscending: 'ascending',
     scaleDescending: 'descending',
     scaleExplanation:
-      '{{type}} {{direction}} from {{tonic}}: {{notes}}. The distances, counted in $t(glossary:semitone_other), are {{pattern}}. Order, spelling and octave are part of the answer.',
+      'The {{scale}} {{direction}} from {{tonic}}: {{notes}}. The distances, counted in $t(glossary:semitone_other), are {{pattern}}. Order, spelling and octave are part of the answer.',
     melodicDescending:
       'In the classical convention, descending melodic minor is written like natural minor. The sixth and seventh degrees are not raised.',
     scaleHint1:
