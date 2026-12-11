@@ -93,7 +93,9 @@ export function checkContentLanguage(catalogue, messages) {
           ...americanSpellingProblems(value).map((problem) => `${locale} ${key}: ${problem}`),
         );
       if (locale === 'de')
-        problems.push(...germanTaskProblems(value).map((problem) => `${locale} ${key}: ${problem}`));
+        problems.push(
+          ...germanTaskProblems(value).map((problem) => `${locale} ${key}: ${problem}`),
+        );
       if (locale === 'de') continue;
       for (const [phrase, word] of value.matchAll(vowelAfterA))
         if (!consonantSound.test(word) && !musicalLabel.test(phrase))
