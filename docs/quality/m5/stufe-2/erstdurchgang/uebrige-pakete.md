@@ -153,3 +153,5 @@ Die genaue Zuordnung je Zeile mit den Befundnummern steht in den Bemerkungen des
 ## 8. Nacharbeit
 
 Die Befunde C-1 bis G-3 sowie H-5 und H-8 sind in K4 behoben (11.12.2026). Siehe [PR-Beschreibung](../../k4-pr-beschreibung.md) und [Prüfwertdiff](../../k4-pruefwertdiff.md). Die 57 geänderten Zeilen stehen auf Version 38 und `entwurf`. Sie brauchen einen neuen Erstdurchgang.
+
+Der neue Erstdurchgang der 49 Stufe-2-Zeilen aus K4 steht in [k4-nacharbeit.md](k4-nacharbeit.md): 40 sind bestanden, 9 sind `nachbessern`. Dabei sind drei Befunde aufgefallen, die dieser Durchgang übersehen hatte: E-1 (Kleinschreibung des Akkordnamens am Satzanfang), E-2 (deutscher Hinweis zur Quinte aufwärts) und E-3 (Hinweis 2 verrät Terz und Quinte). Sie betreffen auch die Zeilen `chords.l2.qualities.apply.exercises`, `chords.l2.inversions.practice.exercises` und die Lektion `chords.l2.inversions.practice`, die noch auf `in_pruefung` stehen.

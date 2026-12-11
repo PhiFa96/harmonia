@@ -4419,7 +4419,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "scales.l2.major.practice.exercises",
       "titleKey": "content.levelTwoMajor.lesson1",
       "skillIds": ["scale.major-build"],
@@ -4463,7 +4463,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "scales.l2.minor.foundation.exercises",
       "titleKey": "content.levelTwoMinor.lesson0",
       "skillIds": ["scale.natural-minor"],
@@ -4489,7 +4489,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "scales.l2.minor.practice.exercises",
       "titleKey": "content.levelTwoMinor.lesson1",
       "skillIds": ["scale.harmonic-minor"],
@@ -4515,7 +4515,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "scales.l2.minor.apply.exercises",
       "titleKey": "content.levelTwoMinor.lesson2",
       "skillIds": ["scale.melodic-minor"],
@@ -4609,7 +4609,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "chords.l2.qualities.foundation.exercises",
       "titleKey": "content.levelTwoQualities.lesson0",
       "skillIds": ["chord.triad-structure"],
@@ -4877,7 +4877,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l2.triads.foundation.exercises",
       "titleKey": "content.levelTwoTriads.lesson0",
       "skillIds": ["aural.triad-major-minor"],
@@ -5012,7 +5012,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l2.jazz-pop-sources.foundation.exercises",
       "titleKey": "content.levelTwoJazzPopSources.lesson0",
       "skillIds": ["history.jazz-roots"],
@@ -5057,7 +5057,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l2.jazz-pop-sources.apply.exercises",
       "titleKey": "content.levelTwoJazzPopSources.lesson2",
       "skillIds": ["history.compare-sources"],
@@ -10921,7 +10921,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "scales.l2.major.card-letters",
       "titleKey": "content.levelTwoMajor.lettersTitle",
       "bodyKey": "content.levelTwoMajor.lettersBody",
@@ -10991,7 +10991,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "scales.l2.major.card-tonic",
       "titleKey": "content.levelTwoMajor.tonicTitle",
       "bodyKey": "content.levelTwoMajor.tonicBody",
@@ -11201,7 +11201,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "scales.l2.keys.card-fifths",
       "titleKey": "content.levelTwoKeys.fifthsTitle",
       "bodyKey": "content.levelTwoKeys.fifthsBody",
@@ -11229,7 +11229,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "scales.l2.keys.card-nearby",
       "titleKey": "content.levelTwoKeys.nearbyTitle",
       "bodyKey": "content.levelTwoKeys.nearbyBody",
@@ -11397,7 +11397,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "chords.l2.qualities.card-four",
       "titleKey": "content.levelTwoQualities.fourTitle",
       "bodyKey": "content.levelTwoQualities.fourBody",
@@ -11509,7 +11509,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "chords.l2.inversions.card-major-degrees",
       "titleKey": "content.levelTwoInversions.majorDegreesTitle",
       "bodyKey": "content.levelTwoInversions.majorDegreesBody",
@@ -11649,7 +11649,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l2.rhythm-detail.card-silence",
       "titleKey": "content.levelTwoRhythmDetail.silenceTitle",
       "bodyKey": "content.levelTwoRhythmDetail.silenceBody",
@@ -11705,7 +11705,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l2.melody.card-major-sound",
       "titleKey": "content.levelTwoMelody.majorSoundTitle",
       "bodyKey": "content.levelTwoMelody.majorSoundBody",
@@ -12041,7 +12041,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l2.jazz-pop-sources.card-communities",
       "titleKey": "content.levelTwoJazzPopSources.communitiesTitle",
       "bodyKey": "content.levelTwoJazzPopSources.communitiesBody",
@@ -12069,7 +12069,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l2.jazz-pop-sources.card-record-business",
       "titleKey": "content.levelTwoJazzPopSources.recordBusinessTitle",
       "bodyKey": "content.levelTwoJazzPopSources.recordBusinessBody",
@@ -14177,7 +14177,7 @@
     {
       "id": "scales.l2.key-reading.card-scope",
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.signatureReading.scopeTitle",
       "skillIds": ["key.signature-read-treble"],
       "bodyKey": "content.signatureReading.scopeBody",
@@ -16382,7 +16382,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "scales.l2.major.article",
       "titleKey": "content.levelTwoMajor.articleTitle",
       "skillIds": ["scale.major-pattern", "scale.major-build", "scale.tonic"],
@@ -16580,7 +16580,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "scales.l2.keys.article",
       "titleKey": "content.levelTwoKeys.articleTitle",
       "skillIds": ["key.signature-major", "key.fifths", "key.signature-minor", "key.relative"],
@@ -16679,7 +16679,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "chords.l2.qualities.article",
       "titleKey": "content.levelTwoQualities.articleTitle",
       "skillIds": ["chord.triad-structure", "chord.major-minor", "chord.diminished-augmented"],
@@ -16778,7 +16778,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "chords.l2.inversions.article",
       "titleKey": "content.levelTwoInversions.articleTitle",
       "skillIds": ["chord.root-and-bass", "chord.inversions", "chord.diatonic-triads"],
@@ -16877,7 +16877,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l2.rhythm-detail.article",
       "titleKey": "content.levelTwoRhythmDetail.articleTitle",
       "skillIds": [
@@ -16980,7 +16980,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l2.melody.article",
       "titleKey": "content.levelTwoMelody.articleTitle",
       "skillIds": ["aural.simple-intervals", "aural.major-minor-scale", "aural.melodic-memory"],
@@ -17281,7 +17281,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l2.jazz-pop-sources.article",
       "titleKey": "content.levelTwoJazzPopSources.articleTitle",
       "skillIds": ["history.jazz-roots", "history.popular-contexts", "history.compare-sources"],
@@ -19043,7 +19043,7 @@
     {
       "id": "scales.l2.key-reading.article",
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.signatureReading.articleTitle",
       "skillIds": ["key.signature-read-treble"],
       "sections": [
@@ -19850,7 +19850,7 @@
     {
       "id": "scales.l2.key-reading.lesson",
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.signatureReading.lessonTitle",
       "unitId": "scales.l2.key-reading",
       "skillIds": ["key.signature-read-treble"],
@@ -19863,7 +19863,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "scales.l2.major.foundation",
       "titleKey": "content.levelTwoMajor.lesson0",
       "unitId": "scales.l2.major",
@@ -19877,7 +19877,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "scales.l2.major.practice",
       "titleKey": "content.levelTwoMajor.lesson1",
       "unitId": "scales.l2.major",
@@ -19891,7 +19891,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "scales.l2.major.apply",
       "titleKey": "content.levelTwoMajor.lesson2",
       "unitId": "scales.l2.major",
@@ -19905,7 +19905,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "scales.l2.minor.foundation",
       "titleKey": "content.levelTwoMinor.lesson0",
       "unitId": "scales.l2.minor",
@@ -19919,7 +19919,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "scales.l2.minor.practice",
       "titleKey": "content.levelTwoMinor.lesson1",
       "unitId": "scales.l2.minor",
@@ -19933,7 +19933,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "scales.l2.minor.apply",
       "titleKey": "content.levelTwoMinor.lesson2",
       "unitId": "scales.l2.minor",
@@ -19989,7 +19989,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "chords.l2.qualities.foundation",
       "titleKey": "content.levelTwoQualities.lesson0",
       "unitId": "chords.l2.qualities",
@@ -20101,7 +20101,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l2.rhythm-detail.apply",
       "titleKey": "content.levelTwoRhythmDetail.lesson2",
       "unitId": "aural.l2.rhythm-detail",
@@ -20130,7 +20130,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l2.melody.practice",
       "titleKey": "content.levelTwoMelody.lesson1",
       "unitId": "aural.l2.melody",
@@ -20159,7 +20159,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "aural.l2.triads.foundation",
       "titleKey": "content.levelTwoTriads.lesson0",
       "unitId": "aural.l2.triads",
@@ -20243,7 +20243,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l2.jazz-pop-sources.foundation",
       "titleKey": "content.levelTwoJazzPopSources.lesson0",
       "unitId": "history.l2.jazz-pop-sources",
@@ -20271,7 +20271,7 @@
     },
     {
       "contentVersion": 38,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "id": "history.l2.jazz-pop-sources.apply",
       "titleKey": "content.levelTwoJazzPopSources.lesson2",
       "unitId": "history.l2.jazz-pop-sources",

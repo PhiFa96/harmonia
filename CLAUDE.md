@@ -2,6 +2,15 @@
 
 **Release A, Umfang Kern (08.12.2026)** – Codex R0–R7 (`codex/release-a-r0` … `r7`, alle auf `main@984c426`), Integration durch Claude auf `claude/awesome-wozniak-735jch`. Erste App: Stufen 1–2 ohne Tutor, Ligen, Rush, Duelle, Rätsel, Freunde, Mikrofon, MIDI und Server-Push; iOS, Android und Web. Der Umfang `kern-v1` steht in `packages/content/src/release-scope.json` und gilt beim Build (`RELEASE_SCOPE`), für Functions und Gates. ADR 0088: Die acht Mikrofonaufgaben der Stufen 1–2 sind durch Erkennungsaufgaben ersetzt, Katalog 37, `distinctTasks` verhindert doppelte Aufgaben je Durchgang. Lernenergie greift nur bei verfügbarem Checkout, auch für Gäste. E3/F08 (10.12.): Start mit Kauf, Premium 3,99 €/Monat und 29,99 €/Jahr; Store-Produkte offen. Native App-IDs und EAS-Projekt kommen aus `tools/release/readiness.json`. Offen: E2/E3 bei Phillip, Rechts-, Inhalts-, Geräte- und Beta-Abnahmen. [Auftrag und Freigaben](docs/plan/codex-plan-release-a.md) · [Checkliste](docs/plan/release-a-voraussetzungen.md).
 
+**M5-K4 Stufe 2, Erstdurchgang (11.12.2026)** – `claude/awesome-wozniak-735jch` auf `main@1183f8f`. Die 49 Zeilen der Stufe 2, deren Prüfwert K4 geändert hat, sind unter `claude-code` eingetragen. Das ist eine offen gekennzeichnete Selbstprüfung eigener Korrekturen. 40 sind bestanden und stehen jetzt auf `in_pruefung`; 9 sind `nachbessern` und bleiben `entwurf`. Die 8 mitgeänderten Zeilen der Stufen 3 und 4 sind nicht bewertet. Unabhängig nachgerechnet wurden 1.792 Aufgaben ohne Antwortabweichung; die Gegenprobe mit 24 eingeschleusten falschen Antworten fand alle. Partitur, Klang, Lösung und Optionen sind identisch mit dem Stand vor K4.
+
+Neue Befunde, die der erste Durchgang übersehen hatte:
+- E-1: Kleinschreibung „verminderter/übermäßiger Dreiklang“ am Satzanfang;
+- E-2: deutscher Hinweis 1 „Quinte aufwärts … um ein Kreuz“ ist falsch bei b-Tonarten;
+- E-3: `chordHint2` verrät in der Mehrfachauswahl Terz und Quinte.
+
+Dieselben Fehler stehen in den `in_pruefung`-Zeilen `chords.l2.qualities.apply.exercises`, `chords.l2.inversions.practice.exercises` und in der Lektion `chords.l2.inversions.practice`; diese dürfen vor K5 keinen Zweitdurchgang bekommen. Hinweise H-12 bis H-14. [Bericht](docs/quality/m5/stufe-2/erstdurchgang/k4-nacharbeit.md).
+
 **M5-K4 Stufe 2, Nacharbeit (11.12.2026)** – `claude/awesome-wozniak-735jch`. Mangels Codex-Kapazität hat Claude die Befunde C-1 bis G-3 und dazu H-5 und H-8 selbst behoben. Katalog und Fähigkeitsplan stehen auf 38. Geändert sind 57 Prüfwerte, alle auf Version 38 und `entwurf`; keine `in_pruefung`-Zeile ist betroffen. Darunter sind 8 Zeilen der Stufen 3 und 4, die über die gemeinsame Vorlage `source-comparison` mitlaufen. Die Änderungen im Einzelnen:
 - Moll- und Grundstellungsfassungen: Vorlagen mit `_minor` und `_root`; die Quelle `rootPosition` gilt nur für `chord-member`.
 - `scaleNoun_*` in den Tonleitervorlagen.
