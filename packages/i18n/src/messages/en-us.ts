@@ -1325,7 +1325,7 @@ export const enUS = {
     'contextQuestion_fifth-neighbour':
       'Which key is one fifth {{direction}} from {{key}} on the circle of fifths? Keep the same mode.',
     'contextHint1_fifth-neighbour':
-      'An ascending fifth shifts the signature one step towards sharps.',
+      'An ascending fifth shifts the signature one step towards sharps. This can first remove an existing flat.',
     'contextHint2_fifth-neighbour':
       'Downwards moves one step towards flats. This can first remove an existing sharp.',
     'contextExplain_fifth-neighbour':
@@ -1907,6 +1907,10 @@ export const enUS = {
       '{{name}}: {{notes}}. From $t(glossary:root_one) {{root}}, the intervals are {{third}} and {{fifth}}. The $t(glossary:bassNote_one) is {{bass}}, giving {{inversion}}. Written answers require complete notes, including accidentals and octave. Close position places the remaining chord tones in their next higher registers above the bass note.',
     chordSeventhExplanation:
       '{{name}}: {{notes}}. From root {{root}}, the intervals are {{third}}, {{fifth}}{{extension}}. The bass is {{bass}}, giving {{inversion}}. Written answers require full pitches, including accidentals and octave.',
+    chordIdentifyExplanation:
+      '{{name}}: {{notes}}. From $t(glossary:root_one) {{root}}, the intervals are {{third}} and {{fifth}}. The $t(glossary:bassNote_one) is {{bass}}, giving {{inversion}}. Close position places the remaining chord tones in their next higher registers above the bass note.',
+    chordSeventhIdentifyExplanation:
+      '{{name}}: {{notes}}. From root {{root}}, the intervals are {{third}}, {{fifth}}{{extension}}. The bass is {{bass}}, giving {{inversion}}.',
     chordHint1:
       'Arrange the three letter names mentally in thirds. The bottom note of that arrangement is the $t(glossary:root_one). Compare it with the actual lowest note: root, third or fifth in the bass determines $t(glossary:rootPosition) or $t(glossary:inversion_one).',
     chordSeventhHint1:

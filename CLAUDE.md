@@ -2,6 +2,14 @@
 
 **Release A, Umfang Kern (08.12.2026)** – Codex R0–R7 (`codex/release-a-r0` … `r7`, alle auf `main@984c426`), Integration durch Claude auf `claude/awesome-wozniak-735jch`. Erste App: Stufen 1–2 ohne Tutor, Ligen, Rush, Duelle, Rätsel, Freunde, Mikrofon, MIDI und Server-Push; iOS, Android und Web. Der Umfang `kern-v1` steht in `packages/content/src/release-scope.json` und gilt beim Build (`RELEASE_SCOPE`), für Functions und Gates. ADR 0088: Die acht Mikrofonaufgaben der Stufen 1–2 sind durch Erkennungsaufgaben ersetzt, Katalog 37, `distinctTasks` verhindert doppelte Aufgaben je Durchgang. Lernenergie greift nur bei verfügbarem Checkout, auch für Gäste. E3/F08 (10.12.): Start mit Kauf, Premium 3,99 €/Monat und 29,99 €/Jahr; Store-Produkte offen. Native App-IDs und EAS-Projekt kommen aus `tools/release/readiness.json`. Offen: E2/E3 bei Phillip, Rechts-, Inhalts-, Geräte- und Beta-Abnahmen. [Auftrag und Freigaben](docs/plan/codex-plan-release-a.md) · [Checkliste](docs/plan/release-a-voraussetzungen.md).
 
+**M5-K5 Stufe 2, Nacharbeit (11.12.2026)** – `claude/awesome-wozniak-735jch` auf `main@495f9d4`. Mangels Codex-Kapazität hat Claude die Befunde E-1, E-2 und E-3 sowie die Hinweise H-12 und H-14 selbst behoben. Katalog und Fähigkeitsplan stehen auf 39. Geändert sind 38 Prüfwerte, alle auf Version 39 und `entwurf`: 14 Zeilen der Stufe 2 und 24 der Stufen 3 und 4. Fünf `in_pruefung`-Zeilen fallen zurück: `chords.l2.qualities.apply.exercises`, `chords.l2.inversions.practice(.exercises)` und `aural.l2.triads.foundation(.exercises)`.
+- E-1: Ein Adjektiv am Satzanfang wird großgeschrieben („Verminderter Dreiklang …“). Moll-Tonartnamen wie „c-Moll-Dreiklang“ bleiben klein.
+- E-2: Der DE-Hinweis 1 zum Quintnachbarn folgt der Karte `fifthsBody`.
+- E-3/H-14: Bei `CHORD_IDENTIFY` mit mehr als zwei Optionen ist Hinweis 2 `exercise.choiceHint2` (Lösung plus eine Option); `CHORD_BUILD` ist unverändert.
+- H-12: eigene Erklärungsschlüssel `chordIdentifyExplanation` und `chordSeventhIdentifyExplanation` ohne den Schreibsatz.
+
+Der nächste Erstdurchgang prüft Claudes eigene Korrekturen und muss das offen sagen. [PR-Beschreibung](docs/quality/m5/k5-pr-beschreibung.md) · [Prüfwertdiff](docs/quality/m5/k5-pruefwertdiff.md).
+
 **M5-K4 Stufe 2, Erstdurchgang (11.12.2026)** – `claude/awesome-wozniak-735jch` auf `main@1183f8f`. Die 49 Zeilen der Stufe 2, deren Prüfwert K4 geändert hat, sind unter `claude-code` eingetragen. Das ist eine offen gekennzeichnete Selbstprüfung eigener Korrekturen. 40 sind bestanden und stehen jetzt auf `in_pruefung`; 9 sind `nachbessern` und bleiben `entwurf`. Die 8 mitgeänderten Zeilen der Stufen 3 und 4 sind nicht bewertet. Unabhängig nachgerechnet wurden 1.792 Aufgaben ohne Antwortabweichung; die Gegenprobe mit 24 eingeschleusten falschen Antworten fand alle. Partitur, Klang, Lösung und Optionen sind identisch mit dem Stand vor K4.
 
 Neue Befunde, die der erste Durchgang übersehen hatte:
