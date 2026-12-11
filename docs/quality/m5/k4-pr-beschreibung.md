@@ -37,6 +37,8 @@ Die Sprachprüfung (`tools/check-content-language.mjs`) prüft jetzt zusätzlich
 
 Die Prüfung erfasst Inhalts- und Aufgabentexte.
 
+Die eingefrorenen Tutor-Testkataloge v1/v2 (`tools/tutor-benchmark/catalogue*.json`) sind nachgezogen, wie bei K2 und K3. `scales.l2.key-reading.lesson` (28) und `scales.l2.major.practice` (13) stehen dort jetzt auf 38, je vier Fälle pro Katalog. Die vier SCALE_BUILD-Fragen übernehmen die S-4-Formulierung. Vorher brach die simulierte Batchvorbereitung mit „Lernnachweis: changed“ ab.
+
 ## Offen, nicht Teil dieses Schritts
 
 - H-1, H-2, H-3, H-6, H-7, H-10 aus dem Bericht. Sie betreffen Zeilen auf `in_pruefung`; eine Änderung würde deren Erstdurchgang ungültig machen. Sie sind für einen späteren gemeinsamen Durchgang vorgemerkt.
@@ -50,7 +52,10 @@ Lektionen mit neuer Version (siehe Prüfwertdiff) verlangen einen neuen Durchgan
 ## Wie wurde es geprüft?
 
 Lokal am K4-Stand:
-- `pnpm typecheck`, `pnpm lint` (mit `NODE_OPTIONS=--max-old-space-size=8192`);
+- `pnpm typecheck`;
+- `pnpm lint` (mit `NODE_OPTIONS=--max-old-space-size=8192`): Der vollständige Lauf meldete vier Fehler in `m5-k4.test.ts`. Danach habe ich nur noch diese Datei mit ESLint geprüft, ohne Befund. Den vollständigen Lauf übernimmt die CI;
+- `pnpm format:check`;
+- `check:tutor:catalogue`, `check:tutor:catalogue-v2` und die simulierte Tutor-Batchmechanik (prepare/simulate/evaluate mit 1.470 Dialogen und `assert-tutor-benchmark`) ohne Modellanfrage, dazu `tutor-benchmark.test.mjs` 24/24;
 - `pnpm test:tools` (mit `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`), `pnpm check:deno`;
 - `pnpm check:i18n`, `pnpm check:content` (nach `content:publish`), `pnpm check:curriculum` (nach `curriculum:render`);
 - Vitest: `@harmonia/exercises` 47 Dateien mit 765 Tests, `@harmonia/i18n` 13/577, `@harmonia/content` 56/1.533.
