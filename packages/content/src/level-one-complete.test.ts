@@ -112,7 +112,7 @@ describe('Vollständige interne Stufe 1', () => {
       );
       for (const lesson of lessons) {
         expect(lesson).toMatchObject({
-          status: revised.has(lesson.id) ? 'entwurf' : 'in_pruefung',
+          status: 'in_pruefung',
           contentVersion:
             lesson.id === 'aural.l1.pitch-intervals.intervals'
               ? 37

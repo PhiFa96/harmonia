@@ -30,7 +30,7 @@ describe('Erste Rhythmuseinheit: Puls, Tempo und Zählgruppen', () => {
       const lesson = required(resolveLesson(catalogue, `rhythm.l1.pulse.${name}`));
       expect(lesson).toMatchObject({
         contentVersion: name !== 'groups' ? 34 : 36,
-        status: name !== 'groups' ? 'in_pruefung' : 'entwurf',
+        status: 'in_pruefung',
       });
       expect(lesson.introduction).toHaveLength(cards);
       expect(lesson.exercises).toHaveLength(count);

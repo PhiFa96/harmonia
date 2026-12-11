@@ -34,7 +34,7 @@ describe('Einfache Taktarten, Einzählen und Lesen', () => {
       const lesson = required(resolveLesson(catalogue, `rhythm.l1.simple-meter.${name}`));
       expect(lesson).toMatchObject({
         contentVersion: name === 'meter' ? 34 : 36,
-        status: name === 'meter' ? 'in_pruefung' : 'entwurf',
+        status: 'in_pruefung',
       });
       expect(lesson.introduction).toHaveLength(3);
       expect(lesson.exercises).toHaveLength(count);

@@ -32,7 +32,7 @@ describe('Erste Notationseinheit in Stufe 1', () => {
       const content = required(resolveLesson(catalogue, `notation.l1.staff.${name}`));
       expect(content).toMatchObject({
         contentVersion: name !== 'positions' ? 3 : 36,
-        status: name !== 'positions' ? 'in_pruefung' : 'entwurf',
+        status: 'in_pruefung',
       });
       expect(content.introduction).toHaveLength(cards);
       expect(content.exercises).toHaveLength(count);

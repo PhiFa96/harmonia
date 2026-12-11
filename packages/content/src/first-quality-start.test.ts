@@ -26,7 +26,7 @@ describe('Erste Intervallqualitäten', () => {
     const lesson = required(resolveLesson(catalogue, `intervals.l1.first-qualities.${name}`));
     expect(lesson).toMatchObject({
       contentVersion: name === 'distance' ? 10 : 36,
-      status: name === 'distance' ? 'in_pruefung' : 'entwurf',
+      status: 'in_pruefung',
     });
     expect(lesson.introduction).toHaveLength(3);
     expect(lesson.exercises).toHaveLength(count);

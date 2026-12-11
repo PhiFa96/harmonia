@@ -59,7 +59,8 @@ test('C8: five original treble examples sound the notes changed by their key sig
   ]);
   const covered = [];
   for (const card of cards) {
-    assert.equal(card.status, 'entwurf');
+    // Nach dem M5-Erstdurchgang darf eine Karte auf in_pruefung stehen; freigegeben ist sie nicht.
+    assert.notEqual(card.status, 'freigegeben');
     for (const example of card.examples) {
       validateContentExample(example.score);
       const score = parseScore(example.score);
