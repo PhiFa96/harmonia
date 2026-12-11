@@ -1,0 +1,62 @@
+# M5 K5 – Prüfwertdiff
+
+Verglichen sind alle 1172 Datensätze, vorher und nachher. Vorher ist `main@495f9d4` (Merge von #212 mit dem [Erstdurchgang der K4-Zeilen](stufe-2/erstdurchgang/k4-nacharbeit.md)), nachher der K5-Stand. Beide Stände sind mit dem normalisierten Katalog und `createProtocol(…).subject(…)` berechnet. Der Vorher-Stand lief in einem eigenen Worktree mit eigener Installation (`pnpm install --offline --frozen-lockfile`). Ein erster Versuch mit verlinkten `node_modules` lud die Pakete `@harmonia/*` aus dem Arbeitsbaum. Dabei fehlte E-2 im Vergleich, deshalb wurde er verworfen.
+
+Ergebnis:
+- **38** geänderte Prüfwerte;
+- **0** neue Datensätze;
+- **1134** identische Prüfwerte.
+
+Jede geänderte Zeile steht auf Version 39 und `entwurf`. Das Freigabeprotokoll `release-log.json` ist bytegleich.
+
+Davon sind:
+- **14 Zeilen der Stufe 2.** 9 davon hatten im Erstdurchgang `nachbessern` (E-1 bis E-3).
+- **5 Zeilen fallen von `in_pruefung` auf `entwurf` zurück:**
+  - `chords.l2.qualities.apply.exercises` (E-1);
+  - `chords.l2.inversions.practice.exercises` und die Lektion `chords.l2.inversions.practice` (E-1, E-3, H-12);
+  - `aural.l2.triads.foundation.exercises` und die Lektion `aural.l2.triads.foundation` (nur H-12).
+  - Die ersten drei hatte der Bericht zum K4-Erstdurchgang schon genannt. Die beiden `foundation`-Zeilen kommen durch die mitbehobene Erklärung H-12 hinzu.
+- **24 Zeilen der Stufen 3 und 4:** Septakkord-Sätze und ihre Lektionen. Sie verwenden dieselben Vorlagen (E-1, H-12, H-14) und waren noch nicht geprüft.
+
+Unverändert bleibt `chords.l2.qualities.practice.exercises` (`in_pruefung`). Dort gibt es nur Dur- und Molldreiklänge zum Schreiben, also keinen Namen mit Adjektiv am Anfang. Den Satz zu geschriebenen Antworten behalten Schreibaufgaben ohnehin.
+
+| Datensatz | Version | Status | SHA-256 vorher | SHA-256 nachher | Grund |
+| --- | --- | --- | --- | --- | --- |
+| `aural.l2.triads.apply` | 38 → 39 | entwurf → entwurf | `093cdce2430897afc3c5f738d9baa4e905d45274e64ad51fdeb3028464a2d52a` | `2352c43054ea1b3b95412c5e9106847fea5cb9567c44ef37ddbc14be7e0a2361` | Geänderte Quellen `aural.l2.triads.apply.exercises` |
+| `aural.l2.triads.apply.exercises` | 38 → 39 | entwurf → entwurf | `ccf02e53678a7cf5b1beddce663e847b218e99436014eb3cb9d9c10561699a9a` | `0978e7952f8b0962ac792ed0bc30a98a140f47c2bdea7e57dc6bba7381c7a189` | E-3 · Hinweis 2 `exercise.choiceHint2`; H-12 · `exercise.chordIdentifyExplanation` |
+| `aural.l2.triads.foundation` | 38 → 39 | in_pruefung → entwurf | `dd37cfcfd3afb1794496251fcac65513bb90e6d1a0d90163673afc3ed2952022` | `4e790b495bf0d65f123efbc35ffc33db7caeefe1b069831b1ea3ed1700f09126` | Geänderte Quellen `aural.l2.triads.foundation.exercises` |
+| `aural.l2.triads.foundation.exercises` | 38 → 39 | in_pruefung → entwurf | `746dfbcefac86191b54268359a944bb9b0c949c71649c48f1dc1c4322a2717c6` | `ef1b1a421af97c63103752e6682fe72fd0d1e38936dc2e6865ef910802c68d1c` | H-12 · `exercise.chordIdentifyExplanation` (zwei Optionen, daher Hinweis 2 unverändert) |
+| `aural.l2.triads.practice` | 38 → 39 | entwurf → entwurf | `6384f809057a10d0226ced4e1363cb77179532325b78488be6f87c82d5579642` | `966c67a01c1a36bfd5a7cd87f38678a0cbc3d2716b52bfe4aa54e8b70836a296` | Geänderte Quellen `aural.l2.triads.practice.exercises` |
+| `aural.l2.triads.practice.exercises` | 38 → 39 | entwurf → entwurf | `f7c05a355ea9d916ecd43e548dfa5a569235feaf1d45f928e1dfe46aa63bbbfb` | `8d765955e7c6de6355c388c85ed126df0061089dbe29a157572e36b1a60ccafb` | E-1 · Akkordname am Satzanfang; E-3 · Hinweis 2 `exercise.choiceHint2`; H-12 · `exercise.chordIdentifyExplanation` |
+| `aural.l4.preparation.lesson1` | 37 → 39 | entwurf → entwurf | `6456105feb88994e39fd3f73e1566c3ccca5eb7df0e0932b0f422ef0d3aa5c13` | `42854fc2bf81d60f9dc998f417f7da740b0ad6b4d3bc9e8a9b1ee09ccfefd388` | Geänderte Quellen `aural.l4.preparation.lesson1.exercises` |
+| `aural.l4.preparation.lesson1.exercises` | 34 → 39 | entwurf → entwurf | `0d67a57f4e70f08123d222fda297bc31df4c13a6ea0aaf543960bcb1276171ff` | `709b1723f1ea8c604e3d71d74c085f4a5487122750c4821a300112a8af2d6581` | E-1; H-14 · Hinweis 2 `exercise.choiceHint2`; H-12 · `exercise.chordSeventhIdentifyExplanation` |
+| `chords.l2.inversions.apply` | 38 → 39 | entwurf → entwurf | `4534569491030cfdf9f52b5865c9d8938d5606636c999aa95a2d05a26110b08d` | `ae2f51ebb971e957ae88df62db687c9163001b18ba47cb38776d96db95ddfdea` | Geänderte Quellen `chords.l2.inversions.apply.exercises` |
+| `chords.l2.inversions.apply.exercises` | 38 → 39 | entwurf → entwurf | `5742a451648eaf11a4fc92a9ce39022905b09fa07a36b65c59592f940ca1bc64` | `d3981e8901d5f6685567a29b373449475890fa9a85c883ce3f6429e027720bbd` | E-1 · Akkordname am Satzanfang (Schreibaufgaben) |
+| `chords.l2.inversions.practice` | 13 → 39 | in_pruefung → entwurf | `32531c77c72ffe5e69ebf40c79f4b4f8291739549ee7f8a3832ac3b05c3c5016` | `bffdfb036b4a1b5fe8dc21de3734f67b17058bcc75fcec9e4434ec191959970e` | Geänderte Quellen `chords.l2.inversions.practice.exercises` |
+| `chords.l2.inversions.practice.exercises` | 13 → 39 | in_pruefung → entwurf | `405e25109846531908458cba72a525953115e51fd3fd37c7b2910e1dd459aaf2` | `80d582a3c2b0313d994c5e0e3debd60846763c7026bab24821b7a106f3169223` | E-1; E-3 · Hinweis 2 `exercise.choiceHint2`; H-12 · `exercise.chordIdentifyExplanation` |
+| `chords.l2.qualities.apply` | 38 → 39 | entwurf → entwurf | `f60509eea2f8ed51ac72411f2315cb9884b4f052863d1907bc5c8d854621134e` | `71fe2a6b5ef966212c13458ee04a157564eafe853c8710b987eac226434cd4b0` | Geänderte Quellen `chords.l2.qualities.apply.exercises` |
+| `chords.l2.qualities.apply.exercises` | 13 → 39 | in_pruefung → entwurf | `c93ad209bd4ffdaeff28ca5c43c3044d18ad4f19f16563fedb63ba2420445e30` | `bcff72c5d1757558f15f290b9044bbdd468ae5ca510bf1097e92e2eae8f880d3` | E-1 · Akkordname am Satzanfang (Schreibaufgaben) |
+| `chords.l3.sevenths.lesson1` | 16 → 39 | entwurf → entwurf | `9e37a24c75642e74316b80d92ab83f7538aadcb94eb3018a635aea035e329bf6` | `a5e084e4ea043a01b4379e0f87c06f5b4e549a139a73d4ad0d879fbed27f621c` | Geänderte Quellen `chords.l3.sevenths.lesson1.exercises` |
+| `chords.l3.sevenths.lesson1.exercises` | 15 → 39 | entwurf → entwurf | `ec06b86dacdf45a1cb436a31d97fca94176ebc1d16c1f5da4c66d10d9361d296` | `255cff6c5b03e94163b0f8706774745be56dd796218c1253998a9ceb3c8da1b7` | E-1; H-14 · Hinweis 2 `exercise.choiceHint2`; H-12 · `exercise.chordSeventhIdentifyExplanation` |
+| `chords.l3.sevenths.lesson2` | 16 → 39 | entwurf → entwurf | `62be9b671f09f84d31fbe73a08033a2654a2320b7856d1c07408861ac0b88e89` | `77787c59c8f64edddc350d4ff0ab28952242c8f6efc1a90ae6d9f2fed9630ccd` | Geänderte Quellen `chords.l3.sevenths.lesson2.exercises` |
+| `chords.l3.sevenths.lesson2.exercises` | 15 → 39 | entwurf → entwurf | `481e3d4f87ebec14cb42f7a1fde771c4d411ea9a69b1bb4081a19d5bf03aeeae` | `49c1bfc780247cb43180367b730ded1c818dfeb307d9df60fd0db7efee63dcdb` | E-1 · Septakkordname am Satzanfang (Schreibaufgaben) |
+| `chords.l3.sevenths.lesson3` | 16 → 39 | entwurf → entwurf | `c453f320e6155883c0d5ce0e857a57d5764b9e9e1590ca34e9c781fb40cf46a5` | `f61bee55a278b70f9055eecfe1c702e38822a2dd8fecc8ab1c26975e68fef42f` | Geänderte Quellen `chords.l3.sevenths.lesson3.exercises` |
+| `chords.l3.sevenths.lesson3.exercises` | 15 → 39 | entwurf → entwurf | `96c642e97710d14c35bab87b166f2afcacbfd782b38e9ce020c6251a7c1b36af` | `7a091cf32bbf41d04d8f120c8f3842437bd68ffb1d5139ad7b5af6b7dff61720` | E-1; H-14 · Hinweis 2 `exercise.choiceHint2`; H-12 · `exercise.chordSeventhIdentifyExplanation` |
+| `chords.l4.extensions.lesson1` | 17 → 39 | entwurf → entwurf | `9be4d13eeff472bb7a1c15c3e5c24b9e473d2928d9f7a705d19c6bbb5588cb0e` | `ce279e66dd0e3b89ad67ead95526fda3bca0d628e18bd6ea646c0a37b2befa64` | Geänderte Quellen `chords.l4.extensions.lesson1.exercises` |
+| `chords.l4.extensions.lesson1.exercises` | 17 → 39 | entwurf → entwurf | `f4e16e97ec8b8e60bd609ffdb245c27bd060676a4d77039f7ef460fcd67ac41e` | `b7eed4863eb569edf5997bedaa202a40ea90fd95aed060369e16d7a3737ac9e8` | E-1; H-14 · Hinweis 2 `exercise.choiceHint2`; H-12 · `exercise.chordSeventhIdentifyExplanation` |
+| `chords.l4.extensions.lesson2` | 17 → 39 | entwurf → entwurf | `8bb2c62ec98b611378b4370ddb3ab915b328ec13ae516bfe03a9208a72384266` | `6a203fbfaada59d78c9981501f9211db9cbce89c671260e1819525ce217d7168` | Geänderte Quellen `chords.l4.extensions.lesson2.exercises` |
+| `chords.l4.extensions.lesson2.exercises` | 17 → 39 | entwurf → entwurf | `7c76ebd0cbb14f8eac636f8e568f204d5a327287cb30f5b96e959059e5e88806` | `f4ac134123fb511abd775d9a8bb2593b90c18bbe7172a6d4c3f7ada516aea5d5` | E-1 · Septakkordname am Satzanfang (Schreibaufgaben) |
+| `chords.l4.extensions.lesson3` | 17 → 39 | entwurf → entwurf | `c6e8cf115580fecfbcfe3c9e121f28d721233e2e2b5712af5dd0f2b1d8a7ed72` | `8685bd78656b8bceaa31c3544720f062a9cc5b55a3d9b6926908d7e18133d4c3` | Geänderte Quellen `chords.l4.extensions.lesson3.exercises` |
+| `chords.l4.extensions.lesson3.exercises` | 17 → 39 | entwurf → entwurf | `9ffef1ef2b367184bfb92c36cbcd1db03ed8ae5029846db5e2c43db65b6eea0c` | `7002debc46b1821764619e2ca6f1c5603b1105bb4364f065d46b65669256d085` | E-1; H-14 · Hinweis 2 `exercise.choiceHint2`; H-12 · `exercise.chordSeventhIdentifyExplanation` |
+| `jazzpop.l3.harmony.lesson2` | 16 → 39 | entwurf → entwurf | `ce2d5e6cf1e5f92435c6f7bfeae2786603a4e1844cad5a534ed5bdc5cf467f94` | `8070db83b12ca68fd69022f2f6933773e3aa85da7bd1983fe35e31be59496e39` | Geänderte Quellen `jazzpop.l3.harmony.lesson2.exercises` |
+| `jazzpop.l3.harmony.lesson2.exercises` | 16 → 39 | entwurf → entwurf | `2d5861c32074769ff26423d726f6c97603ae797f61f0b40e341cd3594af68f13` | `4c858047c28091e95faa3743f92926de8267c62727199957144f3a3f7619a44c` | E-1 · Septakkordname am Satzanfang (Schreibaufgaben) |
+| `jazzpop.l3.harmony.lesson3` | 16 → 39 | entwurf → entwurf | `c235aef94bbc1a7279eb5129c36bc8e41f990d99caf3cd506a0b00d7dff58eb9` | `41a3ac2f6102dd7e262f7c86d5a9f3bdf3df52d7ad42fa9ef2ff33a736237c6f` | Geänderte Quellen `jazzpop.l3.harmony.lesson3.exercises` |
+| `jazzpop.l3.harmony.lesson3.exercises` | 16 → 39 | entwurf → entwurf | `483cca31274adb5d74c97f6acc91ad40f81cc12246bad72e9f07ad7f7baa5cc1` | `754818fae2e61af81fa7d6166c36b50dbe418a133eda50a9382d0afa56b93776` | E-1; H-14 · Hinweis 2 `exercise.choiceHint2`; H-12 · `exercise.chordSeventhIdentifyExplanation` |
+| `jazzpop.l4.voicings.lesson1` | 34 → 39 | entwurf → entwurf | `b9014b46a92e55cd20408aec37619c3da90d910af45b1c31b7ea30472c1d5273` | `4da7d6eaf4faf4117d5d867b85c77d7109356dfc154836dc947e2c11f8b1728d` | Geänderte Quellen `jazzpop.l4.voicings.lesson1.exercises` |
+| `jazzpop.l4.voicings.lesson1.exercises` | 17 → 39 | entwurf → entwurf | `f6170d497356d3fbac3986db89e1550c790ed92cbf13606882be67a4c699a11d` | `a91f510de08129523a83caac6c249a59271426f82cd4a6755ae37b586341b49e` | E-1; H-14 · Hinweis 2 `exercise.choiceHint2`; H-12 · `exercise.chordSeventhIdentifyExplanation` |
+| `jazzpop.l4.voicings.lesson2` | 34 → 39 | entwurf → entwurf | `e2883c6ec7c6b8dc4968af4c0be6c95e522a4eff10d27b7c97766e22b6bc94d8` | `32807a1aba5c83b79936eacfa964900ef1dfa093fd34e511646c4ea06bf9671a` | Geänderte Quellen `jazzpop.l4.voicings.lesson2.exercises` |
+| `jazzpop.l4.voicings.lesson2.exercises` | 17 → 39 | entwurf → entwurf | `c4c6054e92456094b082a02a16ce169afcc5ed0ab15960f1c09d9635df507e72` | `1eb9d2c49cb8ed16ef7678d99e95ce55a84a26a75ba15ba159cfc00ff9e2fe48` | E-1 · Septakkordname am Satzanfang (Schreibaufgaben) |
+| `jazzpop.l4.voicings.lesson3` | 34 → 39 | entwurf → entwurf | `7fac0e5b5d23a8a9dd7242e4628d0ba7f4b4814611a5a1eac9b4197ab8cde530` | `759e6af86f77c83ff3acbd73323c6cd16b841cc6a5b0f1a09b433f017d52aefa` | Geänderte Quellen `jazzpop.l4.voicings.lesson3.exercises` |
+| `jazzpop.l4.voicings.lesson3.exercises` | 17 → 39 | entwurf → entwurf | `145dd9a78cd5fabc441a5425db9b120ada14045790c18d08b3f9ed819ed4f8cf` | `d7ebe1b44e354832862a4e2474c4ae5273d683ce20db4d25bcc08ae64b8cef19` | E-1; H-14 · Hinweis 2 `exercise.choiceHint2`; H-12 · `exercise.chordSeventhIdentifyExplanation` |
+| `scales.l2.keys.practice` | 38 → 39 | entwurf → entwurf | `7aaacdebba6f4b8adad30b01353b20380bd632884e5daa11ca89461116b865aa` | `95038fb19ed4d56207956b951994ead54bab8f8483b12c5a3805433ad7c9149e` | Geänderte Quellen `scales.l2.keys.practice.exercises` |
+| `scales.l2.keys.practice.exercises` | 38 → 39 | entwurf → entwurf | `d2501488bdfda4639a1ff80c248d8e98dfd053ee5250decc4a96ffd5ab94154c` | `27f1c25f60c838fc43bddcdd9310a3f337fd0ef6c34719f623858aed296dd784` | E-2 · `exercise.contextHint1_fifth-neighbour` (DE neu, en-US ergänzt) |

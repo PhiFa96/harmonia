@@ -781,11 +781,7 @@ export function exerciseFeedback(
       );
     }
   } else if (isChordItem(item))
-    message = translate(
-      locale,
-      isSeventhChord(item) ? 'exercise.chordSeventhExplanation' : 'exercise.chordExplanation',
-      chordExplanationValues(item, locale),
-    );
+    message = translate(locale, chordExplanationKey(item), chordExplanationValues(item, locale));
   else if (isScaleItem(item)) {
     message = translate(locale, 'exercise.scaleExplanation', {
       tonic: noteName(item.tonic, locale),
@@ -1007,6 +1003,9 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
       values: {},
     };
   }
+  // Bei mehr als zwei Optionen würden Terz und Quinte die Lösung verraten (M5-K5 E-3/H-14).
+  if (isChordItem(item) && level === 2 && item.type === 'CHORD_IDENTIFY' && item.choices.length > 2)
+    return { level, key: 'exercise.choiceHint2', values: {} };
   if (isChordItem(item))
     return {
       level,
@@ -1540,6 +1539,22 @@ function rhythmValues(item: RhythmItem, locale: TextLocale) {
 function isSeventhChord(item: ChordItem): boolean {
   return chordIntervals(item.chord.type).length === 4;
 }
+/**
+ * Der Name eröffnet Erklärung und Hinweis 3 (M5-K5 E-1). Ein Adjektiv am Anfang wird
+ * großgeschrieben („Verminderter Dreiklang auf C“). Tonartnamen wie „c-Moll-Dreiklang“
+ * behalten ihre Schreibung, weil der Kleinbuchstabe im Deutschen Moll kennzeichnet.
+ */
+function sentenceStartChordName(name: string): string {
+  return /^\S*-/u.test(name) ? name : capitalizeFirst(name);
+}
+/** Erkennungsaufgaben erklären ohne den Satz zu geschriebenen Antworten (M5-K5 H-12). */
+function chordExplanationKey(item: ChordItem): TextKey {
+  if (item.type === 'CHORD_IDENTIFY')
+    return isSeventhChord(item)
+      ? 'exercise.chordSeventhIdentifyExplanation'
+      : 'exercise.chordIdentifyExplanation';
+  return isSeventhChord(item) ? 'exercise.chordSeventhExplanation' : 'exercise.chordExplanation';
+}
 function chordExplanationValues(item: ChordItem, locale: TextLocale) {
   const value = resolvedChord(item),
     intervals = chordIntervals(value.type),
@@ -1547,7 +1562,7 @@ function chordExplanationValues(item: ChordItem, locale: TextLocale) {
     fifth = intervals[2];
   if (!third || !fifth) throw new RangeError('Dreiklangintervalle fehlen');
   return {
-    name: chordName(value, engineLanguage(locale)),
+    name: sentenceStartChordName(chordName(value, engineLanguage(locale))),
     root: noteName({ ...value.root, octave: 4 }, locale, false),
     bass: noteName(
       item.type === 'CHORD_BUILD'

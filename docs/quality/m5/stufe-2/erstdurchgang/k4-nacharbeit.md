@@ -105,3 +105,5 @@ K5 sollte enthalten:
 - nach Möglichkeit H-12.
 
 Danach brauchen die geänderten Zeilen, einschließlich der oben genannten `in_pruefung`-Zeilen, einen neuen Erstdurchgang.
+
+**Umgesetzt in K5 (11.12.2026):** E-1, E-2, E-3, H-12 und H-14 sind behoben; Katalog 39. Geändert sind 38 Prüfwerte, darunter die genannten `in_pruefung`-Zeilen und `aural.l2.triads.foundation(.exercises)`. Diese stehen jetzt auf `entwurf`. Einzelheiten: [PR-Beschreibung](../../k5-pr-beschreibung.md) · [Prüfwertdiff](../../k5-pruefwertdiff.md).

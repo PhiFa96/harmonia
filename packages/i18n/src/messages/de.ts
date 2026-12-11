@@ -1360,7 +1360,7 @@ export const de = {
     'contextQuestion_fifth-neighbour':
       'Welche Tonart liegt von {{key}} aus eine Quinte {{direction}} auf dem Quintenzirkel? Der Modus bleibt gleich.',
     'contextHint1_fifth-neighbour':
-      'Eine Quinte aufwärts verschiebt die Vorzeichnung um ein Kreuz in die Kreuzrichtung.',
+      'Eine Quinte aufwärts geht auf dem Quintenzirkel einen Schritt in die Kreuzrichtung. Das kann zuerst ein vorhandenes b entfernen.',
     'contextHint2_fifth-neighbour':
       'Abwärts geht es einen Schritt in die b-Richtung. Das kann zuerst ein vorhandenes Kreuz entfernen.',
     'contextExplain_fifth-neighbour':
@@ -1945,6 +1945,10 @@ export const de = {
       '{{name}}: {{notes}}. Vom $t(glossary:root_one) {{root}} aus liegen {{third}} und {{fifth}}. Der $t(glossary:bassNote_one) ist {{bass}}; daraus folgt {{inversion}}. Beim Schreiben zählen die vollständigen Töne einschließlich Vorzeichen und Oktave. Enge Lage bedeutet: Über dem Basston stehen die übrigen Akkordtöne in ihren nächsthöheren Lagen.',
     chordSeventhExplanation:
       '{{name}}: {{notes}}. Vom Grundton {{root}} aus liegen {{third}}, {{fifth}}{{extension}}. Der Basston ist {{bass}}; daraus folgt {{inversion}}. Beim Schreiben zählen vollständige Töne mit Vorzeichen und Oktave.',
+    chordIdentifyExplanation:
+      '{{name}}: {{notes}}. Vom $t(glossary:root_one) {{root}} aus liegen {{third}} und {{fifth}}. Der $t(glossary:bassNote_one) ist {{bass}}; daraus folgt {{inversion}}. Enge Lage bedeutet: Über dem Basston stehen die übrigen Akkordtöne in ihren nächsthöheren Lagen.',
+    chordSeventhIdentifyExplanation:
+      '{{name}}: {{notes}}. Vom Grundton {{root}} aus liegen {{third}}, {{fifth}}{{extension}}. Der Basston ist {{bass}}; daraus folgt {{inversion}}.',
     chordHint1:
       'Ordne die drei Stammtöne gedanklich in Terzschichtung. Der unterste Ton dieser Schichtung ist der $t(glossary:root_one). Vergleiche ihn mit dem tatsächlich tiefsten Ton: Grundton, Terz oder Quinte im Bass bestimmen die $t(glossary:rootPosition) oder $t(glossary:inversion_one).',
     chordSeventhHint1:

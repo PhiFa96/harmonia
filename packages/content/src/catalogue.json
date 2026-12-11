@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 38,
+  "contentVersion": 39,
   "areas": [
     {
       "id": "fundament",
@@ -4560,7 +4560,7 @@
       ]
     },
     {
-      "contentVersion": 38,
+      "contentVersion": 39,
       "status": "entwurf",
       "id": "scales.l2.keys.practice.exercises",
       "titleKey": "content.levelTwoKeys.lesson1",
@@ -4652,8 +4652,8 @@
       ]
     },
     {
-      "contentVersion": 13,
-      "status": "in_pruefung",
+      "contentVersion": 39,
+      "status": "entwurf",
       "id": "chords.l2.qualities.apply.exercises",
       "titleKey": "content.levelTwoQualities.lesson2",
       "skillIds": ["chord.diminished-augmented"],
@@ -4695,8 +4695,8 @@
       ]
     },
     {
-      "contentVersion": 13,
-      "status": "in_pruefung",
+      "contentVersion": 39,
+      "status": "entwurf",
       "id": "chords.l2.inversions.practice.exercises",
       "titleKey": "content.levelTwoInversions.lesson1",
       "skillIds": ["chord.inversions"],
@@ -4721,7 +4721,7 @@
       ]
     },
     {
-      "contentVersion": 38,
+      "contentVersion": 39,
       "status": "entwurf",
       "id": "chords.l2.inversions.apply.exercises",
       "titleKey": "content.levelTwoInversions.lesson2",
@@ -4876,8 +4876,8 @@
       ]
     },
     {
-      "contentVersion": 38,
-      "status": "in_pruefung",
+      "contentVersion": 39,
+      "status": "entwurf",
       "id": "aural.l2.triads.foundation.exercises",
       "titleKey": "content.levelTwoTriads.lesson0",
       "skillIds": ["aural.triad-major-minor"],
@@ -4902,7 +4902,7 @@
       ]
     },
     {
-      "contentVersion": 38,
+      "contentVersion": 39,
       "status": "entwurf",
       "id": "aural.l2.triads.practice.exercises",
       "titleKey": "content.levelTwoTriads.lesson1",
@@ -4928,7 +4928,7 @@
       ]
     },
     {
-      "contentVersion": 38,
+      "contentVersion": 39,
       "status": "entwurf",
       "id": "aural.l2.triads.apply.exercises",
       "titleKey": "content.levelTwoTriads.lesson2",
@@ -5140,7 +5140,7 @@
     },
     {
       "id": "chords.l3.sevenths.lesson1.exercises",
-      "contentVersion": 15,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.chordsSevenths.lesson1",
       "skillIds": ["chords.l3.sevenths.s1", "chords.l3.sevenths.s2", "chords.l3.sevenths.s3"],
@@ -5160,7 +5160,7 @@
     },
     {
       "id": "chords.l3.sevenths.lesson2.exercises",
-      "contentVersion": 15,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.chordsSevenths.lesson2",
       "skillIds": ["chords.l3.sevenths.s1", "chords.l3.sevenths.s2", "chords.l3.sevenths.s3"],
@@ -5179,7 +5179,7 @@
     },
     {
       "id": "chords.l3.sevenths.lesson3.exercises",
-      "contentVersion": 15,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.chordsSevenths.lesson3",
       "skillIds": ["chords.l3.sevenths.s1", "chords.l3.sevenths.s2", "chords.l3.sevenths.s3"],
@@ -5823,7 +5823,7 @@
     },
     {
       "id": "jazzpop.l3.harmony.lesson2.exercises",
-      "contentVersion": 16,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.jazzPopHarmony.lesson2",
       "skillIds": ["jazzpop.l3.harmony.s1", "jazzpop.l3.harmony.s2", "jazzpop.l3.harmony.s3"],
@@ -5853,7 +5853,7 @@
     },
     {
       "id": "jazzpop.l3.harmony.lesson3.exercises",
-      "contentVersion": 16,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.jazzPopHarmony.lesson3",
       "skillIds": ["jazzpop.l3.harmony.s1", "jazzpop.l3.harmony.s2", "jazzpop.l3.harmony.s3"],
@@ -6157,7 +6157,7 @@
     },
     {
       "id": "chords.l4.extensions.lesson1.exercises",
-      "contentVersion": 17,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.extendedChords.lesson1",
       "skillIds": ["chords.l4.extensions.s1", "chords.l4.extensions.s2", "chords.l4.extensions.s3"],
@@ -6186,7 +6186,7 @@
     },
     {
       "id": "chords.l4.extensions.lesson2.exercises",
-      "contentVersion": 17,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.extendedChords.lesson2",
       "skillIds": ["chords.l4.extensions.s1", "chords.l4.extensions.s2", "chords.l4.extensions.s3"],
@@ -6216,7 +6216,7 @@
     },
     {
       "id": "chords.l4.extensions.lesson3.exercises",
-      "contentVersion": 17,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.extendedChords.lesson3",
       "skillIds": ["chords.l4.extensions.s1", "chords.l4.extensions.s2", "chords.l4.extensions.s3"],
@@ -6638,7 +6638,7 @@
     },
     {
       "id": "jazzpop.l4.voicings.lesson1.exercises",
-      "contentVersion": 17,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.jazzVoicings.lesson1",
       "skillIds": ["jazzpop.l4.voicings.s1", "jazzpop.l4.voicings.s2", "jazzpop.l4.voicings.s3"],
@@ -6667,7 +6667,7 @@
     },
     {
       "id": "jazzpop.l4.voicings.lesson2.exercises",
-      "contentVersion": 17,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.jazzVoicings.lesson2",
       "skillIds": ["jazzpop.l4.voicings.s1", "jazzpop.l4.voicings.s2", "jazzpop.l4.voicings.s3"],
@@ -6696,7 +6696,7 @@
     },
     {
       "id": "jazzpop.l4.voicings.lesson3.exercises",
-      "contentVersion": 17,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.jazzVoicings.lesson3",
       "skillIds": ["jazzpop.l4.voicings.s1", "jazzpop.l4.voicings.s2", "jazzpop.l4.voicings.s3"],
@@ -6885,7 +6885,7 @@
     },
     {
       "id": "aural.l4.preparation.lesson1.exercises",
-      "contentVersion": 34,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.lesson1",
       "skillIds": ["aural.l4.preparation.s1", "aural.l4.preparation.s2", "aural.l4.preparation.s3"],
@@ -19960,7 +19960,7 @@
       "exerciseSetIds": ["scales.l2.keys.foundation.exercises"]
     },
     {
-      "contentVersion": 38,
+      "contentVersion": 39,
       "status": "entwurf",
       "id": "scales.l2.keys.practice",
       "titleKey": "content.levelTwoKeys.lesson1",
@@ -20016,7 +20016,7 @@
       "exerciseSetIds": ["chords.l2.qualities.practice.exercises"]
     },
     {
-      "contentVersion": 38,
+      "contentVersion": 39,
       "status": "entwurf",
       "id": "chords.l2.qualities.apply",
       "titleKey": "content.levelTwoQualities.lesson2",
@@ -20044,8 +20044,8 @@
       "exerciseSetIds": ["chords.l2.inversions.foundation.exercises"]
     },
     {
-      "contentVersion": 13,
-      "status": "in_pruefung",
+      "contentVersion": 39,
+      "status": "entwurf",
       "id": "chords.l2.inversions.practice",
       "titleKey": "content.levelTwoInversions.lesson1",
       "unitId": "chords.l2.inversions",
@@ -20058,7 +20058,7 @@
       "exerciseSetIds": ["chords.l2.inversions.practice.exercises"]
     },
     {
-      "contentVersion": 38,
+      "contentVersion": 39,
       "status": "entwurf",
       "id": "chords.l2.inversions.apply",
       "titleKey": "content.levelTwoInversions.lesson2",
@@ -20158,8 +20158,8 @@
       "distinctTasks": true
     },
     {
-      "contentVersion": 38,
-      "status": "in_pruefung",
+      "contentVersion": 39,
+      "status": "entwurf",
       "id": "aural.l2.triads.foundation",
       "titleKey": "content.levelTwoTriads.lesson0",
       "unitId": "aural.l2.triads",
@@ -20172,7 +20172,7 @@
       "exerciseSetIds": ["aural.l2.triads.foundation.exercises"]
     },
     {
-      "contentVersion": 38,
+      "contentVersion": 39,
       "status": "entwurf",
       "id": "aural.l2.triads.practice",
       "titleKey": "content.levelTwoTriads.lesson1",
@@ -20186,7 +20186,7 @@
       "exerciseSetIds": ["aural.l2.triads.practice.exercises"]
     },
     {
-      "contentVersion": 38,
+      "contentVersion": 39,
       "status": "entwurf",
       "id": "aural.l2.triads.apply",
       "titleKey": "content.levelTwoTriads.lesson2",
@@ -20330,7 +20330,7 @@
     },
     {
       "id": "chords.l3.sevenths.lesson1",
-      "contentVersion": 16,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.chordsSevenths.lesson1",
       "unitId": "chords.l3.sevenths",
@@ -20345,7 +20345,7 @@
     },
     {
       "id": "chords.l3.sevenths.lesson2",
-      "contentVersion": 16,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.chordsSevenths.lesson2",
       "unitId": "chords.l3.sevenths",
@@ -20360,7 +20360,7 @@
     },
     {
       "id": "chords.l3.sevenths.lesson3",
-      "contentVersion": 16,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.chordsSevenths.lesson3",
       "unitId": "chords.l3.sevenths",
@@ -20786,7 +20786,7 @@
     },
     {
       "id": "jazzpop.l3.harmony.lesson2",
-      "contentVersion": 16,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.jazzPopHarmony.lesson2",
       "unitId": "jazzpop.l3.harmony",
@@ -20801,7 +20801,7 @@
     },
     {
       "id": "jazzpop.l3.harmony.lesson3",
-      "contentVersion": 16,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.jazzPopHarmony.lesson3",
       "unitId": "jazzpop.l3.harmony",
@@ -20963,7 +20963,7 @@
     },
     {
       "id": "chords.l4.extensions.lesson1",
-      "contentVersion": 17,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.extendedChords.lesson1",
       "unitId": "chords.l4.extensions",
@@ -20978,7 +20978,7 @@
     },
     {
       "id": "chords.l4.extensions.lesson2",
-      "contentVersion": 17,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.extendedChords.lesson2",
       "unitId": "chords.l4.extensions",
@@ -20993,7 +20993,7 @@
     },
     {
       "id": "chords.l4.extensions.lesson3",
-      "contentVersion": 17,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.extendedChords.lesson3",
       "unitId": "chords.l4.extensions",
@@ -21245,7 +21245,7 @@
     },
     {
       "id": "jazzpop.l4.voicings.lesson1",
-      "contentVersion": 34,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.jazzVoicings.lesson1",
       "unitId": "jazzpop.l4.voicings",
@@ -21260,7 +21260,7 @@
     },
     {
       "id": "jazzpop.l4.voicings.lesson2",
-      "contentVersion": 34,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.jazzVoicings.lesson2",
       "unitId": "jazzpop.l4.voicings",
@@ -21275,7 +21275,7 @@
     },
     {
       "id": "jazzpop.l4.voicings.lesson3",
-      "contentVersion": 34,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.jazzVoicings.lesson3",
       "unitId": "jazzpop.l4.voicings",
@@ -21392,7 +21392,7 @@
     },
     {
       "id": "aural.l4.preparation.lesson1",
-      "contentVersion": 37,
+      "contentVersion": 39,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.lesson1",
       "unitId": "aural.l4.preparation",
