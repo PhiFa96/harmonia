@@ -525,11 +525,17 @@ export function exercisePrompt(item: ExerciseItem, locale: TextLocale): string {
       rhythmValues(item, locale),
     );
   if (isChordItem(item) && item.diatonic)
-    return translate(locale, 'exercise.question_CHORD_DIATONIC', {
-      key: keyName(item.diatonic.key, engineLanguage(locale)),
-      degree: item.diatonic.degree,
-      bass: noteName(item.bass, locale),
-    });
+    return translate(
+      locale,
+      item.diatonic.key.mode === 'minor'
+        ? 'exercise.question_CHORD_DIATONIC_minor'
+        : 'exercise.question_CHORD_DIATONIC',
+      {
+        key: keyName(item.diatonic.key, engineLanguage(locale)),
+        degree: item.diatonic.degree,
+        bass: noteName(item.bass, locale),
+      },
+    );
   if (isChordItem(item))
     return translate(
       locale,
@@ -540,7 +546,9 @@ export function exercisePrompt(item: ExerciseItem, locale: TextLocale): string {
         : item.presentation === 'aural'
           ? isSeventhChord(item)
             ? 'exercise.question_CHORD_AURAL_SEVENTH'
-            : 'exercise.question_CHORD_AURAL'
+            : item.choices.every((choice) => choice.endsWith(':0'))
+              ? 'exercise.question_CHORD_AURAL_ROOT'
+              : 'exercise.question_CHORD_AURAL'
           : 'exercise.question_CHORD_IDENTIFY',
       {
         name: chordName(item.chord, engineLanguage(locale)),
@@ -552,6 +560,7 @@ export function exercisePrompt(item: ExerciseItem, locale: TextLocale): string {
     return translate(locale, `exercise.question_${item.type}`, {
       tonic: noteName(item.tonic, locale),
       type: scaleTypeName(item.scaleType, engineLanguage(locale).language),
+      scale: translate(locale, `exercise.scaleNoun_${item.scaleType}`),
       direction: translate(
         locale,
         item.direction === 'ascending' ? 'exercise.scaleAscending' : 'exercise.scaleDescending',
@@ -780,7 +789,7 @@ export function exerciseFeedback(
   else if (isScaleItem(item)) {
     message = translate(locale, 'exercise.scaleExplanation', {
       tonic: noteName(item.tonic, locale),
-      type: scaleTypeName(item.scaleType, engineLanguage(locale).language),
+      scale: translate(locale, `exercise.scaleNoun_${item.scaleType}`),
       direction: translate(
         locale,
         item.direction === 'ascending' ? 'exercise.scaleAscending' : 'exercise.scaleDescending',

@@ -23,6 +23,25 @@ const silentH = /^(?:heiress|heir|hour|honest|honou?r)(?:\b|s|ly|ed|ing|able)/iu
 const americanNoteValue =
   /\b(?:(?:quarter|eighth|half)[ -]notes?|quarter(?=\s+plus\s+quaver)|sixteenths?(?![- ](?:centur|length|of\b))|dotted[ -](?:half|quarter|eighth)(?!-step))\b/giu;
 const americanMetre = /\bmeter\b/giu;
+// M5-K4: britische Schreibweisen in en-US (S-5), Substantiv „practise“ und Notenwert-Ersetzung
+// außerhalb von Notenwerten in en-GB (S-1, G-3), englisches „task“ in deutschen Lerntexten (C-4).
+const britishSpelling =
+  /\b(?:neighbour\w*|colour\w*|favour\w*|honour\w*|behaviour\w*|labour\w*|programmes?|practis\w*|centres?|theatres?|travell\w*|(?:organis|recognis|realis)(?:e|ed|es|ing|ations?|able)|emphasis(?:e|ed|es|ing))\b/giu;
+const practiseNoun = /\b(?:musical|performance|daily|common|the|a|in|of)\s+practise\b/giu;
+const quaverPitch = /\bquaver\s+(?:pitch|note of the scale|degree)\b/giu;
+const germanTask = /\b\p{L}*[Tt]asks?\b/gu;
+
+export function americanSpellingProblems(value) {
+  return [...value.matchAll(britishSpelling)].map(([word]) => `britische Schreibung „${word}“`);
+}
+export function britishNounProblems(value) {
+  return [...value.matchAll(practiseNoun), ...value.matchAll(quaverPitch)].map(
+    ([phrase]) => `Ersetzungsfehler „${phrase}“`,
+  );
+}
+export function germanTaskProblems(value) {
+  return [...value.matchAll(germanTask)].map(([word]) => `englisches Wort „${word}“`);
+}
 
 export function britishMusicProblems(value) {
   const problems = [];
@@ -65,8 +84,16 @@ export function checkContentLanguage(catalogue, messages) {
       }
       if (locale === 'en-GB')
         problems.push(
-          ...britishMusicProblems(value).map((problem) => `${locale} ${key}: ${problem}`),
+          ...[...britishMusicProblems(value), ...britishNounProblems(value)].map(
+            (problem) => `${locale} ${key}: ${problem}`,
+          ),
         );
+      if (locale === 'en-US')
+        problems.push(
+          ...americanSpellingProblems(value).map((problem) => `${locale} ${key}: ${problem}`),
+        );
+      if (locale === 'de')
+        problems.push(...germanTaskProblems(value).map((problem) => `${locale} ${key}: ${problem}`));
       if (locale === 'de') continue;
       for (const [phrase, word] of value.matchAll(vowelAfterA))
         if (!consonantSound.test(word) && !musicalLabel.test(phrase))
@@ -77,7 +104,20 @@ export function checkContentLanguage(catalogue, messages) {
   for (const key of Object.keys(RESOURCES['en-GB'].translation.exercise)) {
     const path = `exercise.${key}`;
     const value = british.t(path);
-    problems.push(...britishMusicProblems(value).map((problem) => `en-GB ${path}: ${problem}`));
+    problems.push(
+      ...[...britishMusicProblems(value), ...britishNounProblems(value)].map(
+        (problem) => `en-GB ${path}: ${problem}`,
+      ),
+    );
+  }
+  const american = createContentI18n('en-US', messages);
+  const german = createContentI18n('de', messages);
+  for (const key of Object.keys(RESOURCES['en-US'].translation.exercise)) {
+    const path = `exercise.${key}`;
+    problems.push(
+      ...americanSpellingProblems(american.t(path)).map((problem) => `en-US ${path}: ${problem}`),
+      ...germanTaskProblems(german.t(path)).map((problem) => `de ${path}: ${problem}`),
+    );
   }
   return problems;
 }

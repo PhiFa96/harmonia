@@ -24,7 +24,13 @@ import historyDraft from '../packages/i18n/src/history-journey-draft.json' with 
 import { historyStops } from '../packages/content/src/history-journey-draft.ts';
 import { historyJourneyMessages } from '../packages/i18n/src/history-journey-draft.ts';
 import { APP_LOCALES, createContentI18n } from '../packages/i18n/src/index.ts';
-import { britishMusicProblems, checkContentLanguage } from './check-content-language.mjs';
+import {
+  americanSpellingProblems,
+  britishMusicProblems,
+  britishNounProblems,
+  checkContentLanguage,
+  germanTaskProblems,
+} from './check-content-language.mjs';
 import { createHistoryJourneyText } from '../packages/i18n/src/history-journey-text.ts';
 import {
   createRng,
@@ -1113,6 +1119,50 @@ test('K2 R2: britische Sprachprüfung erkennt falsche Artikel und Notenwertnamen
       (problem) => problem.includes('eighthBody') && problem.includes('an quaver'),
     ),
   );
+});
+
+test('K4 S-1, S-5, G-3, C-4: Sprachprüfung erkennt die Befundklassen', () => {
+  for (const text of [
+    'C and G are neighbours',
+    'Neighbouring keys',
+    'a neighbourhood report',
+    'a supposed colour',
+    'A programme from 1917',
+    'practise daily',
+    'organise performances',
+  ])
+    assert.equal(americanSpellingProblems(text).length, 1, text);
+  for (const text of [
+    'C and G are neighbors',
+    'a program from 1917',
+    'musical practice',
+    'a realistic model',
+    'the analysis',
+    'with emphasis',
+  ])
+    assert.deepEqual(americanSpellingProblems(text), [], text);
+  for (const text of ['The quaver pitch repeats the tonic', 'tied to musical practise'])
+    assert.equal(britishNounProblems(text).length, 1, text);
+  for (const text of ['You can practise it here.', 'Well practised!', 'A quaver rest'])
+    assert.deepEqual(britishNounProblems(text), [], text);
+  assert.equal(germanTaskProblems('Die Schreibtask nennt die Tonart.').length, 1);
+  assert.equal(germanTaskProblems('Die Schreibtasks dieser Lektion').length, 1);
+  assert.deepEqual(germanTaskProblems('Die Schreibaufgabe nennt die Tonart.'), []);
+  const broken = structuredClone(contentMessages);
+  broken['en-US'].levelTwoKeys.fifthsBody = 'C and G are neighbours.';
+  broken['en-GB'].levelTwoMajor.lettersBody = 'The quaver pitch repeats the tonic.';
+  broken.de.levelTwoQualities.fourBody = 'Die Schreibtasks dieser Lektion.';
+  const problems = checkContentLanguage(catalogue, broken);
+  for (const [key, word] of [
+    ['fifthsBody', 'neighbours'],
+    ['lettersBody', 'quaver pitch'],
+    ['fourBody', 'Schreibtasks'],
+  ])
+    assert.ok(
+      problems.some((problem) => problem.includes(key) && problem.includes(word)),
+      `${key}: ${word}`,
+    );
+  assert.deepEqual(checkContentLanguage(catalogue, contentMessages), []);
 });
 
 test('K2 R3: die Vergleichskarte und der Artikel halten die Taktmitte sichtbar', () => {
