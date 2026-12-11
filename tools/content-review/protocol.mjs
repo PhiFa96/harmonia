@@ -14,7 +14,7 @@ import {
 import { applicableAreas } from './applicable-areas.ts';
 import { createFingerprints, reviewText } from './fingerprint.ts';
 
-function reviewerIdentity(reviewer) {
+export function reviewerIdentity(reviewer) {
   return reviewer.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase();
 }
 
