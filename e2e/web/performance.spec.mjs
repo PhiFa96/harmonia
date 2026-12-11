@@ -17,12 +17,20 @@ test('local browser startup and lesson-open budgets', async ({ page, context }, 
     startup.push(await page.evaluate(() => performance.now()));
     const start = performance.now();
     await expandFirstLesson(page, 'de-DE');
-    await page
-      .getByRole('button', {
-        name: /^Mit \d+ Aufgaben? starten$|^Nächste Einführungskarte$|^Lektion fortsetzen$/,
-      })
-      .first()
-      .waitFor();
+    // Pro Bildwechsel prüfen: locator.waitFor() fragt nach 270 ms erst wieder nach 770 ms ab
+    // und verschiebt einzelne Messwerte damit um rund 500 ms (CI-Befund PR #209).
+    await page.waitForFunction(
+      () =>
+        [...document.querySelectorAll('[role="button"], button')].some(
+          (element) =>
+            element.getClientRects().length > 0 &&
+            /^Mit \d+ Aufgaben? starten$|^Nächste Einführungskarte$|^Lektion fortsetzen$/.test(
+              (element.getAttribute('aria-label') ?? element.textContent ?? '').trim(),
+            ),
+        ),
+      undefined,
+      { polling: 'raf' },
+    );
     lesson.push(performance.now() - start);
   }
   const percentile = (values) =>

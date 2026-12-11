@@ -14,7 +14,7 @@ Stand: 14.10.2026. Technische Anbindung implementiert; **echte Käufe und P2.19-
 
 ## Produkte und Bindung
 
-Phillips Entscheidung: **monatlich und jährlich vorbereiten, Preise später**. F08 enthält noch keinen Preis. Die Integration benötigt diese Produktmatrix in den echten Anbieterprojekten:
+Phillips Entscheidung: **monatlich und jährlich vorbereiten**. F08 am 10.12.2026 für Release A entschieden: **Premium 3,99 € im Monat, 29,99 € im Jahr** (Einstiegspreise, siehe [codex-plan-release-a.md](codex-plan-release-a.md), Abschnitt 8). Die Preise werden ausschließlich in App Store Connect, Play Console und RevenueCat Web Billing gepflegt; die App zeigt nur geladene Paketpreise. Die Integration benötigt diese Produktmatrix in den echten Anbieterprojekten:
 
 | Offering | Entitlement | Paket | Periode | Native/Web-Produkt |
 |---|---|---|---|---|
