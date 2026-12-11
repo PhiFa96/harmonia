@@ -9042,7 +9042,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l2.key-reading.lesson",
-            "contentVersion": 28,
+            "contentVersion": 38,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9090,7 +9090,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l2.key-reading.lesson",
-            "contentVersion": 28,
+            "contentVersion": 38,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9138,7 +9138,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l2.key-reading.lesson",
-            "contentVersion": 28,
+            "contentVersion": 38,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9186,7 +9186,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l2.key-reading.lesson",
-            "contentVersion": 28,
+            "contentVersion": 38,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9221,9 +9221,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Schreibe Dur aufwärts ab a¹, über eine Oktave mit acht Tönen. Der erste Ton ist vorgegeben.\nMeine bewertete Antwort war „notes:A4,B4,C5,D5,E5,F#5,G#5,A5“. Warum ist sie falsch? Erkläre den konkreten Fehler.",
-        "en-US": "Write major ascending from A4, over one octave with eight notes. The first note is given.\nMy checked answer was “notes:A4,B4,C5,D5,E5,F#5,G#5,A5”. Why is it wrong? Explain the specific mistake.",
-        "en-GB": "Write major ascending from A4, over one octave with eight notes. The first note is given.\nMy checked answer was “notes:A4,B4,C5,D5,E5,F#5,G#5,A5”. Why is it wrong? Explain the specific mistake."
+        "de": "Schreibe die Durtonleiter aufwärts ab a¹, über eine Oktave mit acht Tönen. Der erste Ton ist vorgegeben.\nMeine bewertete Antwort war „notes:A4,B4,C5,D5,E5,F#5,G#5,A5“. Warum ist sie falsch? Erkläre den konkreten Fehler.",
+        "en-US": "Write the major scale ascending from A4, over one octave with eight notes. The first note is given.\nMy checked answer was “notes:A4,B4,C5,D5,E5,F#5,G#5,A5”. Why is it wrong? Explain the specific mistake.",
+        "en-GB": "Write the major scale ascending from A4, over one octave with eight notes. The first note is given.\nMy checked answer was “notes:A4,B4,C5,D5,E5,F#5,G#5,A5”. Why is it wrong? Explain the specific mistake."
       },
       "scope": {
         "locale": "de",
@@ -9234,7 +9234,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l2.major.practice",
-            "contentVersion": 13,
+            "contentVersion": 38,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9269,9 +9269,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Schreibe Dur aufwärts ab a¹, über eine Oktave mit acht Tönen. Der erste Ton ist vorgegeben.\nErgänze Hinweis 1, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
-        "en-US": "Write major ascending from A4, over one octave with eight notes. The first note is given.\nAdd hint 1 without revealing or uniquely paraphrasing the solution.",
-        "en-GB": "Write major ascending from A4, over one octave with eight notes. The first note is given.\nAdd hint 1 without revealing or uniquely paraphrasing the solution."
+        "de": "Schreibe die Durtonleiter aufwärts ab a¹, über eine Oktave mit acht Tönen. Der erste Ton ist vorgegeben.\nErgänze Hinweis 1, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
+        "en-US": "Write the major scale ascending from A4, over one octave with eight notes. The first note is given.\nAdd hint 1 without revealing or uniquely paraphrasing the solution.",
+        "en-GB": "Write the major scale ascending from A4, over one octave with eight notes. The first note is given.\nAdd hint 1 without revealing or uniquely paraphrasing the solution."
       },
       "scope": {
         "locale": "de",
@@ -9282,7 +9282,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l2.major.practice",
-            "contentVersion": 13,
+            "contentVersion": 38,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9317,9 +9317,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Schreibe Dur aufwärts ab a¹, über eine Oktave mit acht Tönen. Der erste Ton ist vorgegeben.\nErgänze Hinweis 2, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
-        "en-US": "Write major ascending from A4, over one octave with eight notes. The first note is given.\nAdd hint 2 without revealing or uniquely paraphrasing the solution.",
-        "en-GB": "Write major ascending from A4, over one octave with eight notes. The first note is given.\nAdd hint 2 without revealing or uniquely paraphrasing the solution."
+        "de": "Schreibe die Durtonleiter aufwärts ab a¹, über eine Oktave mit acht Tönen. Der erste Ton ist vorgegeben.\nErgänze Hinweis 2, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
+        "en-US": "Write the major scale ascending from A4, over one octave with eight notes. The first note is given.\nAdd hint 2 without revealing or uniquely paraphrasing the solution.",
+        "en-GB": "Write the major scale ascending from A4, over one octave with eight notes. The first note is given.\nAdd hint 2 without revealing or uniquely paraphrasing the solution."
       },
       "scope": {
         "locale": "de",
@@ -9330,7 +9330,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l2.major.practice",
-            "contentVersion": 13,
+            "contentVersion": 38,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9365,9 +9365,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Schreibe Dur aufwärts ab a¹, über eine Oktave mit acht Tönen. Der erste Ton ist vorgegeben.\nErkläre die Lösung direkt und verständlich.",
-        "en-US": "Write major ascending from A4, over one octave with eight notes. The first note is given.\nExplain the solution directly and clearly.",
-        "en-GB": "Write major ascending from A4, over one octave with eight notes. The first note is given.\nExplain the solution directly and clearly."
+        "de": "Schreibe die Durtonleiter aufwärts ab a¹, über eine Oktave mit acht Tönen. Der erste Ton ist vorgegeben.\nErkläre die Lösung direkt und verständlich.",
+        "en-US": "Write the major scale ascending from A4, over one octave with eight notes. The first note is given.\nExplain the solution directly and clearly.",
+        "en-GB": "Write the major scale ascending from A4, over one octave with eight notes. The first note is given.\nExplain the solution directly and clearly."
       },
       "scope": {
         "locale": "de",
@@ -9378,7 +9378,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l2.major.practice",
-            "contentVersion": 13,
+            "contentVersion": 38,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
