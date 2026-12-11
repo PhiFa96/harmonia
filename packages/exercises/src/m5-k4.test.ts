@@ -90,7 +90,7 @@ describe('M5-K4 C-2/C-3: Akkordtonrollen in reiner Grundstellung', () => {
     const mixed = items({
       type: 'CONTEXT_CHOICE',
       params: { topics: ['chord-member'] },
-    } as ExerciseSpec);
+    });
     for (const item of mixed) {
       expect(exercisePrompt(item, 'de')).toContain('Die Lage kann wechseln.');
       expect(texts(item, 'en-US')).not.toMatch(/\bengine\b/u);
@@ -203,7 +203,7 @@ describe('M5-K4 S-5: amerikanische Schreibweise in Aufgabentexten', () => {
       for (const item of items({
         type: 'CONTEXT_CHOICE',
         params: { topics: [topic] },
-      } as ExerciseSpec)) {
+      })) {
         const us = [
           texts(item, 'en-US'),
           item.type === 'CONTEXT_CHOICE' ? contextSourceText(item, 'en-US') : '',
@@ -213,10 +213,11 @@ describe('M5-K4 S-5: amerikanische Schreibweise in Aufgabentexten', () => {
     },
   );
   it('en-GB behält die britischen Formen', () => {
-    const item = items({
+    const [item] = items({
       type: 'CONTEXT_CHOICE',
       params: { topics: ['fifth-neighbour'] },
-    } as ExerciseSpec)[0]!;
+    });
+    if (!item) throw new Error('Aufgabe erwartet');
     expect(texts(item, 'en-GB')).toContain('Neighbouring');
     expect(texts(item, 'en-US')).toContain('Neighboring');
   });
