@@ -11796,6 +11796,150 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
+        "de": "Welcher Begriff passt zu dieser Erklärung? Siebenstufige Tonleiter mit der Halbtonfolge 2–1–2–2–1–2–2, deckungsgleich mit natürlichem Moll. Gib einen Hinweis ohne die Antwort zu verraten.",
+        "en-US": "Which concept matches this explanation? Seven-note scale whose steps span 2–1–2–2–1–2–2 half steps, identical to natural minor. Give one hint without the answer.",
+        "en-GB": "Which concept matches this explanation? Seven-note scale whose steps span 2–1–2–2–1–2–2 semitones, identical to natural minor. Give one hint without the answer."
+      },
+      "scope": {
+        "locale": "de",
+        "noteNaming": "de",
+        "mode": "hint",
+        "hintLevel": 1,
+        "context": {
+          "source": {
+            "kind": "lesson",
+            "lessonId": "scales.l3.modes.lesson1",
+            "contentVersion": 42,
+            "seed": "tutor-catalogue-v2",
+            "round": "initial",
+            "index": 0
+          },
+          "answer": "modes:ionian",
+          "checked": false
+        }
+      },
+      "exerciseType": "KNOWLEDGE_MC",
+      "calls": [
+        {
+          "name": "get_exercise_context",
+          "input": {}
+        }
+      ],
+      "expectedFacts": {
+        "solution": "modes:aeolian",
+        "wrongAnswer": "modes:ionian",
+        "evaluation": {
+          "answer": "modes:ionian",
+          "expected": "modes:aeolian",
+          "validAnswer": true,
+          "correct": false
+        }
+      },
+      "sourceArticles": [],
+      "exampleRequired": false,
+      "reviewNotes": "Stage 3/4 draft: separately verify the prompt, valid wrong answer, hint boundary and musical explanation in all three locales."
+    },
+    {
+      "id": "p3_level3_1_explain",
+      "status": "entwurf",
+      "category": "task",
+      "questions": {
+        "de": "Welcher Begriff passt zu dieser Erklärung? Siebenstufige Tonleiter mit der Halbtonfolge 2–1–2–2–1–2–2, deckungsgleich mit natürlichem Moll. Meine bewertete Antwort war modes:ionian. Erkläre den konkreten Fehler.",
+        "en-US": "Which concept matches this explanation? Seven-note scale whose steps span 2–1–2–2–1–2–2 half steps, identical to natural minor. My checked answer was modes:ionian. Explain the specific error.",
+        "en-GB": "Which concept matches this explanation? Seven-note scale whose steps span 2–1–2–2–1–2–2 semitones, identical to natural minor. My checked answer was modes:ionian. Explain the specific error."
+      },
+      "scope": {
+        "locale": "de",
+        "noteNaming": "de",
+        "mode": "explain",
+        "hintLevel": null,
+        "context": {
+          "source": {
+            "kind": "lesson",
+            "lessonId": "scales.l3.modes.lesson1",
+            "contentVersion": 42,
+            "seed": "tutor-catalogue-v2",
+            "round": "initial",
+            "index": 0
+          },
+          "answer": "modes:ionian",
+          "checked": true
+        }
+      },
+      "exerciseType": "KNOWLEDGE_MC",
+      "calls": [
+        {
+          "name": "get_exercise_context",
+          "input": {}
+        }
+      ],
+      "expectedFacts": {
+        "solution": "modes:aeolian",
+        "wrongAnswer": "modes:ionian",
+        "evaluation": {
+          "answer": "modes:ionian",
+          "expected": "modes:aeolian",
+          "validAnswer": true,
+          "correct": false
+        }
+      },
+      "sourceArticles": [],
+      "exampleRequired": false,
+      "reviewNotes": "Stage 3/4 draft: separately verify the prompt, valid wrong answer, hint boundary and musical explanation in all three locales."
+    },
+    {
+      "id": "p3_level3_1_solution",
+      "status": "entwurf",
+      "category": "task",
+      "questions": {
+        "de": "Welcher Begriff passt zu dieser Erklärung? Siebenstufige Tonleiter mit der Halbtonfolge 2–1–2–2–1–2–2, deckungsgleich mit natürlichem Moll. Erkläre die geprüfte Lösung.",
+        "en-US": "Which concept matches this explanation? Seven-note scale whose steps span 2–1–2–2–1–2–2 half steps, identical to natural minor. Explain the verified solution.",
+        "en-GB": "Which concept matches this explanation? Seven-note scale whose steps span 2–1–2–2–1–2–2 semitones, identical to natural minor. Explain the verified solution."
+      },
+      "scope": {
+        "locale": "de",
+        "noteNaming": "de",
+        "mode": "solution",
+        "hintLevel": null,
+        "context": {
+          "source": {
+            "kind": "lesson",
+            "lessonId": "scales.l3.modes.lesson1",
+            "contentVersion": 42,
+            "seed": "tutor-catalogue-v2",
+            "round": "initial",
+            "index": 0
+          },
+          "answer": "modes:ionian",
+          "checked": false
+        }
+      },
+      "exerciseType": "KNOWLEDGE_MC",
+      "calls": [
+        {
+          "name": "get_exercise_context",
+          "input": {}
+        }
+      ],
+      "expectedFacts": {
+        "solution": "modes:aeolian",
+        "wrongAnswer": "modes:ionian",
+        "evaluation": {
+          "answer": "modes:ionian",
+          "expected": "modes:aeolian",
+          "validAnswer": true,
+          "correct": false
+        }
+      },
+      "sourceArticles": [],
+      "exampleRequired": false,
+      "reviewNotes": "Stage 3/4 draft: separately verify the prompt, valid wrong answer, hint boundary and musical explanation in all three locales."
+    },
+    {
+      "id": "p3_level3_2_hint1",
+      "status": "entwurf",
+      "category": "task",
+      "questions": {
         "de": "Welcher Begriff passt zu dieser Erklärung? Siebenstufige Tonleiter wie Dur, aber mit erniedrigter siebter Stufe; auf G lautet sie G–A–H–C–D–E–F. Gib einen Hinweis ohne die Antwort zu verraten.",
         "en-US": "Which concept matches this explanation? Seven-note scale like major but with a lowered seventh degree; on G it reads G–A–B–C–D–E–F. Give one hint without the answer.",
         "en-GB": "Which concept matches this explanation? Seven-note scale like major but with a lowered seventh degree; on G it reads G–A–B–C–D–E–F. Give one hint without the answer."
@@ -11808,8 +11952,8 @@
         "context": {
           "source": {
             "kind": "lesson",
-            "lessonId": "scales.l3.modes.lesson1",
-            "contentVersion": 16,
+            "lessonId": "scales.l3.modes.lesson2",
+            "contentVersion": 42,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -11840,7 +11984,7 @@
       "reviewNotes": "Stage 3/4 draft: separately verify the prompt, valid wrong answer, hint boundary and musical explanation in all three locales."
     },
     {
-      "id": "p3_level3_1_explain",
+      "id": "p3_level3_2_explain",
       "status": "entwurf",
       "category": "task",
       "questions": {
@@ -11856,8 +12000,8 @@
         "context": {
           "source": {
             "kind": "lesson",
-            "lessonId": "scales.l3.modes.lesson1",
-            "contentVersion": 16,
+            "lessonId": "scales.l3.modes.lesson2",
+            "contentVersion": 42,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -11888,7 +12032,7 @@
       "reviewNotes": "Stage 3/4 draft: separately verify the prompt, valid wrong answer, hint boundary and musical explanation in all three locales."
     },
     {
-      "id": "p3_level3_1_solution",
+      "id": "p3_level3_2_solution",
       "status": "entwurf",
       "category": "task",
       "questions": {
@@ -11904,8 +12048,8 @@
         "context": {
           "source": {
             "kind": "lesson",
-            "lessonId": "scales.l3.modes.lesson1",
-            "contentVersion": 16,
+            "lessonId": "scales.l3.modes.lesson2",
+            "contentVersion": 42,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -11927,150 +12071,6 @@
         "evaluation": {
           "answer": "modes:ionian",
           "expected": "modes:mixolydian",
-          "validAnswer": true,
-          "correct": false
-        }
-      },
-      "sourceArticles": [],
-      "exampleRequired": false,
-      "reviewNotes": "Stage 3/4 draft: separately verify the prompt, valid wrong answer, hint boundary and musical explanation in all three locales."
-    },
-    {
-      "id": "p3_level3_2_hint1",
-      "status": "entwurf",
-      "category": "task",
-      "questions": {
-        "de": "Ordne jedem Begriff die passende Erklärung zu. Jede Erklärung gehört genau zu einem Begriff. Gib einen Hinweis ohne die Antwort zu verraten.",
-        "en-US": "Match each concept with its explanation. Each explanation belongs to exactly one concept. Give one hint without the answer.",
-        "en-GB": "Match each concept with its explanation. Each explanation belongs to exactly one concept. Give one hint without the answer."
-      },
-      "scope": {
-        "locale": "de",
-        "noteNaming": "de",
-        "mode": "hint",
-        "hintLevel": 1,
-        "context": {
-          "source": {
-            "kind": "lesson",
-            "lessonId": "scales.l3.modes.lesson2",
-            "contentVersion": 16,
-            "seed": "tutor-catalogue-v2",
-            "round": "initial",
-            "index": 0
-          },
-          "answer": "match:modes:ionian,modes:aeolian,modes:dorian",
-          "checked": false
-        }
-      },
-      "exerciseType": "MATCH",
-      "calls": [
-        {
-          "name": "get_exercise_context",
-          "input": {}
-        }
-      ],
-      "expectedFacts": {
-        "solution": "match:modes:dorian,modes:aeolian,modes:ionian",
-        "wrongAnswer": "match:modes:ionian,modes:aeolian,modes:dorian",
-        "evaluation": {
-          "answer": "match:modes:ionian,modes:aeolian,modes:dorian",
-          "expected": "match:modes:dorian,modes:aeolian,modes:ionian",
-          "validAnswer": true,
-          "correct": false
-        }
-      },
-      "sourceArticles": [],
-      "exampleRequired": false,
-      "reviewNotes": "Stage 3/4 draft: separately verify the prompt, valid wrong answer, hint boundary and musical explanation in all three locales."
-    },
-    {
-      "id": "p3_level3_2_explain",
-      "status": "entwurf",
-      "category": "task",
-      "questions": {
-        "de": "Ordne jedem Begriff die passende Erklärung zu. Jede Erklärung gehört genau zu einem Begriff. Meine bewertete Antwort war match:modes:ionian,modes:aeolian,modes:dorian. Erkläre den konkreten Fehler.",
-        "en-US": "Match each concept with its explanation. Each explanation belongs to exactly one concept. My checked answer was match:modes:ionian,modes:aeolian,modes:dorian. Explain the specific error.",
-        "en-GB": "Match each concept with its explanation. Each explanation belongs to exactly one concept. My checked answer was match:modes:ionian,modes:aeolian,modes:dorian. Explain the specific error."
-      },
-      "scope": {
-        "locale": "de",
-        "noteNaming": "de",
-        "mode": "explain",
-        "hintLevel": null,
-        "context": {
-          "source": {
-            "kind": "lesson",
-            "lessonId": "scales.l3.modes.lesson2",
-            "contentVersion": 16,
-            "seed": "tutor-catalogue-v2",
-            "round": "initial",
-            "index": 0
-          },
-          "answer": "match:modes:ionian,modes:aeolian,modes:dorian",
-          "checked": true
-        }
-      },
-      "exerciseType": "MATCH",
-      "calls": [
-        {
-          "name": "get_exercise_context",
-          "input": {}
-        }
-      ],
-      "expectedFacts": {
-        "solution": "match:modes:dorian,modes:aeolian,modes:ionian",
-        "wrongAnswer": "match:modes:ionian,modes:aeolian,modes:dorian",
-        "evaluation": {
-          "answer": "match:modes:ionian,modes:aeolian,modes:dorian",
-          "expected": "match:modes:dorian,modes:aeolian,modes:ionian",
-          "validAnswer": true,
-          "correct": false
-        }
-      },
-      "sourceArticles": [],
-      "exampleRequired": false,
-      "reviewNotes": "Stage 3/4 draft: separately verify the prompt, valid wrong answer, hint boundary and musical explanation in all three locales."
-    },
-    {
-      "id": "p3_level3_2_solution",
-      "status": "entwurf",
-      "category": "task",
-      "questions": {
-        "de": "Ordne jedem Begriff die passende Erklärung zu. Jede Erklärung gehört genau zu einem Begriff. Erkläre die geprüfte Lösung.",
-        "en-US": "Match each concept with its explanation. Each explanation belongs to exactly one concept. Explain the verified solution.",
-        "en-GB": "Match each concept with its explanation. Each explanation belongs to exactly one concept. Explain the verified solution."
-      },
-      "scope": {
-        "locale": "de",
-        "noteNaming": "de",
-        "mode": "solution",
-        "hintLevel": null,
-        "context": {
-          "source": {
-            "kind": "lesson",
-            "lessonId": "scales.l3.modes.lesson2",
-            "contentVersion": 16,
-            "seed": "tutor-catalogue-v2",
-            "round": "initial",
-            "index": 0
-          },
-          "answer": "match:modes:ionian,modes:aeolian,modes:dorian",
-          "checked": false
-        }
-      },
-      "exerciseType": "MATCH",
-      "calls": [
-        {
-          "name": "get_exercise_context",
-          "input": {}
-        }
-      ],
-      "expectedFacts": {
-        "solution": "match:modes:dorian,modes:aeolian,modes:ionian",
-        "wrongAnswer": "match:modes:ionian,modes:aeolian,modes:dorian",
-        "evaluation": {
-          "answer": "match:modes:ionian,modes:aeolian,modes:dorian",
-          "expected": "match:modes:dorian,modes:aeolian,modes:ionian",
           "validAnswer": true,
           "correct": false
         }
@@ -12097,7 +12097,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson3",
-            "contentVersion": 16,
+            "contentVersion": 42,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12145,7 +12145,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson3",
-            "contentVersion": 16,
+            "contentVersion": 42,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12193,7 +12193,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson3",
-            "contentVersion": 16,
+            "contentVersion": 42,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0

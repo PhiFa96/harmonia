@@ -382,7 +382,6 @@ describe('Wissensfragen, Zuordnen und Reihenfolgen', () => {
         { topics: ['modes'], targets: ['ionian', 'aeolian'] },
         createRng(seed),
       );
-      if (item.type !== 'KNOWLEDGE_MC') throw new Error('KNOWLEDGE_MC erwartet');
       expect(['modes:ionian', 'modes:aeolian']).toContain(expectedAnswer(item));
       expect([...item.choices].sort()).toEqual(
         ['modes:aeolian', 'modes:dorian', 'modes:ionian', 'modes:mixolydian'].sort(),

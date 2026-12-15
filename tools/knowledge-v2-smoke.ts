@@ -27,7 +27,10 @@ for (const query of queries) {
         .filter((chunk) => chunk.articleId === query.article && chunk.locale === locale)
         .map((chunk) => chunk.section),
     );
-    if (sections.size !== 4) throw Error(`Four sections missing for ${query.article}/${locale}`);
+    const article = catalogue.knowledgeArticles.find((entry) => entry.id === query.article);
+    // Mindestens die vier Grundabschnitte; N-S ergänzt in Stufe 3 einzelne Abschnitte.
+    if (!article || article.sections.length < 4 || sections.size !== article.sections.length)
+      throw Error(`Sections missing for ${query.article}/${locale}`);
   }
 }
 console.log(
