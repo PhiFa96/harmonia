@@ -57,7 +57,7 @@ export const RATING_PARAMETERS = {
   MATCH: ['includeRepeats', 'topics', 'maxDots', 'maxAccidentals', 'count'],
   ORDER: ['topics', 'maxDots', 'count', 'direction'],
   LISTENING_CHOICE: ['question', 'tempos'],
-  CONTEXT_CHOICE: ['topics', 'years', 'modes', 'rootPosition', 'rhythmNotation'],
+  CONTEXT_CHOICE: ['topics', 'years', 'modes', 'rootPosition', 'rhythmNotation', 'scaleModes'],
   CADENCE_IDENTIFY: ['fifths', 'types'],
   FUNCTION_ANALYSIS: ['fifths', 'degrees', 'notation'],
   MELODY_DICTATION: ['level'],

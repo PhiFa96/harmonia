@@ -1210,6 +1210,17 @@ export const enUS = {
     contextRole_fifth: 'fifth',
     contextScore: 'Written source',
     contextKey: 'Key: {{key}}',
+    // M5 N-D3: Stufe-3-Quellen mit Platzhaltern.
+    'contextExplain_mode-identify':
+      'The scale on {{tonic}} has the step pattern {{pattern}} semitones. This is exactly the pattern of the mode asked for.',
+    contextKeyPair: 'Keys: {{key}} and {{second}}',
+    'contextQuestion_common-chord': 'Which triad is diatonic in both {{key}} and {{second}}?',
+    'contextExplain_common-chord':
+      'The triad asked for uses only notes found in both {{key}} and {{second}}, so it can take a scale degree in either key. Each of the other options contains a note that belongs to only one of the two keys.',
+    'contextExplain_leading-tone-target':
+      '{{altered}} is not part of C major and moves up a half step to the next note. This points to a possible new tonic; only a cadence and what follows can confirm it.',
+    'contextExplain_period-ending':
+      'The first phrase ends on {{end1}}, the second on {{end2}}. In the simple period model, the antecedent ends open and the consequent closed; a piece may depart from this.',
     contextDossier:
       'Fictional European teaching dossier: composition year {{year}}. Stated feature: {{feature}}. The piano example is an original teaching model.',
     contextDocument:

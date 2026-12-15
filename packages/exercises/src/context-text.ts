@@ -9,7 +9,11 @@ import {
   notationSystem,
 } from '@harmonia/i18n';
 import {
+  chord,
+  chordName,
+  chordSymbol,
   intervalName,
+  scaleTypeName,
   diatonicIndex,
   durationName,
   key,
@@ -24,6 +28,14 @@ import type { ContextItem } from './context.ts';
 import { contextAnswer } from './context.ts';
 import { counterpointContextFindings } from './advanced-context.ts';
 import { counterpointCantusEnding } from './counterpoint-context.ts';
+import type { ChurchMode } from './level-three-context.ts';
+import {
+  CHURCH_MODES,
+  leadingTone,
+  modeSteps,
+  phraseEndings,
+  secondKey,
+} from './level-three-context.ts';
 const engines = new Map<string, ReturnType<typeof createI18n>>();
 function t(
   locale: TextLocale,
@@ -77,9 +89,14 @@ export function contextValues(
           )
         : '',
       role: t(locale, `exercise.contextRole_${source.role ?? 'root'}`),
+      ...levelThreeScoreValues(item, locale),
     };
+  if (source.kind === 'edition') return {};
   if (source.kind === 'key')
     return {
+      ...(item.topic === 'common-chord'
+        ? { second: keyName(secondKey(source), engineLanguage(locale)) }
+        : {}),
       key: keyName(source.key, engineLanguage(locale)),
       degree: source.degree ?? 1,
       direction: t(locale, source.direction === -1 ? 'exercise.down' : 'exercise.up'),
@@ -90,6 +107,30 @@ export function contextValues(
     feature: t(locale, `exercise.contextFeature_${source.feature}`),
     medium: t(locale, `exercise.contextMedium_${source.medium}`),
   };
+}
+/** Werte der Stufe-3-Quellen (M5 N-D3); jeweils aus der sichtbaren Quelle bestimmt. */
+function levelThreeScoreValues(
+  item: ContextItem,
+  locale: TextLocale,
+): Record<string, string | number> {
+  if (item.source.kind !== 'score') return {};
+  const shownPitch = (pitch: Parameters<typeof formatPitch>[0]) =>
+    named(formatPitch(pitch), locale, false);
+  if (item.topic === 'mode-identify') {
+    const first = item.source.score.staves[0]?.measures[0]?.voices[0]?.events[0];
+    const mode = contextAnswer(item).slice(5) as ChurchMode;
+    return {
+      tonic: first?.kind === 'note' ? shownPitch(first.pitch) : '',
+      pattern: CHURCH_MODES.includes(mode) ? modeSteps(mode).join('–') : '',
+    };
+  }
+  if (item.topic === 'leading-tone-target')
+    return { altered: shownPitch(leadingTone(item.source).altered) };
+  if (item.topic === 'period-ending') {
+    const [end1, end2] = phraseEndings(item.source);
+    return { end1: shownPitch(end1), end2: shownPitch(end2) };
+  }
+  return {};
 }
 /** Die Spezifikation erzeugt nur Grundstellung (M5-K4 C-2): Texte ohne Umkehrungsbezug. */
 function rootPositionOnly(item: ContextItem) {
@@ -122,6 +163,9 @@ export function contextSourceText(item: ContextItem, locale: TextLocale) {
         : []),
     ].join(' ');
 
+  if (source.kind === 'edition') return t(locale, `exercise.contextEdition_${source.finding}`);
+  if (item.topic === 'common-chord' && source.kind === 'key')
+    return t(locale, 'exercise.contextKeyPair', contextValues(item, locale));
   if (item.topic === 'jazz-roots' && source.kind === 'document')
     return t(
       locale,
@@ -165,6 +209,17 @@ export function contextChoiceLabel(item: ContextItem, answer: string, locale: Te
   if (kind === 'sections')
     return t(locale, 'exercise.analysisSections', { sections: Array.from(value).join('–') });
   if (kind === 'rotation') return t(locale, 'exercise.analysisRotation', { count: Number(value) });
+  if (kind === 'mode' && (CHURCH_MODES as readonly string[]).includes(value))
+    return scaleTypeName(value as ChurchMode, engineLanguage(locale).language);
+  if (kind === 'chord' || kind === 'symbol') {
+    const value2 = chord(
+      parseNoteName(value),
+      (parts[2] ?? 'major') as Parameters<typeof chord>[1],
+    );
+    return kind === 'chord'
+      ? chordName(value2, engineLanguage(locale))
+      : chordSymbol(value2, { system: notationSystem(locale) === 'de' ? 'de' : 'intl' });
+  }
   if (kind === 'note')
     return pitchName(
       { ...parseNoteName(value), octave: 4 },
@@ -204,6 +259,17 @@ export function contextChoiceLabel(item: ContextItem, answer: string, locale: Te
     'figure:5-3': 'exercise.contextOption_figure-5-3',
     'figure:6-3': 'exercise.contextOption_figure-6-3',
     'figure:6-4': 'exercise.contextOption_figure-6-4',
+    'motif:repetition': 'exercise.contextOption_motif-repetition',
+    'motif:shift': 'exercise.contextOption_motif-shift',
+    'motif:variation': 'exercise.contextOption_motif-variation',
+    'period:open-closed': 'exercise.contextOption_period-open-closed',
+    'period:open-open': 'exercise.contextOption_period-open-open',
+    'period:closed-open': 'exercise.contextOption_period-closed-open',
+    'period:closed-closed': 'exercise.contextOption_period-closed-closed',
+    'edition:editorial': 'exercise.contextOption_edition-editorial',
+    'edition:source-reading': 'exercise.contextOption_edition-source-reading',
+    'edition:unresolved': 'exercise.contextOption_edition-unresolved',
+    'edition:later-layer': 'exercise.contextOption_edition-later-layer',
     ...(Object.fromEntries(
       [
         'recorded-performance',

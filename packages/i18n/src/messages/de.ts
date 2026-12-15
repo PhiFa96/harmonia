@@ -1242,6 +1242,18 @@ export const de = {
     contextRole_fifth: 'Quinte',
     contextScore: 'Notierte Quelle',
     contextKey: 'Tonart: {{key}}',
+    // M5 N-D3: Stufe-3-Quellen mit Platzhaltern.
+    'contextExplain_mode-identify':
+      'Die Tonleiter über {{tonic}} hat die Schrittfolge {{pattern}} Halbtöne. Genau diese Folge hat der gesuchte Modus.',
+    contextKeyPair: 'Tonarten: {{key}} und {{second}}',
+    'contextQuestion_common-chord':
+      'Welcher Dreiklang ist sowohl in {{key}} als auch in {{second}} leitereigen?',
+    'contextExplain_common-chord':
+      'Der gesuchte Dreiklang besteht nur aus Tönen, die in {{key}} und in {{second}} vorkommen. Er kann deshalb in beiden Tonarten eine Stufe tragen. Die anderen Optionen enthalten einen Ton, der nur zu einer der beiden Tonarten gehört.',
+    'contextExplain_leading-tone-target':
+      '{{altered}} gehört nicht zu C-Dur und führt einen Halbton aufwärts zum folgenden Ton. Das ist ein Hinweis auf eine mögliche neue Tonika; erst Kadenz und weiterer Verlauf können sie bestätigen.',
+    'contextExplain_period-ending':
+      'Die erste Phrase endet auf {{end1}}, die zweite auf {{end2}}. Im einfachen periodischen Modell endet der Vordersatz offen und der Nachsatz geschlossen; ein Werk kann davon abweichen.',
     contextDossier:
       'Fiktives europäisches Lehrdossier: Werkjahr {{year}}. Genanntes Merkmal: {{feature}}. Das Klavierbeispiel ist ein eigenes Lehrmodell.',
     contextDocument:

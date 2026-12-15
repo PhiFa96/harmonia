@@ -70,6 +70,9 @@ export const enGB = {
     ...levelThreeExercise['en-GB'],
     ...levelFourExercise['en-GB'],
     ...levelFiveExercise['en-GB'],
+    // M5 N-D3: semitone statt half step.
+    'contextExplain_leading-tone-target':
+      '{{altered}} is not part of C major and moves up a semitone to the next note. This points to a possible new tonic; only a cadence and what follows can confirm it.',
     // M5-K4 S-5: en-US schreibt neighbor/program, en-GB behält die britischen Formen.
     contextSocial_neighbourhood:
       'Fictional neighbourhood report, {{year}}: African American musicians organise local performances and exchange musical ideas within their community.',

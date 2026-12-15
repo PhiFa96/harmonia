@@ -54,7 +54,9 @@ describe('M5 N-S: Lektionsstruktur der Stufe 3', () => {
       const plan = lessonPlan(catalogue, lesson.id);
       const own = resolveLesson(catalogue, lesson.id);
       expect(plan?.newCount).toBe(own?.exercises.length);
-      expect(plan?.contentVersion).toBe(42);
+      // N-D3 hebt geänderte Lektionen auf 44; unveränderte behalten 42.
+      expect(plan?.contentVersion).toBe(lesson.contentVersion);
+      expect([42, 44]).toContain(lesson.contentVersion);
       for (let seed = 1; seed <= 16; seed++)
         if (plan)
           expect(createLessonSession(plan, seed).initial.items.length).toBe(plan.exercises.length);

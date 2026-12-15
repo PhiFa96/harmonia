@@ -2,7 +2,7 @@
 
 <!-- Erzeugt mit pnpm curriculum:render; Änderungen an Katalog, Plan oder Übersetzungen vornehmen. -->
 
-Katalog-/Planversion 43. 18 Bereiche, 39 Bereichsstufen, 66 Einheiten und 200 Fähigkeiten.
+Katalog-/Planversion 44. 18 Bereiche, 39 Bereichsstufen, 66 Einheiten und 200 Fähigkeiten.
 
 Pfeile zeigen von der Voraussetzung zum folgenden Lernziel. Die Reihenfolge ist eine mögliche Reihenfolge für die Planung; unabhängige Zweige bleiben im Graphen unabhängig. Die Tabellen zeigen alle direkten Voraussetzungen, auch über Bereichsgrenzen hinweg.
 
@@ -899,7 +899,7 @@ flowchart TD
     s101["Halb- und Trugschluss bestimmen"]
     s102["Kadenzfolgen im Tonartbezug vergleichen"]
     s103["Gemeinsame Akkorde erkennen"]
-    s104["Tonikalisierung von Modulation trennen"]
+    s104["Tonikalisierung und Modulation begrifflich trennen"]
     s105["Hinweise auf eine neue Tonika prüfen"]
   end
   subgraph level4["Stufe 4"]
@@ -937,7 +937,7 @@ flowchart TD
 | 3 · Einfache Kadenzen | Halb- und Trugschluss bestimmen | `harmony.l3.cadences.s2` | Identify half and deceptive cadences | `harmony.l3.cadences.s1` | entwurf |
 | 3 · Einfache Kadenzen | Kadenzfolgen im Tonartbezug vergleichen | `harmony.l3.cadences.s3` | Compare cadences in a key | `harmony.l3.cadences.s2` | entwurf |
 | 3 · Tonartwechsel als Einstieg | Gemeinsame Akkorde erkennen | `harmony.l3.modulation.s1` | Recognize pivot chords / Recognise pivot chords | `harmony.l3.cadences.s3`, `key.fifths` | entwurf |
-| 3 · Tonartwechsel als Einstieg | Tonikalisierung von Modulation trennen | `harmony.l3.modulation.s2` | Separate tonicization from modulation / Separate tonicisation from modulation | `harmony.l3.modulation.s1` | entwurf |
+| 3 · Tonartwechsel als Einstieg | Tonikalisierung und Modulation begrifflich trennen | `harmony.l3.modulation.s2` | Distinguish tonicization and modulation as concepts / Distinguish tonicisation and modulation as concepts | `harmony.l3.modulation.s1` | entwurf |
 | 3 · Tonartwechsel als Einstieg | Hinweise auf eine neue Tonika prüfen | `harmony.l3.modulation.s3` | Check evidence for a new tonic | `harmony.l3.modulation.s2` | entwurf |
 | 4 · Angewandte Harmonik | Zwischendominanten erkennen | `harmony.l4.applied.s1` | Identify secondary dominants | `harmony.l3.modulation.s3`, `chords.l3.sevenths.s1` | entwurf |
 | 4 · Angewandte Harmonik | Gemeinsame Akkorde in zwei Tonarten lesen | `harmony.l4.applied.s2` | Read pivot chords in two keys | `harmony.l4.applied.s1` | entwurf |
@@ -949,9 +949,9 @@ flowchart TD
 flowchart TD
   subgraph level3["Stufe 3"]
     s109["Motive beschreiben"]
-    s110["Phrasen gliedern"]
+    s110["Phrase und Vordersatz beschreiben"]
     s111["Vorder- und Nachsatz vergleichen"]
-    s112["Zweiteilige Form erkennen"]
+    s112["Zwei- und dreiteilige Form unterscheiden"]
     s113["Wiederkehr in dreiteiligen Formen erkennen"]
     s114["Rondo und Variation unterscheiden"]
   end
@@ -987,9 +987,9 @@ flowchart TD
 | Stufe / Einheit | Fähigkeit (DE) | Skill-ID | Ziel (EN-US / EN-GB) | Direkte Voraussetzungen | Status |
 |---|---|---|---|---|---|
 | 3 · Motiv und Phrase | Motive beschreiben | `forms.l3.phrases.s1` | Describe motives | `notation.treble-natural`, `rhythm.read-basic` | entwurf |
-| 3 · Motiv und Phrase | Phrasen gliedern | `forms.l3.phrases.s2` | Segment phrases | `forms.l3.phrases.s1` | entwurf |
+| 3 · Motiv und Phrase | Phrase und Vordersatz beschreiben | `forms.l3.phrases.s2` | Describe phrase and antecedent | `forms.l3.phrases.s1` | entwurf |
 | 3 · Motiv und Phrase | Vorder- und Nachsatz vergleichen | `forms.l3.phrases.s3` | Compare antecedent and consequent | `forms.l3.phrases.s2` | entwurf |
-| 3 · Kleine Formen | Zweiteilige Form erkennen | `forms.l3.designs.s1` | Recognize binary form / Recognise binary form | `forms.l3.phrases.s3` | entwurf |
+| 3 · Kleine Formen | Zwei- und dreiteilige Form unterscheiden | `forms.l3.designs.s1` | Tell binary and ternary form apart | `forms.l3.phrases.s3` | entwurf |
 | 3 · Kleine Formen | Wiederkehr in dreiteiligen Formen erkennen | `forms.l3.designs.s2` | Recognize return in ternary form / Recognise return in ternary form | `forms.l3.designs.s1` | entwurf |
 | 3 · Kleine Formen | Rondo und Variation unterscheiden | `forms.l3.designs.s3` | Distinguish rondo and variation | `forms.l3.designs.s2` | entwurf |
 | 4 · Sonatenform als Modell | Exposition einordnen | `forms.l4.sonata.s1` | Place an exposition | `forms.l3.designs.s3`, `harmony.l4.applied.s3` | entwurf |
