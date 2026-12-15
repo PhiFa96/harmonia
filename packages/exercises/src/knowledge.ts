@@ -242,6 +242,28 @@ function topics(params: KnowledgeParams): readonly KnowledgeTopic[] {
     throw new RangeError('Wiederholungsbegriffe gehören zu Taktstrichen');
   return [...new Set(params.topics)];
 }
+/** Zielbegriffe: ein Begriffsthema, mindestens zwei verschiedene bekannte Begriffe. */
+function knowledgeTargets(
+  params: KnowledgeMcParams,
+  allowed: readonly KnowledgeTopic[],
+): ReadonlySet<HistoryKind> | undefined {
+  if (params.targets === undefined) return undefined;
+  const [topic] = allowed,
+    targets = new Set(params.targets);
+  if (
+    allowed.length !== 1 ||
+    topic === undefined ||
+    !isHistoryTopic(topic) ||
+    params.presentation !== undefined ||
+    targets.size !== params.targets.length ||
+    targets.size < 2 ||
+    [...targets].some((kind) => !HISTORY_FACTS[topic].includes(kind))
+  )
+    throw new RangeError(
+      'Zielbegriffe brauchen ein Begriffsthema und mindestens zwei seiner Begriffe',
+    );
+  return targets;
+}
 function durationLimit(params: DurationLimits, allowed: readonly string[]) {
   if (
     params.maxDots !== undefined &&
@@ -315,13 +337,20 @@ export function generateKnowledge(params: KnowledgeMcParams, rng: Rng): Knowledg
       params.maxDots !== 0)
   )
     throw new RangeError('Zeichen und Taktlücken brauchen unpunktierte Noten-/Pausenwerte');
+  const targets = knowledgeTargets(params, allowed);
   const topic = rng.pick(allowed),
     facts = factsFor(topic, params);
   const gap =
     params.presentation === 'measure-gap'
       ? generateGap(topic === 'rests' ? 'rest' : 'note', rng)
       : undefined;
-  const fact = gap ? measureGapFact(gap) : rng.pick(facts);
+  const fact = gap
+    ? measureGapFact(gap)
+    : rng.pick(
+        targets
+          ? facts.filter((entry) => 'kind' in entry && targets.has(entry.kind as HistoryKind))
+          : facts,
+      );
   return {
     type: 'KNOWLEDGE_MC',
     fact,

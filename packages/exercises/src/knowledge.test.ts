@@ -374,4 +374,31 @@ describe('Wissensfragen, Zuordnen und Reihenfolgen', () => {
     ])
       expect(() => generateOrder(params as OrderParams, createRng(1))).toThrow();
   });
+
+  it('fragt mit Zielbegriffen nur diese und behält die übrigen Begriffe als Optionen', () => {
+    const seen = new Set<string>();
+    for (let seed = 0; seed < 64; seed += 1) {
+      const item = generateKnowledge(
+        { topics: ['modes'], targets: ['ionian', 'aeolian'] },
+        createRng(seed),
+      );
+      expect(['modes:ionian', 'modes:aeolian']).toContain(expectedAnswer(item));
+      expect([...item.choices].sort()).toEqual(
+        ['modes:aeolian', 'modes:dorian', 'modes:ionian', 'modes:mixolydian'].sort(),
+      );
+      seen.add(expectedAnswer(item));
+    }
+    expect(seen).toEqual(new Set(['modes:ionian', 'modes:aeolian']));
+  });
+
+  it('weist ungültige Zielbegriffe zurück', () => {
+    for (const params of [
+      { topics: ['modes'], targets: ['ionian'] },
+      { topics: ['modes'], targets: ['ionian', 'ionian'] },
+      { topics: ['modes'], targets: ['ionian', 'pivot'] },
+      { topics: ['modes', 'modulation'], targets: ['ionian', 'aeolian'] },
+      { topics: ['noteValues'], targets: ['ionian', 'aeolian'] },
+    ])
+      expect(() => generateKnowledge(params as KnowledgeParams, createRng(1))).toThrow(RangeError);
+  });
 });

@@ -1,8 +1,9 @@
 import { z } from 'zod';
-import type { ExerciseSpec } from '@harmonia/exercises';
+import type { ExerciseSpec, HistoryKind } from '@harmonia/exercises';
 import {
   assertKeyboardExampleScore,
   createRng,
+  HISTORY_FACTS,
   generateExercise,
   MVP_SCALE_TYPES,
   MVP_TRIAD_TYPES,
@@ -65,7 +66,13 @@ const knowledgeParams = z
   })
   .strict();
 const knowledgeMcParams = knowledgeParams
-  .extend({ presentation: z.enum(['symbol', 'measure-gap']).optional() })
+  .extend({
+    presentation: z.enum(['symbol', 'measure-gap']).optional(),
+    targets: z
+      .array(z.enum(Object.values(HISTORY_FACTS).flat() as [HistoryKind, ...HistoryKind[]]))
+      .min(2)
+      .optional(),
+  })
   .strict();
 const matchParams = knowledgeParams
   .extend({ count: z.number().int().min(2).max(4).optional() })
@@ -351,6 +358,7 @@ export const exerciseSpecSchema = z
           ...(value.params.includeRepeats ? { includeRepeats: true as const } : {}),
           ...(value.params.presentation ? { presentation: value.params.presentation } : {}),
           topics: value.params.topics,
+          ...(value.params.targets ? { targets: value.params.targets } : {}),
           ...(value.params.maxDots === undefined ? {} : { maxDots: value.params.maxDots }),
           ...(value.params.maxAccidentals === undefined
             ? {}

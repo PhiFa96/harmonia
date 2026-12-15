@@ -229,6 +229,12 @@ export interface KnowledgeParams extends DurationLimits {
 }
 export interface KnowledgeMcParams extends KnowledgeParams {
   readonly presentation?: 'symbol' | 'measure-gap';
+  /**
+   * Gefragte Begriffe eines einzelnen Begriffsthemas (mindestens zwei, damit eine
+   * Fehlerwiederholung einen anderen Begriff fragt). Die übrigen Begriffe des Themas
+   * bleiben Antwortmöglichkeiten. Ohne Angabe gilt das ganze Thema.
+   */
+  readonly targets?: readonly HistoryKind[];
 }
 export interface MatchParams extends KnowledgeParams {
   readonly count?: number;

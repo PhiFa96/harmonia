@@ -26,9 +26,12 @@ describe('Stufe 3 als interner Entwurf', () => {
       expect(
         ownLessons.map((lesson) => resolveLesson(catalogue, lesson.id)?.exercises.length),
       ).toEqual([8, 10, 12]);
+      // M5 N-S: Lektion n übt genau die Fähigkeit sn (wie Stufe 2).
+      expect(ownLessons.map((lesson) => lesson.skillIds)).toEqual(
+        (plan?.skillIds ?? []).map((id) => [id]),
+      );
       for (const id of plan?.skillIds ?? []) {
         skills.add(id);
-        expect(ownLessons.every((lesson) => lesson.skillIds.includes(id))).toBe(true);
         expect(catalogue.knowledgeCards.some((card) => card.skillIds.includes(id))).toBe(true);
         expect(catalogue.knowledgeArticles.some((article) => article.skillIds.includes(id))).toBe(
           true,
