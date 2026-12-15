@@ -65,6 +65,10 @@ Die Ergebnisse der CI stehen im PR.
 
 Bei der Vorbereitung des Erstdurchgangs fiel auf, dass dieselbe Karte nach H-3 „B-flat“, aber noch „B natural“ schrieb. Andere en-US-Karten schreiben „B-natural“. Beide Stellen sind im selben PR angeglichen. Neu erzeugt sind die Prüfwerte von `scales.l2.key-reading.card-flats` und des Artikels; ihre Version bleibt 40. Die Prüfwertdiff zeigt den Stand nach dem Nachtrag.
 
+Die CI meldete außerdem fest eingetragene alte Lektionsversionen in den Jest-Tests der App (`apps/mobile/__tests__`). Diese Tests waren lokal nicht gelaufen. Angepasst sind sie in `lesson`, `lesson-repository`, `notation-lessons`, `register-lessons`, `clefs-registers-start`, `values-lessons` und `keyboard-lessons`. Die Werte kommen jeweils aus `catalogue.json`. Danach lief die App-Suite lokal wie in der CI (`jest --runInBand`, 4 GB): 109 Suiten mit 862 Tests ohne Heap-Überlauf. Die beiden zuletzt gefundenen Dateien wurden danach einzeln erneut geprüft, 13/13 bestanden. Den Heap-Überlauf im ersten CI-Lauf führe ich auf die fehlschlagenden Tests zurück. Das ist plausibel, aber nicht gesondert nachgewiesen.
+
+Ein Rush-Browsertest im Supabase-Job (de-DE, 375 px) war einmal rot. Axe meldete `scrollable-region-focusable` für ein überbreites Notenbild, das mit der Tastatur nicht erreichbar ist. Die erste Rush-Frage hängt vom zufälligen Server-Seed ab, und K6 ändert keine Partitur. Der Fehler ist also unabhängig von diesem PR, aber echt und noch offen.
+
 ## Erstdurchgang im selben PR
 
 Der Erstdurchgang der 48 Zeilen der Stufen 1–2 ist in diesem PR eingetragen ([Bericht](k6-erstdurchgang.md)). Die Prüfwerte auf dem Branch sind dieselben wie nach dem Merge. Er ist unter `claude-code` als Selbstprüfung eigener Korrekturen gekennzeichnet. Ergebnis: 48 von 48 bestanden, alle wieder `in_pruefung`.
