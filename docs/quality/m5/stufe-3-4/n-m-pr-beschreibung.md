@@ -52,7 +52,7 @@ Lokal am Stand dieses PRs:
 | Vitest `content` / `exercises` / `i18n` | 1.682 / 765 / 583 grün |
 | `pnpm test:tools` | 405 + 43 grün |
 | `pnpm typecheck`, `pnpm lint` (8 GB), Prettier | grün |
-| App-Tests vollständig (`jest --runInBand`, 4 GB) | steht aus (Lauf läuft) |
+| App-Tests vollständig (`jest --runInBand`, 4 GB) | grün: 109 Suiten, 862 Tests |
 
 **Gegenprobe:** `m5-n-m.test.ts` lief in einem eigenen Arbeitsbaum gegen `main@9e92bea`. Dort schlagen alle drei Tests fehl: Die Mikrofonaufgaben stehen noch in den Übungssätzen, und `distinctTasks` fehlt.
 
