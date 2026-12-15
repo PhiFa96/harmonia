@@ -195,6 +195,11 @@ Alle 36 Lektionen der Stufe 3 haben neue Versionen, Fähigkeiten und zum Teil ne
   - `knowledge-v2-smoke.ts` vergleicht die Abschnittszahl jetzt mit dem Katalog statt mit der festen Zahl 4.
   - `level-three-complete.test.ts` prüft Lektion *n* ↔ s*n* statt „jede Lektion trägt alle drei Fähigkeiten“.
   - Der Tutor-Katalog v2 ist neu erzeugt. Sechs simulierte Fälle zu den Modi-Lektionen haben dadurch andere Ausgangsaufgaben.
+- **App-Tests vollständig** (`apps/mobile`, `jest --runInBand`, 4 GB): 109 Suiten mit 862 Tests, davon war einer rot. `learning-path.test.tsx` suchte in Stufe 3 noch den Knopf „Begriffe und Beispiele öffnen“. Er sucht jetzt „Ionisch und Äolisch öffnen“; die Datei läuft danach mit 19/19 grün. Ein vollständiger zweiter Lauf steht aus.
 - **Wissenssuche:** Lokaler Nachbau von `search_knowledge` auf PostgreSQL 16, mit den Abschnitten von `main` und von diesem Stand. Kein Zielartikel der 66 deutschen und 66 englischen Fragen ändert seinen Rang.
   - Deutsch: 66/66 unter den ersten drei Artikeln.
   - Englisch: 65/66, unverändert gegenüber `main`. Die Ausnahme ist „plagal close“ auf Rang 4. Diese Frage besteht in der CI über das volle Dokumentbudget.
+
+## Nächster Schritt
+
+N-S für Stufe 4 im selben Muster, danach N-D (Anwendungsaufgaben statt wiederholter Begriffsfragen), N-B/G und N-L.

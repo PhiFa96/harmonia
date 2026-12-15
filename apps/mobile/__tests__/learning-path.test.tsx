@@ -175,7 +175,7 @@ describe('Lernpfad und gesicherte Lektionszugänge', () => {
     await fireEvent.press(
       unit.getByRole('button', { name: 'Lektionen in Modale Tonleitern anzeigen' }),
     );
-    expect(unit.getByRole('button', { name: 'Begriffe und Beispiele öffnen' })).toBeDisabled();
+    expect(unit.getByRole('button', { name: 'Ionisch und Äolisch öffnen' })).toBeDisabled();
     await fireEvent.press(screen.getByTestId('path-area-area.jazzpop'));
     expect(screen.getByTestId('lesson-group-jazzpop.l3.harmony')).toBeTruthy();
   });
