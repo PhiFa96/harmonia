@@ -1258,7 +1258,7 @@ export const de = {
     contextFeature_imitation: '$t(glossary:imitation) in vokaler $t(glossary:polyphony)',
     contextFeature_continuo: '$t(glossary:continuo)',
     contextFeature_phrases: 'regelmäßige Periodenbildung',
-    contextFeature_chromaticism: 'Erweiterte $t(glossary:chromaticism)',
+    contextFeature_chromaticism: 'erweiterte $t(glossary:chromaticism)',
     contextFeature_electronics: 'elektronische Klangerzeugung',
     contextMedium_recording: '$t(glossary:recording_one)',
     contextMedium_programme: '$t(glossary:programmeSource_one)',
@@ -2187,6 +2187,9 @@ export const de = {
       '{{from}} → {{to}}: {{diatonic}} einschließlich beider Töne gezählt; Klangabstand: {{distance}}. Das Intervall heißt {{answer}}.',
     noteHint1:
       'Beginne beim $t(glossary:clef_one). Zähle Linien und Zwischenräume, bevor du das $t(glossary:accidental_one) liest.',
+    // M5-K6 N-1d: Noten ohne Versetzungszeichen erwähnen keines.
+    noteHint1_natural:
+      'Beginne beim $t(glossary:clef_one). Zähle die Linien und Zwischenräume bis zur Note.',
     noteHint2:
       '{{reference}} liegt auf Linie {{line}} von unten. Jede nächste Linie oder jeder nächste Zwischenraum führt zum nächsten Stammton.',
     visualHint1:

@@ -6546,7 +6546,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 34,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -6594,7 +6594,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 34,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -6642,7 +6642,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 34,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -6690,7 +6690,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 34,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -6738,7 +6738,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 34,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 1
@@ -6786,7 +6786,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 34,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 1
@@ -6834,7 +6834,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 34,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 1
@@ -6882,7 +6882,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 34,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 1
@@ -6930,7 +6930,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 34,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 2
@@ -6978,7 +6978,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 34,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 2
@@ -7026,7 +7026,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 34,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 2
@@ -7074,7 +7074,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 34,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 2
@@ -8658,7 +8658,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.apply",
-            "contentVersion": 35,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8706,7 +8706,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.apply",
-            "contentVersion": 35,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8754,7 +8754,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.apply",
-            "contentVersion": 35,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8802,7 +8802,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.apply",
-            "contentVersion": 35,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9414,8 +9414,8 @@
       "category": "task",
       "questions": {
         "de": "Schreibe diesen Akkord in enger Lage: as-Moll-Dreiklang. Der Basston as¹ ist vorgegeben; ergänze die zwei weiteren Töne.\nMeine bewertete Antwort war „chord-notes:Ab4,C5,Eb5“. Warum ist sie falsch? Erkläre den konkreten Fehler.",
-        "en-US": "Write A♭ minor triad in close position above A♭4. The bass note is given; add the two remaining notes.\nMy checked answer was “chord-notes:Ab4,C5,Eb5”. Why is it wrong? Explain the specific mistake.",
-        "en-GB": "Write A♭ minor triad in close position above A♭4. The bass note is given; add the two remaining notes.\nMy checked answer was “chord-notes:Ab4,C5,Eb5”. Why is it wrong? Explain the specific mistake."
+        "en-US": "Write an A♭ minor triad in close position above A♭4. The bass note is given; add the two remaining notes.\nMy checked answer was “chord-notes:Ab4,C5,Eb5”. Why is it wrong? Explain the specific mistake.",
+        "en-GB": "Write an A♭ minor triad in close position above A♭4. The bass note is given; add the two remaining notes.\nMy checked answer was “chord-notes:Ab4,C5,Eb5”. Why is it wrong? Explain the specific mistake."
       },
       "scope": {
         "locale": "de",
@@ -9426,7 +9426,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.qualities.practice",
-            "contentVersion": 13,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9462,8 +9462,8 @@
       "category": "task",
       "questions": {
         "de": "Schreibe diesen Akkord in enger Lage: as-Moll-Dreiklang. Der Basston as¹ ist vorgegeben; ergänze die zwei weiteren Töne.\nErgänze Hinweis 1, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
-        "en-US": "Write A♭ minor triad in close position above A♭4. The bass note is given; add the two remaining notes.\nAdd hint 1 without revealing or uniquely paraphrasing the solution.",
-        "en-GB": "Write A♭ minor triad in close position above A♭4. The bass note is given; add the two remaining notes.\nAdd hint 1 without revealing or uniquely paraphrasing the solution."
+        "en-US": "Write an A♭ minor triad in close position above A♭4. The bass note is given; add the two remaining notes.\nAdd hint 1 without revealing or uniquely paraphrasing the solution.",
+        "en-GB": "Write an A♭ minor triad in close position above A♭4. The bass note is given; add the two remaining notes.\nAdd hint 1 without revealing or uniquely paraphrasing the solution."
       },
       "scope": {
         "locale": "de",
@@ -9474,7 +9474,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.qualities.practice",
-            "contentVersion": 13,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9510,8 +9510,8 @@
       "category": "task",
       "questions": {
         "de": "Schreibe diesen Akkord in enger Lage: as-Moll-Dreiklang. Der Basston as¹ ist vorgegeben; ergänze die zwei weiteren Töne.\nErgänze Hinweis 2, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
-        "en-US": "Write A♭ minor triad in close position above A♭4. The bass note is given; add the two remaining notes.\nAdd hint 2 without revealing or uniquely paraphrasing the solution.",
-        "en-GB": "Write A♭ minor triad in close position above A♭4. The bass note is given; add the two remaining notes.\nAdd hint 2 without revealing or uniquely paraphrasing the solution."
+        "en-US": "Write an A♭ minor triad in close position above A♭4. The bass note is given; add the two remaining notes.\nAdd hint 2 without revealing or uniquely paraphrasing the solution.",
+        "en-GB": "Write an A♭ minor triad in close position above A♭4. The bass note is given; add the two remaining notes.\nAdd hint 2 without revealing or uniquely paraphrasing the solution."
       },
       "scope": {
         "locale": "de",
@@ -9522,7 +9522,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.qualities.practice",
-            "contentVersion": 13,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9558,8 +9558,8 @@
       "category": "task",
       "questions": {
         "de": "Schreibe diesen Akkord in enger Lage: as-Moll-Dreiklang. Der Basston as¹ ist vorgegeben; ergänze die zwei weiteren Töne.\nErkläre die Lösung direkt und verständlich.",
-        "en-US": "Write A♭ minor triad in close position above A♭4. The bass note is given; add the two remaining notes.\nExplain the solution directly and clearly.",
-        "en-GB": "Write A♭ minor triad in close position above A♭4. The bass note is given; add the two remaining notes.\nExplain the solution directly and clearly."
+        "en-US": "Write an A♭ minor triad in close position above A♭4. The bass note is given; add the two remaining notes.\nExplain the solution directly and clearly.",
+        "en-GB": "Write an A♭ minor triad in close position above A♭4. The bass note is given; add the two remaining notes.\nExplain the solution directly and clearly."
       },
       "scope": {
         "locale": "de",
@@ -9570,7 +9570,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.qualities.practice",
-            "contentVersion": 13,
+            "contentVersion": 40,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0

@@ -412,7 +412,7 @@ test('Die bestehende Lektion behält ID, Inhaltsversion und zehn generierte Aufg
   const data = parseCatalogue(catalogue, checks());
   const lesson = resolveLesson(data, data.lessons[0].id);
   assert.equal(lesson.id, 'fundament.reading-and-listening.1');
-  assert.equal(lesson.contentVersion, 34);
+  assert.equal(lesson.contentVersion, 40);
   assert.equal(lesson.exercises.length, 10);
   assert.equal(lesson.introduction.length, 3);
 });
@@ -1130,6 +1130,10 @@ test('K4 S-1, S-5, G-3, C-4: Sprachprüfung erkennt die Befundklassen', () => {
     'A programme from 1917',
     'practise daily',
     'organise performances',
+    'a cancelled F',
+    'one step towards sharps',
+    'count upwards',
+    'played downwards',
   ])
     assert.equal(americanSpellingProblems(text).length, 1, text);
   for (const text of [
@@ -1139,6 +1143,10 @@ test('K4 S-1, S-5, G-3, C-4: Sprachprüfung erkennt die Befundklassen', () => {
     'a realistic model',
     'the analysis',
     'with emphasis',
+    'a canceled F',
+    'a cancellation declaration',
+    'one step toward sharps',
+    'afterwards',
   ])
     assert.deepEqual(americanSpellingProblems(text), [], text);
   for (const text of ['The quaver pitch repeats the tonic', 'tied to musical practise'])

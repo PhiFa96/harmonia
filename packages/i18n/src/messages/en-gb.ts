@@ -42,7 +42,12 @@ export const enGB = {
   learn: {
     unavailable: 'New lessons are being prepared. You can already practise freely.',
   },
+  exam: {
+    leaveHint: 'The clock keeps running. A cancelled attempt is not saved and cannot be resumed.',
+  },
   path: {
+    // M5-K6 H-13: en-US schreibt toward, en-GB behält towards.
+    passed: 'Passed: {{correct}} of {{total}} tasks count towards unlocking.',
     testedHint:
       'Available through your placement estimate. You can practise these lessons at any time; they count as passed only after a passing attempt.',
   },
@@ -70,6 +75,16 @@ export const enGB = {
       'Fictional neighbourhood report, {{year}}: African American musicians organise local performances and exchange musical ideas within their community.',
     'contextComparison_advertised-performed':
       'A programme from {{year}} advertises performing forces. A report from {{secondYear}} describes the forces that actually performed at the same event.',
+    // M5-K6 H-13: en-US schreibt toward/upward, en-GB behält towards/upwards.
+    'contextHint1_fifth-neighbour':
+      'An ascending fifth shifts the signature one step towards sharps. This can first remove an existing flat.',
+    'contextHint2_fifth-neighbour':
+      'Moving down a fifth goes one step towards flats. This can first remove an existing sharp.',
+    question_SING_INTERVAL: 'Listen to the starting pitch, then sing {{interval}} upwards.',
+    voiceHint1_SING_INTERVAL:
+      'Listen to the starting pitch and hum along. The number in the $t(glossary:interval_one) name tells you how many note names to count upwards.',
+    knowledgeHint_scales:
+      'Compare consecutive semitone steps upwards. Classical melodic minor is explicitly considered in its ascending form here.',
     'contextExplain_fifth-neighbour':
       'Neighbouring circle-of-fifths positions differ by exactly one signature step. Tonic and mode are considered together.',
     'contextHint2_jazz-source':

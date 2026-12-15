@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 39,
+  "contentVersion": 40,
   "areas": [
     {
       "id": "fundament",
@@ -2560,8 +2560,8 @@
   "exerciseSets": [
     {
       "id": "fundament.reading-and-listening.exercises",
-      "contentVersion": 34,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "titleKey": "content.firstLesson.title",
       "skillIds": ["notation.note-name", "interval.identify.visual", "interval.identify.aural"],
       "exercises": [
@@ -2720,8 +2720,8 @@
       ]
     },
     {
-      "contentVersion": 3,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "notation.l1.staff.anchor.exercises",
       "titleKey": "content.notationStart.anchorLesson",
       "skillIds": ["notation.staff", "notation.treble-clef", "notation.treble-natural"],
@@ -2743,8 +2743,8 @@
       ]
     },
     {
-      "contentVersion": 36,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "notation.l1.staff.positions.exercises",
       "titleKey": "content.notationStart.positionsLesson",
       "skillIds": ["notation.staff", "notation.treble-clef", "notation.treble-natural"],
@@ -2781,8 +2781,8 @@
       ]
     },
     {
-      "contentVersion": 3,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "notation.l1.staff.reading.exercises",
       "titleKey": "content.notationStart.readingLesson",
       "skillIds": ["notation.staff", "notation.treble-clef", "notation.treble-natural"],
@@ -2861,8 +2861,8 @@
       ]
     },
     {
-      "contentVersion": 36,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "notation.l1.keyboard.accidentals.exercises",
       "titleKey": "content.keyboardStart.accidentalsLesson",
       "skillIds": ["notation.keyboard-layout", "notation.semitone", "notation.accidentals"],
@@ -2924,8 +2924,8 @@
       ]
     },
     {
-      "contentVersion": 5,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "notation.l1.register.octaves.exercises",
       "titleKey": "content.registerStart.octavesLesson",
       "skillIds": ["notation.octave-register"],
@@ -2948,8 +2948,8 @@
       ]
     },
     {
-      "contentVersion": 5,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "notation.l1.register.ledger.exercises",
       "titleKey": "content.registerStart.ledgerLesson",
       "skillIds": ["notation.octave-register", "notation.ledger-lines"],
@@ -3162,8 +3162,8 @@
       ]
     },
     {
-      "contentVersion": 36,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "rhythm.l1.values.fill.exercises",
       "titleKey": "content.valuesStart.fillLesson",
       "skillIds": ["rhythm.note-values", "rhythm.rests", "rhythm.measure-fill", "rhythm.barlines"],
@@ -3901,8 +3901,8 @@
       ]
     },
     {
-      "contentVersion": 12,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "notation.l2.clefs-registers.bass.exercises",
       "titleKey": "content.clefsStart.bassLesson",
       "skillIds": ["notation.bass-natural"],
@@ -4059,8 +4059,8 @@
       ]
     },
     {
-      "contentVersion": 35,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "notation.l2.spelling.apply.exercises",
       "titleKey": "content.levelTwoSpelling.lesson2",
       "skillIds": ["notation.write-pitch"],
@@ -4400,8 +4400,8 @@
       ]
     },
     {
-      "contentVersion": 34,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "scales.l2.major.foundation.exercises",
       "titleKey": "content.levelTwoMajor.lesson0",
       "skillIds": ["scale.major-pattern"],
@@ -4560,8 +4560,8 @@
       ]
     },
     {
-      "contentVersion": 39,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "scales.l2.keys.practice.exercises",
       "titleKey": "content.levelTwoKeys.lesson1",
       "skillIds": ["key.fifths"],
@@ -4627,8 +4627,8 @@
       ]
     },
     {
-      "contentVersion": 13,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "chords.l2.qualities.practice.exercises",
       "titleKey": "content.levelTwoQualities.lesson1",
       "skillIds": ["chord.major-minor"],
@@ -4652,8 +4652,8 @@
       ]
     },
     {
-      "contentVersion": 39,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "chords.l2.qualities.apply.exercises",
       "titleKey": "content.levelTwoQualities.lesson2",
       "skillIds": ["chord.diminished-augmented"],
@@ -4992,8 +4992,8 @@
       ]
     },
     {
-      "contentVersion": 36,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "history.l2.period-contexts.apply.exercises",
       "titleKey": "content.levelTwoPeriodContexts.lesson2",
       "skillIds": ["history.romantic-modern"],
@@ -5160,7 +5160,7 @@
     },
     {
       "id": "chords.l3.sevenths.lesson2.exercises",
-      "contentVersion": 39,
+      "contentVersion": 40,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.chordsSevenths.lesson2",
       "skillIds": ["chords.l3.sevenths.s1", "chords.l3.sevenths.s2", "chords.l3.sevenths.s3"],
@@ -5179,7 +5179,7 @@
     },
     {
       "id": "chords.l3.sevenths.lesson3.exercises",
-      "contentVersion": 39,
+      "contentVersion": 40,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.chordsSevenths.lesson3",
       "skillIds": ["chords.l3.sevenths.s1", "chords.l3.sevenths.s2", "chords.l3.sevenths.s3"],
@@ -6186,7 +6186,7 @@
     },
     {
       "id": "chords.l4.extensions.lesson2.exercises",
-      "contentVersion": 39,
+      "contentVersion": 40,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.extendedChords.lesson2",
       "skillIds": ["chords.l4.extensions.s1", "chords.l4.extensions.s2", "chords.l4.extensions.s3"],
@@ -6667,7 +6667,7 @@
     },
     {
       "id": "jazzpop.l4.voicings.lesson2.exercises",
-      "contentVersion": 39,
+      "contentVersion": 40,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.jazzVoicings.lesson2",
       "skillIds": ["jazzpop.l4.voicings.s1", "jazzpop.l4.voicings.s2", "jazzpop.l4.voicings.s3"],
@@ -9625,8 +9625,8 @@
       ]
     },
     {
-      "contentVersion": 36,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "aural.l1.pulse-rhythm.card-values",
       "titleKey": "content.auralRhythmStart.card8Title",
       "bodyKey": "content.auralRhythmStart.card8Body",
@@ -10304,8 +10304,8 @@
       ]
     },
     {
-      "contentVersion": 13,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "notation.l2.spelling.card-natural",
       "titleKey": "content.levelTwoSpelling.naturalTitle",
       "bodyKey": "content.levelTwoSpelling.naturalBody",
@@ -10668,8 +10668,8 @@
       ]
     },
     {
-      "contentVersion": 13,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "intervals.l2.qualities-build.card-families",
       "titleKey": "content.levelTwoQualitiesBuild.familiesTitle",
       "bodyKey": "content.levelTwoQualitiesBuild.familiesBody",
@@ -10780,8 +10780,8 @@
       ]
     },
     {
-      "contentVersion": 13,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "intervals.l2.inversion.card-invert",
       "titleKey": "content.levelTwoInversion.invertTitle",
       "bodyKey": "content.levelTwoInversion.invertBody",
@@ -10822,8 +10822,8 @@
       ]
     },
     {
-      "contentVersion": 13,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "intervals.l2.inversion.card-descending",
       "titleKey": "content.levelTwoInversion.descendingTitle",
       "bodyKey": "content.levelTwoInversion.descendingBody",
@@ -10850,8 +10850,8 @@
       ]
     },
     {
-      "contentVersion": 13,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "intervals.l2.inversion.card-down-check",
       "titleKey": "content.levelTwoInversion.downCheckTitle",
       "bodyKey": "content.levelTwoInversion.downCheckBody",
@@ -10906,8 +10906,8 @@
       ]
     },
     {
-      "contentVersion": 13,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "scales.l2.major.card-pattern",
       "titleKey": "content.levelTwoMajor.patternTitle",
       "bodyKey": "content.levelTwoMajor.patternBody",
@@ -11200,8 +11200,8 @@
       ]
     },
     {
-      "contentVersion": 38,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "scales.l2.keys.card-fifths",
       "titleKey": "content.levelTwoKeys.fifthsTitle",
       "bodyKey": "content.levelTwoKeys.fifthsBody",
@@ -11214,8 +11214,8 @@
       ]
     },
     {
-      "contentVersion": 13,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "scales.l2.keys.card-backwards",
       "titleKey": "content.levelTwoKeys.backwardsTitle",
       "bodyKey": "content.levelTwoKeys.backwardsBody",
@@ -14190,8 +14190,8 @@
     },
     {
       "id": "scales.l2.key-reading.card-sharps",
-      "contentVersion": 28,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "titleKey": "content.signatureReading.sharpsTitle",
       "skillIds": ["key.signature-read-treble"],
       "bodyKey": "content.signatureReading.sharpsBody",
@@ -14208,8 +14208,8 @@
     },
     {
       "id": "scales.l2.key-reading.card-flats",
-      "contentVersion": 28,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "titleKey": "content.signatureReading.flatsTitle",
       "skillIds": ["key.signature-read-treble"],
       "bodyKey": "content.signatureReading.flatsBody",
@@ -15175,8 +15175,8 @@
       ]
     },
     {
-      "contentVersion": 36,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "aural.l1.pulse-rhythm.article",
       "titleKey": "content.auralRhythmStart.articleTitle",
       "skillIds": ["aural.pulse", "aural.same-different-rhythm", "aural.rhythm-choice-basic"],
@@ -15873,8 +15873,8 @@
       ]
     },
     {
-      "contentVersion": 35,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "notation.l2.spelling.article",
       "titleKey": "content.levelTwoSpelling.articleTitle",
       "skillIds": [
@@ -16179,8 +16179,8 @@
       ]
     },
     {
-      "contentVersion": 13,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "intervals.l2.qualities-build.article",
       "titleKey": "content.levelTwoQualitiesBuild.articleTitle",
       "skillIds": [
@@ -16282,8 +16282,8 @@
       ]
     },
     {
-      "contentVersion": 13,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "intervals.l2.inversion.article",
       "titleKey": "content.levelTwoInversion.articleTitle",
       "skillIds": ["interval.inversion", "interval.descending", "interval.simple-compound"],
@@ -16381,8 +16381,8 @@
       ]
     },
     {
-      "contentVersion": 38,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "scales.l2.major.article",
       "titleKey": "content.levelTwoMajor.articleTitle",
       "skillIds": ["scale.major-pattern", "scale.major-build", "scale.tonic"],
@@ -16579,8 +16579,8 @@
       ]
     },
     {
-      "contentVersion": 38,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "scales.l2.keys.article",
       "titleKey": "content.levelTwoKeys.articleTitle",
       "skillIds": ["key.signature-major", "key.fifths", "key.signature-minor", "key.relative"],
@@ -19042,8 +19042,8 @@
     },
     {
       "id": "scales.l2.key-reading.article",
-      "contentVersion": 38,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "titleKey": "content.signatureReading.articleTitle",
       "skillIds": ["key.signature-read-treble"],
       "sections": [
@@ -19091,8 +19091,8 @@
   "lessons": [
     {
       "id": "fundament.reading-and-listening.1",
-      "contentVersion": 34,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "titleKey": "content.firstLesson.title",
       "unitId": "fundament.reading-and-listening",
       "skillIds": ["notation.note-name", "interval.identify.visual", "interval.identify.aural"],
@@ -19104,8 +19104,8 @@
       "exerciseSetIds": ["fundament.reading-and-listening.exercises"]
     },
     {
-      "contentVersion": 3,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "notation.l1.staff.anchor",
       "titleKey": "content.notationStart.anchorLesson",
       "unitId": "notation.l1.staff",
@@ -19118,8 +19118,8 @@
       "exerciseSetIds": ["notation.l1.staff.anchor.exercises"]
     },
     {
-      "contentVersion": 36,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "notation.l1.staff.positions",
       "titleKey": "content.notationStart.positionsLesson",
       "unitId": "notation.l1.staff",
@@ -19128,8 +19128,8 @@
       "exerciseSetIds": ["notation.l1.staff.positions.exercises"]
     },
     {
-      "contentVersion": 3,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "notation.l1.staff.reading",
       "titleKey": "content.notationStart.readingLesson",
       "unitId": "notation.l1.staff",
@@ -19165,8 +19165,8 @@
       "exerciseSetIds": ["notation.l1.keyboard.steps.exercises"]
     },
     {
-      "contentVersion": 36,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "notation.l1.keyboard.accidentals",
       "titleKey": "content.keyboardStart.accidentalsLesson",
       "unitId": "notation.l1.keyboard",
@@ -19179,8 +19179,8 @@
       "exerciseSetIds": ["notation.l1.keyboard.accidentals.exercises"]
     },
     {
-      "contentVersion": 6,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "notation.l1.register.octaves",
       "titleKey": "content.registerStart.octavesLesson",
       "unitId": "notation.l1.register",
@@ -19193,8 +19193,8 @@
       "exerciseSetIds": ["notation.l1.register.octaves.exercises"]
     },
     {
-      "contentVersion": 5,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "notation.l1.register.ledger",
       "titleKey": "content.registerStart.ledgerLesson",
       "unitId": "notation.l1.register",
@@ -19286,8 +19286,8 @@
       "exerciseSetIds": ["rhythm.l1.values.rests.exercises"]
     },
     {
-      "contentVersion": 36,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "rhythm.l1.values.fill",
       "titleKey": "content.valuesStart.fillLesson",
       "unitId": "rhythm.l1.values",
@@ -19596,8 +19596,8 @@
       "exerciseSetIds": ["history.l1.overview.observation.exercises"]
     },
     {
-      "contentVersion": 35,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "notation.l2.clefs-registers.bass",
       "titleKey": "content.clefsStart.bassLesson",
       "unitId": "notation.l2.clefs-registers",
@@ -19666,8 +19666,8 @@
       "exerciseSetIds": ["notation.l2.spelling.practice.exercises"]
     },
     {
-      "contentVersion": 35,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "notation.l2.spelling.apply",
       "titleKey": "content.levelTwoSpelling.lesson2",
       "unitId": "notation.l2.spelling",
@@ -19862,8 +19862,8 @@
       "exerciseSetIds": ["scales.l2.key-reading.exercises"]
     },
     {
-      "contentVersion": 38,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "scales.l2.major.foundation",
       "titleKey": "content.levelTwoMajor.lesson0",
       "unitId": "scales.l2.major",
@@ -19960,8 +19960,8 @@
       "exerciseSetIds": ["scales.l2.keys.foundation.exercises"]
     },
     {
-      "contentVersion": 39,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "scales.l2.keys.practice",
       "titleKey": "content.levelTwoKeys.lesson1",
       "unitId": "scales.l2.keys",
@@ -20002,8 +20002,8 @@
       "exerciseSetIds": ["chords.l2.qualities.foundation.exercises"]
     },
     {
-      "contentVersion": 13,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "chords.l2.qualities.practice",
       "titleKey": "content.levelTwoQualities.lesson1",
       "unitId": "chords.l2.qualities",
@@ -20016,8 +20016,8 @@
       "exerciseSetIds": ["chords.l2.qualities.practice.exercises"]
     },
     {
-      "contentVersion": 39,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "chords.l2.qualities.apply",
       "titleKey": "content.levelTwoQualities.lesson2",
       "unitId": "chords.l2.qualities",
@@ -20228,8 +20228,8 @@
       "exerciseSetIds": ["history.l2.period-contexts.practice.exercises"]
     },
     {
-      "contentVersion": 36,
-      "status": "in_pruefung",
+      "contentVersion": 40,
+      "status": "entwurf",
       "id": "history.l2.period-contexts.apply",
       "titleKey": "content.levelTwoPeriodContexts.lesson2",
       "unitId": "history.l2.period-contexts",
@@ -20345,7 +20345,7 @@
     },
     {
       "id": "chords.l3.sevenths.lesson2",
-      "contentVersion": 39,
+      "contentVersion": 40,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.chordsSevenths.lesson2",
       "unitId": "chords.l3.sevenths",
@@ -20360,7 +20360,7 @@
     },
     {
       "id": "chords.l3.sevenths.lesson3",
-      "contentVersion": 39,
+      "contentVersion": 40,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.chordsSevenths.lesson3",
       "unitId": "chords.l3.sevenths",
@@ -20978,7 +20978,7 @@
     },
     {
       "id": "chords.l4.extensions.lesson2",
-      "contentVersion": 39,
+      "contentVersion": 40,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.extendedChords.lesson2",
       "unitId": "chords.l4.extensions",
@@ -21260,7 +21260,7 @@
     },
     {
       "id": "jazzpop.l4.voicings.lesson2",
-      "contentVersion": 39,
+      "contentVersion": 40,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.jazzVoicings.lesson2",
       "unitId": "jazzpop.l4.voicings",
