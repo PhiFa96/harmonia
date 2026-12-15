@@ -108,7 +108,7 @@ Aktive Durchgänge der 17 geänderten Lektionen müssen neu starten, weil Versio
   - `m5-n-s3.test.ts` erwartet jetzt die Lektionsversion statt fest 42.
   - `feedback-media.test.ts` kennt die Quellart `edition`.
 - **Wissenssuche:** nicht neu am PG-Nachbau gemessen. Der Suchindex entsteht aus Artikeln und Karten, und deren Prüfwerte sind unverändert.
-- **App-Tests (`apps/mobile`, `jest --runInBand`):** Ergebnis siehe Nachtrag.
+- **App-Tests (`apps/mobile`, `jest --runInBand`, 4 GB):** 862 von 862 bestanden, ohne Speicherüberlauf.
 
 ## Nächster Schritt
 
