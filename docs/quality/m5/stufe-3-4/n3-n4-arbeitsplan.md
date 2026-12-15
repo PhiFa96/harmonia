@@ -49,6 +49,7 @@ Jedes Paket ist ein eigener PR mit grüner CI. Katalog und Fähigkeitsplan werde
    - Septakkorde in Lektion 1 nur in Grundstellung (G-04).
 
    Neue Quellen erhalten Generator, unabhängiges Orakel (`tonal` oder eigene Tabelle) und Tests nach dem Muster der bestehenden `context.ts`-Quellen.
+   - **Stand 15.12.2026, Stufe 3:** umgesetzt, Katalog 44 ([PR-Beschreibung](n-d3-pr-beschreibung.md)). Sieben neue Quellen: `mode-identify`, `common-chord`, `leading-tone-target`, `motif-relation`, `period-ending`, `edition-evidence` und `lead-sheet-symbol`; dazu der Parameter `scaleModes`. G-04: Septakkorde der Stufe 3 nur in Grundstellung. Drei Ziele sind ehrlich abgeschwächt. Offen für N-B/G: Instrumentenfamilien L1 und Partituren L1. Funktionen L1 bleibt bewusst bei T/D. Nächstes Paket: N-D Stufe 4.
 4. **N-B/G Beispiele, Texte, Glossar, Graph**: Rest der Liste oben. Mehrstimmige Beispiele, wo die Notation sie kann; sonst wird das Beispiel gestrichen oder ehrlich beschriftet.
 5. **N-L Literatur**: Kernaussagen gegen zwei unabhängige Quellen; Ergebnis als Quellenanhang, ohne behaupteten Zugriff auf nicht gelesene Werke.
 

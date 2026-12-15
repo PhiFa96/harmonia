@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 43,
+  "contentVersion": 44,
   "areas": [
     {
       "id": "fundament",
@@ -1761,7 +1761,7 @@
     },
     {
       "id": "harmony.l3.modulation.s2",
-      "contentVersion": 16,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.harmonyModulation.skill2",
       "areaId": "area.harmony",
@@ -1809,7 +1809,7 @@
     },
     {
       "id": "forms.l3.phrases.s2",
-      "contentVersion": 15,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.formsPhrases.skill2",
       "areaId": "area.forms",
@@ -1825,7 +1825,7 @@
     },
     {
       "id": "forms.l3.designs.s1",
-      "contentVersion": 16,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.formsDesigns.skill1",
       "areaId": "area.forms",
@@ -5075,7 +5075,7 @@
     },
     {
       "id": "scales.l3.modes.lesson1.exercises",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.scalesModes.lesson1",
       "skillIds": ["scales.l3.modes.s1"],
@@ -5088,13 +5088,23 @@
               "targets": ["ionian", "aeolian"]
             }
           },
-          "count": 8
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["mode-identify"],
+              "scaleModes": ["ionian", "aeolian"]
+            }
+          },
+          "count": 4
         }
       ]
     },
     {
       "id": "scales.l3.modes.lesson2.exercises",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.scalesModes.lesson2",
       "skillIds": ["scales.l3.modes.s2"],
@@ -5107,7 +5117,17 @@
               "targets": ["dorian", "mixolydian"]
             }
           },
-          "count": 6
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["mode-identify"],
+              "scaleModes": ["dorian", "mixolydian"]
+            }
+          },
+          "count": 4
         },
         {
           "spec": {
@@ -5117,17 +5137,26 @@
               "count": 3
             }
           },
-          "count": 4
+          "count": 2
         }
       ]
     },
     {
       "id": "scales.l3.modes.lesson3.exercises",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.scalesModes.lesson3",
       "skillIds": ["scales.l3.modes.s3"],
       "exercises": [
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["mode-identify"]
+            }
+          },
+          "count": 6
+        },
         {
           "spec": {
             "type": "KNOWLEDGE_MC",
@@ -5135,7 +5164,7 @@
               "topics": ["modes"]
             }
           },
-          "count": 6
+          "count": 3
         },
         {
           "spec": {
@@ -5145,13 +5174,13 @@
               "count": 3
             }
           },
-          "count": 6
+          "count": 3
         }
       ]
     },
     {
       "id": "chords.l3.sevenths.lesson1.exercises",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.chordsSevenths.lesson1",
       "skillIds": ["chords.l3.sevenths.s1"],
@@ -5162,7 +5191,8 @@
             "params": {
               "types": ["major7", "dominant7", "minor7", "halfDiminished7"],
               "roots": ["C", "D", "G", "A"],
-              "presentation": "visual"
+              "presentation": "visual",
+              "inversions": [0]
             }
           },
           "count": 8
@@ -5171,7 +5201,7 @@
     },
     {
       "id": "chords.l3.sevenths.lesson2.exercises",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.chordsSevenths.lesson2",
       "skillIds": ["chords.l3.sevenths.s2"],
@@ -5181,7 +5211,8 @@
             "type": "CHORD_BUILD",
             "params": {
               "types": ["major7", "dominant7", "minor7", "halfDiminished7"],
-              "roots": ["C", "D", "G", "A"]
+              "roots": ["C", "D", "G", "A"],
+              "inversions": [0]
             }
           },
           "count": 10
@@ -5190,7 +5221,7 @@
     },
     {
       "id": "chords.l3.sevenths.lesson3.exercises",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.chordsSevenths.lesson3",
       "skillIds": ["chords.l3.sevenths.s3"],
@@ -5201,7 +5232,8 @@
             "params": {
               "types": ["major7", "dominant7", "minor7", "halfDiminished7"],
               "roots": ["C", "D", "G", "A"],
-              "presentation": "aural"
+              "presentation": "aural",
+              "inversions": [0]
             }
           },
           "count": 6
@@ -5211,7 +5243,8 @@
             "type": "CHORD_BUILD",
             "params": {
               "types": ["major7", "dominant7", "minor7", "halfDiminished7"],
-              "roots": ["C", "D", "G", "A"]
+              "roots": ["C", "D", "G", "A"],
+              "inversions": [0]
             }
           },
           "count": 6
@@ -5337,7 +5370,7 @@
     },
     {
       "id": "harmony.l3.modulation.lesson1.exercises",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.harmonyModulation.lesson1",
       "skillIds": ["harmony.l3.modulation.s1"],
@@ -5350,13 +5383,22 @@
               "targets": ["pivot", "commonTone"]
             }
           },
-          "count": 8
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["common-chord"]
+            }
+          },
+          "count": 4
         }
       ]
     },
     {
       "id": "harmony.l3.modulation.lesson2.exercises",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.harmonyModulation.lesson2",
       "skillIds": ["harmony.l3.modulation.s2"],
@@ -5369,17 +5411,35 @@
               "targets": ["tonicization", "pivot"]
             }
           },
-          "count": 10
+          "count": 6
+        },
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["common-chord"]
+            }
+          },
+          "count": 4
         }
       ]
     },
     {
       "id": "harmony.l3.modulation.lesson3.exercises",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.harmonyModulation.lesson3",
       "skillIds": ["harmony.l3.modulation.s3"],
       "exercises": [
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["leading-tone-target"]
+            }
+          },
+          "count": 6
+        },
         {
           "spec": {
             "type": "KNOWLEDGE_MC",
@@ -5387,7 +5447,7 @@
               "topics": ["modulation"]
             }
           },
-          "count": 6
+          "count": 3
         },
         {
           "spec": {
@@ -5397,7 +5457,7 @@
               "count": 3
             }
           },
-          "count": 6
+          "count": 3
         }
       ]
     },
@@ -5475,7 +5535,7 @@
     },
     {
       "id": "forms.l3.phrases.lesson1.exercises",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.formsPhrases.lesson1",
       "skillIds": ["forms.l3.phrases.s1"],
@@ -5488,13 +5548,22 @@
               "targets": ["motive", "phrase"]
             }
           },
-          "count": 8
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["motif-relation"]
+            }
+          },
+          "count": 4
         }
       ]
     },
     {
       "id": "forms.l3.phrases.lesson2.exercises",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.formsPhrases.lesson2",
       "skillIds": ["forms.l3.phrases.s2"],
@@ -5507,17 +5576,35 @@
               "targets": ["phrase", "antecedent"]
             }
           },
-          "count": 10
+          "count": 6
+        },
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["motif-relation"]
+            }
+          },
+          "count": 4
         }
       ]
     },
     {
       "id": "forms.l3.phrases.lesson3.exercises",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.formsPhrases.lesson3",
       "skillIds": ["forms.l3.phrases.s3"],
       "exercises": [
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["period-ending"]
+            }
+          },
+          "count": 6
+        },
         {
           "spec": {
             "type": "KNOWLEDGE_MC",
@@ -5525,7 +5612,7 @@
               "topics": ["phrases"]
             }
           },
-          "count": 6
+          "count": 3
         },
         {
           "spec": {
@@ -5535,13 +5622,13 @@
               "count": 3
             }
           },
-          "count": 6
+          "count": 3
         }
       ]
     },
     {
       "id": "forms.l3.designs.lesson1.exercises",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.formsDesigns.lesson1",
       "skillIds": ["forms.l3.designs.s1"],
@@ -5554,7 +5641,16 @@
               "targets": ["binary", "ternary"]
             }
           },
-          "count": 8
+          "count": 5
+        },
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["form-return"]
+            }
+          },
+          "count": 3
         }
       ]
     },
@@ -5785,7 +5881,7 @@
     },
     {
       "id": "jazzpop.l3.harmony.lesson1.exercises",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.jazzPopHarmony.lesson1",
       "skillIds": ["jazzpop.l3.harmony.s1"],
@@ -5796,16 +5892,26 @@
             "params": {
               "types": ["major7", "dominant7", "minor7", "halfDiminished7"],
               "roots": ["C", "D", "G", "A"],
-              "presentation": "visual"
+              "presentation": "visual",
+              "inversions": [0]
             }
           },
-          "count": 8
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["lead-sheet-symbol"]
+            }
+          },
+          "count": 4
         }
       ]
     },
     {
       "id": "jazzpop.l3.harmony.lesson2.exercises",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.jazzPopHarmony.lesson2",
       "skillIds": ["jazzpop.l3.harmony.s2"],
@@ -5826,7 +5932,8 @@
             "params": {
               "types": ["major7", "dominant7", "minor7", "halfDiminished7"],
               "roots": ["C", "D", "G", "A"],
-              "presentation": "visual"
+              "presentation": "visual",
+              "inversions": [0]
             }
           },
           "count": 5
@@ -5835,7 +5942,7 @@
     },
     {
       "id": "jazzpop.l3.harmony.lesson3.exercises",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.jazzPopHarmony.lesson3",
       "skillIds": ["jazzpop.l3.harmony.s3"],
@@ -5865,7 +5972,8 @@
             "params": {
               "types": ["major7", "dominant7", "minor7", "halfDiminished7"],
               "roots": ["C", "D", "G", "A"],
-              "presentation": "aural"
+              "presentation": "aural",
+              "inversions": [0]
             }
           },
           "count": 4
@@ -5874,7 +5982,7 @@
     },
     {
       "id": "history.l3.methods.lesson1.exercises",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.historyMethods.lesson1",
       "skillIds": ["history.l3.methods.s1"],
@@ -5887,7 +5995,16 @@
               "targets": ["manuscript", "edition"]
             }
           },
-          "count": 8
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["edition-evidence"]
+            }
+          },
+          "count": 4
         }
       ]
     },
@@ -20406,7 +20523,7 @@
     },
     {
       "id": "scales.l3.modes.lesson1",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.scalesModes.lesson1",
       "unitId": "scales.l3.modes",
@@ -20416,7 +20533,7 @@
     },
     {
       "id": "scales.l3.modes.lesson2",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.scalesModes.lesson2",
       "unitId": "scales.l3.modes",
@@ -20426,7 +20543,7 @@
     },
     {
       "id": "scales.l3.modes.lesson3",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.scalesModes.lesson3",
       "unitId": "scales.l3.modes",
@@ -20436,7 +20553,7 @@
     },
     {
       "id": "chords.l3.sevenths.lesson1",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.chordsSevenths.lesson1",
       "unitId": "chords.l3.sevenths",
@@ -20451,7 +20568,7 @@
     },
     {
       "id": "chords.l3.sevenths.lesson2",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.chordsSevenths.lesson2",
       "unitId": "chords.l3.sevenths",
@@ -20461,7 +20578,7 @@
     },
     {
       "id": "chords.l3.sevenths.lesson3",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.chordsSevenths.lesson3",
       "unitId": "chords.l3.sevenths",
@@ -20540,7 +20657,7 @@
     },
     {
       "id": "harmony.l3.modulation.lesson1",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.harmonyModulation.lesson1",
       "unitId": "harmony.l3.modulation",
@@ -20553,7 +20670,7 @@
     },
     {
       "id": "harmony.l3.modulation.lesson2",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.harmonyModulation.lesson2",
       "unitId": "harmony.l3.modulation",
@@ -20563,7 +20680,7 @@
     },
     {
       "id": "harmony.l3.modulation.lesson3",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.harmonyModulation.lesson3",
       "unitId": "harmony.l3.modulation",
@@ -20607,7 +20724,7 @@
     },
     {
       "id": "forms.l3.phrases.lesson1",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.formsPhrases.lesson1",
       "unitId": "forms.l3.phrases",
@@ -20617,7 +20734,7 @@
     },
     {
       "id": "forms.l3.phrases.lesson2",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.formsPhrases.lesson2",
       "unitId": "forms.l3.phrases",
@@ -20627,7 +20744,7 @@
     },
     {
       "id": "forms.l3.phrases.lesson3",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.formsPhrases.lesson3",
       "unitId": "forms.l3.phrases",
@@ -20637,7 +20754,7 @@
     },
     {
       "id": "forms.l3.designs.lesson1",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.formsDesigns.lesson1",
       "unitId": "forms.l3.designs",
@@ -20736,7 +20853,7 @@
     },
     {
       "id": "jazzpop.l3.harmony.lesson1",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.jazzPopHarmony.lesson1",
       "unitId": "jazzpop.l3.harmony",
@@ -20746,7 +20863,7 @@
     },
     {
       "id": "jazzpop.l3.harmony.lesson2",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.jazzPopHarmony.lesson2",
       "unitId": "jazzpop.l3.harmony",
@@ -20756,7 +20873,7 @@
     },
     {
       "id": "jazzpop.l3.harmony.lesson3",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.jazzPopHarmony.lesson3",
       "unitId": "jazzpop.l3.harmony",
@@ -20766,7 +20883,7 @@
     },
     {
       "id": "history.l3.methods.lesson1",
-      "contentVersion": 42,
+      "contentVersion": 44,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.historyMethods.lesson1",
       "unitId": "history.l3.methods",

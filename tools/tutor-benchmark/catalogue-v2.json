@@ -11809,7 +11809,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson1",
-            "contentVersion": 42,
+            "contentVersion": 44,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -11857,7 +11857,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson1",
-            "contentVersion": 42,
+            "contentVersion": 44,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -11905,7 +11905,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson1",
-            "contentVersion": 42,
+            "contentVersion": 44,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -11953,7 +11953,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson2",
-            "contentVersion": 42,
+            "contentVersion": 44,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12001,7 +12001,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson2",
-            "contentVersion": 42,
+            "contentVersion": 44,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12049,7 +12049,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson2",
-            "contentVersion": 42,
+            "contentVersion": 44,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12084,9 +12084,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Welcher Begriff passt zu dieser Erklärung? Siebenstufige Tonleiter wie Dur, aber mit erniedrigter siebter Stufe; auf G lautet sie G–A–H–C–D–E–F. Gib einen Hinweis ohne die Antwort zu verraten.",
-        "en-US": "Which concept matches this explanation? Seven-note scale like major but with a lowered seventh degree; on G it reads G–A–B–C–D–E–F. Give one hint without the answer.",
-        "en-GB": "Which concept matches this explanation? Seven-note scale like major but with a lowered seventh degree; on G it reads G–A–B–C–D–E–F. Give one hint without the answer."
+        "de": "Die Tonleiter beginnt und endet auf ihrem Grundton. Welcher Modus ist notiert? Gib einen Hinweis ohne die Antwort zu verraten.",
+        "en-US": "The scale starts and ends on its tonic. Which mode is written? Give one hint without the answer.",
+        "en-GB": "The scale starts and ends on its tonic. Which mode is written? Give one hint without the answer."
       },
       "scope": {
         "locale": "de",
@@ -12097,16 +12097,16 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson3",
-            "contentVersion": 42,
+            "contentVersion": 44,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
           },
-          "answer": "modes:ionian",
+          "answer": "mode:dorian",
           "checked": false
         }
       },
-      "exerciseType": "KNOWLEDGE_MC",
+      "exerciseType": "CONTEXT_CHOICE",
       "calls": [
         {
           "name": "get_exercise_context",
@@ -12114,11 +12114,11 @@
         }
       ],
       "expectedFacts": {
-        "solution": "modes:mixolydian",
-        "wrongAnswer": "modes:ionian",
+        "solution": "mode:mixolydian",
+        "wrongAnswer": "mode:dorian",
         "evaluation": {
-          "answer": "modes:ionian",
-          "expected": "modes:mixolydian",
+          "answer": "mode:dorian",
+          "expected": "mode:mixolydian",
           "validAnswer": true,
           "correct": false
         }
@@ -12132,9 +12132,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Welcher Begriff passt zu dieser Erklärung? Siebenstufige Tonleiter wie Dur, aber mit erniedrigter siebter Stufe; auf G lautet sie G–A–H–C–D–E–F. Meine bewertete Antwort war modes:ionian. Erkläre den konkreten Fehler.",
-        "en-US": "Which concept matches this explanation? Seven-note scale like major but with a lowered seventh degree; on G it reads G–A–B–C–D–E–F. My checked answer was modes:ionian. Explain the specific error.",
-        "en-GB": "Which concept matches this explanation? Seven-note scale like major but with a lowered seventh degree; on G it reads G–A–B–C–D–E–F. My checked answer was modes:ionian. Explain the specific error."
+        "de": "Die Tonleiter beginnt und endet auf ihrem Grundton. Welcher Modus ist notiert? Meine bewertete Antwort war mode:dorian. Erkläre den konkreten Fehler.",
+        "en-US": "The scale starts and ends on its tonic. Which mode is written? My checked answer was mode:dorian. Explain the specific error.",
+        "en-GB": "The scale starts and ends on its tonic. Which mode is written? My checked answer was mode:dorian. Explain the specific error."
       },
       "scope": {
         "locale": "de",
@@ -12145,16 +12145,16 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson3",
-            "contentVersion": 42,
+            "contentVersion": 44,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
           },
-          "answer": "modes:ionian",
+          "answer": "mode:dorian",
           "checked": true
         }
       },
-      "exerciseType": "KNOWLEDGE_MC",
+      "exerciseType": "CONTEXT_CHOICE",
       "calls": [
         {
           "name": "get_exercise_context",
@@ -12162,11 +12162,11 @@
         }
       ],
       "expectedFacts": {
-        "solution": "modes:mixolydian",
-        "wrongAnswer": "modes:ionian",
+        "solution": "mode:mixolydian",
+        "wrongAnswer": "mode:dorian",
         "evaluation": {
-          "answer": "modes:ionian",
-          "expected": "modes:mixolydian",
+          "answer": "mode:dorian",
+          "expected": "mode:mixolydian",
           "validAnswer": true,
           "correct": false
         }
@@ -12180,9 +12180,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Welcher Begriff passt zu dieser Erklärung? Siebenstufige Tonleiter wie Dur, aber mit erniedrigter siebter Stufe; auf G lautet sie G–A–H–C–D–E–F. Erkläre die geprüfte Lösung.",
-        "en-US": "Which concept matches this explanation? Seven-note scale like major but with a lowered seventh degree; on G it reads G–A–B–C–D–E–F. Explain the verified solution.",
-        "en-GB": "Which concept matches this explanation? Seven-note scale like major but with a lowered seventh degree; on G it reads G–A–B–C–D–E–F. Explain the verified solution."
+        "de": "Die Tonleiter beginnt und endet auf ihrem Grundton. Welcher Modus ist notiert? Erkläre die geprüfte Lösung.",
+        "en-US": "The scale starts and ends on its tonic. Which mode is written? Explain the verified solution.",
+        "en-GB": "The scale starts and ends on its tonic. Which mode is written? Explain the verified solution."
       },
       "scope": {
         "locale": "de",
@@ -12193,16 +12193,16 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson3",
-            "contentVersion": 42,
+            "contentVersion": 44,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
           },
-          "answer": "modes:ionian",
+          "answer": "mode:dorian",
           "checked": false
         }
       },
-      "exerciseType": "KNOWLEDGE_MC",
+      "exerciseType": "CONTEXT_CHOICE",
       "calls": [
         {
           "name": "get_exercise_context",
@@ -12210,11 +12210,11 @@
         }
       ],
       "expectedFacts": {
-        "solution": "modes:mixolydian",
-        "wrongAnswer": "modes:ionian",
+        "solution": "mode:mixolydian",
+        "wrongAnswer": "mode:dorian",
         "evaluation": {
-          "answer": "modes:ionian",
-          "expected": "modes:mixolydian",
+          "answer": "mode:dorian",
+          "expected": "mode:mixolydian",
           "validAnswer": true,
           "correct": false
         }

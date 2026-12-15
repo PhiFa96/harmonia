@@ -45,6 +45,14 @@ import {
   generateAdvancedContext,
   isAdvancedContextTopic,
 } from './advanced-context.ts';
+import type { ChurchMode, EditionFinding } from './level-three-context.ts';
+import {
+  CHURCH_MODES,
+  LEVEL_THREE_CONTEXT_TOPICS,
+  generateLevelThreeContext,
+  isLevelThreeContextTopic,
+  levelThreeContextAnswer,
+} from './level-three-context.ts';
 
 export const CONTEXT_TOPICS = [
   ...ADVANCED_CONTEXT_TOPICS,
@@ -74,6 +82,7 @@ export const CONTEXT_TOPICS = [
   'parallel-fifths',
   'figured-bass',
   'clef-reading',
+  ...LEVEL_THREE_CONTEXT_TOPICS,
 ] as const;
 export type ContextTopic = (typeof CONTEXT_TOPICS)[number];
 export interface ContextParams {
@@ -82,6 +91,8 @@ export interface ContextParams {
   readonly modes?: readonly Mode[];
   readonly rootPosition?: boolean;
   readonly rhythmNotation?: 'visible-beats';
+  /** Nur `mode-identify`: gefragte Modi; Ionisch und Äolisch bleiben stets Antwortmöglichkeiten. */
+  readonly scaleModes?: readonly ChurchMode[];
 }
 export type ContextSource =
   | {
@@ -109,7 +120,8 @@ export type ContextSource =
       readonly medium: 'recording' | 'programme' | 'report' | 'broadcast' | 'stream';
       readonly secondYear?: number;
       readonly relation?: 'same-event' | 'work-recording' | 'advertised-performed';
-    };
+    }
+  | { readonly kind: 'edition'; readonly finding: EditionFinding };
 export interface ContextItem {
   readonly type: 'CONTEXT_CHOICE';
   readonly topic: ContextTopic;
@@ -167,6 +179,10 @@ export function contextAnswer(item: ContextItem): string {
   if (isAdvancedContextTopic(item.topic)) {
     if (item.source.kind !== 'score') throw new RangeError('Notenquelle für Analyse erforderlich');
     return advancedContextAnswer(item.topic, item.source.score);
+  }
+  if (isLevelThreeContextTopic(item.topic)) {
+    if (item.source.kind === 'document') throw new RangeError('Unpassende Kontextquelle');
+    return levelThreeContextAnswer(item.topic, item.source, item.choices);
   }
   const source = item.source;
   switch (item.topic) {
@@ -437,10 +453,27 @@ export function generateContext(params: ContextParams, rng: Rng): ContextItem {
       params.years.some((n) => ![1250, 1550, 1720, 1780, 1850, 1950].includes(n)))
   )
     throw new RangeError('Jahresauswahl gilt nur für die sechs Perioden-Lehrdossiers');
+  if (
+    params.scaleModes &&
+    (!params.scaleModes.length ||
+      params.scaleModes.some((m) => !CHURCH_MODES.includes(m)) ||
+      params.topics.some((t) => t !== 'mode-identify'))
+  )
+    throw new RangeError('Kirchentonarten gelten nur für die Modusbestimmung');
   if (!params.topics.length || params.topics.some((t) => !CONTEXT_TOPICS.includes(t)))
     throw new RangeError('Ungültige Kontextparameter');
   const topic = rng.pick(params.topics);
   if (isAdvancedContextTopic(topic)) return generateAdvancedContext(topic, rng);
+  if (isLevelThreeContextTopic(topic)) {
+    const generated = generateLevelThreeContext(
+      topic,
+      params.scaleModes ? { scaleModes: params.scaleModes } : {},
+      rng,
+    );
+    const item: ContextItem = { type: 'CONTEXT_CHOICE', topic, ...generated };
+    contextAnswer(item);
+    return item;
+  }
   let source: ContextSource, available: string[];
   const p = () => parsePitch(rng.pick(['C4', 'D4', 'E4', 'F4', 'G4', 'A4']));
   const fractionChoices = ['1/2', '1/1', '3/2', '2/1', '5/2', '3/1', '4/1'].map(

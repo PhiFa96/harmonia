@@ -14,7 +14,8 @@ describe('Musikalische Quellen im Feedback', () => {
     for (let seed = 0; seed < 12; seed++) {
       const item = generateContext({ topics: [topic] }, createRng(seed)),
         media = feedbackMedia(item);
-      if (item.source.kind === 'document') expect(media).toEqual({});
+      if (item.source.kind === 'document' || item.source.kind === 'edition')
+        expect(media).toEqual({});
       else {
         expect(media.audio).toBeDefined();
         expect(media.label).toBe('source');
