@@ -15,6 +15,13 @@ const units = catalogue.units.filter(
 );
 const unitIds = new Set(units.map((unit) => unit.id));
 const lessons = catalogue.lessons.filter((lesson) => unitIds.has(lesson.unitId));
+/** M5 N-S: Diese Einheiten haben für Lektion 1 einen fünften Begriff mit eigener Karte. */
+const UNITS_WITH_NEW_TERM = new Set([
+  'forms.l4.sonata',
+  'analysis.l4.score',
+  'instruments.l4.orchestration',
+  'acoustics.l4.tuning',
+]);
 
 describe('Stufe 4 als interner Entwurf', () => {
   it('ordnet 13 Einheiten, 39 Fähigkeiten und 390 Aufgaben samt Karten und Artikeln zu', () => {
@@ -30,10 +37,12 @@ describe('Stufe 4 als interner Entwurf', () => {
       ).toEqual([8, 10, 12]);
       expect(
         catalogue.knowledgeCards.filter((card) => card.id.startsWith(`${unit.id}.card-`)),
-      ).toHaveLength(4);
+      ).toHaveLength(UNITS_WITH_NEW_TERM.has(unit.id) ? 5 : 4);
+      expect(ownLessons.map((lesson) => lesson.skillIds)).toEqual(
+        (plan?.skillIds ?? []).map((id) => [id]),
+      );
       for (const id of plan?.skillIds ?? []) {
         skills.add(id);
-        expect(ownLessons.every((lesson) => lesson.skillIds.includes(id))).toBe(true);
         expect(catalogue.knowledgeCards.some((card) => card.skillIds.includes(id))).toBe(true);
         expect(catalogue.knowledgeArticles.some((article) => article.skillIds.includes(id))).toBe(
           true,
