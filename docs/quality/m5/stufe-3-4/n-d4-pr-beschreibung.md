@@ -116,7 +116,7 @@ Aktive Durchgänge der 11 geänderten Lektionen müssen neu starten, weil Versio
   - `feedback-media.test.ts` kennt die drei neuen Textquellen.
 - **Gefunden und behoben:** Die Sprachprüfung der Stufentexte meldete in en-GB das Verb „measure“ in einem Hinweis; es heißt jetzt „find the interval“.
 - **Wissenssuche:** nicht neu am PG-Nachbau gemessen. Der Suchindex entsteht aus Artikeln und Karten, und deren Prüfwerte sind unverändert.
-- **App-Tests (`apps/mobile`, `jest --runInBand`, 4 GB):** APP_RESULT
+- **App-Tests (`apps/mobile`, `jest --runInBand`, 4 GB):** 862 von 862 bestanden in 109 Testdateien, ohne Speicherüberlauf.
 
 ## Nächster Schritt
 
