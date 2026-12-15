@@ -89,4 +89,6 @@ it('Einstufung, freie Sätze, gezieltes Üben und FSRS verwenden in Stufen 1–2
     check(plan.exercises);
     check(weakness.exercises);
   }
-});
+  // Rechnet alle Stufe-1/2-Pläne, 64 Seeds je freiem Satz und jede Fähigkeit durch:
+  // lokal etwa 2 s, auf GitHub-Runnern 2,3–5,1 s. Die Standardgrenze von 5 s reicht dort nicht.
+}, 30_000);
