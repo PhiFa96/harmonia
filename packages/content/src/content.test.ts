@@ -41,9 +41,9 @@ describe('Tonhöheneingaben im Inhaltsschema', () => {
 describe('Erste versionierte Lektion', () => {
   it('hat zehn Aufgaben mit stabiler ID und allen drei Typen; Inhalte bleiben in Prüfung und unveröffentlicht', () => {
     expect(firstLesson.id).toBe('fundament.reading-and-listening.1');
-    // M5-K6 N-1d: geänderter Hinweis 1, Version 40 und erneut Entwurf.
+    // M5-K6 N-1d: geänderter Hinweis 1, Version 40; nach dem K6-Erstdurchgang wieder in Prüfung.
     expect(firstLesson.contentVersion).toBe(40);
-    expect(firstLesson.status).toBe('entwurf');
+    expect(firstLesson.status).toBe('in_pruefung');
     expect(firstLesson.exercises.map((value) => value.type)).toEqual([
       'NOTE_NAME',
       'INTERVAL_IDENTIFY_VISUAL',

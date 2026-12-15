@@ -65,6 +65,21 @@ Die Ergebnisse der CI stehen im PR.
 
 Bei der Vorbereitung des Erstdurchgangs fiel auf, dass dieselbe Karte nach H-3 „B-flat“, aber noch „B natural“ schrieb. Andere en-US-Karten schreiben „B-natural“. Beide Stellen sind im selben PR angeglichen. Neu erzeugt sind die Prüfwerte von `scales.l2.key-reading.card-flats` und des Artikels; ihre Version bleibt 40. Die Prüfwertdiff zeigt den Stand nach dem Nachtrag.
 
+## Erstdurchgang im selben PR
+
+Der Erstdurchgang der 48 Zeilen der Stufen 1–2 ist in diesem PR eingetragen ([Bericht](k6-erstdurchgang.md)). Die Prüfwerte auf dem Branch sind dieselben wie nach dem Merge. Er ist unter `claude-code` als Selbstprüfung eigener Korrekturen gekennzeichnet. Ergebnis: 48 von 48 bestanden, alle wieder `in_pruefung`.
+- Über 4.864 Aufgaben sind Aufgabe, Partitur, Lösung und Wertung byte-gleich mit `main@8f5f1e7`.
+- Der Hinweis zum Versetzungszeichen stimmt in allen 1.664 Fällen mit dem Notenbild überein. Am alten Stand stimmte er in 1.499 Fällen nicht.
+- Die ausdrücklich festgeschriebenen Status in den älteren Tests stehen dafür wieder auf `in_pruefung`.
+
+`pnpm content:second-round --prepare` meldet danach 598 bereite Zeilen, `notReady` ist leer. Die [Anleitung](zweitdurchgang/README.md) ist nachgezogen:
+- Stand;
+- Mindestdatum 15.12.2026;
+- offene Hinweise nur noch H2, H-4 und H-9;
+- neue Zählung der Erstberichte.
+
+Dazu kommt der [Plan für die Stufen 3–4](stufe-3-4/plan.md), nur als Dokument.
+
 ## Nächster Schritt
 
-Erstdurchgang der 48 Zeilen der Stufen 1–2 mit dem Hinweis auf die Selbstprüfung. Da sich keine Partitur geändert hat, braucht es keine neue Klangaufnahme. Danach wird der Zweitdurchgangsbogen mit `pnpm content:second-round --prepare` neu erzeugt, und die Übergabe an die Fachperson kann erfolgen.
+Übergabe an die Fachperson nach Abschnitt 3 der Anleitung. Für die Stufen 3–4 braucht es zuerst Phillips Entscheidungen aus Abschnitt 7 des Plans.

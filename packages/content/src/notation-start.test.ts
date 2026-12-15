@@ -33,7 +33,7 @@ describe('Erste Notationseinheit in Stufe 1', () => {
       expect(content).toMatchObject({
         // M5-K6 N-1d: alle drei Lesesätze haben einen geänderten Hinweis 1.
         contentVersion: 40,
-        status: 'entwurf',
+        status: 'in_pruefung',
       });
       expect(content.introduction).toHaveLength(cards);
       expect(content.exercises).toHaveLength(count);

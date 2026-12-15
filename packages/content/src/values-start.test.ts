@@ -26,7 +26,7 @@ describe('Notenwerte, Pausen und Taktfüllung', () => {
     expect(lesson).toMatchObject({
       // M5-K6 H3: fill zeigt die Wiederholungszeichen klein.
       contentVersion: name === 'rests' ? 34 : name === 'fill' ? 40 : 36,
-      status: name === 'fill' ? 'entwurf' : 'in_pruefung',
+      status: 'in_pruefung',
     });
     expect(lesson.introduction).toHaveLength(name === 'fill' ? 4 : 3);
     expect(lesson.exercises).toHaveLength(count);

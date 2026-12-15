@@ -32,7 +32,7 @@ describe('Zweite Notationseinheit: Klaviatur und Vorzeichen', () => {
       expect(lesson).toMatchObject({
         // M5-K6 N-1d: accidentals hat einen geänderten Hinweis 1.
         contentVersion: name === 'keys' ? 4 : name === 'accidentals' ? 40 : 36,
-        status: name === 'accidentals' ? 'entwurf' : 'in_pruefung',
+        status: 'in_pruefung',
       });
       expect(lesson.introduction).toHaveLength(cards);
       expect(lesson.exercises).toHaveLength(count);

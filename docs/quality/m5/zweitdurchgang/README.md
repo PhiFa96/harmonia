@@ -1,6 +1,6 @@
 # Zweitdurchgang Stufen 1–2 · Vorbereitung und Anleitung
 
-Stand 11.12.2026, `main@bfd2e48`, Katalog 39. Der Zweitdurchgang ist die zweite, unabhängige Fachprüfung der Lerninhalte von Release A (Umfang `kern-v1`). Er wird von einer **Person** durchgeführt, nicht von Claude. Erst wenn beide Durchgänge denselben aktuellen Prüfwert bestätigen, darf ein Datensatz auf `freigegeben` gehen. [ADR 0087](../../../decisions/0087-freigabe-nur-mit-gebundenem-pruefnachweis.md) · [Freigabeverfahren](../../../plan/m5-freigabeverfahren.md)
+Stand 15.12.2026, Katalog 40 (nach K6). Der Zweitdurchgang ist die zweite, unabhängige Fachprüfung der Lerninhalte von Release A (Umfang `kern-v1`). Er wird von einer **Person** durchgeführt, nicht von Claude. Erst wenn beide Durchgänge denselben aktuellen Prüfwert bestätigen, darf ein Datensatz auf `freigegeben` gehen. [ADR 0087](../../../decisions/0087-freigabe-nur-mit-gebundenem-pruefnachweis.md) · [Freigabeverfahren](../../../plan/m5-freigabeverfahren.md)
 
 ## 1. Ausgangslage
 
@@ -20,13 +20,13 @@ Alle 598 Datensätze der Kern-Hülle stehen auf `in_pruefung`. Jeder hat einen b
 
 Die Spalte „Stufe“ zählt jede Zeile einmal, in der ersten Stufenmappe, in der sie vorkommt. Stufe 2 setzt auf Stufe 1 auf; deren Zeilen erscheinen in der Stufe-2-Mappe noch einmal, werden aber nur einmal bewertet.
 
-**Wichtig für die Einordnung:** Alle Erstdurchgänge stammen von Claude unter der Kennung `claude-code`. Ein Teil davon prüft Korrekturen, die Claude selbst geschrieben hat (K4 und K5 in Stufe 2). Gerade deshalb muss der Zweitdurchgang unabhängig urteilen.
+**Wichtig für die Einordnung:** Alle Erstdurchgänge stammen von Claude unter der Kennung `claude-code`. Ein Teil davon prüft Korrekturen, die Claude selbst geschrieben hat (K4 und K5 in Stufe 2, K6 in beiden Stufen). Gerade deshalb muss der Zweitdurchgang unabhängig urteilen.
 
 ## 2. Wer prüft
 
 - Eine Fachperson mit sicheren Kenntnissen in allgemeiner Musiklehre und Gehörbildung, etwa eine Musiklehrkraft oder Musikstudierende im Hauptstudium. Für die Bereiche en-US und en-GB braucht es sicheres Englisch. Eine Zeile wird in allen ihren Bereichen von derselben Person beurteilt; Teilbereiche lassen sich nicht getrennt eintragen.
 - Die Prüfkennung ist frei wählbar, muss sich aber von `claude-code` unterscheiden, zum Beispiel Name oder Kürzel. Groß- und Kleinschreibung und zusätzliche Leerzeichen zählen dabei nicht als Unterschied. Sie steht dauerhaft im Repository. Wer nicht namentlich erscheinen möchte, wählt ein Kürzel; die Zuordnung hält Phillip außerhalb des Repositorys fest.
-- Das Datum muss am oder nach dem 11.12.2026 liegen.
+- Das Datum muss am oder nach dem 15.12.2026 liegen, dem Datum des letzten Erstdurchgangs (K6).
 
 ## 3. Unterlagen erzeugen und übergeben (technischer Teil)
 
@@ -115,18 +115,11 @@ Die Erstprüfung hat diese Punkte gesehen und als nicht blockierend eingestuft. 
 
 | Kennung | Stelle | Kurzbeschreibung |
 | --- | --- | --- |
-| H1 (Stufe 1) | Karte `aural.l1.pulse-rhythm.card-values`, en-US/en-GB | Englischer Satz „All scores form the same complete four-four measure/bar“ holprig. |
 | H2 (Stufe 1) | en-GB `glossary:repeatSign` | „repeat sign“ beibehalten, „repeat marks“ ebenfalls gebräuchlich. |
-| H3 (Stufe 1) | `rhythm.l1.values.fill.exercises`, en | „Start/End repeat sign“ groß, „bar line“ klein. |
-| N-1d (Stufe 1) | `notation.l1.staff.positions.exercises`, Hinweis 1 | „bevor du das Versetzungszeichen liest“ auch bei Noten ohne Vorzeichen. |
-| H-1 | `levelTwoQualitiesBuild.familiesBody` | „In dieser Stufe … bis zur Oktave“, Stufe 2 behandelt auch zusammengesetzte Intervalle. |
-| H-2 | `levelTwoMajor.patternBody`, DE | „Der Halbton liegt zwischen …“ statt Plural. |
-| H-3 | `scales.l2.key-reading`, en-US | „B flat“ neben „B-flat“. |
-| H-6 | `history.l2.period-contexts` | Uneinheitliche Großschreibung nach dem Doppelpunkt. |
-| H-7 | CHORD_BUILD, en | „Write C minor triad …“ ohne Artikel. |
-| H-10 | `scales.l2.major.foundation`, en-US | „Semitone steps“ neben „half steps“. |
-| H-11 | `levelTwoSpelling.naturalCaption`, en-US | „cancelled“, im amerikanischen Englisch zulässig, aber seltener als „canceled“. |
-| H-13 | `scales.l2.keys.*`, en-US | „towards/downwards“ statt amerikanisch üblicher „toward/downward“. |
+| H-4 | `listeningHint2`, alle LISTENING_CHOICE | Der allgemeine Hinweis 2 nennt auch in reinen Hörfragen „historische Aussagen brauchen zusätzliche Quellen“. |
+| H-9 | `scales.l2.major.apply`, Hinweis 2 | Strategiehinweis „C ist nicht in jeder Tonart Stufe 1“ erwähnt eine Option allgemein, grenzt aber nicht ein. |
+
+Die übrigen Hinweise H1, H3, N-1d, H-1, H-2, H-3, H-6, H-7, H-10, H-11 und H-13 sind mit K6 behoben ([PR-Beschreibung](../k6-pr-beschreibung.md), [Erstdurchgang](../k6-erstdurchgang.md)). Die betroffenen Zeilen haben einen neuen Erstnachweis. Auch diese Korrekturen gehören zum Zweitdurchgang. Bei H-3 ist die Schreibweise „B-flat“ nach dem Bestand entschieden, nicht nach einer gelesenen Stilvorgabe.
 
 Dazu kommen die in [offene-zweifel.json](../offene-zweifel.json) gesammelten Zweifel; die Mappe zeigt sie bei den betroffenen Datensätzen.
 
@@ -134,15 +127,16 @@ Dazu kommen die in [offene-zweifel.json](../offene-zweifel.json) gesammelten Zwe
 
 | Bericht | Zeilen |
 | --- | ---: |
-| [Stufe 1, Erstdurchgang v2](../stufe-1/erstdurchgang-v2/README.md) | 180 |
+| [Stufe 1, Erstdurchgang v2](../stufe-1/erstdurchgang-v2/README.md) | 170 |
 | [Stufe 1, Nachtrag W](../stufe-1/erstdurchgang-v2/w-loesungstexte.md) | 16 |
-| [Stufe 1, K3](../stufe-1/erstdurchgang-k3/README.md) | 63 |
-| [Stufe 2, Notation](../stufe-2/erstdurchgang/notation.md) | 24 |
+| [Stufe 1, K3](../stufe-1/erstdurchgang-k3/README.md) | 55 |
+| [Stufe 2, Notation](../stufe-2/erstdurchgang/notation.md) | 22 |
 | [Stufe 2, Rhythmus](../stufe-2/erstdurchgang/rhythmus.md) | 19 |
-| [Stufe 2, K2 Notation/Rhythmus](../stufe-2/erstdurchgang/k2-notation-rhythmus.md) | 40 |
-| [Stufe 2, übrige Pakete](../stufe-2/erstdurchgang/uebrige-pakete.md) | 204 |
-| [Stufe 2, K4](../stufe-2/erstdurchgang/k4-nacharbeit.md) | 38 |
-| [Stufe 2, K5](../stufe-2/erstdurchgang/k5-nacharbeit.md) | 14 |
+| [Stufe 2, K2 Notation/Rhythmus](../stufe-2/erstdurchgang/k2-notation-rhythmus.md) | 36 |
+| [Stufe 2, übrige Pakete](../stufe-2/erstdurchgang/uebrige-pakete.md) | 189 |
+| [Stufe 2, K4](../stufe-2/erstdurchgang/k4-nacharbeit.md) | 33 |
+| [Stufe 2, K5](../stufe-2/erstdurchgang/k5-nacharbeit.md) | 10 |
+| [Stufen 1–2, K6](../k6-erstdurchgang.md) | 48 |
 
 Die Zahl gibt an, für wie viele Zeilen der Bericht den gültigen Erstnachweis trägt.
 

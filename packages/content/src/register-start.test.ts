@@ -33,7 +33,7 @@ describe('Dritte Notationseinheit: Register und Hilfslinien', () => {
       expect(lesson).toMatchObject({
         // M5-K6 N-1d: octaves und ledger haben einen geänderten Hinweis 1.
         contentVersion: name === 'match' ? 6 : 40,
-        status: name === 'match' ? 'in_pruefung' : 'entwurf',
+        status: 'in_pruefung',
       });
       expect(lesson.introduction).toHaveLength(cards);
       expect(lesson.exercises).toHaveLength(count);

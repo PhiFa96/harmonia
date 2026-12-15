@@ -52,7 +52,7 @@ describe('Erste Stufe-2-Einheit', () => {
     // M5-K6 N-1d: Der Basslesesatz hat einen geänderten Hinweis 1.
     expect(lesson).toMatchObject(
       name === 'bass'
-        ? { status: 'entwurf', contentVersion: 40 }
+        ? { status: 'in_pruefung', contentVersion: 40 }
         : { status: 'in_pruefung', contentVersion: 35 },
     );
     expect(lesson.exercises).toHaveLength(count);
