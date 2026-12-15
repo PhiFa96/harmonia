@@ -19,12 +19,13 @@ Erstes Paket der Nacharbeit N3/N4 ([Arbeitsplan](n3-n4-arbeitsplan.md)). Grundla
 
 ## Prüfwerte
 
-Elf Datensätze haben einen neuen Prüfwert, alle mit Version 41 und `entwurf`. Für die Stufen 3–4 gibt es noch keine Prüfeinträge, also fällt nichts zurück. Die Prüfwerte der Stufen 1–2 sind unverändert. Die Liste hat ein Skript über `createProtocol().subject()` vor und nach der Änderung erzeugt.
+Zwölf Datensätze haben einen neuen Prüfwert, alle mit Version 41 und `entwurf`. Für die Stufen 3–4 gibt es noch keine Prüfeinträge, also fällt nichts zurück. Die Prüfwerte der Stufen 1–2 sind unverändert. Die Liste hat ein Skript über `createProtocol().subject()` vor und nach der Änderung erzeugt.
 
 | Datensatz | Art | Version | Prüfwert vorher | Prüfwert nachher |
 | --- | --- | ---: | --- | --- |
 | `aural.l3.dictation` | units | 15 → 41 | `7ee53ed88f18` | `85d78fb66d0d` |
 | `aural.l3.dictation.article` | knowledgeArticles | 16 → 41 | `f8861bf8fc36` | `567f14462257` |
+| `aural.l3.dictation.card-contour` | knowledgeCards | 15 → 41 | `6a8409826a2b` | `0d9424028ced` |
 | `aural.l3.dictation.card-pitchcheck` | knowledgeCards | 16 → 41 | `e2793eeca7c4` | `338a3955579c` |
 | `aural.l3.dictation.lesson3` | lessons | 37 → 41 | `bd7cc281157e` | `1a1cd192504a` |
 | `aural.l3.dictation.lesson3.exercises` | exerciseSets | 15 → 41 | `88e0c2b435a7` | `69cffde72be3` |
@@ -64,4 +65,16 @@ Paket N-S: Lektionsstruktur der Stufe 3 wie in Stufe 2, also eine Fähigkeit je 
 
 ## Nachtrag während der CI
 
+**Wissenssuche.** Der Supabase-Job meldete in `db:test:knowledge:v2`, dass die deutsche Frage „Wie schreibe ich gehörten Rhythmus und Tonhöhen auf?“ den Artikel `aural.l3.dictation.article` nicht mehr im Dokumentbudget findet. Die Ursache war diese Änderung: Bisher traf die Frage nur über die entfernte Karte „Tonhöhe prüfen“. Die Korrektur ist ein genauerer Satz in der Karte „Melodieverlauf notieren“, denn beim Diktat schreibt man gehörte Tonhöhen auf:
+- DE: „Im einfachen Diktat schreibst du vier gehörte Tonhöhen auf“;
+- en-US und en-GB: „In the short dictation you write down four pitches you hear“.
+
+Damit ändert sich ein zwölfter Prüfwert, `card-contour`. Geprüft habe ich an einem lokalen Nachbau der Suchfunktion `search_knowledge` aus der Migration `20261022200000`, auf PostgreSQL 16 mit den Abschnitten des aktuellen Vorschauindex:
+- Die ersten vier Artikel der nachgebauten Rangliste sind genau die vier Artikel, die die CI gefunden hat.
+- Vorher stand der Artikel auf Rang 8, nachher auf Rang 2.
+- Alle 66 deutschen Fragen der Stufen 3–5 treffen ihren Artikel unter den ersten drei verschiedenen Artikeln.
+- Bei den englischen Fragen fehlt nach diesem strengeren Maß nur `harmony.l3.cadences` („plagal close“). Dieser Artikel ist unverändert, und in der CI besteht die Frage über das volle Dokumentbudget.
+- Die beiden englischen Diktatfragen stehen auf Rang 2 und Rang 1.
+
+**Zeitgrenze.**
 Der Job „Lint, Typen, Tests“ war am ersten Stand rot. Grund war `release-e1.test.ts`, der nach 5.000 ms abbrach. Derselbe Fehler steht auf `main@9e92bea`. Dessen Quellbaum ist identisch mit dem #218-Head, an dem derselbe Test grün in 2,3 s lief. Ursache ist also die Laufzeitschwankung der Runner bei einem rechenintensiven Test, nicht dieser PR. Der Test bekommt eine eigene Grenze von 30 s, wie es `adaptive.test.ts` schon tut. Damit wird auch `main` wieder grün.

@@ -32,7 +32,7 @@ Anders als in den Stufen 1–2 war die Singfähigkeit hier eine eigene Fähigkei
 
 ## Folgen
 
-- Katalog und Fähigkeitsplan 40 → 41. Elf Datensätze ändern ihren Prüfwert: zwei Lektionen, zwei Übungssätze, zwei Fähigkeiten, zwei Karten, zwei Artikel und die Einheit `aural.l3.dictation`. Alle stehen auf `entwurf`; Prüfeinträge für die Stufen 3–4 gibt es noch nicht.
+- Katalog und Fähigkeitsplan 40 → 41. Zwölf Datensätze ändern ihren Prüfwert: zwei Lektionen, zwei Übungssätze, zwei Fähigkeiten, drei Karten, zwei Artikel und die Einheit `aural.l3.dictation`. Die dritte Karte ist `card-contour`; ihr Text ist genauer gefasst, damit die Wissenssuche den Diktatartikel weiter findet. Alle stehen auf `entwurf`; Prüfeinträge für die Stufen 3–4 gibt es noch nicht.
 - Die Engine für SIGHT_SING, SING_INTERVAL, PLAY_BACK und CHOIR_PART bleibt unverändert. Ihre Lösungstexte prüft `answer-label.test.ts`.
 - Kehrt das Mikrofon zurück, kommen Sing- und Nachspielaufgaben als eigene Lektionen mit eigener Fähigkeit zurück, mit Fachprüfung und echter Geräteabnahme (ADR 0037).
 - Die Befunde A8 (Hörstufe 4 mit denselben Parametern wie Stufe 3) und G-05/A12 (Struktur) bleiben offen und gehören zu den Paketen N-D und N-S.

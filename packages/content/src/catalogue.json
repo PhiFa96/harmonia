@@ -12427,7 +12427,7 @@
     },
     {
       "id": "aural.l3.dictation.card-contour",
-      "contentVersion": 15,
+      "contentVersion": 41,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.auralDictation.contourTitle",
       "skillIds": ["aural.l3.dictation.s1"],
