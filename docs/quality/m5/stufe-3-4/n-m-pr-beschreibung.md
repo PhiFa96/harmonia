@@ -61,3 +61,7 @@ Lokal am Stand dieses PRs:
 ## Nächster Schritt
 
 Paket N-S: Lektionsstruktur der Stufe 3 wie in Stufe 2, also eine Fähigkeit je Lektion mit eigenen Karten.
+
+## Nachtrag während der CI
+
+Der Job „Lint, Typen, Tests“ war am ersten Stand rot. Grund war `release-e1.test.ts`, der nach 5.000 ms abbrach. Derselbe Fehler steht auf `main@9e92bea`. Dessen Quellbaum ist identisch mit dem #218-Head, an dem derselbe Test grün in 2,3 s lief. Ursache ist also die Laufzeitschwankung der Runner bei einem rechenintensiven Test, nicht dieser PR. Der Test bekommt eine eigene Grenze von 30 s, wie es `adaptive.test.ts` schon tut. Damit wird auch `main` wieder grün.
