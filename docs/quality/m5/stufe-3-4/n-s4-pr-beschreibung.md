@@ -97,6 +97,37 @@ Der Literaturabgleich folgt in N-L.
 
 Für Stufe 4 gibt es noch keine Prüfeinträge; nichts fällt zurück. Außerhalb von Stufe 4 ist kein Prüfwert geändert. Die Liste hat dasselbe Skript wie bei N-M und N-S Stufe 3 erzeugt.
 
+## Neustart aktiver Durchgänge
+
+Alle 39 Lektionen der Stufe 4 haben neue Versionen, Fähigkeiten und zum Teil neue Mischpläne. Aktive Durchgänge müssen neu starten. Bestandene Lektionen bleiben bestanden.
+
+## Wie wurde es geprüft?
+
+- **Prüfungen:** `pnpm check:content`, `check:i18n`, `check:curriculum`, `check:content:fingerprint`, `check:reviews`, `check:deno`, `check:knowledge:v2`, `check:tutor:catalogue` und `check:tutor:catalogue-v2`.
+- **Weitere:** `pnpm typecheck`, `pnpm lint` (8 GB) und Prettier.
+- **Vitest:** content 1.730, exercises 767, i18n 594 Tests.
+- **Werkzeugtests (`pnpm test:tools`):** alle bestanden, mit `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/opt/pw-browsers/chromium` wie bei N-S Stufe 3.
+- **Neue Tests:**
+  - `packages/content/src/m5-n-s4.test.ts`: Lektion *n* ↔ s*n* in allen 13 Einheiten, eigene Karten je Lektion, jede Karte in genau einer Lektion und im Artikel, Mischplan für alle 39 Lektionen. Zielbegriffe stammen nur aus eingeführten Karten; Zuordnen und Begriffsfragen ohne Ziele kommen erst, wenn alle Begriffe des Themas eingeführt sind. Über 64 Seeds fragen Begriffsaufgaben mit `targets` nur ihre Zielbegriffe, und zwar alle, also auch die vier neuen.
+  - `packages/i18n/src/m5-n-s4-texts.test.ts`: drei verschiedene inhaltliche Titel je Einheit in DE, en-US und en-GB; die vier neuen Begriffe haben Namen und eine eigene Erklärung in allen drei Sprachen.
+- **Gegenprobe:** Gegen `main@3357197` schlagen 18 von 28 Strukturtests und 6 von 7 Texttests fehl.
+- **Angepasste Erwartungen:**
+  - Karten 402 → 406, Beispiele 465 → 469.
+  - Wissensabschnitte je Sprache 380 → 384, gesamt 1.140 → 1.152, davon Stufe 4: 156 → 168.
+  - `knowledge-leak.test.ts`: 116 → 120 Begriffe in den Themen der Stufen 3–5.
+  - `level-four-complete.test.ts` prüft Lektion *n* ↔ s*n* und fünf Karten in den vier Einheiten mit neuem Begriff.
+  - Der Test zu `targets` in `m5-n-s3.test.ts` erlaubt jetzt Lektionen 1–2 der Stufen 3 und 4.
+  - Die Prüfungsvorlagen sind wie oben beschrieben angepasst.
+  - Der Tutor-Katalog v2 ist neu erzeugt; einige simulierte Fälle zu Stufe-4-Lektionen haben dadurch andere Ausgangsaufgaben.
+- **App-Tests vollständig** (`apps/mobile`, `jest --runInBand`, 4 GB): 109 Suiten mit 862 Tests, davon war einer rot. `learning-path.test.tsx` suchte in Stufe 4 noch den Knopf „Begriffe verstehen öffnen“. Er sucht jetzt „Gemeinsame Töne und Leitton öffnen“; die Datei läuft danach mit 19/19 grün. Ein vollständiger zweiter Lauf steht aus und wird von der CI übernommen.
+- **Wissenssuche:** Lokaler Nachbau von `search_knowledge` auf PostgreSQL 16 mit den Abschnitten von `main` und von diesem Stand. Kein Zielartikel der 66 deutschen und 66 englischen Fragen ändert seinen Rang. Deutsch: 66/66 unter den ersten drei. Englisch: 65/66, unverändert; die Ausnahme bleibt „plagal close“ (Stufe 3, Rang 4).
+
+## Nächster Schritt
+
+N-S ist damit abgeschlossen. Es folgen N-D (Anwendungsaufgaben statt wiederholter Begriffsfragen, Zwischendominanten-Aufgabe), N-B/G und N-L.
+
+## Prüfwerttabelle
+
 | Einheit | Lektionen | Übungssätze | Karten mit neuer Fähigkeit | neue Karten | Artikel |
 |---|---|---|---|---|---|
 | `acoustics.l4.tuning` | 3 | 3 | equal | fundamental | 1 |
