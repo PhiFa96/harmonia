@@ -2,7 +2,7 @@
 
 <!-- Erzeugt mit pnpm curriculum:render; Änderungen an Katalog, Plan oder Übersetzungen vornehmen. -->
 
-Katalog-/Planversion 44. 18 Bereiche, 39 Bereichsstufen, 66 Einheiten und 200 Fähigkeiten.
+Katalog-/Planversion 45. 18 Bereiche, 39 Bereichsstufen, 66 Einheiten und 200 Fähigkeiten.
 
 Pfeile zeigen von der Voraussetzung zum folgenden Lernziel. Die Reihenfolge ist eine mögliche Reihenfolge für die Planung; unabhängige Zweige bleiben im Graphen unabhängig. Die Tabellen zeigen alle direkten Voraussetzungen, auch über Bereichsgrenzen hinweg.
 
@@ -840,7 +840,7 @@ flowchart TD
     s164["Editionen und Aufnahmen vergleichen"]
     s165["Unsicherheit aus Quellen benennen"]
   end
-  s150["Analyse am Notenbild belegen · anderer Bereich"]
+  s150["Analysebegriffe zuordnen · anderer Bereich"]
   s34 --> s35
   s35 --> s36
   s36 --> s37
@@ -958,7 +958,7 @@ flowchart TD
   subgraph level4["Stufe 4"]
     s145["Exposition einordnen"]
     s146["Durchführung und Reprise unterscheiden"]
-    s147["Formbehauptungen belegen"]
+    s147["Formteile zuordnen"]
   end
   subgraph level5["Stufe 5"]
     s182["Abschnitte nach angegebenem Kriterium vergleichen"]
@@ -994,7 +994,7 @@ flowchart TD
 | 3 · Kleine Formen | Rondo und Variation unterscheiden | `forms.l3.designs.s3` | Distinguish rondo and variation | `forms.l3.designs.s2` | entwurf |
 | 4 · Sonatenform als Modell | Exposition einordnen | `forms.l4.sonata.s1` | Place an exposition | `forms.l3.designs.s3`, `harmony.l4.applied.s3` | entwurf |
 | 4 · Sonatenform als Modell | Durchführung und Reprise unterscheiden | `forms.l4.sonata.s2` | Distinguish development and recapitulation | `forms.l4.sonata.s1` | entwurf |
-| 4 · Sonatenform als Modell | Formbehauptungen belegen | `forms.l4.sonata.s3` | Support formal claims | `forms.l4.sonata.s2` | entwurf |
+| 4 · Sonatenform als Modell | Formteile zuordnen | `forms.l4.sonata.s3` | Assign formal sections | `forms.l4.sonata.s2` | entwurf |
 | 5 · Formverläufe begründet lesen | Abschnitte nach angegebenem Kriterium vergleichen | `forms.l5.structure.s1` | Compare sections using a stated criterion | `forms.l4.sonata.s3` | entwurf |
 | 5 · Formverläufe begründet lesen | Formhypothesen mit konkreten Belegen untersuchen | `forms.l5.structure.s2` | Examine formal hypotheses using evidence | `forms.l5.structure.s1` | entwurf |
 | 5 · Formverläufe begründet lesen | Wiederkehr und funktionale Deutung trennen | `forms.l5.structure.s3` | Separate return from functional interpretation | `forms.l5.structure.s2` | entwurf |
@@ -1012,8 +1012,8 @@ flowchart TD
     s120["Partiturlese-Hinweise erklären"]
   end
   subgraph level4["Stufe 4"]
-    s154["Tonumfänge prüfen"]
-    s155["Verdopplungen vergleichen"]
+    s154["Tonumfang und Register erklären"]
+    s155["Verdopplungen erklären"]
     s156["Transponierende Stimmen kontrollieren"]
   end
   s34["Klangerzeuger (Stimme, Instrument, Elektronik) von der Aufnahme als Wiedergabemedium unterscheiden · anderer Bereich"]
@@ -1040,8 +1040,8 @@ flowchart TD
 | 3 · Partitur und Transposition | Notierte und klingende Höhe unterscheiden | `instruments.l3.scores.s1` | Distinguish written and sounding pitch | `instruments.l3.families.s3`, `notation.grand-staff` | entwurf |
 | 3 · Partitur und Transposition | Einfache B-Transposition erklären | `instruments.l3.scores.s2` | Explain simple B-flat transposition | `instruments.l3.scores.s1`, `interval.descending` | entwurf |
 | 3 · Partitur und Transposition | Partiturlese-Hinweise erklären | `instruments.l3.scores.s3` | Explain score-reading cues | `instruments.l3.scores.s2` | entwurf |
-| 4 · Instrumentieren und Partitur | Tonumfänge prüfen | `instruments.l4.orchestration.s1` | Check instrument ranges | `instruments.l3.scores.s3` | entwurf |
-| 4 · Instrumentieren und Partitur | Verdopplungen vergleichen | `instruments.l4.orchestration.s2` | Compare doublings | `instruments.l4.orchestration.s1` | entwurf |
+| 4 · Instrumentieren und Partitur | Tonumfang und Register erklären | `instruments.l4.orchestration.s1` | Explain range and register | `instruments.l3.scores.s3` | entwurf |
+| 4 · Instrumentieren und Partitur | Verdopplungen erklären | `instruments.l4.orchestration.s2` | Explain doublings | `instruments.l4.orchestration.s1` | entwurf |
 | 4 · Instrumentieren und Partitur | Transponierende Stimmen kontrollieren | `instruments.l4.orchestration.s3` | Check transposing parts | `instruments.l4.orchestration.s2` | entwurf |
 
 ## Jazz und Pop · `area.jazzpop`
@@ -1142,14 +1142,14 @@ flowchart TD
   subgraph level4["Stufe 4"]
     s148["Motivbeziehungen beschreiben"]
     s149["Phrasen und Harmonik verbinden"]
-    s150["Analyse am Notenbild belegen"]
+    s150["Analysebegriffe zuordnen"]
   end
   subgraph level5["Stufe 5"]
     s191["Analysefrage und Motivbeleg formulieren"]
     s192["Tonklassenreduktion und Messbefund prüfen"]
     s193["Formargumente mit Grenzen begründen"]
   end
-  s147["Formbehauptungen belegen · anderer Bereich"]
+  s147["Formteile zuordnen · anderer Bereich"]
   s184["Wiederkehr und funktionale Deutung trennen · anderer Bereich"]
   s181["Mehrdeutigkeit und tonale Grenzen begründen · anderer Bereich"]
   s190["Intervallklassenvektoren vergleichen und begrenzen · anderer Bereich"]
@@ -1168,7 +1168,7 @@ flowchart TD
 |---|---|---|---|---|---|
 | 4 · Werkbezogene Analyse | Motivbeziehungen beschreiben | `analysis.l4.score.s1` | Describe motivic relations | `forms.l4.sonata.s3` | entwurf |
 | 4 · Werkbezogene Analyse | Phrasen und Harmonik verbinden | `analysis.l4.score.s2` | Relate phrases and harmony | `analysis.l4.score.s1` | entwurf |
-| 4 · Werkbezogene Analyse | Analyse am Notenbild belegen | `analysis.l4.score.s3` | Support analysis with score evidence | `analysis.l4.score.s2` | entwurf |
+| 4 · Werkbezogene Analyse | Analysebegriffe zuordnen | `analysis.l4.score.s3` | Match analysis terms | `analysis.l4.score.s2` | entwurf |
 | 5 · Werkanalyse: Methode und Beleg | Analysefrage und Motivbeleg formulieren | `analysis.l5.methods.s1` | Frame an analytical question and motivic evidence | `analysis.l4.score.s3`, `forms.l5.structure.s3`, `counterpoint.l5.imitation.s3`, `contemporary.l5.sets.s3` | entwurf |
 | 5 · Werkanalyse: Methode und Beleg | Tonklassenreduktion und Messbefund prüfen | `analysis.l5.methods.s2` | Examine pitch-class reduction and measurement | `analysis.l5.methods.s1` | entwurf |
 | 5 · Werkanalyse: Methode und Beleg | Formargumente mit Grenzen begründen | `analysis.l5.methods.s3` | Support formal arguments and their limits | `analysis.l5.methods.s2` | entwurf |
@@ -1240,7 +1240,7 @@ flowchart TD
     s196["Modell und Klangpraxis unterscheiden"]
   end
   s165["Unsicherheit aus Quellen benennen · anderer Bereich"]
-  s150["Analyse am Notenbild belegen · anderer Bereich"]
+  s150["Analysebegriffe zuordnen · anderer Bereich"]
   s132["Akzentgruppen vergleichen · anderer Bereich"]
   s159["Stimmungssysteme einordnen · anderer Bereich"]
   s165 -.-> s185

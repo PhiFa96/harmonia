@@ -1254,6 +1254,43 @@ export const de = {
       '{{altered}} gehört nicht zu C-Dur und führt einen Halbton aufwärts zum folgenden Ton. Das ist ein Hinweis auf eine mögliche neue Tonika; erst Kadenz und weiterer Verlauf können sie bestätigen.',
     'contextExplain_period-ending':
       'Die erste Phrase endet auf {{end1}}, die zweite auf {{end2}}. Im einfachen periodischen Modell endet der Vordersatz offen und der Nachsatz geschlossen; ein Werk kann davon abweichen.',
+    // M5 N-D4: Stufe-4-Quellen mit Platzhaltern.
+    'contextQuestion_simultaneous-note':
+      'Welcher Ton der Oberstimme setzt gleichzeitig mit Ton {{target}} der Unterstimme ein?',
+    'contextExplain_simultaneous-note':
+      'Ton {{target}} der Unterstimme beginnt auf Zählzeit {{beat}}. Auf derselben Zählzeit setzt in der Oberstimme {{upper}} ein.',
+    contextVoiceUpper: 'Oberstimme, {{event}}',
+    contextVoiceLower: 'Unterstimme, {{event}}',
+    'contextExplain_chord-extension':
+      'Grundton {{root}}, große Terz und kleine Septime bilden den Dominantseptakkord. Der hinzugefügte oder veränderte Ton ist {{added}}; sein Abstand zum Grundton gibt die Bezeichnung.',
+    'contextQuestion_secondary-dominant':
+      'Die Folge steht in {{key}}. Auf welche Stufe richtet sich der mittlere Akkord als Zwischendominante?',
+    'contextExplain_secondary-dominant':
+      'Der mittlere Akkord ist ein Dominantseptakkord über {{dominant}}. Eine Quinte tiefer liegt {{target}}, der Grundton der Stufe {{roman}} in {{key}}. Darum heißt er V⁷/{{roman}}.',
+    contextOption_secondary: 'V⁷/{{target}}',
+    'contextExplain_common-tone':
+      '{{tone}} steht in beiden Akkorden. In einer einfachen Verbindung bleibt dieser Ton in derselben Stimme liegen, die anderen Stimmen gehen auf kurzem Weg weiter.',
+    'contextQuestion_sonata-key-plan':
+      'Ein Sonatensatz steht in {{key}}. In welcher Tonart steht im verbreiteten Modell der Seitensatz der Exposition?',
+    'contextExplain_sonata-key-plan':
+      'Die Haupttonart ist {{key}}. Im verbreiteten Modell steht der Seitensatz in Dur in der Dominanttonart und in Moll in der parallelen Durtonart, hier also in {{answerKey}}. Einzelne Werke weichen davon ab.',
+    contextSonata_themes:
+      'Sonatensatz in {{key}}. Ein Abschnitt bringt das Hauptthema in {{first}} und den Seitensatz in {{second}}.',
+    contextSonata_motifs:
+      'Sonatensatz in {{key}}. Ein Abschnitt verarbeitet Motive aus den Themen nacheinander in {{keys}}.',
+    contextPartials: 'Idealisierte Teiltöne {{lower}} und {{upper}} über derselben Grundfrequenz',
+    'contextExplain_partial-interval':
+      'Teilton {{upper}} schwingt {{upper}}-mal, Teilton {{lower}} {{lower}}-mal so schnell wie die Grundfrequenz. Ihr Frequenzverhältnis {{ratio}} gehört zum gesuchten Intervall.',
+    'contextExplain_partial-interval_reduced':
+      'Teilton {{upper}} schwingt {{upper}}-mal, Teilton {{lower}} {{lower}}-mal so schnell wie die Grundfrequenz. Ihr Frequenzverhältnis {{upper}}:{{lower}} ist gekürzt {{ratio}} und gehört zum gesuchten Intervall.',
+    contextFrequency: 'Unterer Ton: {{base}} Hz',
+    'contextQuestion_tuning-frequency':
+      'Welche Frequenz hat die reine Quinte (3:2) über {{base}} Hz?',
+    'contextQuestion_tuning-frequency_equal':
+      'Welche Frequenz hat die gleichstufige Quinte über {{base}} Hz?',
+    'contextExplain_tuning-frequency':
+      'Die reine Quinte über {{base}} Hz liegt bei {{base}} · 3/2 = {{pure}} Hz. Die gleichstufige Quinte ist mit {{base}} · 2^(7/12) ≈ {{equal}} Hz etwas kleiner.',
+    contextOption_hertz: '{{value}} Hz',
     contextDossier:
       'Fiktives europäisches Lehrdossier: Werkjahr {{year}}. Genanntes Merkmal: {{feature}}. Das Klavierbeispiel ist ein eigenes Lehrmodell.',
     contextDocument:

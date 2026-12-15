@@ -1221,6 +1221,43 @@ export const enUS = {
       '{{altered}} is not part of C major and moves up a half step to the next note. This points to a possible new tonic; only a cadence and what follows can confirm it.',
     'contextExplain_period-ending':
       'The first phrase ends on {{end1}}, the second on {{end2}}. In the simple period model, the antecedent ends open and the consequent closed; a piece may depart from this.',
+    // M5 N-D4: Stufe-4-Quellen mit Platzhaltern.
+    'contextQuestion_simultaneous-note':
+      'Which upper-voice note starts at the same time as note {{target}} of the lower voice?',
+    'contextExplain_simultaneous-note':
+      'Note {{target}} of the lower voice starts on beat {{beat}}. On the same beat, {{upper}} starts in the upper voice.',
+    contextVoiceUpper: 'Upper voice, {{event}}',
+    contextVoiceLower: 'Lower voice, {{event}}',
+    'contextExplain_chord-extension':
+      'The root {{root}}, the major third and the minor seventh form the dominant seventh chord. The added or altered note is {{added}}; its distance from the root gives its name.',
+    'contextQuestion_secondary-dominant':
+      'The progression is in {{key}}. Which degree does the middle chord target as a secondary dominant?',
+    'contextExplain_secondary-dominant':
+      'The middle chord is a dominant seventh chord on {{dominant}}. A fifth below lies {{target}}, the root of degree {{roman}} in {{key}}. That makes it V⁷/{{roman}}.',
+    contextOption_secondary: 'V⁷/{{target}}',
+    'contextExplain_common-tone':
+      '{{tone}} is in both chords. In a simple progression this note stays in the same voice while the other voices move by the shortest path.',
+    'contextQuestion_sonata-key-plan':
+      'A sonata-form movement is in {{key}}. In the common model, in which key does the second theme group of the exposition appear?',
+    'contextExplain_sonata-key-plan':
+      'The home key is {{key}}. In the common model, the second theme group is in the dominant key in major and in the relative major in minor, so here it is in {{answerKey}}. Individual works differ.',
+    contextSonata_themes:
+      'Sonata-form movement in {{key}}. One section presents the first theme in {{first}} and the second theme group in {{second}}.',
+    contextSonata_motifs:
+      'Sonata-form movement in {{key}}. One section works with motifs from the themes, moving through {{keys}}.',
+    contextPartials: 'Idealized partials {{lower}} and {{upper}} above the same fundamental',
+    'contextExplain_partial-interval':
+      'Partial {{upper}} vibrates {{upper}} times and partial {{lower}} {{lower}} times as fast as the fundamental. Their frequency ratio {{ratio}} gives the interval asked for.',
+    'contextExplain_partial-interval_reduced':
+      'Partial {{upper}} vibrates {{upper}} times and partial {{lower}} {{lower}} times as fast as the fundamental. Their frequency ratio {{upper}}:{{lower}} reduces to {{ratio}} and gives the interval asked for.',
+    contextFrequency: 'Lower note: {{base}} Hz',
+    'contextQuestion_tuning-frequency':
+      'What is the frequency of the just fifth (3:2) above {{base}} Hz?',
+    'contextQuestion_tuning-frequency_equal':
+      'What is the frequency of the equal-tempered fifth above {{base}} Hz?',
+    'contextExplain_tuning-frequency':
+      'The just fifth above {{base}} Hz is {{base}} · 3/2 = {{pure}} Hz. The equal-tempered fifth, {{base}} · 2^(7/12) ≈ {{equal}} Hz, is slightly smaller.',
+    contextOption_hertz: '{{value}} Hz',
     contextDossier:
       'Fictional European teaching dossier: composition year {{year}}. Stated feature: {{feature}}. The piano example is an original teaching model.',
     contextDocument:

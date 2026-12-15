@@ -15,6 +15,7 @@ import {
   ORDER_TOPICS,
   LISTENING_QUESTIONS,
   CHURCH_MODES,
+  SONATA_SECTIONS,
   CONTEXT_TOPICS,
 } from '@harmonia/exercises';
 const range = z
@@ -165,6 +166,7 @@ export const exerciseSpecSchema = z
             rootPosition: z.boolean().optional(),
             rhythmNotation: z.literal('visible-beats').optional(),
             scaleModes: z.array(z.enum(CHURCH_MODES)).nonempty().optional(),
+            sections: z.array(z.enum(SONATA_SECTIONS)).nonempty().optional(),
           })
           .strict(),
       })
@@ -344,6 +346,7 @@ export const exerciseSpecSchema = z
             ? {}
             : { rootPosition: value.params.rootPosition }),
           ...(value.params.scaleModes ? { scaleModes: value.params.scaleModes } : {}),
+          ...(value.params.sections ? { sections: value.params.sections } : {}),
         },
       };
     if (value.type === 'LISTENING_CHOICE')

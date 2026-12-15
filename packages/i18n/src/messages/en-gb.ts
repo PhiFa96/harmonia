@@ -70,6 +70,8 @@ export const enGB = {
     ...levelThreeExercise['en-GB'],
     ...levelFourExercise['en-GB'],
     ...levelFiveExercise['en-GB'],
+    // M5 N-D4: britische Schreibweise.
+    contextPartials: 'Idealised partials {{lower}} and {{upper}} above the same fundamental',
     // M5 N-D3: semitone statt half step.
     'contextExplain_leading-tone-target':
       '{{altered}} is not part of C major and moves up a semitone to the next note. This points to a possible new tonic; only a cadence and what follows can confirm it.',

@@ -46,6 +46,14 @@ import {
   isAdvancedContextTopic,
 } from './advanced-context.ts';
 import type { ChurchMode, EditionFinding } from './level-three-context.ts';
+import type { FrequencyTuning, SonataSection } from './level-four-context.ts';
+import {
+  LEVEL_FOUR_CONTEXT_TOPICS,
+  SONATA_SECTIONS,
+  generateLevelFourContext,
+  isLevelFourContextTopic,
+  levelFourContextAnswer,
+} from './level-four-context.ts';
 import {
   CHURCH_MODES,
   LEVEL_THREE_CONTEXT_TOPICS,
@@ -83,6 +91,7 @@ export const CONTEXT_TOPICS = [
   'figured-bass',
   'clef-reading',
   ...LEVEL_THREE_CONTEXT_TOPICS,
+  ...LEVEL_FOUR_CONTEXT_TOPICS,
 ] as const;
 export type ContextTopic = (typeof CONTEXT_TOPICS)[number];
 export interface ContextParams {
@@ -93,6 +102,7 @@ export interface ContextParams {
   readonly rhythmNotation?: 'visible-beats';
   /** Nur `mode-identify`: gefragte Modi; Ionisch und Äolisch bleiben stets Antwortmöglichkeiten. */
   readonly scaleModes?: readonly ChurchMode[];
+  readonly sections?: readonly SonataSection[];
 }
 export type ContextSource =
   | {
@@ -121,7 +131,15 @@ export type ContextSource =
       readonly secondYear?: number;
       readonly relation?: 'same-event' | 'work-recording' | 'advertised-performed';
     }
-  | { readonly kind: 'edition'; readonly finding: EditionFinding };
+  | { readonly kind: 'edition'; readonly finding: EditionFinding }
+  | {
+      readonly kind: 'sonata';
+      readonly key: Key;
+      readonly material: 'themes' | 'motifs';
+      readonly keys: readonly Key[];
+    }
+  | { readonly kind: 'partials'; readonly lower: number; readonly upper: number }
+  | { readonly kind: 'frequency'; readonly base: number; readonly tuning: FrequencyTuning };
 export interface ContextItem {
   readonly type: 'CONTEXT_CHOICE';
   readonly topic: ContextTopic;
@@ -181,8 +199,21 @@ export function contextAnswer(item: ContextItem): string {
     return advancedContextAnswer(item.topic, item.source.score);
   }
   if (isLevelThreeContextTopic(item.topic)) {
-    if (item.source.kind === 'document') throw new RangeError('Unpassende Kontextquelle');
+    if (
+      item.source.kind === 'document' ||
+      item.source.kind === 'sonata' ||
+      item.source.kind === 'partials' ||
+      item.source.kind === 'frequency'
+    )
+      throw new RangeError('Unpassende Kontextquelle');
     return levelThreeContextAnswer(item.topic, item.source, item.choices);
+  }
+  if (isLevelFourContextTopic(item.topic)) {
+    if (item.source.kind === 'document' || item.source.kind === 'edition')
+      throw new RangeError('Unpassende Kontextquelle');
+    const answer = levelFourContextAnswer(item.topic, item.source);
+    if (!item.choices.includes(answer)) throw new RangeError('Lösung fehlt in den Optionen');
+    return answer;
   }
   const source = item.source;
   switch (item.topic) {
@@ -460,6 +491,13 @@ export function generateContext(params: ContextParams, rng: Rng): ContextItem {
       params.topics.some((t) => t !== 'mode-identify'))
   )
     throw new RangeError('Kirchentonarten gelten nur für die Modusbestimmung');
+  if (
+    params.sections &&
+    (!params.sections.length ||
+      params.sections.some((value) => !SONATA_SECTIONS.includes(value)) ||
+      params.topics.some((t) => t !== 'sonata-section'))
+  )
+    throw new RangeError('Formabschnitte gelten nur für die Sonatenabschnitte');
   if (!params.topics.length || params.topics.some((t) => !CONTEXT_TOPICS.includes(t)))
     throw new RangeError('Ungültige Kontextparameter');
   const topic = rng.pick(params.topics);
@@ -468,6 +506,16 @@ export function generateContext(params: ContextParams, rng: Rng): ContextItem {
     const generated = generateLevelThreeContext(
       topic,
       params.scaleModes ? { scaleModes: params.scaleModes } : {},
+      rng,
+    );
+    const item: ContextItem = { type: 'CONTEXT_CHOICE', topic, ...generated };
+    contextAnswer(item);
+    return item;
+  }
+  if (isLevelFourContextTopic(topic)) {
+    const generated = generateLevelFourContext(
+      topic,
+      params.sections ? { sections: params.sections } : {},
       rng,
     );
     const item: ContextItem = { type: 'CONTEXT_CHOICE', topic, ...generated };
