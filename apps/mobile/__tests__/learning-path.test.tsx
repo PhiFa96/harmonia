@@ -188,7 +188,7 @@ describe('Lernpfad und gesicherte Lektionszugänge', () => {
     await fireEvent.press(
       unit.getByRole('button', { name: 'Lektionen in Vierstimmiger Satz anzeigen' }),
     );
-    expect(unit.getByRole('button', { name: 'Begriffe verstehen öffnen' })).toBeDisabled();
+    expect(unit.getByRole('button', { name: 'Gemeinsame Töne und Leitton öffnen' })).toBeDisabled();
   });
   it('bietet bei Speicherfehler Wiederholung oder ausdrücklich temporäres Lernen', async () => {
     useLearningState.setState({ phase: 'error' });

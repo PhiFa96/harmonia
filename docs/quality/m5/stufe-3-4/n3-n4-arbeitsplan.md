@@ -38,6 +38,7 @@ Jedes Paket ist ein eigener PR mit grüner CI. Katalog und Fähigkeitsplan werde
    - Bestehenskette und Mischpläne prüfen.
    - Umsetzung in zwei PRs (Stufe 3, dann Stufe 4), weil die Lektions- und Kartenzahlen sich ändern.
    - **Stand 15.12.2026:** Stufe 3 ist umgesetzt, Katalog 42 ([PR-Beschreibung](n-s3-pr-beschreibung.md)). Neuer Parameter `targets` für Begriffsaufgaben, sechs neue Karten. Stufe 4 folgt im selben Muster. Wo Lektionen 1–2 Begriffsfragen mit zwei Zielen wiederholen, ersetzt N-D sie durch Anwendungsaufgaben.
+   - **Stand 15.12.2026, Stufe 4:** umgesetzt, Katalog 43 ([PR-Beschreibung](n-s4-pr-beschreibung.md)). Auf Phillips Entscheidung „je einen Begriff ergänzen“ kommen vier neue Begriffe mit Karte dazu (Seitensatz, Sequenz, Register, Grundfrequenz). Drei Verweise der Prüfungsvorlagen zeigen jetzt auf Lektion 2. Damit ist N-S abgeschlossen. Offen für N-D: eine Aufgabe zu Zwischendominanten in Angewandte Harmonik L1.
 3. **N-D Aufgabendeckung**: je Einheit mindestens eine Aufgabe, die das Fähigkeitsziel verlangt. Kandidaten mit vorhandenen Typen:
    - Modus am Notenbild (CONTEXT_CHOICE);
    - Zwischendominante in einer Folge;

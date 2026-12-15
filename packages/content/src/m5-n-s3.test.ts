@@ -72,10 +72,10 @@ describe('M5 N-S: Lektionsstruktur der Stufe 3', () => {
       ),
   );
 
-  it('setzt Zielbegriffe nur in den Lektionen 1–2 der Stufe 3 ein', () => {
+  it('setzt Zielbegriffe nur in den Lektionen 1–2 der Stufen 3 und 4 ein', () => {
     expect(targeted.length).toBeGreaterThan(0);
     for (const [lessonId] of targeted) {
-      expect(lessonId).toMatch(/\.l3\..*\.lesson[12]$/);
+      expect(lessonId).toMatch(/\.l[34]\..*\.lesson[12]$/);
     }
   });
 

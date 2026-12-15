@@ -75,9 +75,9 @@ function leaks(term: string, definition: string, locale: (typeof LOCALES)[number
 }
 
 describe('Begriffsaufgaben der Stufen 3 bis 5 verraten den Begriff nicht', () => {
-  it('prüft 29 Themen mit je vier Begriffen', () => {
+  it('prüft 29 Themen mit 120 Begriffen (vier je Thema, fünf bei vier Themen der Stufe 4)', () => {
     expect(STAGE_TOPICS).toHaveLength(29);
-    expect(STAGE_TOPICS.reduce((sum, topic) => sum + HISTORY_FACTS[topic].length, 0)).toBe(116);
+    expect(STAGE_TOPICS.reduce((sum, topic) => sum + HISTORY_FACTS[topic].length, 0)).toBe(120);
   });
 
   it.each(LOCALES)('%s: keine Erklärung enthält Begriff oder Wortstamm', (locale) => {

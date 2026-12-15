@@ -74,8 +74,8 @@ describe('Stufe 2 vollständig intern', () => {
     ).toBe(490);
     expect(curriculumPlan.contentVersion).toBe(catalogue.contentVersion);
     expect(catalogue.lessons).toHaveLength(195);
-    expect(catalogue.knowledgeCards).toHaveLength(402);
-    expect(catalogue.knowledgeCards.flatMap((c) => c.examples)).toHaveLength(465);
+    expect(catalogue.knowledgeCards).toHaveLength(406);
+    expect(catalogue.knowledgeCards.flatMap((c) => c.examples)).toHaveLength(469);
     expect(catalogue.knowledgeArticles).toHaveLength(63);
     expect(publicCatalogue(catalogue)).toMatchObject({
       lessons: [],

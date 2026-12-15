@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 42,
+  "contentVersion": 43,
   "areas": [
     {
       "id": "fundament",
@@ -5958,56 +5958,30 @@
     },
     {
       "id": "notation.l4.multivoice.lesson1.exercises",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.multivoice.lesson1",
-      "skillIds": [
-        "notation.l4.multivoice.s1",
-        "notation.l4.multivoice.s2",
-        "notation.l4.multivoice.s3"
-      ],
+      "skillIds": ["notation.l4.multivoice.s1"],
       "exercises": [
         {
           "spec": {
             "type": "KNOWLEDGE_MC",
             "params": {
-              "topics": ["multivoice"]
+              "topics": ["multivoice"],
+              "targets": ["voices", "alignment"]
             }
           },
-          "count": 4
-        },
-        {
-          "spec": {
-            "type": "CONTEXT_CHOICE",
-            "params": {
-              "topics": ["clef-reading"]
-            }
-          },
-          "count": 4
+          "count": 8
         }
       ]
     },
     {
       "id": "notation.l4.multivoice.lesson2.exercises",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.multivoice.lesson2",
-      "skillIds": [
-        "notation.l4.multivoice.s1",
-        "notation.l4.multivoice.s2",
-        "notation.l4.multivoice.s3"
-      ],
+      "skillIds": ["notation.l4.multivoice.s2"],
       "exercises": [
-        {
-          "spec": {
-            "type": "MATCH",
-            "params": {
-              "topics": ["multivoice"],
-              "count": 3
-            }
-          },
-          "count": 4
-        },
         {
           "spec": {
             "type": "CONTEXT_CHOICE",
@@ -6016,19 +5990,25 @@
             }
           },
           "count": 6
+        },
+        {
+          "spec": {
+            "type": "KNOWLEDGE_MC",
+            "params": {
+              "topics": ["multivoice"],
+              "targets": ["clefs", "voices"]
+            }
+          },
+          "count": 4
         }
       ]
     },
     {
       "id": "notation.l4.multivoice.lesson3.exercises",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.multivoice.lesson3",
-      "skillIds": [
-        "notation.l4.multivoice.s1",
-        "notation.l4.multivoice.s2",
-        "notation.l4.multivoice.s3"
-      ],
+      "skillIds": ["notation.l4.multivoice.s3"],
       "exercises": [
         {
           "spec": {
@@ -6052,27 +6032,27 @@
     },
     {
       "id": "rhythm.l4.complex.lesson1.exercises",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.complexRhythm.lesson1",
-      "skillIds": ["rhythm.l4.complex.s1", "rhythm.l4.complex.s2", "rhythm.l4.complex.s3"],
+      "skillIds": ["rhythm.l4.complex.s1"],
       "exercises": [
         {
           "spec": {
-            "type": "KNOWLEDGE_MC",
+            "type": "RHYTHM_TAP",
             "params": {
-              "topics": ["complexRhythm"]
+              "meters": ["2/4", "3/4", "4/4"],
+              "level": "dotted",
+              "tempos": [72, 84]
             }
           },
           "count": 4
         },
         {
           "spec": {
-            "type": "RHYTHM_TAP",
+            "type": "CONTEXT_CHOICE",
             "params": {
-              "meters": ["2/4", "3/4", "4/4"],
-              "level": "triplets",
-              "tempos": [72, 84]
+              "topics": ["dotted-duration"]
             }
           },
           "count": 4
@@ -6081,17 +6061,17 @@
     },
     {
       "id": "rhythm.l4.complex.lesson2.exercises",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.complexRhythm.lesson2",
-      "skillIds": ["rhythm.l4.complex.s1", "rhythm.l4.complex.s2", "rhythm.l4.complex.s3"],
+      "skillIds": ["rhythm.l4.complex.s2"],
       "exercises": [
         {
           "spec": {
-            "type": "MATCH",
+            "type": "KNOWLEDGE_MC",
             "params": {
               "topics": ["complexRhythm"],
-              "count": 3
+              "targets": ["tuplet", "syncopation"]
             }
           },
           "count": 4
@@ -6111,10 +6091,10 @@
     },
     {
       "id": "rhythm.l4.complex.lesson3.exercises",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.complexRhythm.lesson3",
-      "skillIds": ["rhythm.l4.complex.s1", "rhythm.l4.complex.s2", "rhythm.l4.complex.s3"],
+      "skillIds": ["rhythm.l4.complex.s3"],
       "exercises": [
         {
           "spec": {
@@ -6140,39 +6120,29 @@
     },
     {
       "id": "chords.l4.extensions.lesson1.exercises",
-      "contentVersion": 39,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.extendedChords.lesson1",
-      "skillIds": ["chords.l4.extensions.s1", "chords.l4.extensions.s2", "chords.l4.extensions.s3"],
+      "skillIds": ["chords.l4.extensions.s1"],
       "exercises": [
         {
           "spec": {
             "type": "KNOWLEDGE_MC",
             "params": {
-              "topics": ["extendedChords"]
+              "topics": ["extendedChords"],
+              "targets": ["ninth", "altered"]
             }
           },
-          "count": 4
-        },
-        {
-          "spec": {
-            "type": "CHORD_IDENTIFY",
-            "params": {
-              "types": ["major7", "dominant7", "minor7", "halfDiminished7"],
-              "roots": ["C", "D", "G", "A"],
-              "presentation": "visual"
-            }
-          },
-          "count": 4
+          "count": 8
         }
       ]
     },
     {
       "id": "chords.l4.extensions.lesson2.exercises",
-      "contentVersion": 40,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.extendedChords.lesson2",
-      "skillIds": ["chords.l4.extensions.s1", "chords.l4.extensions.s2", "chords.l4.extensions.s3"],
+      "skillIds": ["chords.l4.extensions.s2"],
       "exercises": [
         {
           "spec": {
@@ -6187,10 +6157,10 @@
         },
         {
           "spec": {
-            "type": "MATCH",
+            "type": "KNOWLEDGE_MC",
             "params": {
               "topics": ["extendedChords"],
-              "count": 3
+              "targets": ["inversions", "ninth"]
             }
           },
           "count": 4
@@ -6199,10 +6169,10 @@
     },
     {
       "id": "chords.l4.extensions.lesson3.exercises",
-      "contentVersion": 39,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.extendedChords.lesson3",
-      "skillIds": ["chords.l4.extensions.s1", "chords.l4.extensions.s2", "chords.l4.extensions.s3"],
+      "skillIds": ["chords.l4.extensions.s3"],
       "exercises": [
         {
           "spec": {
@@ -6228,16 +6198,35 @@
     },
     {
       "id": "harmony.l4.applied.lesson1.exercises",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.appliedHarmony.lesson1",
-      "skillIds": ["harmony.l4.applied.s1", "harmony.l4.applied.s2", "harmony.l4.applied.s3"],
+      "skillIds": ["harmony.l4.applied.s1"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "FUNCTION_ANALYSIS",
+            "params": {
+              "notation": "roman"
+            }
+          },
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "harmony.l4.applied.lesson2.exercises",
+      "contentVersion": 43,
+      "status": "entwurf",
+      "titleKey": "content.levelFour.units.appliedHarmony.lesson2",
+      "skillIds": ["harmony.l4.applied.s2"],
       "exercises": [
         {
           "spec": {
             "type": "KNOWLEDGE_MC",
             "params": {
-              "topics": ["appliedHarmony"]
+              "topics": ["appliedHarmony"],
+              "targets": ["pivot", "secondary"]
             }
           },
           "count": 4
@@ -6249,42 +6238,16 @@
               "notation": "roman"
             }
           },
-          "count": 4
-        }
-      ]
-    },
-    {
-      "id": "harmony.l4.applied.lesson2.exercises",
-      "contentVersion": 17,
-      "status": "entwurf",
-      "titleKey": "content.levelFour.units.appliedHarmony.lesson2",
-      "skillIds": ["harmony.l4.applied.s1", "harmony.l4.applied.s2", "harmony.l4.applied.s3"],
-      "exercises": [
-        {
-          "spec": {
-            "type": "MATCH",
-            "params": {
-              "topics": ["appliedHarmony"],
-              "count": 3
-            }
-          },
-          "count": 4
-        },
-        {
-          "spec": {
-            "type": "CADENCE_IDENTIFY",
-            "params": {}
-          },
           "count": 6
         }
       ]
     },
     {
       "id": "harmony.l4.applied.lesson3.exercises",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.appliedHarmony.lesson3",
-      "skillIds": ["harmony.l4.applied.s1", "harmony.l4.applied.s2", "harmony.l4.applied.s3"],
+      "skillIds": ["harmony.l4.applied.s3"],
       "exercises": [
         {
           "spec": {
@@ -6315,56 +6278,30 @@
     },
     {
       "id": "satz.l4.voice-leading.lesson1.exercises",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.voiceLeading.lesson1",
-      "skillIds": [
-        "satz.l4.voice-leading.s1",
-        "satz.l4.voice-leading.s2",
-        "satz.l4.voice-leading.s3"
-      ],
+      "skillIds": ["satz.l4.voice-leading.s1"],
       "exercises": [
         {
           "spec": {
             "type": "KNOWLEDGE_MC",
             "params": {
-              "topics": ["voiceLeading"]
+              "topics": ["voiceLeading"],
+              "targets": ["common", "leading"]
             }
           },
-          "count": 4
-        },
-        {
-          "spec": {
-            "type": "CONTEXT_CHOICE",
-            "params": {
-              "topics": ["parallel-fifths"]
-            }
-          },
-          "count": 4
+          "count": 8
         }
       ]
     },
     {
       "id": "satz.l4.voice-leading.lesson2.exercises",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.voiceLeading.lesson2",
-      "skillIds": [
-        "satz.l4.voice-leading.s1",
-        "satz.l4.voice-leading.s2",
-        "satz.l4.voice-leading.s3"
-      ],
+      "skillIds": ["satz.l4.voice-leading.s2"],
       "exercises": [
-        {
-          "spec": {
-            "type": "MATCH",
-            "params": {
-              "topics": ["voiceLeading"],
-              "count": 3
-            }
-          },
-          "count": 4
-        },
         {
           "spec": {
             "type": "CONTEXT_CHOICE",
@@ -6373,19 +6310,25 @@
             }
           },
           "count": 6
+        },
+        {
+          "spec": {
+            "type": "KNOWLEDGE_MC",
+            "params": {
+              "topics": ["voiceLeading"],
+              "targets": ["parallels", "leading"]
+            }
+          },
+          "count": 4
         }
       ]
     },
     {
       "id": "satz.l4.voice-leading.lesson3.exercises",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.voiceLeading.lesson3",
-      "skillIds": [
-        "satz.l4.voice-leading.s1",
-        "satz.l4.voice-leading.s2",
-        "satz.l4.voice-leading.s3"
-      ],
+      "skillIds": ["satz.l4.voice-leading.s3"],
       "exercises": [
         {
           "spec": {
@@ -6409,20 +6352,11 @@
     },
     {
       "id": "satz.l4.figured-bass.lesson1.exercises",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.figuredBass.lesson1",
-      "skillIds": ["satz.l4.figured-bass.s1", "satz.l4.figured-bass.s2", "satz.l4.figured-bass.s3"],
+      "skillIds": ["satz.l4.figured-bass.s1"],
       "exercises": [
-        {
-          "spec": {
-            "type": "KNOWLEDGE_MC",
-            "params": {
-              "topics": ["figuredBass"]
-            }
-          },
-          "count": 4
-        },
         {
           "spec": {
             "type": "CONTEXT_CHOICE",
@@ -6430,23 +6364,23 @@
               "topics": ["figured-bass"]
             }
           },
-          "count": 4
+          "count": 8
         }
       ]
     },
     {
       "id": "satz.l4.figured-bass.lesson2.exercises",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.figuredBass.lesson2",
-      "skillIds": ["satz.l4.figured-bass.s1", "satz.l4.figured-bass.s2", "satz.l4.figured-bass.s3"],
+      "skillIds": ["satz.l4.figured-bass.s2"],
       "exercises": [
         {
           "spec": {
-            "type": "MATCH",
+            "type": "KNOWLEDGE_MC",
             "params": {
               "topics": ["figuredBass"],
-              "count": 3
+              "targets": ["six", "sixFour"]
             }
           },
           "count": 4
@@ -6464,10 +6398,10 @@
     },
     {
       "id": "satz.l4.figured-bass.lesson3.exercises",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.figuredBass.lesson3",
-      "skillIds": ["satz.l4.figured-bass.s1", "satz.l4.figured-bass.s2", "satz.l4.figured-bass.s3"],
+      "skillIds": ["satz.l4.figured-bass.s3"],
       "exercises": [
         {
           "spec": {
@@ -6491,16 +6425,17 @@
     },
     {
       "id": "forms.l4.sonata.lesson1.exercises",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.sonata.lesson1",
-      "skillIds": ["forms.l4.sonata.s1", "forms.l4.sonata.s2", "forms.l4.sonata.s3"],
+      "skillIds": ["forms.l4.sonata.s1"],
       "exercises": [
         {
           "spec": {
             "type": "KNOWLEDGE_MC",
             "params": {
-              "topics": ["sonata"]
+              "topics": ["sonata"],
+              "targets": ["exposition", "secondTheme"]
             }
           },
           "count": 8
@@ -6509,17 +6444,17 @@
     },
     {
       "id": "forms.l4.sonata.lesson2.exercises",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.sonata.lesson2",
-      "skillIds": ["forms.l4.sonata.s1", "forms.l4.sonata.s2", "forms.l4.sonata.s3"],
+      "skillIds": ["forms.l4.sonata.s2"],
       "exercises": [
         {
           "spec": {
-            "type": "MATCH",
+            "type": "KNOWLEDGE_MC",
             "params": {
               "topics": ["sonata"],
-              "count": 3
+              "targets": ["development", "recapitulation"]
             }
           },
           "count": 10
@@ -6528,10 +6463,10 @@
     },
     {
       "id": "forms.l4.sonata.lesson3.exercises",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.sonata.lesson3",
-      "skillIds": ["forms.l4.sonata.s1", "forms.l4.sonata.s2", "forms.l4.sonata.s3"],
+      "skillIds": ["forms.l4.sonata.s3"],
       "exercises": [
         {
           "spec": {
@@ -6556,16 +6491,17 @@
     },
     {
       "id": "analysis.l4.score.lesson1.exercises",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.analysis.lesson1",
-      "skillIds": ["analysis.l4.score.s1", "analysis.l4.score.s2", "analysis.l4.score.s3"],
+      "skillIds": ["analysis.l4.score.s1"],
       "exercises": [
         {
           "spec": {
             "type": "KNOWLEDGE_MC",
             "params": {
-              "topics": ["analysis"]
+              "topics": ["analysis"],
+              "targets": ["motivic", "sequence"]
             }
           },
           "count": 8
@@ -6574,17 +6510,17 @@
     },
     {
       "id": "analysis.l4.score.lesson2.exercises",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.analysis.lesson2",
-      "skillIds": ["analysis.l4.score.s1", "analysis.l4.score.s2", "analysis.l4.score.s3"],
+      "skillIds": ["analysis.l4.score.s2"],
       "exercises": [
         {
           "spec": {
-            "type": "MATCH",
+            "type": "KNOWLEDGE_MC",
             "params": {
               "topics": ["analysis"],
-              "count": 3
+              "targets": ["phrase", "harmonic"]
             }
           },
           "count": 10
@@ -6593,10 +6529,10 @@
     },
     {
       "id": "analysis.l4.score.lesson3.exercises",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.analysis.lesson3",
-      "skillIds": ["analysis.l4.score.s1", "analysis.l4.score.s2", "analysis.l4.score.s3"],
+      "skillIds": ["analysis.l4.score.s3"],
       "exercises": [
         {
           "spec": {
@@ -6621,20 +6557,11 @@
     },
     {
       "id": "jazzpop.l4.voicings.lesson1.exercises",
-      "contentVersion": 39,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.jazzVoicings.lesson1",
-      "skillIds": ["jazzpop.l4.voicings.s1", "jazzpop.l4.voicings.s2", "jazzpop.l4.voicings.s3"],
+      "skillIds": ["jazzpop.l4.voicings.s1"],
       "exercises": [
-        {
-          "spec": {
-            "type": "KNOWLEDGE_MC",
-            "params": {
-              "topics": ["jazzVoicings"]
-            }
-          },
-          "count": 4
-        },
         {
           "spec": {
             "type": "CHORD_IDENTIFY",
@@ -6644,23 +6571,23 @@
               "presentation": "visual"
             }
           },
-          "count": 4
+          "count": 8
         }
       ]
     },
     {
       "id": "jazzpop.l4.voicings.lesson2.exercises",
-      "contentVersion": 40,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.jazzVoicings.lesson2",
-      "skillIds": ["jazzpop.l4.voicings.s1", "jazzpop.l4.voicings.s2", "jazzpop.l4.voicings.s3"],
+      "skillIds": ["jazzpop.l4.voicings.s2"],
       "exercises": [
         {
           "spec": {
-            "type": "MATCH",
+            "type": "KNOWLEDGE_MC",
             "params": {
               "topics": ["jazzVoicings"],
-              "count": 3
+              "targets": ["extensions", "guideTones"]
             }
           },
           "count": 4
@@ -6679,10 +6606,10 @@
     },
     {
       "id": "jazzpop.l4.voicings.lesson3.exercises",
-      "contentVersion": 39,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.jazzVoicings.lesson3",
-      "skillIds": ["jazzpop.l4.voicings.s1", "jazzpop.l4.voicings.s2", "jazzpop.l4.voicings.s3"],
+      "skillIds": ["jazzpop.l4.voicings.s3"],
       "exercises": [
         {
           "spec": {
@@ -6708,20 +6635,17 @@
     },
     {
       "id": "instruments.l4.orchestration.lesson1.exercises",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.orchestration.lesson1",
-      "skillIds": [
-        "instruments.l4.orchestration.s1",
-        "instruments.l4.orchestration.s2",
-        "instruments.l4.orchestration.s3"
-      ],
+      "skillIds": ["instruments.l4.orchestration.s1"],
       "exercises": [
         {
           "spec": {
             "type": "KNOWLEDGE_MC",
             "params": {
-              "topics": ["orchestration"]
+              "topics": ["orchestration"],
+              "targets": ["range", "register"]
             }
           },
           "count": 8
@@ -6730,46 +6654,29 @@
     },
     {
       "id": "instruments.l4.orchestration.lesson2.exercises",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.orchestration.lesson2",
-      "skillIds": [
-        "instruments.l4.orchestration.s1",
-        "instruments.l4.orchestration.s2",
-        "instruments.l4.orchestration.s3"
-      ],
+      "skillIds": ["instruments.l4.orchestration.s2"],
       "exercises": [
         {
           "spec": {
-            "type": "MATCH",
+            "type": "KNOWLEDGE_MC",
             "params": {
               "topics": ["orchestration"],
-              "count": 3
+              "targets": ["doubling", "range", "register"]
             }
           },
-          "count": 5
-        },
-        {
-          "spec": {
-            "type": "CONTEXT_CHOICE",
-            "params": {
-              "topics": ["clarinet-transposition"]
-            }
-          },
-          "count": 5
+          "count": 10
         }
       ]
     },
     {
       "id": "instruments.l4.orchestration.lesson3.exercises",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.orchestration.lesson3",
-      "skillIds": [
-        "instruments.l4.orchestration.s1",
-        "instruments.l4.orchestration.s2",
-        "instruments.l4.orchestration.s3"
-      ],
+      "skillIds": ["instruments.l4.orchestration.s3"],
       "exercises": [
         {
           "spec": {
@@ -6803,16 +6710,17 @@
     },
     {
       "id": "acoustics.l4.tuning.lesson1.exercises",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.tuning.lesson1",
-      "skillIds": ["acoustics.l4.tuning.s1", "acoustics.l4.tuning.s2", "acoustics.l4.tuning.s3"],
+      "skillIds": ["acoustics.l4.tuning.s1"],
       "exercises": [
         {
           "spec": {
             "type": "KNOWLEDGE_MC",
             "params": {
-              "topics": ["tuning"]
+              "topics": ["tuning"],
+              "targets": ["harmonics", "fundamental"]
             }
           },
           "count": 8
@@ -6821,17 +6729,17 @@
     },
     {
       "id": "acoustics.l4.tuning.lesson2.exercises",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.tuning.lesson2",
-      "skillIds": ["acoustics.l4.tuning.s1", "acoustics.l4.tuning.s2", "acoustics.l4.tuning.s3"],
+      "skillIds": ["acoustics.l4.tuning.s2"],
       "exercises": [
         {
           "spec": {
-            "type": "MATCH",
+            "type": "KNOWLEDGE_MC",
             "params": {
               "topics": ["tuning"],
-              "count": 3
+              "targets": ["pureFifth", "equal"]
             }
           },
           "count": 10
@@ -6840,10 +6748,10 @@
     },
     {
       "id": "acoustics.l4.tuning.lesson3.exercises",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.tuning.lesson3",
-      "skillIds": ["acoustics.l4.tuning.s1", "acoustics.l4.tuning.s2", "acoustics.l4.tuning.s3"],
+      "skillIds": ["acoustics.l4.tuning.s3"],
       "exercises": [
         {
           "spec": {
@@ -6868,10 +6776,10 @@
     },
     {
       "id": "aural.l4.preparation.lesson1.exercises",
-      "contentVersion": 39,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.lesson1",
-      "skillIds": ["aural.l4.preparation.s1", "aural.l4.preparation.s2", "aural.l4.preparation.s3"],
+      "skillIds": ["aural.l4.preparation.s1"],
       "exercises": [
         {
           "spec": {
@@ -6897,10 +6805,10 @@
     },
     {
       "id": "aural.l4.preparation.lesson2.exercises",
-      "contentVersion": 16,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.lesson2",
-      "skillIds": ["aural.l4.preparation.s1", "aural.l4.preparation.s2", "aural.l4.preparation.s3"],
+      "skillIds": ["aural.l4.preparation.s2"],
       "exercises": [
         {
           "spec": {
@@ -6924,10 +6832,10 @@
     },
     {
       "id": "aural.l4.preparation.lesson3.exercises",
-      "contentVersion": 41,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.lesson3",
-      "skillIds": ["aural.l4.preparation.s1", "aural.l4.preparation.s2", "aural.l4.preparation.s3"],
+      "skillIds": ["aural.l4.preparation.s3"],
       "exercises": [
         {
           "spec": {
@@ -6951,16 +6859,16 @@
     },
     {
       "id": "history.l4.survey.lesson1.exercises",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.historySurvey.lesson1",
-      "skillIds": ["history.l4.survey.s1", "history.l4.survey.s2", "history.l4.survey.s3"],
+      "skillIds": ["history.l4.survey.s1"],
       "exercises": [
         {
           "spec": {
-            "type": "KNOWLEDGE_MC",
+            "type": "CONTEXT_CHOICE",
             "params": {
-              "topics": ["historySurvey"]
+              "topics": ["source-comparison"]
             }
           },
           "count": 8
@@ -6969,17 +6877,17 @@
     },
     {
       "id": "history.l4.survey.lesson2.exercises",
-      "contentVersion": 38,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.historySurvey.lesson2",
-      "skillIds": ["history.l4.survey.s1", "history.l4.survey.s2", "history.l4.survey.s3"],
+      "skillIds": ["history.l4.survey.s2"],
       "exercises": [
         {
           "spec": {
-            "type": "MATCH",
+            "type": "KNOWLEDGE_MC",
             "params": {
               "topics": ["historySurvey"],
-              "count": 3
+              "targets": ["edition", "recording"]
             }
           },
           "count": 5
@@ -6997,10 +6905,10 @@
     },
     {
       "id": "history.l4.survey.lesson3.exercises",
-      "contentVersion": 38,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.historySurvey.lesson3",
-      "skillIds": ["history.l4.survey.s1", "history.l4.survey.s2", "history.l4.survey.s3"],
+      "skillIds": ["history.l4.survey.s3"],
       "exercises": [
         {
           "spec": {
@@ -12910,10 +12818,10 @@
     },
     {
       "id": "notation.l4.multivoice.card-alignment",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.multivoice.alignmentTitle",
-      "skillIds": ["notation.l4.multivoice.s2"],
+      "skillIds": ["notation.l4.multivoice.s1"],
       "bodyKey": "content.levelFour.units.multivoice.alignmentBody",
       "examples": [
         {
@@ -12924,10 +12832,10 @@
     },
     {
       "id": "notation.l4.multivoice.card-clefs",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.multivoice.clefsTitle",
-      "skillIds": ["notation.l4.multivoice.s3"],
+      "skillIds": ["notation.l4.multivoice.s2"],
       "bodyKey": "content.levelFour.units.multivoice.clefsBody",
       "examples": [
         {
@@ -12980,10 +12888,10 @@
     },
     {
       "id": "rhythm.l4.complex.card-syncopation",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.complexRhythm.syncopationTitle",
-      "skillIds": ["rhythm.l4.complex.s3"],
+      "skillIds": ["rhythm.l4.complex.s2"],
       "bodyKey": "content.levelFour.units.complexRhythm.syncopationBody",
       "examples": [
         {
@@ -13036,10 +12944,10 @@
     },
     {
       "id": "chords.l4.extensions.card-altered",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.extendedChords.alteredTitle",
-      "skillIds": ["chords.l4.extensions.s3"],
+      "skillIds": ["chords.l4.extensions.s1"],
       "bodyKey": "content.levelFour.units.extendedChords.alteredBody",
       "examples": [
         {
@@ -13134,10 +13042,10 @@
     },
     {
       "id": "satz.l4.voice-leading.card-leading",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.voiceLeading.leadingTitle",
-      "skillIds": ["satz.l4.voice-leading.s2"],
+      "skillIds": ["satz.l4.voice-leading.s1"],
       "bodyKey": "content.levelFour.units.voiceLeading.leadingBody",
       "examples": [
         {
@@ -13148,10 +13056,10 @@
     },
     {
       "id": "satz.l4.voice-leading.card-parallels",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.voiceLeading.parallelsTitle",
-      "skillIds": ["satz.l4.voice-leading.s3"],
+      "skillIds": ["satz.l4.voice-leading.s2"],
       "bodyKey": "content.levelFour.units.voiceLeading.parallelsBody",
       "examples": [
         {
@@ -13204,10 +13112,10 @@
     },
     {
       "id": "satz.l4.figured-bass.card-sixfour",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.figuredBass.sixFourTitle",
-      "skillIds": ["satz.l4.figured-bass.s3"],
+      "skillIds": ["satz.l4.figured-bass.s2"],
       "bodyKey": "content.levelFour.units.figuredBass.sixFourBody",
       "examples": [
         {
@@ -13260,10 +13168,10 @@
     },
     {
       "id": "forms.l4.sonata.card-recapitulation",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.sonata.recapitulationTitle",
-      "skillIds": ["forms.l4.sonata.s3"],
+      "skillIds": ["forms.l4.sonata.s2"],
       "bodyKey": "content.levelFour.units.sonata.recapitulationBody",
       "examples": [
         {
@@ -13283,6 +13191,20 @@
         {
           "score": "treble | 4/4 | G4/2 C5/2",
           "captionKey": "content.levelFour.units.sonata.codaCaption"
+        }
+      ]
+    },
+    {
+      "id": "forms.l4.sonata.card-secondtheme",
+      "contentVersion": 43,
+      "status": "entwurf",
+      "titleKey": "content.levelFour.units.sonata.secondThemeTitle",
+      "skillIds": ["forms.l4.sonata.s1"],
+      "bodyKey": "content.levelFour.units.sonata.secondThemeBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | G4/4 B4/4 D5/4 G5/4",
+          "captionKey": "content.levelFour.units.sonata.secondThemeCaption"
         }
       ]
     },
@@ -13316,10 +13238,10 @@
     },
     {
       "id": "analysis.l4.score.card-harmonic",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.analysis.harmonicTitle",
-      "skillIds": ["analysis.l4.score.s3"],
+      "skillIds": ["analysis.l4.score.s2"],
       "bodyKey": "content.levelFour.units.analysis.harmonicBody",
       "examples": [
         {
@@ -13339,6 +13261,20 @@
         {
           "score": "treble | 4/4 | C4/4 D4/4 E4/4 G4/4",
           "captionKey": "content.levelFour.units.analysis.evidenceCaption"
+        }
+      ]
+    },
+    {
+      "id": "analysis.l4.score.card-sequence",
+      "contentVersion": 43,
+      "status": "entwurf",
+      "titleKey": "content.levelFour.units.analysis.sequenceTitle",
+      "skillIds": ["analysis.l4.score.s1"],
+      "bodyKey": "content.levelFour.units.analysis.sequenceBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | C4/4 D4/4 E4/2 | D4/4 E4/4 F4/2 | E4/4 F4/4 G4/2",
+          "captionKey": "content.levelFour.units.analysis.sequenceCaption"
         }
       ]
     },
@@ -13455,6 +13391,20 @@
       ]
     },
     {
+      "id": "instruments.l4.orchestration.card-register",
+      "contentVersion": 43,
+      "status": "entwurf",
+      "titleKey": "content.levelFour.units.orchestration.registerTitle",
+      "skillIds": ["instruments.l4.orchestration.s1"],
+      "bodyKey": "content.levelFour.units.orchestration.registerBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | G4/2 G5/2",
+          "captionKey": "content.levelFour.units.orchestration.registerCaption"
+        }
+      ]
+    },
+    {
       "id": "acoustics.l4.tuning.card-harmonics",
       "contentVersion": 17,
       "status": "entwurf",
@@ -13484,10 +13434,10 @@
     },
     {
       "id": "acoustics.l4.tuning.card-equal",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.tuning.equalTitle",
-      "skillIds": ["acoustics.l4.tuning.s3"],
+      "skillIds": ["acoustics.l4.tuning.s2"],
       "bodyKey": "content.levelFour.units.tuning.equalBody",
       "examples": [
         {
@@ -13511,6 +13461,20 @@
       ]
     },
     {
+      "id": "acoustics.l4.tuning.card-fundamental",
+      "contentVersion": 43,
+      "status": "entwurf",
+      "titleKey": "content.levelFour.units.tuning.fundamentalTitle",
+      "skillIds": ["acoustics.l4.tuning.s1"],
+      "bodyKey": "content.levelFour.units.tuning.fundamentalBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | C4/4 C5/4 G5/4 C6/4",
+          "captionKey": "content.levelFour.units.tuning.fundamentalCaption"
+        }
+      ]
+    },
+    {
       "id": "aural.l4.preparation.card-intervals",
       "contentVersion": 17,
       "status": "entwurf",
@@ -13526,10 +13490,10 @@
     },
     {
       "id": "aural.l4.preparation.card-chords",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.chordsTitle",
-      "skillIds": ["aural.l4.preparation.s2"],
+      "skillIds": ["aural.l4.preparation.s1"],
       "bodyKey": "content.levelFour.units.examAural.chordsBody",
       "examples": [
         {
@@ -13540,10 +13504,10 @@
     },
     {
       "id": "aural.l4.preparation.card-dictation",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.dictationTitle",
-      "skillIds": ["aural.l4.preparation.s3"],
+      "skillIds": ["aural.l4.preparation.s2"],
       "bodyKey": "content.levelFour.units.examAural.dictationBody",
       "examples": [
         {
@@ -13596,10 +13560,10 @@
     },
     {
       "id": "history.l4.survey.card-recording",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.historySurvey.recordingTitle",
-      "skillIds": ["history.l4.survey.s3"],
+      "skillIds": ["history.l4.survey.s2"],
       "bodyKey": "content.levelFour.units.historySurvey.recordingBody",
       "examples": [
         {
@@ -18399,7 +18363,7 @@
     },
     {
       "id": "forms.l4.sonata.article",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.sonata.articleTitle",
       "skillIds": ["forms.l4.sonata.s1", "forms.l4.sonata.s2", "forms.l4.sonata.s3"],
@@ -18411,6 +18375,16 @@
             {
               "score": "treble | 4/4 | C4/4 E4/4 G4/4 C5/4",
               "captionKey": "content.levelFour.units.sonata.expositionCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelFour.units.sonata.secondThemeTitle",
+          "bodyKey": "content.levelFour.units.sonata.secondThemeBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/4 B4/4 D5/4 G5/4",
+              "captionKey": "content.levelFour.units.sonata.secondThemeCaption"
             }
           ]
         },
@@ -18448,7 +18422,7 @@
     },
     {
       "id": "analysis.l4.score.article",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.analysis.articleTitle",
       "skillIds": ["analysis.l4.score.s1", "analysis.l4.score.s2", "analysis.l4.score.s3"],
@@ -18460,6 +18434,16 @@
             {
               "score": "treble | 4/4 | C4/4 D4/4 E4/2 | D4/4 E4/4 F4/2",
               "captionKey": "content.levelFour.units.analysis.motivicCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelFour.units.analysis.sequenceTitle",
+          "bodyKey": "content.levelFour.units.analysis.sequenceBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/4 D4/4 E4/2 | D4/4 E4/4 F4/2 | E4/4 F4/4 G4/2",
+              "captionKey": "content.levelFour.units.analysis.sequenceCaption"
             }
           ]
         },
@@ -18546,7 +18530,7 @@
     },
     {
       "id": "instruments.l4.orchestration.article",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.orchestration.articleTitle",
       "skillIds": [
@@ -18562,6 +18546,16 @@
             {
               "score": "treble | 4/4 | G4/4 C5/4 E5/4 G5/4",
               "captionKey": "content.levelFour.units.orchestration.rangeCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelFour.units.orchestration.registerTitle",
+          "bodyKey": "content.levelFour.units.orchestration.registerBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/2 G5/2",
+              "captionKey": "content.levelFour.units.orchestration.registerCaption"
             }
           ]
         },
@@ -18599,7 +18593,7 @@
     },
     {
       "id": "acoustics.l4.tuning.article",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.tuning.articleTitle",
       "skillIds": ["acoustics.l4.tuning.s1", "acoustics.l4.tuning.s2", "acoustics.l4.tuning.s3"],
@@ -18611,6 +18605,16 @@
             {
               "score": "treble | 4/4 | C4/2 C5/2",
               "captionKey": "content.levelFour.units.tuning.harmonicsCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelFour.units.tuning.fundamentalTitle",
+          "bodyKey": "content.levelFour.units.tuning.fundamentalBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/4 C5/4 G5/4 C6/4",
+              "captionKey": "content.levelFour.units.tuning.fundamentalCaption"
             }
           ]
         },
@@ -20795,191 +20799,131 @@
     },
     {
       "id": "notation.l4.multivoice.lesson1",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.multivoice.lesson1",
       "unitId": "notation.l4.multivoice",
-      "skillIds": [
-        "notation.l4.multivoice.s1",
-        "notation.l4.multivoice.s2",
-        "notation.l4.multivoice.s3"
-      ],
+      "skillIds": ["notation.l4.multivoice.s1"],
       "introductionCardIds": [
         "notation.l4.multivoice.card-voices",
-        "notation.l4.multivoice.card-alignment",
-        "notation.l4.multivoice.card-clefs",
-        "notation.l4.multivoice.card-systems"
+        "notation.l4.multivoice.card-alignment"
       ],
       "exerciseSetIds": ["notation.l4.multivoice.lesson1.exercises"]
     },
     {
       "id": "notation.l4.multivoice.lesson2",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.multivoice.lesson2",
       "unitId": "notation.l4.multivoice",
-      "skillIds": [
-        "notation.l4.multivoice.s1",
-        "notation.l4.multivoice.s2",
-        "notation.l4.multivoice.s3"
-      ],
-      "introductionCardIds": [
-        "notation.l4.multivoice.card-voices",
-        "notation.l4.multivoice.card-alignment",
-        "notation.l4.multivoice.card-clefs",
-        "notation.l4.multivoice.card-systems"
-      ],
+      "skillIds": ["notation.l4.multivoice.s2"],
+      "introductionCardIds": ["notation.l4.multivoice.card-clefs"],
       "exerciseSetIds": ["notation.l4.multivoice.lesson2.exercises"]
     },
     {
       "id": "notation.l4.multivoice.lesson3",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.multivoice.lesson3",
       "unitId": "notation.l4.multivoice",
-      "skillIds": [
-        "notation.l4.multivoice.s1",
-        "notation.l4.multivoice.s2",
-        "notation.l4.multivoice.s3"
-      ],
-      "introductionCardIds": [
-        "notation.l4.multivoice.card-voices",
-        "notation.l4.multivoice.card-alignment",
-        "notation.l4.multivoice.card-clefs",
-        "notation.l4.multivoice.card-systems"
-      ],
+      "skillIds": ["notation.l4.multivoice.s3"],
+      "introductionCardIds": ["notation.l4.multivoice.card-systems"],
       "exerciseSetIds": ["notation.l4.multivoice.lesson3.exercises"]
     },
     {
       "id": "rhythm.l4.complex.lesson1",
-      "contentVersion": 37,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.complexRhythm.lesson1",
       "unitId": "rhythm.l4.complex",
-      "skillIds": ["rhythm.l4.complex.s1", "rhythm.l4.complex.s2", "rhythm.l4.complex.s3"],
-      "introductionCardIds": [
-        "rhythm.l4.complex.card-subdivision",
-        "rhythm.l4.complex.card-tuplet",
-        "rhythm.l4.complex.card-syncopation",
-        "rhythm.l4.complex.card-hemiola"
-      ],
+      "skillIds": ["rhythm.l4.complex.s1"],
+      "introductionCardIds": ["rhythm.l4.complex.card-subdivision"],
       "exerciseSetIds": ["rhythm.l4.complex.lesson1.exercises"]
     },
     {
       "id": "rhythm.l4.complex.lesson2",
-      "contentVersion": 37,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.complexRhythm.lesson2",
       "unitId": "rhythm.l4.complex",
-      "skillIds": ["rhythm.l4.complex.s1", "rhythm.l4.complex.s2", "rhythm.l4.complex.s3"],
+      "skillIds": ["rhythm.l4.complex.s2"],
       "introductionCardIds": [
-        "rhythm.l4.complex.card-subdivision",
         "rhythm.l4.complex.card-tuplet",
-        "rhythm.l4.complex.card-syncopation",
-        "rhythm.l4.complex.card-hemiola"
+        "rhythm.l4.complex.card-syncopation"
       ],
       "exerciseSetIds": ["rhythm.l4.complex.lesson2.exercises"]
     },
     {
       "id": "rhythm.l4.complex.lesson3",
-      "contentVersion": 37,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.complexRhythm.lesson3",
       "unitId": "rhythm.l4.complex",
-      "skillIds": ["rhythm.l4.complex.s1", "rhythm.l4.complex.s2", "rhythm.l4.complex.s3"],
-      "introductionCardIds": [
-        "rhythm.l4.complex.card-subdivision",
-        "rhythm.l4.complex.card-tuplet",
-        "rhythm.l4.complex.card-syncopation",
-        "rhythm.l4.complex.card-hemiola"
-      ],
+      "skillIds": ["rhythm.l4.complex.s3"],
+      "introductionCardIds": ["rhythm.l4.complex.card-hemiola"],
       "exerciseSetIds": ["rhythm.l4.complex.lesson3.exercises"]
     },
     {
       "id": "chords.l4.extensions.lesson1",
-      "contentVersion": 39,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.extendedChords.lesson1",
       "unitId": "chords.l4.extensions",
-      "skillIds": ["chords.l4.extensions.s1", "chords.l4.extensions.s2", "chords.l4.extensions.s3"],
+      "skillIds": ["chords.l4.extensions.s1"],
       "introductionCardIds": [
         "chords.l4.extensions.card-ninth",
-        "chords.l4.extensions.card-inversions",
-        "chords.l4.extensions.card-altered",
-        "chords.l4.extensions.card-spacing"
+        "chords.l4.extensions.card-altered"
       ],
       "exerciseSetIds": ["chords.l4.extensions.lesson1.exercises"]
     },
     {
       "id": "chords.l4.extensions.lesson2",
-      "contentVersion": 40,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.extendedChords.lesson2",
       "unitId": "chords.l4.extensions",
-      "skillIds": ["chords.l4.extensions.s1", "chords.l4.extensions.s2", "chords.l4.extensions.s3"],
-      "introductionCardIds": [
-        "chords.l4.extensions.card-ninth",
-        "chords.l4.extensions.card-inversions",
-        "chords.l4.extensions.card-altered",
-        "chords.l4.extensions.card-spacing"
-      ],
+      "skillIds": ["chords.l4.extensions.s2"],
+      "introductionCardIds": ["chords.l4.extensions.card-inversions"],
       "exerciseSetIds": ["chords.l4.extensions.lesson2.exercises"]
     },
     {
       "id": "chords.l4.extensions.lesson3",
-      "contentVersion": 39,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.extendedChords.lesson3",
       "unitId": "chords.l4.extensions",
-      "skillIds": ["chords.l4.extensions.s1", "chords.l4.extensions.s2", "chords.l4.extensions.s3"],
-      "introductionCardIds": [
-        "chords.l4.extensions.card-ninth",
-        "chords.l4.extensions.card-inversions",
-        "chords.l4.extensions.card-altered",
-        "chords.l4.extensions.card-spacing"
-      ],
+      "skillIds": ["chords.l4.extensions.s3"],
+      "introductionCardIds": ["chords.l4.extensions.card-spacing"],
       "exerciseSetIds": ["chords.l4.extensions.lesson3.exercises"]
     },
     {
       "id": "harmony.l4.applied.lesson1",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.appliedHarmony.lesson1",
       "unitId": "harmony.l4.applied",
-      "skillIds": ["harmony.l4.applied.s1", "harmony.l4.applied.s2", "harmony.l4.applied.s3"],
-      "introductionCardIds": [
-        "harmony.l4.applied.card-secondary",
-        "harmony.l4.applied.card-pivot",
-        "harmony.l4.applied.card-confirmation",
-        "harmony.l4.applied.card-cadence"
-      ],
+      "skillIds": ["harmony.l4.applied.s1"],
+      "introductionCardIds": ["harmony.l4.applied.card-secondary"],
       "exerciseSetIds": ["harmony.l4.applied.lesson1.exercises"]
     },
     {
       "id": "harmony.l4.applied.lesson2",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.appliedHarmony.lesson2",
       "unitId": "harmony.l4.applied",
-      "skillIds": ["harmony.l4.applied.s1", "harmony.l4.applied.s2", "harmony.l4.applied.s3"],
-      "introductionCardIds": [
-        "harmony.l4.applied.card-secondary",
-        "harmony.l4.applied.card-pivot",
-        "harmony.l4.applied.card-confirmation",
-        "harmony.l4.applied.card-cadence"
-      ],
+      "skillIds": ["harmony.l4.applied.s2"],
+      "introductionCardIds": ["harmony.l4.applied.card-pivot"],
       "exerciseSetIds": ["harmony.l4.applied.lesson2.exercises"]
     },
     {
       "id": "harmony.l4.applied.lesson3",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.appliedHarmony.lesson3",
       "unitId": "harmony.l4.applied",
-      "skillIds": ["harmony.l4.applied.s1", "harmony.l4.applied.s2", "harmony.l4.applied.s3"],
+      "skillIds": ["harmony.l4.applied.s3"],
       "introductionCardIds": [
-        "harmony.l4.applied.card-secondary",
-        "harmony.l4.applied.card-pivot",
         "harmony.l4.applied.card-confirmation",
         "harmony.l4.applied.card-cadence"
       ],
@@ -20987,236 +20931,161 @@
     },
     {
       "id": "satz.l4.voice-leading.lesson1",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.voiceLeading.lesson1",
       "unitId": "satz.l4.voice-leading",
-      "skillIds": [
-        "satz.l4.voice-leading.s1",
-        "satz.l4.voice-leading.s2",
-        "satz.l4.voice-leading.s3"
-      ],
+      "skillIds": ["satz.l4.voice-leading.s1"],
       "introductionCardIds": [
         "satz.l4.voice-leading.card-common",
-        "satz.l4.voice-leading.card-leading",
-        "satz.l4.voice-leading.card-parallels",
-        "satz.l4.voice-leading.card-range"
+        "satz.l4.voice-leading.card-leading"
       ],
       "exerciseSetIds": ["satz.l4.voice-leading.lesson1.exercises"]
     },
     {
       "id": "satz.l4.voice-leading.lesson2",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.voiceLeading.lesson2",
       "unitId": "satz.l4.voice-leading",
-      "skillIds": [
-        "satz.l4.voice-leading.s1",
-        "satz.l4.voice-leading.s2",
-        "satz.l4.voice-leading.s3"
-      ],
-      "introductionCardIds": [
-        "satz.l4.voice-leading.card-common",
-        "satz.l4.voice-leading.card-leading",
-        "satz.l4.voice-leading.card-parallels",
-        "satz.l4.voice-leading.card-range"
-      ],
+      "skillIds": ["satz.l4.voice-leading.s2"],
+      "introductionCardIds": ["satz.l4.voice-leading.card-parallels"],
       "exerciseSetIds": ["satz.l4.voice-leading.lesson2.exercises"]
     },
     {
       "id": "satz.l4.voice-leading.lesson3",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.voiceLeading.lesson3",
       "unitId": "satz.l4.voice-leading",
-      "skillIds": [
-        "satz.l4.voice-leading.s1",
-        "satz.l4.voice-leading.s2",
-        "satz.l4.voice-leading.s3"
-      ],
-      "introductionCardIds": [
-        "satz.l4.voice-leading.card-common",
-        "satz.l4.voice-leading.card-leading",
-        "satz.l4.voice-leading.card-parallels",
-        "satz.l4.voice-leading.card-range"
-      ],
+      "skillIds": ["satz.l4.voice-leading.s3"],
+      "introductionCardIds": ["satz.l4.voice-leading.card-range"],
       "exerciseSetIds": ["satz.l4.voice-leading.lesson3.exercises"]
     },
     {
       "id": "satz.l4.figured-bass.lesson1",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.figuredBass.lesson1",
       "unitId": "satz.l4.figured-bass",
-      "skillIds": ["satz.l4.figured-bass.s1", "satz.l4.figured-bass.s2", "satz.l4.figured-bass.s3"],
-      "introductionCardIds": [
-        "satz.l4.figured-bass.card-bass",
-        "satz.l4.figured-bass.card-six",
-        "satz.l4.figured-bass.card-sixfour",
-        "satz.l4.figured-bass.card-realisation"
-      ],
+      "skillIds": ["satz.l4.figured-bass.s1"],
+      "introductionCardIds": ["satz.l4.figured-bass.card-bass"],
       "exerciseSetIds": ["satz.l4.figured-bass.lesson1.exercises"]
     },
     {
       "id": "satz.l4.figured-bass.lesson2",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.figuredBass.lesson2",
       "unitId": "satz.l4.figured-bass",
-      "skillIds": ["satz.l4.figured-bass.s1", "satz.l4.figured-bass.s2", "satz.l4.figured-bass.s3"],
-      "introductionCardIds": [
-        "satz.l4.figured-bass.card-bass",
-        "satz.l4.figured-bass.card-six",
-        "satz.l4.figured-bass.card-sixfour",
-        "satz.l4.figured-bass.card-realisation"
-      ],
+      "skillIds": ["satz.l4.figured-bass.s2"],
+      "introductionCardIds": ["satz.l4.figured-bass.card-six", "satz.l4.figured-bass.card-sixfour"],
       "exerciseSetIds": ["satz.l4.figured-bass.lesson2.exercises"]
     },
     {
       "id": "satz.l4.figured-bass.lesson3",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.figuredBass.lesson3",
       "unitId": "satz.l4.figured-bass",
-      "skillIds": ["satz.l4.figured-bass.s1", "satz.l4.figured-bass.s2", "satz.l4.figured-bass.s3"],
-      "introductionCardIds": [
-        "satz.l4.figured-bass.card-bass",
-        "satz.l4.figured-bass.card-six",
-        "satz.l4.figured-bass.card-sixfour",
-        "satz.l4.figured-bass.card-realisation"
-      ],
+      "skillIds": ["satz.l4.figured-bass.s3"],
+      "introductionCardIds": ["satz.l4.figured-bass.card-realisation"],
       "exerciseSetIds": ["satz.l4.figured-bass.lesson3.exercises"]
     },
     {
       "id": "forms.l4.sonata.lesson1",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.sonata.lesson1",
       "unitId": "forms.l4.sonata",
-      "skillIds": ["forms.l4.sonata.s1", "forms.l4.sonata.s2", "forms.l4.sonata.s3"],
+      "skillIds": ["forms.l4.sonata.s1"],
       "introductionCardIds": [
         "forms.l4.sonata.card-exposition",
-        "forms.l4.sonata.card-development",
-        "forms.l4.sonata.card-recapitulation",
-        "forms.l4.sonata.card-coda"
+        "forms.l4.sonata.card-secondtheme"
       ],
       "exerciseSetIds": ["forms.l4.sonata.lesson1.exercises"]
     },
     {
       "id": "forms.l4.sonata.lesson2",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.sonata.lesson2",
       "unitId": "forms.l4.sonata",
-      "skillIds": ["forms.l4.sonata.s1", "forms.l4.sonata.s2", "forms.l4.sonata.s3"],
+      "skillIds": ["forms.l4.sonata.s2"],
       "introductionCardIds": [
-        "forms.l4.sonata.card-exposition",
         "forms.l4.sonata.card-development",
-        "forms.l4.sonata.card-recapitulation",
-        "forms.l4.sonata.card-coda"
+        "forms.l4.sonata.card-recapitulation"
       ],
       "exerciseSetIds": ["forms.l4.sonata.lesson2.exercises"]
     },
     {
       "id": "forms.l4.sonata.lesson3",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.sonata.lesson3",
       "unitId": "forms.l4.sonata",
-      "skillIds": ["forms.l4.sonata.s1", "forms.l4.sonata.s2", "forms.l4.sonata.s3"],
-      "introductionCardIds": [
-        "forms.l4.sonata.card-exposition",
-        "forms.l4.sonata.card-development",
-        "forms.l4.sonata.card-recapitulation",
-        "forms.l4.sonata.card-coda"
-      ],
+      "skillIds": ["forms.l4.sonata.s3"],
+      "introductionCardIds": ["forms.l4.sonata.card-coda"],
       "exerciseSetIds": ["forms.l4.sonata.lesson3.exercises"]
     },
     {
       "id": "analysis.l4.score.lesson1",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.analysis.lesson1",
       "unitId": "analysis.l4.score",
-      "skillIds": ["analysis.l4.score.s1", "analysis.l4.score.s2", "analysis.l4.score.s3"],
-      "introductionCardIds": [
-        "analysis.l4.score.card-motivic",
-        "analysis.l4.score.card-phrase",
-        "analysis.l4.score.card-harmonic",
-        "analysis.l4.score.card-evidence"
-      ],
+      "skillIds": ["analysis.l4.score.s1"],
+      "introductionCardIds": ["analysis.l4.score.card-motivic", "analysis.l4.score.card-sequence"],
       "exerciseSetIds": ["analysis.l4.score.lesson1.exercises"]
     },
     {
       "id": "analysis.l4.score.lesson2",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.analysis.lesson2",
       "unitId": "analysis.l4.score",
-      "skillIds": ["analysis.l4.score.s1", "analysis.l4.score.s2", "analysis.l4.score.s3"],
-      "introductionCardIds": [
-        "analysis.l4.score.card-motivic",
-        "analysis.l4.score.card-phrase",
-        "analysis.l4.score.card-harmonic",
-        "analysis.l4.score.card-evidence"
-      ],
+      "skillIds": ["analysis.l4.score.s2"],
+      "introductionCardIds": ["analysis.l4.score.card-phrase", "analysis.l4.score.card-harmonic"],
       "exerciseSetIds": ["analysis.l4.score.lesson2.exercises"]
     },
     {
       "id": "analysis.l4.score.lesson3",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.analysis.lesson3",
       "unitId": "analysis.l4.score",
-      "skillIds": ["analysis.l4.score.s1", "analysis.l4.score.s2", "analysis.l4.score.s3"],
-      "introductionCardIds": [
-        "analysis.l4.score.card-motivic",
-        "analysis.l4.score.card-phrase",
-        "analysis.l4.score.card-harmonic",
-        "analysis.l4.score.card-evidence"
-      ],
+      "skillIds": ["analysis.l4.score.s3"],
+      "introductionCardIds": ["analysis.l4.score.card-evidence"],
       "exerciseSetIds": ["analysis.l4.score.lesson3.exercises"]
     },
     {
       "id": "jazzpop.l4.voicings.lesson1",
-      "contentVersion": 39,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.jazzVoicings.lesson1",
       "unitId": "jazzpop.l4.voicings",
-      "skillIds": ["jazzpop.l4.voicings.s1", "jazzpop.l4.voicings.s2", "jazzpop.l4.voicings.s3"],
-      "introductionCardIds": [
-        "jazzpop.l4.voicings.card-guidetones",
-        "jazzpop.l4.voicings.card-extensions",
-        "jazzpop.l4.voicings.card-twofiveone",
-        "jazzpop.l4.voicings.card-leadsheet"
-      ],
+      "skillIds": ["jazzpop.l4.voicings.s1"],
+      "introductionCardIds": ["jazzpop.l4.voicings.card-guidetones"],
       "exerciseSetIds": ["jazzpop.l4.voicings.lesson1.exercises"]
     },
     {
       "id": "jazzpop.l4.voicings.lesson2",
-      "contentVersion": 40,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.jazzVoicings.lesson2",
       "unitId": "jazzpop.l4.voicings",
-      "skillIds": ["jazzpop.l4.voicings.s1", "jazzpop.l4.voicings.s2", "jazzpop.l4.voicings.s3"],
-      "introductionCardIds": [
-        "jazzpop.l4.voicings.card-guidetones",
-        "jazzpop.l4.voicings.card-extensions",
-        "jazzpop.l4.voicings.card-twofiveone",
-        "jazzpop.l4.voicings.card-leadsheet"
-      ],
+      "skillIds": ["jazzpop.l4.voicings.s2"],
+      "introductionCardIds": ["jazzpop.l4.voicings.card-extensions"],
       "exerciseSetIds": ["jazzpop.l4.voicings.lesson2.exercises"]
     },
     {
       "id": "jazzpop.l4.voicings.lesson3",
-      "contentVersion": 39,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.jazzVoicings.lesson3",
       "unitId": "jazzpop.l4.voicings",
-      "skillIds": ["jazzpop.l4.voicings.s1", "jazzpop.l4.voicings.s2", "jazzpop.l4.voicings.s3"],
+      "skillIds": ["jazzpop.l4.voicings.s3"],
       "introductionCardIds": [
-        "jazzpop.l4.voicings.card-guidetones",
-        "jazzpop.l4.voicings.card-extensions",
         "jazzpop.l4.voicings.card-twofiveone",
         "jazzpop.l4.voicings.card-leadsheet"
       ],
@@ -21224,56 +21093,35 @@
     },
     {
       "id": "instruments.l4.orchestration.lesson1",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.orchestration.lesson1",
       "unitId": "instruments.l4.orchestration",
-      "skillIds": [
-        "instruments.l4.orchestration.s1",
-        "instruments.l4.orchestration.s2",
-        "instruments.l4.orchestration.s3"
-      ],
+      "skillIds": ["instruments.l4.orchestration.s1"],
       "introductionCardIds": [
         "instruments.l4.orchestration.card-range",
-        "instruments.l4.orchestration.card-doubling",
-        "instruments.l4.orchestration.card-transposing",
-        "instruments.l4.orchestration.card-score"
+        "instruments.l4.orchestration.card-register"
       ],
       "exerciseSetIds": ["instruments.l4.orchestration.lesson1.exercises"]
     },
     {
       "id": "instruments.l4.orchestration.lesson2",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.orchestration.lesson2",
       "unitId": "instruments.l4.orchestration",
-      "skillIds": [
-        "instruments.l4.orchestration.s1",
-        "instruments.l4.orchestration.s2",
-        "instruments.l4.orchestration.s3"
-      ],
-      "introductionCardIds": [
-        "instruments.l4.orchestration.card-range",
-        "instruments.l4.orchestration.card-doubling",
-        "instruments.l4.orchestration.card-transposing",
-        "instruments.l4.orchestration.card-score"
-      ],
+      "skillIds": ["instruments.l4.orchestration.s2"],
+      "introductionCardIds": ["instruments.l4.orchestration.card-doubling"],
       "exerciseSetIds": ["instruments.l4.orchestration.lesson2.exercises"]
     },
     {
       "id": "instruments.l4.orchestration.lesson3",
-      "contentVersion": 34,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.orchestration.lesson3",
       "unitId": "instruments.l4.orchestration",
-      "skillIds": [
-        "instruments.l4.orchestration.s1",
-        "instruments.l4.orchestration.s2",
-        "instruments.l4.orchestration.s3"
-      ],
+      "skillIds": ["instruments.l4.orchestration.s3"],
       "introductionCardIds": [
-        "instruments.l4.orchestration.card-range",
-        "instruments.l4.orchestration.card-doubling",
         "instruments.l4.orchestration.card-transposing",
         "instruments.l4.orchestration.card-score"
       ],
@@ -21281,138 +21129,102 @@
     },
     {
       "id": "acoustics.l4.tuning.lesson1",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.tuning.lesson1",
       "unitId": "acoustics.l4.tuning",
-      "skillIds": ["acoustics.l4.tuning.s1", "acoustics.l4.tuning.s2", "acoustics.l4.tuning.s3"],
+      "skillIds": ["acoustics.l4.tuning.s1"],
       "introductionCardIds": [
         "acoustics.l4.tuning.card-harmonics",
-        "acoustics.l4.tuning.card-purefifth",
-        "acoustics.l4.tuning.card-equal",
-        "acoustics.l4.tuning.card-meantone"
+        "acoustics.l4.tuning.card-fundamental"
       ],
       "exerciseSetIds": ["acoustics.l4.tuning.lesson1.exercises"]
     },
     {
       "id": "acoustics.l4.tuning.lesson2",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.tuning.lesson2",
       "unitId": "acoustics.l4.tuning",
-      "skillIds": ["acoustics.l4.tuning.s1", "acoustics.l4.tuning.s2", "acoustics.l4.tuning.s3"],
+      "skillIds": ["acoustics.l4.tuning.s2"],
       "introductionCardIds": [
-        "acoustics.l4.tuning.card-harmonics",
         "acoustics.l4.tuning.card-purefifth",
-        "acoustics.l4.tuning.card-equal",
-        "acoustics.l4.tuning.card-meantone"
+        "acoustics.l4.tuning.card-equal"
       ],
       "exerciseSetIds": ["acoustics.l4.tuning.lesson2.exercises"]
     },
     {
       "id": "acoustics.l4.tuning.lesson3",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.tuning.lesson3",
       "unitId": "acoustics.l4.tuning",
-      "skillIds": ["acoustics.l4.tuning.s1", "acoustics.l4.tuning.s2", "acoustics.l4.tuning.s3"],
-      "introductionCardIds": [
-        "acoustics.l4.tuning.card-harmonics",
-        "acoustics.l4.tuning.card-purefifth",
-        "acoustics.l4.tuning.card-equal",
-        "acoustics.l4.tuning.card-meantone"
-      ],
+      "skillIds": ["acoustics.l4.tuning.s3"],
+      "introductionCardIds": ["acoustics.l4.tuning.card-meantone"],
       "exerciseSetIds": ["acoustics.l4.tuning.lesson3.exercises"]
     },
     {
       "id": "aural.l4.preparation.lesson1",
-      "contentVersion": 39,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.lesson1",
       "unitId": "aural.l4.preparation",
-      "skillIds": ["aural.l4.preparation.s1", "aural.l4.preparation.s2", "aural.l4.preparation.s3"],
+      "skillIds": ["aural.l4.preparation.s1"],
       "introductionCardIds": [
         "aural.l4.preparation.card-intervals",
-        "aural.l4.preparation.card-chords",
-        "aural.l4.preparation.card-dictation",
-        "aural.l4.preparation.card-sight"
+        "aural.l4.preparation.card-chords"
       ],
       "exerciseSetIds": ["aural.l4.preparation.lesson1.exercises"]
     },
     {
       "id": "aural.l4.preparation.lesson2",
-      "contentVersion": 37,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.lesson2",
       "unitId": "aural.l4.preparation",
-      "skillIds": ["aural.l4.preparation.s1", "aural.l4.preparation.s2", "aural.l4.preparation.s3"],
-      "introductionCardIds": [
-        "aural.l4.preparation.card-intervals",
-        "aural.l4.preparation.card-chords",
-        "aural.l4.preparation.card-dictation",
-        "aural.l4.preparation.card-sight"
-      ],
+      "skillIds": ["aural.l4.preparation.s2"],
+      "introductionCardIds": ["aural.l4.preparation.card-dictation"],
       "exerciseSetIds": ["aural.l4.preparation.lesson2.exercises"]
     },
     {
       "id": "aural.l4.preparation.lesson3",
-      "contentVersion": 41,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.lesson3",
       "unitId": "aural.l4.preparation",
-      "skillIds": ["aural.l4.preparation.s1", "aural.l4.preparation.s2", "aural.l4.preparation.s3"],
-      "introductionCardIds": [
-        "aural.l4.preparation.card-intervals",
-        "aural.l4.preparation.card-chords",
-        "aural.l4.preparation.card-dictation",
-        "aural.l4.preparation.card-sight"
-      ],
+      "skillIds": ["aural.l4.preparation.s3"],
+      "introductionCardIds": ["aural.l4.preparation.card-sight"],
       "exerciseSetIds": ["aural.l4.preparation.lesson3.exercises"],
       "distinctTasks": true
     },
     {
       "id": "history.l4.survey.lesson1",
-      "contentVersion": 17,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.historySurvey.lesson1",
       "unitId": "history.l4.survey",
-      "skillIds": ["history.l4.survey.s1", "history.l4.survey.s2", "history.l4.survey.s3"],
-      "introductionCardIds": [
-        "history.l4.survey.card-context",
-        "history.l4.survey.card-edition",
-        "history.l4.survey.card-recording",
-        "history.l4.survey.card-uncertainty"
-      ],
+      "skillIds": ["history.l4.survey.s1"],
+      "introductionCardIds": ["history.l4.survey.card-context"],
       "exerciseSetIds": ["history.l4.survey.lesson1.exercises"]
     },
     {
       "id": "history.l4.survey.lesson2",
-      "contentVersion": 38,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.historySurvey.lesson2",
       "unitId": "history.l4.survey",
-      "skillIds": ["history.l4.survey.s1", "history.l4.survey.s2", "history.l4.survey.s3"],
-      "introductionCardIds": [
-        "history.l4.survey.card-context",
-        "history.l4.survey.card-edition",
-        "history.l4.survey.card-recording",
-        "history.l4.survey.card-uncertainty"
-      ],
+      "skillIds": ["history.l4.survey.s2"],
+      "introductionCardIds": ["history.l4.survey.card-edition", "history.l4.survey.card-recording"],
       "exerciseSetIds": ["history.l4.survey.lesson2.exercises"]
     },
     {
       "id": "history.l4.survey.lesson3",
-      "contentVersion": 38,
+      "contentVersion": 43,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.historySurvey.lesson3",
       "unitId": "history.l4.survey",
-      "skillIds": ["history.l4.survey.s1", "history.l4.survey.s2", "history.l4.survey.s3"],
-      "introductionCardIds": [
-        "history.l4.survey.card-context",
-        "history.l4.survey.card-edition",
-        "history.l4.survey.card-recording",
-        "history.l4.survey.card-uncertainty"
-      ],
+      "skillIds": ["history.l4.survey.s3"],
+      "introductionCardIds": ["history.l4.survey.card-uncertainty"],
       "exerciseSetIds": ["history.l4.survey.lesson3.exercises"]
     },
     {

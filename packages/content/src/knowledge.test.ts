@@ -22,13 +22,13 @@ describe('Wissensbasis und Quellenidentität', () => {
     expect(publicIndex.chunks).toHaveLength(0);
     expect(publicIndex.articleCount).toBe(0);
   });
-  it('erzeugt alle 63 Artikel und 380 Abschnitte in drei getrennten Sprachfassungen', async () => {
+  it('erzeugt alle 63 Artikel und 384 Abschnitte in drei getrennten Sprachfassungen', async () => {
     const preview = await buildKnowledgeSnapshot(catalogue, 'preview', text, digest);
     expect(preview.articleCount).toBe(63);
-    expect(preview.chunks).toHaveLength(1140);
-    expect(new Set(preview.chunks.map((c) => c.id)).size).toBe(1140);
+    expect(preview.chunks).toHaveLength(1152);
+    expect(new Set(preview.chunks.map((c) => c.id)).size).toBe(1152);
     for (const locale of ['de', 'en-US', 'en-GB'])
-      expect(preview.chunks.filter((c) => c.locale === locale)).toHaveLength(380);
+      expect(preview.chunks.filter((c) => c.locale === locale)).toHaveLength(384);
     expect(preview.chunks.every((c) => [1, 2, 3, 4, 5].includes(c.stage))).toBe(true);
   });
   it('ändert die Identität auch bei einer Textänderung ohne Versionsanhebung', async () => {

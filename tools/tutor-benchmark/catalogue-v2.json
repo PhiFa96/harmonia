@@ -12228,9 +12228,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Welcher Begriff passt zu dieser Erklärung? Notenschlüssel, die c¹ auf die mittlere beziehungsweise die vierte Linie legen und dieselben Linien so als andere Töne lesen lassen. Gib einen Hinweis ohne die Antwort zu verraten.",
-        "en-US": "Which concept matches this explanation? Two signs of the C family that place middle C on the middle line or on the fourth line, so the same lines are read as different pitches. Give one hint without the answer.",
-        "en-GB": "Which concept matches this explanation? Two signs of the C family that place middle C on the middle line or on the fourth line, so the same lines are read as different pitches. Give one hint without the answer."
+        "de": "Welcher Begriff passt zu dieser Erklärung? Gleichzeitig erklingende Noten stehen in der Partitur zeitlich übereinander; der waagerechte Abstand allein gibt keine genaue Dauer an. Gib einen Hinweis ohne die Antwort zu verraten.",
+        "en-US": "Which concept matches this explanation? Notes that sound together are placed above one another in a score; horizontal spacing alone does not give an exact duration. Give one hint without the answer.",
+        "en-GB": "Which concept matches this explanation? Notes that sound together are placed above one another in a score; horizontal spacing alone does not give an exact duration. Give one hint without the answer."
       },
       "scope": {
         "locale": "de",
@@ -12241,7 +12241,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson1",
-            "contentVersion": 34,
+            "contentVersion": 43,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12258,11 +12258,11 @@
         }
       ],
       "expectedFacts": {
-        "solution": "multivoice:clefs",
+        "solution": "multivoice:alignment",
         "wrongAnswer": "multivoice:voices",
         "evaluation": {
           "answer": "multivoice:voices",
-          "expected": "multivoice:clefs",
+          "expected": "multivoice:alignment",
           "validAnswer": true,
           "correct": false
         }
@@ -12276,9 +12276,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Welcher Begriff passt zu dieser Erklärung? Notenschlüssel, die c¹ auf die mittlere beziehungsweise die vierte Linie legen und dieselben Linien so als andere Töne lesen lassen. Meine bewertete Antwort war multivoice:voices. Erkläre den konkreten Fehler.",
-        "en-US": "Which concept matches this explanation? Two signs of the C family that place middle C on the middle line or on the fourth line, so the same lines are read as different pitches. My checked answer was multivoice:voices. Explain the specific error.",
-        "en-GB": "Which concept matches this explanation? Two signs of the C family that place middle C on the middle line or on the fourth line, so the same lines are read as different pitches. My checked answer was multivoice:voices. Explain the specific error."
+        "de": "Welcher Begriff passt zu dieser Erklärung? Gleichzeitig erklingende Noten stehen in der Partitur zeitlich übereinander; der waagerechte Abstand allein gibt keine genaue Dauer an. Meine bewertete Antwort war multivoice:voices. Erkläre den konkreten Fehler.",
+        "en-US": "Which concept matches this explanation? Notes that sound together are placed above one another in a score; horizontal spacing alone does not give an exact duration. My checked answer was multivoice:voices. Explain the specific error.",
+        "en-GB": "Which concept matches this explanation? Notes that sound together are placed above one another in a score; horizontal spacing alone does not give an exact duration. My checked answer was multivoice:voices. Explain the specific error."
       },
       "scope": {
         "locale": "de",
@@ -12289,7 +12289,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson1",
-            "contentVersion": 34,
+            "contentVersion": 43,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12306,11 +12306,11 @@
         }
       ],
       "expectedFacts": {
-        "solution": "multivoice:clefs",
+        "solution": "multivoice:alignment",
         "wrongAnswer": "multivoice:voices",
         "evaluation": {
           "answer": "multivoice:voices",
-          "expected": "multivoice:clefs",
+          "expected": "multivoice:alignment",
           "validAnswer": true,
           "correct": false
         }
@@ -12324,9 +12324,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Welcher Begriff passt zu dieser Erklärung? Notenschlüssel, die c¹ auf die mittlere beziehungsweise die vierte Linie legen und dieselben Linien so als andere Töne lesen lassen. Erkläre die geprüfte Lösung.",
-        "en-US": "Which concept matches this explanation? Two signs of the C family that place middle C on the middle line or on the fourth line, so the same lines are read as different pitches. Explain the verified solution.",
-        "en-GB": "Which concept matches this explanation? Two signs of the C family that place middle C on the middle line or on the fourth line, so the same lines are read as different pitches. Explain the verified solution."
+        "de": "Welcher Begriff passt zu dieser Erklärung? Gleichzeitig erklingende Noten stehen in der Partitur zeitlich übereinander; der waagerechte Abstand allein gibt keine genaue Dauer an. Erkläre die geprüfte Lösung.",
+        "en-US": "Which concept matches this explanation? Notes that sound together are placed above one another in a score; horizontal spacing alone does not give an exact duration. Explain the verified solution.",
+        "en-GB": "Which concept matches this explanation? Notes that sound together are placed above one another in a score; horizontal spacing alone does not give an exact duration. Explain the verified solution."
       },
       "scope": {
         "locale": "de",
@@ -12337,7 +12337,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson1",
-            "contentVersion": 34,
+            "contentVersion": 43,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12354,11 +12354,11 @@
         }
       ],
       "expectedFacts": {
-        "solution": "multivoice:clefs",
+        "solution": "multivoice:alignment",
         "wrongAnswer": "multivoice:voices",
         "evaluation": {
           "answer": "multivoice:voices",
-          "expected": "multivoice:clefs",
+          "expected": "multivoice:alignment",
           "validAnswer": true,
           "correct": false
         }
@@ -12372,9 +12372,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Ordne jedem Begriff die passende Erklärung zu. Jede Erklärung gehört genau zu einem Begriff. Gib einen Hinweis ohne die Antwort zu verraten.",
-        "en-US": "Match each concept with its explanation. Each explanation belongs to exactly one concept. Give one hint without the answer.",
-        "en-GB": "Match each concept with its explanation. Each explanation belongs to exactly one concept. Give one hint without the answer."
+        "de": "Welcher Ton steht im Alt- oder Tenorschlüssel an der gezeigten Position? Gib einen Hinweis ohne die Antwort zu verraten.",
+        "en-US": "Which pitch is written at this position in alto or tenor clef? Give one hint without the answer.",
+        "en-GB": "Which pitch is written at this position in alto or tenor clef? Give one hint without the answer."
       },
       "scope": {
         "locale": "de",
@@ -12385,16 +12385,16 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson2",
-            "contentVersion": 34,
+            "contentVersion": 43,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
           },
-          "answer": "match:multivoice:voices,multivoice:systems,multivoice:alignment",
+          "answer": "pitch:G4",
           "checked": false
         }
       },
-      "exerciseType": "MATCH",
+      "exerciseType": "CONTEXT_CHOICE",
       "calls": [
         {
           "name": "get_exercise_context",
@@ -12402,11 +12402,11 @@
         }
       ],
       "expectedFacts": {
-        "solution": "match:multivoice:alignment,multivoice:systems,multivoice:voices",
-        "wrongAnswer": "match:multivoice:voices,multivoice:systems,multivoice:alignment",
+        "solution": "pitch:C4",
+        "wrongAnswer": "pitch:G4",
         "evaluation": {
-          "answer": "match:multivoice:voices,multivoice:systems,multivoice:alignment",
-          "expected": "match:multivoice:alignment,multivoice:systems,multivoice:voices",
+          "answer": "pitch:G4",
+          "expected": "pitch:C4",
           "validAnswer": true,
           "correct": false
         }
@@ -12420,9 +12420,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Ordne jedem Begriff die passende Erklärung zu. Jede Erklärung gehört genau zu einem Begriff. Meine bewertete Antwort war match:multivoice:voices,multivoice:systems,multivoice:alignment. Erkläre den konkreten Fehler.",
-        "en-US": "Match each concept with its explanation. Each explanation belongs to exactly one concept. My checked answer was match:multivoice:voices,multivoice:systems,multivoice:alignment. Explain the specific error.",
-        "en-GB": "Match each concept with its explanation. Each explanation belongs to exactly one concept. My checked answer was match:multivoice:voices,multivoice:systems,multivoice:alignment. Explain the specific error."
+        "de": "Welcher Ton steht im Alt- oder Tenorschlüssel an der gezeigten Position? Meine bewertete Antwort war pitch:G4. Erkläre den konkreten Fehler.",
+        "en-US": "Which pitch is written at this position in alto or tenor clef? My checked answer was pitch:G4. Explain the specific error.",
+        "en-GB": "Which pitch is written at this position in alto or tenor clef? My checked answer was pitch:G4. Explain the specific error."
       },
       "scope": {
         "locale": "de",
@@ -12433,16 +12433,16 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson2",
-            "contentVersion": 34,
+            "contentVersion": 43,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
           },
-          "answer": "match:multivoice:voices,multivoice:systems,multivoice:alignment",
+          "answer": "pitch:G4",
           "checked": true
         }
       },
-      "exerciseType": "MATCH",
+      "exerciseType": "CONTEXT_CHOICE",
       "calls": [
         {
           "name": "get_exercise_context",
@@ -12450,11 +12450,11 @@
         }
       ],
       "expectedFacts": {
-        "solution": "match:multivoice:alignment,multivoice:systems,multivoice:voices",
-        "wrongAnswer": "match:multivoice:voices,multivoice:systems,multivoice:alignment",
+        "solution": "pitch:C4",
+        "wrongAnswer": "pitch:G4",
         "evaluation": {
-          "answer": "match:multivoice:voices,multivoice:systems,multivoice:alignment",
-          "expected": "match:multivoice:alignment,multivoice:systems,multivoice:voices",
+          "answer": "pitch:G4",
+          "expected": "pitch:C4",
           "validAnswer": true,
           "correct": false
         }
@@ -12468,9 +12468,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Ordne jedem Begriff die passende Erklärung zu. Jede Erklärung gehört genau zu einem Begriff. Erkläre die geprüfte Lösung.",
-        "en-US": "Match each concept with its explanation. Each explanation belongs to exactly one concept. Explain the verified solution.",
-        "en-GB": "Match each concept with its explanation. Each explanation belongs to exactly one concept. Explain the verified solution."
+        "de": "Welcher Ton steht im Alt- oder Tenorschlüssel an der gezeigten Position? Erkläre die geprüfte Lösung.",
+        "en-US": "Which pitch is written at this position in alto or tenor clef? Explain the verified solution.",
+        "en-GB": "Which pitch is written at this position in alto or tenor clef? Explain the verified solution."
       },
       "scope": {
         "locale": "de",
@@ -12481,16 +12481,16 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson2",
-            "contentVersion": 34,
+            "contentVersion": 43,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
           },
-          "answer": "match:multivoice:voices,multivoice:systems,multivoice:alignment",
+          "answer": "pitch:G4",
           "checked": false
         }
       },
-      "exerciseType": "MATCH",
+      "exerciseType": "CONTEXT_CHOICE",
       "calls": [
         {
           "name": "get_exercise_context",
@@ -12498,11 +12498,11 @@
         }
       ],
       "expectedFacts": {
-        "solution": "match:multivoice:alignment,multivoice:systems,multivoice:voices",
-        "wrongAnswer": "match:multivoice:voices,multivoice:systems,multivoice:alignment",
+        "solution": "pitch:C4",
+        "wrongAnswer": "pitch:G4",
         "evaluation": {
-          "answer": "match:multivoice:voices,multivoice:systems,multivoice:alignment",
-          "expected": "match:multivoice:alignment,multivoice:systems,multivoice:voices",
+          "answer": "pitch:G4",
+          "expected": "pitch:C4",
           "validAnswer": true,
           "correct": false
         }
@@ -12529,7 +12529,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson3",
-            "contentVersion": 34,
+            "contentVersion": 43,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12577,7 +12577,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson3",
-            "contentVersion": 34,
+            "contentVersion": 43,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12625,7 +12625,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson3",
-            "contentVersion": 34,
+            "contentVersion": 43,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0

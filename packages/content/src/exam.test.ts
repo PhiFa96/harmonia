@@ -157,7 +157,7 @@ describe('Prüfungsbereiche', () => {
       advanced: [
         'theory:CONTEXT_CHOICE',
         'theory:KNOWLEDGE_MC',
-        'theory:CHORD_IDENTIFY',
+        'theory:CHORD_BUILD',
         'theory:FUNCTION_ANALYSIS',
         'theory:CONTEXT_CHOICE',
         'theory:CONTEXT_CHOICE',

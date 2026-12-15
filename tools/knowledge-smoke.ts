@@ -37,9 +37,9 @@ const preview = await currentKnowledgeSnapshot('preview'),
   published = await currentKnowledgeSnapshot('published');
 check(
   preview.articleCount === 63 &&
-    preview.chunks.length === 1140 &&
+    preview.chunks.length === 1152 &&
     preview.chunks.filter((chunk) => chunk.stage === 3).length === 162 &&
-    preview.chunks.filter((chunk) => chunk.stage === 4).length === 156 &&
+    preview.chunks.filter((chunk) => chunk.stage === 4).length === 168 &&
     preview.chunks.filter((chunk) => chunk.stage === 5).length === 96,
   'All stage 1–5 articles and locales',
 );
