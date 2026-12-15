@@ -489,8 +489,6 @@ const freeAnswerTypes = new Set<ExerciseItem['type']>([
   'MELODY_DICTATION',
   'RHYTHM_DICTATION',
   'RHYTHM_TAP',
-  'SIGHT_SING',
-  'PLAY_BACK',
   'MATCH',
   'ORDER',
 ]);
@@ -638,14 +636,14 @@ for (const set of PRACTICE_SETS.filter((value) => value !== 'harmony')) {
     }
   }
 }
-// Die Stufen 3–4 enthalten noch SIGHT_SING und PLAY_BACK.
-// SING_INTERVAL bleibt in der Engine verfügbar (ADR 0088).
+// SING_INTERVAL, SIGHT_SING und PLAY_BACK stehen in keinem Übungssatz mehr (ADR 0088/0089).
+// Ihre Lösungstexte prüft packages/exercises/src/answer-label.test.ts.
 equal(
   [...checkedFreeAnswerTypes].sort(),
   [...freeAnswerTypes].sort(),
   'All affected answer types exercised',
 );
-equal(seenTypes.size, 27, 'Every current course exercise type reconstructed');
+equal(seenTypes.size, 25, 'Every current course exercise type reconstructed');
 for (const locale of ['de', 'en-US', 'en-GB'] as const) {
   const prompt = tutorSystemPrompt({ ...request, locale });
   check(

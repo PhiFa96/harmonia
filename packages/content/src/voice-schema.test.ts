@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { exerciseSpecSchema } from './schema.ts';
-import { catalogue } from './authoring.ts';
+import { voiceFixtureCatalogue, VOICE_FIXTURE_LESSON } from './testing/voice-fixture.ts';
 import { resolveLesson } from './catalogue.ts';
 import { applyLessonAction } from './lesson-flow.ts';
 import { lessonEvent, validateLearningEvent } from './learning-evidence.ts';
@@ -45,7 +45,8 @@ describe('Mikrofon-Aufgabenschema', () => {
   });
 
   it('reproduziert einzeln übersprungene Mikrofonaufgaben ohne Fehlerwertung', () => {
-    const id = 'aural.l3.dictation.lesson3';
+    const catalogue = voiceFixtureCatalogue(),
+      id = VOICE_FIXTURE_LESSON;
     const lesson = resolveLesson(catalogue, id);
     if (!lesson) throw new Error('Lektion fehlt');
     let state = createLessonSession(lesson, 'microphone-skip');

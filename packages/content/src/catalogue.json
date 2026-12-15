@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 40,
+  "contentVersion": 41,
   "areas": [
     {
       "id": "fundament",
@@ -673,7 +673,7 @@
     },
     {
       "id": "aural.l3.dictation",
-      "contentVersion": 15,
+      "contentVersion": 41,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.auralDictation.unitTitle",
       "levelId": "aural.level-3"
@@ -1793,7 +1793,7 @@
     },
     {
       "id": "aural.l3.dictation.s3",
-      "contentVersion": 15,
+      "contentVersion": 41,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.auralDictation.skill3",
       "areaId": "area.aural",
@@ -2225,7 +2225,7 @@
     },
     {
       "id": "aural.l4.preparation.s3",
-      "contentVersion": 16,
+      "contentVersion": 41,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.skill3",
       "areaId": "area.aural",
@@ -5439,7 +5439,7 @@
     },
     {
       "id": "aural.l3.dictation.lesson3.exercises",
-      "contentVersion": 15,
+      "contentVersion": 41,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.auralDictation.lesson3",
       "skillIds": ["aural.l3.dictation.s1", "aural.l3.dictation.s2", "aural.l3.dictation.s3"],
@@ -5464,22 +5464,12 @@
         },
         {
           "spec": {
-            "type": "SIGHT_SING",
+            "type": "LISTENING_CHOICE",
             "params": {
-              "level": 3
+              "question": "melodic-memory"
             }
           },
-          "count": 2
-        },
-        {
-          "spec": {
-            "type": "PLAY_BACK",
-            "params": {
-              "level": 3,
-              "intervals": ["M2", "m3", "P4"]
-            }
-          },
-          "count": 2
+          "count": 4
         }
       ]
     },
@@ -6941,29 +6931,19 @@
     },
     {
       "id": "aural.l4.preparation.lesson3.exercises",
-      "contentVersion": 17,
+      "contentVersion": 41,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.lesson3",
       "skillIds": ["aural.l4.preparation.s1", "aural.l4.preparation.s2", "aural.l4.preparation.s3"],
       "exercises": [
         {
           "spec": {
-            "type": "SIGHT_SING",
+            "type": "LISTENING_CHOICE",
             "params": {
-              "level": 3
+              "question": "melodic-memory"
             }
           },
-          "count": 4
-        },
-        {
-          "spec": {
-            "type": "PLAY_BACK",
-            "params": {
-              "level": 3,
-              "intervals": ["M2", "m3", "P4"]
-            }
-          },
-          "count": 4
+          "count": 8
         },
         {
           "spec": {
@@ -12475,14 +12455,14 @@
     },
     {
       "id": "aural.l3.dictation.card-pitchcheck",
-      "contentVersion": 16,
+      "contentVersion": 41,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.auralDictation.pitchCheckTitle",
       "skillIds": ["aural.l3.dictation.s3"],
       "bodyKey": "content.levelThree.units.auralDictation.pitchCheckBody",
       "examples": [
         {
-          "score": "treble | 4/4 | C4/4 E4/4 G4/4 E4/4",
+          "score": "treble | 4/4 | C4/4 E4/4 G4/4 E4/4 | C4/4 E4/4 A4/4 E4/4",
           "captionKey": "content.levelThree.units.auralDictation.pitchCheckCaption"
         }
       ]
@@ -13497,7 +13477,7 @@
     },
     {
       "id": "aural.l4.preparation.card-sight",
-      "contentVersion": 17,
+      "contentVersion": 41,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.sightTitle",
       "skillIds": ["aural.l4.preparation.s3"],
@@ -17629,7 +17609,7 @@
     },
     {
       "id": "aural.l3.dictation.article",
-      "contentVersion": 16,
+      "contentVersion": 41,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.auralDictation.articleTitle",
       "skillIds": ["aural.l3.dictation.s1", "aural.l3.dictation.s2", "aural.l3.dictation.s3"],
@@ -18531,7 +18511,7 @@
     },
     {
       "id": "aural.l4.preparation.article",
-      "contentVersion": 17,
+      "contentVersion": 41,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.articleTitle",
       "skillIds": ["aural.l4.preparation.s1", "aural.l4.preparation.s2", "aural.l4.preparation.s3"],
@@ -20552,7 +20532,7 @@
     },
     {
       "id": "aural.l3.dictation.lesson3",
-      "contentVersion": 37,
+      "contentVersion": 41,
       "status": "entwurf",
       "titleKey": "content.levelThree.units.auralDictation.lesson3",
       "unitId": "aural.l3.dictation",
@@ -20563,7 +20543,8 @@
         "aural.l3.dictation.card-pitchcheck",
         "aural.l3.dictation.card-errorcheck"
       ],
-      "exerciseSetIds": ["aural.l3.dictation.lesson3.exercises"]
+      "exerciseSetIds": ["aural.l3.dictation.lesson3.exercises"],
+      "distinctTasks": true
     },
     {
       "id": "forms.l3.phrases.lesson1",
@@ -21422,7 +21403,7 @@
     },
     {
       "id": "aural.l4.preparation.lesson3",
-      "contentVersion": 37,
+      "contentVersion": 41,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.lesson3",
       "unitId": "aural.l4.preparation",
@@ -21433,7 +21414,8 @@
         "aural.l4.preparation.card-dictation",
         "aural.l4.preparation.card-sight"
       ],
-      "exerciseSetIds": ["aural.l4.preparation.lesson3.exercises"]
+      "exerciseSetIds": ["aural.l4.preparation.lesson3.exercises"],
+      "distinctTasks": true
     },
     {
       "id": "history.l4.survey.lesson1",

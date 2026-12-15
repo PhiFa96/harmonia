@@ -38,7 +38,7 @@ Bestehensregel (80 % der Erstaufgaben, ADR 0011), Hinweise, Importe und alle üb
 
 - Katalog und Fähigkeitsplan 36 → 37; die drei Übungssätze und Lektionen sowie alle Lektionen, deren Mischplan daraus importiert, erhalten neue Versionen und Planschlüssel. Die geänderten Datensätze brauchen einen neuen Erstdurchgang.
 - Die drei Lektionen tragen `distinctTasks: true` (Umsetzung durch Codex, im Review angenommen): Der Lektionsspieler zieht eine Aufgabe neu, wenn ihre Variante im Durchgang schon vorkam, höchstens 256-mal. Mischpläne übernehmen das Feld, App und Server-Nachrechnung erzeugen deshalb dieselbe Folge. Über je 64 Seeds gibt es keine doppelte Aufgabe pro Durchgang.
-- Die Mikrofon-Aufgabentypen, ihre Engine und Oberfläche bleiben im Code. Stufen 3–4 behalten ihre Mikrofonaufgaben; sie gehören nicht zum Kern-Umfang.
+- Die Mikrofon-Aufgabentypen, ihre Engine und Oberfläche bleiben im Code. Stufen 3–4 behalten ihre Mikrofonaufgaben; sie gehören nicht zum Kern-Umfang. *Nachtrag 15.12.2026: Seit [ADR 0089](0089-stufen-3-4-ohne-mikrofonaufgaben.md) sind auch die Mikrofonaufgaben der Stufen 3–4 ersetzt. Die Chor-Einheit liegt außerhalb des Prüfumfangs.*
 - Wenn das Mikrofon später aktiviert wird, kommen Sing- und Nachspielaufgaben als eigene Lektionen oder Übungssätze zurück, mit eigener Fachprüfung und echter Geräteabnahme (ADR 0037 gilt dann weiter).
 - Das Kern-Gate prüft, dass die veröffentlichte Hülle der Stufen 1–2 keinen Mikrofon-Aufgabentyp enthält.
 

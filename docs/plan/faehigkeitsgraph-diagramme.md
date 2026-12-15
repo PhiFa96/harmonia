@@ -2,7 +2,7 @@
 
 <!-- Erzeugt mit pnpm curriculum:render; Änderungen an Katalog, Plan oder Übersetzungen vornehmen. -->
 
-Katalog-/Planversion 40. 18 Bereiche, 39 Bereichsstufen, 66 Einheiten und 200 Fähigkeiten.
+Katalog-/Planversion 41. 18 Bereiche, 39 Bereichsstufen, 66 Einheiten und 200 Fähigkeiten.
 
 Pfeile zeigen von der Voraussetzung zum folgenden Lernziel. Die Reihenfolge ist eine mögliche Reihenfolge für die Planung; unabhängige Zweige bleiben im Graphen unabhängig. Die Tabellen zeigen alle direkten Voraussetzungen, auch über Bereichsgrenzen hinweg.
 
@@ -47,7 +47,7 @@ Die Einheiten haben noch keine vollständigen Lektionen. Technische Prüfungen e
 | 33 | 3 | Harmonielehre | Stufen und Funktionen · `harmony.l3.functions` | 3 |
 | 34 | 3 | Harmonielehre | Einfache Kadenzen · `harmony.l3.cadences` | 3 |
 | 35 | 3 | Harmonielehre | Tonartwechsel als Einstieg · `harmony.l3.modulation` | 3 |
-| 36 | 3 | Gehörbildung | Diktat und Blattsingen · `aural.l3.dictation` | 3 |
+| 36 | 3 | Gehörbildung | Diktat und Hörkontrolle · `aural.l3.dictation` | 3 |
 | 37 | 3 | Formenlehre | Motiv und Phrase · `forms.l3.phrases` | 3 |
 | 38 | 3 | Formenlehre | Kleine Formen · `forms.l3.designs` | 3 |
 | 39 | 3 | Instrumentenkunde | Instrumentenfamilien · `instruments.l3.families` | 3 |
@@ -121,7 +121,7 @@ flowchart TD
     u32["Stufen und Funktionen"]
     u33["Einfache Kadenzen"]
     u34["Tonartwechsel als Einstieg"]
-    u35["Diktat und Blattsingen"]
+    u35["Diktat und Hörkontrolle"]
     u36["Motiv und Phrase"]
     u37["Kleine Formen"]
     u38["Instrumentenfamilien"]
@@ -708,12 +708,12 @@ flowchart TD
   subgraph level3["Stufe 3"]
     s106["Kurze Melodien notieren"]
     s107["Kurze Rhythmen notieren"]
-    s108["Tonhöhen singend oder spielend prüfen"]
+    s108["Melodien hörend vergleichen"]
   end
   subgraph level4["Stufe 4"]
     s160["Intervalle und Vierklänge hören"]
     s161["Melodie und Rhythmus notieren"]
-    s162["Vom Blatt singen"]
+    s162["Melodien im Zusammenhang hörend prüfen"]
     s169["Sopran singen"]
     s170["Alt singen"]
     s171["Tenor singen"]
@@ -799,12 +799,12 @@ flowchart TD
 | 2 · Dreiklänge hören | Dur- und Moll-Dreiklänge nach Gehör unterscheiden | `aural.triad-major-minor` | Distinguish major and minor triads by ear | `aural.major-minor-scale` | in_pruefung |
 | 2 · Dreiklänge hören | Dur-, Moll-, verminderte und übermäßige Dreiklänge nach Gehör zuordnen | `aural.triad-quality` | Recognize major, minor, diminished and augmented triads by ear / Recognise major, minor, diminished and augmented triads by ear | `aural.triad-major-minor`, `aural.simple-intervals` | in_pruefung |
 | 2 · Dreiklänge hören | Dreiklangsumkehrungen in enger Lage nach Gehör zuordnen | `aural.triad-inversions` | Recognize close-position triad inversions by ear / Recognise close-position triad inversions by ear | `aural.triad-quality`, `chord.inversions` | in_pruefung |
-| 3 · Diktat und Blattsingen | Kurze Melodien notieren | `aural.l3.dictation.s1` | Notate short melodies | `aural.melodic-memory`, `aural.rhythm-completion` | entwurf |
-| 3 · Diktat und Blattsingen | Kurze Rhythmen notieren | `aural.l3.dictation.s2` | Notate short rhythms | `aural.l3.dictation.s1` | entwurf |
-| 3 · Diktat und Blattsingen | Tonhöhen singend oder spielend prüfen | `aural.l3.dictation.s3` | Check pitches by singing or playing | `aural.l3.dictation.s2` | entwurf |
+| 3 · Diktat und Hörkontrolle | Kurze Melodien notieren | `aural.l3.dictation.s1` | Notate short melodies | `aural.melodic-memory`, `aural.rhythm-completion` | entwurf |
+| 3 · Diktat und Hörkontrolle | Kurze Rhythmen notieren | `aural.l3.dictation.s2` | Notate short rhythms | `aural.l3.dictation.s1` | entwurf |
+| 3 · Diktat und Hörkontrolle | Melodien hörend vergleichen | `aural.l3.dictation.s3` | Compare melodies by ear | `aural.l3.dictation.s2` | entwurf |
 | 4 · Gehörbildung zur Studienvorbereitung | Intervalle und Vierklänge hören | `aural.l4.preparation.s1` | Hear intervals and seventh chords | `aural.l3.dictation.s3`, `chords.l4.extensions.s2` | entwurf |
 | 4 · Gehörbildung zur Studienvorbereitung | Melodie und Rhythmus notieren | `aural.l4.preparation.s2` | Notate melody and rhythm | `aural.l4.preparation.s1` | entwurf |
-| 4 · Gehörbildung zur Studienvorbereitung | Vom Blatt singen | `aural.l4.preparation.s3` | Sight sing | `aural.l4.preparation.s2` | entwurf |
+| 4 · Gehörbildung zur Studienvorbereitung | Melodien im Zusammenhang hörend prüfen | `aural.l4.preparation.s3` | Check melodies in context by ear | `aural.l4.preparation.s2` | entwurf |
 | 4 · Chor-Trainer | Sopran singen | `aural.l4.choir.soprano` | Sing the soprano part | `aural.l3.dictation.s3`, `notation.treble-natural`, `notation.accidental-scope`, `rhythm.read-basic`, `key.signature-read-treble` | entwurf |
 | 4 · Chor-Trainer | Alt singen | `aural.l4.choir.alto` | Sing the alto part | `aural.l3.dictation.s3`, `notation.treble-natural`, `notation.accidental-scope`, `rhythm.read-basic`, `key.signature-read-treble` | entwurf |
 | 4 · Chor-Trainer | Tenor singen | `aural.l4.choir.tenor` | Sing the tenor part | `aural.l3.dictation.s3`, `notation.bass-natural`, `notation.accidental-scope`, `rhythm.read-basic`, `key.signature-read-treble` | entwurf |
