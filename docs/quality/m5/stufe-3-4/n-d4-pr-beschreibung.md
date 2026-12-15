@@ -115,6 +115,7 @@ Aktive Durchgänge der 11 geänderten Lektionen müssen neu starten, weil Versio
   - `m5-n-s4.test.ts` erwartet jetzt die Lektionsversion statt fest 43.
   - `feedback-media.test.ts` kennt die drei neuen Textquellen.
 - **Gefunden und behoben:** Die Sprachprüfung der Stufentexte meldete in en-GB das Verb „measure“ in einem Hinweis; es heißt jetzt „find the interval“.
+- **Nachtrag während der CI:** Der erste CI-Lauf scheiterte an einem Typfehler in `context-text.ts` (TS4111, `ratio` aus einer Indexsignatur). Lokal hatte ich `pnpm -s typecheck` nur an der Ausgabe gemessen; im stillen Modus erschien der Fehler dort nicht, und den Exitcode habe ich nicht geprüft. Korrigiert auf `['ratio']`; danach `pnpm typecheck` mit Exitcode 0, `pnpm lint` mit Exitcode 0 und die Orakeltests erneut grün.
 - **Wissenssuche:** nicht neu am PG-Nachbau gemessen. Der Suchindex entsteht aus Artikeln und Karten, und deren Prüfwerte sind unverändert.
 - **App-Tests (`apps/mobile`, `jest --runInBand`, 4 GB):** 862 von 862 bestanden in 109 Testdateien, ohne Speicherüberlauf.
 

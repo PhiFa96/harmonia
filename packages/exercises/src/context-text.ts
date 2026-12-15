@@ -416,7 +416,7 @@ export function contextExplanation(item: ContextItem, locale: TextLocale) {
         ? t(locale, 'exercise.contextExplain_chord-member_root', contextValues(item, locale))
         : item.source.kind === 'partials' &&
             `${String(item.source.upper)}:${String(item.source.lower)}` !==
-              contextValues(item, locale).ratio
+              contextValues(item, locale)['ratio']
           ? t(
               locale,
               'exercise.contextExplain_partial-interval_reduced',
