@@ -107,9 +107,15 @@ Gemessen an den Stufen 1–2. Dort liefen für etwa 600 Zeilen Vorprüfung, Erst
 
 Die Schätzung beruht nur auf dem Verlauf der Stufen 1–2. Sie ist nicht gemessen.
 
-## 7. Offene Entscheidungen für Phillip
+## 7. Entscheidungen Phillip (15.12.2026)
 
-1. Sollen die Stufen 3–4 jetzt vorbereitet werden, oder erst nach dem Start von Release A?
-2. Soll die Nacharbeit N3/N4 vor der M5-Vorbereitung kommen? Das ist meine Empfehlung.
-3. Werden die Mikrofonaufgaben (`PLAY_BACK`, `SIGHT_SING`, `CHOIR_PART`) auch in den Stufen 3–4 ersetzt oder später geprüft?
-4. Wer setzt um: Codex, wenn wieder Kapazität da ist, oder Claude?
+1. Die Stufen 3–4 werden jetzt vorbereitet, parallel zum Zweitdurchgang der Stufen 1–2.
+2. Die Nacharbeit N3/N4 kommt vor der M5-Vorbereitung.
+3. Mikrofonaufgaben werden wie in den Stufen 1–2 ersetzt. Die Einheit `aural.l4.choir` kommt aus Stufe 4 heraus.
+4. Claude setzt um.
+
+Dazu kommen zwei Entscheidungen zur Umsetzung:
+- **Struktur wie Stufe 2:** Jede Lektion übt eine Fähigkeit mit eigenen Karten.
+- **Aufgabendeckung gemischt:** Wo es geht, kommen Anwendungsaufgaben mit vorhandenen Typen dazu. Wo das nicht geht, werden die Ziele abgeschwächt.
+
+Die Umsetzung beschreibt der [Arbeitsplan](n3-n4-arbeitsplan.md).
