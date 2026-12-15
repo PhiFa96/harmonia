@@ -1,0 +1,57 @@
+# M5 Stufen 3–4 · Nacharbeit N3/N4: Arbeitsplan
+
+Stand 15.12.2026, Katalog 40, nach dem Merge von K6. Grundlage sind [plan.md](plan.md), die Prüfberichte [P3.15](../../fachpruefung-phase-3/p3-15-stufe-3.md) und [P3.16](../../fachpruefung-phase-3/p3-16-stufe-4.md) sowie eine Bestandsaufnahme der zurückgestellten Befunde am Stand `d55394e`, mit Stichproben nachgeprüft.
+
+## Entscheidungen Phillip (15.12.2026)
+
+1. Die Stufen 3–4 werden jetzt vorbereitet, parallel zum Zweitdurchgang der Stufen 1–2.
+2. Zuerst kommt die Nacharbeit, danach die Werkzeuge und die M5-Vorprüfung.
+3. Mikrofonaufgaben werden wie in den Stufen 1–2 (ADR 0088) durch Erkennungsaufgaben ersetzt. Die Einheit `aural.l4.choir` kommt aus Stufe 4 heraus. Sie bleibt als Entwurf im Code und kehrt mit einem späteren Mikrofon-Release zurück.
+4. Claude setzt um. Die Erstdurchgänge sind deshalb wieder offen gekennzeichnete Selbstprüfungen.
+5. Die Struktur folgt Stufe 2: Jede Lektion übt genau eine Fähigkeit mit eigenen Karten (Kette s1 → s2 → s3) und hat einen inhaltlichen Titel.
+6. Die Aufgabendeckung wird gemischt geschlossen. Anwendungsaufgaben entstehen mit vorhandenen Typen (neue `CONTEXT_CHOICE`- und `LISTENING_CHOICE`-Quellen). Wo keine sinnvolle Aufgabenform besteht, werden die Ziele ehrlich auf „Begriffe zuordnen“ abgeschwächt.
+
+## Stand der zurückgestellten Befunde
+
+Inzwischen behoben (nicht mehr bearbeiten): G-03, G-11, E-01, E-02/E-03 (Stichproben), Glossar Kadenzen, A2, A6, A7 (Hauptkante).
+
+Noch offen:
+
+| Paket | Befunde |
+| --- | --- |
+| S Struktur | G-05, A12 (alle 25 Einheiten der Stufen 3–4 außer `satz.l4.writing` und `aural.l4.choir`) |
+| D Aufgabendeckung | G-06, G-13, A8, dazu G-04 (Septakkord-Umkehrungen erst nach eigener Karte) |
+| M Mikrofon | `aural.l3.dictation.lesson3` (2 SIGHT_SING, 2 PLAY_BACK), `aural.l4.preparation.lesson3` (4/4), Einheit `aural.l4.choir`. G-10 entfällt damit. |
+| B Beispiele und Texte | G-07b/d (Backbeat, Orchesterfamilien, Pivot in L3 und L4), A3, A13, B3, B5, B10, B11, B12 |
+| G Glossar und Graph | Leitton, Subdominante, Dominante, Tp/Sp, Tonikalisierung; A7-Rest (`analysis.l4.score.s1` ← Sonate, `history.l4.survey.s1` ← Analyse) |
+| L Literatur | E-04/E-05 und Primärliteraturabgleich der Kernaussagen (je zwei unabhängige Quellen nach ADR 0005, keine Zitate fremder Texte) |
+
+## Reihenfolge und PR-Schnitt
+
+Jedes Paket ist ein eigener PR mit grüner CI. Katalog und Fähigkeitsplan werden je PR um eins erhöht. Alle Datensätze bleiben `entwurf`. Für die Stufen 3–4 gibt es noch keine Prüfeinträge, deshalb fällt nichts zurück.
+
+1. **N-M Mikrofon** (klein, zuerst): Die Singaufgaben werden durch Erkennungsaufgaben derselben Fähigkeit ersetzt, nach dem Muster von ADR 0088 mit `distinctTasks`. Die Einheit `aural.l4.choir` wird aus `aural.level-4` gelöst. Wie, wird vorher am Code geklärt: eigene Ebene außerhalb des Stufenumfangs oder ein anderer Weg, den `buildPack` und der Lernpfad schon kennen. Dazu kommt ein Nachtrag zu ADR 0088 oder ein neues ADR.
+2. **N-S Struktur**, je Einheit:
+   - Lektion *n* ↔ Fähigkeit s*n*; die Karten werden nach Inhalt zugeordnet.
+   - Fähigkeiten ohne passende Karte erhalten eine neue, eigene Karte in DE, en-US und en-GB mit Glossarverweisen.
+   - Lektionstitel nach Inhalt.
+   - Bestehenskette und Mischpläne prüfen.
+   - Umsetzung in zwei PRs (Stufe 3, dann Stufe 4), weil die Lektions- und Kartenzahlen sich ändern.
+3. **N-D Aufgabendeckung**: je Einheit mindestens eine Aufgabe, die das Fähigkeitsziel verlangt. Kandidaten mit vorhandenen Typen:
+   - Modus am Notenbild (CONTEXT_CHOICE);
+   - Zwischendominante in einer Folge;
+   - Formverlauf mit ≥ 3 Optionen;
+   - Quellenarten Handschrift/Edition/Zeitzeugnis;
+   - Bezifferung am Akkord;
+   - Umfang „passt / passt nicht“ mit belegten Umfängen (A13);
+   - Septakkorde in Lektion 1 nur in Grundstellung (G-04).
+
+   Neue Quellen erhalten Generator, unabhängiges Orakel (`tonal` oder eigene Tabelle) und Tests nach dem Muster der bestehenden `context.ts`-Quellen.
+4. **N-B/G Beispiele, Texte, Glossar, Graph**: Rest der Liste oben. Mehrstimmige Beispiele, wo die Notation sie kann; sonst wird das Beispiel gestrichen oder ehrlich beschriftet.
+5. **N-L Literatur**: Kernaussagen gegen zwei unabhängige Quellen; Ergebnis als Quellenanhang, ohne behaupteten Zugriff auf nicht gelesene Werke.
+
+Danach folgen W3/W4 (Werkzeuge), V3/V4 (Vorprüfung) und die Erstdurchgänge, wie in [plan.md](plan.md) Abschnitt 5.
+
+## Prüfung je PR
+
+`pnpm check:content`, `check:i18n`, `check:curriculum`, `check:deno`, Vitest (content, exercises, i18n), Lint/Typen, **die vollständigen App-Tests** (`apps/mobile`, `jest --runInBand`; die Lehre aus K6), Tutor-Kataloge v1/v2, `content:publish` und `curriculum:render`.

@@ -10,6 +10,16 @@
 
 Bewusst offen bleiben H2, H-4 und H-9. Im selben PR folgt der Erstdurchgang der 48 Zeilen unter `claude-code`, offen gekennzeichnet als Selbstprüfung: 48/48 bestanden, damit sind wieder alle 598 Zeilen `in_pruefung`. Über 4.864 Aufgaben sind Aufgabe, Partitur und Lösung byte-gleich mit `main@8f5f1e7`. Der Hinweis zum Versetzungszeichen stimmt in 1.664 Fällen mit dem Notenbild überein. `content:second-round --prepare` meldet 598 bereite Zeilen; das Mindestdatum des Zweitdurchgangs ist der 15.12.2026. Plan für die Stufen 3–4: 425 Datensätze, rund 20 zurückgestellte Nacharbeitsposten aus Phase 3, Umsetzung erst nach Phillips Entscheidung. [PR-Beschreibung](docs/quality/m5/k6-pr-beschreibung.md) · [Prüfwertdiff](docs/quality/m5/k6-pruefwertdiff.md) · [Erstdurchgang](docs/quality/m5/k6-erstdurchgang.md) · [Plan Stufen 3–4](docs/quality/m5/stufe-3-4/plan.md).
 
+**M5 N-M Stufen 3–4 ohne Mikrofonaufgaben (15.12.2026)** – `claude/quirky-fermi-bgy2k5` auf `main@9e92bea`, erstes Paket der Nacharbeit N3/N4. Phillip hat am 15.12. entschieden:
+- jetzt beginnen, Nacharbeit vor der Prüfvorbereitung;
+- Mikrofonaufgaben ersetzen wie in den Stufen 1–2;
+- eine Fähigkeit je Lektion wie in Stufe 2;
+- Aufgabendeckung gemischt;
+- Chor-Einheit aus Stufe 4 heraus;
+- Umsetzung durch Claude.
+
+ADR 0089: `aural.l3.dictation.lesson3` und `aural.l4.preparation.lesson3` ersetzen SIGHT_SING und PLAY_BACK durch `LISTENING_CHOICE` `melodic-memory`, beide mit `distinctTasks`. `aural.l4.choir` bleibt im Katalog, bekommt keinen Prüfdurchgang und keine Freigabe. Umfänge ohne Mikrofon sperrt zusätzlich das Gate `content.microphoneExercise`. Katalog und Fähigkeitsplan stehen auf 41. Zwölf Prüfwerte sind geändert, alle auf Version 41 und `entwurf`; Stufen 1–2 unverändert. Die Überspringregel aus ADR 0037 prüft eine Testkopie mit dem früheren Mix (`src/testing/voice-fixture.ts`). Aktive Durchgänge der beiden Lektionen neu starten. Nächstes Paket: N-S, die Lektionsstruktur der Stufe 3. [PR-Beschreibung](docs/quality/m5/stufe-3-4/n-m-pr-beschreibung.md) · [Arbeitsplan](docs/quality/m5/stufe-3-4/n3-n4-arbeitsplan.md).
+
 **M5 Zweitdurchgang Stufen 1–2, Vorbereitung (11.12.2026)** – `claude/awesome-wozniak-735jch` auf `main@bfd2e48`. Nach Phillips Entscheidung prüft eine **Person**, nicht Claude. Alle 598 Datensätze der Kern-Hülle stehen auf `in_pruefung` mit gültigem Erstnachweis, 259 in Stufe 1 und 339 in Stufe 2. `pnpm content:second-round --prepare` baut auf dem R7-Zweitbogen auf. Es gleicht ihn mit den Stufenmappen und dem Protokoll ab und schreibt eine CSV zum Ausfüllen. `--from-csv` wandelt sie in einen Bogen für `content:review --record` zurück. Kennungen des Erstdurchgangs sowie geänderte IDs, Versionen oder Prüfwerte lehnt das Werkzeug ab. Der Ablauf ist mit Tests und einem Probelauf geprüft, aber noch nicht mit einer prüfenden Person. [Anleitung](docs/quality/m5/zweitdurchgang/README.md).
 
 **M5-K5 Stufe 2, Erstdurchgang (11.12.2026)** – `claude/awesome-wozniak-735jch` auf `main@a843a1b`. Die 14 Zeilen der Stufe 2, deren Prüfwert K5 geändert hat, sind unter `claude-code` eingetragen, als offen gekennzeichnete Selbstprüfung eigener Korrekturen. Alle 14 sind bestanden und stehen auf `in_pruefung`, darunter die fünf durch K5 zurückgefallenen Zeilen. Die 24 mitgeänderten Zeilen der Stufen 3 und 4 sind nicht bewertet. Ergebnisse:

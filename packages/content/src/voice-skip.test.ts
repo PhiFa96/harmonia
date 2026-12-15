@@ -9,9 +9,11 @@ import {
   nextLessonExercise,
   skipLessonVoice,
 } from '@harmonia/exercises';
-import { catalogue } from './authoring.ts';
+import { voiceFixtureCatalogue, VOICE_FIXTURE_LESSON } from './testing/voice-fixture.ts';
 import { countedTotal, lessonProgress, PASS_PERCENT } from './learning-evidence.ts';
 import { resolveLesson } from './index.ts';
+
+const catalogue = voiceFixtureCatalogue();
 
 function required<T>(v: T | undefined): T {
   if (v === undefined) throw new Error('Fehlt');
@@ -31,8 +33,8 @@ function playWithoutMicrophone(lessonId: string, seed: number) {
 }
 
 describe('Mikrofonaufgaben ohne Mikrofon', () => {
-  it.each(['aural.l3.dictation.lesson3', 'aural.l4.preparation.lesson3'])(
-    '%s: Überspringen schadet der Bestehensquote nicht',
+  it.each([VOICE_FIXTURE_LESSON])(
+    '%s (Testkopie mit Mikrofonaufgaben): Überspringen schadet der Bestehensquote nicht',
     (lessonId) => {
       for (const seed of [1, 2, 3]) {
         const state = playWithoutMicrophone(lessonId, seed);
@@ -49,7 +51,7 @@ describe('Mikrofonaufgaben ohne Mikrofon', () => {
   );
 
   it('verlangt weiterhin mindestens eine beantwortete Aufgabe', () => {
-    const lesson = required(resolveLesson(catalogue, 'aural.l3.dictation.lesson3'));
+    const lesson = required(resolveLesson(catalogue, VOICE_FIXTURE_LESSON));
     let state = createLessonSession(lesson, 5);
     for (let guard = 0; state.phase === 'initial' && guard < 100; guard++) {
       const item = required(currentItem(required(activeLessonSession(state))));

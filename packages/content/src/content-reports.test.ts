@@ -97,7 +97,10 @@ describe('Reproduzierbare Inhaltsmeldungen und Feedback', () => {
             expect(hintText(item, exerciseHints(item, level), locale).length).toBeGreaterThan(5);
         }
       }
-    expect(types.size).toBe(27);
+    // Sing- und Nachspielaufgaben stehen seit ADR 0088/0089 in keinem Übungssatz mehr.
+    for (const type of ['SING_INTERVAL', 'SIGHT_SING', 'PLAY_BACK'] as const)
+      expect(types.has(type)).toBe(false);
+    expect(types.size).toBe(25);
   });
   it.each(PRACTICE_SETS)(
     'reproduziert den öffentlichen freien Satz %s ohne freigegebenen Kurs',
