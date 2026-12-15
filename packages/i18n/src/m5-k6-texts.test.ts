@@ -45,8 +45,21 @@ describe('M5-K6 Lerntexte', () => {
   it('H-3: en-US schreibt Notennamen in der Vorzeichnungslektion mit Bindestrich', () => {
     for (const key of ['flatsBody', 'fCaption', 'bbCaption', 'gCaption', 'dCaption'])
       expect(text('en-US', `content.signatureReading.${key}`)).not.toMatch(
-        /\b[A-G] (?:flat|sharp)\b/u,
+        /\b[A-G] (?:flat|sharp|natural)\b/u,
       );
+  });
+
+  it('H-3: en-US schreibt Notennamen überall mit Bindestrich, Tonleiternamen wie „A natural minor“ nicht', () => {
+    const open: string[] = [];
+    const walk = (value: unknown, path: string) => {
+      if (typeof value === 'string') {
+        for (const match of value.matchAll(/\b[A-G] (?:flat|sharp|natural)\b(?! minor)/gu))
+          open.push(`${path}: ${match[0]}`);
+      } else if (value && typeof value === 'object')
+        for (const [key, child] of Object.entries(value)) walk(child, `${path}.${key}`);
+    };
+    walk(content['en-US'], 'en-US');
+    expect(open).toEqual([]);
   });
 
   it('H-11 und H-13: amerikanische Formen in en-US, britische in en-GB', () => {

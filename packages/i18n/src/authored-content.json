@@ -3859,8 +3859,8 @@
       "gCaption": "G major: F-sharp in two $t(glossary:octave_other)",
       "dCaption": "D major: F-sharp and C-sharp from the $t(glossary:keySignature_one)",
       "flatsTitle": "One $t(glossary:flat_one), two $t(glossary:flat_other)",
-      "flatsBody": "One $t(glossary:flat_one) on B means F major in these major-key questions. Two $t(glossary:flat_other) appear on B and E: B-flat major. They change B to B-flat and E to E-flat. German notation calls B natural “H” and B-flat “B”. The sign at the beginning applies to every $t(glossary:octave_one) of the relevant letter name.",
-      "fCaption": "F major: B-flat instead of B natural",
+      "flatsBody": "One $t(glossary:flat_one) on B means F major in these major-key questions. Two $t(glossary:flat_other) appear on B and E: B-flat major. They change B to B-flat and E to E-flat. German notation calls B-natural “H” and B-flat “B”. The sign at the beginning applies to every $t(glossary:octave_one) of the relevant letter name.",
+      "fCaption": "F major: B-flat instead of B-natural",
       "bbCaption": "B-flat major: B-flat and E-flat from the $t(glossary:keySignature_one)",
       "articleTitle": "Read $t(glossary:keySignature_other) with up to two signs"
     }

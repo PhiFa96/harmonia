@@ -17,7 +17,7 @@ Phillip hat am 15.12.2026 entschieden, die Hinweise vor der Übergabe an die Fac
 | N-1d (Stufe 1) | Hinweis 1 bei Notenaufgaben nennt das Versetzungszeichen nur noch, wenn die Note eines hat. Für Noten ohne Vorzeichen gibt es den neuen Schlüssel `exercise.noteHint1_natural`: „Beginne beim Notenschlüssel. Zähle die Linien und Zwischenräume bis zur Note.“ / „Start with the clef. Count the lines and spaces up to the note.“ | neun Notensätze der Stufen 1–2 mit ihren Lektionen, siehe Prüfwertdiff | „N-1d“: „Versetzungszeichen“/„accidental“ genau dann, wenn die Note ein Vorzeichen hat |
 | H-1 | `levelTwoQualitiesBuild.familiesBody`: „In dieser Einheit lernst du …“ / „This unit covers …“ | `intervals.l2.qualities-build.card-families`, Artikel | „H-1“ |
 | H-2 | `levelTwoMajor.patternBody` DE: „Die Halbtöne liegen zwischen den Stufen 3–4 und 7–8.“ | `scales.l2.major.card-pattern`, Artikel | „H-2/H-10“ |
-| H-3 | en-US schreibt Tonnamen mit Bindestrich: „B-flat“, „E-flat“, „F-sharp“, „C-sharp“ in `signatureReading.flatsBody` und vier Bildunterschriften. Der Bestand in en-US hatte 96 Stellen mit Bindestrich und 9 ohne; die 9 sind angeglichen. en-GB bleibt unverändert. | `scales.l2.key-reading.card-flats`, `card-sharps`, Artikel | „H-3“ |
+| H-3 | en-US schreibt Tonnamen mit Bindestrich: „B-flat“, „E-flat“, „F-sharp“, „C-sharp“ und „B-natural“ in `signatureReading.flatsBody` und vier Bildunterschriften. Der Bestand in en-US hatte 96 Stellen mit Bindestrich und 9 ohne; die 9 sind angeglichen, dazu zweimal „B natural“ wie die drei vorhandenen „B-natural“. Tonleiternamen wie „A natural minor“ bleiben getrennt. en-GB bleibt unverändert. | `scales.l2.key-reading.card-flats`, `card-sharps`, Artikel | „H-3“, auch über alle en-US-Inhaltstexte |
 | H-6 | `contextFeature_chromaticism` klein nach Doppelpunkt: „Merkmal: erweiterte Chromatik“, „expanded chromaticism“. | `history.l2.period-contexts.apply(.exercises)` | „H-6 und H-10“ |
 | H-7 | Englische Schreibaufgaben nennen den Akkord mit Artikel: „Write a C minor triad …“, „Write an A♭ minor triad …“. Der Artikel steht im Wert `name`, nicht in einem eigenen Platzhalter, weil DE und EN sonst verschiedene Platzhalter hätten. Er richtet sich nach dem gesprochenen Anfangslaut des Tonnamens: „an“ vor A, E und F, sonst „a“. Diatonische Schreibaufgaben nennen keinen Akkordnamen und sind unverändert. | `chords.l2.qualities.apply/.practice`; dazu vier Septakkord-Schreibsätze der Stufen 3–4 | „H-7“ |
 | H-10 | `contextPattern` en: „Step sizes in half steps: …“ (en-US) und „Step sizes in semitones: …“ (en-GB), über das Glossar. In `patternBody` stehen jetzt ebenfalls die Glossarbegriffe statt „semitones“ in en-US. | `scales.l2.major.foundation(.exercises)`, `card-pattern`, Artikel | „H-6 und H-10“, „H-2/H-10“ |
@@ -53,13 +53,17 @@ Lokal am K6-Stand:
 - **Tutor:** `check:tutor:catalogue` (245 Fälle) und `check:tutor:catalogue-v2` (315 Fälle). Dazu die simulierte Batchmechanik wie in der CI (prepare/simulate/evaluate, 1.470 Dialoge) und `assert-tutor-benchmark`, ohne Modellanfrage.
 - **Vitest:**
   - `@harmonia/exercises`: 47 Dateien, 765 Tests;
-  - `@harmonia/i18n`: 14 Dateien, 582 Tests, darunter 5 in `m5-k6-texts.test.ts`;
+  - `@harmonia/i18n`: 14 Dateien, 583 Tests, darunter 6 in `m5-k6-texts.test.ts`;
   - `@harmonia/content`: 58 Dateien, 1.680 Tests, darunter 90 in `m5-k6.test.ts`.
 - **Werkzeugtests:** `pnpm test:tools`, 448 Tests. Der Browsertest der Klangmappe braucht in dieser Cloud `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/opt/pw-browsers/chromium`.
 
-**Gegenprobe:** Mit zurückgestellten Quelländerungen (`git stash` von `feedback.ts`, Übersetzungen und Inhaltstexten) schlagen 23 der 90 Tests in `m5-k6.test.ts` fehl: 6 bei H-7, 13 bei N-1d, 1 bei H3 und 3 bei H-6/H-10. Dazu scheitern alle 5 Tests in `m5-k6-texts.test.ts`.
+**Gegenprobe:** Mit zurückgestellten Quelländerungen (`git stash` von `feedback.ts`, Übersetzungen und Inhaltstexten) schlagen 23 der 90 Tests in `m5-k6.test.ts` fehl: 6 bei H-7, 13 bei N-1d, 1 bei H3 und 3 bei H-6/H-10. Dazu scheitern alle 5 ursprünglichen Tests in `m5-k6-texts.test.ts`. Die beiden H-3-Tests für „B-natural“ scheitern am Text vor dem Nachtrag (siehe unten) und melden genau die zwei Stellen.
 
 Die Ergebnisse der CI stehen im PR.
+
+## Nachtrag während der CI
+
+Bei der Vorbereitung des Erstdurchgangs fiel auf, dass dieselbe Karte nach H-3 „B-flat“, aber noch „B natural“ schrieb. Andere en-US-Karten schreiben „B-natural“. Beide Stellen sind im selben PR angeglichen. Neu erzeugt sind die Prüfwerte von `scales.l2.key-reading.card-flats` und des Artikels; ihre Version bleibt 40. Die Prüfwertdiff zeigt den Stand nach dem Nachtrag.
 
 ## Nächster Schritt
 
