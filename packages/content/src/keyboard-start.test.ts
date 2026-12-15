@@ -30,7 +30,8 @@ describe('Zweite Notationseinheit: Klaviatur und Vorzeichen', () => {
     (name, count, cards) => {
       const lesson = required(resolveLesson(catalogue, `notation.l1.keyboard.${name}`));
       expect(lesson).toMatchObject({
-        contentVersion: name === 'keys' ? 4 : 36,
+        // M5-K6 N-1d: accidentals hat einen geänderten Hinweis 1.
+        contentVersion: name === 'keys' ? 4 : name === 'accidentals' ? 40 : 36,
         status: 'in_pruefung',
       });
       expect(lesson.introduction).toHaveLength(cards);
@@ -119,8 +120,8 @@ describe('Zweite Notationseinheit: Klaviatur und Vorzeichen', () => {
         ?.sections,
     ).toHaveLength(5);
     expect(curriculumPlan.contentVersion).toBe(catalogue.contentVersion);
-    expect(resolveLesson(catalogue, 'fundament.reading-and-listening.1')?.contentVersion).toBe(34);
-    expect(resolveLesson(catalogue, 'notation.l1.staff.anchor')?.contentVersion).toBe(3);
+    expect(resolveLesson(catalogue, 'fundament.reading-and-listening.1')?.contentVersion).toBe(40);
+    expect(resolveLesson(catalogue, 'notation.l1.staff.anchor')?.contentVersion).toBe(40);
     const unit = required(
       curriculumPlan.units.find((unit) => unit.unitId === 'notation.l1.keyboard'),
     );

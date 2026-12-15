@@ -31,7 +31,8 @@ describe('Dritte Notationseinheit: Register und Hilfslinien', () => {
     (name, count, cards) => {
       const lesson = required(resolveLesson(catalogue, `notation.l1.register.${name}`));
       expect(lesson).toMatchObject({
-        contentVersion: name === 'ledger' ? 5 : 6,
+        // M5-K6 N-1d: octaves und ledger haben einen geänderten Hinweis 1.
+        contentVersion: name === 'match' ? 6 : 40,
         status: 'in_pruefung',
       });
       expect(lesson.introduction).toHaveLength(cards);
@@ -114,8 +115,8 @@ describe('Dritte Notationseinheit: Register und Hilfslinien', () => {
       catalogue.knowledgeArticles.find((article) => article.id === 'notation.l1.register.article')
         ?.sections,
     ).toHaveLength(5);
-    expect(resolveLesson(catalogue, 'fundament.reading-and-listening.1')?.contentVersion).toBe(34);
-    expect(resolveLesson(catalogue, 'notation.l1.staff.anchor')?.contentVersion).toBe(3);
+    expect(resolveLesson(catalogue, 'fundament.reading-and-listening.1')?.contentVersion).toBe(40);
+    expect(resolveLesson(catalogue, 'notation.l1.staff.anchor')?.contentVersion).toBe(40);
     expect(resolveLesson(catalogue, 'notation.l1.keyboard.keys')?.contentVersion).toBe(4);
     expect(catalogue.lessons).toHaveLength(195);
     expect(

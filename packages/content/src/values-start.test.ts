@@ -24,7 +24,8 @@ describe('Notenwerte, Pausen und Taktfüllung', () => {
   ] as const)('%s: %s Aufgaben und neue Fehlerwiederholungen in 150 Seeds', (name, count) => {
     const lesson = required(resolveLesson(catalogue, `rhythm.l1.values.${name}`));
     expect(lesson).toMatchObject({
-      contentVersion: name === 'rests' ? 34 : 36,
+      // M5-K6 H3: fill zeigt die Wiederholungszeichen klein.
+      contentVersion: name === 'rests' ? 34 : name === 'fill' ? 40 : 36,
       status: 'in_pruefung',
     });
     expect(lesson.introduction).toHaveLength(name === 'fill' ? 4 : 3);

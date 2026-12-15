@@ -95,8 +95,8 @@ describe('Oktavlagen und Hilfslinien im Spieler', () => {
     });
   });
   it.each([
-    ['octaves', 8, 6],
-    ['ledger', 10, 5],
+    ['octaves', 8, 40],
+    ['ledger', 10, 40],
     ['match', 12, 6],
   ] as const)(
     '%s speichert alle %s Antworten mit eigener ID und Version %s',

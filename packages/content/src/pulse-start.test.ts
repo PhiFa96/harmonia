@@ -86,10 +86,10 @@ describe('Erste Rhythmuseinheit: Puls, Tempo und Zählgruppen', () => {
     ).toHaveLength(5);
     expect(catalogue.lessons).toHaveLength(195);
     for (const [id, version] of [
-      ['fundament.reading-and-listening.1', 34],
-      ['notation.l1.staff.anchor', 3],
+      ['fundament.reading-and-listening.1', 40],
+      ['notation.l1.staff.anchor', 40],
       ['notation.l1.keyboard.keys', 4],
-      ['notation.l1.register.octaves', 6],
+      ['notation.l1.register.octaves', 40],
     ] as const)
       expect(resolveLesson(catalogue, id)?.contentVersion).toBe(version);
     expect(catalogue.skills.find((skill) => skill.id === 'rhythm.pulse')?.prerequisites).toEqual(

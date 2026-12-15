@@ -56,13 +56,13 @@ describe('M5-K1: Voraussetzungen der ersten Hörintervalle', () => {
     expect(() => restoreLessonDraft(catalogue, oldDraft)).toThrow('Lektionsinhalt wurde geändert');
     const plan = lessonPlan(catalogue, lessonId);
     if (!plan) throw new Error('Lektionsquelle fehlt');
-    expect(plan.exerciseSources.map((source) => source.contentVersion)).toEqual(Array(10).fill(34));
+    expect(plan.exerciseSources.map((source) => source.contentVersion)).toEqual(Array(10).fill(40));
     const restored = restoreLessonDraft(catalogue, {
       ...oldDraft,
       contentVersion: plan.contentVersion,
       planKey: plan.planKey,
     });
-    expect(restored.session?.lesson.contentVersion).toBe(34);
+    expect(restored.session?.lesson.contentVersion).toBe(40);
   });
 
   it('öffnet die Gehörbildung nach den Intervallqualitäten und dann in Lektionsreihenfolge', () => {

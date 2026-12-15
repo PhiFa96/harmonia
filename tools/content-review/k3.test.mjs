@@ -55,7 +55,9 @@ test('K3 A11: Artikel aller Intervallqualitäten und Namen bis zur Doppeloktave'
           name === 'perfect octave'
             ? 'an octave'
             : `${/^[aeiou]/iu.test(name) ? 'an' : 'a'} ${name}`;
-        const expected = language === 'de' ? `eine ${name} aufwärts` : `sing ${english} upwards`;
+        // M5-K6 H-13: en-US „upward“, en-GB „upwards“.
+        const upward = locale === 'en-US' ? 'upward' : 'upwards';
+        const expected = language === 'de' ? `eine ${name} aufwärts` : `sing ${english} ${upward}`;
         assert.ok(exercisePrompt(item, locale).includes(expected), expected);
       }
     }

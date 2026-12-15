@@ -236,7 +236,7 @@ export const enUS = {
     timeWarning_5: 'Five minutes left.',
     timeWarning_1: 'One minute left.',
     leaveTitle: 'Cancel the exam?',
-    leaveHint: 'The clock keeps running. A cancelled attempt is not saved and cannot be resumed.',
+    leaveHint: 'The clock keeps running. A canceled attempt is not saved and cannot be resumed.',
     leaveContinue: 'Keep working here',
     leaveConfirm: 'Cancel exam and leave',
     points: '{{points}} of {{maximum}} points',
@@ -1113,7 +1113,7 @@ export const enUS = {
     thirdStrategy:
       'Count the key moves from the lower note to the upper note. Look for E–F or B–C, where adjacent white keys are a $t(glossary:semitone_one) apart.',
     barlineStrategy: 'Compare the number and thickness of the lines and look for dots.',
-    question_SING_INTERVAL: 'Listen to the starting pitch, then sing {{interval}} upwards.',
+    question_SING_INTERVAL: 'Listen to the starting pitch, then sing {{interval}} upward.',
     question_PLAY_BACK: 'Listen to the short melody, then sing its three notes in order.',
     voiceExplanation:
       'Target notes: {{notes}}. Allowed difference per note: ±{{tolerance}} cents; any octave is fine if all notes are shifted equally.',
@@ -1125,7 +1125,7 @@ export const enUS = {
     voiceHint2_SIGHT_SING:
       'The help tone shows you the right pitch; then hold your note steadily for about a second.',
     voiceHint1_SING_INTERVAL:
-      'Listen to the starting pitch and hum along. The number in the $t(glossary:interval_one) name tells you how many note names to count upwards.',
+      'Listen to the starting pitch and hum along. The number in the $t(glossary:interval_one) name tells you how many note names to count upward.',
     voiceHint2_SING_INTERVAL:
       'Count the $t(glossary:semitone_other) between the starting and target pitch, then sing the target pitch calmly and hold it.',
     voiceHint1_PLAY_BACK:
@@ -1202,7 +1202,7 @@ export const enUS = {
     contextResult: '{{explanation}} Answer: {{answer}}.',
     contextFraction: '{{fraction}} × quarter-note value',
     contextDegree: 'Degree {{count}}',
-    contextPattern: 'Semitone steps: {{pattern}}',
+    contextPattern: 'Step sizes in $t(glossary:semitone_other): {{pattern}}',
     contextYes: 'Yes',
     contextNo: 'No',
     contextRole_root: 'root',
@@ -1226,7 +1226,7 @@ export const enUS = {
     contextFeature_imitation: '$t(glossary:imitation) in vocal $t(glossary:polyphony)',
     contextFeature_continuo: '$t(glossary:continuo)',
     contextFeature_phrases: 'regular periodic phrases',
-    contextFeature_chromaticism: 'Expanded $t(glossary:chromaticism)',
+    contextFeature_chromaticism: 'expanded $t(glossary:chromaticism)',
     contextFeature_electronics: 'electronic sound production',
     contextMedium_recording: '$t(glossary:recording_one)',
     contextMedium_programme: '$t(glossary:programmeSource_one)',
@@ -1325,9 +1325,9 @@ export const enUS = {
     'contextQuestion_fifth-neighbour':
       'Which key is one fifth {{direction}} from {{key}} on the circle of fifths? Keep the same mode.',
     'contextHint1_fifth-neighbour':
-      'An ascending fifth shifts the signature one step towards sharps. This can first remove an existing flat.',
+      'An ascending fifth shifts the signature one step toward sharps. This can first remove an existing flat.',
     'contextHint2_fifth-neighbour':
-      'Downwards moves one step towards flats. This can first remove an existing sharp.',
+      'Moving down a fifth goes one step toward flats. This can first remove an existing sharp.',
     'contextExplain_fifth-neighbour':
       'Neighboring circle-of-fifths positions differ by exactly one signature step. Tonic and mode are considered together.',
     'contextQuestion_relative-key': 'Which relative key shares the signature of {{key}}?',
@@ -1568,8 +1568,8 @@ export const enUS = {
     knowledgeRestDuration:
       'Silence for {{value}} × the duration of a $t(glossary:notes.whole_one).',
     question_barlineSymbol: 'Which sign is shown?',
-    knowledge_barlines_repeatStart: 'Start $t(glossary:repeatSign_one)',
-    knowledge_barlines_repeatEnd: 'End $t(glossary:repeatSign_one)',
+    knowledge_barlines_repeatStart: 'start $t(glossary:repeatSign_one)',
+    knowledge_barlines_repeatEnd: 'end $t(glossary:repeatSign_one)',
     knowledgeDefinition_barlines_repeatStart: 'The section to be played again begins here.',
     knowledgeDefinition_barlines_repeatEnd:
       'Play the section once more. If there is no opening sign, begin again at the start of the piece.',
@@ -1716,7 +1716,7 @@ export const enUS = {
     knowledgeHint_triads:
       'Consider the root, third and fifth in thirds. Compare their semitone distances from the root.',
     knowledgeHint_scales:
-      'Compare consecutive semitone steps upwards. Classical melodic minor is explicitly considered in its ascending form here.',
+      'Compare consecutive semitone steps upward. Classical melodic minor is explicitly considered in its ascending form here.',
     knowledgeHint_meters:
       'Distinguish the number of denominator units from the number of beats. In compound meters, three units form one beat.',
     knowledgeHint_pitches:
@@ -2143,6 +2143,8 @@ export const enUS = {
       '{{from}} → {{to}} spans {{diatonic}}, counting both end notes, and {{distance}} in pitch. The interval is {{answer}}.',
     noteHint1:
       'Start with the $t(glossary:clef_one). Count lines and spaces before reading the $t(glossary:accidental_one).',
+    noteHint1_natural:
+      'Start with the $t(glossary:clef_one). Count the lines and spaces up to the note.',
     noteHint2:
       '{{reference}} is on line {{line}} from the bottom. Each next line or space moves to the next letter name.',
     visualHint1:
@@ -2377,7 +2379,7 @@ export const enUS = {
     hideNamed: 'Hide lessons in {{title}}',
     lessonLocked:
       'This lesson is still locked. First pass the preceding lessons and prerequisites in your learning path.',
-    passed: 'Passed: {{correct}} of {{total}} tasks count towards unlocking.',
+    passed: 'Passed: {{correct}} of {{total}} tasks count toward unlocking.',
     failed:
       'Not passed yet: {{correct}} of {{total}} tasks count. You need at least {{percent}}% to unlock.',
     resultHint:

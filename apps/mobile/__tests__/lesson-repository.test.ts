@@ -130,8 +130,8 @@ describe('Lokale Ergebnisse mit echter SQLite', () => {
     const repository = createLessonRepository(adapter(db));
     for (const [id, version] of [
       ['notation.l1.keyboard.keys', 4],
-      ['notation.l1.register.octaves', 6],
-      ['notation.l1.register.ledger', 5],
+      ['notation.l1.register.octaves', 40],
+      ['notation.l1.register.ledger', 40],
       ['notation.l1.register.match', 6],
     ] as const) {
       const content = required(resolveLesson(catalogue, id));

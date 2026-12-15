@@ -25,8 +25,9 @@ const americanNoteValue =
 const americanMetre = /\bmeter\b/giu;
 // M5-K4: britische Schreibweisen in en-US (S-5), Substantiv „practise“ und Notenwert-Ersetzung
 // außerhalb von Notenwerten in en-GB (S-1, G-3), englisches „task“ in deutschen Lerntexten (C-4).
+// M5-K6 H-11/H-13: „cancelled“ und „towards/upwards/downwards“ sind britisch üblicher.
 const britishSpelling =
-  /\b(?:neighbour\w*|colour\w*|favour\w*|honour\w*|behaviour\w*|labour\w*|programmes?|practis\w*|centres?|theatres?|travell\w*|(?:organis|recognis|realis)(?:e|ed|es|ing|ations?|able)|emphasis(?:e|ed|es|ing))\b/giu;
+  /\b(?:neighbour\w*|colour\w*|favour\w*|honour\w*|behaviour\w*|labour\w*|programmes?|practis\w*|centres?|theatres?|travell\w*|(?:organis|recognis|realis)(?:e|ed|es|ing|ations?|able)|emphasis(?:e|ed|es|ing)|cancell(?:ed|ing)|towards|upwards|downwards)\b/giu;
 const practiseNoun = /\b(?:musical|performance|daily|common|the|a|in|of)\s+practise\b/giu;
 const quaverPitch = /\bquaver\s+(?:pitch|note of the scale|degree)\b/giu;
 const germanTask = /\b\p{L}*[Tt]asks?\b/gu;

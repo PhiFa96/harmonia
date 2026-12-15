@@ -551,7 +551,7 @@ export function exercisePrompt(item: ExerciseItem, locale: TextLocale): string {
               : 'exercise.question_CHORD_AURAL'
           : 'exercise.question_CHORD_IDENTIFY',
       {
-        name: chordName(item.chord, engineLanguage(locale)),
+        name: chordQuestionName(item, locale),
         bass: noteName(item.bass, locale),
         root: noteName({ ...item.chord.root, octave: 4 }, locale, false),
       },
@@ -1063,7 +1063,12 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
   if ('pitch' in item)
     return {
       level,
-      key: level === 1 ? 'exercise.noteHint1' : 'exercise.noteHint2',
+      key:
+        level === 1
+          ? item.pitch.alter === 0
+            ? 'exercise.noteHint1_natural'
+            : 'exercise.noteHint1'
+          : 'exercise.noteHint2',
       values: level === 1 ? {} : { line: reference(item).line },
     };
   if (level === 2)
@@ -1546,6 +1551,21 @@ function isSeventhChord(item: ChordItem): boolean {
  */
 function sentenceStartChordName(name: string): string {
   return /^\S*-/u.test(name) ? name : capitalizeFirst(name);
+}
+/**
+ * Unbestimmter Artikel vor einem englischen Akkordnamen (M5-K6 H-7). Die Namen beginnen mit
+ * dem Grundton; A, E und F werden mit Vokal gesprochen („an F-sharp …“).
+ */
+function englishArticle(name: string): string {
+  return /^[AEF]/u.test(name) ? 'an' : 'a';
+}
+/** Englische Schreibaufgaben nennen den Akkord mit Artikel („Write a C minor triad …“). */
+function chordQuestionName(item: ChordItem, locale: TextLocale): string {
+  const language = engineLanguage(locale),
+    name = chordName(item.chord, language);
+  return item.type === 'CHORD_BUILD' && language.language === 'en'
+    ? `${englishArticle(name)} ${name}`
+    : name;
 }
 /** Erkennungsaufgaben erklären ohne den Satz zu geschriebenen Antworten (M5-K5 H-12). */
 function chordExplanationKey(item: ChordItem): TextKey {
