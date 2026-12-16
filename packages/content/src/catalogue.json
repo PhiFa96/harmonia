@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 47,
+  "contentVersion": 48,
   "areas": [
     {
       "id": "fundament",
@@ -13298,7 +13298,7 @@
     },
     {
       "id": "satz.l4.voice-leading.card-range",
-      "contentVersion": 47,
+      "contentVersion": 48,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.voiceLeading.rangeTitle",
       "skillIds": ["satz.l4.voice-leading.s3"],
@@ -18507,7 +18507,7 @@
     },
     {
       "id": "satz.l4.voice-leading.article",
-      "contentVersion": 47,
+      "contentVersion": 48,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.voiceLeading.articleTitle",
       "skillIds": [

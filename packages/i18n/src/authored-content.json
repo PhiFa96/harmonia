@@ -1544,7 +1544,7 @@
           "parallelsBody": "Im üblichen klassischen vierstimmigen Übungssatz werden aufeinanderfolgende parallele reine Quinten oder Oktaven (auch Primen) zwischen zwei beliebigen Stimmen vermieden. Das ist eine Stilregel, kein allgemeines Musikgesetz. Verdeckte Quint- und Oktavgänge, bei denen beide Stimmen gleichgerichtet in eine Quinte oder Oktave springen, sind eine eigene, davon getrennte Regel.",
           "parallelsCaption": "Gegenbeispiel: hier entstehen parallele Quinten",
           "rangeTitle": "Stimmumfang und Kreuzung",
-          "rangeBody": "Sopran, Alt, Tenor und Bass haben typische Lagen; die genauen Grenzen unterscheiden sich je nach Lehrwerk. Prüfe im vierstimmigen Satz außerdem Kreuzungen und Abstände: Im üblichen Übungssatz liegt zwischen Sopran und Alt sowie zwischen Alt und Tenor höchstens eine $t(glossary:octave_one), zwischen Tenor und Bass darf es mehr sein.",
+          "rangeBody": "Sopran, Alt, Tenor und Bass haben typische Lagen. Die Satzaufgaben dieser Stufe prüfen Sopran c¹/C4 bis g²/G5, Alt g/G3 bis d²/D5, Tenor c/C3 bis g¹/G4 und Bass E/E2 bis c¹/C4. Andere Lehrwerke setzen einzelne Grenzen etwas anders, beim Bass etwa F/F2 oder G/G2 bis d¹/D4. Prüfe im vierstimmigen Satz außerdem Kreuzungen und Abstände: Im üblichen Übungssatz liegt zwischen Sopran und Alt sowie zwischen Alt und Tenor höchstens eine $t(glossary:octave_one), zwischen Tenor und Bass darf es mehr sein.",
           "rangeCaption": "Zwei C-Dur-Akkorde: zuerst gut verteilt, dann ein Gegenbeispiel mit mehr als einer $t(glossary:octave_one) zwischen Alt (C) und Tenor (E)."
         },
         "figuredBass": {
@@ -3508,7 +3508,7 @@
           "parallelsBody": "Conventional classical four-part exercises avoid consecutive parallel perfect fifths or octaves (including unisons) between any two voices. This is a style rule, not a law of all music. Hidden fifths and octaves, where both voices move in the same direction into a fifth or octave, are a separate rule.",
           "parallelsCaption": "Counterexample: parallel fifths occur here",
           "rangeTitle": "Range and crossing",
-          "rangeBody": "Soprano, alto, tenor and bass have typical ranges; the exact limits differ between textbooks. In four-part writing, also check crossings and spacing: in conventional exercises, soprano and alto, and alto and tenor, are at most an $t(glossary:octave_one) apart, while tenor and bass may be further apart.",
+          "rangeBody": "Soprano, alto, tenor and bass have typical ranges. The part-writing tasks at this level check soprano C4 to G5, alto G3 to D5, tenor C3 to G4 and bass E2 to C4. Other textbooks set some limits slightly differently; for the bass, for example, F2 or G2 up to D4. In four-part writing, also check crossings and spacing: in conventional exercises, soprano and alto, and alto and tenor, are at most an $t(glossary:octave_one) apart, while tenor and bass may be further apart.",
           "rangeCaption": "Two C major chords: first well spaced, then a counterexample with more than an $t(glossary:octave_one) between alto (C) and tenor (E)."
         },
         "figuredBass": {
@@ -5472,7 +5472,7 @@
           "parallelsBody": "Conventional classical four-part exercises avoid consecutive parallel perfect fifths or octaves (including unisons) between any two voices. This is a style rule, not a law of all music. Hidden fifths and octaves, where both voices move in the same direction into a fifth or octave, are a separate rule.",
           "parallelsCaption": "Counterexample: parallel fifths occur here",
           "rangeTitle": "Range and crossing",
-          "rangeBody": "Soprano, alto, tenor and bass have typical ranges; the exact limits differ between textbooks. In four-part writing, also check crossings and spacing: in conventional exercises, soprano and alto, and alto and tenor, are at most an $t(glossary:octave_one) apart, while tenor and bass may be further apart.",
+          "rangeBody": "Soprano, alto, tenor and bass have typical ranges. The part-writing tasks at this level check soprano C4 to G5, alto G3 to D5, tenor C3 to G4 and bass E2 to C4. Other textbooks set some limits slightly differently; for the bass, for example, F2 or G2 up to D4. In four-part writing, also check crossings and spacing: in conventional exercises, soprano and alto, and alto and tenor, are at most an $t(glossary:octave_one) apart, while tenor and bass may be further apart.",
           "rangeCaption": "Two C major chords: first well spaced, then a counterexample with more than an $t(glossary:octave_one) between alto (C) and tenor (E)."
         },
         "figuredBass": {
