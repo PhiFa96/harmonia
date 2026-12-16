@@ -75,7 +75,8 @@ describe('Stufe 2 vollständig intern', () => {
     expect(curriculumPlan.contentVersion).toBe(catalogue.contentVersion);
     expect(catalogue.lessons).toHaveLength(195);
     expect(catalogue.knowledgeCards).toHaveLength(406);
-    expect(catalogue.knowledgeCards.flatMap((c) => c.examples)).toHaveLength(469);
+    // M5 N-B4: orchestration.transposing zeigt zwei Transpositionen (Horn in F, Altsaxophon in Es).
+    expect(catalogue.knowledgeCards.flatMap((c) => c.examples)).toHaveLength(470);
     expect(catalogue.knowledgeArticles).toHaveLength(63);
     expect(publicCatalogue(catalogue)).toMatchObject({
       lessons: [],

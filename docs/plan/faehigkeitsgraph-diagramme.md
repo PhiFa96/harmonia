@@ -2,7 +2,7 @@
 
 <!-- Erzeugt mit pnpm curriculum:render; Änderungen an Katalog, Plan oder Übersetzungen vornehmen. -->
 
-Katalog-/Planversion 46. 18 Bereiche, 39 Bereichsstufen, 66 Einheiten und 200 Fähigkeiten.
+Katalog-/Planversion 47. 18 Bereiche, 39 Bereichsstufen, 66 Einheiten und 200 Fähigkeiten.
 
 Pfeile zeigen von der Voraussetzung zum folgenden Lernziel. Die Reihenfolge ist eine mögliche Reihenfolge für die Planung; unabhängige Zweige bleiben im Graphen unabhängig. Die Tabellen zeigen alle direkten Voraussetzungen, auch über Bereichsgrenzen hinweg.
 
@@ -329,7 +329,7 @@ flowchart TD
   subgraph level4["Stufe 4"]
     s127["Stimmen zeitlich zuordnen"]
     s128["Alt- und Tenorschlüssel lesen"]
-    s129["Systeme im Partiturverlauf verfolgen"]
+    s129["Akkoladen im Partiturverlauf verfolgen"]
   end
   s18["Taktstriche und Schlussstrich lesen · anderer Bereich"]
   s120["Partiturlese-Hinweise erklären · anderer Bereich"]
@@ -383,7 +383,7 @@ flowchart TD
 | 2 · Tonhöhe richtig schreiben | Töne in Violin- und Bassschlüssel mit einfachen Versetzungszeichen setzen | `notation.write-pitch` | Place notes in treble and bass clef with single accidentals | `notation.ledger-lines`, `notation.bass-natural`, `notation.accidental-scope` | in_pruefung |
 | 4 · Mehrstimmige Partitur | Stimmen zeitlich zuordnen | `notation.l4.multivoice.s1` | Align voices in time | `instruments.l3.scores.s3` | entwurf |
 | 4 · Mehrstimmige Partitur | Alt- und Tenorschlüssel lesen | `notation.l4.multivoice.s2` | Read alto and tenor clefs | `notation.l4.multivoice.s1` | entwurf |
-| 4 · Mehrstimmige Partitur | Systeme im Partiturverlauf verfolgen | `notation.l4.multivoice.s3` | Follow systems in a score | `notation.l4.multivoice.s2` | entwurf |
+| 4 · Mehrstimmige Partitur | Akkoladen im Partiturverlauf verfolgen | `notation.l4.multivoice.s3` | Follow systems in a score | `notation.l4.multivoice.s2` | entwurf |
 
 ## Rhythmus und Metrum · `area.rhythm`
 
