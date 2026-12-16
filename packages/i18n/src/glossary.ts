@@ -697,6 +697,58 @@ export const GLOSSARY = {
     enGB: { term: 'interrupted cadence' },
     note: 'V–vi. Britisch üblich „interrupted cadence“, „deceptive“ wird auch dort verstanden.',
   },
+
+  // Harmonische Funktionen (M5 N-BG3)
+  tonicFunction: {
+    category: 'chords',
+    de: { term: 'Tonika', gender: 'f' },
+    en: { term: 'tonic' },
+    note: 'Funktion des Akkords auf Stufe I. Der Grundton der Tonleiter ist `tonic` (DE „Grundton“); englisch heißen beide „tonic“.',
+  },
+  dominant: {
+    category: 'chords',
+    de: { term: 'Dominante', gender: 'f', plural: 'Dominanten' },
+    en: { term: 'dominant', plural: 'dominants' },
+    note: 'Funktion des Akkords auf Stufe V. Zusammensetzungen wie „Dominantseptakkord“ oder „Dominanttonart“ bleiben eigene Wörter.',
+  },
+  subdominant: {
+    category: 'chords',
+    de: { term: 'Subdominante', gender: 'f', plural: 'Subdominanten' },
+    en: { term: 'subdominant', plural: 'subdominants' },
+    note: 'Funktion des Akkords auf Stufe IV.',
+  },
+  secondaryDominant: {
+    category: 'chords',
+    de: { term: 'Zwischendominante', gender: 'f', plural: 'Zwischendominanten' },
+    en: { term: 'secondary dominant', plural: 'secondary dominants' },
+    note: 'Dominante eines anderen leitereigenen Akkords als der Tonika, z. B. V/V. Englisch auch „applied dominant“.',
+  },
+  leadingTone: {
+    category: 'chords',
+    de: { term: 'Leitton', gender: 'm', plural: 'Leittöne', genitive: 'Leittons' },
+    en: { term: 'leading tone', plural: 'leading tones' },
+    enGB: { term: 'leading note', plural: 'leading notes' },
+    note: 'Siebte Stufe einen Halbton unter der Tonika.',
+  },
+  tonicization: {
+    category: 'chords',
+    de: { term: 'Tonikalisierung', gender: 'f' },
+    en: { term: 'tonicization' },
+    enGB: { term: 'tonicisation' },
+    note: 'Kurzes Hervorheben eines Akkords als lokale Tonika, ohne dauerhaften Tonartwechsel.',
+  },
+  tonicParallel: {
+    category: 'chords',
+    de: { term: 'Tonikaparallele', gender: 'f' },
+    en: { term: 'tonic parallel' },
+    note: 'Funktionszeichen Tp, in Dur Stufe vi. Begriff der deutschen Funktionstheorie; englische Lehrwerke schreiben die Stufe (vi). Nicht mit „parallel key“ (Varianttonart) verwechseln.',
+  },
+  subdominantParallel: {
+    category: 'chords',
+    de: { term: 'Subdominantparallele', gender: 'f' },
+    en: { term: 'subdominant parallel' },
+    note: 'Funktionszeichen Sp, in Dur Stufe ii. Wie Tp ein Begriff der deutschen Funktionstheorie; englisch meist ii.',
+  },
   root: {
     category: 'chords',
     de: { term: 'Grundton', gender: 'm', plural: 'Grundtöne' },

@@ -141,5 +141,6 @@ describe('M5-K6 H-6 und H-10: Merkmal und Halbtonmuster in Quellenfragen', () =>
     expect(shown.some(([l, s]) => l === 'en-GB' && s.includes('Step sizes in semitones:'))).toBe(
       true,
     );
-  });
+    // Rendert alle Quellenfragen in drei Sprachen: allein etwa 3,5 s, unter Parallellast mehr.
+  }, 30_000);
 });

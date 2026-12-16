@@ -2,7 +2,7 @@
 
 <!-- Erzeugt mit pnpm curriculum:render; Änderungen an Katalog, Plan oder Übersetzungen vornehmen. -->
 
-Katalog-/Planversion 45. 18 Bereiche, 39 Bereichsstufen, 66 Einheiten und 200 Fähigkeiten.
+Katalog-/Planversion 46. 18 Bereiche, 39 Bereichsstufen, 66 Einheiten und 200 Fähigkeiten.
 
 Pfeile zeigen von der Voraussetzung zum folgenden Lernziel. Die Reihenfolge ist eine mögliche Reihenfolge für die Planung; unabhängige Zweige bleiben im Graphen unabhängig. Die Tabellen zeigen alle direkten Voraussetzungen, auch über Bereichsgrenzen hinweg.
 
@@ -251,14 +251,14 @@ flowchart TD
   u24 --> u47
   u37 --> u48
   u45 --> u48
-  u48 --> u49
+  u37 --> u49
+  u33 --> u49
   u40 --> u50
   u39 --> u51
   u17 --> u52
   u35 --> u53
   u44 --> u53
   u41 --> u54
-  u49 --> u54
   u46 --> u55
   u35 --> u56
   u1 --> u56
@@ -840,7 +840,6 @@ flowchart TD
     s164["Editionen und Aufnahmen vergleichen"]
     s165["Unsicherheit aus Quellen benennen"]
   end
-  s150["Analysebegriffe zuordnen · anderer Bereich"]
   s34 --> s35
   s35 --> s36
   s36 --> s37
@@ -861,7 +860,6 @@ flowchart TD
   s124 --> s125
   s125 --> s126
   s126 --> s163
-  s150 -.-> s163
   s163 --> s164
   s164 --> s165
 ```
@@ -883,7 +881,7 @@ flowchart TD
 | 3 · Musikgeschichte aus Quellen | Handschriften und Editionen unterscheiden | `history.l3.methods.s1` | Distinguish manuscripts and editions | `history.compare-sources`, `history.romantic-modern` | entwurf |
 | 3 · Musikgeschichte aus Quellen | Werk- und Aufnahmedatum trennen | `history.l3.methods.s2` | Separate work and recording dates | `history.l3.methods.s1` | entwurf |
 | 3 · Musikgeschichte aus Quellen | Mündliche Geschichte kritisch lesen | `history.l3.methods.s3` | Read oral history critically | `history.l3.methods.s2` | entwurf |
-| 4 · Historische Werke einordnen | Werk und Kontext trennen | `history.l4.survey.s1` | Separate work and context | `history.l3.methods.s3`, `analysis.l4.score.s3` | entwurf |
+| 4 · Historische Werke einordnen | Werk und Kontext trennen | `history.l4.survey.s1` | Separate work and context | `history.l3.methods.s3` | entwurf |
 | 4 · Historische Werke einordnen | Editionen und Aufnahmen vergleichen | `history.l4.survey.s2` | Compare editions and recordings | `history.l4.survey.s1` | entwurf |
 | 4 · Historische Werke einordnen | Unsicherheit aus Quellen benennen | `history.l4.survey.s3` | State uncertainty from sources | `history.l4.survey.s2` | entwurf |
 
@@ -1149,11 +1147,13 @@ flowchart TD
     s192["Tonklassenreduktion und Messbefund prüfen"]
     s193["Formargumente mit Grenzen begründen"]
   end
-  s147["Formteile zuordnen · anderer Bereich"]
+  s114["Rondo und Variation unterscheiden · anderer Bereich"]
+  s102["Kadenzfolgen im Tonartbezug vergleichen · anderer Bereich"]
   s184["Wiederkehr und funktionale Deutung trennen · anderer Bereich"]
   s181["Mehrdeutigkeit und tonale Grenzen begründen · anderer Bereich"]
   s190["Intervallklassenvektoren vergleichen und begrenzen · anderer Bereich"]
-  s147 -.-> s148
+  s114 -.-> s148
+  s102 -.-> s148
   s148 --> s149
   s149 --> s150
   s150 --> s191
@@ -1166,7 +1166,7 @@ flowchart TD
 
 | Stufe / Einheit | Fähigkeit (DE) | Skill-ID | Ziel (EN-US / EN-GB) | Direkte Voraussetzungen | Status |
 |---|---|---|---|---|---|
-| 4 · Werkbezogene Analyse | Motivbeziehungen beschreiben | `analysis.l4.score.s1` | Describe motivic relations | `forms.l4.sonata.s3` | entwurf |
+| 4 · Werkbezogene Analyse | Motivbeziehungen beschreiben | `analysis.l4.score.s1` | Describe motivic relations | `forms.l3.designs.s3`, `harmony.l3.cadences.s3` | entwurf |
 | 4 · Werkbezogene Analyse | Phrasen und Harmonik verbinden | `analysis.l4.score.s2` | Relate phrases and harmony | `analysis.l4.score.s1` | entwurf |
 | 4 · Werkbezogene Analyse | Analysebegriffe zuordnen | `analysis.l4.score.s3` | Match analysis terms | `analysis.l4.score.s2` | entwurf |
 | 5 · Werkanalyse: Methode und Beleg | Analysefrage und Motivbeleg formulieren | `analysis.l5.methods.s1` | Frame an analytical question and motivic evidence | `analysis.l4.score.s3`, `forms.l5.structure.s3`, `counterpoint.l5.imitation.s3`, `contemporary.l5.sets.s3` | entwurf |

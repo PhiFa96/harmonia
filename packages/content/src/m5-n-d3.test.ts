@@ -101,7 +101,9 @@ describe('M5 N-D3: Aufgabendeckung der Stufe 3', () => {
       'scales.l3.modes.lesson2',
       'scales.l3.modes.lesson3',
     ]);
+    // Spätere Pakete (ab N-BG3, Version 46) dürfen einzelne Lektionen weiter anheben.
     for (const lesson of lessons)
-      expect(lesson.contentVersion, lesson.id).toBe(changed.has(lesson.id) ? 44 : 42);
+      if (lesson.contentVersion < 46)
+        expect(lesson.contentVersion, lesson.id).toBe(changed.has(lesson.id) ? 44 : 42);
   });
 });
