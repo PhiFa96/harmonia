@@ -96,10 +96,12 @@ describe('M5 N-D4: Aufgabendeckung der Stufe 4', () => {
   );
 
   it('hebt genau die geänderten Lektionen auf Version 45', () => {
+    // Spätere Pakete (ab N-BG3, Version 46) dürfen einzelne Lektionen weiter anheben.
     for (const lesson of lessons)
-      if (lesson.id in APPLICATION) expect(lesson.contentVersion, lesson.id).toBe(45);
+      if (lesson.contentVersion >= 46) continue;
+      else if (lesson.id in APPLICATION) expect(lesson.contentVersion, lesson.id).toBe(45);
       else expect(lesson.contentVersion, lesson.id).toBeLessThan(45);
-    expect(catalogue.contentVersion).toBe(45);
+    expect(catalogue.contentVersion).toBeGreaterThanOrEqual(45);
   });
 
   it('schwächt die vier Ziele ohne Anwendungsform auf Version 45 ab', () => {

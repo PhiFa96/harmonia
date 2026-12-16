@@ -38,13 +38,18 @@ const articleParts = catalogue.knowledgeArticles.flatMap((article) =>
 );
 
 describe('ArticleExample', () => {
-  it('covers the five separate-part examples in Stufe-5 articles', () => {
+  it('covers the separate-part examples in Stufe-3 and Stufe-5 articles', () => {
+    // M5 N-BG3 (Katalog 46): Backbeat, Streicher, Holzbläser und Partiturordnung in Stufe 3.
     expect(articleParts.map(({ articleId }) => articleId).sort()).toEqual([
       'contemporary.l5.process.article',
       'counterpoint.l5.species.article',
       'counterpoint.l5.species.article',
       'counterpoint.l5.species.article',
       'counterpoint.l5.species.article',
+      'instruments.l3.families.article',
+      'instruments.l3.families.article',
+      'instruments.l3.scores.article',
+      'jazzpop.l3.harmony.article',
     ]);
   });
 

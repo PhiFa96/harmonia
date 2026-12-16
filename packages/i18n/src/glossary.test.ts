@@ -171,14 +171,18 @@ describe('Glossar als i18next-Namensraum', () => {
       'cadenceDeceptive',
       'cadenceHalf',
       'grandStaff',
+      'leadingTone',
       'measure',
       'meter',
       'pickup',
       'programmeSource',
       'semitone',
       'staff',
+      'tonicization',
       'wholeTone',
     ]);
+    expect(terms['leadingTone_one']).toBe('leading note');
+    expect(terms['tonicization']).toBe('tonicisation');
     expect(terms['pickup_one']).toBe('upbeat');
     expect(terms['cadenceAuthentic']).toBe('perfect cadence');
     expect(terms['cadenceHalf']).toBe('imperfect cadence');
