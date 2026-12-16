@@ -14,7 +14,8 @@ describe('Musikalische Quellen im Feedback', () => {
     for (let seed = 0; seed < 12; seed++) {
       const item = generateContext({ topics: [topic] }, createRng(seed)),
         media = feedbackMedia(item);
-      if (item.source.kind === 'document' || item.source.kind === 'edition')
+      // Textquellen ohne Klang: Dossiers, Editionsfälle und die Stufe-4-Quellen aus N-D4.
+      if (['document', 'edition', 'sonata', 'partials', 'frequency'].includes(item.source.kind))
         expect(media).toEqual({});
       else {
         expect(media.audio).toBeDefined();

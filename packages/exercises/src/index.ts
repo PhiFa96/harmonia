@@ -189,6 +189,8 @@ export { octaveName, octaveNamePitch } from './octave-names.ts';
 export * from './context.ts';
 export { CHURCH_MODES, LEVEL_THREE_CONTEXT_TOPICS } from './level-three-context.ts';
 export type { ChurchMode } from './level-three-context.ts';
+export { LEVEL_FOUR_CONTEXT_TOPICS, SONATA_SECTIONS } from './level-four-context.ts';
+export type { SonataSection } from './level-four-context.ts';
 export * from './glicko2.ts';
 export * from './rating-buckets.ts';
 export * from './rating-period.ts';

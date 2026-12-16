@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 44,
+  "contentVersion": 45,
   "areas": [
     {
       "id": "fundament",
@@ -2105,7 +2105,7 @@
     },
     {
       "id": "forms.l4.sonata.s3",
-      "contentVersion": 16,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.sonata.skill3",
       "areaId": "area.forms",
@@ -2129,7 +2129,7 @@
     },
     {
       "id": "analysis.l4.score.s3",
-      "contentVersion": 16,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.analysis.skill3",
       "areaId": "area.analysis",
@@ -2161,7 +2161,7 @@
     },
     {
       "id": "instruments.l4.orchestration.s1",
-      "contentVersion": 16,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.orchestration.skill1",
       "areaId": "area.instruments",
@@ -2169,7 +2169,7 @@
     },
     {
       "id": "instruments.l4.orchestration.s2",
-      "contentVersion": 16,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.orchestration.skill2",
       "areaId": "area.instruments",
@@ -6075,7 +6075,7 @@
     },
     {
       "id": "notation.l4.multivoice.lesson1.exercises",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.multivoice.lesson1",
       "skillIds": ["notation.l4.multivoice.s1"],
@@ -6088,7 +6088,16 @@
               "targets": ["voices", "alignment"]
             }
           },
-          "count": 8
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["simultaneous-note"]
+            }
+          },
+          "count": 4
         }
       ]
     },
@@ -6237,7 +6246,7 @@
     },
     {
       "id": "chords.l4.extensions.lesson1.exercises",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.extendedChords.lesson1",
       "skillIds": ["chords.l4.extensions.s1"],
@@ -6250,7 +6259,16 @@
               "targets": ["ninth", "altered"]
             }
           },
-          "count": 8
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["chord-extension"]
+            }
+          },
+          "count": 4
         }
       ]
     },
@@ -6315,11 +6333,20 @@
     },
     {
       "id": "harmony.l4.applied.lesson1.exercises",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.appliedHarmony.lesson1",
       "skillIds": ["harmony.l4.applied.s1"],
       "exercises": [
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["secondary-dominant"]
+            }
+          },
+          "count": 4
+        },
         {
           "spec": {
             "type": "FUNCTION_ANALYSIS",
@@ -6327,13 +6354,13 @@
               "notation": "roman"
             }
           },
-          "count": 8
+          "count": 4
         }
       ]
     },
     {
       "id": "harmony.l4.applied.lesson2.exercises",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.appliedHarmony.lesson2",
       "skillIds": ["harmony.l4.applied.s2"],
@@ -6350,12 +6377,21 @@
         },
         {
           "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["common-chord"]
+            }
+          },
+          "count": 4
+        },
+        {
+          "spec": {
             "type": "FUNCTION_ANALYSIS",
             "params": {
               "notation": "roman"
             }
           },
-          "count": 6
+          "count": 2
         }
       ]
     },
@@ -6395,7 +6431,7 @@
     },
     {
       "id": "satz.l4.voice-leading.lesson1.exercises",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.voiceLeading.lesson1",
       "skillIds": ["satz.l4.voice-leading.s1"],
@@ -6408,7 +6444,16 @@
               "targets": ["common", "leading"]
             }
           },
-          "count": 8
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["common-tone"]
+            }
+          },
+          "count": 4
         }
       ]
     },
@@ -6542,7 +6587,7 @@
     },
     {
       "id": "forms.l4.sonata.lesson1.exercises",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.sonata.lesson1",
       "skillIds": ["forms.l4.sonata.s1"],
@@ -6555,13 +6600,22 @@
               "targets": ["exposition", "secondTheme"]
             }
           },
-          "count": 8
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["sonata-key-plan"]
+            }
+          },
+          "count": 4
         }
       ]
     },
     {
       "id": "forms.l4.sonata.lesson2.exercises",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.sonata.lesson2",
       "skillIds": ["forms.l4.sonata.s2"],
@@ -6574,7 +6628,16 @@
               "targets": ["development", "recapitulation"]
             }
           },
-          "count": 10
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["sonata-section"]
+            }
+          },
+          "count": 6
         }
       ]
     },
@@ -6608,7 +6671,7 @@
     },
     {
       "id": "analysis.l4.score.lesson1.exercises",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.analysis.lesson1",
       "skillIds": ["analysis.l4.score.s1"],
@@ -6621,13 +6684,22 @@
               "targets": ["motivic", "sequence"]
             }
           },
-          "count": 8
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["motif-relation"]
+            }
+          },
+          "count": 4
         }
       ]
     },
     {
       "id": "analysis.l4.score.lesson2.exercises",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.analysis.lesson2",
       "skillIds": ["analysis.l4.score.s2"],
@@ -6640,7 +6712,23 @@
               "targets": ["phrase", "harmonic"]
             }
           },
-          "count": 10
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["period-ending"]
+            }
+          },
+          "count": 3
+        },
+        {
+          "spec": {
+            "type": "CADENCE_IDENTIFY",
+            "params": {}
+          },
+          "count": 3
         }
       ]
     },
@@ -6827,7 +6915,7 @@
     },
     {
       "id": "acoustics.l4.tuning.lesson1.exercises",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.tuning.lesson1",
       "skillIds": ["acoustics.l4.tuning.s1"],
@@ -6840,13 +6928,22 @@
               "targets": ["harmonics", "fundamental"]
             }
           },
-          "count": 8
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["partial-interval"]
+            }
+          },
+          "count": 4
         }
       ]
     },
     {
       "id": "acoustics.l4.tuning.lesson2.exercises",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.tuning.lesson2",
       "skillIds": ["acoustics.l4.tuning.s2"],
@@ -6859,7 +6956,16 @@
               "targets": ["pureFifth", "equal"]
             }
           },
-          "count": 10
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["tuning-frequency"]
+            }
+          },
+          "count": 6
         }
       ]
     },
@@ -20916,7 +21022,7 @@
     },
     {
       "id": "notation.l4.multivoice.lesson1",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.multivoice.lesson1",
       "unitId": "notation.l4.multivoice",
@@ -20982,7 +21088,7 @@
     },
     {
       "id": "chords.l4.extensions.lesson1",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.extendedChords.lesson1",
       "unitId": "chords.l4.extensions",
@@ -21015,7 +21121,7 @@
     },
     {
       "id": "harmony.l4.applied.lesson1",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.appliedHarmony.lesson1",
       "unitId": "harmony.l4.applied",
@@ -21025,7 +21131,7 @@
     },
     {
       "id": "harmony.l4.applied.lesson2",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.appliedHarmony.lesson2",
       "unitId": "harmony.l4.applied",
@@ -21048,7 +21154,7 @@
     },
     {
       "id": "satz.l4.voice-leading.lesson1",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.voiceLeading.lesson1",
       "unitId": "satz.l4.voice-leading",
@@ -21111,7 +21217,7 @@
     },
     {
       "id": "forms.l4.sonata.lesson1",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.sonata.lesson1",
       "unitId": "forms.l4.sonata",
@@ -21124,7 +21230,7 @@
     },
     {
       "id": "forms.l4.sonata.lesson2",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.sonata.lesson2",
       "unitId": "forms.l4.sonata",
@@ -21147,7 +21253,7 @@
     },
     {
       "id": "analysis.l4.score.lesson1",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.analysis.lesson1",
       "unitId": "analysis.l4.score",
@@ -21157,7 +21263,7 @@
     },
     {
       "id": "analysis.l4.score.lesson2",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.analysis.lesson2",
       "unitId": "analysis.l4.score",
@@ -21246,7 +21352,7 @@
     },
     {
       "id": "acoustics.l4.tuning.lesson1",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.tuning.lesson1",
       "unitId": "acoustics.l4.tuning",
@@ -21259,7 +21365,7 @@
     },
     {
       "id": "acoustics.l4.tuning.lesson2",
-      "contentVersion": 43,
+      "contentVersion": 45,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.tuning.lesson2",
       "unitId": "acoustics.l4.tuning",

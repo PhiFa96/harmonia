@@ -24,6 +24,7 @@ import {
   pitchName,
   formatPitch,
 } from '@harmonia/theory';
+import type { NoteName } from '@harmonia/theory';
 import type { ContextItem } from './context.ts';
 import { contextAnswer } from './context.ts';
 import { counterpointContextFindings } from './advanced-context.ts';
@@ -36,6 +37,16 @@ import {
   phraseEndings,
   secondKey,
 } from './level-three-context.ts';
+import {
+  EQUAL_FIFTH,
+  chordExtension,
+  commonTone,
+  frequencyTenths,
+  secondaryKey,
+  secondaryRoman,
+  secondaryTarget,
+  simultaneousNote,
+} from './level-four-context.ts';
 const engines = new Map<string, ReturnType<typeof createI18n>>();
 function t(
   locale: TextLocale,
@@ -90,12 +101,40 @@ export function contextValues(
         : '',
       role: t(locale, `exercise.contextRole_${source.role ?? 'root'}`),
       ...levelThreeScoreValues(item, locale),
+      ...levelFourScoreValues(item, locale),
     };
   if (source.kind === 'edition') return {};
+  if (source.kind === 'sonata') {
+    const name = (value: (typeof source.keys)[number]) => keyName(value, engineLanguage(locale));
+    return {
+      key: name(source.key),
+      first: source.keys[0] ? name(source.keys[0]) : '',
+      second: source.keys[1] ? name(source.keys[1]) : '',
+      keys: listFormat(locale).format(source.keys.map(name)),
+    };
+  }
+  if (source.kind === 'partials') {
+    const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+    const g = gcd(source.upper, source.lower);
+    return {
+      lower: source.lower,
+      upper: source.upper,
+      ratio: `${String(source.upper / g)}:${String(source.lower / g)}`,
+    };
+  }
+  if (source.kind === 'frequency')
+    return {
+      base: hertz(source.base * 10, locale),
+      pure: hertz(frequencyTenths(source.base, 3 / 2), locale),
+      equal: hertz(frequencyTenths(source.base, EQUAL_FIFTH), locale),
+    };
   if (source.kind === 'key')
     return {
       ...(item.topic === 'common-chord'
         ? { second: keyName(secondKey(source), engineLanguage(locale)) }
+        : {}),
+      ...(item.topic === 'sonata-key-plan'
+        ? { answerKey: keyName(secondaryKey(source.key), engineLanguage(locale)) }
         : {}),
       key: keyName(source.key, engineLanguage(locale)),
       degree: source.degree ?? 1,
@@ -132,6 +171,41 @@ function levelThreeScoreValues(
   }
   return {};
 }
+const hertz = (tenths: number, locale: TextLocale) =>
+  new Intl.NumberFormat(textLocale(locale), { maximumFractionDigits: 1 }).format(tenths / 10);
+const listFormat = (locale: TextLocale) =>
+  new Intl.ListFormat(textLocale(locale), { style: 'long', type: 'conjunction' });
+/** Werte der Stufe-4-Quellen (M5 N-D4); jeweils aus der sichtbaren Quelle bestimmt. */
+function levelFourScoreValues(
+  item: ContextItem,
+  locale: TextLocale,
+): Record<string, string | number> {
+  if (item.source.kind !== 'score') return {};
+  const shown = (pitch: Parameters<typeof formatPitch>[0], octave = false) =>
+    named(formatPitch(pitch), locale, octave);
+  const noteOnly = (name: NoteName) =>
+    pitchName({ ...name, octave: 4 }, { system: notationSystem(locale), octave: 'none' });
+  if (item.topic === 'simultaneous-note') {
+    const { upper, beat } = simultaneousNote(item.source);
+    return { upper: shown(upper, true), beat };
+  }
+  if (item.topic === 'chord-extension') {
+    const { root, added } = chordExtension(item.source);
+    return { root: shown(root), added: shown(added) };
+  }
+  if (item.topic === 'secondary-dominant') {
+    const value = secondaryTarget(item.source);
+    return {
+      key: keyName(key(value.tonic, 'major'), engineLanguage(locale)),
+      dominant: noteOnly(value.dominant),
+      target: noteOnly(value.target),
+      roman: secondaryRoman(value.degree),
+    };
+  }
+  if (item.topic === 'common-tone')
+    return { tone: noteOnly(parseNoteName(commonTone(item.source).tone)) };
+  return {};
+}
 /** Die Spezifikation erzeugt nur Grundstellung (M5-K4 C-2): Texte ohne Umkehrungsbezug. */
 function rootPositionOnly(item: ContextItem) {
   return item.topic === 'chord-member' && item.source.kind === 'score' && item.source.rootPosition;
@@ -147,6 +221,8 @@ export function contextPrompt(item: ContextItem, locale: TextLocale) {
     item.source.key.mode === 'minor'
   )
     return t(locale, 'exercise.contextQuestion_diatonic-triad_minor', values);
+  if (item.source.kind === 'frequency' && item.source.tuning === 'equal')
+    return t(locale, 'exercise.contextQuestion_tuning-frequency_equal', values);
   return t(locale, `exercise.contextQuestion_${item.topic}`, values);
 }
 export function contextSourceText(item: ContextItem, locale: TextLocale) {
@@ -164,6 +240,12 @@ export function contextSourceText(item: ContextItem, locale: TextLocale) {
     ].join(' ');
 
   if (source.kind === 'edition') return t(locale, `exercise.contextEdition_${source.finding}`);
+  if (source.kind === 'sonata')
+    return t(locale, `exercise.contextSonata_${source.material}`, contextValues(item, locale));
+  if (source.kind === 'partials')
+    return t(locale, 'exercise.contextPartials', contextValues(item, locale));
+  if (source.kind === 'frequency')
+    return t(locale, 'exercise.contextFrequency', contextValues(item, locale));
   if (item.topic === 'common-chord' && source.kind === 'key')
     return t(locale, 'exercise.contextKeyPair', contextValues(item, locale));
   if (item.topic === 'jazz-roots' && source.kind === 'document')
@@ -237,6 +319,10 @@ export function contextChoiceLabel(item: ContextItem, answer: string, locale: Te
       key(parseNoteName(parts[2] ?? ''), value === 'major' ? 'major' : 'minor'),
       engineLanguage(locale),
     );
+  if (kind === 'secondary')
+    return t(locale, 'exercise.contextOption_secondary', { target: secondaryRoman(Number(value)) });
+  if (kind === 'hz')
+    return t(locale, 'exercise.contextOption_hertz', { value: hertz(Number(value), locale) });
   if (kind === 'triad')
     return t(
       locale,
@@ -270,6 +356,13 @@ export function contextChoiceLabel(item: ContextItem, answer: string, locale: Te
     'edition:source-reading': 'exercise.contextOption_edition-source-reading',
     'edition:unresolved': 'exercise.contextOption_edition-unresolved',
     'edition:later-layer': 'exercise.contextOption_edition-later-layer',
+    'extension:9': 'exercise.contextOption_extension-9',
+    'extension:b9': 'exercise.contextOption_extension-b9',
+    'extension:#9': 'exercise.contextOption_extension-sharp9',
+    'extension:b5': 'exercise.contextOption_extension-b5',
+    'section:exposition': 'exercise.knowledgeHistory_sonata_exposition',
+    'section:development': 'exercise.knowledgeHistory_sonata_development',
+    'section:recapitulation': 'exercise.knowledgeHistory_sonata_recapitulation',
     ...(Object.fromEntries(
       [
         'recorded-performance',
@@ -321,7 +414,15 @@ export function contextExplanation(item: ContextItem, locale: TextLocale) {
       ? syncopationExplanation(item.source.score, locale)
       : rootPositionOnly(item)
         ? t(locale, 'exercise.contextExplain_chord-member_root', contextValues(item, locale))
-        : t(locale, `exercise.contextExplain_${item.topic}`, contextValues(item, locale)),
+        : item.source.kind === 'partials' &&
+            `${String(item.source.upper)}:${String(item.source.lower)}` !==
+              contextValues(item, locale)['ratio']
+          ? t(
+              locale,
+              'exercise.contextExplain_partial-interval_reduced',
+              contextValues(item, locale),
+            )
+          : t(locale, `exercise.contextExplain_${item.topic}`, contextValues(item, locale)),
     ...(ending
       ? [
           t(locale, `exercise.counterpointCantus_${ending.kind}`, {
@@ -402,7 +503,7 @@ export function contextNotationDescription(item: ContextItem, locale: TextLocale
                   });
                 })
                 .join(' ');
-              return t(locale, 'exercise.contextEvent', {
+              const described = t(locale, 'exercise.contextEvent', {
                 measure: measure + 1,
                 index: event + 1,
                 duration: durationName(e.duration, {
@@ -411,6 +512,14 @@ export function contextNotationDescription(item: ContextItem, locale: TextLocale
                 }),
                 positions,
               });
+              // M5 N-D4: Bei zwei Stimmen im Takt nennt die Beschreibung die Stimme.
+              return m.voices.length === 2
+                ? t(
+                    locale,
+                    voice === 0 ? 'exercise.contextVoiceUpper' : 'exercise.contextVoiceLower',
+                    { event: described },
+                  )
+                : described;
             }),
           ),
         )
