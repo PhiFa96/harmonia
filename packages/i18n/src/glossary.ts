@@ -368,6 +368,12 @@ export const GLOSSARY = {
     enGB: { term: 'grand stave', plural: 'grand staves' },
     note: 'Verbundenes Violin- und Basssystem; beide Schlüssel teilen sich das mittlere C.',
   },
+  system: {
+    category: 'notation',
+    de: { term: 'Akkolade', gender: 'f', plural: 'Akkoladen' },
+    en: { term: 'system', plural: 'systems' },
+    note: 'Gruppe gleichzeitig gelesener Notensysteme, auch Partitursystem genannt (M5 N-B4, B11). Nicht „System“ allein schreiben: Das Glossar nennt die einzelne Fünflinie schon „Notensystem“ (staff).',
+  },
   helmholtzNotation: {
     category: 'pitch',
     de: { term: 'Helmholtz-Oktavbezeichnung', gender: 'f' },

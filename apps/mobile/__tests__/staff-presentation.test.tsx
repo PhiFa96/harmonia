@@ -38,18 +38,30 @@ const articleParts = catalogue.knowledgeArticles.flatMap((article) =>
 );
 
 describe('ArticleExample', () => {
-  it('covers the separate-part examples in Stufe-3 and Stufe-5 articles', () => {
+  it('covers the separate-part examples in Stufe-3, Stufe-4 and Stufe-5 articles', () => {
     // M5 N-BG3 (Katalog 46): Backbeat, Streicher, Holzbläser und Partiturordnung in Stufe 3.
+    // M5 N-B4 (Katalog 47): Akkolade, Generalbass, Teiltöne, Stimmabstand, Transpositionen,
+    // Jazz-Voicings und Alberti-Bass in Stufe 4.
     expect(articleParts.map(({ articleId }) => articleId).sort()).toEqual([
+      'acoustics.l4.tuning.article',
       'contemporary.l5.process.article',
       'counterpoint.l5.species.article',
       'counterpoint.l5.species.article',
       'counterpoint.l5.species.article',
       'counterpoint.l5.species.article',
+      'history.l4.survey.article',
       'instruments.l3.families.article',
       'instruments.l3.families.article',
       'instruments.l3.scores.article',
+      'instruments.l4.orchestration.article',
+      'instruments.l4.orchestration.article',
       'jazzpop.l3.harmony.article',
+      'jazzpop.l4.voicings.article',
+      'jazzpop.l4.voicings.article',
+      'notation.l4.multivoice.article',
+      'satz.l4.figured-bass.article',
+      'satz.l4.figured-bass.article',
+      'satz.l4.voice-leading.article',
     ]);
   });
 

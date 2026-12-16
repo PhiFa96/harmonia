@@ -256,8 +256,10 @@ test('Prüfmappe zeichnet Katalogbeispiele nach derselben Regel wie Einführung 
   ];
   const parts = examples.filter((example) => example.staffPresentation === 'parts');
   // Vier Kontrapunkt- und ein Prozessbeispiel (Stufe 5) sowie seit M5 N-BG3 Backbeat,
-  // Streicher, Holzbläser und Partitur (Stufe 3), je als Karte und im Artikel.
-  assert.equal(parts.length, 18);
+  // Streicher, Holzbläser und Partitur (Stufe 3), je als Karte und im Artikel. Seit M5 N-B4
+  // zehn weitere aus Stufe 4: Akkolade, Sextakkord, Aussetzung, Teiltöne, Stimmabstand,
+  // zwei Transpositionen, II–V–I, Leadsheet und Alberti-Bass.
+  assert.equal(parts.length, 38);
   let grand = 0;
   for (const example of examples) {
     const score = parseScore(example.score);

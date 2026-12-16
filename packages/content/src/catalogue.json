@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 46,
+  "contentVersion": 47,
   "areas": [
     {
       "id": "fundament",
@@ -1961,7 +1961,7 @@
     },
     {
       "id": "notation.l4.multivoice.s3",
-      "contentVersion": 16,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.multivoice.skill3",
       "areaId": "area.notation",
@@ -6131,7 +6131,7 @@
     },
     {
       "id": "notation.l4.multivoice.lesson3.exercises",
-      "contentVersion": 43,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.multivoice.lesson3",
       "skillIds": ["notation.l4.multivoice.s3"],
@@ -13031,14 +13031,14 @@
     },
     {
       "id": "notation.l4.multivoice.card-voices",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.multivoice.voicesTitle",
       "skillIds": ["notation.l4.multivoice.s1"],
       "bodyKey": "content.levelFour.units.multivoice.voicesBody",
       "examples": [
         {
-          "score": "treble | 4/4 | C4/2 E4/2",
+          "score": "treble | 4/4 | E5/2 D5/2 & G4/4 A4/4 B4/4 G4/4",
           "captionKey": "content.levelFour.units.multivoice.voicesCaption"
         }
       ]
@@ -13073,15 +13073,16 @@
     },
     {
       "id": "notation.l4.multivoice.card-systems",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.multivoice.systemsTitle",
       "skillIds": ["notation.l4.multivoice.s3"],
       "bodyKey": "content.levelFour.units.multivoice.systemsBody",
       "examples": [
         {
-          "score": "tenor | 4/4 | C4/2 D4/2",
-          "captionKey": "content.levelFour.units.multivoice.systemsCaption"
+          "score": "treble | 4/4 | E5/2 D5/2 | C5/1\nbass | 4/4 | C3/2 G2/2 | C3/1",
+          "captionKey": "content.levelFour.units.multivoice.systemsCaption",
+          "staffPresentation": "parts"
         }
       ]
     },
@@ -13115,14 +13116,14 @@
     },
     {
       "id": "rhythm.l4.complex.card-syncopation",
-      "contentVersion": 43,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.complexRhythm.syncopationTitle",
       "skillIds": ["rhythm.l4.complex.s2"],
       "bodyKey": "content.levelFour.units.complexRhythm.syncopationBody",
       "examples": [
         {
-          "score": "treble | 4/4 | C4/8 D4/8~ D4/4 E4/4 G4/4",
+          "score": "treble | 4/4 | C4/4 D4/8 E4/8~ E4/4 F4/8 G4/8~ | G4/2 C5/2",
           "captionKey": "content.levelFour.units.complexRhythm.syncopationCaption"
         }
       ]
@@ -13199,56 +13200,56 @@
     },
     {
       "id": "harmony.l4.applied.card-secondary",
-      "contentVersion": 46,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.appliedHarmony.secondaryTitle",
       "skillIds": ["harmony.l4.applied.s1"],
       "bodyKey": "content.levelFour.units.appliedHarmony.secondaryBody",
       "examples": [
         {
-          "score": "treble | 4/4 | (A4 C#5 E5 G5)/2 (D4 F4 A4)/2",
+          "score": "treble | 4/4 | (D4 F#4 A4 C5)/2@fn:V⁷/V (G4 B4 D5)/2@fn:V | (C4 E4 G4 C5)/1@fn:I",
           "captionKey": "content.levelFour.units.appliedHarmony.secondaryCaption"
         }
       ]
     },
     {
       "id": "harmony.l4.applied.card-pivot",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.appliedHarmony.pivotTitle",
       "skillIds": ["harmony.l4.applied.s2"],
       "bodyKey": "content.levelFour.units.appliedHarmony.pivotBody",
       "examples": [
         {
-          "score": "treble | 4/4 | (A4 C5 E5)/2 (D4 F#4 A4)/2",
+          "score": "treble | 4/4 | (F4 A4 C5)/4@fn:IV (G4 B4 D5)/4@fn:V (C4 E4 G4)/4@fn:I=V (C4 E4 G4 Bb4)/4@fn:V⁷ | (F4 A4 C5)/1@fn:I",
           "captionKey": "content.levelFour.units.appliedHarmony.pivotCaption"
         }
       ]
     },
     {
       "id": "harmony.l4.applied.card-confirmation",
-      "contentVersion": 46,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.appliedHarmony.confirmationTitle",
       "skillIds": ["harmony.l4.applied.s3"],
       "bodyKey": "content.levelFour.units.appliedHarmony.confirmationBody",
       "examples": [
         {
-          "score": "treble | 4/4 | (D4 F#4 A4)/2 (G4 B4 D5)/2",
+          "score": "treble | 4/4 | (C4 E4 G4)/4@fn:IV (D4 F#4 A4 C5)/4@fn:V⁷ (G4 B4 D5)/2@fn:I",
           "captionKey": "content.levelFour.units.appliedHarmony.confirmationCaption"
         }
       ]
     },
     {
       "id": "harmony.l4.applied.card-cadence",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.appliedHarmony.cadenceTitle",
       "skillIds": ["harmony.l4.applied.s3"],
       "bodyKey": "content.levelFour.units.appliedHarmony.cadenceBody",
       "examples": [
         {
-          "score": "treble | 4/4 | (G4 B4 D5)/2 (C4 E4 G4)/2",
+          "score": "treble | 4/4 | (G4 B4 D5)/2@fn:V=I (C4 E4 G4)/2@fn:I=IV",
           "captionKey": "content.levelFour.units.appliedHarmony.cadenceCaption"
         }
       ]
@@ -13297,71 +13298,74 @@
     },
     {
       "id": "satz.l4.voice-leading.card-range",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.voiceLeading.rangeTitle",
       "skillIds": ["satz.l4.voice-leading.s3"],
       "bodyKey": "content.levelFour.units.voiceLeading.rangeBody",
       "examples": [
         {
-          "score": "bass | 4/4 | C3/2 G3/2",
-          "captionKey": "content.levelFour.units.voiceLeading.rangeCaption"
+          "score": "treble | 4/4 | (G4 E5)/2 (C5 E5)/2\nbass | 4/4 | (C3 C4)/2 (C3 E3)/2",
+          "captionKey": "content.levelFour.units.voiceLeading.rangeCaption",
+          "staffPresentation": "parts"
         }
       ]
     },
     {
       "id": "satz.l4.figured-bass.card-bass",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.figuredBass.bassTitle",
       "skillIds": ["satz.l4.figured-bass.s1"],
       "bodyKey": "content.levelFour.units.figuredBass.bassBody",
       "examples": [
         {
-          "score": "bass | 4/4 | C3/2 G2/2",
+          "score": "bass | 4/4 | C3/2 E3/2@fn:6",
           "captionKey": "content.levelFour.units.figuredBass.bassCaption"
         }
       ]
     },
     {
       "id": "satz.l4.figured-bass.card-six",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.figuredBass.sixTitle",
       "skillIds": ["satz.l4.figured-bass.s2"],
       "bodyKey": "content.levelFour.units.figuredBass.sixBody",
       "examples": [
         {
-          "score": "bass | 4/4 | E3/1",
-          "captionKey": "content.levelFour.units.figuredBass.sixCaption"
+          "score": "treble | 4/4 | (G4 C5)/1\nbass | 4/4 | E3/1@fn:6",
+          "captionKey": "content.levelFour.units.figuredBass.sixCaption",
+          "staffPresentation": "parts"
         }
       ]
     },
     {
       "id": "satz.l4.figured-bass.card-sixfour",
-      "contentVersion": 43,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.figuredBass.sixFourTitle",
       "skillIds": ["satz.l4.figured-bass.s2"],
       "bodyKey": "content.levelFour.units.figuredBass.sixFourBody",
       "examples": [
         {
-          "score": "bass | 4/4 | G2/1",
+          "score": "bass | 4/4 | (G2 C3 E3)/2@fn:6/4 (G2 B2 D3)/2@fn:5/3",
           "captionKey": "content.levelFour.units.figuredBass.sixFourCaption"
         }
       ]
     },
     {
       "id": "satz.l4.figured-bass.card-realisation",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.figuredBass.realisationTitle",
       "skillIds": ["satz.l4.figured-bass.s3"],
       "bodyKey": "content.levelFour.units.figuredBass.realisationBody",
       "examples": [
         {
-          "score": "bass | 4/4 | C3/2 F3/2",
-          "captionKey": "content.levelFour.units.figuredBass.realisationCaption"
+          "score": "treble | 4/4 | (E4 G4 C5)/2 (C4 G4 C5)/2\nbass | 4/4 | C3/2 E3/2@fn:6",
+          "captionKey": "content.levelFour.units.figuredBass.realisationCaption",
+          "staffPresentation": "parts"
         }
       ]
     },
@@ -13395,14 +13399,14 @@
     },
     {
       "id": "forms.l4.sonata.card-recapitulation",
-      "contentVersion": 43,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.sonata.recapitulationTitle",
       "skillIds": ["forms.l4.sonata.s2"],
       "bodyKey": "content.levelFour.units.sonata.recapitulationBody",
       "examples": [
         {
-          "score": "treble | 4/4 | C4/4 E4/4 G4/4 C5/4",
+          "score": "treble | 4/4 | D5/4 B4/4 A4/4 F#4/4 | G4/1 | G4/4 E4/4 D4/4 B3/4 | C4/1",
           "captionKey": "content.levelFour.units.sonata.recapitulationCaption"
         }
       ]
@@ -13437,14 +13441,14 @@
     },
     {
       "id": "analysis.l4.score.card-motivic",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.analysis.motivicTitle",
       "skillIds": ["analysis.l4.score.s1"],
       "bodyKey": "content.levelFour.units.analysis.motivicBody",
       "examples": [
         {
-          "score": "treble | 4/4 | C4/4 D4/4 E4/2 | D4/4 E4/4 F4/2",
+          "score": "treble | 4/4 | C4/4 D4/4 E4/2 | G4/4 F4/4 E4/2 | C4/2 D4/2 | E4/1",
           "captionKey": "content.levelFour.units.analysis.motivicCaption"
         }
       ]
@@ -13479,14 +13483,14 @@
     },
     {
       "id": "analysis.l4.score.card-evidence",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.analysis.evidenceTitle",
       "skillIds": ["analysis.l4.score.s3"],
       "bodyKey": "content.levelFour.units.analysis.evidenceBody",
       "examples": [
         {
-          "score": "treble | 4/4 | C4/4 D4/4 E4/4 G4/4",
+          "score": "treble | 4/4 | (G4 B4 D5 F5)/2@fn:V⁷ (C4 E4 G4 C5)/2@fn:I",
           "captionKey": "content.levelFour.units.analysis.evidenceCaption"
         }
       ]
@@ -13535,42 +13539,44 @@
     },
     {
       "id": "jazzpop.l4.voicings.card-twofiveone",
-      "contentVersion": 34,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.jazzVoicings.twoFiveOneTitle",
       "skillIds": ["jazzpop.l4.voicings.s3"],
       "bodyKey": "content.levelFour.units.jazzVoicings.twoFiveOneBody",
       "examples": [
         {
-          "score": "treble | 4/4 | (D4 F4 A4 C5)/4 (G4 B4 D5 F5)/4 (C4 E4 G4 B4)/2",
-          "captionKey": "content.levelFour.units.jazzVoicings.twoFiveOneCaption"
+          "score": "treble | 4/4 | (F4 Bb4)/4@ch:Gm7 (E4 Bb4)/4@ch:C7 (E4 A4)/2@ch:Fmaj7\nbass | 4/4 | G2/4 C3/4 F2/2",
+          "captionKey": "content.levelFour.units.jazzVoicings.twoFiveOneCaption",
+          "staffPresentation": "parts"
         }
       ]
     },
     {
       "id": "jazzpop.l4.voicings.card-leadsheet",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.jazzVoicings.leadSheetTitle",
       "skillIds": ["jazzpop.l4.voicings.s3"],
       "bodyKey": "content.levelFour.units.jazzVoicings.leadSheetBody",
       "examples": [
         {
-          "score": "treble | 4/4 | G4/4 A4/4 B4/4 G4/4",
-          "captionKey": "content.levelFour.units.jazzVoicings.leadSheetCaption"
+          "score": "treble | 4/4 | E5/2@ch:C A4/2@ch:Am | D5/2@ch:Dm7 B4/2@ch:G7\nbass | 4/4 | (C3 G3)/2 (A2 E3)/2 | (D3 A3)/2 (G2 F3)/2",
+          "captionKey": "content.levelFour.units.jazzVoicings.leadSheetCaption",
+          "staffPresentation": "parts"
         }
       ]
     },
     {
       "id": "instruments.l4.orchestration.card-range",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.orchestration.rangeTitle",
       "skillIds": ["instruments.l4.orchestration.s1"],
       "bodyKey": "content.levelFour.units.orchestration.rangeBody",
       "examples": [
         {
-          "score": "treble | 4/4 | G4/4 C5/4 E5/4 G5/4",
+          "score": "treble | 4/4 | A3/2 G3/2",
           "captionKey": "content.levelFour.units.orchestration.rangeCaption"
         }
       ]
@@ -13591,15 +13597,21 @@
     },
     {
       "id": "instruments.l4.orchestration.card-transposing",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.orchestration.transposingTitle",
       "skillIds": ["instruments.l4.orchestration.s3"],
       "bodyKey": "content.levelFour.units.orchestration.transposingBody",
       "examples": [
         {
-          "score": "treble | 4/4 | C5/2 D5/2",
-          "captionKey": "content.levelFour.units.orchestration.transposingCaption"
+          "score": "treble | 4/4 | C5/2 D5/2\ntreble | 4/4 | F4/2 G4/2",
+          "captionKey": "content.levelFour.units.orchestration.transposingCaption",
+          "staffPresentation": "parts"
+        },
+        {
+          "score": "treble | 4/4 | C5/2 D5/2\ntreble | 4/4 | Eb4/2 F4/2",
+          "captionKey": "content.levelFour.units.orchestration.transposingCaption2",
+          "staffPresentation": "parts"
         }
       ]
     },
@@ -13633,49 +13645,50 @@
     },
     {
       "id": "acoustics.l4.tuning.card-harmonics",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.tuning.harmonicsTitle",
       "skillIds": ["acoustics.l4.tuning.s1"],
       "bodyKey": "content.levelFour.units.tuning.harmonicsBody",
       "examples": [
         {
-          "score": "treble | 4/4 | C4/2 C5/2",
-          "captionKey": "content.levelFour.units.tuning.harmonicsCaption"
+          "score": "treble | 4/4 | r/2. C4/4 | E4/4 r/4 r/2\nbass | 4/4 | C2/4 C3/4 G3/4 r/4 | r/1",
+          "captionKey": "content.levelFour.units.tuning.harmonicsCaption",
+          "staffPresentation": "parts"
         }
       ]
     },
     {
       "id": "acoustics.l4.tuning.card-purefifth",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.tuning.pureFifthTitle",
       "skillIds": ["acoustics.l4.tuning.s2"],
       "bodyKey": "content.levelFour.units.tuning.pureFifthBody",
       "examples": [
         {
-          "score": "treble | 4/4 | C4/2 G4/2",
+          "score": "treble | 4/4 | C4/2 (C4 G4)/2",
           "captionKey": "content.levelFour.units.tuning.pureFifthCaption"
         }
       ]
     },
     {
       "id": "acoustics.l4.tuning.card-equal",
-      "contentVersion": 43,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.tuning.equalTitle",
       "skillIds": ["acoustics.l4.tuning.s2"],
       "bodyKey": "content.levelFour.units.tuning.equalBody",
       "examples": [
         {
-          "score": "treble | 4/4 | C4/2 C5/2",
+          "score": "treble | 4/4 | C4/4 C#4/4 D4/4 D#4/4 | E4/1",
           "captionKey": "content.levelFour.units.tuning.equalCaption"
         }
       ]
     },
     {
       "id": "acoustics.l4.tuning.card-meantone",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.tuning.meantoneTitle",
       "skillIds": ["acoustics.l4.tuning.s3"],
@@ -13731,14 +13744,14 @@
     },
     {
       "id": "aural.l4.preparation.card-dictation",
-      "contentVersion": 43,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.dictationTitle",
       "skillIds": ["aural.l4.preparation.s2"],
       "bodyKey": "content.levelFour.units.examAural.dictationBody",
       "examples": [
         {
-          "score": "treble | 4/4 | C4/4 D4/4 E4/4 G4/4",
+          "score": "treble | 4/4 | C4/4 E4/8 D4/8 C4/4 G4/4 | A4/4 G4/4 E4/2",
           "captionKey": "content.levelFour.units.examAural.dictationCaption"
         }
       ]
@@ -13759,35 +13772,36 @@
     },
     {
       "id": "history.l4.survey.card-context",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.historySurvey.contextTitle",
       "skillIds": ["history.l4.survey.s1"],
       "bodyKey": "content.levelFour.units.historySurvey.contextBody",
       "examples": [
         {
-          "score": "treble | 4/4 | C4/4 D4/4 E4/4 F4/4",
-          "captionKey": "content.levelFour.units.historySurvey.contextCaption"
+          "score": "treble | 4/4 | E5/2 D5/2\nbass | 4/4 | C3/8 G3/8 E3/8 G3/8 B2/8 G3/8 D3/8 G3/8",
+          "captionKey": "content.levelFour.units.historySurvey.contextCaption",
+          "staffPresentation": "parts"
         }
       ]
     },
     {
       "id": "history.l4.survey.card-edition",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.historySurvey.editionTitle",
       "skillIds": ["history.l4.survey.s2"],
       "bodyKey": "content.levelFour.units.historySurvey.editionBody",
       "examples": [
         {
-          "score": "treble | 4/4 | C4/4 Eb4/4 G4/4 C5/4",
+          "score": "treble | 4/4 | C4/4 E4/4 G4/4 C5/4 | C4/4 Eb4/4 G4/4 C5/4",
           "captionKey": "content.levelFour.units.historySurvey.editionCaption"
         }
       ]
     },
     {
       "id": "history.l4.survey.card-recording",
-      "contentVersion": 43,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.historySurvey.recordingTitle",
       "skillIds": ["history.l4.survey.s2"],
@@ -13801,7 +13815,7 @@
     },
     {
       "id": "history.l4.survey.card-uncertainty",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.historySurvey.uncertaintyTitle",
       "skillIds": ["history.l4.survey.s3"],
@@ -18292,7 +18306,7 @@
     },
     {
       "id": "notation.l4.multivoice.article",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.multivoice.articleTitle",
       "skillIds": [
@@ -18306,7 +18320,7 @@
           "bodyKey": "content.levelFour.units.multivoice.voicesBody",
           "examples": [
             {
-              "score": "treble | 4/4 | C4/2 E4/2",
+              "score": "treble | 4/4 | E5/2 D5/2 & G4/4 A4/4 B4/4 G4/4",
               "captionKey": "content.levelFour.units.multivoice.voicesCaption"
             }
           ]
@@ -18336,8 +18350,9 @@
           "bodyKey": "content.levelFour.units.multivoice.systemsBody",
           "examples": [
             {
-              "score": "tenor | 4/4 | C4/2 D4/2",
-              "captionKey": "content.levelFour.units.multivoice.systemsCaption"
+              "score": "treble | 4/4 | E5/2 D5/2 | C5/1\nbass | 4/4 | C3/2 G2/2 | C3/1",
+              "captionKey": "content.levelFour.units.multivoice.systemsCaption",
+              "staffPresentation": "parts"
             }
           ]
         }
@@ -18345,7 +18360,7 @@
     },
     {
       "id": "rhythm.l4.complex.article",
-      "contentVersion": 35,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.complexRhythm.articleTitle",
       "skillIds": ["rhythm.l4.complex.s1", "rhythm.l4.complex.s2", "rhythm.l4.complex.s3"],
@@ -18375,7 +18390,7 @@
           "bodyKey": "content.levelFour.units.complexRhythm.syncopationBody",
           "examples": [
             {
-              "score": "treble | 4/4 | C4/8 D4/8~ D4/4 E4/4 G4/4",
+              "score": "treble | 4/4 | C4/4 D4/8 E4/8~ E4/4 F4/8 G4/8~ | G4/2 C5/2",
               "captionKey": "content.levelFour.units.complexRhythm.syncopationCaption"
             }
           ]
@@ -18443,7 +18458,7 @@
     },
     {
       "id": "harmony.l4.applied.article",
-      "contentVersion": 46,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.appliedHarmony.articleTitle",
       "skillIds": ["harmony.l4.applied.s1", "harmony.l4.applied.s2", "harmony.l4.applied.s3"],
@@ -18453,7 +18468,7 @@
           "bodyKey": "content.levelFour.units.appliedHarmony.secondaryBody",
           "examples": [
             {
-              "score": "treble | 4/4 | (A4 C#5 E5 G5)/2 (D4 F4 A4)/2",
+              "score": "treble | 4/4 | (D4 F#4 A4 C5)/2@fn:V⁷/V (G4 B4 D5)/2@fn:V | (C4 E4 G4 C5)/1@fn:I",
               "captionKey": "content.levelFour.units.appliedHarmony.secondaryCaption"
             }
           ]
@@ -18463,7 +18478,7 @@
           "bodyKey": "content.levelFour.units.appliedHarmony.pivotBody",
           "examples": [
             {
-              "score": "treble | 4/4 | (A4 C5 E5)/2 (D4 F#4 A4)/2",
+              "score": "treble | 4/4 | (F4 A4 C5)/4@fn:IV (G4 B4 D5)/4@fn:V (C4 E4 G4)/4@fn:I=V (C4 E4 G4 Bb4)/4@fn:V⁷ | (F4 A4 C5)/1@fn:I",
               "captionKey": "content.levelFour.units.appliedHarmony.pivotCaption"
             }
           ]
@@ -18473,7 +18488,7 @@
           "bodyKey": "content.levelFour.units.appliedHarmony.confirmationBody",
           "examples": [
             {
-              "score": "treble | 4/4 | (D4 F#4 A4)/2 (G4 B4 D5)/2",
+              "score": "treble | 4/4 | (C4 E4 G4)/4@fn:IV (D4 F#4 A4 C5)/4@fn:V⁷ (G4 B4 D5)/2@fn:I",
               "captionKey": "content.levelFour.units.appliedHarmony.confirmationCaption"
             }
           ]
@@ -18483,7 +18498,7 @@
           "bodyKey": "content.levelFour.units.appliedHarmony.cadenceBody",
           "examples": [
             {
-              "score": "treble | 4/4 | (G4 B4 D5)/2 (C4 E4 G4)/2",
+              "score": "treble | 4/4 | (G4 B4 D5)/2@fn:V=I (C4 E4 G4)/2@fn:I=IV",
               "captionKey": "content.levelFour.units.appliedHarmony.cadenceCaption"
             }
           ]
@@ -18492,7 +18507,7 @@
     },
     {
       "id": "satz.l4.voice-leading.article",
-      "contentVersion": 46,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.voiceLeading.articleTitle",
       "skillIds": [
@@ -18536,8 +18551,9 @@
           "bodyKey": "content.levelFour.units.voiceLeading.rangeBody",
           "examples": [
             {
-              "score": "bass | 4/4 | C3/2 G3/2",
-              "captionKey": "content.levelFour.units.voiceLeading.rangeCaption"
+              "score": "treble | 4/4 | (G4 E5)/2 (C5 E5)/2\nbass | 4/4 | (C3 C4)/2 (C3 E3)/2",
+              "captionKey": "content.levelFour.units.voiceLeading.rangeCaption",
+              "staffPresentation": "parts"
             }
           ]
         }
@@ -18545,7 +18561,7 @@
     },
     {
       "id": "satz.l4.figured-bass.article",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.figuredBass.articleTitle",
       "skillIds": ["satz.l4.figured-bass.s1", "satz.l4.figured-bass.s2", "satz.l4.figured-bass.s3"],
@@ -18555,7 +18571,7 @@
           "bodyKey": "content.levelFour.units.figuredBass.bassBody",
           "examples": [
             {
-              "score": "bass | 4/4 | C3/2 G2/2",
+              "score": "bass | 4/4 | C3/2 E3/2@fn:6",
               "captionKey": "content.levelFour.units.figuredBass.bassCaption"
             }
           ]
@@ -18565,8 +18581,9 @@
           "bodyKey": "content.levelFour.units.figuredBass.sixBody",
           "examples": [
             {
-              "score": "bass | 4/4 | E3/1",
-              "captionKey": "content.levelFour.units.figuredBass.sixCaption"
+              "score": "treble | 4/4 | (G4 C5)/1\nbass | 4/4 | E3/1@fn:6",
+              "captionKey": "content.levelFour.units.figuredBass.sixCaption",
+              "staffPresentation": "parts"
             }
           ]
         },
@@ -18575,7 +18592,7 @@
           "bodyKey": "content.levelFour.units.figuredBass.sixFourBody",
           "examples": [
             {
-              "score": "bass | 4/4 | G2/1",
+              "score": "bass | 4/4 | (G2 C3 E3)/2@fn:6/4 (G2 B2 D3)/2@fn:5/3",
               "captionKey": "content.levelFour.units.figuredBass.sixFourCaption"
             }
           ]
@@ -18585,8 +18602,9 @@
           "bodyKey": "content.levelFour.units.figuredBass.realisationBody",
           "examples": [
             {
-              "score": "bass | 4/4 | C3/2 F3/2",
-              "captionKey": "content.levelFour.units.figuredBass.realisationCaption"
+              "score": "treble | 4/4 | (E4 G4 C5)/2 (C4 G4 C5)/2\nbass | 4/4 | C3/2 E3/2@fn:6",
+              "captionKey": "content.levelFour.units.figuredBass.realisationCaption",
+              "staffPresentation": "parts"
             }
           ]
         }
@@ -18594,7 +18612,7 @@
     },
     {
       "id": "forms.l4.sonata.article",
-      "contentVersion": 43,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.sonata.articleTitle",
       "skillIds": ["forms.l4.sonata.s1", "forms.l4.sonata.s2", "forms.l4.sonata.s3"],
@@ -18634,7 +18652,7 @@
           "bodyKey": "content.levelFour.units.sonata.recapitulationBody",
           "examples": [
             {
-              "score": "treble | 4/4 | C4/4 E4/4 G4/4 C5/4",
+              "score": "treble | 4/4 | D5/4 B4/4 A4/4 F#4/4 | G4/1 | G4/4 E4/4 D4/4 B3/4 | C4/1",
               "captionKey": "content.levelFour.units.sonata.recapitulationCaption"
             }
           ]
@@ -18653,7 +18671,7 @@
     },
     {
       "id": "analysis.l4.score.article",
-      "contentVersion": 43,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.analysis.articleTitle",
       "skillIds": ["analysis.l4.score.s1", "analysis.l4.score.s2", "analysis.l4.score.s3"],
@@ -18663,7 +18681,7 @@
           "bodyKey": "content.levelFour.units.analysis.motivicBody",
           "examples": [
             {
-              "score": "treble | 4/4 | C4/4 D4/4 E4/2 | D4/4 E4/4 F4/2",
+              "score": "treble | 4/4 | C4/4 D4/4 E4/2 | G4/4 F4/4 E4/2 | C4/2 D4/2 | E4/1",
               "captionKey": "content.levelFour.units.analysis.motivicCaption"
             }
           ]
@@ -18703,7 +18721,7 @@
           "bodyKey": "content.levelFour.units.analysis.evidenceBody",
           "examples": [
             {
-              "score": "treble | 4/4 | C4/4 D4/4 E4/4 G4/4",
+              "score": "treble | 4/4 | (G4 B4 D5 F5)/2@fn:V⁷ (C4 E4 G4 C5)/2@fn:I",
               "captionKey": "content.levelFour.units.analysis.evidenceCaption"
             }
           ]
@@ -18712,7 +18730,7 @@
     },
     {
       "id": "jazzpop.l4.voicings.article",
-      "contentVersion": 34,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.jazzVoicings.articleTitle",
       "skillIds": ["jazzpop.l4.voicings.s1", "jazzpop.l4.voicings.s2", "jazzpop.l4.voicings.s3"],
@@ -18742,8 +18760,9 @@
           "bodyKey": "content.levelFour.units.jazzVoicings.twoFiveOneBody",
           "examples": [
             {
-              "score": "treble | 4/4 | (D4 F4 A4 C5)/4 (G4 B4 D5 F5)/4 (C4 E4 G4 B4)/2",
-              "captionKey": "content.levelFour.units.jazzVoicings.twoFiveOneCaption"
+              "score": "treble | 4/4 | (F4 Bb4)/4@ch:Gm7 (E4 Bb4)/4@ch:C7 (E4 A4)/2@ch:Fmaj7\nbass | 4/4 | G2/4 C3/4 F2/2",
+              "captionKey": "content.levelFour.units.jazzVoicings.twoFiveOneCaption",
+              "staffPresentation": "parts"
             }
           ]
         },
@@ -18752,8 +18771,9 @@
           "bodyKey": "content.levelFour.units.jazzVoicings.leadSheetBody",
           "examples": [
             {
-              "score": "treble | 4/4 | G4/4 A4/4 B4/4 G4/4",
-              "captionKey": "content.levelFour.units.jazzVoicings.leadSheetCaption"
+              "score": "treble | 4/4 | E5/2@ch:C A4/2@ch:Am | D5/2@ch:Dm7 B4/2@ch:G7\nbass | 4/4 | (C3 G3)/2 (A2 E3)/2 | (D3 A3)/2 (G2 F3)/2",
+              "captionKey": "content.levelFour.units.jazzVoicings.leadSheetCaption",
+              "staffPresentation": "parts"
             }
           ]
         }
@@ -18761,7 +18781,7 @@
     },
     {
       "id": "instruments.l4.orchestration.article",
-      "contentVersion": 43,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.orchestration.articleTitle",
       "skillIds": [
@@ -18775,7 +18795,7 @@
           "bodyKey": "content.levelFour.units.orchestration.rangeBody",
           "examples": [
             {
-              "score": "treble | 4/4 | G4/4 C5/4 E5/4 G5/4",
+              "score": "treble | 4/4 | A3/2 G3/2",
               "captionKey": "content.levelFour.units.orchestration.rangeCaption"
             }
           ]
@@ -18805,8 +18825,14 @@
           "bodyKey": "content.levelFour.units.orchestration.transposingBody",
           "examples": [
             {
-              "score": "treble | 4/4 | C5/2 D5/2",
-              "captionKey": "content.levelFour.units.orchestration.transposingCaption"
+              "score": "treble | 4/4 | C5/2 D5/2\ntreble | 4/4 | F4/2 G4/2",
+              "captionKey": "content.levelFour.units.orchestration.transposingCaption",
+              "staffPresentation": "parts"
+            },
+            {
+              "score": "treble | 4/4 | C5/2 D5/2\ntreble | 4/4 | Eb4/2 F4/2",
+              "captionKey": "content.levelFour.units.orchestration.transposingCaption2",
+              "staffPresentation": "parts"
             }
           ]
         },
@@ -18824,7 +18850,7 @@
     },
     {
       "id": "acoustics.l4.tuning.article",
-      "contentVersion": 43,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.tuning.articleTitle",
       "skillIds": ["acoustics.l4.tuning.s1", "acoustics.l4.tuning.s2", "acoustics.l4.tuning.s3"],
@@ -18834,8 +18860,9 @@
           "bodyKey": "content.levelFour.units.tuning.harmonicsBody",
           "examples": [
             {
-              "score": "treble | 4/4 | C4/2 C5/2",
-              "captionKey": "content.levelFour.units.tuning.harmonicsCaption"
+              "score": "treble | 4/4 | r/2. C4/4 | E4/4 r/4 r/2\nbass | 4/4 | C2/4 C3/4 G3/4 r/4 | r/1",
+              "captionKey": "content.levelFour.units.tuning.harmonicsCaption",
+              "staffPresentation": "parts"
             }
           ]
         },
@@ -18854,7 +18881,7 @@
           "bodyKey": "content.levelFour.units.tuning.pureFifthBody",
           "examples": [
             {
-              "score": "treble | 4/4 | C4/2 G4/2",
+              "score": "treble | 4/4 | C4/2 (C4 G4)/2",
               "captionKey": "content.levelFour.units.tuning.pureFifthCaption"
             }
           ]
@@ -18864,7 +18891,7 @@
           "bodyKey": "content.levelFour.units.tuning.equalBody",
           "examples": [
             {
-              "score": "treble | 4/4 | C4/2 C5/2",
+              "score": "treble | 4/4 | C4/4 C#4/4 D4/4 D#4/4 | E4/1",
               "captionKey": "content.levelFour.units.tuning.equalCaption"
             }
           ]
@@ -18883,7 +18910,7 @@
     },
     {
       "id": "aural.l4.preparation.article",
-      "contentVersion": 41,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.examAural.articleTitle",
       "skillIds": ["aural.l4.preparation.s1", "aural.l4.preparation.s2", "aural.l4.preparation.s3"],
@@ -18913,7 +18940,7 @@
           "bodyKey": "content.levelFour.units.examAural.dictationBody",
           "examples": [
             {
-              "score": "treble | 4/4 | C4/4 D4/4 E4/4 G4/4",
+              "score": "treble | 4/4 | C4/4 E4/8 D4/8 C4/4 G4/4 | A4/4 G4/4 E4/2",
               "captionKey": "content.levelFour.units.examAural.dictationCaption"
             }
           ]
@@ -18932,7 +18959,7 @@
     },
     {
       "id": "history.l4.survey.article",
-      "contentVersion": 17,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.historySurvey.articleTitle",
       "skillIds": ["history.l4.survey.s1", "history.l4.survey.s2", "history.l4.survey.s3"],
@@ -18942,8 +18969,9 @@
           "bodyKey": "content.levelFour.units.historySurvey.contextBody",
           "examples": [
             {
-              "score": "treble | 4/4 | C4/4 D4/4 E4/4 F4/4",
-              "captionKey": "content.levelFour.units.historySurvey.contextCaption"
+              "score": "treble | 4/4 | E5/2 D5/2\nbass | 4/4 | C3/8 G3/8 E3/8 G3/8 B2/8 G3/8 D3/8 G3/8",
+              "captionKey": "content.levelFour.units.historySurvey.contextCaption",
+              "staffPresentation": "parts"
             }
           ]
         },
@@ -18952,7 +18980,7 @@
           "bodyKey": "content.levelFour.units.historySurvey.editionBody",
           "examples": [
             {
-              "score": "treble | 4/4 | C4/4 Eb4/4 G4/4 C5/4",
+              "score": "treble | 4/4 | C4/4 E4/4 G4/4 C5/4 | C4/4 Eb4/4 G4/4 C5/4",
               "captionKey": "content.levelFour.units.historySurvey.editionCaption"
             }
           ]
@@ -21053,7 +21081,7 @@
     },
     {
       "id": "notation.l4.multivoice.lesson3",
-      "contentVersion": 43,
+      "contentVersion": 47,
       "status": "entwurf",
       "titleKey": "content.levelFour.units.multivoice.lesson3",
       "unitId": "notation.l4.multivoice",
