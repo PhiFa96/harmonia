@@ -799,9 +799,9 @@ flowchart TD
 | 2 · Dreiklänge hören | Dur- und Moll-Dreiklänge nach Gehör unterscheiden | `aural.triad-major-minor` | Distinguish major and minor triads by ear | `aural.major-minor-scale` | in_pruefung |
 | 2 · Dreiklänge hören | Dur-, Moll-, verminderte und übermäßige Dreiklänge nach Gehör zuordnen | `aural.triad-quality` | Recognize major, minor, diminished and augmented triads by ear / Recognise major, minor, diminished and augmented triads by ear | `aural.triad-major-minor`, `aural.simple-intervals` | in_pruefung |
 | 2 · Dreiklänge hören | Dreiklangsumkehrungen in enger Lage nach Gehör zuordnen | `aural.triad-inversions` | Recognize close-position triad inversions by ear / Recognise close-position triad inversions by ear | `aural.triad-quality`, `chord.inversions` | in_pruefung |
-| 3 · Diktat und Hörkontrolle | Kurze Melodien notieren | `aural.l3.dictation.s1` | Notate short melodies | `aural.melodic-memory`, `aural.rhythm-completion` | entwurf |
-| 3 · Diktat und Hörkontrolle | Kurze Rhythmen notieren | `aural.l3.dictation.s2` | Notate short rhythms | `aural.l3.dictation.s1` | entwurf |
-| 3 · Diktat und Hörkontrolle | Melodien hörend vergleichen | `aural.l3.dictation.s3` | Compare melodies by ear | `aural.l3.dictation.s2` | entwurf |
+| 3 · Diktat und Hörkontrolle | Kurze Melodien notieren | `aural.l3.dictation.s1` | Notate short melodies | `aural.melodic-memory`, `aural.rhythm-completion` | in_pruefung |
+| 3 · Diktat und Hörkontrolle | Kurze Rhythmen notieren | `aural.l3.dictation.s2` | Notate short rhythms | `aural.l3.dictation.s1` | in_pruefung |
+| 3 · Diktat und Hörkontrolle | Melodien hörend vergleichen | `aural.l3.dictation.s3` | Compare melodies by ear | `aural.l3.dictation.s2` | in_pruefung |
 | 4 · Gehörbildung zur Studienvorbereitung | Intervalle und Vierklänge hören | `aural.l4.preparation.s1` | Hear intervals and seventh chords | `aural.l3.dictation.s3`, `chords.l4.extensions.s2` | entwurf |
 | 4 · Gehörbildung zur Studienvorbereitung | Melodie und Rhythmus notieren | `aural.l4.preparation.s2` | Notate melody and rhythm | `aural.l4.preparation.s1` | entwurf |
 | 4 · Gehörbildung zur Studienvorbereitung | Melodien im Zusammenhang hörend prüfen | `aural.l4.preparation.s3` | Check melodies in context by ear | `aural.l4.preparation.s2` | entwurf |
