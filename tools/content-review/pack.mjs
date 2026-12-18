@@ -13,6 +13,8 @@ import {
   pitchInputLabel,
   scaleSolutionScore,
   signatureNoteLabel,
+  satbAnswer,
+  satbScore,
   signatureSolutionScore,
 } from '../../packages/exercises/src/index.ts';
 import { notationSystem } from '../../packages/i18n/src/index.ts';
@@ -33,6 +35,7 @@ import {
 import { layoutToSvg } from '../../packages/notation/src/svg.ts';
 import { authoredSpecs, DEFAULT_BPM, SAMPLE_SEEDS, sampleExercise } from './fingerprint.ts';
 import { createProtocol } from './protocol.mjs';
+import { microphoneExercise } from '../../packages/content/src/release-scope.ts';
 
 import { exampleCue, taskCues } from './sound-cues.ts';
 
@@ -60,8 +63,13 @@ function grandStaffSvg(score) {
   return `<div class="score grand-staff" data-view="grand-staff">${layoutToSvg(layoutGrandStaff(score))}</div>`;
 }
 
-function solutionScore(item) {
+function solutionScore(item, answer) {
   switch (item.type) {
+    case 'VOICE_LEADING': {
+      // Die Engine-Aussetzung ist eine mögliche Lösung; die App wertet nach Regeln, nicht gegen sie.
+      const slices = answer === undefined ? undefined : satbAnswer(item, answer);
+      return slices ? satbScore(slices, item.fifths) : undefined;
+    }
     case 'NOTE_PLACE':
     case 'INTERVAL_BUILD':
       return inputSolutionScore(item);
@@ -111,7 +119,7 @@ function keyboardSvg(midi, range, { showOctaves = false } = {}) {
 }
 
 /** Ansichten, die die App erst nach der Wertung oder mit Hinweis 3 beziehungsweise als Eingabe zeigt. */
-export function answerViews(item) {
+export function answerViews(item, answer) {
   const views = [];
   if (item.type === 'LISTENING_CHOICE' && !item.candidates)
     views.push(
@@ -146,10 +154,12 @@ export function answerViews(item) {
     views.push(
       `<figure>${scoreSvg(item.score, { endBarline: 'final' })}<figcaption>Notenbild nach Wertung</figcaption></figure>`,
     );
-  const solution = solutionScore(item);
+  const solution = solutionScore(item, answer);
   if (solution)
     views.push(
-      `<figure data-view="solution">${scoreSvg(solution, { endBarline: 'final' })}<figcaption>Lösungsbild nach Wertung</figcaption></figure>`,
+      item.type === 'VOICE_LEADING'
+        ? `<figure data-view="solution">${scoreSvg(solution, { endBarline: 'final' })}<figcaption>Engine-Aussetzung (eine mögliche Lösung) nach Wertung</figcaption></figure>`
+        : `<figure data-view="solution">${scoreSvg(solution, { endBarline: 'final' })}<figcaption>Lösungsbild nach Wertung</figcaption></figure>`,
     );
   return views.length ? `<h5>Ansichten nach Wertung und Eingabe</h5>${views.join('')}` : '';
 }
@@ -241,7 +251,7 @@ function questionImages(item) {
 function task(evidence, audio, phase) {
   const { item, answer, options, text, sound } = evidence;
   return `<div class="question" data-phase="${phase}">${questionImages(item)}
-  ${answerViews(item)}
+  ${answerViews(item, answer)}
   ${columns(text.map((locale) => locale.prompt))}
   ${text.some((locale) => locale.context) ? columns(text.map((locale) => locale.context)) : ''}
   ${sound
@@ -305,6 +315,20 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.3rem;bo
 </style></head><body><main><h1>${escape(heading)}</h1>${text}</main></body></html>\n`;
 }
 
+/** Einheiten, deren Lektionen eine Mikrofonaufgabe enthalten (ADR 0088/0089). */
+export function microphoneUnits(catalogue) {
+  const sets = new Map(catalogue.exerciseSets.map((set) => [set.id, set]));
+  return new Set(
+    catalogue.lessons
+      .filter((lesson) =>
+        lesson.exerciseSetIds.some((id) =>
+          sets.get(id)?.exercises.some(({ spec }) => microphoneExercise(spec.type)),
+        ),
+      )
+      .map((lesson) => lesson.unitId),
+  );
+}
+
 export async function buildPack({
   catalogue,
   messages,
@@ -327,8 +351,12 @@ export async function buildPack({
   const levels = new Set(
     catalogue.levels.filter((entry) => entry.number === level).map((entry) => entry.id),
   );
+  // ADR 0089: Einheiten mit Mikrofonaufgaben (derzeit nur `aural.l4.choir`) gehören nicht zum
+  // M5-Prüfumfang; sie bleiben als Entwurf im Katalog und kehren mit einem Mikrofon-Release zurück.
+  const excludedUnits = microphoneUnits(catalogue);
   const units = catalogue.units.filter(
-    (unit) => levels.has(unit.levelId) && (!unitId || unit.id === unitId),
+    (unit) =>
+      levels.has(unit.levelId) && !excludedUnits.has(unit.id) && (!unitId || unit.id === unitId),
   );
   if (!units.length)
     throw new Error(`Keine Einheit für Stufe ${level}${unitId ? ` mit ID ${unitId}` : ''}`);
@@ -478,6 +506,9 @@ export async function buildPack({
     cards: byKind('knowledgeCards').length,
     articles: byKind('knowledgeArticles').length,
     rows: rows.length,
+    excludedUnits: catalogue.units
+      .filter((unit) => levels.has(unit.levelId) && excludedUnits.has(unit.id))
+      .map((unit) => unit.id),
   };
   counts.examples = counts.specifications * seeds.length;
   const sheetName = `pruefbogen-stufe-${level}.json`;
@@ -539,6 +570,7 @@ export async function buildPack({
       `
     <p><a href="${sheetName}">Prüfbogen herunterladen</a>. Gelb markiert Unterschiede zwischen en-US und en-GB.</p>
     <ul>${units.map((unit) => `<li><a href="${unit.id}.html">${escape(translations.columns(unit.titleKey)[0])}</a> ${inline(unit.id)}</li>`).join('')}</ul>
+    ${counts.excludedUnits.length ? `<p>Nicht im Prüfumfang (Mikrofonaufgaben, ADR 0089): ${counts.excludedUnits.map(inline).join(', ')}</p>` : ''}
     ${summary}
     <h2>Weitere Abhängigkeiten</h2>${indirectHtml}
     <h2>Quellenbefunde ohne Zuordnung in dieser Mappe</h2>${doubtList(

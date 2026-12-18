@@ -3,6 +3,7 @@ import {
   inputTarget,
   isVoiceItem,
   pulseExample,
+  satbScore,
 } from '../../packages/exercises/src/index.ts';
 import type { ExerciseItem, RhythmItem } from '../../packages/exercises/src/index.ts';
 import { parseScore } from '../../packages/notation/src/index.ts';
@@ -46,6 +47,13 @@ export function taskCues(item: ExerciseItem): SoundCue[] {
       role: question && feedback ? 'Frage und Erklärung' : question ? 'Frage' : 'Erklärung',
       type: 'play',
       source,
+    });
+  // VoiceLeadingAnswerInput spielt nach der Lösung die Beispielaussetzung (eigene Eingaben sind frei).
+  if (item.type === 'VOICE_LEADING')
+    cues.push({
+      role: 'Beispielaussetzung nach Lösung',
+      type: 'play',
+      source: satbScore(item.example, item.fifths),
     });
   if (item.type === 'RHYTHM_TAP') {
     cues.push({

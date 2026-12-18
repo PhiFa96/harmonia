@@ -5,10 +5,10 @@ import { createRequire } from 'node:module';
 const require = createRequire(new URL('../../packages/theory/package.json', import.meta.url));
 const { Interval, Chord, Scale } = require('tonal');
 
-const letters = 'CDEFGAB';
-const natural = [0, 2, 4, 5, 7, 9, 11];
-const quarter = 96;
-const values = {
+export const letters = 'CDEFGAB';
+export const natural = [0, 2, 4, 5, 7, 9, 11];
+export const quarter = 96;
+export const values = {
   whole: 384,
   half: 192,
   quarter,
@@ -17,39 +17,40 @@ const values = {
   thirtySecond: 12,
   sixtyFourth: 6,
 };
-const scalePatterns = {
+export const scalePatterns = {
   major: [0, 2, 4, 5, 7, 9, 11],
   naturalMinor: [0, 2, 3, 5, 7, 8, 10],
   harmonicMinor: [0, 2, 3, 5, 7, 8, 11],
   melodicMinor: [0, 2, 3, 5, 7, 9, 11],
 };
-const scaleAliases = {
+export const scaleAliases = {
   major: 'major',
   naturalMinor: 'minor',
   harmonicMinor: 'harmonic minor',
   melodicMinor: 'melodic minor',
 };
-const triads = {
+export const triads = {
   major: { steps: [0, 4, 7], suffix: 'M' },
   minor: { steps: [0, 3, 7], suffix: 'm' },
   diminished: { steps: [0, 3, 6], suffix: 'dim' },
   augmented: { steps: [0, 4, 8], suffix: 'aug' },
 };
 
-const mod = (number, divisor) => ((number % divisor) + divisor) % divisor;
-const degree = (pitch) => 7 * pitch.octave + letters.indexOf(pitch.letter);
-const midi = (pitch) =>
+export const mod = (number, divisor) => ((number % divisor) + divisor) % divisor;
+export const degree = (pitch) => 7 * pitch.octave + letters.indexOf(pitch.letter);
+export const midi = (pitch) =>
   12 * (pitch.octave + 1) + natural[letters.indexOf(pitch.letter)] + pitch.alter;
-const name = (pitch) => pitch.letter + (pitch.alter < 0 ? 'b' : '#').repeat(Math.abs(pitch.alter));
-const scientific = (pitch) => name(pitch) + pitch.octave;
+export const name = (pitch) =>
+  pitch.letter + (pitch.alter < 0 ? 'b' : '#').repeat(Math.abs(pitch.alter));
+export const scientific = (pitch) => name(pitch) + pitch.octave;
 export const auditPitch = (pitch) => ({ name: scientific(pitch), midi: midi(pitch) });
 
-function spelled(position, height) {
+export function spelled(position, height) {
   const pitch = { letter: letters[mod(position, 7)], octave: Math.floor(position / 7), alter: 0 };
   return { ...pitch, alter: height - midi(pitch) };
 }
 
-function intervalBetween(a, b, checks) {
+export function intervalBetween(a, b, checks) {
   const steps = degree(b) - degree(a);
   const semitones = midi(b) - midi(a);
   const direction = Math.sign(steps) || Math.sign(semitones) || 1;
@@ -71,16 +72,17 @@ function intervalBetween(a, b, checks) {
   return { number, quality, id: quality + number };
 }
 
-const events = (score) => score.staves[0].measures.flatMap((measure) => measure.voices[0].events);
-const pitchesOf = (event) =>
+export const events = (score) =>
+  score.staves[0].measures.flatMap((measure) => measure.voices[0].events);
+export const pitchesOf = (event) =>
   event.kind === 'note'
     ? [event.pitch]
     : event.kind === 'chord'
       ? event.notes.map(({ pitch }) => pitch)
       : [];
-const pitches = (score) => events(score).flatMap(pitchesOf);
+export const pitches = (score) => events(score).flatMap(pitchesOf);
 
-function ticks({ value, dots, tuplet }) {
+export function ticks({ value, dots, tuplet }) {
   const numerator = values[value] * (2 ** (dots + 1) - 1) * (tuplet?.normal ?? 1);
   const denominator = 2 ** dots * (tuplet?.actual ?? 1);
   if (!Number.isSafeInteger(numerator) || numerator % denominator !== 0)
@@ -88,7 +90,7 @@ function ticks({ value, dots, tuplet }) {
   return numerator / denominator;
 }
 
-function timing(score) {
+export function timing(score) {
   let cursor = 0;
   return events(score).map((event) => {
     const length = ticks(event.duration);
@@ -97,20 +99,21 @@ function timing(score) {
     return { start, length, event };
   });
 }
-const rhythm = (score, cut = 0) =>
+export const rhythm = (score, cut = 0) =>
   timing(score)
     .filter(({ event, start }) => start >= cut && event.kind !== 'rest')
     .map(({ start, length }) => [start - cut, length]);
-const totalTicks = (score) => events(score).reduce((sum, event) => sum + ticks(event.duration), 0);
-function gcd(a, b) {
+export const totalTicks = (score) =>
+  events(score).reduce((sum, event) => sum + ticks(event.duration), 0);
+export function gcd(a, b) {
   return b === 0 ? a : gcd(b, a % b);
 }
-function quarters(length) {
+export function quarters(length) {
   const divisor = gcd(length, quarter);
   return `quarters:${length / divisor}/${quarter / divisor}`;
 }
 
-function tiedNotes(timed) {
+export function tiedNotes(timed) {
   const chains = [];
   for (let index = 0; index < timed.length; index++) {
     const first = timed[index];
@@ -223,17 +226,17 @@ export function auditBarMiddle(score) {
   return violations;
 }
 
-function fifths(key) {
+export function fifths(key) {
   const major = { C: 0, D: 2, E: 4, F: -1, G: 1, A: 3, B: 5 };
   return major[key.tonic.letter] + key.tonic.alter * 7 - (key.mode === 'minor' ? 3 : 0);
 }
-function keyAt(fifths, mode) {
+export function keyAt(fifths, mode) {
   const anchor =
     mode === 'minor' ? { letter: 'A', alter: 0, octave: 4 } : { letter: 'C', alter: 0, octave: 4 };
   return name(spelled(degree(anchor) + fifths * 4, midi(anchor) + fifths * 7));
 }
 
-function scale(tonic, type, direction = 'ascending') {
+export function scale(tonic, type, direction = 'ascending') {
   const descending = direction === 'descending';
   const pattern = scalePatterns[descending && type === 'melodicMinor' ? 'naturalMinor' : type];
   return Array.from({ length: 8 }, (_, index) => {
@@ -243,7 +246,7 @@ function scale(tonic, type, direction = 'ascending') {
   });
 }
 
-function diatonic(key, position) {
+export function diatonic(key, position) {
   const tones = scale({ ...key.tonic, octave: 4 }, key.mode === 'major' ? 'major' : 'naturalMinor');
   const root = tones[position - 1];
   const distance = (offset) => mod(midi(tones[(position - 1 + offset) % 7]) - midi(root), 12);
@@ -256,7 +259,7 @@ function diatonic(key, position) {
   };
 }
 
-function rootPosition(root, type, checks) {
+export function rootPosition(root, type, checks) {
   const definition = triads[type];
   const pitches = definition.steps.map((distance, index) =>
     spelled(degree(root) + index * 2, midi(root) + distance),
@@ -269,7 +272,7 @@ function rootPosition(root, type, checks) {
   return pitches;
 }
 
-function identifyTriad(tones, givenRoot, checks) {
+export function identifyTriad(tones, givenRoot, checks) {
   const ordered = [...tones].sort((a, b) => midi(a) - midi(b));
   const roots = givenRoot
     ? ordered.filter(

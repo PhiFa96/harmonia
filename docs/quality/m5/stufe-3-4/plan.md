@@ -81,16 +81,18 @@ Mehrere Posten betreffen die Struktur und nicht einzelne Sätze, etwa G-05/A12 u
 
 Ob die Prüfmappe Alt-/Tenorschlüssel und mehrere Systeme richtig zeigt, zeigt erst ein Probelauf.
 
+**Stand 18.12.2026 (W3/W4):** geschlossen, siehe [vorbereitung.md](vorbereitung.md). Die Stelle `voices[0]` in `pack.mjs` betrifft nur Tastenaufgaben der Stufen 1–2. `FUNCTION_ANALYSIS` zeigt den Akkord im Notenbild, `RHYTHM_DICTATION` das Notenbild nach Wertung; eigene Darstellungen waren nicht nötig. Chorstimmen entfallen mit ADR 0089. Offen bleibt nur ein Release-Umfang für die Stufen 3–4 (Produktentscheidung).
+
 ## 5. Vorgeschlagene Reihenfolge
 
 1. **Nacharbeit N3/N4** (Inhalt): die zurückgestellten Posten aus Abschnitt 3 beheben, strukturelle zuerst. Zu entscheiden ist auch, ob die Mikrofonaufgaben wie in den Stufen 1–2 ersetzt werden.
-2. **Werkzeuge W3/W4**:
+2. **Werkzeuge W3/W4** (Stand 18.12.2026: umgesetzt):
    - `--level 3|4` in den Mappen;
    - mehrstimmige Darstellung und Darstellung der neuen Typen;
    - Zweitdurchgang allgemein über Stufen;
    - eigener Release-Umfang für die Stufen 3–4;
    - Orakel für die neuen Typen.
-3. **Technische Vorprüfung V3/V4** wie [M5-S2-V](../stufe-2/vorbereitung.md): Mappen in DE/en-US/en-GB, 64 Seeds, unabhängige Nachrechnung, Klangmessung, leere Prüfbögen, Prüfpakete.
+3. **Technische Vorprüfung V3/V4** (Stand 18.12.2026: abgeschlossen, 0 technische Befunde, [vorbereitung.md](vorbereitung.md)) wie [M5-S2-V](../stufe-2/vorbereitung.md): Mappen in DE/en-US/en-GB, 64 Seeds, unabhängige Nachrechnung, Klangmessung, leere Prüfbögen, Prüfpakete.
 4. **Erstdurchgang** je Prüfpaket, dann **Zweitdurchgang** durch eine Person, wie bei den Stufen 1–2.
 
 ## 6. Aufwand (Schätzung, nicht belegt)
