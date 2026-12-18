@@ -243,7 +243,7 @@
     {
       "id": "aural.level-3",
       "contentVersion": 15,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.levelThree.levelTitle",
       "areaId": "area.aural",
       "number": 3
@@ -674,7 +674,7 @@
     {
       "id": "aural.l3.dictation",
       "contentVersion": 41,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.levelThree.units.auralDictation.unitTitle",
       "levelId": "aural.level-3"
     },
@@ -1778,7 +1778,7 @@
     {
       "id": "aural.l3.dictation.s1",
       "contentVersion": 15,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.levelThree.units.auralDictation.skill1",
       "areaId": "area.aural",
       "prerequisites": ["aural.melodic-memory", "aural.rhythm-completion"]
@@ -1786,7 +1786,7 @@
     {
       "id": "aural.l3.dictation.s2",
       "contentVersion": 15,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.levelThree.units.auralDictation.skill2",
       "areaId": "area.aural",
       "prerequisites": ["aural.l3.dictation.s1"]
@@ -1794,7 +1794,7 @@
     {
       "id": "aural.l3.dictation.s3",
       "contentVersion": 41,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.levelThree.units.auralDictation.skill3",
       "areaId": "area.aural",
       "prerequisites": ["aural.l3.dictation.s2"]
@@ -5464,7 +5464,7 @@
     {
       "id": "aural.l3.dictation.lesson1.exercises",
       "contentVersion": 42,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.levelThree.units.auralDictation.lesson1",
       "skillIds": ["aural.l3.dictation.s1"],
       "exercises": [
@@ -5500,7 +5500,7 @@
     {
       "id": "aural.l3.dictation.lesson3.exercises",
       "contentVersion": 42,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.levelThree.units.auralDictation.lesson3",
       "skillIds": ["aural.l3.dictation.s3"],
       "exercises": [
@@ -12636,7 +12636,7 @@
     {
       "id": "aural.l3.dictation.card-pitchcheck",
       "contentVersion": 41,
-      "status": "entwurf",
+      "status": "in_pruefung",
       "titleKey": "content.levelThree.units.auralDictation.pitchCheckTitle",
       "skillIds": ["aural.l3.dictation.s3"],
       "bodyKey": "content.levelThree.units.auralDictation.pitchCheckBody",
