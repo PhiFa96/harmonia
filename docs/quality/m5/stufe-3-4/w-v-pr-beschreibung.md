@@ -1,11 +1,11 @@
 <!-- claude-projects-attribution: {"github_login":"PhiFa96"} -->
 _Requested by **Phillip** · [project thread](https://claude.ai/code/project/chan_01SDkTuHwqeC2y2oM8KhHNtx?thread=cmsg_01SDkTuHwqeC2y2oM8KhHNtxEN9J5PQcytkLBJhZucA2vE)_
 
-# M5 W3/W4 und V3/V4: Prüfwerkzeuge und technische Vorprüfung der Stufen 3–4
+## Arbeitsschritt
 
-Auf Phillips „Ja“ vom 18.12.2026 die nächsten Schritte aus `docs/quality/m5/stufe-3-4/plan.md` Abschnitt 5. Bericht: [vorbereitung.md](docs/quality/m5/stufe-3-4/vorbereitung.md).
+M5 W3/W4 und V3/V4: Prüfwerkzeuge und technische Vorprüfung der Stufen 3–4. Kein Issue; auf Phillips „Ja“ vom 18.12.2026 die nächsten Schritte aus `docs/quality/m5/stufe-3-4/plan.md` Abschnitt 5. Bericht: [vorbereitung.md](docs/quality/m5/stufe-3-4/vorbereitung.md).
 
-## Was sich ändert
+## Was ändert sich?
 
 - `content:review-pack` und `content:sound-pack` nehmen `--level 3|4` an.
 - Einheiten mit Mikrofonaufgaben fehlen in der Mappe (ADR 0089 Nr. 3); heute nur `aural.l4.choir`.
@@ -33,11 +33,23 @@ Zusammen 425 Datensätze im Entwurf. Klangbefunde in `klangbefunde-stufe-3.tsv` 
 - **Release-Umfang für die Stufen 3–4:** Produktentscheidung (Phillip), nicht Teil dieses PRs.
 - **Erstdurchgang** je Prüfpaket folgt in eigenen PRs, als Selbstprüfung gekennzeichnet. Der Zweitdurchgang braucht eine Person.
 
-## Prüfungen
+## Wie wurde es geprüft?
 
 - `node --test tools/content-review/stage-three-four.test.mjs`: 6/6, darunter Grenzfälle der Enharmonik, vier Schlüssel und eingeschleuste Satzfehler.
 - `pnpm test:tools` (493 Tests), `pnpm lint`, `pnpm typecheck`, `pnpm check:content`: grün.
 - Vollläufe `stage-audit.mjs --level 3` und `--level 4` mit 64 Seeds: 0 Befunde.
+- App nicht betroffen; keine Gerätetests nötig.
+
+## Definition of Done
+
+- [ ] Erforderliche GitHub-CI am aktuellen Stand
+- [x] Neue Logik hat Tests
+- [x] Plan und CLAUDE.md aktualisiert
+- Texte und Inhalte unverändert
+
+## Fachliche Prüfung
+
+Die Nachrechnung nutzt eigene Tabellen über Stammton und Halbton und `tonal` als zweites Mittel (ADR 0005), Grenzfälle der Enharmonik im Test. Ein fachlicher Durchgang der Inhalte ist das nicht; er folgt als Erstdurchgang.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
