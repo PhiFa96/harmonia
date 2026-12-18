@@ -8,11 +8,11 @@ export function packOptions(command, args) {
   const [levelFlag, levelValue, unitFlag, unitId, ...rest] = allSeeds ? args.slice(0, -1) : args;
   if (
     levelFlag !== '--level' ||
-    !['1', '2'].includes(levelValue) ||
+    !['1', '2', '3', '4'].includes(levelValue) ||
     rest.length ||
     (unitFlag !== undefined && (unitFlag !== '--unit' || !unitId))
   )
-    throw new Error(`Aufruf: pnpm content:${command} --level 1|2 [--unit <id>] [--all-seeds]`);
+    throw new Error(`Aufruf: pnpm content:${command} --level 1|2|3|4 [--unit <id>] [--all-seeds]`);
   const level = Number(levelValue);
   const font = resolve(root, 'packages/notation/node_modules/@vexflow-fonts/bravura');
   const catalogue = validate(readJson(paths.catalogue));
