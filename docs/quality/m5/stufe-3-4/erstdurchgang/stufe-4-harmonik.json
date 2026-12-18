@@ -1,0 +1,3087 @@
+{
+  "schemaVersion": 2,
+  "round": "erst",
+  "reviewer": "claude-code",
+  "date": "2026-12-18",
+  "reports": ["docs/quality/m5/stufe-3-4/erstdurchgang/stufe-4-harmonik.md"],
+  "rows": [
+    {
+      "kind": "units",
+      "id": "acoustics.l4.tuning",
+      "contentVersion": 16,
+      "fingerprint": "65afbe9902abfbd80489c0d47af8a1719b7fa32ab2432c3fdaf1a6774dd7ee4d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "acoustics.l4.tuning.article",
+      "contentVersion": 47,
+      "fingerprint": "6b84c71505415384a608686d36b40d484f19193260e7578fc4a617a0e309e18b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "acoustics.l4.tuning.card-equal",
+      "contentVersion": 47,
+      "fingerprint": "194917c1fb876ba0712bceb9ba7ce3afd06ea3a8eaa4e7418f54f1522052e738",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "acoustics.l4.tuning.card-fundamental",
+      "contentVersion": 43,
+      "fingerprint": "4a951bac769c2ed5125cdce21b704083781ed2959beb56ac1ab079e1d3e33555",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "acoustics.l4.tuning.card-harmonics",
+      "contentVersion": 47,
+      "fingerprint": "3de942cb1b3b76304f253d276506bb66b77cabf0acad4745a42cf6aeb033a6cc",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "acoustics.l4.tuning.card-meantone",
+      "contentVersion": 47,
+      "fingerprint": "c8b30f49333c539dbca6594315861c3f1786af2b901b6776dbee259cd250690d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "acoustics.l4.tuning.card-purefifth",
+      "contentVersion": 47,
+      "fingerprint": "2fe464d38466ac225eeeb6fb18860d77f8ce7ca62ad9a537b1c84905db093282",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "acoustics.l4.tuning.lesson1",
+      "contentVersion": 45,
+      "fingerprint": "5344b07fe362472b4dcb4341ffc27347601dfba993af74463b8ee622239e5a02",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "acoustics.l4.tuning.lesson1.exercises",
+      "contentVersion": 45,
+      "fingerprint": "03700e147569c60d3ba365a2087057d59489987c9f3f37a8057d99e5bf4a8260",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "acoustics.l4.tuning.lesson2",
+      "contentVersion": 45,
+      "fingerprint": "025f4408cee67409a008e6def36450009b2891ce4bb02da42daca039c8756d9a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "acoustics.l4.tuning.lesson2.exercises",
+      "contentVersion": 45,
+      "fingerprint": "08c56adff761861322b9555a3185ee914f5d3c6e6b5fbdd38b5152737a75a06e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "acoustics.l4.tuning.lesson3",
+      "contentVersion": 43,
+      "fingerprint": "4994021df7fd3c086972a24e1686650970d9e526158423b19ded787e8279d52b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "acoustics.l4.tuning.lesson3.exercises",
+      "contentVersion": 43,
+      "fingerprint": "f416d2350bab1b7c32783628e3a42369c2cf2812359f88cddfac764921460bc7",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "acoustics.l4.tuning.s1",
+      "contentVersion": 16,
+      "fingerprint": "d58339ab251ef438594afbc792528a9b8509055a1c4e73607860ba073ca6821a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "acoustics.l4.tuning.s2",
+      "contentVersion": 16,
+      "fingerprint": "9bbe665c3b4c6c54e4690088c71042fe928cfc1eb97a760d83a498c2213c82ff",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "acoustics.l4.tuning.s3",
+      "contentVersion": 17,
+      "fingerprint": "db2ea8a2fb0ad26c88fd2da953f4f27566ba619bf95e2fb66128c1edee8c38f2",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "levels",
+      "id": "acoustics.level-4",
+      "contentVersion": 16,
+      "fingerprint": "9e23a8040ca8493a2984bfa1d6c445de7e176b7463f904a7fb94ceae73622b66",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "units",
+      "id": "analysis.l4.score",
+      "contentVersion": 16,
+      "fingerprint": "abce091349efabf3ce907bbf06f498717e0fc441a89c9306c4c5838e95fa938d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "analysis.l4.score.article",
+      "contentVersion": 47,
+      "fingerprint": "d33657611e1fe0afb14cf8acdb0a92a538dfece83176f8682023b8f8edf6bd98",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "analysis.l4.score.card-evidence",
+      "contentVersion": 47,
+      "fingerprint": "feb6efc1d13cdf132b250bc869fa0cdf926797f71eb83a2950e9b70ea21ab873",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "analysis.l4.score.card-harmonic",
+      "contentVersion": 43,
+      "fingerprint": "b383bbb418f2330b29aacd4add1fa43f6ec929ed26e14e2b7c96fa07102b0265",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "analysis.l4.score.card-motivic",
+      "contentVersion": 47,
+      "fingerprint": "e42aa71c99b88f037e0928a3dcc3908a08e8b4e0a9bdc8fa123a73a37b195de6",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "analysis.l4.score.card-phrase",
+      "contentVersion": 17,
+      "fingerprint": "4e620df0112defda1ff4e4c0f57f8f8eee6570e07b8ace99b7124f1e7f4f0e20",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "analysis.l4.score.card-sequence",
+      "contentVersion": 43,
+      "fingerprint": "e5599924d3016ab32170014fbe45432c17dd23e4b65e515fd344140bafdd6eab",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "analysis.l4.score.lesson1",
+      "contentVersion": 45,
+      "fingerprint": "0e1b1fc0928468181efdbc6b8eb6b227a6acbaab31a646ac027f5d9d06583964",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "analysis.l4.score.lesson1.exercises",
+      "contentVersion": 45,
+      "fingerprint": "b0049a0217b49474fb5295cae3f92e965c6aad299d6cc93c167863d7a5b30711",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "analysis.l4.score.lesson2",
+      "contentVersion": 45,
+      "fingerprint": "beb41ace8db10eed6e93f3fe2488dc64c03e680ef57f789f66d9dbe4f5ffed12",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "analysis.l4.score.lesson2.exercises",
+      "contentVersion": 45,
+      "fingerprint": "e6d22071f9da3a0ba85de5211995fcd75e0004cf8e090daf4cfb07ceff5ac19d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "analysis.l4.score.lesson3",
+      "contentVersion": 43,
+      "fingerprint": "90d321cbeeb8faab51b87de25a33a65a71321fe02e2ce582136d8c35f28577fc",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "analysis.l4.score.lesson3.exercises",
+      "contentVersion": 43,
+      "fingerprint": "470dbba9113a4b6f32e4bcb3effdd65846634010ab44fb95b17fb8ee4c6ee846",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "analysis.l4.score.s1",
+      "contentVersion": 46,
+      "fingerprint": "de54ca1ad50b743073d0d6c81e82e38b7befa9402d0b690339b421a3a06856f9",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "analysis.l4.score.s2",
+      "contentVersion": 16,
+      "fingerprint": "f1e19dcadb70dfb16bc9a1e1817d9ec4f1b6698a437909911be7c31b1101ab20",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "analysis.l4.score.s3",
+      "contentVersion": 45,
+      "fingerprint": "e251b3910701bda83bbd5df3fd1ca1e863b85c7b9a66fbdf902797aa9e5341e9",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "levels",
+      "id": "analysis.level-4",
+      "contentVersion": 16,
+      "fingerprint": "b9007e36cda83707a51dbe0f023654dad211dcac6455e83090a44f926698e59c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "areas",
+      "id": "area.acoustics",
+      "contentVersion": 16,
+      "fingerprint": "35035659bd873cffb65b35a993af6f0e185b2bfa0a943356d52f0c2bcba68c23",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "areas",
+      "id": "area.analysis",
+      "contentVersion": 16,
+      "fingerprint": "86ea9e25971ceb5132c6a0bed0ef01c5356aadd2394a5d714095c920783bc16a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "areas",
+      "id": "area.aural",
+      "contentVersion": 2,
+      "fingerprint": "507f36d902f232575b9756a0250c5275e5d7c48fd86335a0fc00a6185c3b6953",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "areas",
+      "id": "area.chords",
+      "contentVersion": 2,
+      "fingerprint": "f6acfc46fe9bc10969d881d24e5eb4d40928f5954132bb75130ecd52ec66b7d0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "areas",
+      "id": "area.forms",
+      "contentVersion": 15,
+      "fingerprint": "6b4dc02d6ed366054b3d21d18fb208f20d623bd4257a818529e71670fac863a0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "areas",
+      "id": "area.harmony",
+      "contentVersion": 15,
+      "fingerprint": "5d151ae62fe6e58f51bbff1fe2f3baa7973e1e9592929b3a1f69efa0a801a33b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "areas",
+      "id": "area.history",
+      "contentVersion": 2,
+      "fingerprint": "aa415fdec847912b1349b108886c67f0e4e25870c49d9a6d008baa8f86ad7d97",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "areas",
+      "id": "area.instruments",
+      "contentVersion": 15,
+      "fingerprint": "12f8883759847fec6047f1da00cbcfdee586065fb5bd92d8e27fd475a7fa987d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "areas",
+      "id": "area.intervals",
+      "contentVersion": 34,
+      "fingerprint": "c4f326cf32113ced1b108b7879c38df7e4a2ad1f8e37bb8c430008e126a3de1c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "areas",
+      "id": "area.jazzpop",
+      "contentVersion": 15,
+      "fingerprint": "342bd052eb6bcc60284e3ee17fbbf9ed052c1af3d724d47c48e6e1784b33e497",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "areas",
+      "id": "area.notation",
+      "contentVersion": 2,
+      "fingerprint": "1bf61db670baae7e4ba48c411f7db8fb9915aa02545968f7276133393cdae649",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "areas",
+      "id": "area.rhythm",
+      "contentVersion": 2,
+      "fingerprint": "213f8c79405a63081d5d7fe3e657b9cb5e956fc8b0f4f5bb8d54241e2747de92",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "areas",
+      "id": "area.satz",
+      "contentVersion": 16,
+      "fingerprint": "185272fb225cf44556580b4e5726df57e14b9e974822287a613644af8b605c01",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "areas",
+      "id": "area.scales",
+      "contentVersion": 34,
+      "fingerprint": "924dcbfa57c536d53ea9a14da24d178c16c7e0daf83f57b8e999b54a29a0c3fe",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "aural.l3.dictation.s1",
+      "contentVersion": 15,
+      "fingerprint": "239604dc60fbc978874d2b212c941244eb7c3a71578efd883594483ed95512f4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "aural.l3.dictation.s2",
+      "contentVersion": 15,
+      "fingerprint": "b4b7e53fe967cfe7ee5c95ade292ea0e609588ab40c72ca1de39855a81e0335e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "aural.l3.dictation.s3",
+      "contentVersion": 41,
+      "fingerprint": "59b655c6032a94f1f625c6dc22a165082b21fd40d7af46f51749bf440d08ba70",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "units",
+      "id": "aural.l4.preparation",
+      "contentVersion": 16,
+      "fingerprint": "119c20beb4bc3129c4e883455ec805fe4b4bf44b849c5350fbfcfd3ab85f1f86",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "aural.l4.preparation.article",
+      "contentVersion": 47,
+      "fingerprint": "0bcf8eb81551e4d383bd0935c9bca4664dbd5398834466456871423bd04e0758",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "aural.l4.preparation.card-chords",
+      "contentVersion": 43,
+      "fingerprint": "b4c06664be63c044f31126819f9e07b4d4ffd27b3bafb1a47a3ecf4ef9e674cc",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "aural.l4.preparation.card-dictation",
+      "contentVersion": 47,
+      "fingerprint": "06d1d6aecfe47eefe0c14b22716015c92489f32a2557a5cf6984228662c082e1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "aural.l4.preparation.card-intervals",
+      "contentVersion": 17,
+      "fingerprint": "98b4853918b797ec7db910f29d202f9f60cf5d8eb1778811565177bdc597d618",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "aural.l4.preparation.card-sight",
+      "contentVersion": 41,
+      "fingerprint": "cfa54827203f3afe07d994b9578cd56eb52ebbb72d1a988c6aca03ae51bfe6a5",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l4.preparation.lesson1",
+      "contentVersion": 43,
+      "fingerprint": "dea78df280838de97c77d0bf5e09dc359bde7cdf7361dcb5a1a8ce3f350c8501",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l4.preparation.lesson1.exercises",
+      "contentVersion": 43,
+      "fingerprint": "6e92d4c696d256c2161b30e5806fcc1d38dc69fa1d734e6c12e9c21bce77ea3f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l4.preparation.lesson2",
+      "contentVersion": 43,
+      "fingerprint": "e20df2bae865fe5371f0c715b9d70b29634bb2393ea734933d25d6a89fa7c63e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l4.preparation.lesson2.exercises",
+      "contentVersion": 43,
+      "fingerprint": "7c6245b4f374bc259efda1f7f512bb7dfb10919878928c7c92ec5c0ae9800582",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l4.preparation.lesson3",
+      "contentVersion": 43,
+      "fingerprint": "684ab8174203a0e1312a8b1a891e6accdd844028b527fa0b782bffbcf3d9deb8",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l4.preparation.lesson3.exercises",
+      "contentVersion": 43,
+      "fingerprint": "48890dfd928a7dfa1b70cce72360ab6deb2d2d9f87e4b7c664a1999e6fc2e027",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "aural.l4.preparation.s1",
+      "contentVersion": 16,
+      "fingerprint": "2cbedafdab444821d599e7f9c2aaa3b17af46aa0b089f396ad225a5786f9ddba",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "aural.l4.preparation.s2",
+      "contentVersion": 16,
+      "fingerprint": "79f1e608ba2235f0af66e84da66445e494325f8b0be6eb656f278e096a098240",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "aural.l4.preparation.s3",
+      "contentVersion": 41,
+      "fingerprint": "4872c7fc2745ffdd0a49cb7cd3edda93ebc6c446c028debfdf3edbb0240335d4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "levels",
+      "id": "aural.level-4",
+      "contentVersion": 16,
+      "fingerprint": "f77903af1234a15674015cbbd0b851dc50d0e457c754dfe8f7f358b5c218190e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "aural.melodic-memory",
+      "contentVersion": 2,
+      "fingerprint": "0f0565e24d58b38d6c5e3238131932b446a7a5ee6d7e53db590db085d4542eef",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "aural.pitch-direction",
+      "contentVersion": 3,
+      "fingerprint": "077a97ec94150427c8b60d9a2cdfd74f254bdc40d97d9b298efb5feffed0afc5",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "aural.pulse",
+      "contentVersion": 3,
+      "fingerprint": "04ce515ad8d97f33191b02cff283bb58340aeda61b9127b7c2228175211ada0c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "aural.rhythm-choice-basic",
+      "contentVersion": 3,
+      "fingerprint": "c98950b499ca57dac0d06d75c01fb078aef092b8b91168992f423f3bba98fa5c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "aural.rhythm-choice-dotted",
+      "contentVersion": 2,
+      "fingerprint": "fc2548d419b9858a28a6b9ddbb921b1e98e5b1d6ab591857321a96a68a7bdff1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "aural.rhythm-completion",
+      "contentVersion": 2,
+      "fingerprint": "5a83cefc0decc79d1b5798216716333903f114181f251ebec2cf44a6dc53abaf",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "aural.same-different-melody",
+      "contentVersion": 2,
+      "fingerprint": "357f6121e63d076bfb33890185948c086b211d5a0dff8beed12c5965d10f3dde",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "aural.same-different-rhythm",
+      "contentVersion": 2,
+      "fingerprint": "0a9eb6af6b02161e2538a129e51f1ddee5b1538538892c78a48af2886a18ca69",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "aural.simple-intervals",
+      "contentVersion": 2,
+      "fingerprint": "47423761cfe9db501a4643e995db7ff8badb9d90cf91d891f40f778a65c2c955",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "aural.third-fourth-fifth",
+      "contentVersion": 34,
+      "fingerprint": "c921fb9bcf01d7f6c84a3f32db707d4c069d82caed66f5ad42b1fd22b08c9fe0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "chord.diatonic-triads",
+      "contentVersion": 3,
+      "fingerprint": "bd2151c4d6f46197919d7e32216275504fd11a75b60db4dd39d6d4b754c3d5c4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "chord.diminished-augmented",
+      "contentVersion": 2,
+      "fingerprint": "7766d9d0dabe5743f7b72ea5bb8eff313a2f1eba992a9a6226ccf4e70f4d32b3",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "chord.inversions",
+      "contentVersion": 3,
+      "fingerprint": "ac9e16f8a35ed41a74419f11d568f23e363e2825bf4224387d6a09b88ad3d32b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "chord.major-minor",
+      "contentVersion": 2,
+      "fingerprint": "e6a910c6de2c22c9233488b9587c89cb9f258743a9947fa40e33b366e72fdd68",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "chord.root-and-bass",
+      "contentVersion": 2,
+      "fingerprint": "81c188e06f2910419cd5d9fc7354c44defc2a00dce0a5c5b5473653415e2f698",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "chord.triad-structure",
+      "contentVersion": 2,
+      "fingerprint": "6093f261989d66c29c17466fe2dba9c0fb62a7c5b3e242ac8e8365b55fcfb806",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "chords.l3.sevenths.s1",
+      "contentVersion": 16,
+      "fingerprint": "6f90b92303ac47b7018c199204835e6132891c5a15c30bc028d97a41c78029c5",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "chords.l3.sevenths.s2",
+      "contentVersion": 15,
+      "fingerprint": "b2108e6470e297439a0a444a4af4077c03b4599474271ab9c885592a21980da0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "chords.l3.sevenths.s3",
+      "contentVersion": 15,
+      "fingerprint": "66003087f76d215bf521eebe095e34178cfd1bda55b394f50bf7a00ee930df7c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "units",
+      "id": "chords.l4.extensions",
+      "contentVersion": 16,
+      "fingerprint": "84037dad86b5f788d75c074383f82849d48fbdf2ef6f0dc176a0268ab01691d4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Titel DE/US/GB geprüft."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "chords.l4.extensions.article",
+      "contentVersion": 17,
+      "fingerprint": "91f4d03b1efe6cbae65afde30a9e975bda27fbdfec3a5d01fcac6bc46464460b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Alle Abschnitte mit Beispielen geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "chords.l4.extensions.card-altered",
+      "contentVersion": 43,
+      "fingerprint": "11b9dbced7cb1c417d5acc695df24b145e4d28759f92522d308b5a8262384ac2",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Text, Beschriftung, Notenbild, Funktionszeichen und Klang geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "chords.l4.extensions.card-inversions",
+      "contentVersion": 17,
+      "fingerprint": "5b8be31d97054ce0edab8719c77a4e9ef6d8c444f3e9a4878fa7523caa338513",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Text, Beschriftung, Notenbild, Funktionszeichen und Klang geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "chords.l4.extensions.card-ninth",
+      "contentVersion": 17,
+      "fingerprint": "3db39674eca6aa8b914bfd15f271f755abff22c9c8d92e50973649538f4c7076",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Text, Beschriftung, Notenbild, Funktionszeichen und Klang geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "chords.l4.extensions.card-spacing",
+      "contentVersion": 17,
+      "fingerprint": "26a95be3250d1b6c9c2ff60db4c399fe8c9524e371755e6d4fd8aa9456835ec8",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Text, Beschriftung, Notenbild, Funktionszeichen und Klang geprüft."
+    },
+    {
+      "kind": "lessons",
+      "id": "chords.l4.extensions.lesson1",
+      "contentVersion": 45,
+      "fingerprint": "dcb038d99d160f490b178e5aebd4d6f3500ee52233c6f4cfe6c9186c34f716ac",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Titel, Karten und Übungssatz geprüft."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "chords.l4.extensions.lesson1.exercises",
+      "contentVersion": 45,
+      "fingerprint": "1da8d3247b4b60e54d9de5c7854ba4d198cecd71946b79b11cc2acf5407d33ab",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Alle Vorlagen aus 64 Seeds gelesen; Antworten 0 Abweichungen."
+    },
+    {
+      "kind": "lessons",
+      "id": "chords.l4.extensions.lesson2",
+      "contentVersion": 43,
+      "fingerprint": "a00fa905248f546a8e36917e3874db405a3e926c41b6b2f61751e3ba4dad0cfb",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Titel, Karten und Übungssatz geprüft."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "chords.l4.extensions.lesson2.exercises",
+      "contentVersion": 43,
+      "fingerprint": "710001157dcff39cc87bdfa4f43a58a9dad2954faaeadbf770b72db4a9060c96",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Alle Vorlagen aus 64 Seeds gelesen; Antworten 0 Abweichungen."
+    },
+    {
+      "kind": "lessons",
+      "id": "chords.l4.extensions.lesson3",
+      "contentVersion": 43,
+      "fingerprint": "ed570d456ccc85e24a1b4d2d2c66a28058cea70aea4b2949e249896276f5e3fe",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "nachbessern",
+      "remark": "H4-4 über den Übungssatz."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "chords.l4.extensions.lesson3.exercises",
+      "contentVersion": 43,
+      "fingerprint": "d2c79702e0e4579a6315d216059ccfd2c2f64d7eb216d2782b789fd10760f8f1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "nachbessern",
+      "remark": "H4-4: 6 Hörbestimmungen von Septakkorden und 6 Begriffsfragen; keine Aufgabe zu Lage oder Verdopplung. Antworten 0 Abweichungen."
+    },
+    {
+      "kind": "skills",
+      "id": "chords.l4.extensions.s1",
+      "contentVersion": 17,
+      "fingerprint": "a9cb637133f3928f2375e3e9185d4f52f538dd2e5617d1c83c9af1345b9e6ee7",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Titel, Voraussetzungen und Nachfolger DE/US/GB geprüft."
+    },
+    {
+      "kind": "skills",
+      "id": "chords.l4.extensions.s2",
+      "contentVersion": 17,
+      "fingerprint": "0f947eae0779d9b7c3cda8bf37f2482578b3d813a22af0a3e78361e0a897acf4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Titel, Voraussetzungen und Nachfolger DE/US/GB geprüft."
+    },
+    {
+      "kind": "skills",
+      "id": "chords.l4.extensions.s3",
+      "contentVersion": 16,
+      "fingerprint": "e14304d770653aeffbca132d5605d65b93113c126b07105b3276a404ce1337dd",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Titel, Voraussetzungen und Nachfolger DE/US/GB geprüft."
+    },
+    {
+      "kind": "levels",
+      "id": "chords.level-4",
+      "contentVersion": 16,
+      "fingerprint": "8000b646adb06d5926ac518d913f3038b707a81b10a6b4bcd83b6eb5ec5a5e62",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Titel DE/US/GB geprüft."
+    },
+    {
+      "kind": "skills",
+      "id": "forms.l3.designs.s1",
+      "contentVersion": 44,
+      "fingerprint": "92d267aac303b890c16405020f3fda63471d038b362adb59fe891ed9c343cee8",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "forms.l3.designs.s2",
+      "contentVersion": 16,
+      "fingerprint": "5c7d95302065e5ea0edbda8248288e65cc78b84c6d9cf41b4e52edc45130b7f0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "forms.l3.designs.s3",
+      "contentVersion": 15,
+      "fingerprint": "f28857d4b806fb6bcd26a85faf65e329e2bada6f232d105172826e7bb77e15a6",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "forms.l3.phrases.s1",
+      "contentVersion": 16,
+      "fingerprint": "9ad91036c7cb9d6147d316e4daf78bde0eccaeeeedfec74bc05bc7125ea3d2d4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "forms.l3.phrases.s2",
+      "contentVersion": 44,
+      "fingerprint": "d47c75f4a9f24e6498129bac18f60b90f6c0d515fc620678722ebffa03aeeb27",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "forms.l3.phrases.s3",
+      "contentVersion": 15,
+      "fingerprint": "47de43fd02344337d9fece54de63231e08ff1a6282c6336279cc150fbcfb4857",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "units",
+      "id": "forms.l4.sonata",
+      "contentVersion": 16,
+      "fingerprint": "c63b837ca25e126a66ef524e9fc87ca36a29b8dfbace08596e337e9cb4967efb",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "forms.l4.sonata.article",
+      "contentVersion": 47,
+      "fingerprint": "c8925494f23a717807caf525e7ade9f2af782ff8df7b32cca9e34308e2315707",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "forms.l4.sonata.card-coda",
+      "contentVersion": 17,
+      "fingerprint": "d4556aa4f2b0f140b3dd1d4e7a08043d3d4d07225fb9402487a48eb9e318fece",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "forms.l4.sonata.card-development",
+      "contentVersion": 17,
+      "fingerprint": "38d95e01f22ee53fdd0ea56fe9ef6c1e9cfd514f6f9edb9f59a5cbdbe9ad503b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "forms.l4.sonata.card-exposition",
+      "contentVersion": 17,
+      "fingerprint": "5e435757e5b94138ab97b3a91c2381388358a0af58933fa381ef6b0dd48a95e3",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "forms.l4.sonata.card-recapitulation",
+      "contentVersion": 47,
+      "fingerprint": "ee7c168d79d3eb9f81c3e45a86460bda7de8888459f5e134be0af6ef52ab0a91",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "forms.l4.sonata.card-secondtheme",
+      "contentVersion": 43,
+      "fingerprint": "7b0f00dcd84078ab8a118e9ca316ca085c94af4b609731dd4086140edb9fdc7a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "forms.l4.sonata.lesson1",
+      "contentVersion": 45,
+      "fingerprint": "513e990372139bc400f7c39aacfc71c0b727c761a3d9ef1755705b05ff35d826",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "forms.l4.sonata.lesson1.exercises",
+      "contentVersion": 45,
+      "fingerprint": "445484f149b4b1a31b8f02a7e52e5917c2f10a74b8ff73475ad0312bd5d62690",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "forms.l4.sonata.lesson2",
+      "contentVersion": 45,
+      "fingerprint": "fb1620882c4df6cc314c3dfb30ffecea382d2b2237886d649cfd2295650dfe61",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "forms.l4.sonata.lesson2.exercises",
+      "contentVersion": 45,
+      "fingerprint": "09ec3b70abbdd8bca8f72be152f3c4b9ac1e5b3623b7723411fcfde34bd927b4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "forms.l4.sonata.lesson3",
+      "contentVersion": 43,
+      "fingerprint": "cffcf8ec6ecad88e60fd9b8abcefcf480e8266529ae62de29871fbafce074af8",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "forms.l4.sonata.lesson3.exercises",
+      "contentVersion": 43,
+      "fingerprint": "228c9c801825f3a289292f9144855f570bf56fb46880dbb593ac8668f765772f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "forms.l4.sonata.s1",
+      "contentVersion": 16,
+      "fingerprint": "75c4672f22a54d54dfbac2d79ece16316928fef0259cc4e2bcd28a4c6bca2595",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "forms.l4.sonata.s2",
+      "contentVersion": 16,
+      "fingerprint": "b1b804a3084f920ee0628283cf265f2aa9d47270484f07ba0c61ae2ab28fce1d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "forms.l4.sonata.s3",
+      "contentVersion": 45,
+      "fingerprint": "a4c6dc4edbd84f4458960835e10a15023d11736f498bb963e80ea38a71d3c62d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "levels",
+      "id": "forms.level-4",
+      "contentVersion": 16,
+      "fingerprint": "fcd0f8b1e230f14cb5c299138151432dff097cf36cf98b54ca734976f023e52c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "harmony.l3.cadences.s1",
+      "contentVersion": 16,
+      "fingerprint": "a44157ad57aea1118ae060a3b81ca521dc3a3c5f4b49adfa2ffbb58ea626ee1e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "harmony.l3.cadences.s2",
+      "contentVersion": 15,
+      "fingerprint": "71f8fc91961d7faef1537867da716e0cd813c701a3ceb331d609bfbb2091d0c8",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "harmony.l3.cadences.s3",
+      "contentVersion": 15,
+      "fingerprint": "351194184f8294ab47f746378ef1589a5e7d0e5f25900aa779c986b24639ac99",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "harmony.l3.functions.s1",
+      "contentVersion": 46,
+      "fingerprint": "9aebda4391a1b61be61a06b2339ca8632dbd3a5bfdefdfc61edb1d377275d31e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "harmony.l3.functions.s2",
+      "contentVersion": 46,
+      "fingerprint": "399e7801d49121cd1637664d4847c8ec0bce934fc3e212093f159c25abb87155",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "harmony.l3.functions.s3",
+      "contentVersion": 15,
+      "fingerprint": "f2073bc6ec85f6ed3fbc53f450b6bff5a7292988cb1df6ca791fac055090862e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "harmony.l3.modulation.s1",
+      "contentVersion": 16,
+      "fingerprint": "796219b2676770485aca0e8fbb9c9d7c9320daa21ae26e3a27b6e8944dc56ade",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "harmony.l3.modulation.s2",
+      "contentVersion": 46,
+      "fingerprint": "9351aeb1923fb9dc3e19a51becfbb0d3ad0a87e7047f0587be68bcc4169e2cb2",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "harmony.l3.modulation.s3",
+      "contentVersion": 46,
+      "fingerprint": "2921a2ff5cc2ce8839cca998776dd249843f4f8119d0e97585fc87f83153f2be",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "units",
+      "id": "harmony.l4.applied",
+      "contentVersion": 16,
+      "fingerprint": "17384c33af6425bdfd61966254555ca0d283a9c1a4a26af2c27ce3d1f896c8d9",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Titel DE/US/GB geprüft."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "harmony.l4.applied.article",
+      "contentVersion": 47,
+      "fingerprint": "705cabb44778ff511c417ac5fd830fa93704451b224580a37de7676730591093",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Alle Abschnitte mit Beispielen geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "harmony.l4.applied.card-cadence",
+      "contentVersion": 47,
+      "fingerprint": "5fd2a79036c9207e15991ce51131408f908c83b5bfc962f7ed6fb927bcc26a40",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Text, Beschriftung, Notenbild, Funktionszeichen und Klang geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "harmony.l4.applied.card-confirmation",
+      "contentVersion": 47,
+      "fingerprint": "45af6a2d81e61afed7b7c38d2d134a51a45b78f1e543dc814d57c0432636a303",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Text, Beschriftung, Notenbild, Funktionszeichen und Klang geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "harmony.l4.applied.card-pivot",
+      "contentVersion": 47,
+      "fingerprint": "77a9a819679ef49557b7eabcb8d8308082cce4530815390882de7e5d65e83b40",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Text, Beschriftung, Notenbild, Funktionszeichen und Klang geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "harmony.l4.applied.card-secondary",
+      "contentVersion": 47,
+      "fingerprint": "fc4a662ae3f06bdda69dde540b340bacf60c8aa32402e4aee2058eaa2a30be16",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Text, Beschriftung, Notenbild, Funktionszeichen und Klang geprüft."
+    },
+    {
+      "kind": "lessons",
+      "id": "harmony.l4.applied.lesson1",
+      "contentVersion": 46,
+      "fingerprint": "5299905029dbe690fa9d734fe849fa9b8117dc02150e49adc0a2a03543bb46d7",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Titel, Karten und Übungssatz geprüft."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "harmony.l4.applied.lesson1.exercises",
+      "contentVersion": 46,
+      "fingerprint": "8d893fe4654022a94e512ef57a17aa4c2388702fe7182dcd0d3247f6940f89f2",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Alle Vorlagen aus 64 Seeds gelesen; Antworten 0 Abweichungen."
+    },
+    {
+      "kind": "lessons",
+      "id": "harmony.l4.applied.lesson2",
+      "contentVersion": 45,
+      "fingerprint": "69e48e7f86f768cd298a804986ec003bcf454de9c98f35aa2299756d6243f69c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Titel, Karten und Übungssatz geprüft."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "harmony.l4.applied.lesson2.exercises",
+      "contentVersion": 45,
+      "fingerprint": "4c6dcacb17341389517395cf8be13432b73eda69e581c50146226be0b9448e05",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Alle Vorlagen aus 64 Seeds gelesen; Antworten 0 Abweichungen."
+    },
+    {
+      "kind": "lessons",
+      "id": "harmony.l4.applied.lesson3",
+      "contentVersion": 46,
+      "fingerprint": "f8db5ddb2613193b16afbe2f21249735fc9ba8fc40add3cf14cd53f658562b07",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "nachbessern",
+      "remark": "H4-5 über den Übungssatz."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "harmony.l4.applied.lesson3.exercises",
+      "contentVersion": 46,
+      "fingerprint": "b9ffffce3b4ffe563023bfb2e8d73fe2dac1c46a5a7c76bb9b31b228e6eade44",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "nachbessern",
+      "remark": "H4-5: Funktionen und Kadenzen nur innerhalb einer Tonart; keine Aufgabe, in der eine neue Tonika durch eine Kadenz bestätigt wird. Antworten 0 Abweichungen."
+    },
+    {
+      "kind": "skills",
+      "id": "harmony.l4.applied.s1",
+      "contentVersion": 46,
+      "fingerprint": "f6d83f3f6d808a34edfaf9aec0aa929d63f2bd938b2de91d0596ec5e4fbc3fb2",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Titel, Voraussetzungen und Nachfolger DE/US/GB geprüft."
+    },
+    {
+      "kind": "skills",
+      "id": "harmony.l4.applied.s2",
+      "contentVersion": 16,
+      "fingerprint": "f631a7ca705ec6ba8f9f7964dc319c635d83a537f521bddfccb4d9be2d678cc1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Titel, Voraussetzungen und Nachfolger DE/US/GB geprüft."
+    },
+    {
+      "kind": "skills",
+      "id": "harmony.l4.applied.s3",
+      "contentVersion": 46,
+      "fingerprint": "e6efa659c42846eed1191b9726d21ad3d087d11c95b95478a5fab2b933e72af6",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Titel, Voraussetzungen und Nachfolger DE/US/GB geprüft."
+    },
+    {
+      "kind": "levels",
+      "id": "harmony.level-4",
+      "contentVersion": 16,
+      "fingerprint": "2213778219c629b3a4377deeb5c8e4144b4d95649795abc5bd5605d40bfe3e32",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Titel DE/US/GB geprüft."
+    },
+    {
+      "kind": "skills",
+      "id": "history.baroque-classical",
+      "contentVersion": 2,
+      "fingerprint": "142d4198d4f89aa13bc7a677c2b08b3fa39b088b7b9d24d5f4abd528f36a11ee",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "history.compare-sources",
+      "contentVersion": 2,
+      "fingerprint": "d9a74f06b882e87735d3861ea9d0aa99577818b8b999dabb912017f16770a0b0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "history.context",
+      "contentVersion": 2,
+      "fingerprint": "b73877ce83e2528f06cdb261d34e97e73952b5beb0ff6db1008f2e78ef5602a0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "history.european-timeline",
+      "contentVersion": 3,
+      "fingerprint": "2563fd346f1e31428986008fd4a34dd092b66df58e4f5f3577f78052b8ac7e63",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "history.genre-function",
+      "contentVersion": 3,
+      "fingerprint": "42432cf1b1a26e5827fea5b56094d7d06f0763b1dff5314701f884be40af3dd1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "history.jazz-roots",
+      "contentVersion": 2,
+      "fingerprint": "109f9bcd0b31e6b866d5950d1d232c54bd351222cf7c9bb7447ac13655b6005d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "history.l3.methods.s1",
+      "contentVersion": 15,
+      "fingerprint": "6e426ce500e0e998ad5d942c15a287bc9bcca8944aa357a63adb98b70f17c4fa",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "history.l3.methods.s2",
+      "contentVersion": 15,
+      "fingerprint": "0d6265c799fbd199fd37d58105765570b9acde46aa5112a3b5c4264a14492cf7",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "history.l3.methods.s3",
+      "contentVersion": 15,
+      "fingerprint": "aec18e000ab380d1f72e14b390223d70aa80e510987204250806047b38223f02",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "units",
+      "id": "history.l4.survey",
+      "contentVersion": 16,
+      "fingerprint": "ca4be3dcbd0950979966e5ab8229760e2df08d175b9119f769e8d85f6a5a445c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "history.l4.survey.article",
+      "contentVersion": 47,
+      "fingerprint": "64db9fd60bad3664181e5195f7f5ae13bafbdfcf32a58cbf4ce62a66e4a0d638",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l4.survey.card-context",
+      "contentVersion": 47,
+      "fingerprint": "6a1a988973443314d85ec7acf60a2a46001d7fa6b7fd723e5cd197a8017d63bd",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l4.survey.card-edition",
+      "contentVersion": 47,
+      "fingerprint": "18b9dbd907a4a837e69bad79cebc5ff26542191872c64904abfab48bf1fa4970",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l4.survey.card-recording",
+      "contentVersion": 47,
+      "fingerprint": "f0249ea0a04990e5f96463c157b7f998ea120e31b2e5f357fcdb8ceb6105ad58",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l4.survey.card-uncertainty",
+      "contentVersion": 47,
+      "fingerprint": "e1c3541b7c48e36e06a0143cf424855628e10a98a37e1a000e62eae25d22edae",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l4.survey.lesson1",
+      "contentVersion": 43,
+      "fingerprint": "3b157c3ab2a9dfa75d81683805bb7f1eda65d6749b0b118b9ce722f1ea71abc5",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l4.survey.lesson1.exercises",
+      "contentVersion": 43,
+      "fingerprint": "b9f1bd906b5c832584bc3d2635e545da2e65974e70d86c36ed9447381ae0e948",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l4.survey.lesson2",
+      "contentVersion": 43,
+      "fingerprint": "6d5790d8acaa2d69f801fe87f42b38b5596eda21f952e98699aa13da61fc911c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l4.survey.lesson2.exercises",
+      "contentVersion": 43,
+      "fingerprint": "c6608a0e4fba1143ab064740917e9cfebbef19747d577147527fccb8faa2a7ac",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l4.survey.lesson3",
+      "contentVersion": 43,
+      "fingerprint": "3dc4fb95fc705051db35768fa02b8d3380295826db6ee96d7d963f23d8f556fb",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l4.survey.lesson3.exercises",
+      "contentVersion": 43,
+      "fingerprint": "48089b378e6b2434d283d0e7b71cca31501011385e06af1840a723d0fbe6ec4d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "history.l4.survey.s1",
+      "contentVersion": 46,
+      "fingerprint": "593731770fe4d73621376820db4394e961a62edaaeba63a07c0190ba00fcf1d5",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "history.l4.survey.s2",
+      "contentVersion": 16,
+      "fingerprint": "31cb48d95955cced0648e93507e7b58c8cf7a5db5e6318af06681eb52d6ffb81",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "history.l4.survey.s3",
+      "contentVersion": 16,
+      "fingerprint": "dc45f9a77caa5a97bcc22b5312890b1c8cdb47360354ca5f29b9c92069e19fd3",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "levels",
+      "id": "history.level-4",
+      "contentVersion": 16,
+      "fingerprint": "597637ecc8e44ec9a202e473483105d9cab6d06553f66f42c8cfc1116ec3e676",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "history.medieval-renaissance",
+      "contentVersion": 2,
+      "fingerprint": "3ffa77c762262502eaff03d237538942dc083cd2dfd5034e50a6c8a9ef536df7",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "history.popular-contexts",
+      "contentVersion": 2,
+      "fingerprint": "2c9858105aa4f39d9ab7d29046f56f28b9c37de18bb4a3d71da37b8761f7d63a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "history.romantic-modern",
+      "contentVersion": 2,
+      "fingerprint": "4555dc5a14876d07958b6d4708301e75c2371ba94b630322bfc961698eca7e90",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "history.sound-source",
+      "contentVersion": 3,
+      "fingerprint": "4e47d60a960156f59bba44e217c0c61280895ad79bdc3ef7595984cefa45c0f3",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "history.source-types",
+      "contentVersion": 3,
+      "fingerprint": "55584a357f5fe23f3032a4d487f8608ce4a5aeb7fa25bdd44f9263550c1bba48",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "instruments.l3.families.s1",
+      "contentVersion": 15,
+      "fingerprint": "2305299fb9daf3cce312545247b1a7e5e931df3629b75d402ecc637c23c41baf",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "instruments.l3.families.s2",
+      "contentVersion": 15,
+      "fingerprint": "802a16c4482b2b58a929348e337ed672446d95e69e8a803b0a5cd5936334549c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "instruments.l3.families.s3",
+      "contentVersion": 15,
+      "fingerprint": "736ead30cf51589ffdd10f0c58ce3fea23bd11add5d61eedbe31f047588a7641",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "instruments.l3.scores.s1",
+      "contentVersion": 15,
+      "fingerprint": "d1f6212d72f84bd1adcad1c8652ebb609e3ec9ccdd7a114fb19817392ddc5f05",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "instruments.l3.scores.s2",
+      "contentVersion": 16,
+      "fingerprint": "00f8492baa5dd77a66223a4bae87559523b5b1011773557d24c4dfeac0e9d9d7",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "instruments.l3.scores.s3",
+      "contentVersion": 15,
+      "fingerprint": "cf1f751670f229f28a4a5570bea8fd9f08b810aaf6bd11f233c2424c87d093d4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "units",
+      "id": "instruments.l4.orchestration",
+      "contentVersion": 16,
+      "fingerprint": "cf651cabd116ec9c4b0d82f481bd25373024ee1c467886778f7c5bbb487bcd79",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "instruments.l4.orchestration.article",
+      "contentVersion": 47,
+      "fingerprint": "68370e8fe974f29275d9195d2dd13d7d3d991cccfa1798e84d8871aa99107ed0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "instruments.l4.orchestration.card-doubling",
+      "contentVersion": 17,
+      "fingerprint": "addc891d9dcfec7f3c34a2c3d387caefb4d587b2495cc6c8a7379980c1941eb6",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "instruments.l4.orchestration.card-range",
+      "contentVersion": 47,
+      "fingerprint": "161426000e1cb8c766661e7993ce041fcc85cd49961d33218619252f7845f71b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "instruments.l4.orchestration.card-register",
+      "contentVersion": 43,
+      "fingerprint": "622847fe075567aa8ccce73af12b5c18fd5d31a9c618f2139a8bee5f74287a7c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "instruments.l4.orchestration.card-score",
+      "contentVersion": 17,
+      "fingerprint": "6b1cf58c0cd8eb862727a661ea98ee20542e27b1dbe11e7d38c13883c43239ac",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "instruments.l4.orchestration.card-transposing",
+      "contentVersion": 47,
+      "fingerprint": "bcd4d2d570592cf1fac882466050ffa7af6da75a47f03cf96f18c7cf5efe674b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "instruments.l4.orchestration.lesson1",
+      "contentVersion": 43,
+      "fingerprint": "9b3f9e35232c6659e0a3e3ac3751d795f9197c2a3c601ca6e820d28d5f985558",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "instruments.l4.orchestration.lesson1.exercises",
+      "contentVersion": 43,
+      "fingerprint": "4ee58f13fe93db12f255e949d0cd5dea9962157e1b3a6c0f8fdff5c31f68a0fc",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "instruments.l4.orchestration.lesson2",
+      "contentVersion": 43,
+      "fingerprint": "2d813c3e182634ac1f1d81b3ec7bfe43bce7b8acc3aca12b311eac4540ad6c41",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "instruments.l4.orchestration.lesson2.exercises",
+      "contentVersion": 43,
+      "fingerprint": "f06ca4649fbb8240bcb479a36a6fba821a5ce92a474af88ca0c936f1c9d81afb",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "instruments.l4.orchestration.lesson3",
+      "contentVersion": 43,
+      "fingerprint": "c0364cd4fee7bbd491711c7cd8ab7a646e99fef8a9ed9e57c6f954ed6caa416a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "instruments.l4.orchestration.lesson3.exercises",
+      "contentVersion": 43,
+      "fingerprint": "9262acfef1fd2492d771e7005652d3c2e6ab5b1ac6e9631bb7df20785cc8ab0a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "instruments.l4.orchestration.s1",
+      "contentVersion": 45,
+      "fingerprint": "ed3b9dd3e38aa6e26a820a66840513afbf792fda1319b48e2ea04bd7c0aac593",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "instruments.l4.orchestration.s2",
+      "contentVersion": 45,
+      "fingerprint": "47286a57bdd8a731255667b20f185e0b6875c71445facd6ae9924f6f4a09a7c4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "instruments.l4.orchestration.s3",
+      "contentVersion": 16,
+      "fingerprint": "bd49bc226c1d3b8cf3c4919241358c6e511f37565b9f57e954248a279ca9adab",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "levels",
+      "id": "instruments.level-4",
+      "contentVersion": 16,
+      "fingerprint": "eec1da92e32f70bc9e5bbb7601e1068cedb8ca2c62a9ebdf6ed81458d680fae8",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "interval.build",
+      "contentVersion": 2,
+      "fingerprint": "bc93e891f33c05db1073748be17c8315c06c5ebce23f325d5b2a2bb3a4482c81",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "interval.descending",
+      "contentVersion": 2,
+      "fingerprint": "e205b0ee7ddecbf923ddbe21c92e3259fa39ae571faa9ddb4b1230e59a49c576",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "interval.direction",
+      "contentVersion": 2,
+      "fingerprint": "fab7f59bc5407ba214b0343945b2c0b169ce4655f9bc420fd94a39cbfc439640",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "interval.generic-size",
+      "contentVersion": 2,
+      "fingerprint": "c0a6233058d0e0bcfb97992b9a1bf60bc59fb465248c0f9246b462b1fb26d531",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "interval.perfect-fourth-fifth-octave",
+      "contentVersion": 2,
+      "fingerprint": "1a07e99a9fb0264df81dc7d8c7024b78d6001ef4f52e5d673b84174c491fa1c3",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "interval.semitone-distance",
+      "contentVersion": 3,
+      "fingerprint": "674975385eeb2a79c81dd67143ccea2fb158271a30527c512bf56f3d22925bab",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "interval.simple-compound",
+      "contentVersion": 2,
+      "fingerprint": "4074e16b69e2d3ee6722a640a5418efd3d9851da86ec68c9dda51c6eba1b5c2c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "interval.simple-qualities",
+      "contentVersion": 3,
+      "fingerprint": "267330f4a0c06a8fceb1112c48a95ba5c5dfae7afbcefe397cd10d43e5b145b7",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "interval.thirds",
+      "contentVersion": 2,
+      "fingerprint": "de45c4879fc85ab3e1bac49fb217656a2b1d788e10f1d1f29a78259dc0bffae3",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "jazzpop.l3.harmony.s1",
+      "contentVersion": 15,
+      "fingerprint": "dd0490ed952027b08bfbfd54a87f44c728354955293d8d139529f9c293f0029d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "jazzpop.l3.harmony.s2",
+      "contentVersion": 15,
+      "fingerprint": "5343b8b3fc3a8c457a34172e5a34762a3c36fad23a7aea3dfddee19570bdb049",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "jazzpop.l3.harmony.s3",
+      "contentVersion": 16,
+      "fingerprint": "dd86abdd6d9cad131ab29470d5f2b40b2817057512b352521b41c3d0317f3e30",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "units",
+      "id": "jazzpop.l4.voicings",
+      "contentVersion": 16,
+      "fingerprint": "c40392e03df39beab537929de7c54bfc7bf77abee8317c555805223f5606822b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "jazzpop.l4.voicings.article",
+      "contentVersion": 47,
+      "fingerprint": "f40669b40f2092a05bdcdce87311072f90b00df1814140853d1f6c39c7567f81",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "jazzpop.l4.voicings.card-extensions",
+      "contentVersion": 17,
+      "fingerprint": "46166c7a8aa066dccbdb49f0e75f3b7efa2a81b6311dfd4f2e4f50eeba556450",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "jazzpop.l4.voicings.card-guidetones",
+      "contentVersion": 17,
+      "fingerprint": "8ccb5575fbfd4a0e253f30047e5f32198f2ec3c319f7007e09a3102355a96f7d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "jazzpop.l4.voicings.card-leadsheet",
+      "contentVersion": 47,
+      "fingerprint": "331c8894b6bc75adc700af7bb9b11b569c84510cd1f931ac983a6d55d7eef486",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "jazzpop.l4.voicings.card-twofiveone",
+      "contentVersion": 47,
+      "fingerprint": "e4f143e0a0a09db0d8d1283f99fa9d8d335d03c3c936a6bbb0564842ec310fd8",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "jazzpop.l4.voicings.lesson1",
+      "contentVersion": 43,
+      "fingerprint": "319bb6c957d2983b188d48097353d20fdf9b881a6faf58e673c8831bd164a026",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "jazzpop.l4.voicings.lesson1.exercises",
+      "contentVersion": 43,
+      "fingerprint": "44059e99644160558e474442cbc0b7abc177e305ad8f9815fc8e70d0e78c88e5",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "jazzpop.l4.voicings.lesson2",
+      "contentVersion": 43,
+      "fingerprint": "55d8a0fd22860271ed26f853c36476f0f7b413b048c3d1e657d9ea13b2161df0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "jazzpop.l4.voicings.lesson2.exercises",
+      "contentVersion": 43,
+      "fingerprint": "dbf3fd9501056d742b5bd8b7dd290a6997e9a215783cfefc0ec0999fc589154d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "jazzpop.l4.voicings.lesson3",
+      "contentVersion": 43,
+      "fingerprint": "5e53730844e5bffca9d1153e23ba5c78a829becb7eca3a95160252ffa77c3f9c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "jazzpop.l4.voicings.lesson3.exercises",
+      "contentVersion": 43,
+      "fingerprint": "6eee981b07f0f3828f0757dbb5c80c3db7896306369c6d1fa927d42b05faed5e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "jazzpop.l4.voicings.s1",
+      "contentVersion": 16,
+      "fingerprint": "68cafcc9368256c907d9b4ec2a393ed6a55ed815756ac36e7232e7e515ae2607",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "jazzpop.l4.voicings.s2",
+      "contentVersion": 17,
+      "fingerprint": "52ecdf9349f9fee81c0b638e24c969fb10e90218f3cfc2e9a2912a235a268401",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "jazzpop.l4.voicings.s3",
+      "contentVersion": 16,
+      "fingerprint": "14eb8a756dc3a622f0bfb37cb6d9356c16185790a9809b8c8c9760a0560ea3f8",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "levels",
+      "id": "jazzpop.level-4",
+      "contentVersion": 16,
+      "fingerprint": "d41171d03101406c42c2c05a66442457403a3434e0c107b36d4a3cf800c8e4e3",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "key.fifths",
+      "contentVersion": 2,
+      "fingerprint": "f1e4ba03a26dcb3506610ef06d2b919767e07dffcb92dcfce97416cacc754ea6",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "key.relative",
+      "contentVersion": 2,
+      "fingerprint": "b4e420cc822340124e431df35f63b69500a724e55f8559fade4657a8c43461b3",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "key.signature-major",
+      "contentVersion": 2,
+      "fingerprint": "a7c0cfb3c8dc636bf3a90bd679f972317ae0439cd581bfc92852356c22577310",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "key.signature-minor",
+      "contentVersion": 2,
+      "fingerprint": "41fdd688073680e4adfef54052a4fed348cebcb4e656ee8c1cf0113bf10378e9",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "notation.accidental-scope",
+      "contentVersion": 3,
+      "fingerprint": "787f4e075791fcbb5506a98bc93f9c58b885bf7e612093a5301d037edead91ae",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "notation.accidentals",
+      "contentVersion": 2,
+      "fingerprint": "7b3da23b82abd60b28c6c110dcf9455167cc030e154b1ffade0c7a7bcb1fe5dd",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "notation.bass-natural",
+      "contentVersion": 3,
+      "fingerprint": "06da4f1aed7f64f80389522f694440d5d39dcd0848213268af6323f9319881c8",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "notation.grand-staff",
+      "contentVersion": 3,
+      "fingerprint": "5c4a4bcf3647606c8afdbe987e4b9e91c6f745ff40d187be6869f63db8faa950",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "notation.keyboard-layout",
+      "contentVersion": 2,
+      "fingerprint": "0912635605a070655ee932258d2336895fb0f1c2fea183b91a279d85cd692947",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "units",
+      "id": "notation.l4.multivoice",
+      "contentVersion": 16,
+      "fingerprint": "4107eaaad80ff2877dd589622626a3aabd121072295b597e283830b790e32da1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "notation.l4.multivoice.article",
+      "contentVersion": 47,
+      "fingerprint": "6740ed7e5e6614a7926ee803d9354f0526949d3dc5511122ae5cc411764dd077",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "notation.l4.multivoice.card-alignment",
+      "contentVersion": 43,
+      "fingerprint": "f3c269a9d9cb676e147ee90faa03541a33df65d2da1d50f9406b4b5a33ba7b47",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "notation.l4.multivoice.card-clefs",
+      "contentVersion": 43,
+      "fingerprint": "368b15b29e73a89163c60aad9850fe587ff96e373bdd699bd15b0d44e3a44e24",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "notation.l4.multivoice.card-systems",
+      "contentVersion": 47,
+      "fingerprint": "a58e29a422c55a76e5bdc6da4a2d35911444ed59f01f1af12f7568cd989be324",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "notation.l4.multivoice.card-voices",
+      "contentVersion": 47,
+      "fingerprint": "e60025279b5357a754d718ea04f109ed926236885f387185ce4256dd48a7d551",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "notation.l4.multivoice.lesson1",
+      "contentVersion": 45,
+      "fingerprint": "5b260c0416f390e99216bfb142d79bcfa710b1240b799f5b3d8bd663d8e14d3e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "notation.l4.multivoice.lesson1.exercises",
+      "contentVersion": 45,
+      "fingerprint": "81a048e6814fe23ea6d12087a63576fa361fc12edd332c98ce90c43c49dafba0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "notation.l4.multivoice.lesson2",
+      "contentVersion": 43,
+      "fingerprint": "bb5ea9d09fd3b21f1b98ab0a4483609836e7bf80139ea3b23c2cee51b8274475",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "notation.l4.multivoice.lesson2.exercises",
+      "contentVersion": 43,
+      "fingerprint": "1eadcbd6aa4dd0f7aa8a708c299055424498a102be7f258e7010563a724bdccd",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "notation.l4.multivoice.lesson3",
+      "contentVersion": 47,
+      "fingerprint": "5c2de3485d6166abb97e8145822e6d72b797c73f52e5495df14b19dd032ff885",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "notation.l4.multivoice.lesson3.exercises",
+      "contentVersion": 47,
+      "fingerprint": "865ab0414337314c31c58ee09bfe0c4655ccf850fa6abdd5a639f67c309c08fb",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "notation.l4.multivoice.s1",
+      "contentVersion": 16,
+      "fingerprint": "e4705248eb0ed2441b5ad88b5d5e9d1198e68310596d1c49c461e7fcbb7d7b9f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "notation.l4.multivoice.s2",
+      "contentVersion": 16,
+      "fingerprint": "4a2f909b7e7f1da813435ba888896ed48b8039d496215472408306c193bb70df",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "notation.l4.multivoice.s3",
+      "contentVersion": 47,
+      "fingerprint": "d459f9492f8cefa0028895d7a65ad05cb56275ad39f29fddaaeff7e5fdb6ac4c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "notation.ledger-lines",
+      "contentVersion": 2,
+      "fingerprint": "dc371ec08dfe8b6a5129b4821dec9599c0a018eeedcaa178b394911b0353753c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "levels",
+      "id": "notation.level-4",
+      "contentVersion": 16,
+      "fingerprint": "a7733ac3b4df96ca99d4c0d5c796378403a74b0f745ecda50021a2d3abaaae4f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "notation.octave-register",
+      "contentVersion": 2,
+      "fingerprint": "5bc3cffed75af8a800af757775ce5d1765624578b893f580c3d00ba87920db95",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "notation.pitch-match",
+      "contentVersion": 2,
+      "fingerprint": "357e4201e97ed122dba880e7aec88c12b1517bdab5cbd85ef0c3d5a79d9e207f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "notation.semitone",
+      "contentVersion": 2,
+      "fingerprint": "fac339a360942487c1695db07b9c2be0fdf6c369ea2dc36f35dd8cf2e5e3df6d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "notation.staff",
+      "contentVersion": 3,
+      "fingerprint": "a2f0e290e4a31ea600de9322b91add60ee3874fd06fa7208075f3eff7fa865ef",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "notation.treble-clef",
+      "contentVersion": 3,
+      "fingerprint": "a8c79865662431e5e407291d9ec8370fdf7128034da1290f7f6a904a943746ed",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "notation.treble-natural",
+      "contentVersion": 3,
+      "fingerprint": "111170279a97d16a49b5e1bb56f47f7d617dad9b9b162de15eb93536cbd9fdcb",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "notation.write-pitch",
+      "contentVersion": 2,
+      "fingerprint": "491d32ba276373bd6f5b48852af98b8282cb92366b3393b7c1dc7cecbcc031f0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "rhythm.barlines",
+      "contentVersion": 3,
+      "fingerprint": "6fe70951707a68db8a77d1312231ceb1f881df480fdf9e268018a627a3516137",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "rhythm.beat-group",
+      "contentVersion": 2,
+      "fingerprint": "c27dbe57bd7bec2926a064c79e045d2bb7ddd8db94146e52f215ffaf0af4b88e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "rhythm.compound-meter",
+      "contentVersion": 2,
+      "fingerprint": "131975459a844bdb1debd46bfe101c1926b1c04301283d1e487b11416f6dd11e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "rhythm.dotted-and-tied",
+      "contentVersion": 2,
+      "fingerprint": "ad42b69d7927253d4b518501ce63d9a129ea04751f59acf76f19b9ffd521aae2",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "rhythm.dotted-values",
+      "contentVersion": 2,
+      "fingerprint": "b14d7658c7168bc726ff2926cc5d48606b1fdf7b45df2e0fe5e9cc2c3d60da07",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "units",
+      "id": "rhythm.l4.complex",
+      "contentVersion": 16,
+      "fingerprint": "762456a1706348a37c3d6ecdad6d64e98a1b3e40db3aecfe05f43f7a16aaddc3",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "rhythm.l4.complex.article",
+      "contentVersion": 47,
+      "fingerprint": "fc47cf82c53e63408396d006eff787abad23e35d7296c37b92a3bbcc701e3d16",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "rhythm.l4.complex.card-hemiola",
+      "contentVersion": 17,
+      "fingerprint": "1594e215dfda368a2a24a6c448b5950f664b4e431e71ba36e3a577c941ca992d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "rhythm.l4.complex.card-subdivision",
+      "contentVersion": 17,
+      "fingerprint": "c2c34b1095735e386b471b99e6ea0636b8b31229e62470cfb87c03b582cfd87d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "rhythm.l4.complex.card-syncopation",
+      "contentVersion": 47,
+      "fingerprint": "0ceb245fcdd7262459c7a60d118f335e7483e7370ccd679c5fabbbffab3bc879",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "rhythm.l4.complex.card-tuplet",
+      "contentVersion": 35,
+      "fingerprint": "789a544838165a903e6b113961b427bd0778f0455633924ca2c68946ba0804ad",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l4.complex.lesson1",
+      "contentVersion": 43,
+      "fingerprint": "380418598121b3b44b02ce54e3bddfe9bc93633c5ed29f42e7e462b737610f0a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l4.complex.lesson1.exercises",
+      "contentVersion": 43,
+      "fingerprint": "cfcefc14b00a0c8ea95bfef14392d00abdac9c948effe88afc25d1c209650f5f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l4.complex.lesson2",
+      "contentVersion": 43,
+      "fingerprint": "91d1fd860b8572583d8e1af4632381d85ec7e7c8ca3639023e7c0b8eed609090",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l4.complex.lesson2.exercises",
+      "contentVersion": 43,
+      "fingerprint": "f0a1d030beef8a934541da895c8a4afa2aba7be10f7dfd7fcd13e64353aa6459",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l4.complex.lesson3",
+      "contentVersion": 43,
+      "fingerprint": "99dcc1d1c55e29719b45c5a18c37f828c02700af7d23ecbfb21258b6239c8c2d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l4.complex.lesson3.exercises",
+      "contentVersion": 43,
+      "fingerprint": "a5c5269af10e248c25a22888daf5809a2107eba0ca4f1e5432359cb34f1f608f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "rhythm.l4.complex.s1",
+      "contentVersion": 17,
+      "fingerprint": "e4aa9c28775c0a809227482e8c086af5adec70c32bc383795deb2f7084834840",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "rhythm.l4.complex.s2",
+      "contentVersion": 17,
+      "fingerprint": "0d3f465c9cdac521a23cb942e81fc226ef5f824c3105480060e356e6738b471c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "rhythm.l4.complex.s3",
+      "contentVersion": 17,
+      "fingerprint": "b9807a035a13af9d332ede8fc7636620768dfea582190b926923669653652579",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "levels",
+      "id": "rhythm.level-4",
+      "contentVersion": 16,
+      "fingerprint": "b590bd69556db50d82d20a8add0720e1b3b0956a2fc0f38288e9cbb84d06c5be",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "rhythm.measure-fill",
+      "contentVersion": 2,
+      "fingerprint": "1e7e222776fec57b03925d5c87147b55d04e112d533f48b8bba4428e195445cc",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "rhythm.meter-simple",
+      "contentVersion": 3,
+      "fingerprint": "02d3c8f462890e8bac3b6b2c3e25631c251362557d63387f51bdd7037f31ba21",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "rhythm.note-values",
+      "contentVersion": 3,
+      "fingerprint": "e6e786fb457394311c47daf8f17c870a77e184ffe049cc1decaca7e95b8f8cdf",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "rhythm.pulse",
+      "contentVersion": 2,
+      "fingerprint": "b2865e5c62af3df58f3a31590705897e497dd92b7cf3fbefb3201237d6dd275f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "rhythm.read-basic",
+      "contentVersion": 2,
+      "fingerprint": "ce7380149dba9ed03c84ea90f07c86815514f586c12bccea27f2277154b6f0fd",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "rhythm.rests",
+      "contentVersion": 3,
+      "fingerprint": "6056f5f544c0b453dbcbe8733c4f421b5aef003225eaf6685d0cef96ebab094d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "rhythm.syncopation-basic",
+      "contentVersion": 2,
+      "fingerprint": "2a9bb05d6cd5764ac20756ddddbe7a468a694ee5545f264e702dd0e5ee279498",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "rhythm.ties",
+      "contentVersion": 2,
+      "fingerprint": "b01922a52c8ed1367c24b8bca33abd113c65b5cc56d35c81cca8d15cd5c875b2",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "rhythm.triplet",
+      "contentVersion": 3,
+      "fingerprint": "5813e278f21189cc7572487968e41e1d2561e05e95a8fff03eb76bd2e63e9a58",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "units",
+      "id": "satz.l4.figured-bass",
+      "contentVersion": 16,
+      "fingerprint": "ad61b946ca627823bdb48baa70b732b4a301a8b14b102d7e2e852d02abbd5231",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "satz.l4.figured-bass.article",
+      "contentVersion": 47,
+      "fingerprint": "54fddf2adc16c19b88f7e8e4c85521c77d11eb30a7aaac834f77ec0a005f0328",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "satz.l4.figured-bass.card-bass",
+      "contentVersion": 47,
+      "fingerprint": "5e657b8f9283a504ccd7e9caea4f4ed658b0288fef24c2d642586aa1a66b3a43",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "satz.l4.figured-bass.card-realisation",
+      "contentVersion": 47,
+      "fingerprint": "4649363376799a723ce40fb2d5dd2fe7ef5af52ba46951deb72bf3bb013c905a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "satz.l4.figured-bass.card-six",
+      "contentVersion": 47,
+      "fingerprint": "5216c0f25708bb0c3ab67a308def605071ad47a62b2970c8649315c137ac2f09",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "satz.l4.figured-bass.card-sixfour",
+      "contentVersion": 47,
+      "fingerprint": "9260d604772a28c5f4017bff5209a63cab8e7ed46c49a544be715c66456a04e1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "satz.l4.figured-bass.lesson1",
+      "contentVersion": 43,
+      "fingerprint": "a87247902842ae65fdc628d5fd9242b4d12df77bf99452237b32625e5db09c03",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "satz.l4.figured-bass.lesson1.exercises",
+      "contentVersion": 43,
+      "fingerprint": "d0ee889f55b919533f13987331a68aef5ed09c3d41eb67df464e48c34b06f0af",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "satz.l4.figured-bass.lesson2",
+      "contentVersion": 43,
+      "fingerprint": "08da8055db4b9e40b2f6c0796882544c00aac149c780bb67809149cd331d30b6",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "satz.l4.figured-bass.lesson2.exercises",
+      "contentVersion": 43,
+      "fingerprint": "da76ae71b174c931eb4bcb485d1c50a2609492903c1bdf5b34c95b8865257c83",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "satz.l4.figured-bass.lesson3",
+      "contentVersion": 43,
+      "fingerprint": "90a5e916be7170e1f596e01a5e13e9d53be532727c62bddbea20c7a14eda3edb",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "satz.l4.figured-bass.lesson3.exercises",
+      "contentVersion": 43,
+      "fingerprint": "52d1f982d5870f65d215ac51e1a56c39f8c219aa43a5f12a20b4f9ecaed8a150",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "satz.l4.figured-bass.s1",
+      "contentVersion": 17,
+      "fingerprint": "37ebc51d612a2beb46af31005278b313687bfab6ada0053f60dd6e7ea4e8bc00",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "satz.l4.figured-bass.s2",
+      "contentVersion": 16,
+      "fingerprint": "f0a9c5e8e7f5e83b1f7c54b9810fb5f18933d9f17dd42b1a7c2c9c102a539f7d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "satz.l4.figured-bass.s3",
+      "contentVersion": 17,
+      "fingerprint": "f39d8da7305ec7b9cd64617093e183600cb4e5aa4ce9530e44bb431a32373f8a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "units",
+      "id": "satz.l4.voice-leading",
+      "contentVersion": 16,
+      "fingerprint": "eeb91abaa3720562b1915106ced45ecf417c86d7c446a919d4e913f7decf16d0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "satz.l4.voice-leading.article",
+      "contentVersion": 48,
+      "fingerprint": "522aa6882faad213d20a84c43ad712bc7df7ce495e9830b36aa7c0ee5654e41a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "satz.l4.voice-leading.card-common",
+      "contentVersion": 17,
+      "fingerprint": "253625449e48e5c21b158b43f59b5df8d333e147679ab291e51ece48b2e99c73",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "satz.l4.voice-leading.card-leading",
+      "contentVersion": 46,
+      "fingerprint": "6d7dd92c5c3808ecf68c956940d619a3dc890b19fe4d9c21b5b9a2392a0e0e93",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "satz.l4.voice-leading.card-parallels",
+      "contentVersion": 43,
+      "fingerprint": "2a4fda233639a11f56f25c7ba76d74907d475fee57b2f45e70712c5481fc8036",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "satz.l4.voice-leading.card-range",
+      "contentVersion": 48,
+      "fingerprint": "91f82cbf2f58bf97482f0cbcd10fb2240728ff878fc0ab88fa1236719ca00073",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "satz.l4.voice-leading.lesson1",
+      "contentVersion": 46,
+      "fingerprint": "f149c3bbfe81f238b9061c7df08ddd788e6b04353a052bce8d1ab92666a9fe70",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "satz.l4.voice-leading.lesson1.exercises",
+      "contentVersion": 46,
+      "fingerprint": "0b6299a2cd60649cc4ef27740b6b8f51f0bf22dd54be7fe750cb39b864cc1212",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "satz.l4.voice-leading.lesson2",
+      "contentVersion": 43,
+      "fingerprint": "1244af2a9db7d6867d58d123d41995cd62e8e7958e01aed9a32cc36053a4eb98",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "satz.l4.voice-leading.lesson2.exercises",
+      "contentVersion": 43,
+      "fingerprint": "17caa1d18a45293a177e09219383215e95b9fe9e21bc7ea1f7a9a743b5681d27",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "satz.l4.voice-leading.lesson3",
+      "contentVersion": 43,
+      "fingerprint": "d99207346043198babf7098d7039d5b08aa804c024d7c6091f13e65902c87036",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "satz.l4.voice-leading.lesson3.exercises",
+      "contentVersion": 43,
+      "fingerprint": "58656e7f02df371c7af8b7b7146d8191064f5540decbfba53f4294e675c627ac",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "satz.l4.voice-leading.s1",
+      "contentVersion": 17,
+      "fingerprint": "5659e64795b289d875f02ac2b925d18f65858772f321d9013344a663e4e585d1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "satz.l4.voice-leading.s2",
+      "contentVersion": 46,
+      "fingerprint": "799c95337c5d5785fa21afd32e67217efa37aecbf2b080ddb1aba7f766f6d037",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "satz.l4.voice-leading.s3",
+      "contentVersion": 16,
+      "fingerprint": "708adba36e89f746c1b764a4d69f2c8cc1eb523bbb483f44333c19600d6fbc6f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "units",
+      "id": "satz.l4.writing",
+      "contentVersion": 19,
+      "fingerprint": "19f6f23dbbda761097b0ab6694d120d06d7f9669c81015aa68e1e6a0a2f40ff0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "satz.l4.writing.bass",
+      "contentVersion": 19,
+      "fingerprint": "58e1683ef46404f525384b9439392a81f0bd90b53ff9745c8d7ed1be4aa7d80e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "satz.l4.writing.bass.card",
+      "contentVersion": 23,
+      "fingerprint": "2b2419e12195fe276d6ab1d99b3f9524400650a239dc1ed55d966259537fdc1a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "satz.l4.writing.bass.exercises",
+      "contentVersion": 22,
+      "fingerprint": "261550bf41e48621ebcf74816fdcaaf3ba5748fb35e8ebfad7be5e6e88c293aa",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "satz.l4.writing.bass.lesson",
+      "contentVersion": 23,
+      "fingerprint": "ca9070093911507864a479eaa930fcabefd5867e10337f3bda0769449c723015",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "satz.l4.writing.functions",
+      "contentVersion": 19,
+      "fingerprint": "31a213a05ad7b56cb8e78928116f5534016e8385c6a9235c44e6f1f24e53a027",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "satz.l4.writing.functions.card",
+      "contentVersion": 23,
+      "fingerprint": "de225b035b590eccf9d4253222e37172b098a39b1c091676d60dac5f2bac88a1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "satz.l4.writing.functions.exercises",
+      "contentVersion": 22,
+      "fingerprint": "5bb3d773cfdcf671b91fdc87069ccd72fb7ef4b7fdb42346f4d39e4adcc43a48",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "satz.l4.writing.functions.lesson",
+      "contentVersion": 23,
+      "fingerprint": "6b1d658ca6e5869b8f35357bb8c78f6d30c4a3fa4be28d5018d19c1ec5b09201",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "satz.l4.writing.soprano",
+      "contentVersion": 19,
+      "fingerprint": "915c9eec3316c421df2a4f90811f16879f11e26a05e6d60d1af217c39310cb1a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "satz.l4.writing.soprano.card",
+      "contentVersion": 23,
+      "fingerprint": "b687a009082fe01613bcbb499a68b0ec98729562aad97f322f093e2a501e5ead",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "satz.l4.writing.soprano.exercises",
+      "contentVersion": 22,
+      "fingerprint": "90aecbe6f8ce77a95a3525179b274d80bdb7f54481ec6be012048e2e068e27f6",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "lessons",
+      "id": "satz.l4.writing.soprano.lesson",
+      "contentVersion": 23,
+      "fingerprint": "db6aa8b2c4e28adf9c5d067c6efcef148c1d03bf51117553df5f23921d2cbd8e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "levels",
+      "id": "satz.level-4",
+      "contentVersion": 16,
+      "fingerprint": "e5a9d056ff5e310e3ea0896c9ac977fec5f96baf908a26ec22afd33a28641925",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "scale.major-build",
+      "contentVersion": 3,
+      "fingerprint": "dfbdaa026bba710649607f49c40044c129a8753f60010ca4a3708232a3a878ae",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "scale.major-pattern",
+      "contentVersion": 2,
+      "fingerprint": "15db8603acea6263e8db88c587f5d37ef8fa079bc147de3de58a0f3917e89c43",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "scale.natural-minor",
+      "contentVersion": 2,
+      "fingerprint": "a2e7140e734836faaa50f9ce27c48eddb2ace791e002bef98e469259d008fa2c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    },
+    {
+      "kind": "skills",
+      "id": "scale.tonic",
+      "contentVersion": 2,
+      "fingerprint": "cd9a4ef58c2dc7adf83a16efec51d892a0bdcf4fc129891395104399d000127c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": null,
+      "remark": ""
+    }
+  ]
+}

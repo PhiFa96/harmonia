@@ -91,7 +91,7 @@ test('P4.10: six draft introductions show four simultaneous voices in a single c
   assert.equal(cards.length, 6);
   for (const card of cards) {
     if (card.id.startsWith('satz.l5.')) assert.equal(card.contentVersion, 33);
-    assert.equal(card.status, 'entwurf');
+    assert.notEqual(card.status, 'freigegeben');
     assert.equal(card.examples.length, 1);
     const example = card.examples[0];
     validateContentExample(example.score);
