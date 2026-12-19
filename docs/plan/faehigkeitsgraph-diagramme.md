@@ -381,9 +381,9 @@ flowchart TD
 | 2 · Tonhöhe richtig schreiben | Geltung von Versetzungszeichen im selben Takt beachten (gleicher Ton, gleiche Oktavlage) | `notation.accidental-scope` | Apply accidentals within a measure (same note, same octave) / Apply accidentals within a bar (same note, same octave) | `notation.accidentals`, `rhythm.barlines`, `notation.octave-register` | in_pruefung |
 | 2 · Tonhöhe richtig schreiben | Gleich klingende, verschieden geschriebene Töne zuordnen | `notation.enharmonic-spelling` | Match pitches with the same sound but different spellings | `notation.accidentals`, `notation.semitone` | in_pruefung |
 | 2 · Tonhöhe richtig schreiben | Töne in Violin- und Bassschlüssel mit einfachen Versetzungszeichen setzen | `notation.write-pitch` | Place notes in treble and bass clef with single accidentals | `notation.ledger-lines`, `notation.bass-natural`, `notation.accidental-scope` | in_pruefung |
-| 4 · Mehrstimmige Partitur | Stimmen zeitlich zuordnen | `notation.l4.multivoice.s1` | Align voices in time | `instruments.l3.scores.s3` | entwurf |
-| 4 · Mehrstimmige Partitur | Alt- und Tenorschlüssel lesen | `notation.l4.multivoice.s2` | Read alto and tenor clefs | `notation.l4.multivoice.s1` | entwurf |
-| 4 · Mehrstimmige Partitur | Akkoladen im Partiturverlauf verfolgen | `notation.l4.multivoice.s3` | Follow systems in a score | `notation.l4.multivoice.s2` | entwurf |
+| 4 · Mehrstimmige Partitur | Stimmen zeitlich zuordnen | `notation.l4.multivoice.s1` | Align voices in time | `instruments.l3.scores.s3` | in_pruefung |
+| 4 · Mehrstimmige Partitur | Alt- und Tenorschlüssel lesen | `notation.l4.multivoice.s2` | Read alto and tenor clefs | `notation.l4.multivoice.s1` | in_pruefung |
+| 4 · Mehrstimmige Partitur | Akkoladen im Partiturverlauf verfolgen | `notation.l4.multivoice.s3` | Follow systems in a score | `notation.l4.multivoice.s2` | in_pruefung |
 
 ## Rhythmus und Metrum · `area.rhythm`
 
@@ -471,9 +471,9 @@ flowchart TD
 | 2 · Zwei- und Dreiteilung der Zählzeit | Drei Achtel in einer Achteltriole zählen | `rhythm.triplet` | Count triplet eighth notes / Count triplet quavers | `rhythm.note-values`, `rhythm.read-basic` | in_pruefung |
 | 2 · Zwei- und Dreiteilung der Zählzeit | Zweiteilige und dreiteilige Zählzeiten in 3/4 und 6/8 unterscheiden | `rhythm.compound-meter` | Distinguish duple and triple beat subdivisions in 3/4 and 6/8 | `rhythm.meter-simple`, `rhythm.dotted-values` | in_pruefung |
 | 2 · Zwei- und Dreiteilung der Zählzeit | Achtel in 6/8 nach Zählzeiten gruppieren | `rhythm.group-6-8` | Group eighth notes by beat in 6/8 / Group quavers by beat in 6/8 | `rhythm.compound-meter`, `rhythm.read-basic` | in_pruefung |
-| 4 · Komplexere Rhythmik | Unterteilungen zählen | `rhythm.l4.complex.s1` | Count subdivisions | `aural.l3.dictation.s2`, `rhythm.dotted-and-tied` | entwurf |
-| 4 · Komplexere Rhythmik | Triolen und Synkopen ausführen | `rhythm.l4.complex.s2` | Perform triplets and syncopations | `rhythm.l4.complex.s1`, `rhythm.triplet`, `rhythm.syncopation-basic` | entwurf |
-| 4 · Komplexere Rhythmik | Akzentgruppen vergleichen | `rhythm.l4.complex.s3` | Compare accent groups | `rhythm.l4.complex.s2`, `rhythm.compound-meter` | entwurf |
+| 4 · Komplexere Rhythmik | Unterteilungen zählen | `rhythm.l4.complex.s1` | Count subdivisions | `aural.l3.dictation.s2`, `rhythm.dotted-and-tied` | in_pruefung |
+| 4 · Komplexere Rhythmik | Triolen und Synkopen ausführen | `rhythm.l4.complex.s2` | Perform triplets and syncopations | `rhythm.l4.complex.s1`, `rhythm.triplet`, `rhythm.syncopation-basic` | in_pruefung |
+| 4 · Komplexere Rhythmik | Akzentgruppen vergleichen | `rhythm.l4.complex.s3` | Compare accent groups | `rhythm.l4.complex.s2`, `rhythm.compound-meter` | in_pruefung |
 
 ## Intervalle · `area.intervals`
 
@@ -610,9 +610,9 @@ flowchart TD
 | 2 · Tonartvorzeichnungen und verwandte Tonarten | Benachbarte Tonarten im Quintenzirkel finden | `key.fifths` | Find neighboring keys in the circle of fifths / Find neighbouring keys in the circle of fifths | `key.signature-major` | in_pruefung |
 | 2 · Tonartvorzeichnungen und verwandte Tonarten | Moll-Tonarten mit bis zu drei Vorzeichen zuordnen | `key.signature-minor` | Identify minor keys with up to three sharps or flats | `scale.natural-minor`, `key.fifths` | in_pruefung |
 | 2 · Tonartvorzeichnungen und verwandte Tonarten | Paralleltonarten unterscheiden und zuordnen | `key.relative` | Distinguish and match relative keys | `key.signature-minor`, `scale.natural-minor` | in_pruefung |
-| 3 · Modale Tonleitern | Ionisch und Äolisch vergleichen | `scales.l3.modes.s1` | Compare Ionian and Aeolian | `scale.melodic-minor`, `scale.natural-minor`, `scale.tonic` | entwurf |
-| 3 · Modale Tonleitern | Dorisch und Mixolydisch erklären | `scales.l3.modes.s2` | Explain Dorian and Mixolydian | `scales.l3.modes.s1` | entwurf |
-| 3 · Modale Tonleitern | Modi über den Grundton unterscheiden | `scales.l3.modes.s3` | Distinguish modes by tonic | `scales.l3.modes.s2` | entwurf |
+| 3 · Modale Tonleitern | Ionisch und Äolisch vergleichen | `scales.l3.modes.s1` | Compare Ionian and Aeolian | `scale.melodic-minor`, `scale.natural-minor`, `scale.tonic` | in_pruefung |
+| 3 · Modale Tonleitern | Dorisch und Mixolydisch erklären | `scales.l3.modes.s2` | Explain Dorian and Mixolydian | `scales.l3.modes.s1` | in_pruefung |
+| 3 · Modale Tonleitern | Modi über den Grundton unterscheiden | `scales.l3.modes.s3` | Distinguish modes by tonic | `scales.l3.modes.s2` | in_pruefung |
 
 ## Dreiklänge · `area.chords`
 
@@ -675,12 +675,12 @@ flowchart TD
 | 2 · Basston, Umkehrungen und leitereigene Dreiklänge | Akkordgrundton und Basston auseinanderhalten | `chord.root-and-bass` | Distinguish chord root from bass note | `chord.triad-structure` | in_pruefung |
 | 2 · Basston, Umkehrungen und leitereigene Dreiklänge | Grundstellung, erste und zweite Umkehrung bestimmen | `chord.inversions` | Identify root-position, first-inversion and second-inversion triads | `chord.root-and-bass`, `chord.major-minor` | in_pruefung |
 | 2 · Basston, Umkehrungen und leitereigene Dreiklänge | Leitereigene Dreiklänge in Dur und natürlichem Moll bauen | `chord.diatonic-triads` | Build diatonic triads in major and natural minor | `scale.major-build`, `scale.natural-minor`, `chord.triad-structure`, `chord.diminished-augmented` | in_pruefung |
-| 3 · Septakkorde | Septakkordtypen erkennen | `chords.l3.sevenths.s1` | Identify seventh-chord types | `chord.diatonic-triads`, `chord.diminished-augmented`, `chord.inversions`, `interval.simple-qualities` | entwurf |
-| 3 · Septakkorde | Septakkorde schreiben | `chords.l3.sevenths.s2` | Build seventh chords | `chords.l3.sevenths.s1` | entwurf |
-| 3 · Septakkorde | Vierklänge im Kontext vergleichen | `chords.l3.sevenths.s3` | Compare seventh chords in context | `chords.l3.sevenths.s2` | entwurf |
-| 4 · Erweiterte Akkorde | Nonen und Alterationen erklären | `chords.l4.extensions.s1` | Explain ninths and alterations | `chords.l3.sevenths.s3`, `interval.simple-compound` | entwurf |
-| 4 · Erweiterte Akkorde | Septakkordumkehrungen schreiben | `chords.l4.extensions.s2` | Write seventh-chord inversions | `chords.l4.extensions.s1`, `chord.inversions` | entwurf |
-| 4 · Erweiterte Akkorde | Lagen und Verdopplungen vergleichen | `chords.l4.extensions.s3` | Compare voicings and doublings | `chords.l4.extensions.s2` | entwurf |
+| 3 · Septakkorde | Septakkordtypen erkennen | `chords.l3.sevenths.s1` | Identify seventh-chord types | `chord.diatonic-triads`, `chord.diminished-augmented`, `chord.inversions`, `interval.simple-qualities` | in_pruefung |
+| 3 · Septakkorde | Septakkorde schreiben | `chords.l3.sevenths.s2` | Build seventh chords | `chords.l3.sevenths.s1` | in_pruefung |
+| 3 · Septakkorde | Vierklänge im Kontext vergleichen | `chords.l3.sevenths.s3` | Compare seventh chords in context | `chords.l3.sevenths.s2` | in_pruefung |
+| 4 · Erweiterte Akkorde | Nonen und Alterationen erklären | `chords.l4.extensions.s1` | Explain ninths and alterations | `chords.l3.sevenths.s3`, `interval.simple-compound` | in_pruefung |
+| 4 · Erweiterte Akkorde | Septakkordumkehrungen schreiben | `chords.l4.extensions.s2` | Write seventh-chord inversions | `chords.l4.extensions.s1`, `chord.inversions` | in_pruefung |
+| 4 · Erweiterte Akkorde | Lagen und Verdopplungen vergleichen | `chords.l4.extensions.s3` | Compare voicings and doublings | `chords.l4.extensions.s2` | in_pruefung |
 
 ## Gehörbildung · `area.aural`
 
@@ -802,9 +802,9 @@ flowchart TD
 | 3 · Diktat und Hörkontrolle | Kurze Melodien notieren | `aural.l3.dictation.s1` | Notate short melodies | `aural.melodic-memory`, `aural.rhythm-completion` | in_pruefung |
 | 3 · Diktat und Hörkontrolle | Kurze Rhythmen notieren | `aural.l3.dictation.s2` | Notate short rhythms | `aural.l3.dictation.s1` | in_pruefung |
 | 3 · Diktat und Hörkontrolle | Melodien hörend vergleichen | `aural.l3.dictation.s3` | Compare melodies by ear | `aural.l3.dictation.s2` | in_pruefung |
-| 4 · Gehörbildung zur Studienvorbereitung | Intervalle und Vierklänge hören | `aural.l4.preparation.s1` | Hear intervals and seventh chords | `aural.l3.dictation.s3`, `chords.l4.extensions.s2` | entwurf |
-| 4 · Gehörbildung zur Studienvorbereitung | Melodie und Rhythmus notieren | `aural.l4.preparation.s2` | Notate melody and rhythm | `aural.l4.preparation.s1` | entwurf |
-| 4 · Gehörbildung zur Studienvorbereitung | Melodien im Zusammenhang hörend prüfen | `aural.l4.preparation.s3` | Check melodies in context by ear | `aural.l4.preparation.s2` | entwurf |
+| 4 · Gehörbildung zur Studienvorbereitung | Intervalle und Vierklänge hören | `aural.l4.preparation.s1` | Hear intervals and seventh chords | `aural.l3.dictation.s3`, `chords.l4.extensions.s2` | in_pruefung |
+| 4 · Gehörbildung zur Studienvorbereitung | Melodie und Rhythmus notieren | `aural.l4.preparation.s2` | Notate melody and rhythm | `aural.l4.preparation.s1` | in_pruefung |
+| 4 · Gehörbildung zur Studienvorbereitung | Melodien im Zusammenhang hörend prüfen | `aural.l4.preparation.s3` | Check melodies in context by ear | `aural.l4.preparation.s2` | in_pruefung |
 | 4 · Chor-Trainer | Sopran singen | `aural.l4.choir.soprano` | Sing the soprano part | `aural.l3.dictation.s3`, `notation.treble-natural`, `notation.accidental-scope`, `rhythm.read-basic`, `key.signature-read-treble` | entwurf |
 | 4 · Chor-Trainer | Alt singen | `aural.l4.choir.alto` | Sing the alto part | `aural.l3.dictation.s3`, `notation.treble-natural`, `notation.accidental-scope`, `rhythm.read-basic`, `key.signature-read-treble` | entwurf |
 | 4 · Chor-Trainer | Tenor singen | `aural.l4.choir.tenor` | Sing the tenor part | `aural.l3.dictation.s3`, `notation.bass-natural`, `notation.accidental-scope`, `rhythm.read-basic`, `key.signature-read-treble` | entwurf |
@@ -878,12 +878,12 @@ flowchart TD
 | 2 · Jazz, Pop und Quellenvergleich | Quellen zu den Anfängen des Jazz in ihren sozialen Kontext einordnen | `history.jazz-roots` | Place sources about the origins of jazz in their social context | `history.context`, `history.source-types` | in_pruefung |
 | 2 · Jazz, Pop und Quellenvergleich | Aufnahme, Medien und Gesellschaft an Pop-Beispielen verbinden | `history.popular-contexts` | Relate recording, media and society using examples of popular music | `history.jazz-roots` | in_pruefung |
 | 2 · Jazz, Pop und Quellenvergleich | Zwei Quellen zu einem Musikbeispiel vergleichen und Unsicherheiten benennen | `history.compare-sources` | Compare two sources about a musical example and identify uncertainties | `history.source-types`, `history.popular-contexts` | in_pruefung |
-| 3 · Musikgeschichte aus Quellen | Handschriften und Editionen unterscheiden | `history.l3.methods.s1` | Distinguish manuscripts and editions | `history.compare-sources`, `history.romantic-modern` | entwurf |
-| 3 · Musikgeschichte aus Quellen | Werk- und Aufnahmedatum trennen | `history.l3.methods.s2` | Separate work and recording dates | `history.l3.methods.s1` | entwurf |
-| 3 · Musikgeschichte aus Quellen | Mündliche Geschichte kritisch lesen | `history.l3.methods.s3` | Read oral history critically | `history.l3.methods.s2` | entwurf |
-| 4 · Historische Werke einordnen | Werk und Kontext trennen | `history.l4.survey.s1` | Separate work and context | `history.l3.methods.s3` | entwurf |
-| 4 · Historische Werke einordnen | Editionen und Aufnahmen vergleichen | `history.l4.survey.s2` | Compare editions and recordings | `history.l4.survey.s1` | entwurf |
-| 4 · Historische Werke einordnen | Unsicherheit aus Quellen benennen | `history.l4.survey.s3` | State uncertainty from sources | `history.l4.survey.s2` | entwurf |
+| 3 · Musikgeschichte aus Quellen | Handschriften und Editionen unterscheiden | `history.l3.methods.s1` | Distinguish manuscripts and editions | `history.compare-sources`, `history.romantic-modern` | in_pruefung |
+| 3 · Musikgeschichte aus Quellen | Werk- und Aufnahmedatum trennen | `history.l3.methods.s2` | Separate work and recording dates | `history.l3.methods.s1` | in_pruefung |
+| 3 · Musikgeschichte aus Quellen | Mündliche Geschichte kritisch lesen | `history.l3.methods.s3` | Read oral history critically | `history.l3.methods.s2` | in_pruefung |
+| 4 · Historische Werke einordnen | Werk und Kontext trennen | `history.l4.survey.s1` | Separate work and context | `history.l3.methods.s3` | in_pruefung |
+| 4 · Historische Werke einordnen | Editionen und Aufnahmen vergleichen | `history.l4.survey.s2` | Compare editions and recordings | `history.l4.survey.s1` | in_pruefung |
+| 4 · Historische Werke einordnen | Unsicherheit aus Quellen benennen | `history.l4.survey.s3` | State uncertainty from sources | `history.l4.survey.s2` | in_pruefung |
 
 ## Harmonielehre · `area.harmony`
 
@@ -928,18 +928,18 @@ flowchart TD
 
 | Stufe / Einheit | Fähigkeit (DE) | Skill-ID | Ziel (EN-US / EN-GB) | Direkte Voraussetzungen | Status |
 |---|---|---|---|---|---|
-| 3 · Stufen und Funktionen | Tonika und Dominante bestimmen | `harmony.l3.functions.s1` | Find tonic and dominant | `chord.diatonic-triads`, `key.relative` | entwurf |
-| 3 · Stufen und Funktionen | Subdominante und Nebenstufen lesen | `harmony.l3.functions.s2` | Read subdominant and other degrees | `harmony.l3.functions.s1` | entwurf |
-| 3 · Stufen und Funktionen | Stufen- und Funktionszeichen vergleichen | `harmony.l3.functions.s3` | Compare degree and function symbols | `harmony.l3.functions.s2` | entwurf |
+| 3 · Stufen und Funktionen | Tonika und Dominante bestimmen | `harmony.l3.functions.s1` | Find tonic and dominant | `chord.diatonic-triads`, `key.relative` | in_pruefung |
+| 3 · Stufen und Funktionen | Subdominante und Nebenstufen lesen | `harmony.l3.functions.s2` | Read subdominant and other degrees | `harmony.l3.functions.s1` | in_pruefung |
+| 3 · Stufen und Funktionen | Stufen- und Funktionszeichen vergleichen | `harmony.l3.functions.s3` | Compare degree and function symbols | `harmony.l3.functions.s2` | in_pruefung |
 | 3 · Einfache Kadenzen | Ganzschluss und Plagalschluss unterscheiden | `harmony.l3.cadences.s1` | Distinguish authentic and plagal cadences | `harmony.l3.functions.s3` | entwurf |
 | 3 · Einfache Kadenzen | Halb- und Trugschluss bestimmen | `harmony.l3.cadences.s2` | Identify half and deceptive cadences | `harmony.l3.cadences.s1` | entwurf |
-| 3 · Einfache Kadenzen | Kadenzfolgen im Tonartbezug vergleichen | `harmony.l3.cadences.s3` | Compare cadences in a key | `harmony.l3.cadences.s2` | entwurf |
-| 3 · Tonartwechsel als Einstieg | Gemeinsame Akkorde erkennen | `harmony.l3.modulation.s1` | Recognize pivot chords / Recognise pivot chords | `harmony.l3.cadences.s3`, `key.fifths` | entwurf |
-| 3 · Tonartwechsel als Einstieg | Tonikalisierung und Modulation begrifflich trennen | `harmony.l3.modulation.s2` | Distinguish tonicization and modulation as concepts / Distinguish tonicisation and modulation as concepts | `harmony.l3.modulation.s1` | entwurf |
-| 3 · Tonartwechsel als Einstieg | Hinweise auf eine neue Tonika prüfen | `harmony.l3.modulation.s3` | Check evidence for a new tonic | `harmony.l3.modulation.s2` | entwurf |
-| 4 · Angewandte Harmonik | Zwischendominanten erkennen | `harmony.l4.applied.s1` | Identify secondary dominants | `harmony.l3.modulation.s3`, `chords.l3.sevenths.s1` | entwurf |
-| 4 · Angewandte Harmonik | Gemeinsame Akkorde in zwei Tonarten lesen | `harmony.l4.applied.s2` | Read pivot chords in two keys | `harmony.l4.applied.s1` | entwurf |
-| 4 · Angewandte Harmonik | Neue Tonika mit Kadenz begründen | `harmony.l4.applied.s3` | Support a new tonic with a cadence | `harmony.l4.applied.s2` | entwurf |
+| 3 · Einfache Kadenzen | Kadenzfolgen im Tonartbezug vergleichen | `harmony.l3.cadences.s3` | Compare cadences in a key | `harmony.l3.cadences.s2` | in_pruefung |
+| 3 · Tonartwechsel als Einstieg | Gemeinsame Akkorde erkennen | `harmony.l3.modulation.s1` | Recognize pivot chords / Recognise pivot chords | `harmony.l3.cadences.s3`, `key.fifths` | in_pruefung |
+| 3 · Tonartwechsel als Einstieg | Tonikalisierung und Modulation begrifflich trennen | `harmony.l3.modulation.s2` | Distinguish tonicization and modulation as concepts / Distinguish tonicisation and modulation as concepts | `harmony.l3.modulation.s1` | in_pruefung |
+| 3 · Tonartwechsel als Einstieg | Hinweise auf eine neue Tonika prüfen | `harmony.l3.modulation.s3` | Check evidence for a new tonic | `harmony.l3.modulation.s2` | in_pruefung |
+| 4 · Angewandte Harmonik | Zwischendominanten erkennen | `harmony.l4.applied.s1` | Identify secondary dominants | `harmony.l3.modulation.s3`, `chords.l3.sevenths.s1` | in_pruefung |
+| 4 · Angewandte Harmonik | Gemeinsame Akkorde in zwei Tonarten lesen | `harmony.l4.applied.s2` | Read pivot chords in two keys | `harmony.l4.applied.s1` | in_pruefung |
+| 4 · Angewandte Harmonik | Neue Tonika mit Kadenz begründen | `harmony.l4.applied.s3` | Support a new tonic with a cadence | `harmony.l4.applied.s2` | in_pruefung |
 
 ## Formenlehre · `area.forms`
 
@@ -984,15 +984,15 @@ flowchart TD
 
 | Stufe / Einheit | Fähigkeit (DE) | Skill-ID | Ziel (EN-US / EN-GB) | Direkte Voraussetzungen | Status |
 |---|---|---|---|---|---|
-| 3 · Motiv und Phrase | Motive beschreiben | `forms.l3.phrases.s1` | Describe motives | `notation.treble-natural`, `rhythm.read-basic` | entwurf |
-| 3 · Motiv und Phrase | Phrase und Vordersatz beschreiben | `forms.l3.phrases.s2` | Describe phrase and antecedent | `forms.l3.phrases.s1` | entwurf |
-| 3 · Motiv und Phrase | Vorder- und Nachsatz vergleichen | `forms.l3.phrases.s3` | Compare antecedent and consequent | `forms.l3.phrases.s2` | entwurf |
-| 3 · Kleine Formen | Zwei- und dreiteilige Form unterscheiden | `forms.l3.designs.s1` | Tell binary and ternary form apart | `forms.l3.phrases.s3` | entwurf |
-| 3 · Kleine Formen | Wiederkehr in dreiteiligen Formen erkennen | `forms.l3.designs.s2` | Recognize return in ternary form / Recognise return in ternary form | `forms.l3.designs.s1` | entwurf |
-| 3 · Kleine Formen | Rondo und Variation unterscheiden | `forms.l3.designs.s3` | Distinguish rondo and variation | `forms.l3.designs.s2` | entwurf |
-| 4 · Sonatenform als Modell | Exposition einordnen | `forms.l4.sonata.s1` | Place an exposition | `forms.l3.designs.s3`, `harmony.l4.applied.s3` | entwurf |
-| 4 · Sonatenform als Modell | Durchführung und Reprise unterscheiden | `forms.l4.sonata.s2` | Distinguish development and recapitulation | `forms.l4.sonata.s1` | entwurf |
-| 4 · Sonatenform als Modell | Formteile zuordnen | `forms.l4.sonata.s3` | Assign formal sections | `forms.l4.sonata.s2` | entwurf |
+| 3 · Motiv und Phrase | Motive beschreiben | `forms.l3.phrases.s1` | Describe motives | `notation.treble-natural`, `rhythm.read-basic` | in_pruefung |
+| 3 · Motiv und Phrase | Phrase und Vordersatz beschreiben | `forms.l3.phrases.s2` | Describe phrase and antecedent | `forms.l3.phrases.s1` | in_pruefung |
+| 3 · Motiv und Phrase | Vorder- und Nachsatz vergleichen | `forms.l3.phrases.s3` | Compare antecedent and consequent | `forms.l3.phrases.s2` | in_pruefung |
+| 3 · Kleine Formen | Zwei- und dreiteilige Form unterscheiden | `forms.l3.designs.s1` | Tell binary and ternary form apart | `forms.l3.phrases.s3` | in_pruefung |
+| 3 · Kleine Formen | Wiederkehr in dreiteiligen Formen erkennen | `forms.l3.designs.s2` | Recognize return in ternary form / Recognise return in ternary form | `forms.l3.designs.s1` | in_pruefung |
+| 3 · Kleine Formen | Rondo und Variation unterscheiden | `forms.l3.designs.s3` | Distinguish rondo and variation | `forms.l3.designs.s2` | in_pruefung |
+| 4 · Sonatenform als Modell | Exposition einordnen | `forms.l4.sonata.s1` | Place an exposition | `forms.l3.designs.s3`, `harmony.l4.applied.s3` | in_pruefung |
+| 4 · Sonatenform als Modell | Durchführung und Reprise unterscheiden | `forms.l4.sonata.s2` | Distinguish development and recapitulation | `forms.l4.sonata.s1` | in_pruefung |
+| 4 · Sonatenform als Modell | Formteile zuordnen | `forms.l4.sonata.s3` | Assign formal sections | `forms.l4.sonata.s2` | in_pruefung |
 | 5 · Formverläufe begründet lesen | Abschnitte nach angegebenem Kriterium vergleichen | `forms.l5.structure.s1` | Compare sections using a stated criterion | `forms.l4.sonata.s3` | entwurf |
 | 5 · Formverläufe begründet lesen | Formhypothesen mit konkreten Belegen untersuchen | `forms.l5.structure.s2` | Examine formal hypotheses using evidence | `forms.l5.structure.s1` | entwurf |
 | 5 · Formverläufe begründet lesen | Wiederkehr und funktionale Deutung trennen | `forms.l5.structure.s3` | Separate return from functional interpretation | `forms.l5.structure.s2` | entwurf |
@@ -1032,15 +1032,15 @@ flowchart TD
 
 | Stufe / Einheit | Fähigkeit (DE) | Skill-ID | Ziel (EN-US / EN-GB) | Direkte Voraussetzungen | Status |
 |---|---|---|---|---|---|
-| 3 · Instrumentenfamilien | Streicher und Holzbläser zuordnen | `instruments.l3.families.s1` | Classify strings and woodwinds | `history.sound-source` | entwurf |
-| 3 · Instrumentenfamilien | Blechbläser und Schlaginstrumente zuordnen | `instruments.l3.families.s2` | Classify brass and percussion | `instruments.l3.families.s1` | entwurf |
-| 3 · Instrumentenfamilien | Familiengrenzen und Klangquellen erklären | `instruments.l3.families.s3` | Explain family boundaries and sound sources | `instruments.l3.families.s2` | entwurf |
-| 3 · Partitur und Transposition | Notierte und klingende Höhe unterscheiden | `instruments.l3.scores.s1` | Distinguish written and sounding pitch | `instruments.l3.families.s3`, `notation.grand-staff` | entwurf |
-| 3 · Partitur und Transposition | Einfache B-Transposition erklären | `instruments.l3.scores.s2` | Explain simple B-flat transposition | `instruments.l3.scores.s1`, `interval.descending` | entwurf |
-| 3 · Partitur und Transposition | Partiturlese-Hinweise erklären | `instruments.l3.scores.s3` | Explain score-reading cues | `instruments.l3.scores.s2` | entwurf |
-| 4 · Instrumentieren und Partitur | Tonumfang und Register erklären | `instruments.l4.orchestration.s1` | Explain range and register | `instruments.l3.scores.s3` | entwurf |
-| 4 · Instrumentieren und Partitur | Verdopplungen erklären | `instruments.l4.orchestration.s2` | Explain doublings | `instruments.l4.orchestration.s1` | entwurf |
-| 4 · Instrumentieren und Partitur | Transponierende Stimmen kontrollieren | `instruments.l4.orchestration.s3` | Check transposing parts | `instruments.l4.orchestration.s2` | entwurf |
+| 3 · Instrumentenfamilien | Streicher und Holzbläser zuordnen | `instruments.l3.families.s1` | Classify strings and woodwinds | `history.sound-source` | in_pruefung |
+| 3 · Instrumentenfamilien | Blechbläser und Schlaginstrumente zuordnen | `instruments.l3.families.s2` | Classify brass and percussion | `instruments.l3.families.s1` | in_pruefung |
+| 3 · Instrumentenfamilien | Familiengrenzen und Klangquellen erklären | `instruments.l3.families.s3` | Explain family boundaries and sound sources | `instruments.l3.families.s2` | in_pruefung |
+| 3 · Partitur und Transposition | Notierte und klingende Höhe unterscheiden | `instruments.l3.scores.s1` | Distinguish written and sounding pitch | `instruments.l3.families.s3`, `notation.grand-staff` | in_pruefung |
+| 3 · Partitur und Transposition | Einfache B-Transposition erklären | `instruments.l3.scores.s2` | Explain simple B-flat transposition | `instruments.l3.scores.s1`, `interval.descending` | in_pruefung |
+| 3 · Partitur und Transposition | Partiturlese-Hinweise erklären | `instruments.l3.scores.s3` | Explain score-reading cues | `instruments.l3.scores.s2` | in_pruefung |
+| 4 · Instrumentieren und Partitur | Tonumfang und Register erklären | `instruments.l4.orchestration.s1` | Explain range and register | `instruments.l3.scores.s3` | in_pruefung |
+| 4 · Instrumentieren und Partitur | Verdopplungen erklären | `instruments.l4.orchestration.s2` | Explain doublings | `instruments.l4.orchestration.s1` | in_pruefung |
+| 4 · Instrumentieren und Partitur | Transponierende Stimmen kontrollieren | `instruments.l4.orchestration.s3` | Check transposing parts | `instruments.l4.orchestration.s2` | in_pruefung |
 
 ## Jazz und Pop · `area.jazzpop`
 
@@ -1069,12 +1069,12 @@ flowchart TD
 
 | Stufe / Einheit | Fähigkeit (DE) | Skill-ID | Ziel (EN-US / EN-GB) | Direkte Voraussetzungen | Status |
 |---|---|---|---|---|---|
-| 3 · Jazz- und Pop-Grundlagen | Lead-Sheet-Symbole lesen | `jazzpop.l3.harmony.s1` | Read lead-sheet symbols | `chords.l3.sevenths.s3`, `history.jazz-roots` | entwurf |
-| 3 · Jazz- und Pop-Grundlagen | II–V–I mit Septakkorden vergleichen | `jazzpop.l3.harmony.s2` | Compare ii–V–I with seventh chords | `jazzpop.l3.harmony.s1` | entwurf |
-| 3 · Jazz- und Pop-Grundlagen | Backbeat und Loops einordnen | `jazzpop.l3.harmony.s3` | Contextualize backbeats and loops / Contextualise backbeats and loops | `jazzpop.l3.harmony.s2` | entwurf |
-| 4 · Jazz-Voicings und Lead Sheets | Terz und Septime führen | `jazzpop.l4.voicings.s1` | Lead thirds and sevenths | `jazzpop.l3.harmony.s3` | entwurf |
-| 4 · Jazz-Voicings und Lead Sheets | Optionstöne einordnen | `jazzpop.l4.voicings.s2` | Contextualize extensions / Contextualise extensions | `jazzpop.l4.voicings.s1` | entwurf |
-| 4 · Jazz-Voicings und Lead Sheets | II–V–I in Tonarten prüfen | `jazzpop.l4.voicings.s3` | Check ii–V–I in keys | `jazzpop.l4.voicings.s2` | entwurf |
+| 3 · Jazz- und Pop-Grundlagen | Lead-Sheet-Symbole lesen | `jazzpop.l3.harmony.s1` | Read lead-sheet symbols | `chords.l3.sevenths.s3`, `history.jazz-roots` | in_pruefung |
+| 3 · Jazz- und Pop-Grundlagen | II–V–I mit Septakkorden vergleichen | `jazzpop.l3.harmony.s2` | Compare ii–V–I with seventh chords | `jazzpop.l3.harmony.s1` | in_pruefung |
+| 3 · Jazz- und Pop-Grundlagen | Backbeat und Loops einordnen | `jazzpop.l3.harmony.s3` | Contextualize backbeats and loops / Contextualise backbeats and loops | `jazzpop.l3.harmony.s2` | in_pruefung |
+| 4 · Jazz-Voicings und Lead Sheets | Terz und Septime führen | `jazzpop.l4.voicings.s1` | Lead thirds and sevenths | `jazzpop.l3.harmony.s3` | in_pruefung |
+| 4 · Jazz-Voicings und Lead Sheets | Optionstöne einordnen | `jazzpop.l4.voicings.s2` | Contextualize extensions / Contextualise extensions | `jazzpop.l4.voicings.s1` | in_pruefung |
+| 4 · Jazz-Voicings und Lead Sheets | II–V–I in Tonarten prüfen | `jazzpop.l4.voicings.s3` | Check ii–V–I in keys | `jazzpop.l4.voicings.s2` | in_pruefung |
 
 ## Tonsatz und Stimmführung · `area.satz`
 
@@ -1120,15 +1120,15 @@ flowchart TD
 
 | Stufe / Einheit | Fähigkeit (DE) | Skill-ID | Ziel (EN-US / EN-GB) | Direkte Voraussetzungen | Status |
 |---|---|---|---|---|---|
-| 4 · Vierstimmiger Satz | Gemeinsame Töne führen | `satz.l4.voice-leading.s1` | Lead common tones | `chord.inversions`, `harmony.l3.cadences.s3` | entwurf |
-| 4 · Vierstimmiger Satz | Leittöne und Parallelen prüfen | `satz.l4.voice-leading.s2` | Check leading tones and parallels / Check leading notes and parallels | `satz.l4.voice-leading.s1` | entwurf |
-| 4 · Vierstimmiger Satz | Stimmumfänge kontrollieren | `satz.l4.voice-leading.s3` | Check voice ranges | `satz.l4.voice-leading.s2` | entwurf |
-| 4 · Generalbass-Grundlagen | Ziffern über dem Bass lesen | `satz.l4.figured-bass.s1` | Read figures above a bass | `satz.l4.voice-leading.s3`, `chord.inversions` | entwurf |
-| 4 · Generalbass-Grundlagen | Sext- und Quartsextlagen erklären | `satz.l4.figured-bass.s2` | Explain six and six-four positions | `satz.l4.figured-bass.s1` | entwurf |
-| 4 · Generalbass-Grundlagen | Eine einfache Aussetzung prüfen | `satz.l4.figured-bass.s3` | Check a simple realization / Check a simple realisation | `satz.l4.figured-bass.s2` | entwurf |
-| 4 · Vierstimmige Dreiklänge | Bass vorgegeben | `satz.l4.writing.bass` | Given bass | `satz.l4.voice-leading.s3` | entwurf |
-| 4 · Vierstimmige Dreiklänge | Sopran vorgegeben | `satz.l4.writing.soprano` | Given soprano | `satz.l4.voice-leading.s3` | entwurf |
-| 4 · Vierstimmige Dreiklänge | Funktionen aussetzen | `satz.l4.writing.functions` | Realizing functions / Realising functions | `satz.l4.voice-leading.s3` | entwurf |
+| 4 · Vierstimmiger Satz | Gemeinsame Töne führen | `satz.l4.voice-leading.s1` | Lead common tones | `chord.inversions`, `harmony.l3.cadences.s3` | in_pruefung |
+| 4 · Vierstimmiger Satz | Leittöne und Parallelen prüfen | `satz.l4.voice-leading.s2` | Check leading tones and parallels / Check leading notes and parallels | `satz.l4.voice-leading.s1` | in_pruefung |
+| 4 · Vierstimmiger Satz | Stimmumfänge kontrollieren | `satz.l4.voice-leading.s3` | Check voice ranges | `satz.l4.voice-leading.s2` | in_pruefung |
+| 4 · Generalbass-Grundlagen | Ziffern über dem Bass lesen | `satz.l4.figured-bass.s1` | Read figures above a bass | `satz.l4.voice-leading.s3`, `chord.inversions` | in_pruefung |
+| 4 · Generalbass-Grundlagen | Sext- und Quartsextlagen erklären | `satz.l4.figured-bass.s2` | Explain six and six-four positions | `satz.l4.figured-bass.s1` | in_pruefung |
+| 4 · Generalbass-Grundlagen | Eine einfache Aussetzung prüfen | `satz.l4.figured-bass.s3` | Check a simple realization / Check a simple realisation | `satz.l4.figured-bass.s2` | in_pruefung |
+| 4 · Vierstimmige Dreiklänge | Bass vorgegeben | `satz.l4.writing.bass` | Given bass | `satz.l4.voice-leading.s3` | in_pruefung |
+| 4 · Vierstimmige Dreiklänge | Sopran vorgegeben | `satz.l4.writing.soprano` | Given soprano | `satz.l4.voice-leading.s3` | in_pruefung |
+| 4 · Vierstimmige Dreiklänge | Funktionen aussetzen | `satz.l4.writing.functions` | Realizing functions / Realising functions | `satz.l4.voice-leading.s3` | in_pruefung |
 | 5 · Dominantseptakkord im Satz | Bass vorgegeben | `satz.l5.writing.bass` | Given bass | `satz.l4.writing.bass`, `chords.l3.sevenths.s2` | entwurf |
 | 5 · Dominantseptakkord im Satz | Sopran vorgegeben | `satz.l5.writing.soprano` | Given soprano | `satz.l4.writing.soprano`, `chords.l3.sevenths.s2` | entwurf |
 | 5 · Dominantseptakkord im Satz | Funktionen aussetzen | `satz.l5.writing.functions` | Realizing functions / Realising functions | `satz.l4.writing.functions`, `chords.l3.sevenths.s2` | entwurf |
@@ -1166,9 +1166,9 @@ flowchart TD
 
 | Stufe / Einheit | Fähigkeit (DE) | Skill-ID | Ziel (EN-US / EN-GB) | Direkte Voraussetzungen | Status |
 |---|---|---|---|---|---|
-| 4 · Werkbezogene Analyse | Motivbeziehungen beschreiben | `analysis.l4.score.s1` | Describe motivic relations | `forms.l3.designs.s3`, `harmony.l3.cadences.s3` | entwurf |
-| 4 · Werkbezogene Analyse | Phrasen und Harmonik verbinden | `analysis.l4.score.s2` | Relate phrases and harmony | `analysis.l4.score.s1` | entwurf |
-| 4 · Werkbezogene Analyse | Analysebegriffe zuordnen | `analysis.l4.score.s3` | Match analysis terms | `analysis.l4.score.s2` | entwurf |
+| 4 · Werkbezogene Analyse | Motivbeziehungen beschreiben | `analysis.l4.score.s1` | Describe motivic relations | `forms.l3.designs.s3`, `harmony.l3.cadences.s3` | in_pruefung |
+| 4 · Werkbezogene Analyse | Phrasen und Harmonik verbinden | `analysis.l4.score.s2` | Relate phrases and harmony | `analysis.l4.score.s1` | in_pruefung |
+| 4 · Werkbezogene Analyse | Analysebegriffe zuordnen | `analysis.l4.score.s3` | Match analysis terms | `analysis.l4.score.s2` | in_pruefung |
 | 5 · Werkanalyse: Methode und Beleg | Analysefrage und Motivbeleg formulieren | `analysis.l5.methods.s1` | Frame an analytical question and motivic evidence | `analysis.l4.score.s3`, `forms.l5.structure.s3`, `counterpoint.l5.imitation.s3`, `contemporary.l5.sets.s3` | entwurf |
 | 5 · Werkanalyse: Methode und Beleg | Tonklassenreduktion und Messbefund prüfen | `analysis.l5.methods.s2` | Examine pitch-class reduction and measurement | `analysis.l5.methods.s1` | entwurf |
 | 5 · Werkanalyse: Methode und Beleg | Formargumente mit Grenzen begründen | `analysis.l5.methods.s3` | Support formal arguments and their limits | `analysis.l5.methods.s2` | entwurf |
@@ -1190,9 +1190,9 @@ flowchart TD
 
 | Stufe / Einheit | Fähigkeit (DE) | Skill-ID | Ziel (EN-US / EN-GB) | Direkte Voraussetzungen | Status |
 |---|---|---|---|---|---|
-| 4 · Akustik und Stimmungen | Obertonverhältnisse erklären | `acoustics.l4.tuning.s1` | Explain harmonic ratios | `interval.simple-qualities` | entwurf |
-| 4 · Akustik und Stimmungen | Reine und gleichstufige Quinten vergleichen | `acoustics.l4.tuning.s2` | Compare just and equal fifths | `acoustics.l4.tuning.s1` | entwurf |
-| 4 · Akustik und Stimmungen | Stimmungssysteme einordnen | `acoustics.l4.tuning.s3` | Contextualize tuning systems / Contextualise tuning systems | `acoustics.l4.tuning.s2` | entwurf |
+| 4 · Akustik und Stimmungen | Obertonverhältnisse erklären | `acoustics.l4.tuning.s1` | Explain harmonic ratios | `interval.simple-qualities` | in_pruefung |
+| 4 · Akustik und Stimmungen | Reine und gleichstufige Quinten vergleichen | `acoustics.l4.tuning.s2` | Compare just and equal fifths | `acoustics.l4.tuning.s1` | in_pruefung |
+| 4 · Akustik und Stimmungen | Stimmungssysteme einordnen | `acoustics.l4.tuning.s3` | Contextualize tuning systems / Contextualise tuning systems | `acoustics.l4.tuning.s2` | in_pruefung |
 
 ## Kontrapunkt · `area.counterpoint`
 
