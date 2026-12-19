@@ -12241,7 +12241,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson1",
-            "contentVersion": 45,
+            "contentVersion": 49,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12289,7 +12289,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson1",
-            "contentVersion": 45,
+            "contentVersion": 49,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12337,7 +12337,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson1",
-            "contentVersion": 45,
+            "contentVersion": 49,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12385,7 +12385,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson2",
-            "contentVersion": 43,
+            "contentVersion": 49,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12433,7 +12433,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson2",
-            "contentVersion": 43,
+            "contentVersion": 49,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12481,7 +12481,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson2",
-            "contentVersion": 43,
+            "contentVersion": 49,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12529,7 +12529,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson3",
-            "contentVersion": 47,
+            "contentVersion": 49,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12577,7 +12577,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson3",
-            "contentVersion": 47,
+            "contentVersion": 49,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12625,7 +12625,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson3",
-            "contentVersion": 47,
+            "contentVersion": 49,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0

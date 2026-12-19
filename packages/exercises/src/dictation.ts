@@ -30,6 +30,13 @@ const RHYTHMS: readonly (readonly Duration[])[] = [
   [EIGHTH, EIGHTH, Q, H],
   [H, EIGHTH, EIGHTH, Q],
 ];
+/** Nur Stufe 3: dieselben Dauern wie die Achtelmuster, in den übrigen Reihenfolgen (H3-2, H4-6). */
+const LEVEL_THREE_RHYTHMS: readonly (readonly Duration[])[] = [
+  [EIGHTH, EIGHTH, H, Q],
+  [Q, EIGHTH, EIGHTH, H],
+  [Q, H, EIGHTH, EIGHTH],
+  [H, Q, EIGHTH, EIGHTH],
+];
 const INPUT_DURATIONS = [EIGHTH, Q, H] as const;
 export function isDictationItem(item: ExerciseItem): item is DictationItem {
   return item.type === 'MELODY_DICTATION' || item.type === 'RHYTHM_DICTATION';
@@ -88,9 +95,11 @@ export function generateDictation(
       ? pitches.map(() => Q)
       : [
           ...rng.pick(
-            RHYTHMS.filter(
-              (pattern) => level === 2 || pattern.every((value) => value.value !== 'eighth'),
-            ),
+            level === 3
+              ? [...RHYTHMS, ...LEVEL_THREE_RHYTHMS]
+              : RHYTHMS.filter(
+                  (pattern) => level === 2 || pattern.every((value) => value.value !== 'eighth'),
+                ),
           ),
         ];
   const targets = type === 'MELODY_DICTATION' ? pitches : durations.map(() => G);

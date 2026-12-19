@@ -1201,13 +1201,7 @@ function alterationText(pitch: Pitch, locale: TextLocale): string {
 export function exerciseDescription(item: ExerciseItem, locale: TextLocale): string {
   if (item.type === 'CHOIR_PART') return exercisePrompt(item, locale);
   if (item.type === 'VOICE_LEADING')
-    return (
-      exercisePrompt(item, locale) +
-      ' ' +
-      item.functions.join(' → ') +
-      ' ' +
-      translate(locale, 'exercise.satbDraft')
-    );
+    return exercisePrompt(item, locale) + ' ' + item.functions.join(' → ');
   if (item.type === 'CADENCE_IDENTIFY' || isDictationItem(item))
     return exercisePrompt(item, locale);
   if (isVoiceItem(item)) return exercisePrompt(item, locale);

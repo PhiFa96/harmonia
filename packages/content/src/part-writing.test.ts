@@ -30,8 +30,8 @@ describe('P4.10 internal course integration', () => {
     const lessons = catalogue.lessons.filter((l) => l.id.includes('.writing.'));
     expect(lessons).toHaveLength(6);
     expect(lessons.every((lesson) => lesson.status === 'entwurf')).toBe(true);
-    for (const lesson of lessons.filter(({ unitId }) => unitId === 'satz.l5.writing'))
-      expect(lesson.contentVersion).toBe(33);
+    // M5 N5 (H4-11): Satzrückmeldungen ohne „Entwurf“ heben alle sechs Satzlektionen auf 49.
+    for (const lesson of lessons) expect(lesson.contentVersion).toBe(49);
     expect(curriculumPlan.units.filter((u) => u.unitId.endsWith('.writing'))).toHaveLength(2);
     expect(
       learningPath(catalogue, [])
@@ -42,7 +42,7 @@ describe('P4.10 internal course integration', () => {
     expect(
       catalogue.exerciseSets
         .filter((set) => set.id.includes('.writing.'))
-        .every((set) => set.contentVersion === 22),
+        .every((set) => set.contentVersion === 49),
     ).toBe(true);
     for (const lesson of lessons) {
       const resolved = resolveLesson(catalogue, lesson.id);
@@ -50,7 +50,7 @@ describe('P4.10 internal course integration', () => {
       expect(resolved.exercises).toHaveLength(3);
       expect(
         lessonExerciseSources(catalogue, lesson.id)?.every(
-          (source) => source.contentVersion === 22,
+          (source) => source.contentVersion === 49,
         ),
       ).toBe(true);
       const session = createLessonSession(resolved, 'p410-content');

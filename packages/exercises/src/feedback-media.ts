@@ -4,6 +4,7 @@ import { buildScale, duration, midi } from '@harmonia/theory';
 import type { Key } from '@harmonia/theory';
 import type { ExerciseItem } from './types.ts';
 import { isKeySignatureItem, signatureKey } from './tonality.ts';
+import { progressionAudio } from './rework-context.ts';
 
 function keyExample(key: Key, octave: number): Score {
   const pitches = buildScale(
@@ -34,6 +35,8 @@ export function feedbackMedia(item: ExerciseItem): {
     if (item.source.kind === 'score') return { audio: item.source.score, label: 'source' };
     if (item.source.kind === 'key')
       return { audio: keyExample(item.source.key, 4), label: 'source' };
+    if (item.source.kind === 'progression')
+      return { audio: progressionAudio(item.source), label: 'source' };
     return {};
   }
   if (item.type === 'SING_INTERVAL' || item.type === 'PLAY_BACK' || item.type === 'SIGHT_SING')

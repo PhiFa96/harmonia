@@ -1238,6 +1238,9 @@ export const de = {
     contextYes: 'Ja',
     contextNo: 'Nein',
     contextRole_root: 'Grundton',
+    contextRoleArticle_root: 'der Grundton',
+    contextRoleArticle_third: 'die Terz',
+    contextRoleArticle_fifth: 'die Quinte',
     contextRole_third: 'Terz',
     contextRole_fifth: 'Quinte',
     contextScore: 'Notierte Quelle',
@@ -1283,6 +1286,8 @@ export const de = {
       'Teilton {{upper}} schwingt {{upper}}-mal, Teilton {{lower}} {{lower}}-mal so schnell wie die Grundfrequenz. Ihr Frequenzverhältnis {{ratio}} gehört zum gesuchten Intervall.',
     'contextExplain_partial-interval_reduced':
       'Teilton {{upper}} schwingt {{upper}}-mal, Teilton {{lower}} {{lower}}-mal so schnell wie die Grundfrequenz. Ihr Frequenzverhältnis {{upper}}:{{lower}} ist gekürzt {{ratio}} und gehört zum gesuchten Intervall.',
+    'contextExplain_partial-interval_fundamental':
+      'Teilton {{upper}} schwingt {{upper}}-mal so schnell wie die Grundfrequenz; Teilton 1 ist die Grundfrequenz selbst. Ihr Frequenzverhältnis {{ratio}} gehört zum gesuchten Intervall.',
     contextFrequency: 'Unterer Ton: {{base}} Hz',
     'contextQuestion_tuning-frequency':
       'Welche Frequenz hat die reine Quinte (3:2) über {{base}} Hz?',
@@ -1291,6 +1296,112 @@ export const de = {
     'contextExplain_tuning-frequency':
       'Die reine Quinte über {{base}} Hz liegt bei {{base}} · 3/2 = {{pure}} Hz. Die gleichstufige Quinte ist mit {{base}} · 2^(7/12) ≈ {{equal}} Hz etwas kleiner.',
     contextOption_hertz: '{{value}} Hz',
+    contextProgression: 'Akkordfolge in {{key}}: {{chords}}',
+    contextProduction_edge: 'an einer Anblaskante',
+    contextProduction_reed: 'mit einem Rohrblatt',
+    contextProduction_lips: 'durch schwingende Lippen im Mundstück',
+    contextProduction_struck: 'durch Anschlagen',
+    contextProduction_string: 'an schwingenden Saiten',
+    'contextInstrument_metal-flute':
+      'Querflöte aus Metall: Man bläst über das Mundloch gegen eine Kante.',
+    contextInstrument_saxophone: 'Saxophon aus Messing: Ein Rohrblatt am Mundstück schwingt.',
+    contextInstrument_horn: 'Horn aus Messing: Die Lippen schwingen im trichterförmigen Mundstück.',
+    contextInstrument_xylophone:
+      'Xylophon mit Platten aus Holz: Die Platten werden mit Schlägeln angeschlagen.',
+    'contextInstrument_double-bass-pizzicato':
+      'Kontrabass im Jazz: Die Saiten werden mit den Fingern gezupft statt gestrichen.',
+    contextInstrument_timpani:
+      'Pauke: Ein gespanntes Fell über einem Kupferkessel wird mit Schlägeln angeschlagen.',
+    'contextQuestion_diatonic-seventh': 'Auf welcher Stufe von {{key}} steht dieser Vierklang?',
+    'contextHint1_diatonic-seventh':
+      'Bestimme zuerst den Grundton, also den tiefsten Ton des Vierklangs in $t(glossary:rootPosition).',
+    'contextHint2_diatonic-seventh':
+      'Zähle vom Grundton der Tonart aufwärts. In Dur stehen auf I und IV große Septakkorde, auf ii, iii und vi Mollseptakkorde, auf V ein Dominantseptakkord und auf vii ein halbverminderter Septakkord.',
+    'contextExplain_diatonic-seventh':
+      'Der Grundton liegt auf der {{degree}}. Stufe von {{key}}; der leitereigene Vierklang dort ist {{roman}}.',
+    'contextQuestion_instrument-family': 'Zu welcher Orchesterfamilie gehört dieses Instrument?',
+    'contextHint1_instrument-family': 'Achte darauf, wie der Ton entsteht, nicht auf das Material.',
+    'contextHint2_instrument-family':
+      'Anblaskante oder Rohrblatt: Holzbläser. Schwingende Lippen im Mundstück: Blechbläser. Anschlagen: Schlaginstrumente. Gestrichene oder gezupfte Saiten: Streicher.',
+    'contextExplain_instrument-family':
+      'Der Ton entsteht {{production}}. Danach richtet sich die Familie, nicht nach dem Material.',
+    'contextQuestion_two-five-one': 'Welcher Akkord fehlt in dieser II–V–I-Folge?',
+    'contextHint1_two-five-one': 'Bestimme die Stufen II, V und I von {{key}}.',
+    'contextHint2_two-five-one':
+      'In Dur ist II ein Mollseptakkord (m7), V ein Dominantseptakkord (7) und I ein großer Septakkord (maj7).',
+    'contextExplain_two-five-one': 'In {{key}} lautet die vollständige Folge {{full}}.',
+    'contextQuestion_guide-tone':
+      'Die Septime von {{first}} geht einen $t(glossary:semitone_one) abwärts. Zu welchem Ton von {{second}} führt sie?',
+    'contextQuestion_guide-tone_held':
+      'Welcher Ton von {{first}} kann liegen bleiben, weil er auch zu {{second}} gehört und dort die Septime ist?',
+    'contextHint1_guide-tone': 'Schreibe die vier Töne beider Akkorde auf.',
+    'contextHint2_guide-tone':
+      'Zwischen II und V geht die Septime abwärts zur Terz des nächsten Akkords; die Terz bleibt liegen und wird zur Septime.',
+    'contextExplain_guide-tone':
+      'Die Septime von {{first}} geht abwärts zu {{tone}}, der Terz von {{second}}.',
+    'contextExplain_guide-tone_held':
+      '{{tone}} ist die Terz von {{first}} und die Septime von {{second}}; dieser Ton bleibt liegen.',
+    'contextQuestion_system-note':
+      'Welcher Ton im oberen $t(glossary:staff_one) setzt gleichzeitig mit dem {{target}}. Ton im unteren $t(glossary:staff_one) ein?',
+    'contextHint1_system-note':
+      'Die $t(glossary:staff_other) einer $t(glossary:system_one) werden gleichzeitig gelesen. Bestimme die Zählzeit des Zieltons im unteren $t(glossary:staff_one).',
+    'contextHint2_system-note': 'Suche oben den Ton, der auf derselben Zählzeit beginnt.',
+    'contextExplain_system-note':
+      'Der Zielton beginnt auf Zählzeit {{beat}}. Im oberen $t(glossary:staff_one) beginnt dort {{upper}}.',
+    'contextQuestion_syncopation-stress':
+      'Über welche betonte Stelle wird ein Ton gehalten, der nach dem Schlag beginnt?',
+    'contextHint1_syncopation-stress': 'Suche Töne, die zwischen zwei Schlägen beginnen.',
+    'contextHint2_syncopation-stress':
+      'Folge dem $t(glossary:tie): Endet der Ton erst nach Zählzeit 3 oder nach dem $t(glossary:barline_one)?',
+    'contextExplain_syncopation-stress_beat3':
+      'Der Ton auf {{onset}} in $t(glossary:measure_one) {{measure}} ist über die betonte dritte Zählzeit gebunden: eine $t(glossary:syncopation_one).',
+    'contextExplain_syncopation-stress_barline':
+      'Der Ton auf {{onset}} in $t(glossary:measure_one) {{measure}} ist über den $t(glossary:barline_one) gebunden: eine $t(glossary:syncopation_one).',
+    'contextExplain_syncopation-stress_none':
+      'Jeder Ton, der nach dem Schlag beginnt, endet vor dem nächsten Schwerpunkt. Hier gibt es keine $t(glossary:syncopation_one).',
+    'contextOption_stress-beat3': 'Über die dritte Zählzeit',
+    'contextOption_stress-barline': 'Über den $t(glossary:barline_one)',
+    'contextOption_stress-none': 'Über keine betonte Stelle',
+    contextQuestion_hemiola:
+      'Wie sind die sechs Schläge dieser beiden 3/4-$t(glossary:measure_other) gruppiert?',
+    contextHint1_hemiola:
+      'Achte auf die Toneinsätze, nicht nur auf die $t(glossary:barline_other).',
+    contextHint2_hemiola:
+      'Drei gleich lange Töne über beide $t(glossary:measure_other), einer davon über den $t(glossary:barline_one) gebunden, ergeben drei Zweiergruppen.',
+    contextExplain_hemiola:
+      'Jeder $t(glossary:measure_one) beginnt mit einem neuen Ton, und kein Ton reicht über den $t(glossary:barline_one): zwei Dreiergruppen wie notiert.',
+    contextExplain_hemiola_hemiola:
+      'Die Töne beginnen auf den Schlägen 1, 3 und 5 und dauern je zwei Schläge; einer ist über den $t(glossary:barline_one) gebunden. So entstehen drei Zweiergruppen, eine Hemiole.',
+    'contextOption_grouping-3-3': 'Zwei Dreiergruppen (3+3)',
+    'contextOption_grouping-2-2-2': 'Drei Zweiergruppen (2+2+2), Hemiole',
+    'contextQuestion_chord-doubling':
+      'Welcher Akkordton ist in diesem vierstimmigen Akkord verdoppelt?',
+    'contextHint1_chord-doubling': 'Bestimme den Akkord vom Bass aus.',
+    'contextHint2_chord-doubling':
+      'Zähle, welcher Tonname zweimal vorkommt, auch in verschiedenen Oktaven.',
+    'contextExplain_chord-doubling':
+      'Der Akkord ist ein {{chord}}. {{tone}} kommt zweimal vor. Verdoppelt ist also {{role}}.',
+    'contextQuestion_voice-range': 'Welche Stimme liegt außerhalb ihres Umfangs?',
+    'contextHint1_voice-range':
+      'Sopran und Alt stehen im oberen, Tenor und Bass im unteren $t(glossary:staff_one); der höhere Ton gehört jeweils zur oberen Stimme.',
+    'contextHint2_voice-range':
+      'Umfänge dieser Stufe: Sopran {{soprano}}, Alt {{alto}}, Tenor {{tenor}}, Bass {{bass}}.',
+    'contextExplain_voice-range':
+      '{{voice}}: {{pitch}} liegt außerhalb des Umfangs {{low}} bis {{high}}. Die anderen Stimmen liegen innerhalb ihres Umfangs.',
+    'contextQuestion_modulation-confirm':
+      'Bestätigt eine Kadenz eine neue $t(glossary:tonicFunction), oder kehrt die Folge nach {{key}} zurück?',
+    'contextHint1_modulation-confirm':
+      'Suche die $t(glossary:secondaryDominant_one): einen Dominantseptakkord, der nicht V⁷ von {{key}} ist.',
+    'contextHint2_modulation-confirm':
+      'Prüfe die letzten beiden Akkorde: Auf welcher $t(glossary:tonicFunction) endet die Kadenz V⁷–I?',
+    'contextExplain_modulation-confirm_modulation':
+      'Die Folge endet mit V⁷–I in {{final}}. Diese Kadenz bestätigt {{final}} als neue Tonart: eine Modulation.',
+    'contextExplain_modulation-confirm_tonicization':
+      'Die Folge kehrt mit V⁷–I nach {{key}} zurück. Die $t(glossary:secondaryDominant_one) hat einen Akkord nur kurz hervorgehoben: eine $t(glossary:tonicization).',
+    'contextOption_tonal-modulation':
+      'Modulation: Eine Kadenz bestätigt die neue $t(glossary:tonicFunction)',
+    'contextOption_tonal-tonicization':
+      '$t(glossary:tonicization): Die Folge kehrt in die Ausgangstonart zurück',
     contextDossier:
       'Fiktives europäisches Lehrdossier: Werkjahr {{year}}. Genanntes Merkmal: {{feature}}. Das Klavierbeispiel ist ein eigenes Lehrmodell.',
     contextDocument:

@@ -365,9 +365,148 @@ function contextual(item, checks) {
       const ratio = source.tuning === 'pure' ? 3 / 2 : 2 ** (7 / 12);
       return `hz:${Math.round(source.base * ratio * 10)}`;
     }
+    // Nacharbeit nach dem Erstdurchgang (M5 N5): eigene Tabellen, tonal als zweites Mittel.
+    case 'diatonic-seventh': {
+      const chord = identifyChordTones(allPitches(score), null, checks);
+      if (chord.inversion !== 0) throw new RangeError('Grundstellung erwartet');
+      const position =
+        mod(degree({ ...chord.root, octave: 4 }) - degree({ ...source.key.tonic, octave: 4 }), 7) +
+        1;
+      const scale = keyTones(source.key);
+      const stacked = [0, 2, 4, 6].map((step) => name(scale[(position - 1 + step) % 7]));
+      checks.push({
+        method: 'leitereigener-vierklang',
+        expected: stacked.join(','),
+        actual: chord.tones.map(name).join(','),
+      });
+      return `roman:${position}`;
+    }
+    case 'instrument-family':
+      return `family:${INSTRUMENT_FAMILY[source.instrument]}`;
+    case 'two-five-one': {
+      const scale = keyTones(source.key);
+      const expected = TWO_FIVE_ONE.map(([position, type]) => {
+        const root = scale[position - 1];
+        const tones = chordTones(root, type, checks).map(name);
+        const inKey = tones.every((tone) => scale.some((step) => name(step) === tone));
+        checks.push({ method: 'leitereigen', expected: true, actual: inKey });
+        return `symbol:${name(root)}:${type}`;
+      });
+      return expected[source.missing];
+    }
+    case 'guide-tone': {
+      const [ii, v] = source.chords.map((c) =>
+        chordTones({ ...c.root, octave: 4 }, c.type, checks),
+      );
+      if (source.ask === 'held') {
+        checks.push({ method: 'liegender-ton', expected: name(ii[1]), actual: name(v[3]) });
+        return noteId(ii[1]);
+      }
+      const target = v.find(
+        (tone) =>
+          mod(degree(tone) - degree(ii[3]), 7) === 6 && mod(midi(ii[3]) - midi(tone), 12) === 1,
+      );
+      if (!target) throw new RangeError('Kein Halbton abwärts im V-Akkord');
+      checks.push({ method: 'septime-zur-terz', expected: name(v[1]), actual: name(target) });
+      return noteId(target);
+    }
+    case 'system-note': {
+      const onsets = (staff) =>
+        score.staves[staff].measures.flatMap((measure) => voiceOnsets(measure.voices[0]));
+      const at = onsets(1)[source.target].start;
+      const match = onsets(0).find(({ start }) => start === at);
+      if (!match) throw new RangeError('Kein gleichzeitiger Einsatz');
+      return `pitch:${scientific(match.event.pitch)}`;
+    }
+    case 'syncopation-stress': {
+      const bar = quarter * 4;
+      const held = tiedNotes(score).filter(
+        ({ start, length }) => start % quarter !== 0 && length > quarter / 2,
+      );
+      if (held.length === 0) return 'stress:none';
+      const [{ start, length }] = held;
+      const measureStart = Math.floor(start / bar) * bar;
+      if (start < measureStart + 2 * quarter && start + length > measureStart + 2 * quarter)
+        return 'stress:beat3';
+      if (start + length > measureStart + bar) return 'stress:barline';
+      throw new RangeError('Ton reicht über keinen Schwerpunkt');
+    }
+    case 'hemiola': {
+      const notes = tiedNotes(score);
+      const hemiola =
+        notes.length === 3 &&
+        notes.every(({ start, length }, i) => start === 2 * quarter * i && length === 2 * quarter);
+      return hemiola ? 'grouping:2+2+2' : 'grouping:3+3';
+    }
+    case 'chord-doubling': {
+      const tones = allPitches(score);
+      const chord = identifyChordTones(tones, null, checks);
+      if (!['major', 'minor'].includes(chord.type) || chord.inversion !== 0)
+        throw new RangeError('Dreiklang in Grundstellung erwartet');
+      const counts = chord.tones.map((tone) => tones.filter((p) => name(p) === name(tone)).length);
+      if (counts.filter((count) => count === 2).length !== 1)
+        throw new RangeError('Genau ein verdoppelter Ton erwartet');
+      return `role:${['root', 'third', 'fifth'][counts.indexOf(2)]}`;
+    }
+    case 'voice-range': {
+      const chord = (staff) =>
+        score.staves[staff].measures[0].voices[0].events
+          .flatMap(pitchesOf)
+          .sort((a, b) => midi(a) - midi(b));
+      const [alto, soprano] = chord(0);
+      const [bass, tenor] = chord(1);
+      const voices = { soprano, alto, tenor, bass };
+      const outside = VOICES.filter((voice) => {
+        const [low, high] = RANGES[voice].map(parsePitchText);
+        return midi(voices[voice]) < midi(low) || midi(voices[voice]) > midi(high);
+      });
+      if (outside.length !== 1) throw new RangeError('Genau eine Stimme außerhalb erwartet');
+      return `voice:${outside[0]}`;
+    }
+    case 'modulation-confirm': {
+      const [before, last] = source.chords.slice(-2);
+      checks.push({
+        method: 'tonal-quintfall',
+        expected: name(last.root),
+        actual: transposeTonal(name(before.root) + '4', '4P').replace(/\d+$/u, ''),
+      });
+      return name(last.root) === name(source.key.tonic) ? 'tonal:tonicization' : 'tonal:modulation';
+    }
     default:
       return undefined;
   }
+}
+
+/** Eigene Tabelle der Klangerzeugung: die Familie folgt der Tonentstehung, nicht dem Material. */
+const INSTRUMENT_FAMILY = {
+  'metal-flute': 'woodwinds',
+  saxophone: 'woodwinds',
+  horn: 'brass',
+  xylophone: 'percussion',
+  'double-bass-pizzicato': 'strings',
+  timpani: 'percussion',
+};
+const TWO_FIVE_ONE = [
+  [2, 'minor7'],
+  [5, 'dominant7'],
+  [1, 'major7'],
+];
+/** Töne einer einstimmigen Zeile über alle Takte mit Einsatz und Länge in Ticks, Bögen zusammengefasst. */
+function tiedNotes(score) {
+  const notes = [];
+  let cursor = 0;
+  for (const event of score.staves[0].measures.flatMap((m) => m.voices[0].events)) {
+    const length = ticks(event.duration);
+    if (event.kind === 'note') {
+      const last = notes.at(-1);
+      if (last?.tie) {
+        last.length += length;
+        last.tie = event.tie;
+      } else notes.push({ start: cursor, length, tie: event.tie });
+    }
+    cursor += length;
+  }
+  return notes;
 }
 
 function toNote(text) {

@@ -140,7 +140,8 @@ export interface FunctionParams {
   readonly notation?: 'roman' | 'function';
 }
 export interface DictationParams {
-  readonly level?: 1 | 2;
+  /** Stufe 3 nur für RHYTHM_DICTATION: zehn Muster statt sechs. */
+  readonly level?: 1 | 2 | 3;
 }
 export type ListeningQuestion =
   | 'pulse'
