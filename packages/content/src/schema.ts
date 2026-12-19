@@ -237,7 +237,9 @@ export const exerciseSpecSchema = z
     z
       .object({
         type: z.literal('RHYTHM_DICTATION'),
-        params: z.object({ level: z.union([z.literal(1), z.literal(2)]).optional() }).strict(),
+        params: z
+          .object({ level: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional() })
+          .strict(),
       })
       .strict(),
     z.object({ type: z.literal('METER_IDENTIFY'), params: meterIdentifyParams }).strict(),

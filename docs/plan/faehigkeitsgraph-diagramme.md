@@ -2,7 +2,7 @@
 
 <!-- Erzeugt mit pnpm curriculum:render; Änderungen an Katalog, Plan oder Übersetzungen vornehmen. -->
 
-Katalog-/Planversion 48. 18 Bereiche, 39 Bereichsstufen, 66 Einheiten und 200 Fähigkeiten.
+Katalog-/Planversion 49. 18 Bereiche, 39 Bereichsstufen, 66 Einheiten und 200 Fähigkeiten.
 
 Pfeile zeigen von der Voraussetzung zum folgenden Lernziel. Die Reihenfolge ist eine mögliche Reihenfolge für die Planung; unabhängige Zweige bleiben im Graphen unabhängig. Die Tabellen zeigen alle direkten Voraussetzungen, auch über Bereichsgrenzen hinweg.
 
@@ -412,7 +412,7 @@ flowchart TD
   end
   subgraph level4["Stufe 4"]
     s130["Unterteilungen zählen"]
-    s131["Triolen und Synkopen ausführen"]
+    s131["Triolen ausführen und Synkopen lesen"]
     s132["Akzentgruppen vergleichen"]
   end
   s107["Kurze Rhythmen notieren · anderer Bereich"]
@@ -472,7 +472,7 @@ flowchart TD
 | 2 · Zwei- und Dreiteilung der Zählzeit | Zweiteilige und dreiteilige Zählzeiten in 3/4 und 6/8 unterscheiden | `rhythm.compound-meter` | Distinguish duple and triple beat subdivisions in 3/4 and 6/8 | `rhythm.meter-simple`, `rhythm.dotted-values` | in_pruefung |
 | 2 · Zwei- und Dreiteilung der Zählzeit | Achtel in 6/8 nach Zählzeiten gruppieren | `rhythm.group-6-8` | Group eighth notes by beat in 6/8 / Group quavers by beat in 6/8 | `rhythm.compound-meter`, `rhythm.read-basic` | in_pruefung |
 | 4 · Komplexere Rhythmik | Unterteilungen zählen | `rhythm.l4.complex.s1` | Count subdivisions | `aural.l3.dictation.s2`, `rhythm.dotted-and-tied` | in_pruefung |
-| 4 · Komplexere Rhythmik | Triolen und Synkopen ausführen | `rhythm.l4.complex.s2` | Perform triplets and syncopations | `rhythm.l4.complex.s1`, `rhythm.triplet`, `rhythm.syncopation-basic` | in_pruefung |
+| 4 · Komplexere Rhythmik | Triolen ausführen und Synkopen lesen | `rhythm.l4.complex.s2` | Perform triplets and read syncopations | `rhythm.l4.complex.s1`, `rhythm.triplet`, `rhythm.syncopation-basic` | entwurf |
 | 4 · Komplexere Rhythmik | Akzentgruppen vergleichen | `rhythm.l4.complex.s3` | Compare accent groups | `rhythm.l4.complex.s2`, `rhythm.compound-meter` | in_pruefung |
 
 ## Intervalle · `area.intervals`
@@ -634,7 +634,7 @@ flowchart TD
   subgraph level4["Stufe 4"]
     s133["Nonen und Alterationen erklären"]
     s134["Septakkordumkehrungen schreiben"]
-    s135["Lagen und Verdopplungen vergleichen"]
+    s135["Verdopplungen im Akkord bestimmen"]
   end
   s54["Intervalle bis zur Oktave von einem Ton aufwärts bilden · anderer Bereich"]
   s26["Kleine und große Terzen im Notenbild unterscheiden · anderer Bereich"]
@@ -680,7 +680,7 @@ flowchart TD
 | 3 · Septakkorde | Vierklänge im Kontext vergleichen | `chords.l3.sevenths.s3` | Compare seventh chords in context | `chords.l3.sevenths.s2` | in_pruefung |
 | 4 · Erweiterte Akkorde | Nonen und Alterationen erklären | `chords.l4.extensions.s1` | Explain ninths and alterations | `chords.l3.sevenths.s3`, `interval.simple-compound` | in_pruefung |
 | 4 · Erweiterte Akkorde | Septakkordumkehrungen schreiben | `chords.l4.extensions.s2` | Write seventh-chord inversions | `chords.l4.extensions.s1`, `chord.inversions` | in_pruefung |
-| 4 · Erweiterte Akkorde | Lagen und Verdopplungen vergleichen | `chords.l4.extensions.s3` | Compare voicings and doublings | `chords.l4.extensions.s2` | in_pruefung |
+| 4 · Erweiterte Akkorde | Verdopplungen im Akkord bestimmen | `chords.l4.extensions.s3` | Identify doublings in a chord | `chords.l4.extensions.s2` | entwurf |
 
 ## Gehörbildung · `area.aural`
 
@@ -931,8 +931,8 @@ flowchart TD
 | 3 · Stufen und Funktionen | Tonika und Dominante bestimmen | `harmony.l3.functions.s1` | Find tonic and dominant | `chord.diatonic-triads`, `key.relative` | in_pruefung |
 | 3 · Stufen und Funktionen | Subdominante und Nebenstufen lesen | `harmony.l3.functions.s2` | Read subdominant and other degrees | `harmony.l3.functions.s1` | in_pruefung |
 | 3 · Stufen und Funktionen | Stufen- und Funktionszeichen vergleichen | `harmony.l3.functions.s3` | Compare degree and function symbols | `harmony.l3.functions.s2` | in_pruefung |
-| 3 · Einfache Kadenzen | Ganzschluss und Plagalschluss unterscheiden | `harmony.l3.cadences.s1` | Distinguish authentic and plagal cadences | `harmony.l3.functions.s3` | entwurf |
-| 3 · Einfache Kadenzen | Halb- und Trugschluss bestimmen | `harmony.l3.cadences.s2` | Identify half and deceptive cadences | `harmony.l3.cadences.s1` | entwurf |
+| 3 · Einfache Kadenzen | Ganzschluss und Plagalschluss unterscheiden | `harmony.l3.cadences.s1` | Distinguish the authentic cadence and the plagal cadence / Distinguish the perfect cadence and the plagal cadence | `harmony.l3.functions.s3` | entwurf |
+| 3 · Einfache Kadenzen | Halb- und Trugschluss bestimmen | `harmony.l3.cadences.s2` | Identify the half cadence and the deceptive cadence / Identify the imperfect cadence and the interrupted cadence | `harmony.l3.cadences.s1` | entwurf |
 | 3 · Einfache Kadenzen | Kadenzfolgen im Tonartbezug vergleichen | `harmony.l3.cadences.s3` | Compare cadences in a key | `harmony.l3.cadences.s2` | in_pruefung |
 | 3 · Tonartwechsel als Einstieg | Gemeinsame Akkorde erkennen | `harmony.l3.modulation.s1` | Recognize pivot chords / Recognise pivot chords | `harmony.l3.cadences.s3`, `key.fifths` | in_pruefung |
 | 3 · Tonartwechsel als Einstieg | Tonikalisierung und Modulation begrifflich trennen | `harmony.l3.modulation.s2` | Distinguish tonicization and modulation as concepts / Distinguish tonicisation and modulation as concepts | `harmony.l3.modulation.s1` | in_pruefung |
@@ -984,7 +984,7 @@ flowchart TD
 
 | Stufe / Einheit | Fähigkeit (DE) | Skill-ID | Ziel (EN-US / EN-GB) | Direkte Voraussetzungen | Status |
 |---|---|---|---|---|---|
-| 3 · Motiv und Phrase | Motive beschreiben | `forms.l3.phrases.s1` | Describe motives | `notation.treble-natural`, `rhythm.read-basic` | in_pruefung |
+| 3 · Motiv und Phrase | Motive beschreiben | `forms.l3.phrases.s1` | Describe motifs | `notation.treble-natural`, `rhythm.read-basic` | entwurf |
 | 3 · Motiv und Phrase | Phrase und Vordersatz beschreiben | `forms.l3.phrases.s2` | Describe phrase and antecedent | `forms.l3.phrases.s1` | in_pruefung |
 | 3 · Motiv und Phrase | Vorder- und Nachsatz vergleichen | `forms.l3.phrases.s3` | Compare antecedent and consequent | `forms.l3.phrases.s2` | in_pruefung |
 | 3 · Kleine Formen | Zwei- und dreiteilige Form unterscheiden | `forms.l3.designs.s1` | Tell binary and ternary form apart | `forms.l3.phrases.s3` | in_pruefung |

@@ -1206,6 +1206,9 @@ export const enUS = {
     contextYes: 'Yes',
     contextNo: 'No',
     contextRole_root: 'root',
+    contextRoleArticle_root: 'the root',
+    contextRoleArticle_third: 'the third',
+    contextRoleArticle_fifth: 'the fifth',
     contextRole_third: 'third',
     contextRole_fifth: 'fifth',
     contextScore: 'Written source',
@@ -1247,9 +1250,11 @@ export const enUS = {
       'Sonata-form movement in {{key}}. One section works with motifs from the themes, moving through {{keys}}.',
     contextPartials: 'Idealized partials {{lower}} and {{upper}} above the same fundamental',
     'contextExplain_partial-interval':
-      'Partial {{upper}} vibrates {{upper}} times and partial {{lower}} {{lower}} times as fast as the fundamental. Their frequency ratio {{ratio}} gives the interval asked for.',
+      'Partial {{upper}} vibrates at {{upper}} times and partial {{lower}} at {{lower}} times the fundamental frequency. Their frequency ratio {{ratio}} gives the interval asked for.',
     'contextExplain_partial-interval_reduced':
-      'Partial {{upper}} vibrates {{upper}} times and partial {{lower}} {{lower}} times as fast as the fundamental. Their frequency ratio {{upper}}:{{lower}} reduces to {{ratio}} and gives the interval asked for.',
+      'Partial {{upper}} vibrates at {{upper}} times and partial {{lower}} at {{lower}} times the fundamental frequency. Their frequency ratio {{upper}}:{{lower}} reduces to {{ratio}} and gives the interval asked for.',
+    'contextExplain_partial-interval_fundamental':
+      'Partial {{upper}} vibrates at {{upper}} times the fundamental frequency; partial 1 is the fundamental itself. Their frequency ratio {{ratio}} gives the interval asked for.',
     contextFrequency: 'Lower note: {{base}} Hz',
     'contextQuestion_tuning-frequency':
       'What is the frequency of the just fifth (3:2) above {{base}} Hz?',
@@ -1258,6 +1263,110 @@ export const enUS = {
     'contextExplain_tuning-frequency':
       'The just fifth above {{base}} Hz is {{base}} · 3/2 = {{pure}} Hz. The equal-tempered fifth, {{base}} · 2^(7/12) ≈ {{equal}} Hz, is slightly smaller.',
     contextOption_hertz: '{{value}} Hz',
+    contextProgression: 'Chord progression in {{key}}: {{chords}}',
+    contextProduction_edge: 'at an edge',
+    contextProduction_reed: 'with a reed',
+    contextProduction_lips: 'by the lips vibrating in a mouthpiece',
+    contextProduction_struck: 'by striking',
+    contextProduction_string: 'by vibrating strings',
+    'contextInstrument_metal-flute':
+      'Metal flute: the player blows across the mouth hole against an edge.',
+    contextInstrument_saxophone: 'Saxophone made of brass: a reed on the mouthpiece vibrates.',
+    contextInstrument_horn: 'Horn made of brass: the lips vibrate in a funnel-shaped mouthpiece.',
+    contextInstrument_xylophone: 'Xylophone with wooden bars: the bars are struck with mallets.',
+    'contextInstrument_double-bass-pizzicato':
+      'Double bass in jazz: the strings are plucked with the fingers instead of bowed.',
+    contextInstrument_timpani:
+      'Timpani: a stretched head over a copper bowl is struck with mallets.',
+    'contextQuestion_diatonic-seventh': 'On which degree of {{key}} is this seventh chord built?',
+    'contextHint1_diatonic-seventh':
+      'First find the root, the lowest note of the seventh chord in $t(glossary:rootPosition).',
+    'contextHint2_diatonic-seventh':
+      'Count up from the tonic of the key. In major, I and IV carry major seventh chords, ii, iii and vi minor seventh chords, V a dominant seventh chord and vii a half-diminished seventh chord.',
+    'contextExplain_diatonic-seventh':
+      'The root is degree {{degree}} of {{key}}; the diatonic seventh chord there is {{roman}}.',
+    'contextQuestion_instrument-family': 'Which orchestral family does this instrument belong to?',
+    'contextHint1_instrument-family': 'Look at how the sound is produced, not at the material.',
+    'contextHint2_instrument-family':
+      'Edge or reed: woodwinds. Lips vibrating in a mouthpiece: brass. Striking: percussion. Bowed or plucked strings: strings.',
+    'contextExplain_instrument-family':
+      'The sound is produced {{production}}. That decides the family, not the material.',
+    'contextQuestion_two-five-one': 'Which chord is missing from this II–V–I progression?',
+    'contextHint1_two-five-one': 'Find degrees II, V and I of {{key}}.',
+    'contextHint2_two-five-one':
+      'In major, II is a minor seventh chord (m7), V a dominant seventh chord (7) and I a major seventh chord (maj7).',
+    'contextExplain_two-five-one': 'In {{key}} the complete progression is {{full}}.',
+    'contextQuestion_guide-tone':
+      'The seventh of {{first}} moves down a $t(glossary:semitone_one). Which note of {{second}} does it lead to?',
+    'contextQuestion_guide-tone_held':
+      'Which note of {{first}} can stay, because it also belongs to {{second}} as its seventh?',
+    'contextHint1_guide-tone': 'Write out the four notes of both chords.',
+    'contextHint2_guide-tone':
+      'Between II and V the seventh moves down to the third of the next chord; the third stays and becomes the seventh.',
+    'contextExplain_guide-tone':
+      'The seventh of {{first}} moves down to {{tone}}, the third of {{second}}.',
+    'contextExplain_guide-tone_held':
+      '{{tone}} is the third of {{first}} and the seventh of {{second}}; this note stays.',
+    'contextQuestion_system-note':
+      'Which note in the upper $t(glossary:staff_one) begins together with note {{target}} in the lower $t(glossary:staff_one)?',
+    'contextHint1_system-note':
+      'The $t(glossary:staff_other) of a $t(glossary:system_one) are read together. Find the beat of the target note in the lower $t(glossary:staff_one).',
+    'contextHint2_system-note': 'Look above for the note that begins on the same beat.',
+    'contextExplain_system-note':
+      'The target note begins on beat {{beat}}. In the upper $t(glossary:staff_one), {{upper}} begins there.',
+    'contextQuestion_syncopation-stress':
+      'Over which strong point is a note held that begins after the beat?',
+    'contextHint1_syncopation-stress': 'Look for notes that begin between two beats.',
+    'contextHint2_syncopation-stress':
+      'Follow the $t(glossary:tie): does the note end only after beat 3 or after the $t(glossary:barline_one)?',
+    'contextExplain_syncopation-stress_beat3':
+      'The note on {{onset}} in $t(glossary:measure_one) {{measure}} is tied over the strong third beat: a $t(glossary:syncopation_one).',
+    'contextExplain_syncopation-stress_barline':
+      'The note on {{onset}} in $t(glossary:measure_one) {{measure}} is tied over the $t(glossary:barline_one): a $t(glossary:syncopation_one).',
+    'contextExplain_syncopation-stress_none':
+      'Every note that begins after the beat ends before the next strong point. There is no $t(glossary:syncopation_one) here.',
+    'contextOption_stress-beat3': 'Over beat 3',
+    'contextOption_stress-barline': 'Over the $t(glossary:barline_one)',
+    'contextOption_stress-none': 'Over no strong point',
+    contextQuestion_hemiola:
+      'How are the six beats of these two 3/4 $t(glossary:measure_other) grouped?',
+    contextHint1_hemiola:
+      'Look at where the notes begin, not only at the $t(glossary:barline_other).',
+    contextHint2_hemiola:
+      'Three notes of equal length across both $t(glossary:measure_other), one of them tied over the $t(glossary:barline_one), make three groups of two.',
+    contextExplain_hemiola:
+      'Each $t(glossary:measure_one) begins with a new note, and no note crosses the $t(glossary:barline_one): two groups of three, as written.',
+    contextExplain_hemiola_hemiola:
+      'The notes begin on beats 1, 3 and 5 and last two beats each; one is tied over the $t(glossary:barline_one). This makes three groups of two, a hemiola.',
+    'contextOption_grouping-3-3': 'Two groups of three (3+3)',
+    'contextOption_grouping-2-2-2': 'Three groups of two (2+2+2), hemiola',
+    'contextQuestion_chord-doubling': 'Which chord member is doubled in this four-part chord?',
+    'contextHint1_chord-doubling': 'Identify the chord from the bass.',
+    'contextHint2_chord-doubling':
+      'Count which note name appears twice, even in different octaves.',
+    'contextExplain_chord-doubling':
+      'The chord is a {{chord}}. {{tone}} appears twice, so the doubled chord member is {{role}}.',
+    'contextQuestion_voice-range': 'Which voice lies outside its range?',
+    'contextHint1_voice-range':
+      'Soprano and alto are in the upper $t(glossary:staff_one), tenor and bass in the lower; the higher note belongs to the upper voice in each.',
+    'contextHint2_voice-range':
+      'Ranges at this level: soprano {{soprano}}, alto {{alto}}, tenor {{tenor}}, bass {{bass}}.',
+    'contextExplain_voice-range':
+      '{{voice}}: {{pitch}} lies outside the range {{low}} to {{high}}. The other voices lie within their ranges.',
+    'contextQuestion_modulation-confirm':
+      'Does a cadence confirm a new $t(glossary:tonicFunction), or does the progression return to {{key}}?',
+    'contextHint1_modulation-confirm':
+      'Look for the $t(glossary:secondaryDominant_one): a dominant seventh chord that is not V⁷ of {{key}}.',
+    'contextHint2_modulation-confirm':
+      'Check the last two chords: on which $t(glossary:tonicFunction) does the V⁷–I cadence end?',
+    'contextExplain_modulation-confirm_modulation':
+      'The progression ends with V⁷–I in {{final}}. This cadence confirms {{final}} as the new key: a modulation.',
+    'contextExplain_modulation-confirm_tonicization':
+      'The progression returns to {{key}} with V⁷–I. The $t(glossary:secondaryDominant_one) only briefly highlighted a chord: a $t(glossary:tonicization).',
+    'contextOption_tonal-modulation':
+      'Modulation: a cadence confirms the new $t(glossary:tonicFunction)',
+    'contextOption_tonal-tonicization':
+      '$t(glossary:tonicization_cap): the progression returns to the home key',
     contextDossier:
       'Fictional European teaching dossier: composition year {{year}}. Stated feature: {{feature}}. The piano example is an original teaching model.',
     contextDocument:

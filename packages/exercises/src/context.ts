@@ -46,6 +46,13 @@ import {
   isAdvancedContextTopic,
 } from './advanced-context.ts';
 import type { ChurchMode, EditionFinding } from './level-three-context.ts';
+import type { InstrumentId, ProgressionChord } from './rework-context.ts';
+import {
+  REWORK_CONTEXT_TOPICS,
+  generateReworkContext,
+  isReworkContextTopic,
+  reworkContextAnswer,
+} from './rework-context.ts';
 import type { FrequencyTuning, SonataSection } from './level-four-context.ts';
 import {
   LEVEL_FOUR_CONTEXT_TOPICS,
@@ -92,6 +99,7 @@ export const CONTEXT_TOPICS = [
   'clef-reading',
   ...LEVEL_THREE_CONTEXT_TOPICS,
   ...LEVEL_FOUR_CONTEXT_TOPICS,
+  ...REWORK_CONTEXT_TOPICS,
 ] as const;
 export type ContextTopic = (typeof CONTEXT_TOPICS)[number];
 export interface ContextParams {
@@ -114,6 +122,8 @@ export type ContextSource =
       readonly explainSyncopation?: true;
       /** Die Spezifikation erzeugt nur Grundstellung; Texte erwähnen dann keine Umkehrung. */
       readonly rootPosition?: true;
+      /** Nur `diatonic-seventh`: Tonart, auf die sich die Stufe bezieht. */
+      readonly key?: Key;
     }
   | {
       readonly kind: 'key';
@@ -139,7 +149,15 @@ export type ContextSource =
       readonly keys: readonly Key[];
     }
   | { readonly kind: 'partials'; readonly lower: number; readonly upper: number }
-  | { readonly kind: 'frequency'; readonly base: number; readonly tuning: FrequencyTuning };
+  | { readonly kind: 'frequency'; readonly base: number; readonly tuning: FrequencyTuning }
+  | {
+      readonly kind: 'progression';
+      readonly key: Key;
+      readonly chords: readonly ProgressionChord[];
+      readonly missing?: number;
+      readonly ask?: 'held' | 'resolved';
+    }
+  | { readonly kind: 'instrument'; readonly instrument: InstrumentId };
 export interface ContextItem {
   readonly type: 'CONTEXT_CHOICE';
   readonly topic: ContextTopic;
@@ -198,8 +216,21 @@ export function contextAnswer(item: ContextItem): string {
     if (item.source.kind !== 'score') throw new RangeError('Notenquelle für Analyse erforderlich');
     return advancedContextAnswer(item.topic, item.source.score);
   }
+  if (isReworkContextTopic(item.topic)) {
+    if (
+      item.source.kind !== 'score' &&
+      item.source.kind !== 'progression' &&
+      item.source.kind !== 'instrument'
+    )
+      throw new RangeError('Unpassende Kontextquelle');
+    const answer = reworkContextAnswer(item.topic, item.source);
+    if (!item.choices.includes(answer)) throw new RangeError('Lösung fehlt in den Optionen');
+    return answer;
+  }
   if (isLevelThreeContextTopic(item.topic)) {
     if (
+      item.source.kind === 'progression' ||
+      item.source.kind === 'instrument' ||
       item.source.kind === 'document' ||
       item.source.kind === 'sonata' ||
       item.source.kind === 'partials' ||
@@ -209,7 +240,12 @@ export function contextAnswer(item: ContextItem): string {
     return levelThreeContextAnswer(item.topic, item.source, item.choices);
   }
   if (isLevelFourContextTopic(item.topic)) {
-    if (item.source.kind === 'document' || item.source.kind === 'edition')
+    if (
+      item.source.kind === 'document' ||
+      item.source.kind === 'edition' ||
+      item.source.kind === 'progression' ||
+      item.source.kind === 'instrument'
+    )
       throw new RangeError('Unpassende Kontextquelle');
     const answer = levelFourContextAnswer(item.topic, item.source);
     if (!item.choices.includes(answer)) throw new RangeError('Lösung fehlt in den Optionen');
@@ -502,6 +538,15 @@ export function generateContext(params: ContextParams, rng: Rng): ContextItem {
     throw new RangeError('Ungültige Kontextparameter');
   const topic = rng.pick(params.topics);
   if (isAdvancedContextTopic(topic)) return generateAdvancedContext(topic, rng);
+  if (isReworkContextTopic(topic)) {
+    const item: ContextItem = {
+      type: 'CONTEXT_CHOICE',
+      topic,
+      ...generateReworkContext(topic, rng),
+    };
+    contextAnswer(item);
+    return item;
+  }
   if (isLevelThreeContextTopic(topic)) {
     const generated = generateLevelThreeContext(
       topic,

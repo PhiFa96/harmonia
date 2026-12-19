@@ -130,7 +130,6 @@ export function VoiceLeadingAnswerInput({
   });
   return (
     <View style={{ gap: SPACE.m }} testID="satb-editor">
-      <AppText tone="muted">{t('exercise.satbDraft')}</AppText>
       <AppText>
         {item.functions.map((f, i) => `${t('exercise.satbBar', { bar: i + 1 })}: ${f}`).join(' · ')}
       </AppText>
