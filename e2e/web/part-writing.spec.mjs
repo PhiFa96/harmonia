@@ -47,7 +47,8 @@ for (const locale of ['de-DE', 'en-US', 'en-GB']) {
       await page.goto('/part-writing');
       await startWithIntroduction(page, 'satz.l4.writing.bass.lesson', locale);
       const editor = page.getByTestId('satb-editor');
-      await expect(editor).toContainText(
+      await expect(editor).toContainText(locale.startsWith('de') ? '4 von 16' : '4 of 16');
+      await expect(editor).not.toContainText(
         locale.startsWith('de') ? 'Interner Entwurf' : 'Internal draft',
       );
       await page.getByTestId('satb-voice-bass').click();
@@ -128,7 +129,7 @@ test('stage 5 function tasks: complete three distinct keys and open the final tu
     await expect(check).toBeEnabled();
     await check.click();
     await expect(page.getByTestId('satb-findings')).toContainText(
-      'Bedingungen dieses Entwurfsprofils sind erfüllt',
+      'Alle Bedingungen dieser Aufgabe sind erfüllt',
     );
     await expect(page.getByTestId('satb-editor')).toContainText('Eine mögliche Lösung');
     await expect(page.getByTestId('satb-input-staff').getByRole('slider')).toHaveCount(0);
