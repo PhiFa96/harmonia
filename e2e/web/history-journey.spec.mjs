@@ -138,7 +138,14 @@ for (const locale of ['de-DE', 'en-US', 'en-GB']) {
           await expect(page.getByText(story.scene, { exact: true })).toBeVisible();
           await expect(page.getByText(story.modelCaption, { exact: true })).toBeVisible();
           await button(ui.source).click();
-          await expect(page.getByText(articleUi.draft, { exact: true })).toBeVisible();
+          await expect(page.getByText(articleUi.citedSection, { exact: true })).toBeVisible();
+          // Seit ADR 0090 sind die Quellartikel der Stufen 1–2 freigegeben und ohne Vorschauhinweis.
+          const sourceArticle = catalogue.knowledgeArticles.find(
+            (article) => article.id === stop.source.articleId,
+          );
+          await expect(page.getByText(articleUi.draft, { exact: true })).toHaveCount(
+            sourceArticle?.status === 'freigegeben' ? 0 : 1,
+          );
           const source = new URL(page.url()).searchParams;
           expect(source.get('articleId')).toBe(stop.source.articleId);
           expect(source.get('version')).toBe(
