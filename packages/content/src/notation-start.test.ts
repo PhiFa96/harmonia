@@ -15,6 +15,7 @@ import {
 import { midi } from '@harmonia/theory';
 import { catalogue, curriculumPlan, firstLesson } from './authoring.ts';
 import { publicCatalogue, resolveLesson } from './index.ts';
+import { expectOnlyStagesOneTwoPublic } from './testing/released-scope.ts';
 
 function required<T>(value: T | undefined): T {
   if (value === undefined) throw new Error('Testwert fehlt');
@@ -33,7 +34,7 @@ describe('Erste Notationseinheit in Stufe 1', () => {
       expect(content).toMatchObject({
         // M5-K6 N-1d: alle drei Lesesätze haben einen geänderten Hinweis 1.
         contentVersion: 40,
-        status: 'in_pruefung',
+        status: 'freigegeben',
       });
       expect(content.introduction).toHaveLength(cards);
       expect(content.exercises).toHaveLength(count);
@@ -89,21 +90,19 @@ describe('Erste Notationseinheit in Stufe 1', () => {
     expect(records).toHaveLength(3);
     for (const record of records) expect(record.skillIds).toEqual(expected);
   });
-  it('hält sieben neue Karten und den vierteiligen Artikel samt Kursdaten intern', () => {
+  it('hält sieben neue Karten und den vierteiligen Artikel samt Kursdaten (seit ADR 0090 öffentlich)', () => {
     expect(
       catalogue.knowledgeCards.filter((card) => card.id.startsWith('notation.l1.staff.')),
     ).toHaveLength(7);
     const article = required(
       catalogue.knowledgeArticles.find((value) => value.id === 'notation.l1.staff.article'),
     );
-    expect(article.status).toBe('in_pruefung');
+    expect(article.status).toBe('freigegeben');
     expect(article.sections).toHaveLength(4);
     const published = publicCatalogue(catalogue);
-    expect(published.lessons).toHaveLength(0);
-    expect(published.knowledgeCards).toHaveLength(0);
-    expect(published.knowledgeArticles).toHaveLength(0);
+    expectOnlyStagesOneTwoPublic(catalogue, published);
     for (const [name] of lessons)
-      expect(resolveLesson(published, `notation.l1.staff.${name}`)).toBeUndefined();
+      expect(resolveLesson(published, `notation.l1.staff.${name}`)).toBeDefined();
   });
   it('erhält die bisherige Lektion und erhöht nur den Katalog und seinen Plan', () => {
     expect(firstLesson).toMatchObject({

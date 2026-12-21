@@ -363,7 +363,11 @@ test('K2-Teilbogen behält die Originalzeilen und der Import weist veraltete Tes
   const existing = JSON.parse(logBytes);
   try {
     copyFileSync(paths.log, join(temp, 'release-log.json'));
-    for (const report of new Set(existing.entries.flatMap(({ reports }) => reports))) {
+    const provisional = existing.provisionalReleases ?? [];
+    for (const report of new Set([
+      ...existing.entries.flatMap(({ reports }) => reports),
+      ...provisional.flatMap(({ reports, decision }) => [...reports, decision]),
+    ])) {
       mkdirSync(dirname(join(temp, report)), { recursive: true });
       copyFileSync(join(root, report), join(temp, report));
     }

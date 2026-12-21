@@ -42,7 +42,9 @@ describe('P4.10 internal course integration', () => {
         .filter((u) => u.id.endsWith('.writing'))
         .every((u) => u.status === 'locked'),
     ).toBe(true);
-    expect(publicCatalogue(catalogue).lessons).toEqual([]);
+    expect(
+      publicCatalogue(catalogue).lessons.filter((lesson) => lesson.id.includes('.writing.')),
+    ).toEqual([]);
     expect(
       catalogue.exerciseSets
         .filter((set) => set.id.includes('.writing.'))

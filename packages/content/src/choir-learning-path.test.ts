@@ -21,6 +21,7 @@ import {
   expectedAnswer,
 } from '@harmonia/exercises';
 import type { RatingSnapshot } from '@harmonia/exercises';
+import { withoutReleases } from './testing/released-scope.ts';
 
 const unitId = 'aural.l4.choir';
 const voices = ['soprano', 'alto', 'tenor', 'bass'] as const;
@@ -132,7 +133,9 @@ describe('independent choir lessons with explicit prerequisites', () => {
       'open',
       'completed',
     ]);
-    expect(learningPath(publicCatalogue(catalogue), [...otherProgress, receipt])).toEqual([]);
+    expect(
+      learningPath(publicCatalogue(withoutReleases(catalogue)), [...otherProgress, receipt]),
+    ).toEqual([]);
   });
 
   it('rejects unknown lesson ordering values instead of silently dropping them', () => {
@@ -230,7 +233,9 @@ describe.each(voices)('%s: independent mixed plan, offline replay and server evi
     });
     for (const contentVersion of [25, 27, 29])
       expect(() => validateLearningEvent(catalogue, { ...event, contentVersion })).toThrow();
-    expect(() => validateLearningEvent(publicCatalogue(catalogue), event)).toThrow();
+    expect(() =>
+      validateLearningEvent(publicCatalogue(withoutReleases(catalogue)), event),
+    ).toThrow();
   });
 
   it('allows skipping but requires a sung task for the same mixed result on client and server', () => {

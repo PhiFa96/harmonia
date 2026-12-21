@@ -559,11 +559,22 @@ check(
     .length,
   0,
 );
-check('Öffentlicher Katalog enthält keinen Entwurf', publicCatalogue(catalogue).lessons.length, 0);
+// ADR 0090: genau die freigegebenen Lektionen (Stufen 1–2) sind öffentlich.
+check(
+  'Öffentlicher Katalog enthält keinen Entwurf',
+  publicCatalogue(catalogue).lessons.length,
+  catalogue.lessons.filter((lesson) => lesson.status === 'freigegeben').length,
+);
+const draftLesson = catalogue.lessons.find((lesson) => lesson.status !== 'freigegeben');
 check(
   'Unveröffentlichte Lektion nicht auflösbar',
-  resolveLesson(publicCatalogue(catalogue), firstLesson.id),
+  draftLesson && resolveLesson(publicCatalogue(catalogue), draftLesson.id),
   undefined,
+);
+check(
+  'Freigegebene Lektion auflösbar',
+  resolveLesson(publicCatalogue(catalogue), firstLesson.id)?.id,
+  firstLesson.id,
 );
 check(
   'Versionierte Lektion mit zehn Aufgaben',

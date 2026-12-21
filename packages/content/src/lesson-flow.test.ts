@@ -17,6 +17,8 @@ import {
   itemVariantKey,
 } from '@harmonia/exercises';
 import type { LessonSession } from '@harmonia/exercises';
+import { withoutReleases } from './testing/released-scope.ts';
+import { publicCatalogue } from './catalogue.ts';
 
 const plan = lessonPlan(catalogue, 'notation.l1.staff.positions');
 if (!plan) throw new Error('Plan fehlt');
@@ -65,7 +67,8 @@ describe('Mischung mit vorausgesetztem Wissen', () => {
     expect(
       definition.exercises.filter((_, i) => !definition.repetitionIndices.includes(i)),
     ).toHaveLength(definition.newCount);
-    expect(lessonPlan(published, definition.id)).toBeUndefined();
+    expect(lessonPlan(publicCatalogue(withoutReleases(catalogue)), definition.id)).toBeUndefined();
+    expect(lessonPlan(published, definition.id)).toBeDefined();
   });
   it.each(catalogue.lessons.map((l) => [l.id]))(
     '%s lässt sich einschließlich der Mischung kanonisch nachrechnen',

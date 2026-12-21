@@ -21,6 +21,7 @@ import {
   startLessonReview,
 } from '@harmonia/exercises';
 import { keyFifths } from '@harmonia/theory';
+import { withoutReleases } from './testing/released-scope.ts';
 
 const unitId = 'scales.l2.key-reading';
 const choirId = 'aural.l4.choir';
@@ -84,7 +85,7 @@ describe('key-signature reading without a bass-clef prerequisite (C8)', () => {
     expect(visited.has('notation.bass-natural')).toBe(false);
     expect(visited.has('notation.write-pitch')).toBe(false);
     expect(resolveLesson(catalogue, `${unitId}.lesson`)?.exercises).toHaveLength(10);
-    expect(publicCatalogue(catalogue).units.some((unit) => unit.id === unitId)).toBe(false);
+    expect(publicCatalogue(catalogue).units.some((unit) => unit.id === unitId)).toBe(true);
   });
 
   it('uses ten treble-only recognition questions, with independent C/G/D/F/B-flat answers', () => {
@@ -199,7 +200,9 @@ describe('key-signature reading without a bass-clef prerequisite (C8)', () => {
         wrong ? ['locked', 'locked', 'locked', 'locked'] : ['open', 'open', 'locked', 'locked'],
       );
       expect(() => validateLearningEvent(catalogue, { ...event, contentVersion: 27 })).toThrow();
-      expect(() => validateLearningEvent(publicCatalogue(catalogue), event)).toThrow();
+      expect(() =>
+        validateLearningEvent(publicCatalogue(withoutReleases(catalogue)), event),
+      ).toThrow();
       const oldReading = { ...checked, passed: true, contentVersion: 27 };
       expect(
         learningPath(catalogue, [...withoutBass, oldReading])

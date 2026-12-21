@@ -120,16 +120,27 @@ try {
     'Europe/Berlin',
   );
   if (process.argv.includes('--published')) {
+    // Seit ADR 0090 sind die Stufen 1–2 freigegeben; Entwurf ist die erste nicht freigegebene Lektion.
+    const draftDefinition = resolveLesson(
+      catalogue,
+      catalogue.lessons.find((value) => value.status !== 'freigegeben').id,
+    );
+    let draftSession = createLessonSession(draftDefinition, 'draft-sync');
+    for (const item of draftSession.initial.items)
+      draftSession = nextLessonExercise(answerLesson(draftSession, expectedAnswer(item)));
+    const draftEvent = lessonEvent('draft-' + randomUUID(), draftSession, 1000, 2000);
     assert.equal(
-      (await sync(a.token, [one])).status,
+      (await sync(a.token, [draftEvent])).status,
       422,
       'Öffentliche Funktion akzeptiert keine Entwurfslektion',
     );
     assert.equal(
-      (await sync(a.token, [readingEvent])).status,
-      422,
-      'Neue Vorzeichenlektion bleibt im öffentlichen Modus gesperrt',
+      (await sync(a.token)).data.rows.length,
+      0,
+      'Keine Entwurfsgutschrift im öffentlichen Modus',
     );
+    const released = await sync(b.token, [one, readingEvent]);
+    assert.equal(released.status, 200, 'Freigegebene Lektionen der Stufen 1–2 werden angenommen');
     assert.equal(
       (await sync(a.token)).data.rows.length,
       0,

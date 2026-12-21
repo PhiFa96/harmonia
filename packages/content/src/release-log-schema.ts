@@ -40,9 +40,25 @@ export const releaseEntrySchema = z.strictObject({
   result,
   remark: z.string().optional(),
 });
+/**
+ * Product decision (ADR 0090): the listed records may be released with a passed
+ * first round only. It covers first-round entries dated on or before `date`;
+ * later content changes need a new decision or a regular second round.
+ */
+export const provisionalReleaseSchema = z.strictObject({
+  decision: z.string().regex(/^docs\/decisions\/\d{4}-[a-z0-9-]+\.md$/u),
+  decidedBy: reviewer,
+  date: z.iso.date(),
+  reports: reports.refine((values) => values.length > 0),
+  ids: z
+    .array(contentIdSchema)
+    .min(1)
+    .refine((values) => new Set(values).size === values.length, 'IDs doppelt'),
+});
 export const releaseLogSchema = z.strictObject({
   schemaVersion,
   entries: z.array(releaseEntrySchema),
+  provisionalReleases: z.array(provisionalReleaseSchema).optional(),
 });
 
 export const reviewSheetSchema = z.strictObject({
@@ -56,4 +72,5 @@ export const reviewSheetSchema = z.strictObject({
     .min(1),
 });
 
+export type ProvisionalRelease = z.infer<typeof provisionalReleaseSchema>;
 export type ReleaseEntry = z.infer<typeof releaseEntrySchema>;

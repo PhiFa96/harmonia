@@ -793,7 +793,10 @@ try {
       200,
       'Lösungsmodus erst mit passendem Versuchsnachweis',
     );
-    const lesson = catalogue.lessons[0];
+    // Seit ADR 0090 ist Stufe 1 öffentlich; im öffentlichen Modus prüft eine Entwurfslektion die Grenze.
+    const lesson = process.argv.includes('--published')
+      ? catalogue.lessons.find((value) => value.status !== 'freigegeben')
+      : catalogue.lessons[0];
     const lessonSource = {
       kind: 'lesson',
       lessonId: lesson.id,

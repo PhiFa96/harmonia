@@ -43,6 +43,8 @@ Andere Maschinen installieren Chromium für die gepinnte Playwright-Version mit 
 
 `tools/qa/budgets.json` ist die technische Größenwache. Ausgangsmessung des öffentlichen P2.22-Exports: 5.371.782 Byte Web-JavaScript insgesamt, 1.278.305 Byte Gzip-Potenzial; 686.098 Byte MP3s. Die Größenwache summiert alle Webchunks einschließlich nachgeladener SDKs/Worker, nicht nur die Entrydatei. Native Entrydateien werden je Plattform getrennt gemessen; Hermes und Debug-JavaScript nicht als identische Formate vergleichen.
 
+Nachtrag 21.12.2026 (ADR 0090): Mit den freigegebenen Stufen 1–2 enthält der öffentliche Export erstmals Inhalte (Katalog rund 0,37 MB, Texte rund 0,46 MB roh). Gemessen im Produktions-Export `full-v1`: 6.893.785 Byte roh, 1.697.513 Byte Gzip-Potenzial. Die Webbudgets steigen deshalb auf 8 MiB roh und 2 MiB Gzip. Die Ziele für Start (< 3 s) und Lektionsladen (< 1 s) bleiben und werden auf echten Geräten gemessen.
+
 Der Vorschau-Server liefert für unterstützte Text-/WASM-Dateien Gzip nur bei entsprechender Anforderung, respektiert `gzip;q=0`, setzt `Vary: Accept-Encoding` und liefert HEAD ohne Body. COOP/COEP bleiben für SQLite-WASM erhalten. Ein späterer Webhost muss seine eigene Kompression/Cache-/Sicherheitskonfiguration tatsächlich prüfen.
 
 ## Mobile Abnahme: vorbereitet, nicht durchgeführt

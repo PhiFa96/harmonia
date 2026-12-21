@@ -17,6 +17,7 @@ import {
 } from '@harmonia/exercises';
 import type { ExerciseItem } from '@harmonia/exercises';
 import { formatPitch } from '@harmonia/theory';
+import { expectOnlyStagesOneTwoPublic } from './testing/released-scope.ts';
 function required<T>(v: T | undefined): T {
   if (v === undefined) throw new Error('Fehlt');
   return v;
@@ -78,11 +79,7 @@ describe('Stufe 2 vollständig intern', () => {
     // M5 N-B4: orchestration.transposing zeigt zwei Transpositionen (Horn in F, Altsaxophon in Es).
     expect(catalogue.knowledgeCards.flatMap((c) => c.examples)).toHaveLength(470);
     expect(catalogue.knowledgeArticles).toHaveLength(63);
-    expect(publicCatalogue(catalogue)).toMatchObject({
-      lessons: [],
-      knowledgeCards: [],
-      knowledgeArticles: [],
-    });
+    expectOnlyStagesOneTwoPublic(catalogue, publicCatalogue(catalogue));
   });
   it.each(lessons.map((l) => l.id))(
     '%s: 100 vollständige Fehler- und Wiederholungsdurchgänge',

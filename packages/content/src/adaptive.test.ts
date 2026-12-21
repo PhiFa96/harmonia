@@ -31,6 +31,7 @@ import {
   evaluateExercise,
 } from '@harmonia/exercises';
 import type { RatingSnapshot, PlacementAction } from '@harmonia/exercises';
+import { withoutReleases } from './testing/released-scope.ts';
 
 const at = 1_000_000;
 function required<T>(value: T | undefined | null): T {
@@ -186,7 +187,7 @@ describe('canonical adaptive plans', () => {
     expect(adaptive).toBeGreaterThan(withRepetitions * 0.8);
   }, 60_000);
   it('does not deliver draft sources from a public catalogue', () => {
-    const published = publicCatalogue(catalogue);
+    const published = publicCatalogue(withoutReleases(catalogue));
     expect(
       adaptiveLessonPlan(published, required(catalogue.lessons[0]).id, snapshot, at),
     ).toBeUndefined();
