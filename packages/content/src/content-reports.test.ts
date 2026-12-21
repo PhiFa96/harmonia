@@ -28,7 +28,8 @@ import {
   evaluateExercise,
   itemVariantKey,
 } from '@harmonia/exercises';
-import { resolveLesson } from './catalogue.ts';
+import { publicCatalogue, resolveLesson } from './catalogue.ts';
+import { withoutReleases } from './testing/released-scope.ts';
 
 const base = {
   id: '00000000-0000-4000-8000-000000000001',
@@ -190,7 +191,10 @@ describe('Reproduzierbare Inhaltsmeldungen und Feedback', () => {
       round: 'initial',
       index: 0,
     };
-    expect(() => resolveReportSource(published, source)).toThrow();
+    expect(() =>
+      resolveReportSource(publicCatalogue(withoutReleases(catalogue)), source),
+    ).toThrow();
+    expect(resolveReportSource(published, source)).toBeTruthy();
     expect(() => resolveReportSource(catalogue, { ...source, contentVersion: 9999 })).toThrow();
     expect(() => resolveReportSource(catalogue, { ...source, planKey: 'forged' })).toThrow();
     expect(() => resolveReportSource(catalogue, { ...source, index: 199 })).toThrow();

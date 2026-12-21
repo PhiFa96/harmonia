@@ -19,6 +19,7 @@ import {
 import type { ExerciseItem } from '@harmonia/exercises';
 import { catalogue, curriculumPlan } from './authoring.ts';
 import { publicCatalogue, resolveLesson } from './index.ts';
+import { expectOnlyStagesOneTwoPublic } from './testing/released-scope.ts';
 const units = [
   'aural.l1.pulse-rhythm',
   'aural.l1.pitch-intervals',
@@ -85,11 +86,7 @@ describe('Vollständige interne Stufe 1', () => {
       catalogue.knowledgeArticles.filter((a) => a.skillIds.some((id) => firstSkills.has(id))),
     ).toHaveLength(13);
     expect(curriculumPlan.contentVersion).toBe(catalogue.contentVersion);
-    expect(publicCatalogue(catalogue)).toMatchObject({
-      lessons: [],
-      knowledgeCards: [],
-      knowledgeArticles: [],
-    });
+    expectOnlyStagesOneTwoPublic(catalogue, publicCatalogue(catalogue));
   });
   it('vier Einheiten haben je 8/10/12 Aufgaben, neun Karten und eigene vollständige Beispiele', () => {
     const revised = new Set([
@@ -112,7 +109,7 @@ describe('Vollständige interne Stufe 1', () => {
       );
       for (const lesson of lessons) {
         expect(lesson).toMatchObject({
-          status: 'in_pruefung',
+          status: 'freigegeben',
           contentVersion:
             lesson.id === 'aural.l1.pitch-intervals.intervals'
               ? 37

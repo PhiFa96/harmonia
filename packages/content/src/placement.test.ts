@@ -18,6 +18,7 @@ import type {
 import { catalogue } from './authoring.ts';
 import { publicCatalogue } from './catalogue.ts';
 import { placementBank, placementRecommendations, placementFirstLesson } from './placement.ts';
+import { withoutReleases } from './testing/released-scope.ts';
 
 const bank = placementBank(catalogue);
 function wrongAnswer(item: ExerciseItem): string {
@@ -196,7 +197,7 @@ describe('Adaptive Einstufung im vollständigen ausgelieferten MVP-Katalog', () 
     ).toBe(true);
   });
   it('öffentliche Builds bekommen weder Entwurfsfragen noch Empfehlungen oder Entwurfs-IDs', () => {
-    const published = publicCatalogue(catalogue),
+    const published = publicCatalogue(withoutReleases(catalogue)),
       publicBank = placementBank(published);
     expect(publicBank.areas).toEqual([]);
     expect(() => createPlacement(publicBank, 'public')).toThrow();

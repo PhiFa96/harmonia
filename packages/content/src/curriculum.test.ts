@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { catalogue, curriculumPlan, firstLesson } from './authoring.ts';
 import { curriculumSkills, parseCurriculum } from './curriculum.ts';
 import { publicCatalogue } from './catalogue.ts';
+import { withoutReleases } from './testing/released-scope.ts';
 
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 const fresh = () => clone(curriculumPlan);
@@ -37,7 +38,7 @@ describe('Fähigkeitsplan mit internem Stufe-5-Satzentwurf', () => {
     expect(firstLesson.id).toBe('fundament.reading-and-listening.1');
     expect(firstLesson.contentVersion).toBe(40);
     expect(firstLesson.exercises).toHaveLength(10);
-    const published = publicCatalogue(catalogue);
+    const published = publicCatalogue(withoutReleases(catalogue));
     expect(published.skills).toEqual([]);
     expect(published.units).toEqual([]);
     expect(published.lessons).toEqual([]);

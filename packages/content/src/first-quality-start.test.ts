@@ -13,6 +13,7 @@ import {
 } from '@harmonia/exercises';
 import { catalogue, curriculumPlan } from './authoring.ts';
 import { exerciseSpecSchema, publicCatalogue, resolveLesson } from './index.ts';
+import { expectOnlyStagesOneTwoPublic } from './testing/released-scope.ts';
 function required<T>(value: T | undefined): T {
   if (value === undefined) throw new Error('Fehlt');
   return value;
@@ -26,7 +27,7 @@ describe('Erste Intervallqualitäten', () => {
     const lesson = required(resolveLesson(catalogue, `intervals.l1.first-qualities.${name}`));
     expect(lesson).toMatchObject({
       contentVersion: name === 'distance' ? 10 : 36,
-      status: 'in_pruefung',
+      status: 'freigegeben',
     });
     expect(lesson.introduction).toHaveLength(3);
     expect(lesson.exercises).toHaveLength(count);
@@ -79,11 +80,7 @@ describe('Erste Intervallqualitäten', () => {
       catalogue.knowledgeArticles.find((a) => a.id === 'intervals.l1.first-qualities.article')
         ?.sections,
     ).toHaveLength(9);
-    expect(publicCatalogue(catalogue)).toMatchObject({
-      lessons: [],
-      knowledgeCards: [],
-      knowledgeArticles: [],
-    });
+    expectOnlyStagesOneTwoPublic(catalogue, publicCatalogue(catalogue));
     expect(resolveLesson(catalogue, 'intervals.l1.size.numbers')?.contentVersion).toBe(9);
     expect(catalogue.skills.find((s) => s.id === 'interval.thirds')?.prerequisites).toEqual([
       'interval.generic-size',

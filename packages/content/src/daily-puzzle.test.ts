@@ -9,11 +9,14 @@ import {
   nextPuzzleReset,
   puzzleViewSchema,
 } from './daily-puzzle.ts';
+import { withoutReleases } from './testing/released-scope.ts';
+import { publicCatalogue } from './catalogue.ts';
 
 const bank = 'a'.repeat(64);
 describe('daily puzzles', () => {
   it('uses only released material in production and freezes a deterministic preview task', () => {
-    expect(rushPool(published)).toEqual([]);
+    expect(rushPool(publicCatalogue(withoutReleases(catalogue)))).toEqual([]);
+    expect(rushPool(published).length).toBeGreaterThan(0);
     const pool = rushPool(catalogue);
     const first = dailyPuzzleForDay(pool, bank, '2026-10-19');
     expect(first).toEqual(dailyPuzzleForDay(pool, bank, '2026-10-19'));

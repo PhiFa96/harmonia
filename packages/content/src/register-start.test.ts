@@ -15,6 +15,7 @@ import {
 } from '@harmonia/exercises';
 import { catalogue, curriculumPlan } from './authoring.ts';
 import { exampleSchema, exerciseSpecSchema, publicCatalogue, resolveLesson } from './index.ts';
+import { expectOnlyStagesOneTwoPublic } from './testing/released-scope.ts';
 
 function required<T>(value: T | undefined): T {
   if (value === undefined) throw new Error('Testwert fehlt');
@@ -33,7 +34,7 @@ describe('Dritte Notationseinheit: Register und Hilfslinien', () => {
       expect(lesson).toMatchObject({
         // M5-K6 N-1d: octaves und ledger haben einen geänderten Hinweis 1.
         contentVersion: name === 'match' ? 6 : 40,
-        status: 'in_pruefung',
+        status: 'freigegeben',
       });
       expect(lesson.introduction).toHaveLength(cards);
       expect(lesson.exercises).toHaveLength(count);
@@ -123,10 +124,7 @@ describe('Dritte Notationseinheit: Register und Hilfslinien', () => {
       required(curriculumPlan.units.find((unit) => unit.unitId === 'notation.l1.register'))
         .skillIds,
     ).toEqual(['notation.octave-register', 'notation.ledger-lines', 'notation.pitch-match']);
-    const output = publicCatalogue(catalogue);
-    expect(output.lessons).toHaveLength(0);
-    expect(output.knowledgeCards).toHaveLength(0);
-    expect(output.knowledgeArticles).toHaveLength(0);
+    expectOnlyStagesOneTwoPublic(catalogue, publicCatalogue(catalogue));
   });
   it('bewahrt neue Parameter und weist ungültige oder fachlich unpassende Vorgaben zurück', () => {
     const note = {

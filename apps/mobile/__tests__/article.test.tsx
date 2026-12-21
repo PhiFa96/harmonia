@@ -73,14 +73,15 @@ function open(href: string) {
     },
   );
 }
-it('öffnet die genaue Quelle, markiert Vorschau und zeigt ursprüngliche Beispiele', async () => {
+it('öffnet die genaue freigegebene Quelle und zeigt ursprüngliche Beispiele', async () => {
   const source = target();
   await open(source.href);
   await waitFor(() => {
     expect(screen.getByText(source.title)).toBeTruthy();
   });
   expect(screen.getByText('Zitierter Abschnitt')).toBeTruthy();
-  expect(screen.getByText(/Dieser Artikel wartet noch auf die fachliche Freigabe/)).toBeTruthy();
+  // ADR 0090: Stufe 1 ist freigegeben und zeigt keinen Vorschauhinweis mehr.
+  expect(screen.queryByText(/Dieser Artikel wartet noch auf die fachliche Freigabe/)).toBeNull();
   expect(screen.getByText('Artikelversion 34')).toBeTruthy();
   expect(mockPlay).not.toHaveBeenCalled();
   if (source.article.sections[0]?.examples.length) {
@@ -94,6 +95,14 @@ it('öffnet die genaue Quelle, markiert Vorschau und zeigt ursprüngliche Beispi
   await fireEvent.press(screen.getByText(source.text(other.headingKey)));
   expect(screen.getByText(source.text(other.bodyKey))).toBeTruthy();
   expect(screen.queryByText('Zitierter Abschnitt')).toBeNull();
+});
+it('markiert einen noch nicht freigegebenen Artikel als Vorschau', async () => {
+  const source = target('scales.l3.modes.article');
+  await open(source.href);
+  await waitFor(() => {
+    expect(screen.getByText(source.title)).toBeTruthy();
+  });
+  expect(screen.getByText(/Dieser Artikel wartet noch auf die fachliche Freigabe/)).toBeTruthy();
 });
 it('bewahrt britische Quellensprache bei deutscher Oberfläche', async () => {
   const source = target('rhythm.l1.values.article', 'en-GB', 1);

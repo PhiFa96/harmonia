@@ -48,7 +48,11 @@ describe('Stufe 3 als interner Entwurf', () => {
     expect(knowledgeArticles(catalogue, 'preview').filter(({ stage }) => stage === 3)).toHaveLength(
       12,
     );
-    expect(publicCatalogue(catalogue).lessons).toHaveLength(0);
+    expect(
+      publicCatalogue(catalogue).lessons.filter((entry) =>
+        lessons.some((lesson) => lesson.id === entry.id),
+      ),
+    ).toHaveLength(0);
   });
 
   it.each(lessons.map((lesson) => lesson.id))(

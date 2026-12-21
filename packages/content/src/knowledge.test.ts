@@ -13,12 +13,18 @@ import {
 } from './knowledge.ts';
 import { publicCatalogue } from './catalogue.ts';
 import type { ContentCatalogue } from './catalogue-schema.ts';
+import { withoutReleases } from './testing/released-scope.ts';
 const digest = (text: string) => Promise.resolve(createHash('sha256').update(text).digest('hex'));
 const text = (_locale: string, key: string) =>
   key.endsWith('Title') ? 'Original heading' : 'A short original section about music.';
 describe('Wissensbasis und Quellenidentität', () => {
   it('lässt unveröffentlichte Artikel vollständig aus dem öffentlichen Index weg', async () => {
-    const publicIndex = await buildKnowledgeSnapshot(catalogue, 'published', text, digest);
+    const publicIndex = await buildKnowledgeSnapshot(
+      withoutReleases(catalogue),
+      'published',
+      text,
+      digest,
+    );
     expect(publicIndex.chunks).toHaveLength(0);
     expect(publicIndex.articleCount).toBe(0);
   });
@@ -112,15 +118,21 @@ describe('Wissensbasis und Quellenidentität', () => {
       await resolveKnowledgeArticle({ ...catalogue, knowledgeArticles: [] }, target, text, digest),
     ).toBeNull();
     expect(
-      await resolveKnowledgeArticle(publicCatalogue(catalogue), target, text, digest),
+      await resolveKnowledgeArticle(
+        publicCatalogue(withoutReleases(catalogue)),
+        target,
+        text,
+        digest,
+      ),
     ).toBeNull();
   });
   it('kann einen freigegebenen Artikel vor den zugehörigen Lektionen veröffentlichen', async () => {
+    const unreleased = withoutReleases(catalogue);
     const approved: ContentCatalogue = {
-      ...catalogue,
-      areas: catalogue.areas.map((a) => ({ ...a, status: 'freigegeben' })),
-      skills: catalogue.skills.map((s) => ({ ...s, status: 'freigegeben' })),
-      knowledgeArticles: catalogue.knowledgeArticles.map((a) => ({ ...a, status: 'freigegeben' })),
+      ...unreleased,
+      areas: unreleased.areas.map((a) => ({ ...a, status: 'freigegeben' })),
+      skills: unreleased.skills.map((s) => ({ ...s, status: 'freigegeben' })),
+      knowledgeArticles: unreleased.knowledgeArticles.map((a) => ({ ...a, status: 'freigegeben' })),
     };
     const stages = Object.fromEntries(
       knowledgeArticles(approved, 'published').map(({ article, stage }) => [article.id, stage]),

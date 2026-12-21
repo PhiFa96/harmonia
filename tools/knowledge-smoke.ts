@@ -43,7 +43,13 @@ check(
     preview.chunks.filter((chunk) => chunk.stage === 5).length === 96,
   'All stage 1–5 articles and locales',
 );
-check(published.chunks.length === 0, 'Unreviewed articles cannot become public sources');
+const releasedStages = preview.chunks.filter((chunk) => chunk.stage <= 2);
+check(
+  published.chunks.length > 0 &&
+    published.chunks.length === releasedStages.length &&
+    published.chunks.every((chunk) => chunk.stage <= 2),
+  'Only released stage 1–2 articles become public sources (ADR 0090)',
+);
 check(
   knowledgeLane((key) =>
     key === 'HARMONIA_LOCAL_PREVIEW' ? 'true' : 'https://remote.supabase.co',

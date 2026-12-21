@@ -26,7 +26,12 @@ function show(plan) {
       ...entry.dependencies.map((id) => `Abhängigkeit unfreigegeben: ${id}`),
     ];
     console.log(
-      `${entry.kind}/${entry.id} · ${entry.status} · ${details.join('; ') || 'Nachweise vollständig'}`,
+      `${entry.kind}/${entry.id} · ${entry.status} · ${
+        details.join('; ') ||
+        (entry.provisional
+          ? 'Nachweise vollständig (vorläufig, ADR 0090)'
+          : 'Nachweise vollständig')
+      }`,
     );
   }
 }

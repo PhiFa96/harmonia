@@ -15,6 +15,7 @@ import {
 } from '@harmonia/exercises';
 import { catalogue, curriculumPlan } from './authoring.ts';
 import { exerciseSpecSchema, publicCatalogue, resolveLesson } from './index.ts';
+import { expectOnlyStagesOneTwoPublic } from './testing/released-scope.ts';
 
 function required<T>(value: T | undefined): T {
   if (value === undefined) throw new Error('Fehlt');
@@ -34,7 +35,7 @@ describe('Einfache Taktarten, Einzählen und Lesen', () => {
       const lesson = required(resolveLesson(catalogue, `rhythm.l1.simple-meter.${name}`));
       expect(lesson).toMatchObject({
         contentVersion: name === 'meter' ? 34 : 36,
-        status: 'in_pruefung',
+        status: 'freigegeben',
       });
       expect(lesson.introduction).toHaveLength(3);
       expect(lesson.exercises).toHaveLength(count);
@@ -118,11 +119,7 @@ describe('Einfache Taktarten, Einzählen und Lesen', () => {
       catalogue.knowledgeArticles.find((article) => article.id === 'rhythm.l1.simple-meter.article')
         ?.sections,
     ).toHaveLength(9);
-    expect(publicCatalogue(catalogue)).toMatchObject({
-      lessons: [],
-      knowledgeCards: [],
-      knowledgeArticles: [],
-    });
+    expectOnlyStagesOneTwoPublic(catalogue, publicCatalogue(catalogue));
     expect(catalogue.skills.find((skill) => skill.id === 'rhythm.count-in')?.prerequisites).toEqual(
       ['rhythm.meter-simple', 'rhythm.barlines'],
     );
