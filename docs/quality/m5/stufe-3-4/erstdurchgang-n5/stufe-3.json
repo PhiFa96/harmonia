@@ -1,0 +1,936 @@
+{
+  "schemaVersion": 2,
+  "round": "erst",
+  "reviewer": "claude-code",
+  "date": "2026-12-21",
+  "reports": ["docs/quality/m5/stufe-3-4/erstdurchgang-n5/stufe-3.md"],
+  "rows": [
+    {
+      "kind": "knowledgeArticles",
+      "id": "aural.l3.dictation.article",
+      "contentVersion": 49,
+      "fingerprint": "9b199a1cbed7b0d0bf6a2d5720d2edcaeade0449a14c31a92a7b3eef51ae96a5",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Abschnitte = geänderte Karten; alle Beschriftungen und Texte DE/US/GB geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "aural.l3.dictation.card-contour",
+      "contentVersion": 49,
+      "fingerprint": "92829eedbbf6e559dbecba26022a53b97ec46b9b7d6ee0a1606f3b9fd04422b1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "aural.l3.dictation.card-errorcheck",
+      "contentVersion": 49,
+      "fingerprint": "d8eece046d601b764886ab99b9132f269eb87231541d2afd35c785ea9051deac",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "aural.l3.dictation.card-rhythm",
+      "contentVersion": 49,
+      "fingerprint": "ee389b48b93bc72c50914158a38ff2b7540919d0a3711b1a82902b5d78a83eb5",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l3.dictation.lesson1",
+      "contentVersion": 50,
+      "fingerprint": "c5378d690f7c5f89f5d35f5ca8bea875ba94482af1f9613a1d4af07fbf9f6951",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l3.dictation.lesson2",
+      "contentVersion": 49,
+      "fingerprint": "3d97b27c450f1ce53c1d9b537c0faea7e0f23663c7bf7954739b6a74cc5fb83d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l3.dictation.lesson2.exercises",
+      "contentVersion": 49,
+      "fingerprint": "92d1a6bfd79ef1f842bf5f71d1295677c7759721bc2eb2157ddbbadb57467ab8",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-2 behoben: zehn Rhythmen der Stufe 3 mit distinctTasks; keine Wiederholung im Durchgang. Fehlende Einsätze sind nachgemessene Tonwiederholungen."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l3.dictation.lesson3",
+      "contentVersion": 50,
+      "fingerprint": "c81a8778d14678f44c9ee60287eead8035a41eb2e11850cd05ba070982496252",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "chords.l3.sevenths.article",
+      "contentVersion": 49,
+      "fingerprint": "3326d4a9042d26d79a42f7341f292e220b5cc1ecc641c92ae32e26ea3dd9bb11",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Abschnitte = geänderte Karten; alle Beschriftungen und Texte DE/US/GB geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "chords.l3.sevenths.card-dominantseventh",
+      "contentVersion": 49,
+      "fingerprint": "c5296b85f08ce6bc1b4112753091541f5811e45b9f5c15c1963396aaeafc587c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "chords.l3.sevenths.card-halfdiminished",
+      "contentVersion": 49,
+      "fingerprint": "69cd9028a47fc3a1999086aab7aa1f39ab619441a2f0c806b58f39c333c20379",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "chords.l3.sevenths.card-majorseventh",
+      "contentVersion": 49,
+      "fingerprint": "82e4bad429738013c512d1ce9e2bdbc187e2643c7133f07dc8065fb7889b11e2",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "chords.l3.sevenths.card-minorseventh",
+      "contentVersion": 49,
+      "fingerprint": "6f8c574ca14e98bc6ca692f04a1a7eb5c9a0946adab9841f7133c4c1701a075a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "lessons",
+      "id": "chords.l3.sevenths.lesson1",
+      "contentVersion": 50,
+      "fingerprint": "2ba8b8c58e422ddbb6b887b5d7ae6f7276698243e8a3c1805bb32f585827a482",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "lessons",
+      "id": "chords.l3.sevenths.lesson3",
+      "contentVersion": 49,
+      "fingerprint": "f48c1892150f69888a4de6ab8b0705dc703151051fb5ddaceb632e5ad7fdb8f0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "chords.l3.sevenths.lesson3.exercises",
+      "contentVersion": 49,
+      "fingerprint": "dcf90b1d86a730057bdcc37f902994fad0448ac0eead012b5522efc34bc06f53",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-3 behoben: neue Quelle diatonic-seventh (Stufe eines Vierklangs in Dur), 64 Seeds gegen tonal nachgerechnet; Klangmeldungen ohne Anschlag (Detektor)."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "forms.l3.designs.article",
+      "contentVersion": 49,
+      "fingerprint": "944ccd2fe5e92bd9a1115f129609df5b3791addd455e94359db92c74a69e1321",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Abschnitte = geänderte Karten; alle Beschriftungen und Texte DE/US/GB geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "forms.l3.designs.card-binary",
+      "contentVersion": 49,
+      "fingerprint": "3dfc79e6f57991bc017ccd3ef3ee6cd1e3e5ce638fbeccf06f83cb772e09c0c3",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "forms.l3.designs.card-rondo",
+      "contentVersion": 49,
+      "fingerprint": "4fdb8ad14aa5681e30d4b90693497e4ee8ad0586daf28ccca316668a41bd7250",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-5 und H3-6 behoben: „gleich viele Takte“; en Plural „Measures/Bars 1, 3 and 5“."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "forms.l3.designs.card-ternary",
+      "contentVersion": 49,
+      "fingerprint": "a49e1af403aa1cbd8d9aa9d73b15560980857d2cd4a0d341eb7aedd1bf292399",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "forms.l3.designs.card-variation",
+      "contentVersion": 49,
+      "fingerprint": "9bc108c848460ee071788dda112624b2206b5b5e09b55028079a57b94a0553e8",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "lessons",
+      "id": "forms.l3.designs.lesson1",
+      "contentVersion": 49,
+      "fingerprint": "b659a82bbec8956b6e4d18698a1cd74eee727311a77a97783cc663a3f6a8c2b6",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "forms.l3.designs.lesson1.exercises",
+      "contentVersion": 49,
+      "fingerprint": "52588d390a85d000bae69b3fc237773afa0af6bf571cfcbc69256e190cd10108",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Nur über geänderte Begriffstexte (H3-7) neu: Nachrechnung 64 Seeds ohne Abweichung, Texte DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "forms.l3.designs.lesson2",
+      "contentVersion": 49,
+      "fingerprint": "5ff5b8bc9aa5c8e3f360f53ca03ec474ff9b31dc778680eb51d36f33a8542f1a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "forms.l3.designs.lesson2.exercises",
+      "contentVersion": 49,
+      "fingerprint": "f30a4db8379dd921216d161f71400f4d688207c6fc8bca5e538e3c800d9b024c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Nur über geänderte Begriffstexte (H3-7) neu: Nachrechnung 64 Seeds ohne Abweichung, Texte DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "forms.l3.designs.lesson3",
+      "contentVersion": 49,
+      "fingerprint": "2bb9704867366f5ab7fbd41f3fca0900b3a827ddacd8dfd8761642e74d796f22",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "forms.l3.designs.lesson3.exercises",
+      "contentVersion": 49,
+      "fingerprint": "fbfbaf62927f4c4293f57136ed40830d528bc02938ec557e5077c2a1dd4efed4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Nur über geänderte Begriffstexte (H3-7) neu: Nachrechnung 64 Seeds ohne Abweichung, Texte DE/US/GB gelesen."
+    },
+    {
+      "kind": "units",
+      "id": "forms.l3.phrases",
+      "contentVersion": 49,
+      "fingerprint": "ea002e62f3675763b4004fb16afe20eeff585efe11ecd01b644553eec732de26",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Titel mit Glossarbegriff „motif“ (H3-7), DE/US/GB geprüft."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "forms.l3.phrases.article",
+      "contentVersion": 49,
+      "fingerprint": "fb42d8e8b56d75d644b2d16c25cd15803c9e270a613217531126709c511a3e78",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Abschnitte = geänderte Karten; alle Beschriftungen und Texte DE/US/GB geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "forms.l3.phrases.card-antecedent",
+      "contentVersion": 49,
+      "fingerprint": "5b43c2cd37d06e317a05e23f662e58c591da20f991c16970cacd509a4958d7e5",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "forms.l3.phrases.card-consequent",
+      "contentVersion": 49,
+      "fingerprint": "a2f36bb3f453284d87eaed7117c2edaedcc7764d1e5968114b8e575b43d2b01e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "forms.l3.phrases.card-motive",
+      "contentVersion": 49,
+      "fingerprint": "28492bdd74f07278f97d4e132fb2b92c64bdb53664f1c49113d92d0db55a98bc",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "forms.l3.phrases.card-phrase",
+      "contentVersion": 49,
+      "fingerprint": "5a71369505e7e00706ed232cba8f8c7198be4c7ff6e9f5758c411cf86bb2a0f4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "lessons",
+      "id": "forms.l3.phrases.lesson1",
+      "contentVersion": 49,
+      "fingerprint": "559f3aefb703377848e86be3ad28b508055da16ff58b40fae3a1ae0581030309",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "forms.l3.phrases.lesson1.exercises",
+      "contentVersion": 49,
+      "fingerprint": "24426a5f3eb0f3b4ada3e3069dad8b3db1f7594f31b39e8626f55622ea98b7d2",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-7 behoben: „motif“ einheitlich über das Glossar. Nachrechnung 64 Seeds ohne Abweichung."
+    },
+    {
+      "kind": "lessons",
+      "id": "forms.l3.phrases.lesson2",
+      "contentVersion": 49,
+      "fingerprint": "5e370813ae06a5b28a78ae79f1807933844ae9c09ff65ca204bfa01f36276d27",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "forms.l3.phrases.lesson2.exercises",
+      "contentVersion": 49,
+      "fingerprint": "846454c6a720900c11e285e9833036ba15606d2a755d32004572c44398ccf8f9",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-7 behoben: „motif“ einheitlich über das Glossar. Nachrechnung 64 Seeds ohne Abweichung."
+    },
+    {
+      "kind": "lessons",
+      "id": "forms.l3.phrases.lesson3",
+      "contentVersion": 49,
+      "fingerprint": "89f0ff10ec2af335f47022c4cd4ed4c44f6d3b557093c59b9cce0b9365b293b2",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "forms.l3.phrases.lesson3.exercises",
+      "contentVersion": 49,
+      "fingerprint": "ad2213772d7acf4a04fbffc8a59521ed264375d09a5219fb5b8393eadfa4d557",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-7 behoben: „motif“ einheitlich über das Glossar. Nachrechnung 64 Seeds ohne Abweichung."
+    },
+    {
+      "kind": "skills",
+      "id": "forms.l3.phrases.s1",
+      "contentVersion": 49,
+      "fingerprint": "d017ec7c531e9bf56463935c019f4f577d62e671d87d1c149afedbbd72e66013",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Titel mit Glossarbegriff „motif“ (H3-7), DE/US/GB geprüft."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "harmony.l3.cadences.article",
+      "contentVersion": 49,
+      "fingerprint": "79ea0f63f48796e4a4d98858104035aea48861c60348f7df4ca962547f13222e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Abschnitte = geänderte Karten; alle Beschriftungen und Texte DE/US/GB geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "harmony.l3.cadences.card-authentic",
+      "contentVersion": 49,
+      "fingerprint": "d46ebb110e58861c2b96c8ffd6f96d2c50f25b3da6ee7c457b686b3df7a7cf6a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 und H3-4 behoben: Beschriftung nennt Akkorde und Stufen, gegen das Notenbild geprüft; Kadenzname über das Glossar."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "harmony.l3.cadences.card-deceptive",
+      "contentVersion": 49,
+      "fingerprint": "8d8484aa8b650669d291321de6ac7661cc5d362daa0f0facafc5799c155554cd",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 und H3-4 behoben: Beschriftung nennt Akkorde und Stufen, gegen das Notenbild geprüft; Kadenzname über das Glossar."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "harmony.l3.cadences.card-half",
+      "contentVersion": 49,
+      "fingerprint": "ecf44f04fc6721f7c3e167243dfc086cf7d6ceec84d10fc432e29fc21a3886a0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 und H3-4 behoben: Beschriftung nennt Akkorde und Stufen, gegen das Notenbild geprüft; Kadenzname über das Glossar."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "harmony.l3.cadences.card-keycontext",
+      "contentVersion": 49,
+      "fingerprint": "8157bfbe28c47e2a1c3a9cba31ef65cf5b7ab194271ad17e34b130dd9e5c8df4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-4 behoben: Kadenznamen über das Glossar (en-GB perfect/imperfect/interrupted)."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "harmony.l3.cadences.card-plagal",
+      "contentVersion": 49,
+      "fingerprint": "852ccedad49bb3f642c57bf8fe4753b947e2f6ad20f09d74076179cb57ec30cd",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 und H3-4 behoben: Beschriftung nennt Akkorde und Stufen, gegen das Notenbild geprüft; Kadenzname über das Glossar."
+    },
+    {
+      "kind": "lessons",
+      "id": "harmony.l3.cadences.lesson1",
+      "contentVersion": 49,
+      "fingerprint": "52aaffe66dc46e11799b04531612d9c81c8a60c97388dd63a8099e3beb13002e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "harmony.l3.cadences.lesson1.exercises",
+      "contentVersion": 49,
+      "fingerprint": "291fefee4b6769eca1c968d81f56bffac363c9a177520757c0c7135749746036",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Nur über Glossartexte neu: Nachrechnung 64 Seeds ohne Abweichung, Texte DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "harmony.l3.cadences.lesson2",
+      "contentVersion": 49,
+      "fingerprint": "5dad0310223ebbb0669322819362905fe9d45cfc3040bfcee3f1c58acf41246c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "harmony.l3.cadences.lesson2.exercises",
+      "contentVersion": 49,
+      "fingerprint": "ac77751154baa9165b617c446a7238b7366e01e670b30d337741d17ea416625e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Nur über Glossartexte neu: Nachrechnung 64 Seeds ohne Abweichung, Texte DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "harmony.l3.cadences.lesson3",
+      "contentVersion": 50,
+      "fingerprint": "d14b94bd332ad29ef9db2696dbfc8c9b7896f266852a63f87ede1ceece922850",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "skills",
+      "id": "harmony.l3.cadences.s1",
+      "contentVersion": 49,
+      "fingerprint": "c929691b0f7f2c8a192165bab20ab8e52233ed3a596227c8474bc80045b52346",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "H3-4 behoben: Fähigkeitstitel mit Glossarbegriffen, DE/US/GB geprüft."
+    },
+    {
+      "kind": "skills",
+      "id": "harmony.l3.cadences.s2",
+      "contentVersion": 49,
+      "fingerprint": "f609f685faf33bff99dfdcbffa1138780557a563983153a4b5a3924ccb34139d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "H3-4 behoben: Fähigkeitstitel mit Glossarbegriffen, DE/US/GB geprüft."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "harmony.l3.functions.article",
+      "contentVersion": 49,
+      "fingerprint": "757ad21432d0539451fb3c1a56144046b823298a3c829dac4e16ec2df26814e4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Abschnitte = geänderte Karten; alle Beschriftungen und Texte DE/US/GB geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "harmony.l3.functions.card-degreecontext",
+      "contentVersion": 49,
+      "fingerprint": "20a6d63139087308a615c71af6c4cae8606e2b2cdd0907b708a308eee98e6868",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "harmony.l3.functions.card-dominant",
+      "contentVersion": 49,
+      "fingerprint": "60d0e1c376141ee148d633c604e26ffe6fb3f62162a5bf6531da0cb9a033424d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "harmony.l3.functions.card-subdominant",
+      "contentVersion": 49,
+      "fingerprint": "a611edfa6277781fa9490cf8154ed3a2fdb31e9c0df83054cb75aed567466315",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "harmony.l3.functions.card-tonic",
+      "contentVersion": 49,
+      "fingerprint": "8263e6a3dd836c656f429376c87716a258820302e8b82d39c179acd4cf019215",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "lessons",
+      "id": "harmony.l3.functions.lesson1",
+      "contentVersion": 50,
+      "fingerprint": "aaf6698d6e74ecc292352ea9e3b54a8b5e4bcb1f858f67235d9711ede0debc09",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "lessons",
+      "id": "harmony.l3.functions.lesson2",
+      "contentVersion": 50,
+      "fingerprint": "320b60f1d47ca1dbb2ce5886b1affe567317ea28c7f160a80d271149fb2baaa2",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "lessons",
+      "id": "harmony.l3.functions.lesson3",
+      "contentVersion": 50,
+      "fingerprint": "326a9fef5cc395e35e088051227a946b0f21260c06e3ac9731d495c14e8f872b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "harmony.l3.modulation.article",
+      "contentVersion": 49,
+      "fingerprint": "977f1dc19599a7301a0c7d2dca8b593d41ce61027803a6eeba41725a54415f53",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Abschnitte = geänderte Karten; alle Beschriftungen und Texte DE/US/GB geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "harmony.l3.modulation.card-commontone",
+      "contentVersion": 49,
+      "fingerprint": "9920c3bbb8bb556a2619353bfbefc9a9a98bc123ad5efa63d5fb8060b22553ce",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "harmony.l3.modulation.card-newtonic",
+      "contentVersion": 49,
+      "fingerprint": "c97f486c1d9d02caf5d818738a94f005044e50ca2a91d1594ceeeb3dfb11ca0f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "harmony.l3.modulation.card-tonicization",
+      "contentVersion": 49,
+      "fingerprint": "7d5d2a417d47a5c8b8811fd2395518e989209f099e43f2aa454cea0ac6ae75c4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "lessons",
+      "id": "harmony.l3.modulation.lesson1",
+      "contentVersion": 50,
+      "fingerprint": "6c33697a3fe9df1c0f6b614747e23f20e7d6d9af1d69a8b0e9e2455f54becb3d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "lessons",
+      "id": "harmony.l3.modulation.lesson2",
+      "contentVersion": 50,
+      "fingerprint": "a50066c5b52640f48004a24916f411fb3f3ecc6221cb7f72129941d8e617e662",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "lessons",
+      "id": "harmony.l3.modulation.lesson3",
+      "contentVersion": 50,
+      "fingerprint": "1b5fecae3909e8cf15e2ae183632cd475bd14de99ae5fa7e77081f7cb68d73ba",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "history.l3.methods.article",
+      "contentVersion": 49,
+      "fingerprint": "c2e6850bd5010668097ca765beca70aa127bffeec05cb5cfe7559501229ea730",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung nennt die Töne des eigenen Klangmodells und sagt, was es nicht ist; gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l3.methods.card-edition",
+      "contentVersion": 49,
+      "fingerprint": "faa42b332fb781ca6ecf717030b05d1e4423529981c79d9e824173ddb3aa1756",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung nennt die Töne des eigenen Klangmodells und sagt, was es nicht ist; gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l3.methods.card-manuscript",
+      "contentVersion": 49,
+      "fingerprint": "d0784850af4acfb8f2b207b607f2c34e09b8bb089d0f37da95c1fbaa70973fdd",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung nennt die Töne des eigenen Klangmodells und sagt, was es nicht ist; gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l3.methods.card-oralhistory",
+      "contentVersion": 49,
+      "fingerprint": "cd3ae6195f432ec8d88926dde18b54a6a7b8bddff4dee78d20262e27276a7994",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung nennt die Töne des eigenen Klangmodells und sagt, was es nicht ist; gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l3.methods.card-recordingdate",
+      "contentVersion": 49,
+      "fingerprint": "58301514b7c3523cd67dd518aad7d56479ba47444eb1c5c7f58d76a5fa7ea41c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung nennt die Töne des eigenen Klangmodells und sagt, was es nicht ist; gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l3.methods.lesson1",
+      "contentVersion": 49,
+      "fingerprint": "5b64d832acfb56ebee9c75bd7e936572426c3249ad69578f063d9b5e10d0ba3a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l3.methods.lesson1.exercises",
+      "contentVersion": 49,
+      "fingerprint": "994a619198b4b609dd892f4b28233d9d38fccf3ead2c86f91aff9151a8736226",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "H3-9 behoben: Begriffe Handschrift, Edition, Aufnahmedatum, Zeitzeugeninterview passen zur Definition. Texte DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l3.methods.lesson2",
+      "contentVersion": 49,
+      "fingerprint": "834e1a01dd85371bfbf4e019c989dc6a956551d05045322b8ebb4396f90f0bff",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l3.methods.lesson2.exercises",
+      "contentVersion": 49,
+      "fingerprint": "fc015acfad0c0c0b74db50afc04e5ea34b146983377ac6d699168200256b063b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "H3-9 behoben: Begriffe Handschrift, Edition, Aufnahmedatum, Zeitzeugeninterview passen zur Definition. Texte DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l3.methods.lesson3",
+      "contentVersion": 49,
+      "fingerprint": "32c5d75e01873e99f33cb67494694bcf1835d8b91b09f229bd589fb00d0c2d9d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l3.methods.lesson3.exercises",
+      "contentVersion": 49,
+      "fingerprint": "68889a82f6efeac65d84cd27e3757460adf3a6adaef4698b88b60a08201562a0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "H3-9 behoben: Begriffe Handschrift, Edition, Aufnahmedatum, Zeitzeugeninterview passen zur Definition. Texte DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "instruments.l3.families.lesson3",
+      "contentVersion": 49,
+      "fingerprint": "25f4fc2d72a6b42dc332f08e326516d400b2f9300113b315eaeff795a3930004",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "instruments.l3.families.lesson3.exercises",
+      "contentVersion": 49,
+      "fingerprint": "83250e1de0d69c8c408c2ef4399e65c563504982f47907a1a2fdee2d4be37add",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "H3-8 behoben: neue Quelle instrument-family (Tonerzeugung statt Material), sechs Instrumente gegen eigene Tabelle geprüft, 64 Seeds ohne Abweichung."
+    },
+    {
+      "kind": "lessons",
+      "id": "instruments.l3.scores.lesson1",
+      "contentVersion": 49,
+      "fingerprint": "db164da223a96a75fea2a210dc1375bd1c4eeac29a9d67671c68d97d77aafd1b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "instruments.l3.scores.lesson1.exercises",
+      "contentVersion": 49,
+      "fingerprint": "89ce8a8c807106164b7a4377da2a91dada6c909b7a1aca7200f536d83e35495b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "H3-9 behoben: Begriffe Transposition, Partiturlesen passen zur Definition. Nachrechnung 64 Seeds ohne Abweichung."
+    },
+    {
+      "kind": "lessons",
+      "id": "instruments.l3.scores.lesson2",
+      "contentVersion": 49,
+      "fingerprint": "0b957721c18aa2575dbeea54f765b9c389be3dee1a1a5bc81508caec23d6c02b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "instruments.l3.scores.lesson2.exercises",
+      "contentVersion": 49,
+      "fingerprint": "cd5e7a7d6952636c3d8c5176e89d1350ea33b434b3f09debb5325f75b4541fba",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-9 behoben: Begriffe Transposition, Partiturlesen passen zur Definition. Nachrechnung 64 Seeds ohne Abweichung."
+    },
+    {
+      "kind": "lessons",
+      "id": "instruments.l3.scores.lesson3",
+      "contentVersion": 49,
+      "fingerprint": "be470371af6763067baadb7b07490b8968f51ea91d2168dc2ea36857dcb1831e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "instruments.l3.scores.lesson3.exercises",
+      "contentVersion": 49,
+      "fingerprint": "80813afc0d6924b9bdc026feba306334500d7f4da93e4d9732806ccbf2d4e995",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-9 behoben: Begriffe Transposition, Partiturlesen passen zur Definition. Nachrechnung 64 Seeds ohne Abweichung."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "jazzpop.l3.harmony.article",
+      "contentVersion": 50,
+      "fingerprint": "c2ee5148ddffbafc4bfdfc175f772a8ce0a029193f6184b1dc94a10ec0ff86b9",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Abschnitte = geänderte Karten; alle Beschriftungen und Texte DE/US/GB geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "jazzpop.l3.harmony.card-leadsheet",
+      "contentVersion": 49,
+      "fingerprint": "3855b752659eb8aeb473e09fb791e6cd87155ccbb82f504d52e25f764404f95b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-10 behoben: Endungen 7, maj7, m7, ø7 mit Beispielen; stimmt mit den Aufgaben der Lektion überein."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "jazzpop.l3.harmony.card-loop",
+      "contentVersion": 49,
+      "fingerprint": "e099a5610ed52bfb86c16fe8602f92be0db24bc08fd6de36b8cff6db2b645ac4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: C–a–F–G als I–vi–IV–V gegen das Notenbild geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "jazzpop.l3.harmony.card-twofiveone",
+      "contentVersion": 50,
+      "fingerprint": "cb07b4e1923790330f17fe6cb8d7a1050a8df10f45ab52b8040673f9daa6e69f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Dm7–G7–Cmaj7 gegen Notenbild und Symbole geprüft; en-Titel jetzt „The ii–V–I progression“ (Katalog 50)."
+    },
+    {
+      "kind": "lessons",
+      "id": "jazzpop.l3.harmony.lesson1",
+      "contentVersion": 50,
+      "fingerprint": "9bbcaf52d1f6c775c45ef93070add70a76e95311eafd4bef9699ee490d439314",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "lessons",
+      "id": "jazzpop.l3.harmony.lesson2",
+      "contentVersion": 50,
+      "fingerprint": "be39a2529dfb3cdb536d6fcf5cb6102875b206b98c422468ce8b1f2ed83105fe",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "jazzpop.l3.harmony.lesson2.exercises",
+      "contentVersion": 50,
+      "fingerprint": "94c6e521a55158f4c47fe92b4b0ce811bb24a24bbe5f92ecebfefa79ec63c21f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-9 und H3-11 behoben: Option „Lead Sheet“; neue Quelle two-five-one (fehlender Akkord in II–V–I), 64 Seeds vom Orakel nachgerechnet, Klang nachgemessen; en „ii–V–I“ (Katalog 50)."
+    },
+    {
+      "kind": "lessons",
+      "id": "jazzpop.l3.harmony.lesson3",
+      "contentVersion": 49,
+      "fingerprint": "f8f2aaf74037fb66d991f89b857c7316e7314c1ce842411b2d44925f85b77a52",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "jazzpop.l3.harmony.lesson3.exercises",
+      "contentVersion": 49,
+      "fingerprint": "557bb2f406947c826d8bfcd829414397dafe8fafce88bb1fa3f030ab11fca585",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-9 behoben: Option „Lead Sheet“. Nachrechnung 64 Seeds ohne Abweichung."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "scales.l3.modes.article",
+      "contentVersion": 49,
+      "fingerprint": "5f1215ca0ad1b3d21a18fca3bfe46bb5b892a92d837a7b3c491eb71343cf692c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Abschnitte = geänderte Karten; alle Beschriftungen und Texte DE/US/GB geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "scales.l3.modes.card-aeolian",
+      "contentVersion": 49,
+      "fingerprint": "afbd7438bc75329a86ff1d0b1107f3a124a8560271a33448b20be75bb66b8438",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "scales.l3.modes.card-dorian",
+      "contentVersion": 49,
+      "fingerprint": "fe79dc6d16bbcd4a373af25fee8fab8ee6303bed9cf8f989eba6a95352489683",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "scales.l3.modes.card-ionian",
+      "contentVersion": 49,
+      "fingerprint": "50a7f46b4afc983489ecd6409d84af767ad6027af3e937ebacddc877115ea068",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "scales.l3.modes.card-mixolydian",
+      "contentVersion": 49,
+      "fingerprint": "870a5bc63f425f6494a065f47e955e80cfbd3b77a955a722dc256188cd837ce4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H3-1 behoben: Beschriftung beschreibt das Beispiel; Töne, Stufen und Funktion gegen das Notenbild geprüft. DE/US/GB."
+    },
+    {
+      "kind": "lessons",
+      "id": "scales.l3.modes.lesson1",
+      "contentVersion": 50,
+      "fingerprint": "6245722fda256eb811acb355889a90d011916c36beeb178847e5ce016ca52ed0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "lessons",
+      "id": "scales.l3.modes.lesson2",
+      "contentVersion": 50,
+      "fingerprint": "e7778b053d0304ec815e6e609c5134e963f2f1d345c8eb54d84a1c482568f49a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    }
+  ]
+}

@@ -29,7 +29,11 @@ describe('P4.10 internal course integration', () => {
   it('contains six draft lessons across stages 4 and 5, with prerequisites and no public exercises', () => {
     const lessons = catalogue.lessons.filter((l) => l.id.includes('.writing.'));
     expect(lessons).toHaveLength(6);
-    expect(lessons.every((lesson) => lesson.status === 'entwurf')).toBe(true);
+    // Nach dem Erstdurchgang stehen die drei Satzlektionen der Stufe 4 auf `in_pruefung`, keine ist freigegeben.
+    expect(lessons.every((lesson) => lesson.status !== 'freigegeben')).toBe(true);
+    expect(
+      lessons.filter((l) => l.id.includes('.l5.')).every((lesson) => lesson.status === 'entwurf'),
+    ).toBe(true);
     // M5 N5 (H4-11): Satzrückmeldungen ohne „Entwurf“ heben alle sechs Satzlektionen auf 49.
     for (const lesson of lessons) expect(lesson.contentVersion).toBe(49);
     expect(curriculumPlan.units.filter((u) => u.unitId.endsWith('.writing'))).toHaveLength(2);

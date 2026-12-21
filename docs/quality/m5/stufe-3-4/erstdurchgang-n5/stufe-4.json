@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 2,
+  "round": "erst",
+  "reviewer": "claude-code",
+  "date": "2026-12-21",
+  "reports": ["docs/quality/m5/stufe-3-4/erstdurchgang-n5/stufe-4.md"],
+  "rows": [
+    {
+      "kind": "lessons",
+      "id": "acoustics.l4.tuning.lesson1",
+      "contentVersion": 49,
+      "fingerprint": "495cbbfa01f001a4819c0a83346d3084240b81176b14fc2cd4dd93d85ad25b77",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "acoustics.l4.tuning.lesson1.exercises",
+      "contentVersion": 49,
+      "fingerprint": "d83a12d58923f126b9c3a0d35ff823ed617232544cf87df1a9d794bed917d485",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "H4-14 behoben: eigener Erklärungstext für Teilton 1; Nachrechnung 64 Seeds ohne Abweichung."
+    },
+    {
+      "kind": "lessons",
+      "id": "acoustics.l4.tuning.lesson2",
+      "contentVersion": 49,
+      "fingerprint": "10f2fad5c3bcfb24046de9fc88e236d634c20a31815f6e122f0476af925dbc60",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "acoustics.l4.tuning.lesson2.exercises",
+      "contentVersion": 49,
+      "fingerprint": "9a9832d4463198084c20c60a37306552d7681aceb3585aede288db31eb813805",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "H4-15 behoben: Hinweis 1 bei gleichstufigen Fragen führt zu 2^(7/12); Nachrechnung 64 Seeds ohne Abweichung."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l4.preparation.lesson2",
+      "contentVersion": 49,
+      "fingerprint": "e61825fab7411d0fa607c642c85ca1b2ad1683aee142905d0d90ca7d8f524835",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l4.preparation.lesson2.exercises",
+      "contentVersion": 49,
+      "fingerprint": "284ef90818a45c2991b5959c8b8666c6b564f46b436b566f22d107ff94c55a9e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H4-6 behoben: Rhythmen der Stufe 3 mit distinctTasks; fehlende Einsätze sind nachgemessene Tonwiederholungen."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l4.preparation.lesson3",
+      "contentVersion": 49,
+      "fingerprint": "22fb610ce4ce21d147807f5dfb9ae18fa9afbc1cdb714c6b9a51adc327c52ac3",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l4.preparation.lesson3.exercises",
+      "contentVersion": 49,
+      "fingerprint": "e8cdc5053936dd09d6f431683fd672d1b966de7733fe184333790f62bbd0429c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H4-7 behoben: Begriff „Inneres Hören“ statt „Vom Blatt singen“ (ADR 0089); Definition DE/US/GB geprüft."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "chords.l4.extensions.article",
+      "contentVersion": 49,
+      "fingerprint": "98f190093c55802cc7a4152eea81abc6769d0d363c5becca377441310467a750",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Neuer Satz zur Verdopplung (oft der Grundton, Tonnamen zählen) fachlich und DE/US/GB geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "chords.l4.extensions.card-spacing",
+      "contentVersion": 49,
+      "fingerprint": "9dee05ac6e4999a2fd1e8c5fd6333ef8dc061d6ef2582e54036482b921ea72dd",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Neuer Satz zur Verdopplung (oft der Grundton, Tonnamen zählen) fachlich und DE/US/GB geprüft."
+    },
+    {
+      "kind": "lessons",
+      "id": "chords.l4.extensions.lesson3",
+      "contentVersion": 50,
+      "fingerprint": "78df43357312431507c502e1daef39410a3fe98540ec6f8489c261aebfe8bc4c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "chords.l4.extensions.lesson3.exercises",
+      "contentVersion": 50,
+      "fingerprint": "a4d346d0c8ab095b839e098ba48465310317e17ebcb0426a97e957c591a05420",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H4-4 behoben: neue Quelle chord-doubling, 64 Seeds gegen tonal nachgerechnet; en-Erklärung „the … triad“ statt „a A …“ (Katalog 50). Klangmeldungen ohne Anschlag."
+    },
+    {
+      "kind": "skills",
+      "id": "chords.l4.extensions.s3",
+      "contentVersion": 49,
+      "fingerprint": "dabf7a28e5a6b305b2b912674fee7e51a9767eb7224d743698de32ae6b936092",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Ziel ehrlich abgeschwächt: „Verdopplungen im Akkord bestimmen“ passt zur Aufgabe."
+    },
+    {
+      "kind": "lessons",
+      "id": "harmony.l4.applied.lesson3",
+      "contentVersion": 49,
+      "fingerprint": "6c6ae5bb6a74432002dde257f6e7b0c7ad322367bbc09ad4f6892aa740ae1d1a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "harmony.l4.applied.lesson3.exercises",
+      "contentVersion": 49,
+      "fingerprint": "da8e1c68e5cfec6c2e228ccc5a75b98e4e1d630f33a06258499e42b408b972bb",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H4-5 behoben: neue Quelle modulation-confirm (Modulation oder Tonikalisierung), 64 Seeds nachgerechnet; Klangmeldungen ohne Anschlag."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "jazzpop.l4.voicings.article",
+      "contentVersion": 50,
+      "fingerprint": "1fcbc0143190470dd453ce2ceed80a79ec2c5895bb2d974ca067b6e644e0c420",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Führung von Terz und Septime (C→H, F liegend) nachgerechnet; en „ii and V“ (Katalog 50)."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "jazzpop.l4.voicings.card-extensions",
+      "contentVersion": 49,
+      "fingerprint": "9119b09d05e403d18c69ec93f1b305eed1df8d61d64535c5b7c98d94e521b31c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "♭9, ♯9, ♭5 vom Grundton aus fachlich geprüft; DE/US/GB."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "jazzpop.l4.voicings.card-guidetones",
+      "contentVersion": 50,
+      "fingerprint": "9de7fca7f75bddc05da33f3f62ab38ed23f4ed8b68eb1f18380e312957d1ef1d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Führung von Terz und Septime (C→H, F liegend) nachgerechnet; en „ii and V“ (Katalog 50)."
+    },
+    {
+      "kind": "lessons",
+      "id": "jazzpop.l4.voicings.lesson1",
+      "contentVersion": 50,
+      "fingerprint": "0e07050e23f0de743b198d36e2e86668af1dcb08c3ba58bb8b0dc8184504c22c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "jazzpop.l4.voicings.lesson1.exercises",
+      "contentVersion": 50,
+      "fingerprint": "3f39e320d2b95b8ebd46f073804de0e35038cbdaa8937226c16ccdafbdf343c0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H4-13 behoben: neue Quelle guide-tone, 64 Seeds nachgerechnet (Septime zur Terz, liegender Ton); en „ii and V“ (Katalog 50)."
+    },
+    {
+      "kind": "lessons",
+      "id": "jazzpop.l4.voicings.lesson2",
+      "contentVersion": 49,
+      "fingerprint": "f32fc0e1e508387b64003d04139518b8c6b0ba6f794a9e06ecb37e5a1a2a6d37",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "jazzpop.l4.voicings.lesson2.exercises",
+      "contentVersion": 49,
+      "fingerprint": "e2b2f14b46f0ef6f50bdb6c1c41536737d5f79287abea72e6ebbdb1bc25c98f1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H4-13 behoben: Quelle chord-extension (9, ♭9, ♯9, ♭5), 64 Seeds nachgerechnet."
+    },
+    {
+      "kind": "lessons",
+      "id": "jazzpop.l4.voicings.lesson3",
+      "contentVersion": 50,
+      "fingerprint": "074c37867621f287c90fb4972396666d8a95d01b73f324c4f238fdabb74ef4c7",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "jazzpop.l4.voicings.lesson3.exercises",
+      "contentVersion": 50,
+      "fingerprint": "e694e8a73ddc5851ebbaa37752a0019470e1c23a8ff270ec5a63639b3ad3ff86",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H4-13 behoben: Quelle two-five-one in mehreren Tonarten, 64 Seeds nachgerechnet; en „ii–V–I“ (Katalog 50)."
+    },
+    {
+      "kind": "lessons",
+      "id": "notation.l4.multivoice.lesson1",
+      "contentVersion": 49,
+      "fingerprint": "f39a5d4bd7fcb015bbbf9d01816f47b26fd2f929504ba1673e2e966913a51122",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "notation.l4.multivoice.lesson1.exercises",
+      "contentVersion": 49,
+      "fingerprint": "31a6c54553173158750c9346cfd15178eb5456cfef4b1d91b1db2f84e2ee1d7d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H4-1 behoben: Begriff „Akkolade“/„system“ über das Glossar. Nachrechnung 64 Seeds ohne Abweichung."
+    },
+    {
+      "kind": "lessons",
+      "id": "notation.l4.multivoice.lesson2",
+      "contentVersion": 49,
+      "fingerprint": "bd456f81fe36505c0a4a613270761857cfe640a92fb6171670c63a7f926acaef",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "notation.l4.multivoice.lesson2.exercises",
+      "contentVersion": 49,
+      "fingerprint": "d5b63509cd7903bb4e536f59ebef30f2bca2bede05ee300f8b962d03a336eb8c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H4-1 behoben: Begriff „Akkolade“/„system“ über das Glossar. Nachrechnung 64 Seeds ohne Abweichung."
+    },
+    {
+      "kind": "lessons",
+      "id": "notation.l4.multivoice.lesson3",
+      "contentVersion": 49,
+      "fingerprint": "be23066ba4dda685bbbe8ae5b4ef7c786f057f86e10301e23d1f2698b56bf949",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "notation.l4.multivoice.lesson3.exercises",
+      "contentVersion": 49,
+      "fingerprint": "f12c6d6d90fe5f5b015f03d8e639f1c4f5d9567c5f539b5b8a8736a88a22f892",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H4-1 und H4-2 behoben: neue Quelle system-note, 64 Seeds nachgerechnet; fehlende Einsätze nachgemessen (Ton klingt ab Sollzeit)."
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l4.complex.lesson2",
+      "contentVersion": 49,
+      "fingerprint": "69015fec465af19d80f21a74abe87d64f50a6ceec4d7abcbf4403d9f5ef8e44f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l4.complex.lesson2.exercises",
+      "contentVersion": 49,
+      "fingerprint": "a7c06ebf396b642c24f45b176913836a6f6126a2923a0fa9609acc84212f1174",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H4-3 behoben: neue Quelle syncopation-stress, Ziel „Synkopen lesen“ ehrlich abgeschwächt; 64 Seeds nachgerechnet, fehlende Einsätze nachgemessen."
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l4.complex.lesson3",
+      "contentVersion": 49,
+      "fingerprint": "435e311ebfe073b52f07c8871bafd7ccbad375840439561aeabb1806e47a092b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l4.complex.lesson3.exercises",
+      "contentVersion": 49,
+      "fingerprint": "9f92a479393d3c84571c610024420110c201e3faf7b0d83aadf85150159bb895",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H4-3 behoben: neue Quelle hemiola, 64 Seeds nachgerechnet."
+    },
+    {
+      "kind": "skills",
+      "id": "rhythm.l4.complex.s2",
+      "contentVersion": 49,
+      "fingerprint": "65c5b68d50b55ed21d4b9ff160d82ed24ad7212a4312f79ca44461ff115b8c44",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "Ziel ehrlich abgeschwächt: „Triolen ausführen und Synkopen lesen“ passt zu den Aufgaben."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "satz.l4.voice-leading.article",
+      "contentVersion": 49,
+      "fingerprint": "cd1170274044a35c28d4fd6362d2504a455b4b8eb00b1f2c5fc79ae1cd715986",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H4-8 behoben: verdeckte Parallelen „gleichgerichtet in eine reine Quinte oder Oktave“; DE/US/GB geprüft."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "satz.l4.voice-leading.card-parallels",
+      "contentVersion": 49,
+      "fingerprint": "a6f6a55c8458a631fe13ce6e9cf1e5d58838368a6c157bb4abcfb7b58391637e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H4-8 behoben: verdeckte Parallelen „gleichgerichtet in eine reine Quinte oder Oktave“; DE/US/GB geprüft."
+    },
+    {
+      "kind": "lessons",
+      "id": "satz.l4.voice-leading.lesson2",
+      "contentVersion": 49,
+      "fingerprint": "e4c23445d26f77db7452d4127365d5cbb21bfc31baa96ed679e7b1bfc532d7b9",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "satz.l4.voice-leading.lesson2.exercises",
+      "contentVersion": 49,
+      "fingerprint": "dc526cc221238cc3ea01c610f9d9f44c4cf2c2cab1890cc7151932df71ddd082",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H4-10 behoben: Parallelen über Stammtöne definiert. Nachrechnung 64 Seeds ohne Abweichung."
+    },
+    {
+      "kind": "lessons",
+      "id": "satz.l4.voice-leading.lesson3",
+      "contentVersion": 49,
+      "fingerprint": "afeb24ccd8ae7e6c7cfa8f94b3eb3fc67f6b2b40e45cc4eb828719b3177f19e7",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "satz.l4.voice-leading.lesson3.exercises",
+      "contentVersion": 49,
+      "fingerprint": "4841f7e53b2707c180542778cb0f6dd1cb6bdee5a845c125fecfa3b4b83b3cba",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H4-9 und H4-10 behoben: neue Quelle voice-range gegen satbOptions geprüft, 64 Seeds nachgerechnet; Klangmeldungen ohne Anschlag."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "satz.l4.writing.bass.exercises",
+      "contentVersion": 49,
+      "fingerprint": "5d0f62c8cd3229c2eb54fa979dade6b17a8d5bcf0f3ebce5fcf85214812626a7",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H4-11 und H4-12 behoben: Rückmeldungen ohne „Entwurf“, en-GB „leading note“; 1.152 Satzregelprüfungen ohne Befund."
+    },
+    {
+      "kind": "lessons",
+      "id": "satz.l4.writing.bass.lesson",
+      "contentVersion": 49,
+      "fingerprint": "9cd75c3483729a31f0640237ff02072342c495eacdfe913cb3932685e7557a66",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "satz.l4.writing.functions.exercises",
+      "contentVersion": 49,
+      "fingerprint": "a646dbc54aad5f8d7f219455c1be7729c868534a1329ba63fd7faf4e01cf0982",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H4-11 und H4-12 behoben: Rückmeldungen ohne „Entwurf“, en-GB „leading note“; 1.152 Satzregelprüfungen ohne Befund."
+    },
+    {
+      "kind": "lessons",
+      "id": "satz.l4.writing.functions.lesson",
+      "contentVersion": 49,
+      "fingerprint": "0f91a21bd0340d9c18dd5fe50e3f0b58fc6d35ba928f1660e6761025142b3135",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "satz.l4.writing.soprano.exercises",
+      "contentVersion": 49,
+      "fingerprint": "f678dab40032c63b8b794772a51d7cea7caf3c1bacfb4e20c16cfebd9c6bbe2a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "H4-11 und H4-12 behoben: Rückmeldungen ohne „Entwurf“, en-GB „leading note“; 1.152 Satzregelprüfungen ohne Befund."
+    },
+    {
+      "kind": "lessons",
+      "id": "satz.l4.writing.soprano.lesson",
+      "contentVersion": 49,
+      "fingerprint": "db734c2006ad280ff1883707cc35c6afb172e58d5dac3188c7cca57dffbfd016",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "Einführungskarte und Übungssatz neu geprüft; Titel DE/US/GB stimmig."
+    }
+  ]
+}
