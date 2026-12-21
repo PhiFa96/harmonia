@@ -1,17 +1,33 @@
-# Impressum – Arbeitsentwurf, nicht veröffentlichen
+# Impressum
 
-Anbieter: **[vollständiger rechtlicher Name / Rechtsform]**
+Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG) für die App {{brand.appName}} und die Website {{web.publicOrigin}}.
 
-Ladungsfähige Geschäftsanschrift: **[Straße, Hausnummer, PLZ, Ort, Land]**
+## Anbieter
 
-Vertretungsberechtigte Person: **[soweit erforderlich]**
+{{operator.companyName}}
+{{operator.street}}
+{{operator.postalCode}} {{operator.city}}
+{{operator.country}}
 
-Kontakt: **[E-Mail und erforderlicher weiterer unmittelbarer Kontaktweg]**
+Rechtsform: {{operator.legalForm}}
+Vertreten durch: {{operator.representative?}}
 
-Register/Registergericht/Registernummer und Umsatzsteuer-Identifikationsnummer: **[nur soweit tatsächlich vorhanden und erforderlich]**.
+## Kontakt
 
-Zuständige Aufsicht/Berufsangaben und sonstige gesetzliche Angaben: **[Anwendbarkeit prüfen]**.
+E-Mail: {{operator.email}}
+Telefon: {{operator.phone?}}
+Support zur App: {{contact.supportEmail}}
 
-Verbraucherstreitbeilegung: **[tatsächliche Pflicht/Bereitschaft und aktuelle Rechtslage prüfen; keinen veralteten Plattformlink ungeprüft übernehmen]**.
+## Register und Steuern
 
-Dieser Entwurf enthält absichtlich keine erfundene Adresse, Unternehmensidentität oder Steuernummer. Abnahme anhand aktueller Pflichtangaben vor Veröffentlichung erforderlich.
+Registergericht: {{operator.registerCourt?}}
+Registernummer: {{operator.registerNumber?}}
+Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: {{operator.vatId?}}
+
+## Inhaltlich verantwortlich
+
+Verantwortlich nach § 18 Abs. 2 MStV: {{operator.contentResponsible?}}
+
+## Verbraucherstreitbeilegung
+
+[[offen: Die Kanzlei prüft, ob eine Hinweispflicht nach § 36 VSBG besteht. Üblicher Satz, falls keine Teilnahme vorgesehen ist: „Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.“ Die EU-Plattform zur Online-Streitbeilegung ist seit dem 20.07.2025 eingestellt; ein Link darauf gehört nicht mehr ins Impressum.]]

@@ -12,7 +12,12 @@ import { legalReleaseMissing } from '../../apps/mobile/src/legal/readiness.ts';
 import { legalConfig } from '../../apps/mobile/src/legal/config.ts';
 import { configuredAuth } from '../../apps/mobile/src/auth/config.ts';
 import { missingDeviceEvidence } from '../qa/release.mjs';
-import { validateConfig as validateWebsite, publicOrigin } from '../storefront/model.mjs';
+import { legalManifest } from '../operator/load.mjs';
+import {
+  validateConfig as validateWebsite,
+  publicOrigin,
+  readiness as websiteReadiness,
+} from '../storefront/model.mjs';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 export const betaReleaseScope = 'kern-v1';
@@ -132,7 +137,7 @@ export function actualBetaProblems(
   platform,
   { native = platform !== 'web', betaBuild = false, releaseScope } = {},
 ) {
-  const website = read('../../website/readiness.json');
+  const website = websiteReadiness;
   const published = parseCatalogue(read('../../packages/content/src/published.json'));
   const levels = new Set(published.levels.filter(({ number }) => number <= 2).map(({ id }) => id));
   const units = new Set(
@@ -147,7 +152,7 @@ export function actualBetaProblems(
   const scope = releaseScope ?? gateScope();
   const problems = betaStartProblems(readiness, platform, {
     legal: [
-      ...legalReleaseMissing(read('../../apps/mobile/legal-readiness.json')),
+      ...legalReleaseMissing(legalManifest()),
       ...aiActReleaseProblems().map((p) => 'aiAct.' + p),
     ],
     device: missingDeviceEvidence(read('../qa/device-readiness.json')),

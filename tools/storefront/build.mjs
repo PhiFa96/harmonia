@@ -24,6 +24,8 @@ import {
 import { renderPage } from './render.mjs';
 import { legalConfig } from '../../apps/mobile/src/legal/config.ts';
 import { actualReleaseProblems } from './check.mjs';
+import { generatedLegalLinks, writeLegalPages } from '../legal/render.mjs';
+import { legalManifest, readOperatorConfig } from '../operator/load.mjs';
 export function buildSite(appRoot, { config = readiness, release = false } = {}) {
   validateCatalog(catalog);
   validateConfig(config);
@@ -82,11 +84,17 @@ export function buildSite(appRoot, { config = readiness, release = false } = {})
     `${fonts}\n:root{${shared};${colors('light')};--card-shadow:${ELEVATION.light.card}}\n@media(prefers-color-scheme:dark){:root{${colors('dark')};--card-shadow:none}}\n` +
     readFileSync(new URL('../../website/styles.css', import.meta.url), 'utf8');
   writeFileSync(join(output, 'styles.css'), css);
+  // Rechtstexte aus den Entwürfen und config/betreiber.json; eigene URLs aus der Umgebung haben Vorrang.
+  writeLegalPages(appRoot, readOperatorConfig(), legalManifest(), { release });
+  const configured = Object.fromEntries(
+    Object.entries(legalConfig()).filter(([, value]) => value !== null),
+  );
+  const legalLinks = generatedLegalLinks(null, configured);
   for (const locale of locales)
     for (const support of [false, true])
       writeFileSync(
         join(appRoot, pagePath(locale, support)),
-        renderPage(locale, config, { support, release, legalLinks: legalConfig() }),
+        renderPage(locale, config, { support, release, legalLinks }),
       );
   if (release) {
     const urls = locales.flatMap((locale) =>

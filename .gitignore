@@ -47,3 +47,4 @@ coverage/
 
 # Private tutor load-test traces and container logs.
 /artifacts/tutor-wave/
+/artifacts/legal/

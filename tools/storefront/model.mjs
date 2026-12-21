@@ -1,12 +1,23 @@
 import { readFileSync } from 'node:fs';
 import { isIP } from 'node:net';
+import { readOperatorConfig } from '../operator/load.mjs';
 export const locales = ['de-DE', 'en-US', 'en-GB'];
+export const operator = readOperatorConfig();
+// Store- und Website-Texte nennen das Produkt „Harmonia“. Ein anderer App-Name aus
+// config/betreiber.json wird hier überall eingesetzt; die Längenprüfung läuft danach.
 export const catalog = JSON.parse(
-  readFileSync(new URL('../../packages/i18n/src/storefront.json', import.meta.url), 'utf8'),
+  readFileSync(
+    new URL('../../packages/i18n/src/storefront.json', import.meta.url),
+    'utf8',
+  ).replaceAll('Harmonia', JSON.stringify(operator.brand.appName).slice(1, -1)),
 );
-export const readiness = JSON.parse(
-  readFileSync(new URL('../../website/readiness.json', import.meta.url), 'utf8'),
-);
+/** Website-Freigaben; Web-Adresse und Support-Adresse stammen aus config/betreiber.json. */
+export const readiness = {
+  ...JSON.parse(readFileSync(new URL('../../website/readiness.json', import.meta.url), 'utf8')),
+  publicOrigin: operator.web.publicOrigin,
+  supportEmail: operator.contact.supportEmail,
+  appName: operator.brand.appName,
+};
 export const slug = (locale) => ({ 'de-DE': 'de', 'en-US': 'en-us', 'en-GB': 'en-gb' })[locale];
 export const pagePath = (locale, support = false) =>
   `/about/${support ? 'support-' : ''}${slug(locale)}.html`;

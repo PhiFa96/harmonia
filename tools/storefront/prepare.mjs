@@ -11,6 +11,7 @@ import {
 } from './model.mjs';
 import { verifiedAsset, sha256 } from './media.mjs';
 import { legalConfig } from '../../apps/mobile/src/legal/config.ts';
+import { generatedLegalLinks } from '../legal/render.mjs';
 import { reviewHtml, reviewCss } from './review.mjs';
 import { actualReleaseProblems } from './check.mjs';
 const at = process.argv.indexOf('--output'),
@@ -67,7 +68,12 @@ for (const locale of locales) {
     ? {
         marketing: new URL(pagePath(locale), readiness.publicOrigin).href,
         support: new URL(pagePath(locale, true), readiness.publicOrigin).href,
-        privacy: locale === 'de-DE' ? legalConfig().privacyDe : legalConfig().privacyEn,
+        // Eigene URL aus der Umgebung, sonst die erzeugte Seite unter der öffentlichen Adresse.
+        privacy:
+          (locale === 'de-DE' ? legalConfig().privacyDe : legalConfig().privacyEn) ??
+          generatedLegalLinks(readiness.publicOrigin)[
+            locale === 'de-DE' ? 'privacyDe' : 'privacyEn'
+          ],
       }
     : { marketing: null, support: null, privacy: null };
   report.locales.push({

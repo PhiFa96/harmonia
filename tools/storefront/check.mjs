@@ -12,16 +12,13 @@ import { catalog, readiness, validateCatalog, validateConfig, releaseProblems } 
 import { legalConfig } from '../../apps/mobile/src/legal/config.ts';
 import { legalReleaseMissing } from '../../apps/mobile/src/legal/readiness.ts';
 import { missingDeviceEvidence } from '../qa/release.mjs';
+import { legalManifest } from '../operator/load.mjs';
 export function actualReleaseProblems(target, media = null, config = readiness) {
   const missing = releaseProblems(config, {
     target,
     media,
     legalMissing: [
-      ...legalReleaseMissing(
-        JSON.parse(
-          readFileSync(new URL('../../apps/mobile/legal-readiness.json', import.meta.url), 'utf8'),
-        ),
-      ),
+      ...legalReleaseMissing(legalManifest()),
       ...(Object.values(legalConfig()).every(Boolean) ? [] : ['publicDocumentUrls']),
     ],
     deviceMissing: missingDeviceEvidence(

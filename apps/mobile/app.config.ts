@@ -19,13 +19,18 @@ import release from '../../tools/release/readiness.json' with { type: 'json' };
 import beta from '../../tools/beta/readiness.json' with { type: 'json' };
 import { legalReleaseMissing } from './src/legal/readiness.ts';
 import { legalConfig } from './src/legal/config.ts';
+import operatorFile from '../../config/betreiber.json' with { type: 'json' };
+import { validateOperatorConfig, withOperator } from './src/legal/operator.ts';
 
 type Variant = 'development' | 'preview' | 'production';
 
+// App-Name aus den zentralen Betreiberangaben (config/betreiber.json).
+const operator = validateOperatorConfig(operatorFile);
+const APP_NAME = operator.brand.appName;
 const NAMES: Readonly<Record<Variant, string>> = {
-  development: 'Harmonia (Dev)',
-  preview: 'Harmonia (Vorschau)',
-  production: 'Harmonia',
+  development: `${APP_NAME} (Dev)`,
+  preview: `${APP_NAME} (Vorschau)`,
+  production: APP_NAME,
 };
 
 const INTERNAL_APP_IDS = {
@@ -77,7 +82,9 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   legalConfig();
   if (
     process.env.EXPO_PUBLIC_LEGAL_RELEASE_APPROVED === 'true' &&
-    legalReleaseMissing(readiness, { tutor: process.env['RELEASE_SCOPE'] !== 'kern-v1' }).length
+    legalReleaseMissing(withOperator(readiness, operator), {
+      tutor: process.env['RELEASE_SCOPE'] !== 'kern-v1',
+    }).length
   )
     throw new Error('Legal release evidence is incomplete');
   const variant = currentVariant();
@@ -193,7 +200,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
           androidForegroundService: false,
           androidPermissions: microphone ? ['android.permission.RECORD_AUDIO'] : [],
           iosMicrophonePermission: microphone
-            ? 'Harmonia uses the microphone only while you tune a note. Audio stays on this device and is not saved or uploaded.'
+            ? `${APP_NAME} uses the microphone only while you tune a note. Audio stays on this device and is not saved or uploaded.`
             : false,
         },
       ],

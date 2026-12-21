@@ -443,3 +443,27 @@ nav a {
   min-width: 0;
   max-width: 100%;
 }
+.legal {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--page-padding) var(--space-xxxl);
+  display: grid;
+  gap: var(--space-m);
+}
+.legal h2 {
+  margin-top: var(--space-xl);
+}
+.legal ul {
+  margin: 0;
+  padding-left: var(--space-xl);
+}
+.legal mark.open {
+  background: var(--primarySoft);
+  color: inherit;
+  padding: 0 var(--space-xs);
+  border-radius: var(--radius-input);
+  outline: 1px dashed currentColor;
+}
+.notice.draft {
+  font-weight: 600;
+}

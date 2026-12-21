@@ -28,6 +28,7 @@ function fixture(t) {
     'apps/mobile/app.config.ts',
     'apps/mobile/metro.config.js',
     'apps/mobile/legal-readiness.json',
+    'config',
     'supabase/functions',
     'pnpm-lock.yaml',
     'pnpm-workspace.yaml',
