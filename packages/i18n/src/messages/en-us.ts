@@ -1291,10 +1291,10 @@ export const enUS = {
       'Edge or reed: woodwinds. Lips vibrating in a mouthpiece: brass. Striking: percussion. Bowed or plucked strings: strings.',
     'contextExplain_instrument-family':
       'The sound is produced {{production}}. That decides the family, not the material.',
-    'contextQuestion_two-five-one': 'Which chord is missing from this II–V–I progression?',
-    'contextHint1_two-five-one': 'Find degrees II, V and I of {{key}}.',
+    'contextQuestion_two-five-one': 'Which chord is missing from this ii–V–I progression?',
+    'contextHint1_two-five-one': 'Find degrees ii, V and I of {{key}}.',
     'contextHint2_two-five-one':
-      'In major, II is a minor seventh chord (m7), V a dominant seventh chord (7) and I a major seventh chord (maj7).',
+      'In major, ii is a minor seventh chord (m7), V a dominant seventh chord (7) and I a major seventh chord (maj7).',
     'contextExplain_two-five-one': 'In {{key}} the complete progression is {{full}}.',
     'contextQuestion_guide-tone':
       'The seventh of {{first}} moves down a $t(glossary:semitone_one). Which note of {{second}} does it lead to?',
@@ -1302,7 +1302,7 @@ export const enUS = {
       'Which note of {{first}} can stay, because it also belongs to {{second}} as its seventh?',
     'contextHint1_guide-tone': 'Write out the four notes of both chords.',
     'contextHint2_guide-tone':
-      'Between II and V the seventh moves down to the third of the next chord; the third stays and becomes the seventh.',
+      'Between ii and V the seventh moves down to the third of the next chord; the third stays and becomes the seventh.',
     'contextExplain_guide-tone':
       'The seventh of {{first}} moves down to {{tone}}, the third of {{second}}.',
     'contextExplain_guide-tone_held':
@@ -1345,7 +1345,7 @@ export const enUS = {
     'contextHint2_chord-doubling':
       'Count which note name appears twice, even in different octaves.',
     'contextExplain_chord-doubling':
-      'The chord is a {{chord}}. {{tone}} appears twice, so the doubled chord member is {{role}}.',
+      'The chord is the {{chord}}. {{tone}} appears twice, so the doubled chord member is {{role}}.',
     'contextQuestion_voice-range': 'Which voice lies outside its range?',
     'contextHint1_voice-range':
       'Soprano and alto are in the upper $t(glossary:staff_one), tenor and bass in the lower; the higher note belongs to the upper voice in each.',

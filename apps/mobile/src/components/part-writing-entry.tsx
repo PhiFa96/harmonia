@@ -5,7 +5,9 @@ import { useTranslation } from 'react-i18next';
 export function PartWritingEntry() {
   const { t } = useTranslation();
   if (
-    !catalogue.lessons.some((l) => /^satz\.l[45]\.writing\./.test(l.id) && l.status === 'entwurf')
+    !catalogue.lessons.some(
+      (l) => /^satz\.l[45]\.writing\./.test(l.id) && l.status !== 'freigegeben',
+    )
   )
     return null;
   return (

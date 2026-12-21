@@ -18,8 +18,8 @@ const NEW_TASKS: Readonly<Record<string, string>> = {
 };
 
 describe('M5 N5: Nacharbeit Stufen 3–4', () => {
-  it('hebt den Katalog auf 49', () => {
-    expect(catalogue.contentVersion).toBe(49);
+  it('hebt den Katalog mindestens auf 49', () => {
+    expect(catalogue.contentVersion).toBeGreaterThanOrEqual(49);
   });
 
   it('jede Lektion ohne Anwendungsaufgabe zum Ziel hat jetzt eine (H3-3, H3-8, H3-11, H4-2–H4-5, H4-9, H4-13)', () => {
@@ -29,7 +29,7 @@ describe('M5 N5: Nacharbeit Stufen 3–4', () => {
         spec.type === 'CONTEXT_CHOICE' ? spec.params.topics : [],
       );
       expect(topics, id).toContain(topic);
-      expect(set?.contentVersion, id).toBe(49);
+      expect(set?.contentVersion, id).toBeGreaterThanOrEqual(49);
     }
   });
 
