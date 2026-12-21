@@ -125,7 +125,13 @@ try {
       .length,
     free.length,
   );
-  const plan = lessonPlan(catalogue, 'notation.l1.staff.positions');
+  // Seit ADR 0090 sind die Stufen 1–2 öffentlich; im öffentlichen Modus prüft eine Entwurfslektion die Grenze.
+  const plan = lessonPlan(
+    catalogue,
+    published
+      ? catalogue.lessons.find((value) => value.status !== 'freigegeben').id
+      : 'notation.l1.staff.positions',
+  );
   assert.ok(plan);
   const lessons = ['initial', 'review'].map((round) =>
     report({
@@ -147,7 +153,7 @@ try {
   assert.deepEqual(
     mixed.data,
     published
-      ? { accepted: [fresh.id], unavailable: lessons.map((r) => r.id) }
+      ? { accepted: [lessons[2].id, fresh.id], unavailable: [lessons[0].id, lessons[1].id] }
       : { accepted: [...lessons, fresh].map((r) => r.id), unavailable: [] },
   );
   const unavailable = {

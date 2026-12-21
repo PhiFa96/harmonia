@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { catalogue, firstLesson } from '../packages/content/src/authoring.ts';
-import { accessSourceDetails, lessonEvent } from '../packages/content/src/index.ts';
+import { accessSourceDetails, lessonEvent, resolveLesson } from '../packages/content/src/index.ts';
 import {
   createLessonSession,
   activeLessonSession,
@@ -227,8 +227,34 @@ try {
       body: { events: [event], since: 0 },
     });
   if (process.argv.includes('--published')) {
-    check((await upload()).status, 422, 'Published backend rejects draft evidence');
-    check((await reserve(b, 'draft', higher)).status, 409, 'Published access rejects draft lesson');
+    // Seit ADR 0090 ist die erste Lektion freigegeben; Entwurf ist die erste nicht freigegebene.
+    const draft = resolveLesson(
+      catalogue,
+      catalogue.lessons.find((value) => value.status !== 'freigegeben').id,
+    );
+    let draftSession = createLessonSession(draft, 'draft-energy');
+    while (draftSession.phase === 'initial') {
+      const item = currentItem(activeLessonSession(draftSession));
+      draftSession = nextLessonExercise(answerLesson(draftSession, expectedAnswer(item)));
+    }
+    const draftEvent = lessonEvent('draft-energy', draftSession, 1000, 2000);
+    const draftUpload = await call('/functions/v1/learning-sync', {
+      method: 'POST',
+      token: b.token,
+      body: { events: [draftEvent], since: 0 },
+    });
+    check(draftUpload.status, 422, 'Published backend rejects draft evidence');
+    const draftSource = {
+      kind: 'lesson',
+      lessonId: draft.id,
+      contentVersion: draft.contentVersion,
+      seed: 'draft',
+    };
+    check(
+      (await reserve(b, 'draft', draftSource)).status,
+      409,
+      'Published access rejects draft lesson',
+    );
   } else {
     check((await upload()).status, 200, 'Legacy import charged despite old timestamp');
     check(

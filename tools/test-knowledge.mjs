@@ -334,9 +334,10 @@ try {
     equal(response.status, 200, 'Echte Tutor-Edge mit Quellen');
     equal(response.events.at(-1).status, 'complete', 'Werkzeuge und Zitate schließen ab');
     const citation = response.events.find((e) => e.type === 'citation')?.citation;
-    equal(Boolean(citation), !publicMode, 'Entwürfe nur im lokalen Tutor');
+    // Seit ADR 0090 ist der Stufe-1-Artikel freigegeben und auch im öffentlichen Index zitierbar.
+    equal(Boolean(citation), true, 'Freigegebene Quelle in beiden Modi');
     if (citation) {
-      const chunk = snapshots.preview.chunks.find((c) => c.id === citation.chunkId);
+      const chunk = snapshots[lane].chunks.find((c) => c.id === citation.chunkId);
       equal(citation.locale, locale, 'Quelle in Dialogsprache');
       equal(chunk.articleId, citation.articleId, 'Quellen-ID aus Katalog');
       equal(
@@ -376,12 +377,7 @@ try {
         null,
         'Kein verbliebenes Quellen-Backup',
       );
-    } else
-      equal(
-        response.events.some((e) => e.type === 'notice' && e.code === 'no_library_source'),
-        true,
-        'Öffentliches leeres Register klar markiert',
-      );
+    }
   }
   if (!publicMode) {
     for (const bad of ['fixture:bad-quote', 'fixture:bad-index']) {

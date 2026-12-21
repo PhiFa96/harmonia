@@ -25,5 +25,6 @@ Am 21.12.2026 hat Phillip den Zweitdurchgang durch Fachpersonen zurückgestellt:
 - ADR 0005 (fachliche Prüfung durch Claude) und ADR 0087 (gebundener Prüfwert) gelten weiter. Nur die Pflicht zu einer zweiten Prüfkennung wird für die erfassten Datensätze durch diese Entscheidung ersetzt.
 - Die übrigen Veröffentlichungsvoraussetzungen (Konten, Recht, Geräte, Beta) sind davon nicht berührt.
 - Der öffentliche Export enthält jetzt Inhalte. Die Größenwache für Web-JavaScript steigt von 6 MiB roh / 1,5 MiB Gzip auf 8 MiB / 2 MiB (gemessen 6,9 MB / 1,7 MB), siehe [Qualitätsdurchgang](../plan/qualitaets-durchgang.md). Start- und Ladezeitziele aus ADR 0023 bleiben unverändert.
+- Der typisierte Lint lädt den öffentlichen Katalog jetzt mit Inhalten und braucht lokal rund 5,2 GB; der CI-Schritt erhält dafür 8 GiB Heap statt 4 GiB. Die Supabase-Proben im öffentlichen Modus prüfen die Entwurfsgrenze mit der ersten nicht freigegebenen Lektion und erwarten Stufe-1-Inhalte und -Quellen als angenommen.
 
 [Bericht](../quality/m5/vorlaeufige-freigabe/README.md) · [ADR 0087](0087-freigabe-nur-mit-gebundenem-pruefnachweis.md)
