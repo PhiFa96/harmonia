@@ -26,7 +26,7 @@ function PartWritingScreen() {
   const { t } = useTranslation(),
     text = useContentText();
   const lessons = catalogue.lessons.filter(
-    (l) => /^satz\.l[45]\.writing\./.test(l.id) && l.status === 'entwurf',
+    (l) => /^satz\.l[45]\.writing\./.test(l.id) && l.status !== 'freigegeben',
   );
   const [active, setActive] = useState<{
     lesson: LessonContent;
