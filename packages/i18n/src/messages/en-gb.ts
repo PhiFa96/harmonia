@@ -78,6 +78,10 @@ export const enGB = {
     // M5-K4 S-5: en-US schreibt neighbor/program, en-GB behält die britischen Formen.
     contextSocial_neighbourhood:
       'Fictional neighbourhood report, {{year}}: African American musicians organise local performances and exchange musical ideas within their community.',
+    'contextHint2_source-comparison_advertised-performed':
+      'A programme states what is planned. A report describes what happened. Check which role each claim has.',
+    'contextExplain_source-comparison_advertised-performed':
+      'The programme documents only the announcement; the report describes the performance itself. What was planned and what happened are different claims, even when the years match.',
     'contextComparison_advertised-performed':
       'A programme from {{year}} advertises performing forces. A report from {{secondYear}} describes the forces that actually performed at the same event.',
     // M5-K6 H-13: en-US schreibt toward/upward, en-GB behält towards/upwards.

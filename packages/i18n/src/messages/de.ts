@@ -1197,9 +1197,9 @@ export const de = {
     listeningMajorScale: 'Durtonleiter',
     listeningMinorScale: 'Natürliches Moll',
     question_CHORD_DIATONIC:
-      'Baue den leitereigenen Dreiklang auf Stufe {{degree}} in {{key}}. Vorgegebener Grundton: {{bass}}.',
+      'Baue den leitereigenen Dreiklang auf Stufe {{degree}} in {{key}} in enger Lage. Vorgegebener Grundton: {{bass}}.',
     question_CHORD_DIATONIC_minor:
-      'Baue den leitereigenen Dreiklang auf Stufe {{degree}} in {{key}}. Verwende natürliches Moll; vorgegebener Grundton: {{bass}}.',
+      'Baue den leitereigenen Dreiklang auf Stufe {{degree}} in {{key}} in enger Lage. Verwende natürliches Moll; vorgegebener Grundton: {{bass}}.',
     'question_listening_rhythm-choice-dotted':
       'Welches vollständige Notenbild passt zum gehörten punktierten Rhythmus?',
     'question_listening_pulse-subdivision':
@@ -1403,7 +1403,7 @@ export const de = {
     'contextOption_tonal-tonicization':
       '$t(glossary:tonicization): Die Folge kehrt in die Ausgangstonart zurück',
     contextDossier:
-      'Fiktives europäisches Lehrdossier: Werkjahr {{year}}. Genanntes Merkmal: {{feature}}. Das Klavierbeispiel ist ein eigenes Lehrmodell.',
+      'Fiktives europäisches Lehrdossier: Werkjahr {{year}}. Genanntes Merkmal: {{feature}}.',
     contextDocument:
       'Fiktive Quelle im Jahr {{year}}: {{medium}}. Gefragt ist nur, was dieses Medium dokumentiert.',
     'contextComparison_same-event':
@@ -1553,6 +1553,8 @@ export const de = {
       'Suche die Terzschichtung in Grundstellung. Der Bass entscheidet nur über die Umkehrung.',
     'contextExplain_chord-root':
       'Die Akkordidentität ergibt sich aus allen drei geschriebenen Tönen. Ein höher notierter Grundton bleibt der Grundton.',
+    'contextExplain_chord-root_root':
+      'Die drei Töne liegen bereits in Terzschichtung. Hier ist der tiefste Ton deshalb zugleich der Grundton.',
     'contextQuestion_diatonic-triad':
       'Welche Dreiklangart entsteht auf Stufe {{degree}} in {{key}}, wenn du nur Tonleitertöne in Terzen schichtest?',
     'contextQuestion_diatonic-triad_minor':
@@ -1560,9 +1562,11 @@ export const de = {
     'contextHint1_diatonic-triad':
       'Nimm Stufe n, n+2 und n+4; setze oberhalb der siebten Stufe die Tonleiter in der nächsten Oktave fort.',
     'contextHint2_diatonic-triad':
-      'Dur: groß–klein–klein–groß–groß–klein–vermindert. Natürliches Moll hat eine andere Folge.',
+      'Dreiklangsarten der Stufen 1–7 in Dur: Dur–Moll–Moll–Dur–Dur–Moll–vermindert.',
+    'contextHint2_diatonic-triad_minor':
+      'Dreiklangsarten der Stufen 1–7 in natürlichem Moll: Moll–vermindert–Dur–Moll–Moll–Dur–Dur.',
     'contextExplain_diatonic-triad':
-      'Die drei Töne werden aus der tatsächlichen Dur- oder natürlichen Molltonleiter geschichtet und anschließend als Dreiklang bestimmt.',
+      'Auf Stufe {{degree}} von {{key}} entstehen aus Tonleitertönen in Terzen: {{notes}}.',
     'contextQuestion_period-context':
       'Welche Epoche der groben europäischen Übersicht passt zum ausdrücklich angegebenen Werkjahr und Merkmal dieses Lehrdossiers?',
     'contextHint1_period-context':
@@ -1570,7 +1574,7 @@ export const de = {
     'contextHint2_period-context':
       'Die Beispiele liegen weit von den Übergängen. Die Übersicht ist europäisch, mit überlappenden Grenzen.',
     'contextExplain_period-context':
-      'Das Lehrdossier nennt ein Werkjahr. Die Zuordnung verwendet die ausdrücklich gelehrte grobe Übersicht und behauptet keine Datierung aus dem Klaviermodell.',
+      'Das Lehrdossier nennt das Werkjahr {{year}}. In der groben europäischen Übersicht liegt es deutlich innerhalb einer Epoche; das Merkmal passt dazu.',
     'contextQuestion_jazz-source':
       'Welche Aussage wird von dieser fiktiven Quelle zum Jazzkontext tatsächlich gestützt?',
     'contextHint1_jazz-source':
@@ -1592,9 +1596,19 @@ export const de = {
     'contextHint1_source-comparison':
       'Vergleiche zuerst, welches Ereignis oder welche Aussage jede Datumsangabe betrifft.',
     'contextHint2_source-comparison':
-      'Werkdatum und Aufnahmedatum dürfen verschieden sein. Zwei abweichende Angaben zur selben Aufführung brauchen zusätzliche Belege.',
+      'Beide Angaben datieren dasselbe Ereignis. Vergleiche die Jahre und bedenke, dass eine Quelle von der anderen abhängen kann.',
+    'contextHint2_source-comparison_work-recording':
+      'Ein Werk kann lange vor seiner Aufnahme entstanden sein. Prüfe, ob beide Jahre dasselbe Ereignis datieren.',
+    'contextHint2_source-comparison_advertised-performed':
+      'Ein Programm nennt, was geplant ist. Ein Bericht beschreibt, was geschehen ist. Prüfe, welche Rolle jede Angabe hat.',
     'contextExplain_source-comparison':
-      'Gleiche Angaben sind Übereinstimmung, keine automatische unabhängige Bestätigung. Unterschiedliche Rollen sind von einem ungelösten Widerspruch zu trennen.',
+      'Zwei verschiedene Jahre für dieselbe Aufführung können nicht beide stimmen. Ohne weitere Belege bleibt der Widerspruch offen.',
+    'contextExplain_source-comparison_advertised-performed':
+      'Das Programm belegt nur die Ankündigung, der Bericht beschreibt die Aufführung selbst. Geplantes und Geschehenes sind verschiedene Aussagen, auch wenn die Jahre gleich sind.',
+    'contextExplain_source-comparison_work-recording':
+      'Werkjahr und Aufnahmedatum datieren verschiedene Ereignisse. Ob die Jahre gleich oder verschieden sind, ergibt deshalb keinen Widerspruch.',
+    'contextExplain_source-comparison_agree':
+      'Beide Berichte stimmen überein. Das ist noch keine unabhängige Bestätigung, denn ein Bericht kann vom anderen übernommen sein.',
     question_octaveName: 'Welche {{system}} entspricht {{name}}?',
     scientificSystem: '$t(glossary:scientificNotation)',
     helmholtzSystem: '$t(glossary:helmholtzNotation)',
@@ -1639,8 +1653,28 @@ export const de = {
     listeningPlace: 'Die Musik wurde sicher in einer Kirche aufgeführt',
     listeningHint1:
       'Höre zuerst das ganze Beispiel. Du kannst es stoppen und erneut starten. Achte auf die Eigenschaft, nach der die Frage fragt.',
-    listeningHint2:
-      'Vergleiche Schläge und Pausen beim Rhythmus, Tonhöhen bei der Melodie. Ein Notenbild beschreibt die Töne; historische Aussagen brauchen zusätzliche Quellen.',
+    listeningHint2_pulse:
+      'Zähle ab dem höheren Klang mit 1 weiter, bis der nächste höhere Klang kommt. Dieser gehört schon zur nächsten Gruppe.',
+    'listeningHint2_rhythm-compare':
+      'Klopfe Beispiel A nach und vergleiche es mit B: Kommt jeder Einsatz zur selben Zeit? Dauern die Töne gleich lang, und liegen die Pausen an derselben Stelle?',
+    'listeningHint2_rhythm-choice':
+      'Klopfe den gehörten Rhythmus nach. Achte auf lange Töne und Pausen und schließe Notenbilder aus, die an dieser Stelle etwas anderes zeigen.',
+    'listeningHint2_rhythm-choice-dotted':
+      'Ein Punkt verlängert einen Ton um die Hälfte. Achte darauf, welcher Ton länger klingt und ob der kurze Ton davor oder danach kommt.',
+    'listeningHint2_pulse-subdivision':
+      'Der höhere Anfangston ist 1. Zähle jeden weiteren Ton mit, bis der nächste höhere Anfangston kommt.',
+    'listeningHint2_rhythm-completion':
+      'Zähle den Takt mit: 1, 2, 3, 4. Achte nur auf die vierte Zählzeit: Wie viele Töne beginnen dort, und klingen sie gleich lang?',
+    'listeningHint2_pitch-direction':
+      'Summe den ersten Ton nach. Prüfe dann, ob du für den zweiten mit der Stimme höher gehen, tiefer gehen oder auf demselben Ton bleiben musst.',
+    'listeningHint2_melody-compare':
+      'Vergleiche Ton für Ton: zuerst die Tonhöhen, dann die Tondauern. Schon eine einzige Abweichung macht die Tonfolgen verschieden.',
+    'listeningHint2_melodic-memory':
+      'Summe A in Gedanken nach und zähle beim Hören von B die Töne mit: eins, zwei, drei, vier. Merke dir, bei welcher Zahl B von A abweicht.',
+    'listeningHint2_scale-mode':
+      'Vergleiche den dritten Ton mit dem Grundton: Eine große Terz gehört zu Dur, eine kleine Terz zu Moll.',
+    listeningHint2_observation:
+      'Prüfe jede Aussage einzeln: Kannst du sie allein durch Hinhören bestätigen, oder brauchst du dafür eine weitere Quelle?',
     listeningExplanation_pulse:
       'Der höhere Klang markiert jeweils den Gruppenanfang. Zwischen zwei Anfängen gehören die gleichmäßigen Schläge zu einer Gruppe. Antwort: {{answer}}. Der nächste Start gehört bereits zur nächsten Gruppe.',
     'listeningExplanation_rhythm-compare':
@@ -1670,7 +1704,7 @@ export const de = {
       'Gespeicherter Klang wird wiedergegeben; er kann Stimmen, Instrumente oder elektronische Klänge enthalten.',
     knowledgeHistory_soundSources_electronic: '$t(glossary:electronicSound)',
     knowledgeHistoryDefinition_soundSources_electronic:
-      'Ein elektronisches Gerät oder Programm erzeugt das Audiosignal.',
+      'Der Klang entsteht erst als Signal in einem Gerät oder Programm, nicht durch schwingende Stimmlippen, Saiten oder Luftsäulen und nicht aus einer gespeicherten Vorlage.',
     knowledgeHint_sourceTypes:
       'Lies die beschriebene Eigenschaft genau. Trenne den Begriff von verwandten Kategorien und beachte die Grenzen der Quelle.',
     knowledgeHistory_sourceTypes_score: '$t(glossary:scoreSource_one)',
@@ -1701,6 +1735,8 @@ export const de = {
       'Die Frage lautet: Wer verfasste die Musik oder den Bericht? Das ist nicht automatisch dieselbe Person wie die Ausführenden.',
     knowledgeHint_periods:
       'Lies die beschriebene Eigenschaft genau. Trenne den Begriff von verwandten Kategorien und beachte die Grenzen der Quelle.',
+    knowledgeHint_ORDER_periods:
+      'Suche zuerst die früheste und die späteste Epoche. Ordne die übrigen dazwischen ein und beachte die gefragte Richtung.',
     knowledgeHistory_periods_medieval: '$t(glossary:medieval)',
     knowledgeHistoryDefinition_periods_medieval:
       'In dieser groben europäischen Kunstmusik-Übersicht etwa 500–1400; die Grenzen unterscheiden sich nach Region und Thema.',
@@ -2097,6 +2133,7 @@ export const de = {
       'Welchen $t(glossary:chord_one) siehst du? Bestimme den $t(glossary:root_one), die Art und die $t(glossary:inversion_one).',
     question_CHORD_AURAL:
       'Du hörst zuerst den $t(glossary:root_one) {{root}}, dann den $t(glossary:triad_one). Welche Art und $t(glossary:inversion_one) hörst du?',
+    chordRootPositionOption: '{{name}} in $t(glossary:rootPosition)',
     question_CHORD_AURAL_ROOT:
       'Du hörst zuerst den $t(glossary:root_one) {{root}}, dann den $t(glossary:triad_one) in Grundstellung. Welche Art hörst du?',
     question_CHORD_AURAL_SEVENTH:
@@ -2114,11 +2151,11 @@ export const de = {
     chordSeventhHint1:
       'Ordne vier Akkordtöne in Terzschichtung. Grundton, Terz, Quinte oder Septime im Bass bestimmen die Umkehrung.',
     chordHint2:
-      'Der $t(glossary:root_one) ist {{root}}. Von dort brauchst du {{third}} und {{fifth}}. Der vorgegebene oder gehörte $t(glossary:bassNote_one) {{bass}} zeigt dir die Lage; die übrigen Akkordtöne stehen möglichst nah darüber.',
+      'Der $t(glossary:root_one) ist {{root}}. Von dort brauchst du eine {{third}} und eine {{fifth}}. Der vorgegebene oder gehörte $t(glossary:bassNote_one) {{bass}} zeigt dir die $t(glossary:inversion_one); die übrigen Akkordtöne stehen möglichst nah darüber.',
     chordSeventhHint2:
       'Der Grundton ist {{root}}. Bestimme {{third}}, {{fifth}}{{extension}}. Der Basston {{bass}} zeigt die Umkehrung; setze die restlichen Töne möglichst nah darüber.',
     chordAuralHint1:
-      'Merke dir den ersten einzelnen Ton als $t(glossary:root_one). Höre danach auf den tiefsten Akkordton: Vergleiche ihn mit dem Bezugston, auch über Oktaven hinweg. Grundton, Terz oder Quinte im Bass bestimmen die Lage. Die Abstände zwischen den Tönen bestimmen die Dreiklangart.',
+      'Merke dir den ersten einzelnen Ton als $t(glossary:root_one). Höre danach auf den tiefsten Akkordton: Vergleiche ihn mit dem Bezugston, auch über Oktaven hinweg. Grundton, Terz oder Quinte im Bass bestimmen die $t(glossary:inversion_one). Die Abstände zwischen den Tönen bestimmen die Dreiklangart.',
     chordSeventhAuralHint1:
       'Merke dir den ersten Ton als Grundton. Höre dann auf den Basston und die Septime des Akkords. Vergleiche Grundton, Terz, Quinte und Septime, um die Umkehrung zu bestimmen.',
     chordPreview: 'Dein $t(glossary:chord_one)',
@@ -2196,6 +2233,7 @@ export const de = {
       'Spiele die notierte Note auf der $t(glossary:keyboard_one). Achte auf den Tonnamen und die $t(glossary:octave_one).',
     question_INTERVAL_BUILD:
       'Schreibe den zweiten Ton: {{interval}} von {{from}} aus. Setze ihn in den leeren zweiten Takt.',
+    intervalAscending: '{{interval}} aufwärts',
     writtenPitch:
       'Die vollständige Antwort ist {{note}}. Stammton, Vorzeichen und Oktavlage müssen stimmen; ein gleich klingender Ton mit anderer Schreibweise zählt hier nicht.',
     keyExplanation:
@@ -2278,6 +2316,8 @@ export const de = {
     intervalMotionLeap: '$t(glossary:melodicLeap_one)',
     intervalReadingExplanation_number:
       '{{from}} → {{to}}: {{path}}. Beide Endpositionen gehören zur Zählung. Anzahl der Stammtonpositionen: {{count}}. Antwort: {{answer}}.',
+    intervalReadingExplanation_number_unison:
+      '{{from}} → {{to}}: Beide Töne stehen auf derselben Position; sie zählt einmal. Antwort: {{answer}}.',
     intervalReadingExplanation_direction:
       '{{from}} → {{to}}: Vergleiche die senkrechten Positionen der beiden Notenköpfe von links nach rechts. Antwort: {{answer}}.',
     intervalReadingExplanation_motion:

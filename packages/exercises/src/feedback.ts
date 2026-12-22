@@ -322,7 +322,13 @@ export function choiceLabel(item: ExerciseItem, answer: string, locale: TextLoca
       };
     return translate(locale, 'exercise.meterOption', rhythmValues(value, locale));
   }
-  if (isChordItem(item)) return chordName(chordFromId(answer), engineLanguage(locale));
+  if (isChordItem(item)) {
+    const name = chordName(chordFromId(answer), engineLanguage(locale));
+    // Auch ein Sextakkord ist ein Dreiklang: Bei gemischten Umkehrungen die Grundstellung nennen.
+    return answer.endsWith(':0') && item.choices.some((choice) => !choice.endsWith(':0'))
+      ? translate(locale, 'exercise.chordRootPositionOption', { name })
+      : name;
+  }
   if (isScaleItem(item)) {
     const type = MVP_SCALE_TYPES.find((type) => scaleChoiceId(type) === answer);
     return type
@@ -590,11 +596,18 @@ export function exercisePrompt(item: ExerciseItem, locale: TextLocale): string {
         }
       : item.type === 'INTERVAL_BUILD'
         ? {
-            interval: intervalName(intervalBetween(item.from, item.to), engineLanguage(locale)),
+            interval: directedIntervalName(item.from, item.to, locale),
             from: noteName(item.from, locale),
           }
         : {},
   );
+}
+/** Nennt auch die Richtung aufwärts; ohne sie wäre „reine Quinte von c¹“ zweideutig. */
+function directedIntervalName(from: Pitch, to: Pitch, locale: TextLocale): string {
+  const interval = intervalName(intervalBetween(from, to), engineLanguage(locale));
+  return midi(to) > midi(from)
+    ? translate(locale, 'exercise.intervalAscending', { interval })
+    : interval;
 }
 function reference(
   item: Exclude<ExerciseItem, KnowledgeExerciseItem | ListeningItem | ContextItem>,
@@ -722,7 +735,11 @@ export function exerciseFeedback(
     });
   } else if (isIntervalReadingItem(item)) {
     const [from, to] = intervalReadingPitches(item);
-    message = translate(locale, `exercise.intervalReadingExplanation_${item.question}`, {
+    const key =
+      item.question === 'number' && intervalReadingNumber(item) === 1
+        ? 'exercise.intervalReadingExplanation_number_unison'
+        : (`exercise.intervalReadingExplanation_${item.question}` as const);
+    message = translate(locale, key, {
       from: noteName(from, locale),
       to: noteName(to, locale),
       count: intervalReadingNumber(item),
@@ -928,7 +945,7 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
   if (item.type === 'LISTENING_CHOICE')
     return {
       level,
-      key: level === 1 ? 'exercise.listeningHint1' : 'exercise.listeningHint2',
+      key: level === 1 ? 'exercise.listeningHint1' : `exercise.listeningHint2_${item.question}`,
       values: {},
     };
   if (isIntervalReadingItem(item)) {
@@ -970,7 +987,9 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
         level === 2
           ? `exercise.knowledgeHint2_${item.type}`
           : item.type === 'ORDER'
-            ? `exercise.knowledgeHint_${item.topic}`
+            ? item.topic === 'periods'
+              ? 'exercise.knowledgeHint_ORDER_periods'
+              : `exercise.knowledgeHint_${item.topic}`
             : `exercise.knowledgeHint_${item.type === 'MATCH' ? (item.facts[0]?.topic ?? 'accidentals') : item.fact.topic}`,
       values: {},
     };
@@ -1134,11 +1153,7 @@ export function hintText(item: ExerciseItem, hint: ExerciseHint, locale: TextLoc
   }
 
   if (isChordItem(item))
-    return translate(
-      locale,
-      hint.key,
-      hint.level === 2 ? chordExplanationValues(item, locale) : {},
-    );
+    return translate(locale, hint.key, hint.level === 2 ? chordHintValues(item, locale) : {});
   if (isScaleItem(item)) return translate(locale, hint.key, hint.values);
   if (isKeySignatureItem(item))
     return translate(
@@ -1595,6 +1610,18 @@ function chordExplanationValues(item: ChordItem, locale: TextLocale) {
       engineLanguage(locale).language,
       intervals.length === 4 ? 4 : 3,
     ),
+  };
+}
+/** Hinweis 2 nennt Terz und Quinte im Englischen mit Artikel („a minor third“). */
+function chordHintValues(item: ChordItem, locale: TextLocale) {
+  const values = chordExplanationValues(item, locale),
+    [, third, fifth] = chordIntervals(resolvedChord(item).type);
+  if (!third || !fifth || isSeventhChord(item) || engineLanguage(locale).language !== 'en')
+    return values;
+  return {
+    ...values,
+    third: intervalPhrase(third, engineLanguage(locale)),
+    fifth: intervalPhrase(fifth, engineLanguage(locale)),
   };
 }
 function scalePattern(item: ScaleItem): string {

@@ -1166,9 +1166,9 @@ export const enUS = {
     listeningMajorScale: 'Major scale',
     listeningMinorScale: 'Natural minor',
     question_CHORD_DIATONIC:
-      'Build the diatonic triad on degree {{degree}} in {{key}}. Given root: {{bass}}.',
+      'Build the diatonic triad on degree {{degree}} in {{key}} in close position. Given root: {{bass}}.',
     question_CHORD_DIATONIC_minor:
-      'Build the diatonic triad on degree {{degree}} in {{key}}. Use natural minor; given root: {{bass}}.',
+      'Build the diatonic triad on degree {{degree}} in {{key}} in close position. Use natural minor; given root: {{bass}}.',
     'question_listening_rhythm-choice-dotted':
       'Which complete score matches the dotted rhythm you heard?',
     'question_listening_pulse-subdivision':
@@ -1368,7 +1368,7 @@ export const enUS = {
     'contextOption_tonal-tonicization':
       '$t(glossary:tonicization_cap): the progression returns to the home key',
     contextDossier:
-      'Fictional European teaching dossier: composition year {{year}}. Stated feature: {{feature}}. The piano example is an original teaching model.',
+      'Fictional European teaching dossier: composition year {{year}}. Stated feature: {{feature}}.',
     contextDocument:
       'Fictional source dated {{year}}: {{medium}}. Consider only what this medium documents.',
     'contextComparison_same-event':
@@ -1514,6 +1514,8 @@ export const enUS = {
       'Find the stack of thirds in root position. The bass determines the inversion only.',
     'contextExplain_chord-root':
       'Chord identity follows from all three written notes. A root written above the bass remains the root.',
+    'contextExplain_chord-root_root':
+      'The three notes are already stacked in thirds. Here the lowest note is therefore also the root.',
     'contextQuestion_diatonic-triad':
       'Which triad quality forms on degree {{degree}} in {{key}} when you stack only scale notes in thirds?',
     'contextQuestion_diatonic-triad_minor':
@@ -1521,9 +1523,11 @@ export const enUS = {
     'contextHint1_diatonic-triad':
       'Take degrees n, n+2 and n+4; continue into the next octave above degree seven.',
     'contextHint2_diatonic-triad':
-      'Major: major–minor–minor–major–major–minor–diminished. Natural minor follows a different sequence.',
+      'Triad qualities on degrees 1–7 in major: major–minor–minor–major–major–minor–diminished.',
+    'contextHint2_diatonic-triad_minor':
+      'Triad qualities on degrees 1–7 in natural minor: minor–diminished–major–minor–minor–major–major.',
     'contextExplain_diatonic-triad':
-      'The three notes are stacked from the actual major or natural-minor scale, then identified as a triad.',
+      'Stacking scale notes in thirds on degree {{degree}} of {{key}} gives {{notes}}.',
     'contextQuestion_period-context':
       'Which period in the broad European overview fits this teaching dossier’s explicitly stated composition year and feature?',
     'contextHint1_period-context':
@@ -1531,7 +1535,7 @@ export const enUS = {
     'contextHint2_period-context':
       'The examples lie far from transitions. This is a European overview with overlapping boundaries.',
     'contextExplain_period-context':
-      'The teaching dossier supplies a composition year. Classification uses the explicitly taught broad overview and makes no dating claim from the piano model.',
+      'The teaching dossier gives composition year {{year}}. In the broad European overview it lies well within one period, and the stated feature fits.',
     'contextQuestion_jazz-source':
       'Which statement does this fictional source about a jazz context actually support?',
     'contextHint1_jazz-source':
@@ -1552,9 +1556,19 @@ export const enUS = {
       'How can you justify the relationship between these two fictional sources?',
     'contextHint1_source-comparison': 'First compare which event or claim each date concerns.',
     'contextHint2_source-comparison':
-      'Composition and recording dates can differ. Conflicting dates for the same performance require further evidence.',
+      'Both claims date the same event. Compare the years and remember that one source may depend on the other.',
+    'contextHint2_source-comparison_work-recording':
+      'A work can be composed long before it is recorded. Check whether both years date the same event.',
+    'contextHint2_source-comparison_advertised-performed':
+      'A program states what is planned. A report describes what happened. Check which role each claim has.',
     'contextExplain_source-comparison':
-      'Matching claims are agreement, not automatic independent corroboration. Different date roles must be distinguished from an unresolved conflict.',
+      'Two different years for the same performance cannot both be right. Without further evidence the conflict remains open.',
+    'contextExplain_source-comparison_advertised-performed':
+      'The program documents only the announcement; the report describes the performance itself. What was planned and what happened are different claims, even when the years match.',
+    'contextExplain_source-comparison_work-recording':
+      'Composition year and recording date refer to different events. Whether the years match or differ, there is no conflict.',
+    'contextExplain_source-comparison_agree':
+      'Both reports agree. That is not yet independent confirmation, because one report may have copied the other.',
     question_octaveName: 'What is {{name}} in {{system}}?',
     scientificSystem: '$t(glossary:scientificNotation)',
     helmholtzSystem: '$t(glossary:helmholtzNotation)',
@@ -1599,8 +1613,28 @@ export const enUS = {
     listeningPlace: 'The music was certainly performed in a church',
     listeningHint1:
       'Listen to the whole example first. You can stop and replay it. Focus on the property asked about.',
-    listeningHint2:
-      'Compare beats and rests for rhythm, and pitches for melody. A score describes the sounds; historical claims require additional sources.',
+    listeningHint2_pulse:
+      'Count from the higher sound as 1 until the next higher sound arrives. That one already belongs to the next group.',
+    'listeningHint2_rhythm-compare':
+      'Tap example A and compare it with B: does every onset arrive at the same time? Do the notes last equally long, and are the rests in the same places?',
+    'listeningHint2_rhythm-choice':
+      'Tap the rhythm you heard. Listen for long notes and rests, and rule out scores that show something else in that place.',
+    'listeningHint2_rhythm-choice-dotted':
+      'A dot makes a note half as long again. Listen for which note sounds longer and whether the short note comes before or after it.',
+    'listeningHint2_pulse-subdivision':
+      'The higher starting note is 1. Count every further note until the next higher starting note arrives.',
+    'listeningHint2_rhythm-completion':
+      'Count along: 1, 2, 3, 4. Focus on beat four only: how many notes begin there, and do they last equally long?',
+    'listeningHint2_pitch-direction':
+      'Hum the first note. Then check whether your voice must go higher, go lower or stay on the same note for the second.',
+    'listeningHint2_melody-compare':
+      'Compare note by note: first the pitches, then the durations. A single difference makes the two sequences different.',
+    'listeningHint2_melodic-memory':
+      'Hum A in your head and count the notes while listening to B: one, two, three, four. Remember the number at which B departs from A.',
+    'listeningHint2_scale-mode':
+      'Compare the third note with the first: a major third belongs to major, a minor third to minor.',
+    listeningHint2_observation:
+      'Check each statement separately: can you confirm it by listening alone, or do you need another source?',
     listeningExplanation_pulse:
       'The higher sound marks the beginning of each group. The evenly spaced beats between two beginnings form one group. Answer: {{answer}}. The next starting sound belongs to the next group.',
     'listeningExplanation_rhythm-compare':
@@ -1630,7 +1664,7 @@ export const enUS = {
       'Stored sound is played back; it can contain voices, instruments or electronic sounds.',
     knowledgeHistory_soundSources_electronic: '$t(glossary:electronicSound_cap)',
     knowledgeHistoryDefinition_soundSources_electronic:
-      'An electronic device or program generates the audio signal.',
+      'The sound first arises as a signal inside a device or program, not from vibrating vocal folds, strings or air columns and not from something stored earlier.',
     knowledgeHint_sourceTypes:
       'Read the described property carefully. Distinguish the term from related categories and consider the limits of the source.',
     knowledgeHistory_sourceTypes_score: '$t(glossary:scoreSource_one_cap)',
@@ -1661,6 +1695,8 @@ export const enUS = {
       'The question is: who wrote the music or the report? This is not automatically the same person as the performer.',
     knowledgeHint_periods:
       'Read the described property carefully. Distinguish the term from related categories and consider the limits of the source.',
+    knowledgeHint_ORDER_periods:
+      'First find the earliest and the latest period. Place the others between them and check the requested direction.',
     knowledgeHistory_periods_medieval: '$t(glossary:medieval_cap)',
     knowledgeHistoryDefinition_periods_medieval:
       'In this broad overview of European art music, roughly 500–1400; boundaries vary by region and topic.',
@@ -2056,6 +2092,7 @@ export const enUS = {
       'Which $t(glossary:chord_one) do you see? Identify its $t(glossary:root_one), quality and $t(glossary:inversion_one).',
     question_CHORD_AURAL:
       'You hear $t(glossary:root_one) {{root}} first, then the $t(glossary:triad_one). Which quality and $t(glossary:inversion_one) do you hear?',
+    chordRootPositionOption: '{{name}} in $t(glossary:rootPosition)',
     question_CHORD_AURAL_ROOT:
       'You hear $t(glossary:root_one) {{root}} first, then the $t(glossary:triad_one) in root position. Which quality do you hear?',
     question_CHORD_AURAL_SEVENTH:
@@ -2073,11 +2110,11 @@ export const enUS = {
     chordSeventhHint1:
       'Arrange four chord notes in thirds. Root, third, fifth or seventh in the bass determines the inversion.',
     chordHint2:
-      'The $t(glossary:root_one) is {{root}}. From there you need {{third}} and {{fifth}}. The given or heard $t(glossary:bassNote_one) {{bass}} shows the position; place the other chord tones as close above it as possible.',
+      'The $t(glossary:root_one) is {{root}}. From there you need {{third}} and {{fifth}}. The given or heard $t(glossary:bassNote_one) {{bass}} shows the $t(glossary:inversion_one); place the other chord tones as close above it as possible.',
     chordSeventhHint2:
       'The root is {{root}}. Find {{third}}, {{fifth}}{{extension}}. The bass {{bass}} shows the inversion; place the remaining notes as close above it as possible.',
     chordAuralHint1:
-      'Remember the first single note as the $t(glossary:root_one). Then listen for the lowest note of the $t(glossary:chord_one): compare it with the reference note, including across octaves. Root, third or fifth in the bass determines the position. The intervals between the notes determine the triad quality.',
+      'Remember the first single note as the $t(glossary:root_one). Then listen for the lowest note of the $t(glossary:chord_one): compare it with the reference note, including across octaves. Root, third or fifth in the bass determines the $t(glossary:inversion_one). The intervals between the notes determine the triad quality.',
     chordSeventhAuralHint1:
       'Remember the first note as the root. Then listen for the bass and seventh. Compare root, third, fifth and seventh to determine the inversion.',
     chordPreview: 'Your $t(glossary:chord_one)',
@@ -2154,6 +2191,7 @@ export const enUS = {
       'Play the written note on the $t(glossary:keyboard_one). Check its $t(glossary:noteName_one) and $t(glossary:octave_one).',
     question_INTERVAL_BUILD:
       'Write the second note: {{interval}} from {{from}}. Place it in the empty second measure.',
+    intervalAscending: 'ascending {{interval}}',
     writtenPitch:
       'The complete answer is {{note}}. The letter, accidental and octave must match; an equally sounding note with a different spelling does not count here.',
     keyExplanation:
@@ -2169,7 +2207,7 @@ export const enUS = {
     keyHint2:
       'First find {{natural}}. {{alteration}} Moving to the immediately adjacent key is one $t(glossary:semitone_one), including between E and F and between B and C.',
     buildHint2:
-      'The pitch distance is {{distance}}. First count the natural notes in the requested direction, including the starting note. Then adjust the target note’s accidental.',
+      'The pitch distance is {{distance}}. First count the letter names in the requested direction, including the starting note. Then adjust the target note’s accidental.',
     inputSolution: 'This is the solution',
     staffInputHint:
       'Tap the empty measure or adjust the rest with your screen reader. Drag to move your note. Choose its accidental with the controls below.',
@@ -2234,6 +2272,8 @@ export const enUS = {
     intervalMotionLeap: '$t(glossary:melodicLeap_one_cap)',
     intervalReadingExplanation_number:
       '{{from}} → {{to}}: {{path}}. Include both end positions. Number of letter-name positions: {{count}}. Answer: {{answer}}.',
+    intervalReadingExplanation_number_unison:
+      '{{from}} → {{to}}: Both notes share the same position, which counts once. Answer: {{answer}}.',
     intervalReadingExplanation_direction:
       '{{from}} → {{to}}: Compare the vertical positions of the two noteheads from left to right. Answer: {{answer}}.',
     intervalReadingExplanation_motion:
