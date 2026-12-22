@@ -1132,6 +1132,137 @@
   ],
   "exerciseSets": [
     {
+      "id": "fundament.reading-and-listening.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.firstLesson.title",
+      "skillIds": ["notation.note-name", "interval.identify.visual", "interval.identify.aural"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "NOTE_NAME",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 71 },
+              "maxAccidentals": 0
+            }
+          },
+          "count": 1
+        },
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_VISUAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 79 },
+              "maxAccidentals": 1,
+              "intervals": ["m3", "M3", "P4", "P5"],
+              "direction": "up"
+            }
+          },
+          "count": 1
+        },
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_AURAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 79 },
+              "maxAccidentals": 0,
+              "intervals": ["m3", "M3", "P4", "P5"],
+              "playback": "melodic-up"
+            }
+          },
+          "count": 1
+        },
+        {
+          "spec": {
+            "type": "NOTE_NAME",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 71 },
+              "maxAccidentals": 0
+            }
+          },
+          "count": 1
+        },
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_VISUAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 79 },
+              "maxAccidentals": 1,
+              "intervals": ["m3", "M3", "P4", "P5"],
+              "direction": "up"
+            }
+          },
+          "count": 1
+        },
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_AURAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 79 },
+              "maxAccidentals": 0,
+              "intervals": ["m3", "M3", "P4", "P5"],
+              "playback": "melodic-up"
+            }
+          },
+          "count": 1
+        },
+        {
+          "spec": {
+            "type": "NOTE_NAME",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 71 },
+              "maxAccidentals": 0
+            }
+          },
+          "count": 1
+        },
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_VISUAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 79 },
+              "maxAccidentals": 1,
+              "intervals": ["m3", "M3", "P4", "P5"],
+              "direction": "up"
+            }
+          },
+          "count": 1
+        },
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_AURAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 79 },
+              "maxAccidentals": 0,
+              "intervals": ["m3", "M3", "P4", "P5"],
+              "playback": "melodic-up"
+            }
+          },
+          "count": 1
+        },
+        {
+          "spec": {
+            "type": "NOTE_NAME",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 71 },
+              "maxAccidentals": 0
+            }
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "notation.l1.staff.anchor.exercises",
       "contentVersion": 40,
       "status": "freigegeben",
@@ -1152,6 +1283,38 @@
       ]
     },
     {
+      "id": "notation.l1.staff.positions.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.notationStart.positionsLesson",
+      "skillIds": ["notation.staff", "notation.treble-clef", "notation.treble-natural"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "NOTE_NAME",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 64, "maxMidi": 77 },
+              "maxAccidentals": 0
+            }
+          },
+          "count": 6
+        },
+        {
+          "spec": {
+            "type": "NOTE_NAME",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 64, "maxMidi": 77 },
+              "maxAccidentals": 0,
+              "question": "staff-position"
+            }
+          },
+          "count": 4
+        }
+      ]
+    },
+    {
       "id": "notation.l1.staff.reading.exercises",
       "contentVersion": 40,
       "status": "freigegeben",
@@ -1168,6 +1331,100 @@
             }
           },
           "count": 12
+        }
+      ]
+    },
+    {
+      "id": "notation.l1.keyboard.keys.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.keyboardStart.keysLesson",
+      "skillIds": ["notation.keyboard-layout"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "KEY_FIND",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 71 },
+              "maxAccidentals": 0,
+              "presentation": "name"
+            }
+          },
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "notation.l1.keyboard.steps.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.keyboardStart.stepsLesson",
+      "skillIds": ["notation.keyboard-layout", "notation.semitone"],
+      "exercises": [
+        { "spec": { "type": "KNOWLEDGE_MC", "params": { "topics": ["keyboard"] } }, "count": 4 },
+        {
+          "spec": {
+            "type": "KEY_FIND",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 72 },
+              "maxAccidentals": 0,
+              "presentation": "step"
+            }
+          },
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "notation.l1.keyboard.accidentals.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.keyboardStart.accidentalsLesson",
+      "skillIds": ["notation.keyboard-layout", "notation.semitone", "notation.accidentals"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "KNOWLEDGE_MC",
+            "params": { "topics": ["accidentals"], "maxAccidentals": 1 }
+          },
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "NOTE_NAME",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 64, "maxMidi": 77 },
+              "maxAccidentals": 1
+            }
+          },
+          "count": 2
+        },
+        {
+          "spec": {
+            "type": "NOTE_NAME",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 64, "maxMidi": 77 },
+              "maxAccidentals": 1,
+              "presentation": "natural"
+            }
+          },
+          "count": 2
+        },
+        {
+          "spec": {
+            "type": "KEY_FIND",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 71 },
+              "maxAccidentals": 1,
+              "presentation": "name"
+            }
+          },
+          "count": 4
         }
       ]
     },
@@ -1210,6 +1467,332 @@
             }
           },
           "count": 10
+        }
+      ]
+    },
+    {
+      "id": "notation.l1.register.match.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.registerStart.matchLesson",
+      "skillIds": ["notation.octave-register", "notation.ledger-lines", "notation.pitch-match"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "KEY_FIND",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 57, "maxMidi": 84 },
+              "maxAccidentals": 0,
+              "presentation": "score"
+            }
+          },
+          "count": 12
+        }
+      ]
+    },
+    {
+      "id": "rhythm.l1.pulse.steady.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.pulseStart.steadyLesson",
+      "skillIds": ["rhythm.pulse"],
+      "exercises": [
+        { "spec": { "type": "KNOWLEDGE_MC", "params": { "topics": ["pulse"] } }, "count": 4 },
+        {
+          "spec": {
+            "type": "RHYTHM_TAP",
+            "params": {
+              "meters": ["3/4", "4/4"],
+              "tempos": [72],
+              "level": "pulse",
+              "rests": false,
+              "toleranceMs": 160
+            }
+          },
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "rhythm.l1.pulse.tempo.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.pulseStart.tempoLesson",
+      "skillIds": ["rhythm.pulse", "rhythm.tempo"],
+      "exercises": [
+        { "spec": { "type": "KNOWLEDGE_MC", "params": { "topics": ["tempo"] } }, "count": 4 },
+        {
+          "spec": {
+            "type": "RHYTHM_TAP",
+            "params": {
+              "meters": ["2/4", "3/4", "4/4"],
+              "tempos": [60, 90, 120],
+              "level": "pulse",
+              "rests": false,
+              "toleranceMs": 160
+            }
+          },
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "rhythm.l1.pulse.groups.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.pulseStart.groupsLesson",
+      "skillIds": ["rhythm.pulse", "rhythm.tempo", "rhythm.beat-group"],
+      "exercises": [
+        { "spec": { "type": "KNOWLEDGE_MC", "params": { "topics": ["beatGroup"] } }, "count": 4 },
+        {
+          "spec": {
+            "type": "RHYTHM_TAP",
+            "params": {
+              "meters": ["2/4", "3/4", "4/4"],
+              "tempos": [72, 96, 108],
+              "level": "pulse",
+              "rests": false,
+              "toleranceMs": 160
+            }
+          },
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "rhythm.l1.values.notes.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.valuesStart.notesLesson",
+      "skillIds": ["rhythm.note-values"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "KNOWLEDGE_MC",
+            "params": { "presentation": "symbol", "topics": ["noteValues"], "maxDots": 0 }
+          },
+          "count": 4
+        },
+        {
+          "spec": { "type": "KNOWLEDGE_MC", "params": { "topics": ["noteValues"], "maxDots": 0 } },
+          "count": 2
+        },
+        {
+          "spec": {
+            "type": "ORDER",
+            "params": { "topics": ["noteValues"], "maxDots": 0, "count": 4, "direction": "both" }
+          },
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "rhythm.l1.values.rests.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.valuesStart.restsLesson",
+      "skillIds": ["rhythm.note-values", "rhythm.rests"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "KNOWLEDGE_MC",
+            "params": { "presentation": "symbol", "topics": ["rests"], "maxDots": 0 }
+          },
+          "count": 6
+        },
+        {
+          "spec": { "type": "MATCH", "params": { "topics": ["rests"], "maxDots": 0, "count": 3 } },
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "rhythm.l1.values.fill.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.valuesStart.fillLesson",
+      "skillIds": ["rhythm.note-values", "rhythm.rests", "rhythm.measure-fill", "rhythm.barlines"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "KNOWLEDGE_MC",
+            "params": { "includeRepeats": true, "presentation": "symbol", "topics": ["barlines"] }
+          },
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "KNOWLEDGE_MC",
+            "params": { "presentation": "measure-gap", "topics": ["noteValues"], "maxDots": 0 }
+          },
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "KNOWLEDGE_MC",
+            "params": { "presentation": "measure-gap", "topics": ["rests"], "maxDots": 0 }
+          },
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "rhythm.l1.simple-meter.meter.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.simpleMeterStart.meterLesson",
+      "skillIds": ["rhythm.meter-simple"],
+      "exercises": [
+        {
+          "spec": { "type": "METER_IDENTIFY", "params": { "meters": ["2/4", "3/4", "4/4"] } },
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "RHYTHM_TAP",
+            "params": {
+              "meters": ["2/4", "3/4", "4/4"],
+              "tempos": [72],
+              "level": "quarters",
+              "rests": false
+            }
+          },
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "rhythm.l1.simple-meter.count-in.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.simpleMeterStart.countInLesson",
+      "skillIds": ["rhythm.meter-simple", "rhythm.count-in"],
+      "exercises": [
+        {
+          "spec": { "type": "METER_IDENTIFY", "params": { "meters": ["2/4", "3/4", "4/4"] } },
+          "count": 2
+        },
+        {
+          "spec": {
+            "type": "METER_IDENTIFY",
+            "params": { "meters": ["2/4", "3/4", "4/4"], "presentation": "pickup" }
+          },
+          "count": 2
+        },
+        {
+          "spec": {
+            "type": "RHYTHM_TAP",
+            "params": {
+              "meters": ["2/4", "3/4", "4/4"],
+              "tempos": [72, 96],
+              "level": "basic",
+              "rests": false
+            }
+          },
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "rhythm.l1.simple-meter.read.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.simpleMeterStart.readLesson",
+      "skillIds": ["rhythm.meter-simple", "rhythm.count-in", "rhythm.read-basic"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "METER_IDENTIFY",
+            "params": { "meters": ["2/4", "3/4", "4/4"], "presentation": "pickup" }
+          },
+          "count": 2
+        },
+        {
+          "spec": {
+            "type": "RHYTHM_TAP",
+            "params": {
+              "meters": ["2/4", "3/4", "4/4"],
+              "tempos": [72, 96],
+              "level": "basic",
+              "rests": true
+            }
+          },
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "intervals.l1.size.numbers.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.intervalSizeStart.numbersLesson",
+      "skillIds": ["interval.generic-size"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_VISUAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 64, "maxMidi": 77 },
+              "maxAccidentals": 0,
+              "intervals": ["P1", "m2", "M2", "m3", "M3", "P4"],
+              "direction": "up",
+              "question": "number"
+            }
+          },
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_VISUAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 64, "maxMidi": 77 },
+              "maxAccidentals": 0,
+              "intervals": ["P5", "m6", "M6", "m7", "M7", "P8"],
+              "direction": "up",
+              "question": "number"
+            }
+          },
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "intervals.l1.size.direction.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.intervalSizeStart.directionLesson",
+      "skillIds": ["interval.generic-size", "interval.direction"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_VISUAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 64, "maxMidi": 77 },
+              "maxAccidentals": 0,
+              "intervals": ["P1", "m2", "M2", "m3", "M3", "P4", "P5", "m6", "M6", "m7", "M7", "P8"],
+              "direction": "both",
+              "question": "number"
+            }
+          },
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_VISUAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 64, "maxMidi": 77 },
+              "maxAccidentals": 0,
+              "intervals": ["P1", "m2", "M2", "m3", "M3", "P4", "P5", "m6", "M6", "m7", "M7", "P8"],
+              "direction": "both",
+              "question": "direction"
+            }
+          },
+          "count": 6
         }
       ]
     },
@@ -1284,6 +1867,315 @@
             }
           },
           "count": 4
+        }
+      ]
+    },
+    {
+      "id": "intervals.l1.first-qualities.thirds.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.firstQualityStart.thirdsLesson",
+      "skillIds": ["interval.semitone-distance", "interval.thirds"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_VISUAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 64, "maxMidi": 77 },
+              "maxAccidentals": 0,
+              "intervals": ["m3", "M3"],
+              "direction": "both",
+              "question": "semitones"
+            }
+          },
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_VISUAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 64, "maxMidi": 77 },
+              "maxAccidentals": 0,
+              "intervals": ["m3", "M3"],
+              "direction": "both",
+              "question": "quality"
+            }
+          },
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "intervals.l1.first-qualities.perfect.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.firstQualityStart.perfectLesson",
+      "skillIds": ["interval.semitone-distance", "interval.perfect-fourth-fifth-octave"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_VISUAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 64, "maxMidi": 77 },
+              "maxAccidentals": 0,
+              "intervals": ["P4", "P5", "P8"],
+              "direction": "both",
+              "question": "quality"
+            }
+          },
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_VISUAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 64, "maxMidi": 77 },
+              "maxAccidentals": 0,
+              "intervals": ["P4", "P5", "P8", "A4", "d5"],
+              "direction": "both",
+              "question": "semitones"
+            }
+          },
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_VISUAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 64, "maxMidi": 77 },
+              "maxAccidentals": 0,
+              "intervals": ["P4", "P5", "P8", "A4", "d5"],
+              "direction": "both",
+              "question": "perfect"
+            }
+          },
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "aural.l1.pulse-rhythm.pulse.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.auralRhythmStart.lesson1",
+      "skillIds": ["aural.pulse"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "LISTENING_CHOICE",
+            "params": { "question": "pulse", "tempos": [72, 90, 108] }
+          },
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "aural.l1.pulse-rhythm.compare.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.auralRhythmStart.lesson2",
+      "skillIds": ["aural.same-different-rhythm"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "LISTENING_CHOICE",
+            "params": { "question": "rhythm-compare", "tempos": [72, 90, 108] }
+          },
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "aural.l1.pulse-rhythm.choice.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.auralRhythmStart.lesson3",
+      "skillIds": ["aural.rhythm-choice-basic"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "LISTENING_CHOICE",
+            "params": { "question": "rhythm-choice", "tempos": [72, 90, 108] }
+          },
+          "count": 12
+        }
+      ]
+    },
+    {
+      "id": "aural.l1.pitch-intervals.direction.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.auralPitchStart.lesson1",
+      "skillIds": ["aural.pitch-direction"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "LISTENING_CHOICE",
+            "params": { "question": "pitch-direction", "tempos": [72, 90, 108] }
+          },
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "aural.l1.pitch-intervals.melodies.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.auralPitchStart.lesson2",
+      "skillIds": ["aural.same-different-melody"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "LISTENING_CHOICE",
+            "params": { "question": "melody-compare", "tempos": [72, 90, 108] }
+          },
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "aural.l1.pitch-intervals.intervals.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.auralPitchStart.lesson3",
+      "skillIds": ["aural.third-fourth-fifth"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_AURAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 64, "maxMidi": 77 },
+              "maxAccidentals": 0,
+              "intervals": ["m3", "M3"],
+              "playback": "melodic-up"
+            }
+          },
+          "count": 3
+        },
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_AURAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 64, "maxMidi": 77 },
+              "maxAccidentals": 0,
+              "intervals": ["P4", "P5"],
+              "playback": "melodic-up"
+            }
+          },
+          "count": 3
+        },
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_AURAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 64, "maxMidi": 77 },
+              "maxAccidentals": 0,
+              "intervals": ["m3", "M3", "P4", "P5"],
+              "playback": "melodic-up"
+            }
+          },
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "history.l1.sources.sound.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.historySourcesStart.lesson1",
+      "skillIds": ["history.sound-source"],
+      "exercises": [
+        {
+          "spec": { "type": "KNOWLEDGE_MC", "params": { "topics": ["soundSources"] } },
+          "count": 4
+        },
+        {
+          "spec": { "type": "MATCH", "params": { "topics": ["soundSources"], "count": 3 } },
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "history.l1.sources.documents.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.historySourcesStart.lesson2",
+      "skillIds": ["history.source-types"],
+      "exercises": [
+        { "spec": { "type": "KNOWLEDGE_MC", "params": { "topics": ["sourceTypes"] } }, "count": 4 },
+        {
+          "spec": { "type": "MATCH", "params": { "topics": ["sourceTypes"], "count": 3 } },
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "history.l1.sources.context.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.historySourcesStart.lesson3",
+      "skillIds": ["history.context"],
+      "exercises": [
+        { "spec": { "type": "KNOWLEDGE_MC", "params": { "topics": ["context"] } }, "count": 6 },
+        { "spec": { "type": "MATCH", "params": { "topics": ["context"], "count": 3 } }, "count": 6 }
+      ]
+    },
+    {
+      "id": "history.l1.overview.periods.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.historyOverviewStart.lesson1",
+      "skillIds": ["history.european-timeline"],
+      "exercises": [
+        { "spec": { "type": "KNOWLEDGE_MC", "params": { "topics": ["periods"] } }, "count": 4 },
+        {
+          "spec": {
+            "type": "ORDER",
+            "params": { "topics": ["periods"], "count": 3, "direction": "ascending" }
+          },
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "history.l1.overview.genre.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.historyOverviewStart.lesson2",
+      "skillIds": ["history.genre-function"],
+      "exercises": [
+        {
+          "spec": { "type": "KNOWLEDGE_MC", "params": { "topics": ["genreContext"] } },
+          "count": 4
+        },
+        {
+          "spec": { "type": "MATCH", "params": { "topics": ["genreContext"], "count": 3 } },
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "history.l1.overview.observation.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.historyOverviewStart.lesson3",
+      "skillIds": ["history.listening-observation"],
+      "exercises": [
+        { "spec": { "type": "KNOWLEDGE_MC", "params": { "topics": ["evidence"] } }, "count": 4 },
+        {
+          "spec": {
+            "type": "LISTENING_CHOICE",
+            "params": { "question": "observation", "tempos": [72, 90, 108] }
+          },
+          "count": 8
         }
       ]
     },
@@ -1418,6 +2310,26 @@
       ]
     },
     {
+      "id": "notation.l2.spelling.apply.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoSpelling.lesson2",
+      "skillIds": ["notation.write-pitch"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "NOTE_PLACE",
+            "params": {
+              "clefs": ["treble", "bass"],
+              "range": { "minMidi": 57, "maxMidi": 64 },
+              "maxAccidentals": 1
+            }
+          },
+          "count": 12
+        }
+      ]
+    },
+    {
       "id": "rhythm.l2.dotted-tied.foundation.exercises",
       "contentVersion": 35,
       "status": "freigegeben",
@@ -1473,6 +2385,209 @@
       ]
     },
     {
+      "id": "rhythm.l2.subdivision.foundation.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoSubdivision.lesson0",
+      "skillIds": ["rhythm.triplet"],
+      "exercises": [
+        {
+          "spec": { "type": "CONTEXT_CHOICE", "params": { "topics": ["triplet-duration"] } },
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "RHYTHM_TAP",
+            "params": {
+              "meters": ["2/4", "3/4", "4/4"],
+              "tempos": [60, 72],
+              "level": "triplets",
+              "rests": false
+            }
+          },
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "rhythm.l2.subdivision.practice.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoSubdivision.lesson1",
+      "skillIds": ["rhythm.compound-meter"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "METER_IDENTIFY",
+            "params": { "meters": ["3/4", "6/8"], "beatDistractors": "simple-compound" }
+          },
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "rhythm.l2.subdivision.apply.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoSubdivision.lesson2",
+      "skillIds": ["rhythm.group-6-8"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "RHYTHM_TAP",
+            "params": { "meters": ["6/8"], "tempos": [60, 72, 90], "level": "basic", "rests": true }
+          },
+          "count": 12
+        }
+      ]
+    },
+    {
+      "id": "intervals.l2.qualities-build.foundation.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoQualitiesBuild.lesson0",
+      "skillIds": ["interval.simple-qualities"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_VISUAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 84 },
+              "maxAccidentals": 1,
+              "intervals": [
+                "P1",
+                "m2",
+                "M2",
+                "m3",
+                "M3",
+                "P4",
+                "A4",
+                "d5",
+                "P5",
+                "m6",
+                "M6",
+                "m7",
+                "M7",
+                "P8"
+              ],
+              "direction": "up"
+            }
+          },
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "intervals.l2.qualities-build.practice.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoQualitiesBuild.lesson1",
+      "skillIds": ["interval.build"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "INTERVAL_BUILD",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 84 },
+              "maxAccidentals": 1,
+              "intervals": [
+                "P1",
+                "m2",
+                "M2",
+                "m3",
+                "M3",
+                "P4",
+                "A4",
+                "d5",
+                "P5",
+                "m6",
+                "M6",
+                "m7",
+                "M7",
+                "P8"
+              ],
+              "direction": "up"
+            }
+          },
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "intervals.l2.qualities-build.apply.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoQualitiesBuild.lesson2",
+      "skillIds": ["interval.enharmonic-distinction"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_VISUAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 84 },
+              "maxAccidentals": 1,
+              "intervals": ["A4", "d5", "M3", "d4"],
+              "direction": "up"
+            }
+          },
+          "count": 12
+        }
+      ]
+    },
+    {
+      "id": "intervals.l2.inversion.foundation.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoInversion.lesson0",
+      "skillIds": ["interval.inversion"],
+      "exercises": [
+        {
+          "spec": { "type": "CONTEXT_CHOICE", "params": { "topics": ["interval-inversion"] } },
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "intervals.l2.inversion.practice.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoInversion.lesson1",
+      "skillIds": ["interval.descending"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "INTERVAL_BUILD",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 84 },
+              "maxAccidentals": 1,
+              "intervals": [
+                "P1",
+                "m2",
+                "M2",
+                "m3",
+                "M3",
+                "P4",
+                "A4",
+                "d5",
+                "P5",
+                "m6",
+                "M6",
+                "m7",
+                "M7",
+                "P8"
+              ],
+              "direction": "down"
+            }
+          },
+          "count": 10
+        }
+      ]
+    },
+    {
       "id": "intervals.l2.inversion.apply.exercises",
       "contentVersion": 34,
       "status": "freigegeben",
@@ -1518,6 +2633,19 @@
             }
           },
           "count": 10
+        }
+      ]
+    },
+    {
+      "id": "scales.l2.major.apply.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoMajor.lesson2",
+      "skillIds": ["scale.tonic"],
+      "exercises": [
+        {
+          "spec": { "type": "CONTEXT_CHOICE", "params": { "topics": ["scale-degree"] } },
+          "count": 12
         }
       ]
     },
@@ -1627,6 +2755,30 @@
       ]
     },
     {
+      "id": "scales.l2.keys.apply.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoKeys.lesson2",
+      "skillIds": ["key.signature-minor", "key.relative"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "KEYSIG_IDENTIFY",
+            "params": {
+              "clefs": ["treble", "bass"],
+              "modes": ["minor"],
+              "fifths": [-3, -2, -1, 0, 1, 2, 3]
+            }
+          },
+          "count": 4
+        },
+        {
+          "spec": { "type": "CONTEXT_CHOICE", "params": { "topics": ["relative-key"] } },
+          "count": 8
+        }
+      ]
+    },
+    {
       "id": "chords.l2.qualities.foundation.exercises",
       "contentVersion": 38,
       "status": "freigegeben",
@@ -1639,6 +2791,329 @@
             "params": { "topics": ["chord-member"], "rootPosition": true }
           },
           "count": 8
+        }
+      ]
+    },
+    {
+      "id": "chords.l2.qualities.practice.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoQualities.lesson1",
+      "skillIds": ["chord.major-minor"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "CHORD_BUILD",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 84 },
+              "maxAccidentals": 1,
+              "types": ["major", "minor"],
+              "inversions": [0]
+            }
+          },
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "chords.l2.qualities.apply.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoQualities.lesson2",
+      "skillIds": ["chord.diminished-augmented"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "CHORD_BUILD",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 84 },
+              "maxAccidentals": 1,
+              "types": ["diminished", "augmented"],
+              "inversions": [0]
+            }
+          },
+          "count": 12
+        }
+      ]
+    },
+    {
+      "id": "chords.l2.inversions.foundation.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoInversions.lesson0",
+      "skillIds": ["chord.root-and-bass"],
+      "exercises": [
+        { "spec": { "type": "CONTEXT_CHOICE", "params": { "topics": ["chord-root"] } }, "count": 8 }
+      ]
+    },
+    {
+      "id": "chords.l2.inversions.practice.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoInversions.lesson1",
+      "skillIds": ["chord.inversions"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "CHORD_IDENTIFY",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 84 },
+              "maxAccidentals": 1,
+              "types": ["major", "minor", "diminished", "augmented"],
+              "inversions": [0, 1, 2],
+              "presentation": "visual"
+            }
+          },
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "chords.l2.inversions.apply.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoInversions.lesson2",
+      "skillIds": ["chord.diatonic-triads"],
+      "exercises": [
+        {
+          "spec": { "type": "CONTEXT_CHOICE", "params": { "topics": ["diatonic-triad"] } },
+          "count": 4
+        },
+        {
+          "spec": {
+            "type": "CHORD_BUILD",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 84 },
+              "maxAccidentals": 1,
+              "types": ["major", "minor", "diminished"],
+              "inversions": [0],
+              "diatonic": true
+            }
+          },
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "aural.l2.rhythm-detail.foundation.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoRhythmDetail.lesson0",
+      "skillIds": ["aural.rhythm-choice-dotted"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "LISTENING_CHOICE",
+            "params": { "question": "rhythm-choice-dotted", "tempos": [72, 90, 108] }
+          },
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "aural.l2.rhythm-detail.practice.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoRhythmDetail.lesson1",
+      "skillIds": ["aural.simple-compound-pulse"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "LISTENING_CHOICE",
+            "params": { "question": "pulse-subdivision", "tempos": [72, 90, 108] }
+          },
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "aural.l2.rhythm-detail.apply.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoRhythmDetail.lesson2",
+      "skillIds": ["aural.rhythm-completion"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "LISTENING_CHOICE",
+            "params": { "question": "rhythm-completion", "tempos": [72, 90, 108] }
+          },
+          "count": 12
+        }
+      ]
+    },
+    {
+      "id": "aural.l2.melody.foundation.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoMelody.lesson0",
+      "skillIds": ["aural.simple-intervals"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "INTERVAL_IDENTIFY_AURAL",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 84 },
+              "maxAccidentals": 1,
+              "intervals": ["m2", "M2", "m3", "M3", "P4", "P5", "m6", "M6", "m7", "M7", "P8"],
+              "playback": "melodic-up"
+            }
+          },
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "aural.l2.melody.practice.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoMelody.lesson1",
+      "skillIds": ["aural.major-minor-scale"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "LISTENING_CHOICE",
+            "params": { "question": "scale-mode", "tempos": [72, 90, 108] }
+          },
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "aural.l2.melody.apply.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoMelody.lesson2",
+      "skillIds": ["aural.melodic-memory"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "LISTENING_CHOICE",
+            "params": { "question": "melodic-memory", "tempos": [72, 90, 108] }
+          },
+          "count": 12
+        }
+      ]
+    },
+    {
+      "id": "aural.l2.triads.foundation.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoTriads.lesson0",
+      "skillIds": ["aural.triad-major-minor"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "CHORD_IDENTIFY",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 84 },
+              "maxAccidentals": 1,
+              "types": ["major", "minor"],
+              "inversions": [0],
+              "presentation": "aural"
+            }
+          },
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "aural.l2.triads.practice.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoTriads.lesson1",
+      "skillIds": ["aural.triad-quality"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "CHORD_IDENTIFY",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 84 },
+              "maxAccidentals": 1,
+              "types": ["major", "minor", "diminished", "augmented"],
+              "inversions": [0],
+              "presentation": "aural"
+            }
+          },
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "aural.l2.triads.apply.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoTriads.lesson2",
+      "skillIds": ["aural.triad-inversions"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "CHORD_IDENTIFY",
+            "params": {
+              "clefs": ["treble"],
+              "range": { "minMidi": 60, "maxMidi": 84 },
+              "maxAccidentals": 1,
+              "types": ["major", "minor"],
+              "inversions": [0, 1, 2],
+              "presentation": "aural"
+            }
+          },
+          "count": 12
+        }
+      ]
+    },
+    {
+      "id": "history.l2.period-contexts.foundation.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoPeriodContexts.lesson0",
+      "skillIds": ["history.medieval-renaissance"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": { "topics": ["period-context"], "years": [1250, 1550] }
+          },
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "history.l2.period-contexts.practice.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoPeriodContexts.lesson1",
+      "skillIds": ["history.baroque-classical"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": { "topics": ["period-context"], "years": [1720, 1780] }
+          },
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "history.l2.period-contexts.apply.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoPeriodContexts.lesson2",
+      "skillIds": ["history.romantic-modern"],
+      "exercises": [
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": { "topics": ["period-context"], "years": [1850, 1950] }
+          },
+          "count": 12
         }
       ]
     },
@@ -1656,6 +3131,32 @@
         {
           "spec": { "type": "CONTEXT_CHOICE", "params": { "topics": ["jazz-source"] } },
           "count": 4
+        }
+      ]
+    },
+    {
+      "id": "history.l2.jazz-pop-sources.practice.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoJazzPopSources.lesson1",
+      "skillIds": ["history.popular-contexts"],
+      "exercises": [
+        {
+          "spec": { "type": "CONTEXT_CHOICE", "params": { "topics": ["popular-source"] } },
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "history.l2.jazz-pop-sources.apply.exercises",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoJazzPopSources.lesson2",
+      "skillIds": ["history.compare-sources"],
+      "exercises": [
+        {
+          "spec": { "type": "CONTEXT_CHOICE", "params": { "topics": ["source-comparison"] } },
+          "count": 12
         }
       ]
     },
@@ -1701,6 +3202,18 @@
       ]
     },
     {
+      "id": "fundament.reading-and-listening.card-3",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.firstLesson.hearingTitle",
+      "skillIds": ["interval.identify.aural"],
+      "bodyKey": "content.firstLesson.hearingBody",
+      "examples": [
+        { "score": "treble | 4/4 | C4/2 F4/2", "captionKey": "content.firstLesson.fourth" },
+        { "score": "treble | 4/4 | C4/2 G4/2", "captionKey": "content.firstLesson.fifth" }
+      ]
+    },
+    {
       "id": "notation.l1.staff.card-staff",
       "contentVersion": 3,
       "status": "freigegeben",
@@ -1733,6 +3246,20 @@
         {
           "score": "treble | 4/4 | F4/4 G4/4 A4/4 B4/4",
           "captionKey": "content.notationStart.neighborsCaption"
+        }
+      ]
+    },
+    {
+      "id": "notation.l1.staff.card-lines",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.notationStart.linesTitle",
+      "skillIds": ["notation.treble-natural"],
+      "bodyKey": "content.notationStart.linesBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | E4/4 G4/4 B4/4 D5/4 | F5/1",
+          "captionKey": "content.notationStart.linesCaption"
         }
       ]
     },
@@ -1809,6 +3336,21 @@
       ]
     },
     {
+      "id": "notation.l1.keyboard.card-find",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.keyboardStart.findTitle",
+      "skillIds": ["notation.keyboard-layout"],
+      "bodyKey": "content.keyboardStart.findBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | D4/2 A4/2",
+          "captionKey": "content.keyboardStart.findCaption",
+          "keyboard": { "first": 60, "last": 72 }
+        }
+      ]
+    },
+    {
       "id": "notation.l1.keyboard.card-steps",
       "contentVersion": 36,
       "status": "freigegeben",
@@ -1839,6 +3381,31 @@
         {
           "score": "treble | 4/4 | B4/2 C5/2",
           "captionKey": "content.keyboardStart.bcCaption",
+          "keyboard": { "first": 60, "last": 72 }
+        }
+      ]
+    },
+    {
+      "id": "notation.l1.keyboard.card-signs",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.keyboardStart.signsTitle",
+      "skillIds": ["notation.keyboard-layout", "notation.semitone", "notation.accidentals"],
+      "bodyKey": "content.keyboardStart.signsBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | G4/2 G#4/2",
+          "captionKey": "content.keyboardStart.sharpCaption",
+          "keyboard": { "first": 60, "last": 72 }
+        },
+        {
+          "score": "treble | 4/4 | A4/2 Ab4/2",
+          "captionKey": "content.keyboardStart.flatCaption",
+          "keyboard": { "first": 60, "last": 72 }
+        },
+        {
+          "score": "treble | 4/4 | G#4/2 G4/2",
+          "captionKey": "content.keyboardStart.naturalCaption",
           "keyboard": { "first": 60, "last": 72 }
         }
       ]
@@ -2174,6 +3741,36 @@
       ]
     },
     {
+      "id": "rhythm.l1.values.card-long",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.valuesStart.longTitle",
+      "skillIds": ["rhythm.note-values"],
+      "bodyKey": "content.valuesStart.longBody",
+      "examples": [
+        { "score": "treble | 4/4 | G4/1", "captionKey": "content.valuesStart.wholeCaption" },
+        { "score": "treble | 4/4 | G4/2 G4/2", "captionKey": "content.valuesStart.halfCaption" },
+        {
+          "score": "treble | 4/4 | G4/4 G4/4 G4/4 G4/4",
+          "captionKey": "content.valuesStart.quarterCaption"
+        }
+      ]
+    },
+    {
+      "id": "rhythm.l1.values.card-shapes",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.valuesStart.shapesTitle",
+      "skillIds": ["rhythm.note-values"],
+      "bodyKey": "content.valuesStart.shapesBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | G4/2 G4/4 G4/8 G4/16 G4/16",
+          "captionKey": "content.valuesStart.shapesCaption"
+        }
+      ]
+    },
+    {
       "id": "rhythm.l1.values.card-short",
       "contentVersion": 36,
       "status": "freigegeben",
@@ -2201,6 +3798,20 @@
       "examples": [
         { "score": "treble | 4/4 | r/1", "captionKey": "content.valuesStart.wholeRestCaption" },
         { "score": "treble | 4/4 | r/2 G4/2", "captionKey": "content.valuesStart.halfRestCaption" }
+      ]
+    },
+    {
+      "id": "rhythm.l1.values.card-short-rests",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.valuesStart.shortRestsTitle",
+      "skillIds": ["rhythm.note-values", "rhythm.rests"],
+      "bodyKey": "content.valuesStart.shortRestsBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | r/4 G4/4 r/8 G4/8 r/16 G4/16 G4/8",
+          "captionKey": "content.valuesStart.shortRestsCaption"
+        }
       ]
     },
     {
@@ -2260,6 +3871,24 @@
         {
           "score": "treble | 4/4 | C4/2 E4/2 |: G4/4 r/4 E4/2 :|",
           "captionKey": "content.valuesStart.repeatCaption"
+        }
+      ]
+    },
+    {
+      "id": "rhythm.l1.values.card-complete",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.valuesStart.completeTitle",
+      "skillIds": ["rhythm.note-values", "rhythm.rests", "rhythm.measure-fill"],
+      "bodyKey": "content.valuesStart.completeBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | G4/2 r/4 G4/8 G4/8",
+          "captionKey": "content.valuesStart.completeNoteCaption"
+        },
+        {
+          "score": "treble | 4/4 | G4/2 G4/4 G4/8 G4/16 r/16",
+          "captionKey": "content.valuesStart.completeRestCaption"
         }
       ]
     },
@@ -2706,6 +4335,26 @@
       ]
     },
     {
+      "id": "intervals.l1.first-qualities.card-tritone",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.firstQualityStart.tritoneTitle",
+      "skillIds": ["interval.perfect-fourth-fifth-octave"],
+      "bodyKey": "content.firstQualityStart.tritoneBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | F4/2 B4/2",
+          "captionKey": "content.firstQualityStart.tritoneFourthCaption",
+          "keyboard": { "first": 65, "last": 71 }
+        },
+        {
+          "score": "treble | 4/4 | B4/2 F5/2",
+          "captionKey": "content.firstQualityStart.tritoneFifthCaption",
+          "keyboard": { "first": 71, "last": 77 }
+        }
+      ]
+    },
+    {
       "id": "aural.l1.pulse-rhythm.card-steady",
       "contentVersion": 36,
       "status": "freigegeben",
@@ -2933,6 +4582,20 @@
       ]
     },
     {
+      "id": "aural.l1.pitch-intervals.card-memory",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.auralPitchStart.card6Title",
+      "skillIds": ["aural.same-different-melody"],
+      "bodyKey": "content.auralPitchStart.card6Body",
+      "examples": [
+        {
+          "score": "treble | 4/4 | G4/4 E4/4 F4/4 G4/4",
+          "captionKey": "content.auralPitchStart.card6Example1"
+        }
+      ]
+    },
+    {
       "id": "aural.l1.pitch-intervals.card-thirds",
       "contentVersion": 11,
       "status": "freigegeben",
@@ -2969,6 +4632,20 @@
       ]
     },
     {
+      "id": "aural.l1.pitch-intervals.card-interval-choice",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.auralPitchStart.card9Title",
+      "skillIds": ["aural.third-fourth-fifth"],
+      "bodyKey": "content.auralPitchStart.card9Body",
+      "examples": [
+        {
+          "score": "treble | 4/4 | G4/2 B4/2",
+          "captionKey": "content.auralPitchStart.card9Example1"
+        }
+      ]
+    },
+    {
       "id": "history.l1.sources.card-producer",
       "contentVersion": 11,
       "status": "freigegeben",
@@ -2993,6 +4670,34 @@
         {
           "score": "treble | 4/4 | E4/2 G4/2",
           "captionKey": "content.historySourcesStart.card2Example1"
+        }
+      ]
+    },
+    {
+      "id": "history.l1.sources.card-mixture",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.historySourcesStart.card3Title",
+      "skillIds": ["history.sound-source"],
+      "bodyKey": "content.historySourcesStart.card3Body",
+      "examples": [
+        {
+          "score": "treble | 4/4 | F4/4 A4/4 G4/4 F4/4",
+          "captionKey": "content.historySourcesStart.card3Example1"
+        }
+      ]
+    },
+    {
+      "id": "history.l1.sources.card-notation-source",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.historySourcesStart.card4Title",
+      "skillIds": ["history.source-types"],
+      "bodyKey": "content.historySourcesStart.card4Body",
+      "examples": [
+        {
+          "score": "treble | 4/4 | G4/4 G4/8 G4/8 A4/4 G4/4",
+          "captionKey": "content.historySourcesStart.card4Example1"
         }
       ]
     },
@@ -3147,6 +4852,24 @@
         {
           "score": "treble | 4/4 | E4/4 F4/4 G4/4 E4/4",
           "captionKey": "content.historyOverviewStart.card6Example1"
+        }
+      ]
+    },
+    {
+      "id": "history.l1.overview.card-hear",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.historyOverviewStart.card7Title",
+      "skillIds": ["history.listening-observation"],
+      "bodyKey": "content.historyOverviewStart.card7Body",
+      "examples": [
+        {
+          "score": "treble | 4/4 | E4/2 r/4 A4/4",
+          "captionKey": "content.historyOverviewStart.card7Example1"
+        },
+        {
+          "score": "treble | 4/4 | (E4 B4)/2 r/4 A4/4",
+          "captionKey": "content.historyOverviewStart.card7Example2"
         }
       ]
     },
@@ -3344,6 +5067,20 @@
       ]
     },
     {
+      "id": "notation.l2.spelling.card-scope",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoSpelling.scopeTitle",
+      "skillIds": ["notation.accidental-scope"],
+      "bodyKey": "content.levelTwoSpelling.scopeBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | F#4/2 F#4/2",
+          "captionKey": "content.levelTwoSpelling.scopeCaption"
+        }
+      ]
+    },
+    {
       "id": "notation.l2.spelling.card-reset",
       "contentVersion": 13,
       "status": "freigegeben",
@@ -3354,6 +5091,20 @@
         {
           "score": "treble | 4/4 | F#4/1 | F4/1",
           "captionKey": "content.levelTwoSpelling.resetCaption"
+        }
+      ]
+    },
+    {
+      "id": "notation.l2.spelling.card-natural",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoSpelling.naturalTitle",
+      "skillIds": ["notation.accidental-scope"],
+      "bodyKey": "content.levelTwoSpelling.naturalBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | F#4/4 F4/4 F#4/4 F5/4",
+          "captionKey": "content.levelTwoSpelling.naturalCaption"
         }
       ]
     },
@@ -3579,6 +5330,34 @@
       ]
     },
     {
+      "id": "rhythm.l2.subdivision.card-equal",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoSubdivision.equalTitle",
+      "skillIds": ["rhythm.triplet"],
+      "bodyKey": "content.levelTwoSubdivision.equalBody",
+      "examples": [
+        {
+          "score": "treble | 2/4 | G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/8{3:2}",
+          "captionKey": "content.levelTwoSubdivision.equalCaption"
+        }
+      ]
+    },
+    {
+      "id": "rhythm.l2.subdivision.card-tap",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoSubdivision.tapTitle",
+      "skillIds": ["rhythm.triplet"],
+      "bodyKey": "content.levelTwoSubdivision.tapBody",
+      "examples": [
+        {
+          "score": "treble | 3/4 | G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/8{3:2}",
+          "captionKey": "content.levelTwoSubdivision.tapCaption"
+        }
+      ]
+    },
+    {
       "id": "rhythm.l2.subdivision.card-simple",
       "contentVersion": 35,
       "status": "freigegeben",
@@ -3617,6 +5396,20 @@
         {
           "score": "treble | 6/8 | G4/4. G4/4.",
           "captionKey": "content.levelTwoSubdivision.sameTotalCaption"
+        }
+      ]
+    },
+    {
+      "id": "rhythm.l2.subdivision.card-group",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoSubdivision.groupTitle",
+      "skillIds": ["rhythm.group-6-8"],
+      "bodyKey": "content.levelTwoSubdivision.groupBody",
+      "examples": [
+        {
+          "score": "treble | 6/8 | G4/8 G4/8 G4/8 G4/8 G4/8 G4/8",
+          "captionKey": "content.levelTwoSubdivision.groupCaption"
         }
       ]
     },
@@ -3831,6 +5624,20 @@
       ]
     },
     {
+      "id": "intervals.l2.inversion.card-down-quality",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoInversion.downQualityTitle",
+      "skillIds": ["interval.descending"],
+      "bodyKey": "content.levelTwoInversion.downQualityBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | C4/2 Ab3/2",
+          "captionKey": "content.levelTwoInversion.downQualityCaption"
+        }
+      ]
+    },
+    {
       "id": "intervals.l2.inversion.card-down-check",
       "contentVersion": 40,
       "status": "freigegeben",
@@ -3953,6 +5760,20 @@
         {
           "score": "treble | 4/4 | A4/4 B4/4 C#5/4 D5/4 | E5/4 F#5/4 G#5/4 A5/4",
           "captionKey": "content.levelTwoMajor.threeCaption"
+        }
+      ]
+    },
+    {
+      "id": "scales.l2.major.card-check",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoMajor.checkTitle",
+      "skillIds": ["scale.major-build"],
+      "bodyKey": "content.levelTwoMajor.checkBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | Eb4/4 F4/4 G4/4 Ab4/4 | Bb4/4 C5/4 D5/4 Eb5/4",
+          "captionKey": "content.levelTwoMajor.checkCaption"
         }
       ]
     },
@@ -4259,6 +6080,20 @@
       ]
     },
     {
+      "id": "chords.l2.qualities.card-roles",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoQualities.rolesTitle",
+      "skillIds": ["chord.triad-structure"],
+      "bodyKey": "content.levelTwoQualities.rolesBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | (D4 F4 A4)/1",
+          "captionKey": "content.levelTwoQualities.rolesCaption"
+        }
+      ]
+    },
+    {
       "id": "chords.l2.qualities.card-fifth",
       "contentVersion": 13,
       "status": "freigegeben",
@@ -4329,6 +6164,20 @@
       ]
     },
     {
+      "id": "chords.l2.qualities.card-augmented",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoQualities.augmentedTitle",
+      "skillIds": ["chord.diminished-augmented"],
+      "bodyKey": "content.levelTwoQualities.augmentedBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | (C4 E4 G#4)/1",
+          "captionKey": "content.levelTwoQualities.augmentedCaption"
+        }
+      ]
+    },
+    {
       "id": "chords.l2.qualities.card-four",
       "contentVersion": 38,
       "status": "freigegeben",
@@ -4339,6 +6188,20 @@
         {
           "score": "treble | 4/4 | (C4 Eb4 Gb4)/2 (C4 E4 G#4)/2",
           "captionKey": "content.levelTwoQualities.fourCaption"
+        }
+      ]
+    },
+    {
+      "id": "chords.l2.inversions.card-root-bass",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoInversions.rootBassTitle",
+      "skillIds": ["chord.root-and-bass"],
+      "bodyKey": "content.levelTwoInversions.rootBassBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | (E4 G4 C5)/1",
+          "captionKey": "content.levelTwoInversions.rootBassCaption"
         }
       ]
     },
@@ -4525,6 +6388,34 @@
       ]
     },
     {
+      "id": "aural.l2.rhythm-detail.card-tempo-reference",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoRhythmDetail.tempoReferenceTitle",
+      "skillIds": ["aural.simple-compound-pulse"],
+      "bodyKey": "content.levelTwoRhythmDetail.tempoReferenceBody",
+      "examples": [
+        {
+          "score": "treble | 6/8 | C6/4. C6/4.",
+          "captionKey": "content.levelTwoRhythmDetail.tempoReferenceCaption"
+        }
+      ]
+    },
+    {
+      "id": "aural.l2.rhythm-detail.card-outline",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoRhythmDetail.outlineTitle",
+      "skillIds": ["aural.rhythm-completion"],
+      "bodyKey": "content.levelTwoRhythmDetail.outlineBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | G4/4 G4/4 G4/4 G4/8 G4/8",
+          "captionKey": "content.levelTwoRhythmDetail.outlineCaption"
+        }
+      ]
+    },
+    {
       "id": "aural.l2.rhythm-detail.card-complete",
       "contentVersion": 13,
       "status": "freigegeben",
@@ -4679,6 +6570,20 @@
       ]
     },
     {
+      "id": "aural.l2.triads.card-root-reference",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoTriads.rootReferenceTitle",
+      "skillIds": ["aural.triad-major-minor"],
+      "bodyKey": "content.levelTwoTriads.rootReferenceBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | C4/2 (C4 E4 G4)/2",
+          "captionKey": "content.levelTwoTriads.rootReferenceCaption"
+        }
+      ]
+    },
+    {
       "id": "aural.l2.triads.card-hear-third",
       "contentVersion": 13,
       "status": "freigegeben",
@@ -4749,6 +6654,20 @@
       ]
     },
     {
+      "id": "aural.l2.triads.card-bass-ear",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoTriads.bassEarTitle",
+      "skillIds": ["aural.triad-inversions"],
+      "bodyKey": "content.levelTwoTriads.bassEarBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | C5/2 (E4 G4 C5)/2",
+          "captionKey": "content.levelTwoTriads.bassEarCaption"
+        }
+      ]
+    },
+    {
       "id": "aural.l2.triads.card-close-position",
       "contentVersion": 13,
       "status": "freigegeben",
@@ -4777,6 +6696,20 @@
       ]
     },
     {
+      "id": "history.l2.period-contexts.card-medieval",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoPeriodContexts.medievalTitle",
+      "skillIds": ["history.medieval-renaissance"],
+      "bodyKey": "content.levelTwoPeriodContexts.medievalBody",
+      "examples": [
+        {
+          "score": "treble | 4/4 | D4/2 E4/4 D4/4",
+          "captionKey": "content.levelTwoPeriodContexts.medievalCaption"
+        }
+      ]
+    },
+    {
       "id": "history.l2.period-contexts.card-renaissance",
       "contentVersion": 13,
       "status": "freigegeben",
@@ -4801,6 +6734,20 @@
         {
           "score": "treble | 4/4 | C4/2 G4/2",
           "captionKey": "content.levelTwoPeriodContexts.firstContextCaption"
+        }
+      ]
+    },
+    {
+      "id": "history.l2.period-contexts.card-baroque",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoPeriodContexts.baroqueTitle",
+      "skillIds": ["history.baroque-classical"],
+      "bodyKey": "content.levelTwoPeriodContexts.baroqueBody",
+      "examples": [
+        {
+          "score": "bass | 4/4 | C3/2 G2/2",
+          "captionKey": "content.levelTwoPeriodContexts.baroqueCaption"
         }
       ]
     },
@@ -4843,6 +6790,20 @@
         {
           "score": "treble | 4/4 | C4/4 C#4/4 D4/4 Eb4/4",
           "captionKey": "content.levelTwoPeriodContexts.romanticCaption"
+        }
+      ]
+    },
+    {
+      "id": "history.l2.period-contexts.card-since1900",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoPeriodContexts.since1900Title",
+      "skillIds": ["history.romantic-modern"],
+      "bodyKey": "content.levelTwoPeriodContexts.since1900Body",
+      "examples": [
+        {
+          "score": "treble | 4/4 | C4/4 F#4/4 D4/4 Ab4/4",
+          "captionKey": "content.levelTwoPeriodContexts.since1900Caption"
         }
       ]
     },
@@ -5166,6 +7127,90 @@
       ]
     },
     {
+      "id": "notation.l1.register.article",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.registerStart.articleTitle",
+      "skillIds": ["notation.octave-register", "notation.ledger-lines", "notation.pitch-match"],
+      "sections": [
+        {
+          "headingKey": "content.registerStart.repetitionTitle",
+          "bodyKey": "content.registerStart.octavesArticle",
+          "examples": [
+            {
+              "score": "treble | 4/4 | E4/2 E5/2",
+              "captionKey": "content.registerStart.eCaption",
+              "keyboard": { "first": 64, "last": 76, "showOctaves": true }
+            },
+            {
+              "score": "treble | 4/4 | G4/2 G5/2",
+              "captionKey": "content.registerStart.gCaption",
+              "keyboard": { "first": 60, "last": 79, "showOctaves": true }
+            }
+          ]
+        },
+        {
+          "headingKey": "content.registerStart.namesTitle",
+          "bodyKey": "content.registerStart.namesArticle",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/2 C5/2",
+              "captionKey": "content.registerStart.cCaption",
+              "keyboard": { "first": 60, "last": 72, "showOctaves": true }
+            },
+            {
+              "score": "treble | 4/4 | F4/2 F5/2",
+              "captionKey": "content.registerStart.fCaption",
+              "keyboard": { "first": 65, "last": 77, "showOctaves": true }
+            }
+          ]
+        },
+        {
+          "headingKey": "content.registerStart.lowerTitle",
+          "bodyKey": "content.registerStart.lowerArticle",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/2 A3/2",
+              "captionKey": "content.registerStart.lowerLinesCaption",
+              "keyboard": { "first": 57, "last": 72, "showOctaves": true }
+            },
+            {
+              "score": "treble | 4/4 | D4/4 C4/4 B3/4 A3/4",
+              "captionKey": "content.registerStart.lowerStepsCaption",
+              "keyboard": { "first": 57, "last": 72, "showOctaves": true }
+            }
+          ]
+        },
+        {
+          "headingKey": "content.registerStart.upperTitle",
+          "bodyKey": "content.registerStart.upperArticle",
+          "examples": [
+            {
+              "score": "treble | 4/4 | A5/2 C6/2",
+              "captionKey": "content.registerStart.upperLinesCaption",
+              "keyboard": { "first": 72, "last": 84, "showOctaves": true }
+            },
+            {
+              "score": "treble | 4/4 | F5/4 G5/4 A5/4 B5/4 | C6/1",
+              "captionKey": "content.registerStart.upperStepsCaption",
+              "keyboard": { "first": 65, "last": 84, "showOctaves": true }
+            }
+          ]
+        },
+        {
+          "headingKey": "content.registerStart.strategyTitle",
+          "bodyKey": "content.registerStart.matchArticle",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/4 G5/4 C5/2",
+              "captionKey": "content.registerStart.strategyCaption",
+              "keyboard": { "first": 60, "last": 84, "showOctaves": true }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "rhythm.l1.pulse.article",
       "contentVersion": 34,
       "status": "freigegeben",
@@ -5244,6 +7289,133 @@
               "score": "treble | 4/4 | G4/4 G4/4 G4/4 G4/4",
               "captionKey": "content.pulseStart.fourCaption",
               "pulse": { "bpm": 84 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rhythm.l1.values.article",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.valuesStart.articleTitle",
+      "skillIds": ["rhythm.note-values", "rhythm.rests", "rhythm.measure-fill", "rhythm.barlines"],
+      "sections": [
+        {
+          "headingKey": "content.valuesStart.longTitle",
+          "bodyKey": "content.valuesStart.longBody",
+          "examples": [
+            { "score": "treble | 4/4 | G4/1", "captionKey": "content.valuesStart.wholeCaption" },
+            {
+              "score": "treble | 4/4 | G4/2 G4/2",
+              "captionKey": "content.valuesStart.halfCaption"
+            },
+            {
+              "score": "treble | 4/4 | G4/4 G4/4 G4/4 G4/4",
+              "captionKey": "content.valuesStart.quarterCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.valuesStart.shapesTitle",
+          "bodyKey": "content.valuesStart.shapesBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/2 G4/4 G4/8 G4/16 G4/16",
+              "captionKey": "content.valuesStart.shapesCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.valuesStart.shortTitle",
+          "bodyKey": "content.valuesStart.shortBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/8 G4/8 G4/8 G4/8 G4/8 G4/8 G4/8 G4/8",
+              "captionKey": "content.valuesStart.eighthCaption"
+            },
+            {
+              "score": "treble | 4/4 | G4/16 G4/16 G4/16 G4/16 G4/16 G4/16 G4/16 G4/16 G4/16 G4/16 G4/16 G4/16 G4/16 G4/16 G4/16 G4/16",
+              "captionKey": "content.valuesStart.sixteenthCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.valuesStart.longRestsTitle",
+          "bodyKey": "content.valuesStart.longRestsBody",
+          "examples": [
+            { "score": "treble | 4/4 | r/1", "captionKey": "content.valuesStart.wholeRestCaption" },
+            {
+              "score": "treble | 4/4 | r/2 G4/2",
+              "captionKey": "content.valuesStart.halfRestCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.valuesStart.shortRestsTitle",
+          "bodyKey": "content.valuesStart.shortRestsBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | r/4 G4/4 r/8 G4/8 r/16 G4/16 G4/8",
+              "captionKey": "content.valuesStart.shortRestsCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.valuesStart.silenceTitle",
+          "bodyKey": "content.valuesStart.silenceBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/4 r/4 G4/4 r/4",
+              "captionKey": "content.valuesStart.silenceCaption"
+            },
+            {
+              "score": "treble | 4/4 | G4/2 r/2",
+              "captionKey": "content.valuesStart.silentHalfCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.valuesStart.capacityTitle",
+          "bodyKey": "content.valuesStart.capacityBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/2 r/4 G4/4",
+              "captionKey": "content.valuesStart.capacityCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.valuesStart.barlinesTitle",
+          "bodyKey": "content.valuesStart.barlinesBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/2 G4/2 | G4/4 r/4 G4/2",
+              "captionKey": "content.valuesStart.barlinesCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.valuesStart.completeTitle",
+          "bodyKey": "content.valuesStart.completeBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/2 r/4 G4/8 G4/8",
+              "captionKey": "content.valuesStart.completeNoteCaption"
+            },
+            {
+              "score": "treble | 4/4 | G4/2 G4/4 G4/8 G4/16 r/16",
+              "captionKey": "content.valuesStart.completeRestCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.valuesStart.repeatTitle",
+          "bodyKey": "content.valuesStart.repeatBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/2 E4/2 |: G4/4 r/4 E4/2 :|",
+              "captionKey": "content.valuesStart.repeatCaption"
             }
           ]
         }
@@ -5496,6 +7668,148 @@
       ]
     },
     {
+      "id": "intervals.l1.first-qualities.article",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.firstQualityStart.articleTitle",
+      "skillIds": [
+        "interval.semitone-distance",
+        "interval.thirds",
+        "interval.perfect-fourth-fifth-octave"
+      ],
+      "sections": [
+        {
+          "headingKey": "content.firstQualityStart.transitionsTitle",
+          "bodyKey": "content.firstQualityStart.transitionsBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | E4/2 F4/2",
+              "captionKey": "content.firstQualityStart.halfCaption",
+              "keyboard": { "first": 64, "last": 65 }
+            },
+            {
+              "score": "treble | 4/4 | G4/2 G4/2",
+              "captionKey": "content.firstQualityStart.zeroCaption",
+              "keyboard": { "first": 67, "last": 67 }
+            }
+          ]
+        },
+        {
+          "headingKey": "content.firstQualityStart.blackKeysTitle",
+          "bodyKey": "content.firstQualityStart.blackKeysBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | F4/2 G4/2",
+              "captionKey": "content.firstQualityStart.wholeCaption",
+              "keyboard": { "first": 65, "last": 67 }
+            },
+            {
+              "score": "treble | 4/4 | G4/2 B4/2",
+              "captionKey": "content.firstQualityStart.fourCaption",
+              "keyboard": { "first": 67, "last": 71 }
+            }
+          ]
+        },
+        {
+          "headingKey": "content.firstQualityStart.largerTitle",
+          "bodyKey": "content.firstQualityStart.largerBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | E4/2 A4/2",
+              "captionKey": "content.firstQualityStart.fiveCaption",
+              "keyboard": { "first": 64, "last": 69 }
+            },
+            {
+              "score": "treble | 4/4 | E4/2 E5/2",
+              "captionKey": "content.firstQualityStart.twelveCaption",
+              "keyboard": { "first": 64, "last": 76 }
+            }
+          ]
+        },
+        {
+          "headingKey": "content.firstQualityStart.thirdNumberTitle",
+          "bodyKey": "content.firstQualityStart.thirdNumberBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | A4/2 C5/2",
+              "captionKey": "content.firstQualityStart.thirdNumberCaption",
+              "keyboard": { "first": 69, "last": 72 }
+            }
+          ]
+        },
+        {
+          "headingKey": "content.firstQualityStart.minorTitle",
+          "bodyKey": "content.firstQualityStart.minorBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | E4/2 G4/2",
+              "captionKey": "content.firstQualityStart.minorCaption",
+              "keyboard": { "first": 64, "last": 67 }
+            }
+          ]
+        },
+        {
+          "headingKey": "content.firstQualityStart.majorTitle",
+          "bodyKey": "content.firstQualityStart.majorBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | F4/2 A4/2",
+              "captionKey": "content.firstQualityStart.majorCaption",
+              "keyboard": { "first": 65, "last": 69 }
+            },
+            {
+              "score": "treble | 4/4 | G4/2 B4/2",
+              "captionKey": "content.firstQualityStart.majorOtherCaption",
+              "keyboard": { "first": 67, "last": 71 }
+            }
+          ]
+        },
+        {
+          "headingKey": "content.firstQualityStart.perfectTitle",
+          "bodyKey": "content.firstQualityStart.perfectBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | E4/2 A4/2",
+              "captionKey": "content.firstQualityStart.fourthCaption",
+              "keyboard": { "first": 64, "last": 69 }
+            },
+            {
+              "score": "treble | 4/4 | E4/2 B4/2",
+              "captionKey": "content.firstQualityStart.fifthCaption",
+              "keyboard": { "first": 64, "last": 71 }
+            }
+          ]
+        },
+        {
+          "headingKey": "content.firstQualityStart.octaveTitle",
+          "bodyKey": "content.firstQualityStart.octaveBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | E4/2 E5/2",
+              "captionKey": "content.firstQualityStart.octaveCaption",
+              "keyboard": { "first": 64, "last": 76 }
+            }
+          ]
+        },
+        {
+          "headingKey": "content.firstQualityStart.tritoneTitle",
+          "bodyKey": "content.firstQualityStart.tritoneBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | F4/2 B4/2",
+              "captionKey": "content.firstQualityStart.tritoneFourthCaption",
+              "keyboard": { "first": 65, "last": 71 }
+            },
+            {
+              "score": "treble | 4/4 | B4/2 F5/2",
+              "captionKey": "content.firstQualityStart.tritoneFifthCaption",
+              "keyboard": { "first": 71, "last": 77 }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "aural.l1.pulse-rhythm.article",
       "contentVersion": 40,
       "status": "freigegeben",
@@ -5613,6 +7927,366 @@
               "score": "treble | 4/4 | G4/4 r/8 G4/8 G4/4 G4/4",
               "captionKey": "content.auralRhythmStart.card9Example1"
             }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aural.l1.pitch-intervals.article",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.auralPitchStart.articleTitle",
+      "skillIds": [
+        "aural.pitch-direction",
+        "aural.same-different-melody",
+        "aural.third-fourth-fifth"
+      ],
+      "sections": [
+        {
+          "headingKey": "content.auralPitchStart.card1Title",
+          "bodyKey": "content.auralPitchStart.card1Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | F4/2 A4/2",
+              "captionKey": "content.auralPitchStart.card1Example1"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.auralPitchStart.card2Title",
+          "bodyKey": "content.auralPitchStart.card2Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | A4/2 F4/2",
+              "captionKey": "content.auralPitchStart.card2Example1"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.auralPitchStart.card3Title",
+          "bodyKey": "content.auralPitchStart.card3Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | F4/2 F4/2",
+              "captionKey": "content.auralPitchStart.card3Example1"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.auralPitchStart.card4Title",
+          "bodyKey": "content.auralPitchStart.card4Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | F4/4 G4/4 A4/4 G4/4",
+              "captionKey": "content.auralPitchStart.card4Example1"
+            },
+            {
+              "score": "treble | 4/4 | F4/4 G4/4 A4/4 G4/4",
+              "captionKey": "content.auralPitchStart.card4Example2"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.auralPitchStart.card5Title",
+          "bodyKey": "content.auralPitchStart.card5Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | F4/4 G4/4 A4/4 G4/4",
+              "captionKey": "content.auralPitchStart.card5Example1"
+            },
+            {
+              "score": "treble | 4/4 | F4/4 A4/4 A4/4 G4/4",
+              "captionKey": "content.auralPitchStart.card5Example2"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.auralPitchStart.card6Title",
+          "bodyKey": "content.auralPitchStart.card6Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/4 E4/4 F4/4 G4/4",
+              "captionKey": "content.auralPitchStart.card6Example1"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.auralPitchStart.card7Title",
+          "bodyKey": "content.auralPitchStart.card7Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | E4/2 G4/2",
+              "captionKey": "content.auralPitchStart.card7Example1"
+            },
+            {
+              "score": "treble | 4/4 | F4/2 A4/2",
+              "captionKey": "content.auralPitchStart.card7Example2"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.auralPitchStart.card8Title",
+          "bodyKey": "content.auralPitchStart.card8Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | E4/2 A4/2",
+              "captionKey": "content.auralPitchStart.card8Example1"
+            },
+            {
+              "score": "treble | 4/4 | E4/2 B4/2",
+              "captionKey": "content.auralPitchStart.card8Example2"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.auralPitchStart.card9Title",
+          "bodyKey": "content.auralPitchStart.card9Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/2 B4/2",
+              "captionKey": "content.auralPitchStart.card9Example1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history.l1.sources.article",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.historySourcesStart.articleTitle",
+      "skillIds": ["history.sound-source", "history.source-types", "history.context"],
+      "sections": [
+        {
+          "headingKey": "content.historySourcesStart.card1Title",
+          "bodyKey": "content.historySourcesStart.card1Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/4 A4/4 B4/4 A4/4",
+              "captionKey": "content.historySourcesStart.card1Example1"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.historySourcesStart.card2Title",
+          "bodyKey": "content.historySourcesStart.card2Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | E4/2 G4/2",
+              "captionKey": "content.historySourcesStart.card2Example1"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.historySourcesStart.card3Title",
+          "bodyKey": "content.historySourcesStart.card3Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | F4/4 A4/4 G4/4 F4/4",
+              "captionKey": "content.historySourcesStart.card3Example1"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.historySourcesStart.card4Title",
+          "bodyKey": "content.historySourcesStart.card4Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/4 G4/8 G4/8 A4/4 G4/4",
+              "captionKey": "content.historySourcesStart.card4Example1"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.historySourcesStart.card5Title",
+          "bodyKey": "content.historySourcesStart.card5Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | F4/2 r/4 A4/4",
+              "captionKey": "content.historySourcesStart.card5Example1"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.historySourcesStart.card6Title",
+          "bodyKey": "content.historySourcesStart.card6Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | E4/4 F4/4 G4/4 E4/4",
+              "captionKey": "content.historySourcesStart.card6Example1"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.historySourcesStart.card7Title",
+          "bodyKey": "content.historySourcesStart.card7Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/2 A4/2",
+              "captionKey": "content.historySourcesStart.card7Example1"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.historySourcesStart.card8Title",
+          "bodyKey": "content.historySourcesStart.card8Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | E4/2 A4/2",
+              "captionKey": "content.historySourcesStart.card8Example1"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.historySourcesStart.card9Title",
+          "bodyKey": "content.historySourcesStart.card9Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | F4/4 G4/4 A4/4 F4/4",
+              "captionKey": "content.historySourcesStart.card9Example1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history.l1.overview.article",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.historyOverviewStart.articleTitle",
+      "skillIds": [
+        "history.european-timeline",
+        "history.genre-function",
+        "history.listening-observation"
+      ],
+      "sections": [
+        {
+          "headingKey": "content.historyOverviewStart.card1Title",
+          "bodyKey": "content.historyOverviewStart.card1Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/4 A4/4 B4/4 G4/4",
+              "captionKey": "content.historyOverviewStart.card1Example1"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.historyOverviewStart.card2Title",
+          "bodyKey": "content.historyOverviewStart.card2Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | F4/4 A4/4 G4/4 F4/4",
+              "captionKey": "content.historyOverviewStart.card2Example1"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.historyOverviewStart.card3Title",
+          "bodyKey": "content.historyOverviewStart.card3Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | E4/4 G4/4 F4/4 E4/4",
+              "captionKey": "content.historyOverviewStart.card3Example1"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.historyOverviewStart.card4Title",
+          "bodyKey": "content.historyOverviewStart.card4Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/4 B4/4 A4/4 G4/4",
+              "captionKey": "content.historyOverviewStart.card4Example1"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.historyOverviewStart.card5Title",
+          "bodyKey": "content.historyOverviewStart.card5Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | F4/2 A4/2",
+              "captionKey": "content.historyOverviewStart.card5Example1"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.historyOverviewStart.card6Title",
+          "bodyKey": "content.historyOverviewStart.card6Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | E4/4 F4/4 G4/4 E4/4",
+              "captionKey": "content.historyOverviewStart.card6Example1"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.historyOverviewStart.card7Title",
+          "bodyKey": "content.historyOverviewStart.card7Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | E4/2 r/4 A4/4",
+              "captionKey": "content.historyOverviewStart.card7Example1"
+            },
+            {
+              "score": "treble | 4/4 | (E4 B4)/2 r/4 A4/4",
+              "captionKey": "content.historyOverviewStart.card7Example2"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.historyOverviewStart.card8Title",
+          "bodyKey": "content.historyOverviewStart.card8Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/2 r/4 A4/4",
+              "captionKey": "content.historyOverviewStart.card8Example1"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.historyOverviewStart.card9Title",
+          "bodyKey": "content.historyOverviewStart.card9Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (F4 B4)/2 r/4 A4/4",
+              "captionKey": "content.historyOverviewStart.card9Example1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fundament.reading-and-listening.article",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.firstLesson.title",
+      "skillIds": ["notation.note-name", "interval.identify.visual", "interval.identify.aural"],
+      "sections": [
+        {
+          "headingKey": "content.firstLesson.notesTitle",
+          "bodyKey": "content.firstLesson.notesBody",
+          "examples": [
+            { "score": "treble | 4/4 | G4/1", "captionKey": "content.firstLesson.referenceG" }
+          ]
+        },
+        {
+          "headingKey": "content.firstLesson.intervalsTitle",
+          "bodyKey": "content.firstLesson.intervalsBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/2 Eb4/2",
+              "captionKey": "content.firstLesson.minorThird"
+            },
+            { "score": "treble | 4/4 | C4/2 E4/2", "captionKey": "content.firstLesson.majorThird" }
+          ]
+        },
+        {
+          "headingKey": "content.firstLesson.hearingTitle",
+          "bodyKey": "content.firstLesson.hearingBody",
+          "examples": [
+            { "score": "treble | 4/4 | C4/2 F4/2", "captionKey": "content.firstLesson.fourth" },
+            { "score": "treble | 4/4 | C4/2 G4/2", "captionKey": "content.firstLesson.fifth" }
           ]
         }
       ]
@@ -5756,6 +8430,109 @@
       ]
     },
     {
+      "id": "notation.l2.spelling.article",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoSpelling.articleTitle",
+      "skillIds": [
+        "notation.accidental-scope",
+        "notation.enharmonic-spelling",
+        "notation.write-pitch"
+      ],
+      "sections": [
+        {
+          "headingKey": "content.levelTwoSpelling.scopeTitle",
+          "bodyKey": "content.levelTwoSpelling.scopeBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | F#4/2 F#4/2",
+              "captionKey": "content.levelTwoSpelling.scopeCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoSpelling.resetTitle",
+          "bodyKey": "content.levelTwoSpelling.resetBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | F#4/1 | F4/1",
+              "captionKey": "content.levelTwoSpelling.resetCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoSpelling.naturalTitle",
+          "bodyKey": "content.levelTwoSpelling.naturalBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | F#4/4 F4/4 F#4/4 F5/4",
+              "captionKey": "content.levelTwoSpelling.naturalCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoSpelling.enharmonicTitle",
+          "bodyKey": "content.levelTwoSpelling.enharmonicBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C#4/2 Db4/2",
+              "captionKey": "content.levelTwoSpelling.enharmonicCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoSpelling.edgesTitle",
+          "bodyKey": "content.levelTwoSpelling.edgesBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | B#3/2 C4/2",
+              "captionKey": "content.levelTwoSpelling.edgesCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoSpelling.spellingTitle",
+          "bodyKey": "content.levelTwoSpelling.spellingBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C#4/4 Db4/4 C4/2",
+              "captionKey": "content.levelTwoSpelling.spellingCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoSpelling.writeTitle",
+          "bodyKey": "content.levelTwoSpelling.writeBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | D4/2 D#4/2",
+              "captionKey": "content.levelTwoSpelling.writeCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoSpelling.bassTitle",
+          "bodyKey": "content.levelTwoSpelling.bassBody",
+          "examples": [
+            {
+              "score": "bass | 4/4 | C4/2 C#4/2",
+              "captionKey": "content.levelTwoSpelling.bassCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoSpelling.checkTitle",
+          "bodyKey": "content.levelTwoSpelling.checkBody",
+          "examples": [
+            {
+              "score": "bass | 4/4 | Bb3/2 B3/2",
+              "captionKey": "content.levelTwoSpelling.checkCaption"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "rhythm.l2.dotted-tied.article",
       "contentVersion": 35,
       "status": "freigegeben",
@@ -5860,6 +8637,105 @@
       ]
     },
     {
+      "id": "rhythm.l2.subdivision.article",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoSubdivision.articleTitle",
+      "skillIds": ["rhythm.triplet", "rhythm.compound-meter", "rhythm.group-6-8"],
+      "sections": [
+        {
+          "headingKey": "content.levelTwoSubdivision.threeTitle",
+          "bodyKey": "content.levelTwoSubdivision.threeBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/2.",
+              "captionKey": "content.levelTwoSubdivision.threeCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoSubdivision.equalTitle",
+          "bodyKey": "content.levelTwoSubdivision.equalBody",
+          "examples": [
+            {
+              "score": "treble | 2/4 | G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/8{3:2}",
+              "captionKey": "content.levelTwoSubdivision.equalCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoSubdivision.tapTitle",
+          "bodyKey": "content.levelTwoSubdivision.tapBody",
+          "examples": [
+            {
+              "score": "treble | 3/4 | G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/8{3:2} G4/8{3:2}",
+              "captionKey": "content.levelTwoSubdivision.tapCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoSubdivision.simpleTitle",
+          "bodyKey": "content.levelTwoSubdivision.simpleBody",
+          "examples": [
+            {
+              "score": "treble | 3/4 | G4/8 G4/8 G4/8 G4/8 G4/8 G4/8",
+              "captionKey": "content.levelTwoSubdivision.simpleCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoSubdivision.compoundTitle",
+          "bodyKey": "content.levelTwoSubdivision.compoundBody",
+          "examples": [
+            {
+              "score": "treble | 6/8 | G4/8 G4/8 G4/8 G4/8 G4/8 G4/8",
+              "captionKey": "content.levelTwoSubdivision.compoundCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoSubdivision.sameTotalTitle",
+          "bodyKey": "content.levelTwoSubdivision.sameTotalBody",
+          "examples": [
+            {
+              "score": "treble | 6/8 | G4/4. G4/4.",
+              "captionKey": "content.levelTwoSubdivision.sameTotalCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoSubdivision.groupTitle",
+          "bodyKey": "content.levelTwoSubdivision.groupBody",
+          "examples": [
+            {
+              "score": "treble | 6/8 | G4/8 G4/8 G4/8 G4/8 G4/8 G4/8",
+              "captionKey": "content.levelTwoSubdivision.groupCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoSubdivision.restsTitle",
+          "bodyKey": "content.levelTwoSubdivision.restsBody",
+          "examples": [
+            {
+              "score": "treble | 6/8 | r/8 G4/4 G4/4.",
+              "captionKey": "content.levelTwoSubdivision.restsCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoSubdivision.distinguishTitle",
+          "bodyKey": "content.levelTwoSubdivision.distinguishBody",
+          "examples": [
+            {
+              "score": "treble | 6/8 | G4/8 G4/8 G4/8 G4/4.",
+              "captionKey": "content.levelTwoSubdivision.distinguishCaption"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "intervals.l2.qualities-build.article",
       "contentVersion": 40,
       "status": "freigegeben",
@@ -5957,6 +8833,204 @@
             {
               "score": "treble | 4/4 | C4/2 Gb4/2",
               "captionKey": "content.levelTwoQualitiesBuild.contextCaption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intervals.l2.inversion.article",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoInversion.articleTitle",
+      "skillIds": ["interval.inversion", "interval.descending", "interval.simple-compound"],
+      "sections": [
+        {
+          "headingKey": "content.levelTwoInversion.invertTitle",
+          "bodyKey": "content.levelTwoInversion.invertBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/4 E4/4 E4/4 C5/4",
+              "captionKey": "content.levelTwoInversion.invertCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoInversion.nineTitle",
+          "bodyKey": "content.levelTwoInversion.nineBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/4 F4/4 F4/4 C5/4",
+              "captionKey": "content.levelTwoInversion.nineCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoInversion.qualityTitle",
+          "bodyKey": "content.levelTwoInversion.qualityBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | E4/2 C5/2",
+              "captionKey": "content.levelTwoInversion.qualityCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoInversion.descendingTitle",
+          "bodyKey": "content.levelTwoInversion.descendingBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | E4/2 C4/2",
+              "captionKey": "content.levelTwoInversion.descendingCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoInversion.downQualityTitle",
+          "bodyKey": "content.levelTwoInversion.downQualityBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/2 Ab3/2",
+              "captionKey": "content.levelTwoInversion.downQualityCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoInversion.downCheckTitle",
+          "bodyKey": "content.levelTwoInversion.downCheckBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/2 C4/2",
+              "captionKey": "content.levelTwoInversion.downCheckCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoInversion.compoundTitle",
+          "bodyKey": "content.levelTwoInversion.compoundBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/2 D5/2",
+              "captionKey": "content.levelTwoInversion.compoundCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoInversion.reduceTitle",
+          "bodyKey": "content.levelTwoInversion.reduceBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/2 E5/2",
+              "captionKey": "content.levelTwoInversion.reduceCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoInversion.octavesTitle",
+          "bodyKey": "content.levelTwoInversion.octavesBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/2 C6/2",
+              "captionKey": "content.levelTwoInversion.octavesCaption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scales.l2.major.article",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoMajor.articleTitle",
+      "skillIds": ["scale.major-pattern", "scale.major-build", "scale.tonic"],
+      "sections": [
+        {
+          "headingKey": "content.levelTwoMajor.patternTitle",
+          "bodyKey": "content.levelTwoMajor.patternBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/4 D4/4 E4/4 F4/4 | G4/4 A4/4 B4/4 C5/4",
+              "captionKey": "content.levelTwoMajor.patternCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoMajor.lettersTitle",
+          "bodyKey": "content.levelTwoMajor.lettersBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/4 A4/4 B4/4 C5/4 | D5/4 E5/4 F#5/4 G5/4",
+              "captionKey": "content.levelTwoMajor.lettersCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoMajor.transposeTitle",
+          "bodyKey": "content.levelTwoMajor.transposeBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | F4/4 G4/4 A4/4 Bb4/4 | C5/4 D5/4 E5/4 F5/4",
+              "captionKey": "content.levelTwoMajor.transposeCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoMajor.buildTitle",
+          "bodyKey": "content.levelTwoMajor.buildBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | D4/4 E4/4 F#4/4 G4/4 | A4/4 B4/4 C#5/4 D5/4",
+              "captionKey": "content.levelTwoMajor.buildCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoMajor.threeTitle",
+          "bodyKey": "content.levelTwoMajor.threeBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | A4/4 B4/4 C#5/4 D5/4 | E5/4 F#5/4 G#5/4 A5/4",
+              "captionKey": "content.levelTwoMajor.threeCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoMajor.checkTitle",
+          "bodyKey": "content.levelTwoMajor.checkBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | Eb4/4 F4/4 G4/4 Ab4/4 | Bb4/4 C5/4 D5/4 Eb5/4",
+              "captionKey": "content.levelTwoMajor.checkCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoMajor.tonicTitle",
+          "bodyKey": "content.levelTwoMajor.tonicBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/4 A4/4 B4/4 C5/4 | D5/4 E5/4 F#5/4 G5/4",
+              "captionKey": "content.levelTwoMajor.tonicCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoMajor.degreesTitle",
+          "bodyKey": "content.levelTwoMajor.degreesBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | F4/4 G4/4 A4/4 Bb4/4 | C5/4 D5/4 E5/4 F5/4",
+              "captionKey": "content.levelTwoMajor.degreesCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoMajor.relationTitle",
+          "bodyKey": "content.levelTwoMajor.relationBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/4 A4/4 B4/4 C5/4 | D5/4 E5/4 F#5/4 G5/4",
+              "captionKey": "content.levelTwoMajor.relationCaption"
             }
           ]
         }
@@ -6161,6 +9235,307 @@
       ]
     },
     {
+      "id": "chords.l2.qualities.article",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoQualities.articleTitle",
+      "skillIds": ["chord.triad-structure", "chord.major-minor", "chord.diminished-augmented"],
+      "sections": [
+        {
+          "headingKey": "content.levelTwoQualities.stackTitle",
+          "bodyKey": "content.levelTwoQualities.stackBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (C4 E4 G4)/1",
+              "captionKey": "content.levelTwoQualities.stackCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoQualities.rolesTitle",
+          "bodyKey": "content.levelTwoQualities.rolesBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (D4 F4 A4)/1",
+              "captionKey": "content.levelTwoQualities.rolesCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoQualities.fifthTitle",
+          "bodyKey": "content.levelTwoQualities.fifthBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (F4 A4 C5)/1",
+              "captionKey": "content.levelTwoQualities.fifthCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoQualities.majorTitle",
+          "bodyKey": "content.levelTwoQualities.majorBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (G4 B4 D5)/1",
+              "captionKey": "content.levelTwoQualities.majorCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoQualities.minorTitle",
+          "bodyKey": "content.levelTwoQualities.minorBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (C4 Eb4 G4)/1",
+              "captionKey": "content.levelTwoQualities.minorCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoQualities.writeChordTitle",
+          "bodyKey": "content.levelTwoQualities.writeChordBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (D4 F#4 A4)/1",
+              "captionKey": "content.levelTwoQualities.writeChordCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoQualities.diminishedTitle",
+          "bodyKey": "content.levelTwoQualities.diminishedBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (B3 D4 F4)/1",
+              "captionKey": "content.levelTwoQualities.diminishedCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoQualities.augmentedTitle",
+          "bodyKey": "content.levelTwoQualities.augmentedBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (C4 E4 G#4)/1",
+              "captionKey": "content.levelTwoQualities.augmentedCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoQualities.fourTitle",
+          "bodyKey": "content.levelTwoQualities.fourBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (C4 Eb4 Gb4)/2 (C4 E4 G#4)/2",
+              "captionKey": "content.levelTwoQualities.fourCaption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chords.l2.inversions.article",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoInversions.articleTitle",
+      "skillIds": ["chord.root-and-bass", "chord.inversions", "chord.diatonic-triads"],
+      "sections": [
+        {
+          "headingKey": "content.levelTwoInversions.rootBassTitle",
+          "bodyKey": "content.levelTwoInversions.rootBassBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (E4 G4 C5)/1",
+              "captionKey": "content.levelTwoInversions.rootBassCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoInversions.reorderTitle",
+          "bodyKey": "content.levelTwoInversions.reorderBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (G4 C5 E5)/1",
+              "captionKey": "content.levelTwoInversions.reorderCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoInversions.fixedRoleTitle",
+          "bodyKey": "content.levelTwoInversions.fixedRoleBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (C4 E4 G4)/2 (E4 G4 C5)/2",
+              "captionKey": "content.levelTwoInversions.fixedRoleCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoInversions.firstTitle",
+          "bodyKey": "content.levelTwoInversions.firstBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (E4 G4 C5)/1",
+              "captionKey": "content.levelTwoInversions.firstCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoInversions.secondTitle",
+          "bodyKey": "content.levelTwoInversions.secondBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (G4 C5 E5)/1",
+              "captionKey": "content.levelTwoInversions.secondCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoInversions.recognizeTitle",
+          "bodyKey": "content.levelTwoInversions.recognizeBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (Eb4 G4 C5)/1",
+              "captionKey": "content.levelTwoInversions.recognizeCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoInversions.diatonicTitle",
+          "bodyKey": "content.levelTwoInversions.diatonicBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (D4 F4 A4)/1",
+              "captionKey": "content.levelTwoInversions.diatonicCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoInversions.majorDegreesTitle",
+          "bodyKey": "content.levelTwoInversions.majorDegreesBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (B3 D4 F4)/1",
+              "captionKey": "content.levelTwoInversions.majorDegreesCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoInversions.minorDegreesTitle",
+          "bodyKey": "content.levelTwoInversions.minorDegreesBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (E4 G4 B4)/1",
+              "captionKey": "content.levelTwoInversions.minorDegreesCaption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aural.l2.rhythm-detail.article",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoRhythmDetail.articleTitle",
+      "skillIds": [
+        "aural.rhythm-choice-dotted",
+        "aural.simple-compound-pulse",
+        "aural.rhythm-completion"
+      ],
+      "sections": [
+        {
+          "headingKey": "content.levelTwoRhythmDetail.longShortTitle",
+          "bodyKey": "content.levelTwoRhythmDetail.longShortBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/4. G4/8 G4/4 G4/4",
+              "captionKey": "content.levelTwoRhythmDetail.longShortCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoRhythmDetail.shortLongTitle",
+          "bodyKey": "content.levelTwoRhythmDetail.shortLongBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/8 G4/4. G4/4 G4/4",
+              "captionKey": "content.levelTwoRhythmDetail.shortLongCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoRhythmDetail.smallValuesTitle",
+          "bodyKey": "content.levelTwoRhythmDetail.smallValuesBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/8. G4/16 G4/4 r/4 G4/4",
+              "captionKey": "content.levelTwoRhythmDetail.smallValuesCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoRhythmDetail.twoPartsTitle",
+          "bodyKey": "content.levelTwoRhythmDetail.twoPartsBody",
+          "examples": [
+            {
+              "score": "treble | 2/4 | C6/8 G5/8 C6/8 G5/8",
+              "captionKey": "content.levelTwoRhythmDetail.twoPartsCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoRhythmDetail.threePartsTitle",
+          "bodyKey": "content.levelTwoRhythmDetail.threePartsBody",
+          "examples": [
+            {
+              "score": "treble | 6/8 | C6/8 G5/8 G5/8 C6/8 G5/8 G5/8",
+              "captionKey": "content.levelTwoRhythmDetail.threePartsCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoRhythmDetail.tempoReferenceTitle",
+          "bodyKey": "content.levelTwoRhythmDetail.tempoReferenceBody",
+          "examples": [
+            {
+              "score": "treble | 6/8 | C6/4. C6/4.",
+              "captionKey": "content.levelTwoRhythmDetail.tempoReferenceCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoRhythmDetail.outlineTitle",
+          "bodyKey": "content.levelTwoRhythmDetail.outlineBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/4 G4/4 G4/4 G4/8 G4/8",
+              "captionKey": "content.levelTwoRhythmDetail.outlineCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoRhythmDetail.completeTitle",
+          "bodyKey": "content.levelTwoRhythmDetail.completeBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/4 G4/4 G4/4 G4/8. G4/16",
+              "captionKey": "content.levelTwoRhythmDetail.completeCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoRhythmDetail.silenceTitle",
+          "bodyKey": "content.levelTwoRhythmDetail.silenceBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/4 G4/4 G4/4 G4/8 r/8",
+              "captionKey": "content.levelTwoRhythmDetail.silenceCaption"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "aural.l2.melody.article",
       "contentVersion": 38,
       "status": "freigegeben",
@@ -6254,6 +9629,208 @@
             {
               "score": "treble | 4/4 | F4/4 E4/4 A4/4 G4/4",
               "captionKey": "content.levelTwoMelody.reviewMemoryCaption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aural.l2.triads.article",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoTriads.articleTitle",
+      "skillIds": ["aural.triad-major-minor", "aural.triad-quality", "aural.triad-inversions"],
+      "sections": [
+        {
+          "headingKey": "content.levelTwoTriads.rootReferenceTitle",
+          "bodyKey": "content.levelTwoTriads.rootReferenceBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/2 (C4 E4 G4)/2",
+              "captionKey": "content.levelTwoTriads.rootReferenceCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoTriads.hearThirdTitle",
+          "bodyKey": "content.levelTwoTriads.hearThirdBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (C4 E4 G4)/2 (C4 Eb4 G4)/2",
+              "captionKey": "content.levelTwoTriads.hearThirdCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoTriads.wholeChordTitle",
+          "bodyKey": "content.levelTwoTriads.wholeChordBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/2 (G4 Bb4 D5)/2",
+              "captionKey": "content.levelTwoTriads.wholeChordCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoTriads.diminishedEarTitle",
+          "bodyKey": "content.levelTwoTriads.diminishedEarBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/2 (C4 Eb4 Gb4)/2",
+              "captionKey": "content.levelTwoTriads.diminishedEarCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoTriads.augmentedEarTitle",
+          "bodyKey": "content.levelTwoTriads.augmentedEarBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/2 (C4 E4 G#4)/2",
+              "captionKey": "content.levelTwoTriads.augmentedEarCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoTriads.compareFourTitle",
+          "bodyKey": "content.levelTwoTriads.compareFourBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | (C4 E4 G4)/4 (C4 Eb4 G4)/4 (C4 Eb4 Gb4)/4 (C4 E4 G#4)/4",
+              "captionKey": "content.levelTwoTriads.compareFourCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoTriads.bassEarTitle",
+          "bodyKey": "content.levelTwoTriads.bassEarBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C5/2 (E4 G4 C5)/2",
+              "captionKey": "content.levelTwoTriads.bassEarCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoTriads.closePositionTitle",
+          "bodyKey": "content.levelTwoTriads.closePositionBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C5/2 (G4 C5 E5)/2",
+              "captionKey": "content.levelTwoTriads.closePositionCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoTriads.qualityPositionTitle",
+          "bodyKey": "content.levelTwoTriads.qualityPositionBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C5/2 (Eb4 G4 C5)/2",
+              "captionKey": "content.levelTwoTriads.qualityPositionCaption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history.l2.period-contexts.article",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoPeriodContexts.articleTitle",
+      "skillIds": [
+        "history.medieval-renaissance",
+        "history.baroque-classical",
+        "history.romantic-modern"
+      ],
+      "sections": [
+        {
+          "headingKey": "content.levelTwoPeriodContexts.medievalTitle",
+          "bodyKey": "content.levelTwoPeriodContexts.medievalBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | D4/2 E4/4 D4/4",
+              "captionKey": "content.levelTwoPeriodContexts.medievalCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoPeriodContexts.renaissanceTitle",
+          "bodyKey": "content.levelTwoPeriodContexts.renaissanceBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/4 D4/4 E4/4 G4/4",
+              "captionKey": "content.levelTwoPeriodContexts.renaissanceCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoPeriodContexts.firstContextTitle",
+          "bodyKey": "content.levelTwoPeriodContexts.firstContextBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/2 G4/2",
+              "captionKey": "content.levelTwoPeriodContexts.firstContextCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoPeriodContexts.baroqueTitle",
+          "bodyKey": "content.levelTwoPeriodContexts.baroqueBody",
+          "examples": [
+            {
+              "score": "bass | 4/4 | C3/2 G2/2",
+              "captionKey": "content.levelTwoPeriodContexts.baroqueCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoPeriodContexts.classicalTitle",
+          "bodyKey": "content.levelTwoPeriodContexts.classicalBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/4 D4/4 G4/4 C5/4",
+              "captionKey": "content.levelTwoPeriodContexts.classicalCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoPeriodContexts.baroqueClassicalTitle",
+          "bodyKey": "content.levelTwoPeriodContexts.baroqueClassicalBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | G4/2 C5/2",
+              "captionKey": "content.levelTwoPeriodContexts.baroqueClassicalCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoPeriodContexts.romanticTitle",
+          "bodyKey": "content.levelTwoPeriodContexts.romanticBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/4 C#4/4 D4/4 Eb4/4",
+              "captionKey": "content.levelTwoPeriodContexts.romanticCaption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoPeriodContexts.since1900Title",
+          "bodyKey": "content.levelTwoPeriodContexts.since1900Body",
+          "examples": [
+            {
+              "score": "treble | 4/4 | C4/4 F#4/4 D4/4 Ab4/4",
+              "captionKey": "content.levelTwoPeriodContexts.since1900Caption"
+            }
+          ]
+        },
+        {
+          "headingKey": "content.levelTwoPeriodContexts.limitsTitle",
+          "bodyKey": "content.levelTwoPeriodContexts.limitsBody",
+          "examples": [
+            {
+              "score": "treble | 4/4 | E4/2 G4/2",
+              "captionKey": "content.levelTwoPeriodContexts.limitsCaption"
             }
           ]
         }
@@ -6408,6 +9985,20 @@
   ],
   "lessons": [
     {
+      "id": "fundament.reading-and-listening.1",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.firstLesson.title",
+      "unitId": "fundament.reading-and-listening",
+      "skillIds": ["notation.note-name", "interval.identify.visual", "interval.identify.aural"],
+      "introductionCardIds": [
+        "fundament.reading-and-listening.card-1",
+        "fundament.reading-and-listening.card-2",
+        "fundament.reading-and-listening.card-3"
+      ],
+      "exerciseSetIds": ["fundament.reading-and-listening.exercises"]
+    },
+    {
       "id": "notation.l1.staff.anchor",
       "contentVersion": 40,
       "status": "freigegeben",
@@ -6422,6 +10013,16 @@
       "exerciseSetIds": ["notation.l1.staff.anchor.exercises"]
     },
     {
+      "id": "notation.l1.staff.positions",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.notationStart.positionsLesson",
+      "unitId": "notation.l1.staff",
+      "skillIds": ["notation.staff", "notation.treble-clef", "notation.treble-natural"],
+      "introductionCardIds": ["notation.l1.staff.card-lines", "notation.l1.staff.card-spaces"],
+      "exerciseSetIds": ["notation.l1.staff.positions.exercises"]
+    },
+    {
       "id": "notation.l1.staff.reading",
       "contentVersion": 40,
       "status": "freigegeben",
@@ -6430,6 +10031,239 @@
       "skillIds": ["notation.staff", "notation.treble-clef", "notation.treble-natural"],
       "introductionCardIds": ["notation.l1.staff.card-names", "notation.l1.staff.card-reading"],
       "exerciseSetIds": ["notation.l1.staff.reading.exercises"]
+    },
+    {
+      "id": "notation.l1.keyboard.keys",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.keyboardStart.keysLesson",
+      "unitId": "notation.l1.keyboard",
+      "skillIds": ["notation.keyboard-layout"],
+      "introductionCardIds": [
+        "notation.l1.keyboard.card-groups",
+        "notation.l1.keyboard.card-white",
+        "notation.l1.keyboard.card-find"
+      ],
+      "exerciseSetIds": ["notation.l1.keyboard.keys.exercises"]
+    },
+    {
+      "id": "notation.l1.keyboard.steps",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.keyboardStart.stepsLesson",
+      "unitId": "notation.l1.keyboard",
+      "skillIds": ["notation.keyboard-layout", "notation.semitone"],
+      "introductionCardIds": [
+        "notation.l1.keyboard.card-steps",
+        "notation.l1.keyboard.card-neighbors"
+      ],
+      "exerciseSetIds": ["notation.l1.keyboard.steps.exercises"]
+    },
+    {
+      "id": "notation.l1.keyboard.accidentals",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.keyboardStart.accidentalsLesson",
+      "unitId": "notation.l1.keyboard",
+      "skillIds": ["notation.keyboard-layout", "notation.semitone", "notation.accidentals"],
+      "introductionCardIds": [
+        "notation.l1.keyboard.card-signs",
+        "notation.l1.keyboard.card-names",
+        "notation.l1.keyboard.card-same"
+      ],
+      "exerciseSetIds": ["notation.l1.keyboard.accidentals.exercises"]
+    },
+    {
+      "id": "notation.l1.register.octaves",
+      "contentVersion": 40,
+      "status": "freigegeben",
+      "titleKey": "content.registerStart.octavesLesson",
+      "unitId": "notation.l1.register",
+      "skillIds": ["notation.octave-register"],
+      "introductionCardIds": [
+        "notation.l1.register.card-repetition",
+        "notation.l1.register.card-boundary",
+        "notation.l1.register.card-names"
+      ],
+      "exerciseSetIds": ["notation.l1.register.octaves.exercises"]
+    },
+    {
+      "id": "notation.l1.register.ledger",
+      "contentVersion": 40,
+      "status": "freigegeben",
+      "titleKey": "content.registerStart.ledgerLesson",
+      "unitId": "notation.l1.register",
+      "skillIds": ["notation.octave-register", "notation.ledger-lines"],
+      "introductionCardIds": [
+        "notation.l1.register.card-extend",
+        "notation.l1.register.card-lower",
+        "notation.l1.register.card-upper"
+      ],
+      "exerciseSetIds": ["notation.l1.register.ledger.exercises"]
+    },
+    {
+      "id": "notation.l1.register.match",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.registerStart.matchLesson",
+      "unitId": "notation.l1.register",
+      "skillIds": ["notation.octave-register", "notation.ledger-lines", "notation.pitch-match"],
+      "introductionCardIds": [
+        "notation.l1.register.card-match",
+        "notation.l1.register.card-strategy"
+      ],
+      "exerciseSetIds": ["notation.l1.register.match.exercises"]
+    },
+    {
+      "id": "rhythm.l1.pulse.steady",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.pulseStart.steadyLesson",
+      "unitId": "rhythm.l1.pulse",
+      "skillIds": ["rhythm.pulse"],
+      "introductionCardIds": [
+        "rhythm.l1.pulse.card-pulse",
+        "rhythm.l1.pulse.card-rhythm",
+        "rhythm.l1.pulse.card-count-in"
+      ],
+      "exerciseSetIds": ["rhythm.l1.pulse.steady.exercises"]
+    },
+    {
+      "id": "rhythm.l1.pulse.tempo",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.pulseStart.tempoLesson",
+      "unitId": "rhythm.l1.pulse",
+      "skillIds": ["rhythm.pulse", "rhythm.tempo"],
+      "introductionCardIds": [
+        "rhythm.l1.pulse.card-tempo",
+        "rhythm.l1.pulse.card-bpm",
+        "rhythm.l1.pulse.card-compare"
+      ],
+      "exerciseSetIds": ["rhythm.l1.pulse.tempo.exercises"]
+    },
+    {
+      "id": "rhythm.l1.pulse.groups",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.pulseStart.groupsLesson",
+      "unitId": "rhythm.l1.pulse",
+      "skillIds": ["rhythm.pulse", "rhythm.tempo", "rhythm.beat-group"],
+      "introductionCardIds": ["rhythm.l1.pulse.card-groups", "rhythm.l1.pulse.card-strategy"],
+      "exerciseSetIds": ["rhythm.l1.pulse.groups.exercises"]
+    },
+    {
+      "id": "rhythm.l1.values.notes",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.valuesStart.notesLesson",
+      "unitId": "rhythm.l1.values",
+      "skillIds": ["rhythm.note-values"],
+      "introductionCardIds": [
+        "rhythm.l1.values.card-long",
+        "rhythm.l1.values.card-shapes",
+        "rhythm.l1.values.card-short"
+      ],
+      "exerciseSetIds": ["rhythm.l1.values.notes.exercises"]
+    },
+    {
+      "id": "rhythm.l1.values.rests",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.valuesStart.restsLesson",
+      "unitId": "rhythm.l1.values",
+      "skillIds": ["rhythm.note-values", "rhythm.rests"],
+      "introductionCardIds": [
+        "rhythm.l1.values.card-long-rests",
+        "rhythm.l1.values.card-short-rests",
+        "rhythm.l1.values.card-silence"
+      ],
+      "exerciseSetIds": ["rhythm.l1.values.rests.exercises"]
+    },
+    {
+      "id": "rhythm.l1.values.fill",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.valuesStart.fillLesson",
+      "unitId": "rhythm.l1.values",
+      "skillIds": ["rhythm.note-values", "rhythm.rests", "rhythm.measure-fill", "rhythm.barlines"],
+      "introductionCardIds": [
+        "rhythm.l1.values.card-capacity",
+        "rhythm.l1.values.card-barlines",
+        "rhythm.l1.values.card-repeat",
+        "rhythm.l1.values.card-complete"
+      ],
+      "exerciseSetIds": ["rhythm.l1.values.fill.exercises"]
+    },
+    {
+      "id": "rhythm.l1.simple-meter.meter",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.simpleMeterStart.meterLesson",
+      "unitId": "rhythm.l1.simple-meter",
+      "skillIds": ["rhythm.meter-simple"],
+      "introductionCardIds": [
+        "rhythm.l1.simple-meter.card-two",
+        "rhythm.l1.simple-meter.card-three",
+        "rhythm.l1.simple-meter.card-four"
+      ],
+      "exerciseSetIds": ["rhythm.l1.simple-meter.meter.exercises"]
+    },
+    {
+      "id": "rhythm.l1.simple-meter.count-in",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.simpleMeterStart.countInLesson",
+      "unitId": "rhythm.l1.simple-meter",
+      "skillIds": ["rhythm.meter-simple", "rhythm.count-in"],
+      "introductionCardIds": [
+        "rhythm.l1.simple-meter.card-count",
+        "rhythm.l1.simple-meter.card-pickup",
+        "rhythm.l1.simple-meter.card-complete"
+      ],
+      "exerciseSetIds": ["rhythm.l1.simple-meter.count-in.exercises"]
+    },
+    {
+      "id": "rhythm.l1.simple-meter.read",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.simpleMeterStart.readLesson",
+      "unitId": "rhythm.l1.simple-meter",
+      "skillIds": ["rhythm.meter-simple", "rhythm.count-in", "rhythm.read-basic"],
+      "introductionCardIds": [
+        "rhythm.l1.simple-meter.card-eighth",
+        "rhythm.l1.simple-meter.card-rests",
+        "rhythm.l1.simple-meter.card-read"
+      ],
+      "exerciseSetIds": ["rhythm.l1.simple-meter.read.exercises"]
+    },
+    {
+      "id": "intervals.l1.size.numbers",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.intervalSizeStart.numbersLesson",
+      "unitId": "intervals.l1.size",
+      "skillIds": ["interval.generic-size"],
+      "introductionCardIds": [
+        "intervals.l1.size.card-count",
+        "intervals.l1.size.card-small",
+        "intervals.l1.size.card-large"
+      ],
+      "exerciseSetIds": ["intervals.l1.size.numbers.exercises"]
+    },
+    {
+      "id": "intervals.l1.size.direction",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.intervalSizeStart.directionLesson",
+      "unitId": "intervals.l1.size",
+      "skillIds": ["interval.generic-size", "interval.direction"],
+      "introductionCardIds": [
+        "intervals.l1.size.card-up",
+        "intervals.l1.size.card-down",
+        "intervals.l1.size.card-same"
+      ],
+      "exerciseSetIds": ["intervals.l1.size.direction.exercises"]
     },
     {
       "id": "intervals.l1.size.motion",
@@ -6444,6 +10278,217 @@
         "intervals.l1.size.card-leap"
       ],
       "exerciseSetIds": ["intervals.l1.size.motion.exercises"]
+    },
+    {
+      "id": "intervals.l1.first-qualities.distance",
+      "contentVersion": 10,
+      "status": "freigegeben",
+      "titleKey": "content.firstQualityStart.distanceLesson",
+      "unitId": "intervals.l1.first-qualities",
+      "skillIds": ["interval.semitone-distance"],
+      "introductionCardIds": [
+        "intervals.l1.first-qualities.card-transitions",
+        "intervals.l1.first-qualities.card-black-keys",
+        "intervals.l1.first-qualities.card-larger"
+      ],
+      "exerciseSetIds": ["intervals.l1.first-qualities.distance.exercises"]
+    },
+    {
+      "id": "intervals.l1.first-qualities.thirds",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.firstQualityStart.thirdsLesson",
+      "unitId": "intervals.l1.first-qualities",
+      "skillIds": ["interval.semitone-distance", "interval.thirds"],
+      "introductionCardIds": [
+        "intervals.l1.first-qualities.card-third-number",
+        "intervals.l1.first-qualities.card-minor",
+        "intervals.l1.first-qualities.card-major"
+      ],
+      "exerciseSetIds": ["intervals.l1.first-qualities.thirds.exercises"]
+    },
+    {
+      "id": "intervals.l1.first-qualities.perfect",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.firstQualityStart.perfectLesson",
+      "unitId": "intervals.l1.first-qualities",
+      "skillIds": ["interval.semitone-distance", "interval.perfect-fourth-fifth-octave"],
+      "introductionCardIds": [
+        "intervals.l1.first-qualities.card-perfect",
+        "intervals.l1.first-qualities.card-octave",
+        "intervals.l1.first-qualities.card-tritone"
+      ],
+      "exerciseSetIds": ["intervals.l1.first-qualities.perfect.exercises"]
+    },
+    {
+      "id": "aural.l1.pulse-rhythm.pulse",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.auralRhythmStart.lesson1",
+      "unitId": "aural.l1.pulse-rhythm",
+      "skillIds": ["aural.pulse"],
+      "introductionCardIds": [
+        "aural.l1.pulse-rhythm.card-steady",
+        "aural.l1.pulse-rhythm.card-pulse-rhythm",
+        "aural.l1.pulse-rhythm.card-group-start"
+      ],
+      "exerciseSetIds": ["aural.l1.pulse-rhythm.pulse.exercises"]
+    },
+    {
+      "id": "aural.l1.pulse-rhythm.compare",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.auralRhythmStart.lesson2",
+      "unitId": "aural.l1.pulse-rhythm",
+      "skillIds": ["aural.same-different-rhythm"],
+      "introductionCardIds": [
+        "aural.l1.pulse-rhythm.card-compare",
+        "aural.l1.pulse-rhythm.card-changed",
+        "aural.l1.pulse-rhythm.card-silence"
+      ],
+      "exerciseSetIds": ["aural.l1.pulse-rhythm.compare.exercises"]
+    },
+    {
+      "id": "aural.l1.pulse-rhythm.choice",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.auralRhythmStart.lesson3",
+      "unitId": "aural.l1.pulse-rhythm",
+      "skillIds": ["aural.rhythm-choice-basic"],
+      "introductionCardIds": [
+        "aural.l1.pulse-rhythm.card-match",
+        "aural.l1.pulse-rhythm.card-values",
+        "aural.l1.pulse-rhythm.card-rest-choice"
+      ],
+      "exerciseSetIds": ["aural.l1.pulse-rhythm.choice.exercises"]
+    },
+    {
+      "id": "aural.l1.pitch-intervals.direction",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.auralPitchStart.lesson1",
+      "unitId": "aural.l1.pitch-intervals",
+      "skillIds": ["aural.pitch-direction"],
+      "introductionCardIds": [
+        "aural.l1.pitch-intervals.card-higher",
+        "aural.l1.pitch-intervals.card-lower",
+        "aural.l1.pitch-intervals.card-repeat"
+      ],
+      "exerciseSetIds": ["aural.l1.pitch-intervals.direction.exercises"]
+    },
+    {
+      "id": "aural.l1.pitch-intervals.melodies",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.auralPitchStart.lesson2",
+      "unitId": "aural.l1.pitch-intervals",
+      "skillIds": ["aural.same-different-melody"],
+      "introductionCardIds": [
+        "aural.l1.pitch-intervals.card-same",
+        "aural.l1.pitch-intervals.card-changed-note",
+        "aural.l1.pitch-intervals.card-memory"
+      ],
+      "exerciseSetIds": ["aural.l1.pitch-intervals.melodies.exercises"]
+    },
+    {
+      "id": "aural.l1.pitch-intervals.intervals",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.auralPitchStart.lesson3",
+      "unitId": "aural.l1.pitch-intervals",
+      "skillIds": ["aural.third-fourth-fifth"],
+      "introductionCardIds": [
+        "aural.l1.pitch-intervals.card-thirds",
+        "aural.l1.pitch-intervals.card-fourth-fifth",
+        "aural.l1.pitch-intervals.card-interval-choice"
+      ],
+      "exerciseSetIds": ["aural.l1.pitch-intervals.intervals.exercises"],
+      "distinctTasks": true
+    },
+    {
+      "id": "history.l1.sources.sound",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.historySourcesStart.lesson1",
+      "unitId": "history.l1.sources",
+      "skillIds": ["history.sound-source"],
+      "introductionCardIds": [
+        "history.l1.sources.card-producer",
+        "history.l1.sources.card-medium",
+        "history.l1.sources.card-mixture"
+      ],
+      "exerciseSetIds": ["history.l1.sources.sound.exercises"]
+    },
+    {
+      "id": "history.l1.sources.documents",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.historySourcesStart.lesson2",
+      "unitId": "history.l1.sources",
+      "skillIds": ["history.source-types"],
+      "introductionCardIds": [
+        "history.l1.sources.card-notation-source",
+        "history.l1.sources.card-recorded-source",
+        "history.l1.sources.card-word-source"
+      ],
+      "exerciseSetIds": ["history.l1.sources.documents.exercises"]
+    },
+    {
+      "id": "history.l1.sources.context",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.historySourcesStart.lesson3",
+      "unitId": "history.l1.sources",
+      "skillIds": ["history.context"],
+      "introductionCardIds": [
+        "history.l1.sources.card-place",
+        "history.l1.sources.card-dates",
+        "history.l1.sources.card-occasion-author"
+      ],
+      "exerciseSetIds": ["history.l1.sources.context.exercises"]
+    },
+    {
+      "id": "history.l1.overview.periods",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.historyOverviewStart.lesson1",
+      "unitId": "history.l1.overview",
+      "skillIds": ["history.european-timeline"],
+      "introductionCardIds": [
+        "history.l1.overview.card-sequence",
+        "history.l1.overview.card-boundaries",
+        "history.l1.overview.card-coexistence"
+      ],
+      "exerciseSetIds": ["history.l1.overview.periods.exercises"]
+    },
+    {
+      "id": "history.l1.overview.genre",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.historyOverviewStart.lesson2",
+      "unitId": "history.l1.overview",
+      "skillIds": ["history.genre-function"],
+      "introductionCardIds": [
+        "history.l1.overview.card-genre",
+        "history.l1.overview.card-forces",
+        "history.l1.overview.card-purpose"
+      ],
+      "exerciseSetIds": ["history.l1.overview.genre.exercises"]
+    },
+    {
+      "id": "history.l1.overview.observation",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.historyOverviewStart.lesson3",
+      "unitId": "history.l1.overview",
+      "skillIds": ["history.listening-observation"],
+      "introductionCardIds": [
+        "history.l1.overview.card-hear",
+        "history.l1.overview.card-evidence",
+        "history.l1.overview.card-uncertain"
+      ],
+      "exerciseSetIds": ["history.l1.overview.observation.exercises"]
     },
     {
       "id": "notation.l2.clefs-registers.bass",
@@ -6488,6 +10533,48 @@
       "exerciseSetIds": ["notation.l2.clefs-registers.names.exercises"]
     },
     {
+      "id": "notation.l2.spelling.foundation",
+      "contentVersion": 34,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoSpelling.lesson0",
+      "unitId": "notation.l2.spelling",
+      "skillIds": ["notation.accidental-scope"],
+      "introductionCardIds": [
+        "notation.l2.spelling.card-scope",
+        "notation.l2.spelling.card-reset",
+        "notation.l2.spelling.card-natural"
+      ],
+      "exerciseSetIds": ["notation.l2.spelling.foundation.exercises"]
+    },
+    {
+      "id": "notation.l2.spelling.practice",
+      "contentVersion": 35,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoSpelling.lesson1",
+      "unitId": "notation.l2.spelling",
+      "skillIds": ["notation.enharmonic-spelling"],
+      "introductionCardIds": [
+        "notation.l2.spelling.card-enharmonic",
+        "notation.l2.spelling.card-edges",
+        "notation.l2.spelling.card-spelling"
+      ],
+      "exerciseSetIds": ["notation.l2.spelling.practice.exercises"]
+    },
+    {
+      "id": "notation.l2.spelling.apply",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoSpelling.lesson2",
+      "unitId": "notation.l2.spelling",
+      "skillIds": ["notation.write-pitch"],
+      "introductionCardIds": [
+        "notation.l2.spelling.card-write",
+        "notation.l2.spelling.card-bass",
+        "notation.l2.spelling.card-check"
+      ],
+      "exerciseSetIds": ["notation.l2.spelling.apply.exercises"]
+    },
+    {
       "id": "rhythm.l2.dotted-tied.foundation",
       "contentVersion": 35,
       "status": "freigegeben",
@@ -6530,6 +10617,132 @@
       "exerciseSetIds": ["rhythm.l2.dotted-tied.apply.exercises"]
     },
     {
+      "id": "rhythm.l2.subdivision.foundation",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoSubdivision.lesson0",
+      "unitId": "rhythm.l2.subdivision",
+      "skillIds": ["rhythm.triplet"],
+      "introductionCardIds": [
+        "rhythm.l2.subdivision.card-three",
+        "rhythm.l2.subdivision.card-equal",
+        "rhythm.l2.subdivision.card-tap"
+      ],
+      "exerciseSetIds": ["rhythm.l2.subdivision.foundation.exercises"]
+    },
+    {
+      "id": "rhythm.l2.subdivision.practice",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoSubdivision.lesson1",
+      "unitId": "rhythm.l2.subdivision",
+      "skillIds": ["rhythm.compound-meter"],
+      "introductionCardIds": [
+        "rhythm.l2.subdivision.card-simple",
+        "rhythm.l2.subdivision.card-compound",
+        "rhythm.l2.subdivision.card-same-total"
+      ],
+      "exerciseSetIds": ["rhythm.l2.subdivision.practice.exercises"]
+    },
+    {
+      "id": "rhythm.l2.subdivision.apply",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoSubdivision.lesson2",
+      "unitId": "rhythm.l2.subdivision",
+      "skillIds": ["rhythm.group-6-8"],
+      "introductionCardIds": [
+        "rhythm.l2.subdivision.card-group",
+        "rhythm.l2.subdivision.card-rests",
+        "rhythm.l2.subdivision.card-distinguish"
+      ],
+      "exerciseSetIds": ["rhythm.l2.subdivision.apply.exercises"]
+    },
+    {
+      "id": "intervals.l2.qualities-build.foundation",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoQualitiesBuild.lesson0",
+      "unitId": "intervals.l2.qualities-build",
+      "skillIds": ["interval.simple-qualities"],
+      "introductionCardIds": [
+        "intervals.l2.qualities-build.card-number",
+        "intervals.l2.qualities-build.card-families",
+        "intervals.l2.qualities-build.card-qualities"
+      ],
+      "exerciseSetIds": ["intervals.l2.qualities-build.foundation.exercises"]
+    },
+    {
+      "id": "intervals.l2.qualities-build.practice",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoQualitiesBuild.lesson1",
+      "unitId": "intervals.l2.qualities-build",
+      "skillIds": ["interval.build"],
+      "introductionCardIds": [
+        "intervals.l2.qualities-build.card-build-number",
+        "intervals.l2.qualities-build.card-build-quality",
+        "intervals.l2.qualities-build.card-build-check"
+      ],
+      "exerciseSetIds": ["intervals.l2.qualities-build.practice.exercises"]
+    },
+    {
+      "id": "intervals.l2.qualities-build.apply",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoQualitiesBuild.lesson2",
+      "unitId": "intervals.l2.qualities-build",
+      "skillIds": ["interval.enharmonic-distinction"],
+      "introductionCardIds": [
+        "intervals.l2.qualities-build.card-tritone",
+        "intervals.l2.qualities-build.card-third-fourth",
+        "intervals.l2.qualities-build.card-context"
+      ],
+      "exerciseSetIds": ["intervals.l2.qualities-build.apply.exercises"]
+    },
+    {
+      "id": "intervals.l2.inversion.foundation",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoInversion.lesson0",
+      "unitId": "intervals.l2.inversion",
+      "skillIds": ["interval.inversion"],
+      "introductionCardIds": [
+        "intervals.l2.inversion.card-invert",
+        "intervals.l2.inversion.card-nine",
+        "intervals.l2.inversion.card-quality"
+      ],
+      "exerciseSetIds": ["intervals.l2.inversion.foundation.exercises"]
+    },
+    {
+      "id": "intervals.l2.inversion.practice",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoInversion.lesson1",
+      "unitId": "intervals.l2.inversion",
+      "skillIds": ["interval.descending"],
+      "introductionCardIds": [
+        "intervals.l2.inversion.card-descending",
+        "intervals.l2.inversion.card-down-quality",
+        "intervals.l2.inversion.card-down-check"
+      ],
+      "exerciseSetIds": ["intervals.l2.inversion.practice.exercises"]
+    },
+    {
+      "id": "intervals.l2.inversion.apply",
+      "contentVersion": 34,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoInversion.lesson2",
+      "unitId": "intervals.l2.inversion",
+      "skillIds": ["interval.simple-compound"],
+      "introductionCardIds": [
+        "intervals.l2.inversion.card-compound",
+        "intervals.l2.inversion.card-reduce",
+        "intervals.l2.inversion.card-octaves"
+      ],
+      "exerciseSetIds": ["intervals.l2.inversion.apply.exercises"]
+    },
+    {
       "id": "scales.l2.key-reading.lesson",
       "contentVersion": 38,
       "status": "freigegeben",
@@ -6542,6 +10755,48 @@
         "scales.l2.key-reading.card-flats"
       ],
       "exerciseSetIds": ["scales.l2.key-reading.exercises"]
+    },
+    {
+      "id": "scales.l2.major.foundation",
+      "contentVersion": 40,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoMajor.lesson0",
+      "unitId": "scales.l2.major",
+      "skillIds": ["scale.major-pattern"],
+      "introductionCardIds": [
+        "scales.l2.major.card-pattern",
+        "scales.l2.major.card-letters",
+        "scales.l2.major.card-transpose"
+      ],
+      "exerciseSetIds": ["scales.l2.major.foundation.exercises"]
+    },
+    {
+      "id": "scales.l2.major.practice",
+      "contentVersion": 38,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoMajor.lesson1",
+      "unitId": "scales.l2.major",
+      "skillIds": ["scale.major-build"],
+      "introductionCardIds": [
+        "scales.l2.major.card-build",
+        "scales.l2.major.card-three",
+        "scales.l2.major.card-check"
+      ],
+      "exerciseSetIds": ["scales.l2.major.practice.exercises"]
+    },
+    {
+      "id": "scales.l2.major.apply",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoMajor.lesson2",
+      "unitId": "scales.l2.major",
+      "skillIds": ["scale.tonic"],
+      "introductionCardIds": [
+        "scales.l2.major.card-tonic",
+        "scales.l2.major.card-degrees",
+        "scales.l2.major.card-relation"
+      ],
+      "exerciseSetIds": ["scales.l2.major.apply.exercises"]
     },
     {
       "id": "scales.l2.minor.foundation",
@@ -6614,6 +10869,274 @@
       "exerciseSetIds": ["scales.l2.keys.practice.exercises"]
     },
     {
+      "id": "scales.l2.keys.apply",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoKeys.lesson2",
+      "unitId": "scales.l2.keys",
+      "skillIds": ["key.signature-minor", "key.relative"],
+      "introductionCardIds": [
+        "scales.l2.keys.card-minor-keys",
+        "scales.l2.keys.card-relative",
+        "scales.l2.keys.card-parallel"
+      ],
+      "exerciseSetIds": ["scales.l2.keys.apply.exercises"]
+    },
+    {
+      "id": "chords.l2.qualities.foundation",
+      "contentVersion": 38,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoQualities.lesson0",
+      "unitId": "chords.l2.qualities",
+      "skillIds": ["chord.triad-structure"],
+      "introductionCardIds": [
+        "chords.l2.qualities.card-stack",
+        "chords.l2.qualities.card-roles",
+        "chords.l2.qualities.card-fifth"
+      ],
+      "exerciseSetIds": ["chords.l2.qualities.foundation.exercises"]
+    },
+    {
+      "id": "chords.l2.qualities.practice",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoQualities.lesson1",
+      "unitId": "chords.l2.qualities",
+      "skillIds": ["chord.major-minor"],
+      "introductionCardIds": [
+        "chords.l2.qualities.card-major",
+        "chords.l2.qualities.card-minor",
+        "chords.l2.qualities.card-write-chord"
+      ],
+      "exerciseSetIds": ["chords.l2.qualities.practice.exercises"]
+    },
+    {
+      "id": "chords.l2.qualities.apply",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoQualities.lesson2",
+      "unitId": "chords.l2.qualities",
+      "skillIds": ["chord.diminished-augmented"],
+      "introductionCardIds": [
+        "chords.l2.qualities.card-diminished",
+        "chords.l2.qualities.card-augmented",
+        "chords.l2.qualities.card-four"
+      ],
+      "exerciseSetIds": ["chords.l2.qualities.apply.exercises"]
+    },
+    {
+      "id": "chords.l2.inversions.foundation",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoInversions.lesson0",
+      "unitId": "chords.l2.inversions",
+      "skillIds": ["chord.root-and-bass"],
+      "introductionCardIds": [
+        "chords.l2.inversions.card-root-bass",
+        "chords.l2.inversions.card-reorder",
+        "chords.l2.inversions.card-fixed-role"
+      ],
+      "exerciseSetIds": ["chords.l2.inversions.foundation.exercises"]
+    },
+    {
+      "id": "chords.l2.inversions.practice",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoInversions.lesson1",
+      "unitId": "chords.l2.inversions",
+      "skillIds": ["chord.inversions"],
+      "introductionCardIds": [
+        "chords.l2.inversions.card-first",
+        "chords.l2.inversions.card-second",
+        "chords.l2.inversions.card-recognize"
+      ],
+      "exerciseSetIds": ["chords.l2.inversions.practice.exercises"]
+    },
+    {
+      "id": "chords.l2.inversions.apply",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoInversions.lesson2",
+      "unitId": "chords.l2.inversions",
+      "skillIds": ["chord.diatonic-triads"],
+      "introductionCardIds": [
+        "chords.l2.inversions.card-diatonic",
+        "chords.l2.inversions.card-major-degrees",
+        "chords.l2.inversions.card-minor-degrees"
+      ],
+      "exerciseSetIds": ["chords.l2.inversions.apply.exercises"]
+    },
+    {
+      "id": "aural.l2.rhythm-detail.foundation",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoRhythmDetail.lesson0",
+      "unitId": "aural.l2.rhythm-detail",
+      "skillIds": ["aural.rhythm-choice-dotted"],
+      "introductionCardIds": [
+        "aural.l2.rhythm-detail.card-long-short",
+        "aural.l2.rhythm-detail.card-short-long",
+        "aural.l2.rhythm-detail.card-small-values"
+      ],
+      "exerciseSetIds": ["aural.l2.rhythm-detail.foundation.exercises"]
+    },
+    {
+      "id": "aural.l2.rhythm-detail.practice",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoRhythmDetail.lesson1",
+      "unitId": "aural.l2.rhythm-detail",
+      "skillIds": ["aural.simple-compound-pulse"],
+      "introductionCardIds": [
+        "aural.l2.rhythm-detail.card-two-parts",
+        "aural.l2.rhythm-detail.card-three-parts",
+        "aural.l2.rhythm-detail.card-tempo-reference"
+      ],
+      "exerciseSetIds": ["aural.l2.rhythm-detail.practice.exercises"]
+    },
+    {
+      "id": "aural.l2.rhythm-detail.apply",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoRhythmDetail.lesson2",
+      "unitId": "aural.l2.rhythm-detail",
+      "skillIds": ["aural.rhythm-completion"],
+      "introductionCardIds": [
+        "aural.l2.rhythm-detail.card-outline",
+        "aural.l2.rhythm-detail.card-complete",
+        "aural.l2.rhythm-detail.card-silence"
+      ],
+      "exerciseSetIds": ["aural.l2.rhythm-detail.apply.exercises"]
+    },
+    {
+      "id": "aural.l2.melody.foundation",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoMelody.lesson0",
+      "unitId": "aural.l2.melody",
+      "skillIds": ["aural.simple-intervals"],
+      "introductionCardIds": [
+        "aural.l2.melody.card-seconds",
+        "aural.l2.melody.card-thirds-sixths",
+        "aural.l2.melody.card-frame"
+      ],
+      "exerciseSetIds": ["aural.l2.melody.foundation.exercises"],
+      "distinctTasks": true
+    },
+    {
+      "id": "aural.l2.melody.practice",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoMelody.lesson1",
+      "unitId": "aural.l2.melody",
+      "skillIds": ["aural.major-minor-scale"],
+      "introductionCardIds": [
+        "aural.l2.melody.card-major-sound",
+        "aural.l2.melody.card-minor-sound",
+        "aural.l2.melody.card-transpose-ear"
+      ],
+      "exerciseSetIds": ["aural.l2.melody.practice.exercises"]
+    },
+    {
+      "id": "aural.l2.melody.apply",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoMelody.lesson2",
+      "unitId": "aural.l2.melody",
+      "skillIds": ["aural.melodic-memory"],
+      "introductionCardIds": [
+        "aural.l2.melody.card-remember",
+        "aural.l2.melody.card-locate",
+        "aural.l2.melody.card-review-memory"
+      ],
+      "exerciseSetIds": ["aural.l2.melody.apply.exercises"],
+      "distinctTasks": true
+    },
+    {
+      "id": "aural.l2.triads.foundation",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoTriads.lesson0",
+      "unitId": "aural.l2.triads",
+      "skillIds": ["aural.triad-major-minor"],
+      "introductionCardIds": [
+        "aural.l2.triads.card-root-reference",
+        "aural.l2.triads.card-hear-third",
+        "aural.l2.triads.card-whole-chord"
+      ],
+      "exerciseSetIds": ["aural.l2.triads.foundation.exercises"]
+    },
+    {
+      "id": "aural.l2.triads.practice",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoTriads.lesson1",
+      "unitId": "aural.l2.triads",
+      "skillIds": ["aural.triad-quality"],
+      "introductionCardIds": [
+        "aural.l2.triads.card-diminished-ear",
+        "aural.l2.triads.card-augmented-ear",
+        "aural.l2.triads.card-compare-four"
+      ],
+      "exerciseSetIds": ["aural.l2.triads.practice.exercises"]
+    },
+    {
+      "id": "aural.l2.triads.apply",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoTriads.lesson2",
+      "unitId": "aural.l2.triads",
+      "skillIds": ["aural.triad-inversions"],
+      "introductionCardIds": [
+        "aural.l2.triads.card-bass-ear",
+        "aural.l2.triads.card-close-position",
+        "aural.l2.triads.card-quality-position"
+      ],
+      "exerciseSetIds": ["aural.l2.triads.apply.exercises"]
+    },
+    {
+      "id": "history.l2.period-contexts.foundation",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoPeriodContexts.lesson0",
+      "unitId": "history.l2.period-contexts",
+      "skillIds": ["history.medieval-renaissance"],
+      "introductionCardIds": [
+        "history.l2.period-contexts.card-medieval",
+        "history.l2.period-contexts.card-renaissance",
+        "history.l2.period-contexts.card-first-context"
+      ],
+      "exerciseSetIds": ["history.l2.period-contexts.foundation.exercises"]
+    },
+    {
+      "id": "history.l2.period-contexts.practice",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoPeriodContexts.lesson1",
+      "unitId": "history.l2.period-contexts",
+      "skillIds": ["history.baroque-classical"],
+      "introductionCardIds": [
+        "history.l2.period-contexts.card-baroque",
+        "history.l2.period-contexts.card-classical",
+        "history.l2.period-contexts.card-baroque-classical"
+      ],
+      "exerciseSetIds": ["history.l2.period-contexts.practice.exercises"]
+    },
+    {
+      "id": "history.l2.period-contexts.apply",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoPeriodContexts.lesson2",
+      "unitId": "history.l2.period-contexts",
+      "skillIds": ["history.romantic-modern"],
+      "introductionCardIds": [
+        "history.l2.period-contexts.card-romantic",
+        "history.l2.period-contexts.card-since1900",
+        "history.l2.period-contexts.card-limits"
+      ],
+      "exerciseSetIds": ["history.l2.period-contexts.apply.exercises"]
+    },
+    {
       "id": "history.l2.jazz-pop-sources.foundation",
       "contentVersion": 38,
       "status": "freigegeben",
@@ -6626,6 +11149,34 @@
         "history.l2.jazz-pop-sources.card-record-business"
       ],
       "exerciseSetIds": ["history.l2.jazz-pop-sources.foundation.exercises"]
+    },
+    {
+      "id": "history.l2.jazz-pop-sources.practice",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoJazzPopSources.lesson1",
+      "unitId": "history.l2.jazz-pop-sources",
+      "skillIds": ["history.popular-contexts"],
+      "introductionCardIds": [
+        "history.l2.jazz-pop-sources.card-popular",
+        "history.l2.jazz-pop-sources.card-production",
+        "history.l2.jazz-pop-sources.card-distribution"
+      ],
+      "exerciseSetIds": ["history.l2.jazz-pop-sources.practice.exercises"]
+    },
+    {
+      "id": "history.l2.jazz-pop-sources.apply",
+      "contentVersion": 51,
+      "status": "freigegeben",
+      "titleKey": "content.levelTwoJazzPopSources.lesson2",
+      "unitId": "history.l2.jazz-pop-sources",
+      "skillIds": ["history.compare-sources"],
+      "introductionCardIds": [
+        "history.l2.jazz-pop-sources.card-dates",
+        "history.l2.jazz-pop-sources.card-intent",
+        "history.l2.jazz-pop-sources.card-uncertainty"
+      ],
+      "exerciseSetIds": ["history.l2.jazz-pop-sources.apply.exercises"]
     }
   ]
 }

@@ -30,7 +30,7 @@ describe('Erste Rhythmuseinheit: Puls, Tempo und Zählgruppen', () => {
     (name, count, cards, topic) => {
       const lesson = required(resolveLesson(catalogue, `rhythm.l1.pulse.${name}`));
       expect(lesson).toMatchObject({
-        contentVersion: name !== 'groups' ? 34 : 36,
+        contentVersion: 51,
         status: 'freigegeben',
       });
       expect(lesson.introduction).toHaveLength(cards);
@@ -87,9 +87,9 @@ describe('Erste Rhythmuseinheit: Puls, Tempo und Zählgruppen', () => {
     ).toHaveLength(5);
     expect(catalogue.lessons).toHaveLength(195);
     for (const [id, version] of [
-      ['fundament.reading-and-listening.1', 40],
+      ['fundament.reading-and-listening.1', 51],
       ['notation.l1.staff.anchor', 40],
-      ['notation.l1.keyboard.keys', 4],
+      ['notation.l1.keyboard.keys', 51],
       ['notation.l1.register.octaves', 40],
     ] as const)
       expect(resolveLesson(catalogue, id)?.contentVersion).toBe(version);

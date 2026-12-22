@@ -97,7 +97,7 @@ describe('Oktavlagen und Hilfslinien im Spieler', () => {
   it.each([
     ['octaves', 8, 40],
     ['ledger', 10, 40],
-    ['match', 12, 6],
+    ['match', 12, 51],
   ] as const)(
     '%s speichert alle %s Antworten mit eigener ID und Version %s',
     async (name, newCount, version) => {

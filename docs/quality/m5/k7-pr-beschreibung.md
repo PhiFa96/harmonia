@@ -47,7 +47,7 @@ G10 betrifft auch Aufgaben, die K7 sonst nicht ändert. Deshalb steigt die Zahl 
 
 327 geändert, alle auf Version 51: 169 in den Stufen 1–2, 126 in den Stufen 3–4 und 32 in Stufe 5 über gemeinsame Vorlagen. Einzelheiten in der [Prüfwertdiff](k7-pruefwertdiff.md). Der neue Erstdurchgang ist eine Selbstprüfung: 295/295 bestanden ([Bericht](k7-erstdurchgang.md)). Die 32 Zeilen der Stufe 5 bleiben `entwurf` und hatten nie einen Durchgang. Die eingefrorenen Tutor-Testkataloge sind neu erzeugt.
 
-**Freigabe:** Die vorläufige Freigabe nach ADR 0090 gilt für die 169 geänderten Zeilen der Stufen 1–2 nicht mehr. Sie brauchen eine neue Entscheidung von Phillip.
+**Freigabe:** Die 169 geänderten Zeilen der Stufen 1–2 sind nach Phillips Entscheidung vom 22.12.2026 und bestandener Codex-Gegenprüfung wieder vorläufig freigegeben ([Bericht](vorlaeufige-freigabe/k7.md), ADR 0090). Öffentlich sind damit wieder 86 Lektionen.
 
 ## Neustart aktiver Durchgänge
 

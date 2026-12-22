@@ -24,7 +24,7 @@ it.each(lessons)(
   (id, length) => {
     const plan = lessonPlan(catalogue, id);
     if (!plan) throw new Error('Lektion fehlt');
-    expect(plan.contentVersion).toBe(37);
+    expect(plan.contentVersion).toBe(51);
     expect(plan.newCount).toBe(length);
     for (let seed = 1; seed <= 64; seed++) {
       let lesson = createLessonSession(plan, seed);

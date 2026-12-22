@@ -25,8 +25,8 @@ describe('Notenwerte, Pausen und Taktfüllung', () => {
   ] as const)('%s: %s Aufgaben und neue Fehlerwiederholungen in 150 Seeds', (name, count) => {
     const lesson = required(resolveLesson(catalogue, `rhythm.l1.values.${name}`));
     expect(lesson).toMatchObject({
-      // M5-K6 H3: fill zeigt die Wiederholungszeichen klein.
-      contentVersion: name === 'rests' ? 34 : name === 'fill' ? 40 : 36,
+      // M5-K7: alle drei Sätze haben geänderte Hinweise.
+      contentVersion: 51,
       status: 'freigegeben',
     });
     expect(lesson.introduction).toHaveLength(name === 'fill' ? 4 : 3);
@@ -77,7 +77,7 @@ describe('Notenwerte, Pausen und Taktfüllung', () => {
       catalogue.knowledgeArticles.find((a) => a.id === 'rhythm.l1.values.article')?.sections,
     ).toHaveLength(10);
     expectOnlyStagesOneTwoPublic(catalogue, publicCatalogue(catalogue));
-    expect(resolveLesson(catalogue, 'rhythm.l1.pulse.steady')?.contentVersion).toBe(34);
+    expect(resolveLesson(catalogue, 'rhythm.l1.pulse.steady')?.contentVersion).toBe(51);
     expect(catalogue.skills.find((s) => s.id === 'rhythm.note-values')?.prerequisites).toEqual([
       'rhythm.pulse',
     ]);

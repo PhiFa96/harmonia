@@ -19,6 +19,10 @@ Am 21.12.2026 hat Phillip den Zweitdurchgang durch Fachpersonen zurückgestellt:
 4. **Zweitdurchgang bleibt vorgesehen.** Der Ablauf `content:second-round` bleibt unverändert. Ein später eingetragener Zweitdurchgang einer Person ersetzt die vorläufige Grundlage; ein Befund `nachbessern` sperrt den Datensatz wie bisher sofort.
 5. **Kennzeichnung.** `content:release --plan` und der Freigabebericht weisen vorläufig freigegebene Datensätze aus. In der App selbst erscheint kein Hinweis; die Grundlage steht in den Rechts- und Qualitätsunterlagen.
 
+## Ergänzung vom 22.12.2026
+
+K7 hat nach der Fachprüfung mit Codex 169 Datensätze der Stufen 1–2 geändert. Nach Punkt 2 galt die Entscheidung vom 21.12.2026 für sie nicht mehr. Phillip hat am 22.12.2026 entschieden, sie nach bestandener Gegenprüfung durch Codex wieder vorläufig freizugeben. Umfang und Nachweis: [Bericht](../quality/m5/vorlaeufige-freigabe/k7.md). Die Punkte 1–5 gelten unverändert.
+
 ## Folgen und Grenzen
 
 - Die Erstdurchgänge sind Selbstprüfungen von Claude, zum Teil seiner eigenen Korrekturen (K4–K6). Diese Freigabe beruht damit auf **einer** Prüfung, nicht auf zwei unabhängigen. Fehler, die der Erstdurchgang übersehen hat, können ausgeliefert werden; die Inhaltsmeldungen (P2.13) bleiben der Weg für Rückmeldungen.

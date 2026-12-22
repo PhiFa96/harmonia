@@ -89,18 +89,6 @@ describe('Vollständige interne Stufe 1', () => {
     expectOnlyStagesOneTwoPublic(catalogue, publicCatalogue(catalogue));
   });
   it('vier Einheiten haben je 8/10/12 Aufgaben, neun Karten und eigene vollständige Beispiele', () => {
-    const revised = new Set([
-      'aural.l1.pulse-rhythm.pulse',
-      'aural.l1.pulse-rhythm.choice',
-      'aural.l1.pitch-intervals.direction',
-      'aural.l1.pitch-intervals.intervals',
-      'history.l1.sources.sound',
-      'history.l1.sources.documents',
-      'history.l1.sources.context',
-      'history.l1.overview.periods',
-      'history.l1.overview.genre',
-      'history.l1.overview.observation',
-    ]);
     expect(newLessons).toHaveLength(12);
     for (const unit of units) {
       const lessons = newLessons.filter((l) => l.unitId === unit);
@@ -110,12 +98,8 @@ describe('Vollständige interne Stufe 1', () => {
       for (const lesson of lessons) {
         expect(lesson).toMatchObject({
           status: 'freigegeben',
-          contentVersion:
-            lesson.id === 'aural.l1.pitch-intervals.intervals'
-              ? 37
-              : revised.has(lesson.id)
-                ? 36
-                : 11,
+          // M5-K7: alle zwölf Lektionen haben geänderte Hinweise.
+          contentVersion: 51,
         });
       }
       expect(catalogue.knowledgeCards.filter((c) => c.id.startsWith(unit + '.'))).toHaveLength(9);

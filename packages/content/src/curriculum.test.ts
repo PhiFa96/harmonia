@@ -36,7 +36,7 @@ describe('Fähigkeitsplan mit internem Stufe-5-Satzentwurf', () => {
 
   it('bewahrt die bestehende Einführungslektion und veröffentlicht keine neuen Entwürfe', () => {
     expect(firstLesson.id).toBe('fundament.reading-and-listening.1');
-    expect(firstLesson.contentVersion).toBe(40);
+    expect(firstLesson.contentVersion).toBe(51);
     expect(firstLesson.exercises).toHaveLength(10);
     const published = publicCatalogue(withoutReleases(catalogue));
     expect(published.skills).toEqual([]);

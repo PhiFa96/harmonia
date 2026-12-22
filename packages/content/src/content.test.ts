@@ -41,8 +41,8 @@ describe('Tonhöheneingaben im Inhaltsschema', () => {
 describe('Erste versionierte Lektion', () => {
   it('hat zehn Aufgaben mit stabiler ID und allen drei Typen; vorläufig freigegeben (ADR 0090)', () => {
     expect(firstLesson.id).toBe('fundament.reading-and-listening.1');
-    // M5-K6 N-1d: geänderter Hinweis 1, Version 40; seit ADR 0090 vorläufig freigegeben.
-    expect(firstLesson.contentVersion).toBe(40);
+    // M5-K7: geänderter Hinweis 2, Version 51; vorläufig freigegeben (ADR 0090).
+    expect(firstLesson.contentVersion).toBe(51);
     expect(firstLesson.status).toBe('freigegeben');
     expect(firstLesson.exercises.map((value) => value.type)).toEqual([
       'NOTE_NAME',

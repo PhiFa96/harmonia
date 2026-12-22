@@ -26,7 +26,7 @@ describe('Erste Intervallqualitäten', () => {
   ] as const)('%s: %s Aufgaben und 150 vollständige Fehlerdurchgänge', (name, count) => {
     const lesson = required(resolveLesson(catalogue, `intervals.l1.first-qualities.${name}`));
     expect(lesson).toMatchObject({
-      contentVersion: name === 'distance' ? 10 : 36,
+      contentVersion: name === 'distance' ? 10 : 51,
       status: 'freigegeben',
     });
     expect(lesson.introduction).toHaveLength(3);
@@ -81,7 +81,7 @@ describe('Erste Intervallqualitäten', () => {
         ?.sections,
     ).toHaveLength(9);
     expectOnlyStagesOneTwoPublic(catalogue, publicCatalogue(catalogue));
-    expect(resolveLesson(catalogue, 'intervals.l1.size.numbers')?.contentVersion).toBe(9);
+    expect(resolveLesson(catalogue, 'intervals.l1.size.numbers')?.contentVersion).toBe(51);
     expect(catalogue.skills.find((s) => s.id === 'interval.thirds')?.prerequisites).toEqual([
       'interval.generic-size',
       'interval.semitone-distance',
