@@ -32,6 +32,7 @@ const mockStops: jest.Mock[] = [];
 jest.mock('@/audio', () => ({
   usePianoStatus: () => 'ready',
   getAudioEngine: () => ({
+    context: { state: 'running', currentTime: 0 },
     resume: mockResume,
     playInterval: (...args: unknown[]) => {
       mockPlay(...args);

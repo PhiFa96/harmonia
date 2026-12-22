@@ -9,6 +9,7 @@ import { create } from 'zustand';
 
 import { webAudioLatency } from './latency';
 import { loadPiano } from './piano';
+import { FALLBACK_INSTRUMENT, resumeWithin } from './startup.ts';
 import { useSettings } from '../state/settings.ts';
 
 /** Klavierproben: laden beim ersten Klang; bis dahin klingt der einfache Synthesizer. */
@@ -35,7 +36,8 @@ export function getAudioEngine(): AudioEngine {
       });
     }
     const context = new AudioContext();
-    engine = createAudioEngine(context, {
+    const base = createAudioEngine(context, {
+      instrument: FALLBACK_INSTRUMENT,
       referenceHz: useSettings.getState().referenceHz,
       volume: useSettings.getState().sound ? 0.8 : 0,
       // Als Pfeilfunktionen: Browser verlangen beim Aufruf `window` als `this` („Illegal invocation“)
@@ -47,7 +49,19 @@ export function getAudioEngine(): AudioEngine {
       },
       reportedLatency: () => webAudioLatency(context),
     });
-    const created = engine;
+    const created: AudioEngine = {
+      ...base,
+      resume: () =>
+        resumeWithin(
+          () => base.resume(),
+          () => {
+            // Dieser Kontext startet nicht mehr: Der nächste Versuch bekommt einen frischen.
+            if (engine === created) engine = undefined;
+            context.close().catch(() => undefined);
+          },
+        ),
+    };
+    engine = created;
     usePianoStatus.setState({ status: 'loading' });
     loadPiano(context).then(
       (piano) => {
