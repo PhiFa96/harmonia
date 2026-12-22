@@ -748,7 +748,7 @@ export function exerciseFeedback(
         .join(' → '),
       answer:
         item.question === 'quality'
-          ? intervalPhrase(parseInterval(intervalReadingAnswer(item)), engineLanguage(locale))
+          ? intervalPhrase(parseInterval(intervalReadingAnswer(item)), engineLanguage(locale), true)
           : choiceLabel(item, intervalReadingAnswer(item), locale),
       distance: translate(locale, 'exercise.halfSteps', { count: intervalReadingSemitones(item) }),
     });

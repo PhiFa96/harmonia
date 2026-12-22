@@ -246,10 +246,10 @@ describe('M5-K7: Befunde der Fachprüfung mit Codex', () => {
     }
     for (const item of items({
       type: 'INTERVAL_IDENTIFY_VISUAL',
-      params: { ...staff, maxAccidentals: 0, intervals: ['m3', 'M3'], question: 'quality' },
+      params: { ...staff, maxAccidentals: 0, intervals: ['M3', 'P8'], question: 'quality' },
     })) {
-      expect(feedback(item, 'de')).toMatch(/ergeben eine (kleine|große) Terz/u);
-      expect(feedback(item, 'en-US')).toMatch(/give a (minor|major) third/u);
+      expect(feedback(item, 'de')).toMatch(/ergeben eine (große Terz|reine Oktave)/u);
+      expect(feedback(item, 'en-US')).toMatch(/give a (major third|perfect octave)/u);
     }
   });
 });
