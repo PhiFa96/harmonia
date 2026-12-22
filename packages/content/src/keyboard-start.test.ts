@@ -14,6 +14,7 @@ import {
 } from '@harmonia/exercises';
 import { catalogue, curriculumPlan } from './authoring.ts';
 import { exampleSchema, exerciseSpecSchema, publicCatalogue, resolveLesson } from './index.ts';
+import { expectOnlyStagesOneTwoPublic } from './testing/released-scope.ts';
 
 function required<T>(value: T | undefined): T {
   if (value === undefined) throw new Error('Testwert fehlt');
@@ -30,9 +31,9 @@ describe('Zweite Notationseinheit: Klaviatur und Vorzeichen', () => {
     (name, count, cards) => {
       const lesson = required(resolveLesson(catalogue, `notation.l1.keyboard.${name}`));
       expect(lesson).toMatchObject({
-        // M5-K6 N-1d: accidentals hat einen geänderten Hinweis 1.
-        contentVersion: name === 'keys' ? 4 : name === 'accidentals' ? 40 : 36,
-        status: 'in_pruefung',
+        // M5-K7: alle drei Sätze haben geänderte Hinweise.
+        contentVersion: 51,
+        status: 'freigegeben',
       });
       expect(lesson.introduction).toHaveLength(cards);
       expect(lesson.exercises).toHaveLength(count);
@@ -120,7 +121,7 @@ describe('Zweite Notationseinheit: Klaviatur und Vorzeichen', () => {
         ?.sections,
     ).toHaveLength(5);
     expect(curriculumPlan.contentVersion).toBe(catalogue.contentVersion);
-    expect(resolveLesson(catalogue, 'fundament.reading-and-listening.1')?.contentVersion).toBe(40);
+    expect(resolveLesson(catalogue, 'fundament.reading-and-listening.1')?.contentVersion).toBe(51);
     expect(resolveLesson(catalogue, 'notation.l1.staff.anchor')?.contentVersion).toBe(40);
     const unit = required(
       curriculumPlan.units.find((unit) => unit.unitId === 'notation.l1.keyboard'),
@@ -130,10 +131,7 @@ describe('Zweite Notationseinheit: Klaviatur und Vorzeichen', () => {
       'notation.semitone',
       'notation.accidentals',
     ]);
-    const output = publicCatalogue(catalogue);
-    expect(output.lessons).toHaveLength(0);
-    expect(output.knowledgeCards).toHaveLength(0);
-    expect(output.knowledgeArticles).toHaveLength(0);
+    expectOnlyStagesOneTwoPublic(catalogue, publicCatalogue(catalogue));
   });
   it('bewahrt neue Parameter in der strengen Pipeline und lehnt nicht wiederholbare Bereiche ab', () => {
     const named = {

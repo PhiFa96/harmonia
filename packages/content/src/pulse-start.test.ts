@@ -14,6 +14,7 @@ import {
 } from '@harmonia/exercises';
 import { catalogue, curriculumPlan } from './authoring.ts';
 import { exampleSchema, exerciseSpecSchema, publicCatalogue, resolveLesson } from './index.ts';
+import { expectOnlyStagesOneTwoPublic } from './testing/released-scope.ts';
 
 function required<T>(value: T | undefined): T {
   if (value === undefined) throw new Error('Testwert fehlt');
@@ -29,8 +30,8 @@ describe('Erste Rhythmuseinheit: Puls, Tempo und Zählgruppen', () => {
     (name, count, cards, topic) => {
       const lesson = required(resolveLesson(catalogue, `rhythm.l1.pulse.${name}`));
       expect(lesson).toMatchObject({
-        contentVersion: name !== 'groups' ? 34 : 36,
-        status: 'in_pruefung',
+        contentVersion: 51,
+        status: 'freigegeben',
       });
       expect(lesson.introduction).toHaveLength(cards);
       expect(lesson.exercises).toHaveLength(count);
@@ -86,9 +87,9 @@ describe('Erste Rhythmuseinheit: Puls, Tempo und Zählgruppen', () => {
     ).toHaveLength(5);
     expect(catalogue.lessons).toHaveLength(195);
     for (const [id, version] of [
-      ['fundament.reading-and-listening.1', 40],
+      ['fundament.reading-and-listening.1', 51],
       ['notation.l1.staff.anchor', 40],
-      ['notation.l1.keyboard.keys', 4],
+      ['notation.l1.keyboard.keys', 51],
       ['notation.l1.register.octaves', 40],
     ] as const)
       expect(resolveLesson(catalogue, id)?.contentVersion).toBe(version);
@@ -99,11 +100,7 @@ describe('Erste Rhythmuseinheit: Puls, Tempo und Zählgruppen', () => {
       expect(catalogue.skills.find((skill) => skill.id === id)?.prerequisites).toEqual([
         'rhythm.pulse',
       ]);
-    expect(publicCatalogue(catalogue)).toMatchObject({
-      lessons: [],
-      knowledgeCards: [],
-      knowledgeArticles: [],
-    });
+    expectOnlyStagesOneTwoPublic(catalogue, publicCatalogue(catalogue));
   });
   it('erhält den strengen Pulsmodus und weist unpassende Takte und Pausen zurück', () => {
     const spec = {

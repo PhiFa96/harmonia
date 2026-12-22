@@ -84,8 +84,14 @@ describe('P4.19 internal Stage 5 curriculum', () => {
     );
     expect(learningPath(catalogue, []).filter((unit) => unit.level === 5)).toHaveLength(9);
     expect(lessons.every((lesson) => lesson.status === 'entwurf')).toBe(true);
-    expect(publicCatalogue(catalogue).lessons).toHaveLength(0);
-    expect(knowledgeArticles(catalogue, 'published')).toHaveLength(0);
+    expect(
+      publicCatalogue(catalogue).lessons.filter((entry) =>
+        lessons.some((lesson) => lesson.id === entry.id),
+      ),
+    ).toHaveLength(0);
+    expect(
+      knowledgeArticles(catalogue, 'published').filter(({ stage }) => stage === 5),
+    ).toHaveLength(0);
   });
   it.each(lessons.map((lesson) => lesson.id))(
     '%s completes with source-derived grading and changed review material',

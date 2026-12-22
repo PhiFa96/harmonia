@@ -8,7 +8,6 @@ import {
   releaseManifest,
 } from '../../packages/content/src/release-scope.ts';
 import type { ConfigContext, ExpoConfig } from 'expo/config';
-import type { ContentCatalogue } from '../../packages/content/src/catalogue-schema.ts';
 import { configuredAuth } from './src/auth/config.ts';
 import { configuredInviteOrigin } from './src/social/invite-link.ts';
 import { billingConfig } from './src/billing/config.ts';
@@ -96,7 +95,13 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   const microphone = releaseFeature(releaseScope, 'microphone');
   if (releaseScope === 'kern-v1' && variant !== 'production')
     throw new Error('kern-v1 verwendet den Produktionskatalog');
-  const content: Pick<ContentCatalogue, 'levels' | 'exerciseSets'> = published;
+  // Nur die hier geprüften Felder; die JSON-Typen kennen keine Literal-Status (seit ADR 0090 nicht mehr leer).
+  const content: {
+    readonly levels: readonly { readonly number: number }[];
+    readonly exerciseSets: readonly {
+      readonly exercises: readonly { readonly spec: { readonly type: string } }[];
+    }[];
+  } = published;
   if (
     variant === 'production' &&
     (content.levels.some(({ number }) => number > releaseManifest(releaseScope).maximumLevel) ||

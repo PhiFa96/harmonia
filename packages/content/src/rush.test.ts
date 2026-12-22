@@ -11,6 +11,8 @@ import {
   DEFAULT_RUSH_POLICY,
 } from './rush.ts';
 import { createRng, generateExercise, expectedAnswer } from '@harmonia/exercises';
+import { withoutReleases } from './testing/released-scope.ts';
+import { publicCatalogue } from './catalogue.ts';
 describe('Theory Rush engine protocol', () => {
   const pool = rushPool(catalogue);
   it('preserves records when only daily quotas or the XP cap change', () => {
@@ -24,7 +26,8 @@ describe('Theory Rush engine protocol', () => {
     expect(rushBankIdentity(pool, { ...DEFAULT_RUSH_POLICY, minAnswerMs: 500 })).not.toBe(original);
   });
   it('uses no unpublished production source and has a bounded diverse preview bank', () => {
-    expect(rushPool(published)).toEqual([]);
+    expect(rushPool(publicCatalogue(withoutReleases(catalogue)))).toEqual([]);
+    expect(rushPool(published).length).toBeGreaterThan(0);
     expect(pool.length).toBeGreaterThan(20);
     expect(pool.length).toBeLessThanOrEqual(256);
     expect(new Set(pool.map((p) => p.spec.type)).size).toBeGreaterThan(5);

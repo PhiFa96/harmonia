@@ -6,6 +6,7 @@ import { AppState } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { PianoKeyboard } from '@/components/piano-keyboard';
+import { MINIMUM_KEY_MS } from '@/exercises/play-piano-key';
 import { i18n } from '@/i18n';
 
 jest.mock('expo-localization', () => ({
@@ -13,9 +14,14 @@ jest.mock('expo-localization', () => ({
 }));
 
 const mockVoices: { pitch: Pitch; stop: jest.Mock }[] = [];
-const mockResume = jest.fn(() => Promise.resolve());
+const mockContext = { state: 'running', currentTime: 0 };
+const mockResume = jest.fn(() => {
+  mockContext.state = 'running';
+  return Promise.resolve();
+});
 jest.mock('@/audio', () => ({
   getAudioEngine: () => ({
+    context: mockContext,
     resume: mockResume,
     playPitch: (pitch: Pitch) => {
       const voice = { pitch, stop: jest.fn() };
@@ -53,9 +59,17 @@ async function touches(event: string, points: readonly { id: string; x: number; 
   });
 }
 
+/** Mindestdauer eines kurzen Anschlags abwarten. */
+async function ringOut() {
+  await act(() => {
+    jest.advanceTimersByTime(MINIMUM_KEY_MS);
+  });
+}
+
 beforeEach(() => {
   jest.useFakeTimers();
   mockVoices.length = 0;
+  mockContext.state = 'running';
   mockResume.mockClear();
   void i18n.changeLanguage('de');
 });
@@ -73,13 +87,81 @@ describe('Bildschirm-Klaviatur', () => {
       { id: '2', x: 360, y: 170 },
     ]);
     expect(onPitch.mock.calls.map(([pitch]) => pitch as Pitch)).toEqual([E4, G4]);
-    expect(mockResume).toHaveBeenCalledTimes(2);
     expect(mockVoices[0]?.stop).not.toHaveBeenCalled();
     await touches('responderEnd', [{ id: '2', x: 360, y: 170 }]);
+    await ringOut();
     expect(mockVoices[0]?.stop).toHaveBeenCalledTimes(1);
     expect(mockVoices[1]?.stop).not.toHaveBeenCalled();
     await touches('responderRelease', []);
+    await ringOut();
     expect(mockVoices[1]?.stop).toHaveBeenCalledTimes(1);
+  });
+
+  it('ein kurzer Klick klingt mindestens 400 ms, auch beim allerersten Ton', async () => {
+    await render(ui());
+    await touches('responderGrant', [{ id: '1', x: 20, y: 170 }]);
+    await touches('responderRelease', []);
+    await act(() => {
+      jest.advanceTimersByTime(MINIMUM_KEY_MS - 1);
+    });
+    expect(mockVoices[0]?.stop).not.toHaveBeenCalled();
+    await act(() => {
+      jest.advanceTimersByTime(1);
+    });
+    expect(mockVoices[0]?.stop).toHaveBeenCalledTimes(1);
+  });
+
+  it('steht die Audio-Uhr noch, beginnt der Ton nach dem Start statt verloren zu gehen', async () => {
+    mockContext.state = 'suspended';
+    let started: () => void = () => undefined;
+    mockResume.mockImplementationOnce(
+      () =>
+        new Promise<void>((resolve) => {
+          started = resolve;
+        }),
+    );
+    await render(ui());
+    await touches('responderGrant', [{ id: '1', x: 20, y: 170 }]);
+    await touches('responderRelease', []);
+    await ringOut();
+    expect(mockVoices).toHaveLength(0);
+    await act(async () => {
+      started();
+      await Promise.resolve();
+    });
+    expect(mockVoices).toHaveLength(1);
+    expect(mockVoices[0]?.stop).not.toHaveBeenCalled();
+    await ringOut();
+    expect(mockVoices[0]?.stop).toHaveBeenCalledTimes(1);
+  });
+
+  it('verlässt man die Aufgabe vor dem Start der Audio-Uhr, klingt nichts nach', async () => {
+    mockContext.state = 'suspended';
+    let started: () => void = () => undefined;
+    mockResume.mockImplementationOnce(
+      () =>
+        new Promise<void>((resolve) => {
+          started = resolve;
+        }),
+    );
+    const view = await render(ui());
+    await touches('responderGrant', [{ id: '1', x: 20, y: 170 }]);
+    await view.unmount();
+    await act(async () => {
+      started();
+      await Promise.resolve();
+    });
+    expect(mockVoices).toHaveLength(0);
+  });
+
+  it('erneuter Anschlag beendet den Nachklang derselben Taste', async () => {
+    await render(ui());
+    await touches('responderGrant', [{ id: '1', x: 20, y: 170 }]);
+    await touches('responderRelease', []);
+    await touches('responderGrant', [{ id: '1', x: 20, y: 170 }]);
+    expect(mockVoices).toHaveLength(2);
+    expect(mockVoices[0]?.stop).toHaveBeenCalledTimes(1);
+    expect(mockVoices[1]?.stop).not.toHaveBeenCalled();
   });
 
   it('zwei Finger auf derselben Taste teilen eine Stimme bis der letzte loslässt', async () => {
@@ -92,6 +174,7 @@ describe('Bildschirm-Klaviatur', () => {
     await touches('responderEnd', [{ id: '2', x: 30, y: 170 }]);
     expect(mockVoices[0]?.stop).not.toHaveBeenCalled();
     await touches('responderRelease', []);
+    await ringOut();
     expect(mockVoices[0]?.stop).toHaveBeenCalledTimes(1);
   });
 
@@ -99,9 +182,11 @@ describe('Bildschirm-Klaviatur', () => {
     await render(ui());
     await touches('responderGrant', [{ id: '1', x: 20, y: 170 }]);
     await touches('responderMove', [{ id: '1', x: 200, y: 170 }]);
+    await ringOut();
     expect(mockVoices.map((voice) => voice.pitch)).toEqual([C4, E4]);
     expect(mockVoices[0]?.stop).toHaveBeenCalledTimes(1);
     await touches('responderMove', [{ id: '1', x: -10, y: 170 }]);
+    await ringOut();
     expect(mockVoices[1]?.stop).toHaveBeenCalledTimes(1);
     await touches('responderMove', [{ id: '1', x: 200, y: 170 }]);
     await fireEvent(screen.getByTestId('piano-touch-surface'), 'responderTerminate');

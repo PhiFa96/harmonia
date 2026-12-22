@@ -14,6 +14,7 @@ import {
 } from '@harmonia/exercises';
 import { catalogue, curriculumPlan } from './authoring.ts';
 import { exerciseSpecSchema, publicCatalogue, resolveLesson } from './index.ts';
+import { expectOnlyStagesOneTwoPublic } from './testing/released-scope.ts';
 function required<T>(value: T | undefined): T {
   if (value === undefined) throw new Error('Fehlt');
   return value;
@@ -26,8 +27,8 @@ describe('Intervallgröße, Richtung und Schritt/Sprung', () => {
   ] as const)('%s: %s Aufgaben und 150 vollständige Fehlerdurchgänge', (name, count) => {
     const lesson = required(resolveLesson(catalogue, `intervals.l1.size.${name}`));
     expect(lesson).toMatchObject({
-      contentVersion: name === 'numbers' ? 9 : 36,
-      status: 'in_pruefung',
+      contentVersion: name === 'motion' ? 36 : 51,
+      status: 'freigegeben',
     });
     expect(lesson.introduction).toHaveLength(3);
     expect(lesson.exercises).toHaveLength(count);
@@ -76,15 +77,11 @@ describe('Intervallgröße, Richtung und Schritt/Sprung', () => {
       catalogue.knowledgeArticles.find((article) => article.id === 'intervals.l1.size.article')
         ?.sections,
     ).toHaveLength(9);
-    expect(publicCatalogue(catalogue)).toMatchObject({
-      lessons: [],
-      knowledgeCards: [],
-      knowledgeArticles: [],
-    });
+    expectOnlyStagesOneTwoPublic(catalogue, publicCatalogue(catalogue));
     expect(
       catalogue.skills.find((skill) => skill.id === 'interval.generic-size')?.prerequisites,
     ).toEqual(['notation.treble-natural']);
-    expect(resolveLesson(catalogue, 'rhythm.l1.simple-meter.meter')?.contentVersion).toBe(34);
+    expect(resolveLesson(catalogue, 'rhythm.l1.simple-meter.meter')?.contentVersion).toBe(51);
   });
   it('nur visuelle Erkennung übernimmt die Grundlagenfrage', () => {
     const params = {

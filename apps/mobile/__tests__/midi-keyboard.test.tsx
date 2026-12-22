@@ -10,6 +10,7 @@ jest.mock('expo-localization', () => ({
 }));
 jest.mock('@/audio', () => ({
   getAudioEngine: () => ({
+    context: { state: 'running', currentTime: 0 },
     resume: () => Promise.resolve(),
     playPitch: () => ({ stop: () => null }),
   }),

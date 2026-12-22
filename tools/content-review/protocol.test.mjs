@@ -218,6 +218,68 @@ test('apply verlangt zwei unabhängige frische Durchgänge für die ganze Hülle
   );
 });
 
+test('vorläufige Freigabe (ADR 0090) ersetzt nur den Zweitdurchgang für erfasste, unveränderte Datensätze', async (t) => {
+  const root = fixtureRoot(t);
+  const decision = 'docs/decisions/0090-fixture.md';
+  mkdirSync(join(root, 'docs/decisions'), { recursive: true });
+  writeFileSync(join(root, decision), '# Fixture\n');
+  const rows = await subjects(root);
+  const ids = rows.map((row) => row.id);
+  const first = rows.map((row) => proof(row, 'erst'));
+  const waiver = (overrides) => ({
+    decision,
+    decidedBy: 'Fixture',
+    date: '2026-12-03',
+    reports: [report],
+    ids,
+    ...overrides,
+  });
+  const apply = (entries, provisionalReleases, catalogue = fixtureCatalogue) =>
+    prepareRelease(
+      catalogue,
+      fixtureMessages,
+      { ...empty, entries, provisionalReleases },
+      root,
+      scope,
+      validate,
+    );
+  await assert.rejects(apply(first, undefined), /Zweitdurchgang fehlt/u);
+  const target = scope[0];
+  await assert.rejects(
+    apply(first, [waiver({ ids: ids.filter((id) => id !== target) })]),
+    new RegExp(`${target}: Zweitdurchgang fehlt`, 'u'),
+  );
+  await assert.rejects(apply(first, [waiver({ date: '2026-12-02' })]), /Zweitdurchgang fehlt/u);
+  await assert.rejects(
+    apply([...first, { ...first[0], result: 'nachbessern' }], [waiver()]),
+    /nachbessern protokolliert/u,
+  );
+  await assert.rejects(
+    apply(first, [waiver({ decision: 'docs/decisions/0099-fehlt.md' })]),
+    /Entscheidung fehlt/u,
+  );
+  await assert.rejects(
+    apply(
+      first.filter((row) => row.id !== 'm5-test.source'),
+      [waiver()],
+    ),
+    /m5-test.source:.*Erstdurchgang fehlt/u,
+  );
+
+  const log = { ...empty, entries: first, provisionalReleases: [waiver()] };
+  const plan = await createProtocol(fixtureCatalogue, fixtureMessages, log, root).plan(scope);
+  assert.ok(plan.entries.every((entry) => entry.ready && entry.provisional));
+  const released = await apply(first, [waiver()]);
+  assert.equal(publicCatalogue(released).lessons.length, 1);
+  await createProtocol(released, fixtureMessages, log, root).checkStatuses();
+  const changed = structuredClone(released);
+  changed.knowledgeCards[0].examples[0].score = 'treble 4/4 | D4/4 E4/4 F4/4 G4/4';
+  await assert.rejects(
+    createProtocol(changed, fixtureMessages, log, root).checkStatuses(),
+    /m5-test.card: (Erstdurchgang fehlt|Prüfwert veraltet)/u,
+  );
+});
+
 test('fehlgeschlagene Publikation stellt die Originaldateien wieder her', (t) => {
   const root = fixtureRoot(t);
   const catalogue = join(root, 'catalogue.json');

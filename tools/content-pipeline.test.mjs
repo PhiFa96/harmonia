@@ -65,8 +65,8 @@ test('C8: five original treble examples sound the notes changed by their key sig
   ]);
   const covered = [];
   for (const card of cards) {
-    // Nach dem M5-Erstdurchgang darf eine Karte auf in_pruefung stehen; freigegeben ist sie nicht.
-    assert.notEqual(card.status, 'freigegeben');
+    // Stufe 2, seit ADR 0090 vorläufig freigegeben.
+    assert.equal(card.status, 'freigegeben');
     for (const example of card.examples) {
       validateContentExample(example.score);
       const score = parseScore(example.score);
@@ -412,7 +412,7 @@ test('Die bestehende Lektion behält ID, Inhaltsversion und zehn generierte Aufg
   const data = parseCatalogue(catalogue, checks());
   const lesson = resolveLesson(data, data.lessons[0].id);
   assert.equal(lesson.id, 'fundament.reading-and-listening.1');
-  assert.equal(lesson.contentVersion, 40);
+  assert.equal(lesson.contentVersion, 51);
   assert.equal(lesson.exercises.length, 10);
   assert.equal(lesson.introduction.length, 3);
 });
@@ -445,10 +445,22 @@ test('Die neuen Notationsbeispiele stimmen mit unabhängigen Linien-/Zwischenrau
 });
 test('Aktuelle Entwürfe werden weder als Daten noch als Texte veröffentlicht', () => {
   const data = publicCatalogue(catalogue);
-  assert.equal(data.lessons.length, 0);
-  assert.equal(data.knowledgeCards.length, 0);
-  assert.deepEqual(publicMessages(data, checks().messages.de), {});
-  assert.equal(resolveLesson(data, catalogue.lessons[0].id), undefined);
+  const released = (kind) => catalogue[kind].filter((record) => record.status === 'freigegeben');
+  // ADR 0090: genau die freigegebenen Stufen 1–2 sind öffentlich.
+  for (const kind of ['lessons', 'knowledgeCards', 'knowledgeArticles'])
+    assert.deepEqual(
+      data[kind].map((record) => record.id).sort(),
+      released(kind)
+        .map((record) => record.id)
+        .sort(),
+    );
+  assert.ok(data.lessons.length > 0);
+  const draft = catalogue.lessons.find((lesson) => lesson.status !== 'freigegeben');
+  assert.equal(resolveLesson(data, draft.id), undefined);
+  const messages = publicMessages(data, checks().messages.de);
+  assert.equal(messages.content?.levelThree, undefined);
+  assert.equal(messages.content?.levelFive, undefined);
+  assert.ok(messages.content?.firstLesson);
 });
 
 test('Alle dreizehn Klaviaturbeispiele stimmen mit unabhängigen Schreibweisen und MIDI-Tabellen überein', () => {
@@ -888,7 +900,7 @@ function bundleFixture(source, check) {
 }
 test('Bundleprüfung erkennt escapete Entwurfs-IDs trotz Regex und Template-Literalen', () => {
   bundleFixture(
-    "const pattern = /[`'\"]+/; const label = `safe`; const id = '\\u0066undament.reading-and-listening.1';",
+    "const pattern = /[`'\"]+/; const label = `safe`; const id = '\\u0063hords.l3.sevenths.lesson1';",
     (result) => {
       assert.equal(result.status, 1);
       assert.match(result.stderr, /Entwurfsinhalt im öffentlichen Bundle gefunden/);
@@ -896,10 +908,12 @@ test('Bundleprüfung erkennt escapete Entwurfs-IDs trotz Regex und Template-Lite
   );
 });
 test('Bundleprüfung weist auch Entwurfstexte ohne eine enthaltene Lektions-ID zurück', () => {
-  const text = JSON.stringify(contentMessages.de.firstLesson.notesBody).replace('ü', '\\u00fc');
+  const text = JSON.stringify(
+    contentMessages.de.levelThree.units.chordsSevenths.minorSeventhBody,
+  ).replace('ä', '\\u00e4');
   bundleFixture('const pattern = /[`\'"]+/; const text = ' + text + ';', (result) => {
     assert.equal(result.status, 1);
-    assert.match(result.stderr, /content.firstLesson.notesBody/);
+    assert.match(result.stderr, /content.levelThree.units.chordsSevenths.minorSeventhBody/);
   });
 });
 
@@ -917,16 +931,29 @@ test('P4.12: kurze Entwurfstexte und Antwortoptionen sind ohne Längen-Ausnahme 
   }
 });
 
-test('P4.12: alle acht Szenen- und Hörpartituren werden auch ohne Stationstexte erkannt', () => {
-  for (const stop of historyStops)
-    for (const field of ['sceneScore', 'listeningScore'])
-      bundleFixture(
-        `export const model = ${JSON.stringify(stop[field]).replace('treble', '\\u0074reble')};`,
-        (result) => {
-          assert.equal(result.status, 1);
-          assert.match(result.stderr, /P4\.12/);
-        },
-      );
+test('P4.12: alle Szenen- und Hörpartituren ohne freigegebenes Gegenstück werden auch ohne Stationstexte erkannt', () => {
+  // Eine Partitur, die auch eine freigegebene Karte oder ein Artikel zeigt, darf öffentlich sein.
+  const published = publicCatalogue(catalogue);
+  const publicScores = new Set([
+    ...published.knowledgeCards.flatMap((card) => card.examples.map(({ score }) => score)),
+    ...published.knowledgeArticles.flatMap((article) =>
+      article.sections.flatMap((section) => section.examples.map(({ score }) => score)),
+    ),
+  ]);
+  const drafts = historyStops.flatMap((stop) =>
+    ['sceneScore', 'listeningScore']
+      .map((field) => stop[field])
+      .filter((score) => !publicScores.has(score)),
+  );
+  assert.ok(drafts.length > 0);
+  for (const score of drafts)
+    bundleFixture(
+      `export const model = ${JSON.stringify(score).replace('treble', '\\u0074reble')};`,
+      (result) => {
+        assert.equal(result.status, 1);
+        assert.match(result.stderr, /P4\.12/);
+      },
+    );
 });
 
 test('P4.12: glossary-expanded story copy is rejected without raw templates or source IDs', () => {
@@ -986,9 +1013,9 @@ test('Öffentliche Septakkordnamen erlauben keine Stufe-3-Artikeltexte oder IDs'
   });
 });
 test('Ein öffentlicher Glossarbegriff erlaubt keine dazugehörige Entwurfs-Bereichs-ID', () => {
-  bundleFixture('export const area = { title: "Dreiklänge", id: "area.chords" };', (result) => {
+  bundleFixture('export const area = { title: "Harmonik", id: "area.harmony" };', (result) => {
     assert.equal(result.status, 1);
-    assert.match(result.stderr, /Entwurfsinhalt im öffentlichen Bundle gefunden: area.chords/);
+    assert.match(result.stderr, /Entwurfsinhalt im öffentlichen Bundle gefunden: area.harmony/);
   });
 });
 
@@ -1068,7 +1095,7 @@ test('K2 N1–N4, R1, R9: Korrekturen in den aufgelösten Katalogtexten', () => 
     ['levelTwoDottedTied', 'eighthBody', 'three semiquavers to one'],
     ['levelTwoDottedTied', 'dotBody', 'metre'],
     ['levelTwoDottedTied', 'lesson2', 'Bar lines and syncopation'],
-    ['levelTwoSubdivision', 'groupCaption', 'Crotchet plus quaver, then quaver plus crotchet'],
+    ['levelTwoSubdivision', 'groupCaption', 'Six quavers in two beamed groups of three'],
     ['levelTwoSubdivision', 'threeBody', 'metre'],
     ['levelTwoSubdivision', 'simpleBody', 'metre'],
     ['levelTwoSubdivision', 'distinguishBody', 'metre'],

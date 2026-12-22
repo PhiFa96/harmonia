@@ -12,6 +12,7 @@ import {
 } from '@harmonia/exercises';
 import { catalogue, curriculumPlan } from './authoring.ts';
 import { exerciseSpecSchema, publicCatalogue, resolveLesson } from './index.ts';
+import { expectOnlyStagesOneTwoPublic } from './testing/released-scope.ts';
 function required<T>(value: T | undefined): T {
   if (value === undefined) throw new Error('Fehlt');
   return value;
@@ -24,9 +25,9 @@ describe('Notenwerte, Pausen und Taktfüllung', () => {
   ] as const)('%s: %s Aufgaben und neue Fehlerwiederholungen in 150 Seeds', (name, count) => {
     const lesson = required(resolveLesson(catalogue, `rhythm.l1.values.${name}`));
     expect(lesson).toMatchObject({
-      // M5-K6 H3: fill zeigt die Wiederholungszeichen klein.
-      contentVersion: name === 'rests' ? 34 : name === 'fill' ? 40 : 36,
-      status: 'in_pruefung',
+      // M5-K7: alle drei Sätze haben geänderte Hinweise.
+      contentVersion: 51,
+      status: 'freigegeben',
     });
     expect(lesson.introduction).toHaveLength(name === 'fill' ? 4 : 3);
     expect(lesson.exercises).toHaveLength(count);
@@ -75,12 +76,8 @@ describe('Notenwerte, Pausen und Taktfüllung', () => {
     expect(
       catalogue.knowledgeArticles.find((a) => a.id === 'rhythm.l1.values.article')?.sections,
     ).toHaveLength(10);
-    expect(publicCatalogue(catalogue)).toMatchObject({
-      lessons: [],
-      knowledgeCards: [],
-      knowledgeArticles: [],
-    });
-    expect(resolveLesson(catalogue, 'rhythm.l1.pulse.steady')?.contentVersion).toBe(34);
+    expectOnlyStagesOneTwoPublic(catalogue, publicCatalogue(catalogue));
+    expect(resolveLesson(catalogue, 'rhythm.l1.pulse.steady')?.contentVersion).toBe(51);
     expect(catalogue.skills.find((s) => s.id === 'rhythm.note-values')?.prerequisites).toEqual([
       'rhythm.pulse',
     ]);

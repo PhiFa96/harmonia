@@ -1,0 +1,2664 @@
+{
+  "schemaVersion": 2,
+  "round": "erst",
+  "reviewer": "claude-code",
+  "date": "2026-12-22",
+  "reports": ["docs/quality/m5/k7-erstdurchgang.md"],
+  "rows": [
+    {
+      "kind": "lessons",
+      "id": "acoustics.l4.tuning.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "d4e08abadb7f6b20083132094a31250c009c35c0974b6ea458e423b5d19c4771",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (acoustics.l4.tuning.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "acoustics.l4.tuning.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "d9d508493f3ac2410674275f5da9759c4edb57b084e721581521ce9ce8b317c8",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC tuning: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "acoustics.l4.tuning.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "36f5cc36e8249901acbe444e40301e8e27d15700d2f16323b13843a6a1c41436",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (acoustics.l4.tuning.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "acoustics.l4.tuning.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "095e985554c40df1d34f0477df0b85993f93e0c4f800937f78b7e44ee64386a9",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC tuning: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "acoustics.l4.tuning.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "b8d8104ceae8551c704ed6ad0d34dcc760be474bbeeccae1e6fbcb753f43c485",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (acoustics.l4.tuning.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "acoustics.l4.tuning.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "0cc10274b7cfa0ed6fedcdd155c0da988dd4d2440fd84b183f028fbdfcba519a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC tuning: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "analysis.l4.score.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "0728c476bb2c41a206d94f3815c76166943775934452ba56b161c3ba5d8187e8",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (analysis.l4.score.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "analysis.l4.score.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "ff89a0260fee26517614b327da30799dae5893b611ddba97b1aa42ee87005aa2",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC analysis: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "analysis.l4.score.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "48b9be6e6ca401a4b9231183120a16c4af1963ef1d9bd619a976f039409567a0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (analysis.l4.score.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "analysis.l4.score.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "ca204a2c94221253b79e58bb51136b7d70404309d75dd423afe7c9e0790b6b92",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC analysis: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "analysis.l4.score.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "a2a7ab30336eac541f6ef29d9ac2fc350b8656b866d45fdeb96771d3b83f3c21",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (analysis.l4.score.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "analysis.l4.score.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "74fd13a5700feb94d387568e4e1999a4d0b3e8c17b91834d4bc6b1f407c432d0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC analysis: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "aural.l1.pitch-intervals.article",
+      "contentVersion": 51,
+      "fingerprint": "ffae81abce9654bdef9702cddd02b9fd5e8984ad1544227209ea9031c42e702d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: Abschnitte entsprechen den geänderten Karten bzw. dem geänderten Abschnittstext; DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "aural.l1.pitch-intervals.card-interval-choice",
+      "contentVersion": 51,
+      "fingerprint": "090b25155ca4fd38d1c574986fff7b26cc71573844a645f482b62e012c01d588",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D1 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "aural.l1.pitch-intervals.card-memory",
+      "contentVersion": 51,
+      "fingerprint": "c65f781e06ed40c731cc856488f29eab4f5c6bb2dee0cbdf52339c875d71f7dc",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D14 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l1.pitch-intervals.direction",
+      "contentVersion": 51,
+      "fingerprint": "3c445c51c77b4be3ff7e67ed5300b004feb8ad5c94c6a4638c322e14425bc43c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (aural.l1.pitch-intervals.direction.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l1.pitch-intervals.direction.exercises",
+      "contentVersion": 51,
+      "fingerprint": "3a5c871d3c541d48018fb189f08ac39836b2cd1b6b3158abf24c13f80466c886",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: LISTENING_CHOICE pitch-direction: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l1.pitch-intervals.intervals",
+      "contentVersion": 51,
+      "fingerprint": "6159d2dfdd2bbbd9c0c45583310aaa248f2221560302374089fbeaa5d5b6cf08",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (aural.l1.pitch-intervals.intervals.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l1.pitch-intervals.intervals.exercises",
+      "contentVersion": 51,
+      "fingerprint": "262fefadf162aeb331f3d9d85fa575be26c3a85be9ac9714f759dcdcbbd01943",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: INTERVAL_IDENTIFY_AURAL: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l1.pitch-intervals.melodies",
+      "contentVersion": 51,
+      "fingerprint": "6b63ecac8e2febd0f47eae041a695bec3e26b205cee1621a4d60b773050a9d5f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (aural.l1.pitch-intervals.melodies.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l1.pitch-intervals.melodies.exercises",
+      "contentVersion": 51,
+      "fingerprint": "2c10f9d84050d5c83fcac0ac1201b398cae27e48124567cae05e03192053b110",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: LISTENING_CHOICE melody-compare: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l1.pulse-rhythm.choice",
+      "contentVersion": 51,
+      "fingerprint": "b502dc47b676d2bed81acffb595736c2adf9a7ae3e8d1de28ec52755ac10a0f7",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (aural.l1.pulse-rhythm.choice.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l1.pulse-rhythm.choice.exercises",
+      "contentVersion": 51,
+      "fingerprint": "39f6779a157375d73ea662ced883212a9377aa3a6c10ef0a1c93b80135e9f7f3",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: LISTENING_CHOICE rhythm-choice: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l1.pulse-rhythm.compare",
+      "contentVersion": 51,
+      "fingerprint": "31de0e525d6165b15509d0625f20748d73f208030d4122ea67aea9ae6d27e408",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (aural.l1.pulse-rhythm.compare.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l1.pulse-rhythm.compare.exercises",
+      "contentVersion": 51,
+      "fingerprint": "11088ec3562a448e5fc39b1293058d14d181a1dc6beed0f4fb415db27a9bb968",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: LISTENING_CHOICE rhythm-compare: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l1.pulse-rhythm.pulse",
+      "contentVersion": 51,
+      "fingerprint": "ca8d2d6dc30bc5c9bb9117d85281a281e27f83b2f18b8a1c70af1b828e418ef2",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (aural.l1.pulse-rhythm.pulse.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l1.pulse-rhythm.pulse.exercises",
+      "contentVersion": 51,
+      "fingerprint": "c17b09d941e2c8e2a41b0e4b02730edd9504624d94f7a7f6a4fb37069bc0b76e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: LISTENING_CHOICE pulse: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l2.melody.apply",
+      "contentVersion": 51,
+      "fingerprint": "4becf60d16fa6ac533f21ac7893b72e71b03ef6d5a0e92bef22cacd7c683488b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (aural.l2.melody.apply.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l2.melody.apply.exercises",
+      "contentVersion": 51,
+      "fingerprint": "5f9e8a75a16206e053f4f8279df99406da6eb1d201edf68b7b4719937b367428",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: LISTENING_CHOICE melodic-memory: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l2.melody.foundation",
+      "contentVersion": 51,
+      "fingerprint": "a404e4fe76a9a271699a27ef5a4af13af9e60eb24b0cbfab1deafe5b1a329962",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (aural.l2.melody.foundation.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l2.melody.foundation.exercises",
+      "contentVersion": 51,
+      "fingerprint": "f4203bbe4562bb25983a2c7fbdea168e097895ea36d09581b6ea92fcde1ae722",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: INTERVAL_IDENTIFY_AURAL: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l2.melody.practice",
+      "contentVersion": 51,
+      "fingerprint": "6f4381f944516dd6d4d4b99a75bada925157d96709a15e4a10b81b4df0c4d6e9",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (aural.l2.melody.practice.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l2.melody.practice.exercises",
+      "contentVersion": 51,
+      "fingerprint": "1abca86528a5f19c91f78ba19c1da1473910d2a3f612c43846e53c92365cb420",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: LISTENING_CHOICE scale-mode: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l2.rhythm-detail.apply",
+      "contentVersion": 51,
+      "fingerprint": "f32f5106e045267b90b6157c734d5bf91da12be97f9dc4e5bd8750806132e401",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (aural.l2.rhythm-detail.apply.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l2.rhythm-detail.apply.exercises",
+      "contentVersion": 51,
+      "fingerprint": "3a0c5d729fe1a1f57c335bc9787a939e8fcf8d46af90b19c951724cd16696cb3",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: LISTENING_CHOICE rhythm-completion: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "aural.l2.rhythm-detail.article",
+      "contentVersion": 51,
+      "fingerprint": "421465baedf95d182eef0652afd062e8f789e447f704087b4cd1e57932be164b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: Abschnitte entsprechen den geänderten Karten bzw. dem geänderten Abschnittstext; DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "aural.l2.rhythm-detail.card-outline",
+      "contentVersion": 51,
+      "fingerprint": "47f9d9344bd3eeae5b8a311126f0a101b86d9870578ba7a6b2ad89567b05bbd6",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D12 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "aural.l2.rhythm-detail.card-tempo-reference",
+      "contentVersion": 51,
+      "fingerprint": "92d582a7bb562322f0a74a7bebbab75f214fe49f36987eb8b16df225f02c00df",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D11 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l2.rhythm-detail.foundation",
+      "contentVersion": 51,
+      "fingerprint": "d55d6ef7161543bd7c0a7c58ff49214831c36e5d0601b0b7f0a9102f622262db",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (aural.l2.rhythm-detail.foundation.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l2.rhythm-detail.foundation.exercises",
+      "contentVersion": 51,
+      "fingerprint": "8d1b9b056856fd67eb34c6cea9421c93c319433d7e72fbfd34664bd82a2d3eaf",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: LISTENING_CHOICE rhythm-choice-dotted: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l2.rhythm-detail.practice",
+      "contentVersion": 51,
+      "fingerprint": "2df6c8f7a0c94ed6cf84fecb61b8d69250d129db569a2277627d737264ec55da",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (aural.l2.rhythm-detail.practice.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l2.rhythm-detail.practice.exercises",
+      "contentVersion": 51,
+      "fingerprint": "4f7bf900f2a75f87c673c9e547edd6097ba192396771d4c1071c35e5499c5c8d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: LISTENING_CHOICE pulse-subdivision: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l2.triads.apply",
+      "contentVersion": 51,
+      "fingerprint": "2114d464ec41189dd0b76a7220490c0d9576c5ec4407bcbec325fe96c559e723",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (aural.l2.triads.apply.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l2.triads.apply.exercises",
+      "contentVersion": 51,
+      "fingerprint": "9645c3df6e72345468cc1e473b74363cc05c7701df7d7e04302afc9b42c0a727",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: CHORD_IDENTIFY: Optionen, Lösungstext, Hinweis 1, Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "aural.l2.triads.article",
+      "contentVersion": 51,
+      "fingerprint": "2961be3633330b877ce3775567c1d6b7e9cd99c6e8a9b9cbc9154d83c7d1e3c4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: Abschnitte entsprechen den geänderten Karten bzw. dem geänderten Abschnittstext; DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "aural.l2.triads.card-bass-ear",
+      "contentVersion": 51,
+      "fingerprint": "3a4410dbb96fc18d379741e40224d5654cd29bdfc922e1754873cb884c235475",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 Sprache (C): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "aural.l2.triads.card-root-reference",
+      "contentVersion": 51,
+      "fingerprint": "19f021d02b391a318e0ba6bdfa7800fabd350a897a4c54ecaff3e91daa4eb2d9",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D5 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l2.triads.foundation",
+      "contentVersion": 51,
+      "fingerprint": "e700e2d3a312901e9b555f4525e1072c6885a8744a94d67fb29c7581eb22277f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (aural.l2.triads.foundation.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l2.triads.foundation.exercises",
+      "contentVersion": 51,
+      "fingerprint": "e20dbffee6936ce26760dd3755e657a72b8e3f97887ac843afc03318644af325",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: CHORD_IDENTIFY: Hinweis 1. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l2.triads.practice",
+      "contentVersion": 51,
+      "fingerprint": "e3d569ff6c8449abe7f9f80c732fe2773a6c49029abac5eaf862878529265782",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (aural.l2.triads.practice.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l2.triads.practice.exercises",
+      "contentVersion": 51,
+      "fingerprint": "e30f397d1b446918c53719285813654cc65c18ed41c82fa54d96ba421cdeaa3e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: CHORD_IDENTIFY: Hinweis 1, Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l3.dictation.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "1f43d016a588e43e5c4a6952e7255bd77fb2dc2695c54a6c9ae76c7283de3710",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (aural.l3.dictation.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l3.dictation.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "9918a912dd6fbe49671a5cdb113da467b844cfc2025cd115b7e21f7c740ad873",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: LISTENING_CHOICE melodic-memory: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l4.preparation.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "2ba1b58714af77d290cd463591ba5398b8aa805c529c270f703eaf51e5d4221e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (aural.l4.preparation.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l4.preparation.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "1031d3b92b227c3c748f5e45944a2c75a2e187f162e1cc628ab0b629563d7956",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: INTERVAL_IDENTIFY_AURAL: Hinweis 2; CHORD_IDENTIFY: Optionen, Lösungstext, Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l4.preparation.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "27a732bc38d03b2408438f1e04ac9bc07f87c2c38999a949c05c40180cacea3d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (aural.l4.preparation.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l4.preparation.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "287945161f3f96456a6a1a051220099e07c17d6392591bed7cf9c6854c24ac30",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: LISTENING_CHOICE melodic-memory: Hinweis 2; KNOWLEDGE_MC examAural: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "chords.l2.inversions.apply",
+      "contentVersion": 51,
+      "fingerprint": "92d9cc5939046423245ebbc565ae7e4d19bbe93a2da359c4ea1bbed55a3c6ee7",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (chords.l2.inversions.apply.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "chords.l2.inversions.apply.exercises",
+      "contentVersion": 51,
+      "fingerprint": "1e193de18847617f4b0decc820b8e27595f65e449ced5941a75e15efcceb6e4e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: CONTEXT_CHOICE diatonic-triad: Erklärung, Hinweis 2, Hinweis 3; CHORD_BUILD: Frage, Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "chords.l2.inversions.article",
+      "contentVersion": 51,
+      "fingerprint": "2e7710ab722296ee2ad912f3f2928daedf40b69042ad5d775b0cd69f160123e1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: Abschnitte entsprechen den geänderten Karten bzw. dem geänderten Abschnittstext; DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "chords.l2.inversions.card-root-bass",
+      "contentVersion": 51,
+      "fingerprint": "c1c8d93d3bc4f60196fc0f3e7e48e0ea264f29a145936f8c8c318088f333cd02",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D4 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "lessons",
+      "id": "chords.l2.inversions.foundation",
+      "contentVersion": 51,
+      "fingerprint": "bd7d519cc1ee3ba73294e3c81efe3767821b48ead6faa42464a4ecef8c6ec5ec",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (chords.l2.inversions.foundation.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "chords.l2.inversions.foundation.exercises",
+      "contentVersion": 51,
+      "fingerprint": "6cadc59e8fc681b9c2930c87046f1f76b3c42e19e204a8db96612dcf9aa71170",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: CONTEXT_CHOICE chord-root: Erklärung, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "chords.l2.inversions.practice",
+      "contentVersion": 51,
+      "fingerprint": "01f73d9e3559e997e7c62e10660c858d74ff346206df70cb1ff88fb7369857d4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (chords.l2.inversions.practice.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "chords.l2.inversions.practice.exercises",
+      "contentVersion": 51,
+      "fingerprint": "cb167b7b5a59179067123c9321502f6866889d91e905e1aff31e05093d274f59",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: CHORD_IDENTIFY: Optionen, Lösungstext, Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "chords.l2.qualities.apply",
+      "contentVersion": 51,
+      "fingerprint": "424d726db983bc4fb1adde7ee566df5b233c7b3d72b7acc967f7075151e5f797",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (chords.l2.qualities.apply.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "chords.l2.qualities.apply.exercises",
+      "contentVersion": 51,
+      "fingerprint": "b106bf38b888890e4b19731d7007b65556f984105fbaa57a97058ef6e91a73f7",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: CHORD_BUILD: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "chords.l2.qualities.article",
+      "contentVersion": 51,
+      "fingerprint": "492a6f936dc4f424f9b897aa1e383e1dda43dcf8e3bdeb0160a84da50b78d340",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: Abschnitte entsprechen den geänderten Karten bzw. dem geänderten Abschnittstext; DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "chords.l2.qualities.card-augmented",
+      "contentVersion": 51,
+      "fingerprint": "0484e9cf338eb9300d7ca7f0b9c60118aadfd73e0f7933050ecb71de35400e53",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D6 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "chords.l2.qualities.card-roles",
+      "contentVersion": 51,
+      "fingerprint": "eed7824efd47f8b7d8f6afe30b0d37b9ae8450747543c1aa347fda071f8aca77",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D3 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "lessons",
+      "id": "chords.l2.qualities.practice",
+      "contentVersion": 51,
+      "fingerprint": "da638843bad8cc2db3b64ea79f7cc94e930c858a2d4ef2f7526e3c863dbf2ddc",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (chords.l2.qualities.practice.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "chords.l2.qualities.practice.exercises",
+      "contentVersion": 51,
+      "fingerprint": "69a3e96f09deac6f379bdab80c5ccbff17a31eee156da8743ea87e951b0506ad",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: CHORD_BUILD: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "chords.l3.sevenths.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "1da1e7127506d4a4a2d84af5f9e8f9c49c3511772933535f35ca5f55a38a8d94",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (chords.l3.sevenths.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "chords.l3.sevenths.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "950675f5bd01fa28fefa0f0f65f9990a3fa4af772acc5a76198d3efde2732a0b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: CHORD_IDENTIFY: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "chords.l3.sevenths.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "66fb376520c1d52826bac314fec4f56760acee11103544779c88c4cf87e5c9aa",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (chords.l3.sevenths.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "chords.l3.sevenths.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "895e30d1ceeac63f356bda7cc6d6df6c63a49505c7d61f26b49f688c6694c4fd",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: CHORD_IDENTIFY: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "chords.l4.extensions.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "6978232cb0e65e97dd7ec8858043c3297e068b1f2d14db51907af6310c05ae87",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (chords.l4.extensions.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "chords.l4.extensions.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "eddb6278282352909f4ac216ee943a3e004b859685b6f5b1963893d34d3eede6",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC extendedChords: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "chords.l4.extensions.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "20da3fc6a3b15efeaf6014e1754c6bcc2dc9797bb7e94f01eec3e843330de1e4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (chords.l4.extensions.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "chords.l4.extensions.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "631eda5a62c3b48c5717858771a38c30da54728eb557e1f428bc720727b95357",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC extendedChords: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "chords.l4.extensions.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "57c51d193f67609443a5fcd664f4468bbb00be63cdccf820620a01f91a64036d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (chords.l4.extensions.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "chords.l4.extensions.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "e19a1c5aec8ffe59927311f9436fe4fa4d6ceb0539555d3dcece7ea3263bbd8f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC extendedChords: Hinweis 2; CHORD_IDENTIFY: Optionen, Lösungstext, Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "forms.l3.designs.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "48f94e6b01256acc52ce4001b16bcbb78fafb79ce33c716aacf8864531768acd",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (forms.l3.designs.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "forms.l3.designs.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "b34b1d6c6155849409a07f41d29a251cffa1213f763b7b83b4d8dc88aa5b86dc",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC forms: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "forms.l3.designs.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "39f36f6ff08f5e69aeb8b0a70816f24057eee78e2801baeb9803d7cee048e541",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (forms.l3.designs.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "forms.l3.designs.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "3f601977a2785c0caf93c460f50374157aacec8a1c75978796a6c2c14e94d72d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC forms: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "forms.l3.designs.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "ba85c75f8be56b783978ee4c78b4d2b38caa92c5382fea882b810e8dda497e2a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (forms.l3.designs.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "forms.l3.designs.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "455ed38eb060afcd55788f47e63b0d0f473f93a22c66410fce2dc48fe8b27fda",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC forms: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "forms.l3.phrases.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "e54228e75d4e8ba53164d0292ff9e158254dce37b273676688bbcec0a5a1762a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (forms.l3.phrases.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "forms.l3.phrases.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "25eb85a5c94a218914ffc7628a45fceff1b9d4bdddfcf3f14e529ec5879de20d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC phrases: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "forms.l3.phrases.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "9812e99fa431c8dc7462f2ddc87a07f78e1c80219864b154de770ff6712543db",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (forms.l3.phrases.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "forms.l3.phrases.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "a9caf2dedb26598c6771803e0ba88154b730c4a695cf89ee4697aab12df1c4c8",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC phrases: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "forms.l3.phrases.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "c83811d56c62392c91a1b7f05f8b63bb769f53a7fc9bbf1cabb6493ea028a1f1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (forms.l3.phrases.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "forms.l3.phrases.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "89616e3754bb92b355d8bfba64fcc271d696af892ac8c308eac064296da8a266",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC phrases: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "forms.l4.sonata.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "c718e64a642bb6dc70008c8222ce0e770792ea341efeb1e92c89521060654560",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (forms.l4.sonata.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "forms.l4.sonata.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "df8d77e3865989876e66c66b1c92c3cdfc1bb692e45a1ce97e261374d25d3270",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC sonata: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "forms.l4.sonata.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "f495ebe7dfa2ca93a010db7e8b2b298cb4680bdb76643a36fdd9d4a2545b8837",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (forms.l4.sonata.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "forms.l4.sonata.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "0263fa87b757dd000228185bb9dcffcefa202a4f6a7ababc710ad4da7b49d5de",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC sonata: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "forms.l4.sonata.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "9eac4af8a663ea98e9b03ae464d93d8f19b66de41812447b8eaa1105a6e76ac4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (forms.l4.sonata.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "forms.l4.sonata.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "f7e01b03784a5fe9b516fa13a29f402ea666d090c2ace9de989ed4e3f43a592b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC sonata: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "fundament.reading-and-listening.1",
+      "contentVersion": 51,
+      "fingerprint": "bea84aef8819b598476b8184e927f4a93f99a6e1d04175e4e4bd26a2a19ac174",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (fundament.reading-and-listening.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "fundament.reading-and-listening.article",
+      "contentVersion": 51,
+      "fingerprint": "314f588538d25a87d52b2014b0654e9b8f0a10482ab9adc7d2c30042a03eb74f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: Abschnitte entsprechen den geänderten Karten bzw. dem geänderten Abschnittstext; DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "fundament.reading-and-listening.card-3",
+      "contentVersion": 51,
+      "fingerprint": "797caf49e2a48dc9576c4a13a1be9964ef01d5a93539b17b28c279440c019a9f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D13 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "fundament.reading-and-listening.exercises",
+      "contentVersion": 51,
+      "fingerprint": "fbdcb952d75a6824d85d91ed15cbc4f0fe814a7cf23098fd2ff690bb4de16d2d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: INTERVAL_IDENTIFY_AURAL: Hinweis 2; INTERVAL_IDENTIFY_VISUAL: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "harmony.l3.modulation.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "8426d4f9d2119e64fb872675f312e71843a2c083bfb992e05eb9cca11c83fbb9",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (harmony.l3.modulation.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "harmony.l3.modulation.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "baf0f2e299e362cd04ab6b0cfc3479d25a22d863dda03c635d7ff2e05f40300d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC modulation: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "harmony.l3.modulation.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "65be6c6e476b8236928212bf788fbad5ebb010dce77e69269456f29dc0130081",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (harmony.l3.modulation.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "harmony.l3.modulation.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "e8aa3bcbaec7c42eddae1a864ac9a7f54d1093a65d2f883f7468b1d4fad79bd7",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC modulation: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "harmony.l3.modulation.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "02681bbd3c0ef422eb8c8b92e6d3b4475d5fe4005fad52b370f5a6457310a2bb",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (harmony.l3.modulation.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "harmony.l3.modulation.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "18816b43651ad79998ef96406ac6000c3820437a1b1411b15ba2d0cc856b1198",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC modulation: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "harmony.l4.applied.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "87a0b985fcec74115c03cf25592276d4ad8cc41177b3b55cd0e7be2a8087fba2",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (harmony.l4.applied.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "harmony.l4.applied.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "b17130f99b895d555537672b5dfef56845ecdce0d74b1b5bfb507073f552afae",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC appliedHarmony: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "harmony.l4.applied.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "524b681108afff6fdf4973d9a9962e505f546de1a3eabe5b815c95a54d62a7ce",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (harmony.l4.applied.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "harmony.l4.applied.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "c1074c4a65010de85918e121eb5c12e831a7b8d20b8a49afc0430a55d51e7f66",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC appliedHarmony: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "history.l1.overview.article",
+      "contentVersion": 51,
+      "fingerprint": "cc96138e95babe94c77f3aef3910d8c96147a0b97739ec95224f8eef8b8c10b3",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: Abschnitte entsprechen den geänderten Karten bzw. dem geänderten Abschnittstext; DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l1.overview.card-hear",
+      "contentVersion": 51,
+      "fingerprint": "8e2ca1a562aa3c1d3ce21989182b71cd9bb46d02a575bee16895477c12cf9343",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D18 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l1.overview.genre",
+      "contentVersion": 51,
+      "fingerprint": "e7aee9f7ae1370c5900950120057c8185f7b6c73c659f68fcd856fb7dc31b775",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (history.l1.overview.genre.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l1.overview.genre.exercises",
+      "contentVersion": 51,
+      "fingerprint": "538069671a94ade8f595aa58dbfd4954f02bc9b873a962ceb787058951c4bbff",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC genreContext: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l1.overview.observation",
+      "contentVersion": 51,
+      "fingerprint": "5517d9a07a6d0da2a81253c32a36773dd8ee8fed4ac10139d869e64e9c28d3da",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (history.l1.overview.observation.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l1.overview.observation.exercises",
+      "contentVersion": 51,
+      "fingerprint": "57f365c2892722b83cbf85634ea02c56614b05c14ef88f6c70116e4de6dbc8bb",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: LISTENING_CHOICE observation: Hinweis 2; KNOWLEDGE_MC evidence: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l1.overview.periods",
+      "contentVersion": 51,
+      "fingerprint": "7e2c98d752080001ddf23d3229e7e871f66df3289282d56944b9914ac3a66521",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (history.l1.overview.periods.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l1.overview.periods.exercises",
+      "contentVersion": 51,
+      "fingerprint": "ceffdda4db7dcda2829111913f3a9c75913c59c41b1a7c5a7f8ac8bf9070a253",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: ORDER periods: Hinweis 1; KNOWLEDGE_MC periods: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "history.l1.sources.article",
+      "contentVersion": 51,
+      "fingerprint": "bc92bd353f7b11f21da0cb76e48f50e786c9da78bdc4e3b013fd4a259dc33fa6",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: Abschnitte entsprechen den geänderten Karten bzw. dem geänderten Abschnittstext; DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l1.sources.card-mixture",
+      "contentVersion": 51,
+      "fingerprint": "bb8f8b90bf9889979ef22ac37690d25255b3242df1839cbbcbd41e87d69a0071",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 Sprache (C): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l1.sources.card-notation-source",
+      "contentVersion": 51,
+      "fingerprint": "7bc747e1745ee501adfed0b6a4025328720c1a9363415f8bf441946f748344a0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 Sprache (C): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l1.sources.context",
+      "contentVersion": 51,
+      "fingerprint": "90b7d44263da2cca87237f2af937236d1c89943e8eb8ec2d0e9b081c2c13bc20",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (history.l1.sources.context.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l1.sources.context.exercises",
+      "contentVersion": 51,
+      "fingerprint": "009e01cb45ad0d996d02afe8461bc8aac0cf8b9b23ad1f51b05cfd07a4490eae",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC context: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l1.sources.documents",
+      "contentVersion": 51,
+      "fingerprint": "92b5cd033ac304506d2ce15d7d9d6b24c015a55a9d68a5223ec005cbeaf6c21e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (history.l1.sources.documents.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l1.sources.documents.exercises",
+      "contentVersion": 51,
+      "fingerprint": "1772e6d5ca30c5f39e98270fbf07c5728fed21015899a58ed42fb88ce08f2e1e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC sourceTypes: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l1.sources.sound",
+      "contentVersion": 51,
+      "fingerprint": "742bfe027defcd76e917dfbd77b094aa84eab3c1b661d05ca31c1ac362421897",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (history.l1.sources.sound.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l1.sources.sound.exercises",
+      "contentVersion": 51,
+      "fingerprint": "6b0bc9e34cdd96d96ae58106044982d6b904c03313c1856752c9fde977cb3c5f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: MATCH soundSources: Optionen, Lösungstext, Erklärung, Hinweis 2, Hinweis 3; KNOWLEDGE_MC soundSources: Frage, Erklärung, Hinweis 2, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l2.jazz-pop-sources.apply",
+      "contentVersion": 51,
+      "fingerprint": "055da0abc55fe7e2a8f2614be2b8b289e257649fa1eb72ab91dd7753e3cfd41d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (history.l2.jazz-pop-sources.apply.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l2.jazz-pop-sources.apply.exercises",
+      "contentVersion": 51,
+      "fingerprint": "e55fd45b868468e4a1e3ed7fb2e1d9b2d596e22679a8b2282054fb6fd9103438",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: CONTEXT_CHOICE source-comparison: Erklärung, Hinweis 2, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l2.jazz-pop-sources.practice",
+      "contentVersion": 51,
+      "fingerprint": "9e033ae272a222255c70c93d26e48c572cfd131883c5e927d9b6f1ee8d73e13b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (history.l2.jazz-pop-sources.practice.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l2.jazz-pop-sources.practice.exercises",
+      "contentVersion": 51,
+      "fingerprint": "78f98910549aad6928df751a6f5b2a6d7d9aa20adf69056ae83aff8b685d4d82",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: CONTEXT_CHOICE popular-source: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l2.period-contexts.apply",
+      "contentVersion": 51,
+      "fingerprint": "d1536dd7f0c28aee8bd22233cc4141d41bed84b6af8701a41738ec3101ece7ab",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (history.l2.period-contexts.apply.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l2.period-contexts.apply.exercises",
+      "contentVersion": 51,
+      "fingerprint": "2ca75120082a0730dc7be9d150a2c9e2fcb4e9f8db967d50b5fa387d15a503bd",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: CONTEXT_CHOICE period-context: Quelle, Erklärung, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "history.l2.period-contexts.article",
+      "contentVersion": 51,
+      "fingerprint": "f41ab1b34e765fc1ecee674e065bfd1292d8b80de760cf6edf05d6c29160dcb1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: Abschnitte entsprechen den geänderten Karten bzw. dem geänderten Abschnittstext; DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l2.period-contexts.card-baroque",
+      "contentVersion": 51,
+      "fingerprint": "310dcade72538771a9d32e5cd1855cf7b751681eea570c5bd459a5a10469d87d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D17 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l2.period-contexts.card-medieval",
+      "contentVersion": 51,
+      "fingerprint": "e40222009ff7b7e8cee713892e4c3e2f81d038c4307d17535358b2330138886a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D17 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l2.period-contexts.card-since1900",
+      "contentVersion": 51,
+      "fingerprint": "f2ce888df0909f49f9f9d4664bdb75dc2fdfdb0556bbe79c2b26981a8a5f524c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D17 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l2.period-contexts.foundation",
+      "contentVersion": 51,
+      "fingerprint": "402940e53da2c91d633994c29c862725ba1f781069984c78238d8fb3ab501af1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (history.l2.period-contexts.foundation.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l2.period-contexts.foundation.exercises",
+      "contentVersion": 51,
+      "fingerprint": "1b9cb774883590ea41397289399327f9f09f3715c3e5ff29243e37997c832a37",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: CONTEXT_CHOICE period-context: Quelle, Erklärung, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l2.period-contexts.practice",
+      "contentVersion": 51,
+      "fingerprint": "89af3a917d7ce9cf4e96e141d4b2a51b23f668fd724b222c613746466bcebd77",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (history.l2.period-contexts.practice.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l2.period-contexts.practice.exercises",
+      "contentVersion": 51,
+      "fingerprint": "9f55956e38f9d45d20e58e3a35653cd38d8083d62fd1b8f6a1eef088cb4f7606",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: CONTEXT_CHOICE period-context: Quelle, Erklärung, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l3.methods.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "2bb2253139acdbc3e8006f7b8f3a4118439fd5c6c3479bd2ee5784b245d1011b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (history.l3.methods.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l3.methods.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "9c5292472828f3fdd48b1f6f3e45766d028502c53146cfa32138a56f75b4e342",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC historyMethods: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l3.methods.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "5c7f8311bbab9ed57017bba656af52bf6c9dff6fa017d6f78ad4dd31e6fd3632",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (history.l3.methods.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l3.methods.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "abc80ba51a8ac61ee94a77424910c16a87a072f1b436825070a99dfdbb1e1181",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: CONTEXT_CHOICE source-comparison: Erklärung, Hinweis 2, Hinweis 3; KNOWLEDGE_MC historyMethods: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l3.methods.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "ff9d8d989f97f46a8819ffa382aad79de71a254118cafd92f6ed3460f0693eb6",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (history.l3.methods.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l3.methods.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "987f4a1c692a3d00196e8f81c9669b52aa27cfca2622cdd54fe72eaf8e84bb1b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC historyMethods: Hinweis 2; CONTEXT_CHOICE source-comparison: Erklärung, Hinweis 2, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l4.survey.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "4061a0c51418d1a12ab96815d9e5cf0c711ddc659290d84b7d9521faed514655",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (history.l4.survey.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l4.survey.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "756610840edb945f9dce08914672364de3f66ae237fb7e55f762b130984348c5",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: CONTEXT_CHOICE source-comparison: Erklärung, Hinweis 2, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l4.survey.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "418cafe53e536ef2cb229e8547840d473c70903b1c9e5e345678941a80565867",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (history.l4.survey.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l4.survey.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "20866970f16defea3d77eaff719ab9c0a13a2b5f6ab09f22b08b5f962b315d12",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC historySurvey: Hinweis 2; CONTEXT_CHOICE source-comparison: Erklärung, Hinweis 2, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l4.survey.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "2818e8a3f656db702138ba5b6d8cf2f8dcee6be2bf3c6acac6e76f41f01dbb53",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (history.l4.survey.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l4.survey.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "a1dcf3205732c29619fac90f051476ce3f08a7866519d9d72a337d83a5eaf71a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: CONTEXT_CHOICE source-comparison: Erklärung, Hinweis 2, Hinweis 3; KNOWLEDGE_MC historySurvey: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "instruments.l3.families.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "c4646e3ec2cddb04533535cb5d3df566bcbacfa2401c91098182efebd7a1c016",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (instruments.l3.families.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "instruments.l3.families.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "2a9aa7c459b1d1de395cd4655a4c8b7a368ee4f30a764803de13768e3f368a32",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC instrumentFamilies: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "instruments.l3.families.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "d17428d879f28323159c639b7c649144e7b1c9184ff4080dac5b2b9c74bfebcf",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (instruments.l3.families.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "instruments.l3.families.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "322ee47397df91f39b7d11fc56ee6adb6b658ed41276cd3e1f6f4e0156362412",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC instrumentFamilies: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "instruments.l3.families.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "ea81861b9a9326bb9b40c77185636c59fec3e71b5fd1a401fce60a2283e5cc75",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (instruments.l3.families.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "instruments.l3.families.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "88d906ed53edfe496142db03796a0df5c234d3a7de404f339806a081dcd83801",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC instrumentFamilies: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "instruments.l3.scores.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "5d0bb0c8bf114c58ae33f9e7a71f808600b423e8691f1261ec87ea229f686b04",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (instruments.l3.scores.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "instruments.l3.scores.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "95465ab262409ce2d00a304a69fbea4ac5b328021cef6c410cff4d0db125c023",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC instrumentScores: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "instruments.l3.scores.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "9b760745020c1912c5f0a605e1386289573302f24878696be098fb701b61877e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (instruments.l3.scores.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "instruments.l3.scores.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "694cc0250fecc3a86a404b0b593e0badb1f3db57fc9b283599cc0904f4eaae07",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC instrumentScores: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "instruments.l3.scores.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "b6009943effe518a74ce9a6c5456beb14237b3bb70ecc34578ba9a20a6311117",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (instruments.l3.scores.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "instruments.l3.scores.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "5a1964813eaf39f1dada1e9c7b06e3fd7fc5d76ec7e7b423839cb57be2efb70c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC instrumentScores: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "instruments.l4.orchestration.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "35037a9c3d178cdceb3291474f860b056fc1a48867e50543003e0063be4af4b1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (instruments.l4.orchestration.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "instruments.l4.orchestration.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "4223f48f1adc662ef47d3b8cbeefcc1d122474f906232158e2284b6340c19d9f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC orchestration: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "instruments.l4.orchestration.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "2e8af19d90e2a6cd77594c15a3511fe4ef2a98fecbe92d55e38a54af1162794f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (instruments.l4.orchestration.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "instruments.l4.orchestration.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "14ad4519893e79b36e05de8fbf9d67176a8942c3c5437735cfd3d3b152f52275",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC orchestration: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "instruments.l4.orchestration.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "20075879faf3813d2dd44a9fefaef58a4f7c4cc2caa1751fa1aa30b976bce81b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (instruments.l4.orchestration.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "instruments.l4.orchestration.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "ace5f972f5f5db88a79428e3b26fd95b4a29db68ded10083f31da1d194985348",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC orchestration: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "intervals.l1.first-qualities.article",
+      "contentVersion": 51,
+      "fingerprint": "df5b523637e10a528b7ad7f1f0725f2c2b28b452a5bf8275163a80edf8c310b3",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: Abschnitte entsprechen den geänderten Karten bzw. dem geänderten Abschnittstext; DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "intervals.l1.first-qualities.card-tritone",
+      "contentVersion": 51,
+      "fingerprint": "d7f51e07f676cbd9d202641456c72945861782275405922feb7d2f978090c71f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D7 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "lessons",
+      "id": "intervals.l1.first-qualities.perfect",
+      "contentVersion": 51,
+      "fingerprint": "d75263c2266002ddd89e0a065bebfc70956a2b238e33cfd9c49ab215ba683e09",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (intervals.l1.first-qualities.perfect.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "intervals.l1.first-qualities.perfect.exercises",
+      "contentVersion": 51,
+      "fingerprint": "32d28633c4c2f359e6436ef536d53d427ad60bb6aa49cb1dfc6fa4582b21c943",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: INTERVAL_IDENTIFY_VISUAL quality: Erklärung, Hinweis 2, Hinweis 3; INTERVAL_IDENTIFY_VISUAL perfect: Erklärung, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "intervals.l1.first-qualities.thirds",
+      "contentVersion": 51,
+      "fingerprint": "1a3157a1cfc01c36dbcdfee1413e3b5a8b79e173eff1c6714f1f97ab22c45572",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (intervals.l1.first-qualities.thirds.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "intervals.l1.first-qualities.thirds.exercises",
+      "contentVersion": 51,
+      "fingerprint": "cc8e511c5640aa4f7d975b7a49e3a9c382a4153ca613bed267cbf0341ccb6812",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: INTERVAL_IDENTIFY_VISUAL quality: Erklärung, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "intervals.l1.size.direction",
+      "contentVersion": 51,
+      "fingerprint": "f5948807b1bbaf436cfe95a5f9da0456e04d1cff9d172c6c9c4560410782132e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (intervals.l1.size.direction.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "intervals.l1.size.direction.exercises",
+      "contentVersion": 51,
+      "fingerprint": "d8ba9943da8c320457b12f5261761183bbce52ebf519d2113d0a1b547ded9154",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: INTERVAL_IDENTIFY_VISUAL number: Erklärung, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "intervals.l1.size.numbers",
+      "contentVersion": 51,
+      "fingerprint": "995a193f3f06ab18c97fd30a4be1ddd172b796bb8a87e62b82d8bed707974c1b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (intervals.l1.size.numbers.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "intervals.l1.size.numbers.exercises",
+      "contentVersion": 51,
+      "fingerprint": "5ef91800aff8ce20f6e7b31393b7584cb4910a4fb099175ce38cdb7fd110ca4b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: INTERVAL_IDENTIFY_VISUAL number: Erklärung, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "intervals.l2.inversion.article",
+      "contentVersion": 51,
+      "fingerprint": "5600a1031dc81a5e616089f77aa6d3d3d2e8d13f0b445d4698ab2303f974da43",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: Abschnitte entsprechen den geänderten Karten bzw. dem geänderten Abschnittstext; DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "intervals.l2.inversion.card-down-quality",
+      "contentVersion": 51,
+      "fingerprint": "d9513cae6919195a9c86969c0f2fc94a8843b7ae7fcecac3564ca4cdc3219716",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D15 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "lessons",
+      "id": "intervals.l2.inversion.foundation",
+      "contentVersion": 51,
+      "fingerprint": "12c00be13ba636f6cd8212721626bca67daad2f33aae5b49a30642c506bdb9d7",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (intervals.l2.inversion.foundation.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "intervals.l2.inversion.foundation.exercises",
+      "contentVersion": 51,
+      "fingerprint": "2cfccd8f1c9da08fcc0205e0705ae1b03b6f1ed50518443abece9f5f9b9120f0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: CONTEXT_CHOICE interval-inversion: Erklärung, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "intervals.l2.inversion.practice",
+      "contentVersion": 51,
+      "fingerprint": "2c53ec33aa4b52f20454aa3fd5f0ec8aba98f23b158dbc89bf587c35aa34ba0f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (intervals.l2.inversion.practice.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "intervals.l2.inversion.practice.exercises",
+      "contentVersion": 51,
+      "fingerprint": "fce87e55f76b894ea2432fb588b9a7a48de6e9deeaf59250cc167dcf209aab0f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: INTERVAL_BUILD: Erklärung, Hinweis 2, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "intervals.l2.qualities-build.apply",
+      "contentVersion": 51,
+      "fingerprint": "3e1fe782c3814761fdfc88eb971ccb249da6f19e8434e957eabc7fe8169b7386",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (intervals.l2.qualities-build.apply.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "intervals.l2.qualities-build.apply.exercises",
+      "contentVersion": 51,
+      "fingerprint": "b91a0f91025e114bf8c4b3720318f31f43a4dc18e25bcb01dbef86c2db0a8489",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: INTERVAL_IDENTIFY_VISUAL: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "intervals.l2.qualities-build.foundation",
+      "contentVersion": 51,
+      "fingerprint": "7e3792e6d36677e16435a45b1aefda509d8ea194d4958ca3ce8835eed7d25962",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (intervals.l2.qualities-build.foundation.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "intervals.l2.qualities-build.foundation.exercises",
+      "contentVersion": 51,
+      "fingerprint": "674aa2fab1623d7cc648f2f5766c179ce7e7e6b92a22a3dc4e62dd139d04065d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: INTERVAL_IDENTIFY_VISUAL: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "intervals.l2.qualities-build.practice",
+      "contentVersion": 51,
+      "fingerprint": "f32455e1330a29ecf2f7ec28e5b58c58f81fdae95a89f05da3c711a5e891d3b6",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (intervals.l2.qualities-build.practice.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "intervals.l2.qualities-build.practice.exercises",
+      "contentVersion": 51,
+      "fingerprint": "19f03857f42ad71da336cbd8202056ecab5ed82e096a487ab73c54bc85c30700",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: INTERVAL_BUILD: Frage, Erklärung, Hinweis 2, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "jazzpop.l3.harmony.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "82fa5d1df17d47a7bfdca1f551d37a3105f6c25dd9a0383f816b11d3ecfbaa8e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (jazzpop.l3.harmony.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "jazzpop.l3.harmony.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "fd3c15e8e094df445f4ba649c1a6aecfae73efbea5c1ad05c863927a9f143ffe",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: CHORD_IDENTIFY: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "jazzpop.l3.harmony.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "f278fcf352b9cd054bf4fd19b87a3cb233676a188bf774ef11d73f50b912a513",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (jazzpop.l3.harmony.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "jazzpop.l3.harmony.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "2c4f1827a07657ec5fa6ad880b3f6ab1516c7cca7c29f4a152a563ea188390fa",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: CHORD_IDENTIFY: Hinweis 2; KNOWLEDGE_MC jazzHarmony: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "jazzpop.l3.harmony.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "803d45df9a321d4afa05d6e5e036baeaa73d2c5ed2eae67280dd879620c1f2cc",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (jazzpop.l3.harmony.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "jazzpop.l3.harmony.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "8af4d1ed59633f63e41caa2ab9cd39723578b9723368aa0a535eadbae04a8ff9",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: CHORD_IDENTIFY: Hinweis 2; KNOWLEDGE_MC jazzHarmony: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "jazzpop.l4.voicings.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "9fb55471d2033740203b7828edcba14a4f20e2c2c8b94d24549f28f4658c6888",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (jazzpop.l4.voicings.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "jazzpop.l4.voicings.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "3f1c5bc0a6bdc55110235c58bb3f135881dc57f3f822d4dcf4c1ac45b0fb76e6",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: CHORD_IDENTIFY: Optionen, Lösungstext, Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "jazzpop.l4.voicings.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "264c3b98ca685d8c3cf25c6e4eee6c9a435e37334de68db3cd565d2ea94d872b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (jazzpop.l4.voicings.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "jazzpop.l4.voicings.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "3732d13507c3247bccfd1788927fcabad536898db2ce5aea719e850acff77ef2",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC jazzVoicings: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "jazzpop.l4.voicings.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "7cba2b7528d57b8448ee44ca6468172cebad0644c8809f34e38570dcd0329bcb",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (jazzpop.l4.voicings.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "jazzpop.l4.voicings.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "7e21653c9fdd705248c29823014a0bbde25288cff577ed3657ab2fe38972d136",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: CHORD_IDENTIFY: Optionen, Lösungstext, Hinweis 2; KNOWLEDGE_MC jazzVoicings: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "notation.l1.keyboard.accidentals",
+      "contentVersion": 51,
+      "fingerprint": "2bf9dc75ef20cff7165b405b7997782f308096845992c52afce49ead86fa016a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (notation.l1.keyboard.accidentals.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "notation.l1.keyboard.accidentals.exercises",
+      "contentVersion": 51,
+      "fingerprint": "92b94cdf8e6104408e53b9c08a59768ed130215414a08287ab65303d5186625e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC accidentals: Hinweis 2; NOTE_NAME: Hinweis 2; KEY_FIND: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "notation.l1.keyboard.card-find",
+      "contentVersion": 51,
+      "fingerprint": "d20bf2ce5b0d51ddc60adffd3fb0447255a8e660ce4237e2a804fb5831eca6b1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D2 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "notation.l1.keyboard.card-signs",
+      "contentVersion": 51,
+      "fingerprint": "4a79529f225fd039d17eec08039c72eb442b908d6ed2447975b4c42989e9f9a8",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D16 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "lessons",
+      "id": "notation.l1.keyboard.keys",
+      "contentVersion": 51,
+      "fingerprint": "c6cc7fe2a98a25e30967c13c8ed2fe652dc1f97e0551a1d6158477107375d559",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (notation.l1.keyboard.keys.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "notation.l1.keyboard.keys.exercises",
+      "contentVersion": 51,
+      "fingerprint": "041c16bb006f988b0d8f10a5c803f93b09274ccc4713d1cec564bd108997d4bf",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KEY_FIND: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "notation.l1.keyboard.steps",
+      "contentVersion": 51,
+      "fingerprint": "8de37f838b0bbf765874713d74ff6d69b380f1375468533ea3d8814afd8b9f1b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (notation.l1.keyboard.steps.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "notation.l1.keyboard.steps.exercises",
+      "contentVersion": 51,
+      "fingerprint": "31ebed8824714cfff853d17231db6bedfd33d09838dcdf3e65460fe51bda3edc",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC keyboard: Hinweis 2; KEY_FIND: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "notation.l1.register.article",
+      "contentVersion": 51,
+      "fingerprint": "8c19b6c305faa67309927f368ec8b8b5058dc6280d7dae1c706d5492e3fdaad3",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: Abschnitte entsprechen den geänderten Karten bzw. dem geänderten Abschnittstext; DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "notation.l1.register.match",
+      "contentVersion": 51,
+      "fingerprint": "73db4340346071d95b96ef984a994dd6a9daa70d8d892c9bf97292960f84a773",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (notation.l1.register.match.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "notation.l1.register.match.exercises",
+      "contentVersion": 51,
+      "fingerprint": "2b1ee16e7126afe665395d16ee7cea376614dd023f8610493cec630c26c65f71",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KEY_FIND: Hinweis 1, Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "notation.l1.staff.card-lines",
+      "contentVersion": 51,
+      "fingerprint": "632f0b39f0199bb5cc9667770eed655755f128f23e9234cd841dfde6a0f397d9",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 Sprache (C): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "lessons",
+      "id": "notation.l1.staff.positions",
+      "contentVersion": 51,
+      "fingerprint": "bac9ea617e7e82c303b7bcfcfbfd90eeb53f2a16b0614865162d607c5ffaae88",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (notation.l1.staff.positions.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "notation.l1.staff.positions.exercises",
+      "contentVersion": 51,
+      "fingerprint": "4dffa58d0e030ac4f671500ccbb9d4c62500a008c5bc6e708f3780eda3244e12",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: NOTE_NAME staff-position: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "notation.l2.spelling.apply",
+      "contentVersion": 51,
+      "fingerprint": "faf58fa639c5f462694698bad3a327ed573fa0ec3b89dc18d01ac950959b44e0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (notation.l2.spelling.apply.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "notation.l2.spelling.apply.exercises",
+      "contentVersion": 51,
+      "fingerprint": "97a51a658e0cb16a3d82c95dc66a0afa5dd1f49dd59cd5aaa2dd9017d33977f1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: NOTE_PLACE: Erklärung, Hinweis 1, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "notation.l2.spelling.article",
+      "contentVersion": 51,
+      "fingerprint": "61b43ae81f2935417ccbb2597f2b908b87f218152a8427c373e7089a33e707ab",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: Abschnitte entsprechen den geänderten Karten bzw. dem geänderten Abschnittstext; DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "notation.l2.spelling.card-natural",
+      "contentVersion": 51,
+      "fingerprint": "14cab5cb2678a97b80d411ffedbf28d4311891d5782c0944354d9d20568d1d93",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 Sprache (C): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "notation.l2.spelling.card-scope",
+      "contentVersion": 51,
+      "fingerprint": "8d7bb32e075fb0c9e631a8159d909eeeda8641042af27407077dc1b5c6f08ed0",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D16 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "lessons",
+      "id": "notation.l4.multivoice.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "9da09fad844feedb905335d3b0eb596431185498a5f59e9d3ec1c46ef6266822",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (notation.l4.multivoice.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "notation.l4.multivoice.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "51f8624bc924d56a51767cb804e14587b2e9367790afeb2e5f6d49bdb82bf2c4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC multivoice: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "notation.l4.multivoice.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "bc396289cdd0cc7a73a881da580ea4f9fb56943726521181c9c45ce0cae68f64",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (notation.l4.multivoice.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "notation.l4.multivoice.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "0a30ad27a307c3137d309ad50f477871f8b1f23c62f83b597697c7f45946d8df",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC multivoice: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "notation.l4.multivoice.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "3ac4fd85608df2056adae0aae9161d8b3d86e1bbaf241092ae4000d483f2c207",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (notation.l4.multivoice.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "notation.l4.multivoice.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "1bf547a621f4871ba1868fffb148487d20fa30316ac888a476c558fa9995fdf4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC multivoice: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l1.pulse.groups",
+      "contentVersion": 51,
+      "fingerprint": "b913b0aa382795d2f31978392eeeaadc61c4133199917a9bc32d2fa3fe4fe6ac",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (rhythm.l1.pulse.groups.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l1.pulse.groups.exercises",
+      "contentVersion": 51,
+      "fingerprint": "336e9debb3affe0762ab7cf3c56baff79ac6434e78ba18e34114b5bc3f798dbf",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "klang"],
+      "result": "bestanden",
+      "remark": "K7: RHYTHM_TAP: Hinweis 3; KNOWLEDGE_MC beatGroup: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l1.pulse.steady",
+      "contentVersion": 51,
+      "fingerprint": "baa8c083f34101eef581d9f719e48982191a32cd9e04e0dfbb366c1b2bb7e4c4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (rhythm.l1.pulse.steady.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l1.pulse.steady.exercises",
+      "contentVersion": 51,
+      "fingerprint": "8f94faf8cd599b1fe447ad944f2f17b3c9c71fd551ffceb011411ec28c063b64",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "klang"],
+      "result": "bestanden",
+      "remark": "K7: RHYTHM_TAP: Hinweis 3; KNOWLEDGE_MC pulse: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l1.pulse.tempo",
+      "contentVersion": 51,
+      "fingerprint": "8532772f5fb90ca554ea4d730aee7c17c1d6a106b796b7d1c33fd1e0076b673f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (rhythm.l1.pulse.tempo.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l1.pulse.tempo.exercises",
+      "contentVersion": 51,
+      "fingerprint": "fbc939cd16e2e9e7b6d2b8eaad9de1b87caa0cfffabe1b9433836dd320a72c21",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "klang"],
+      "result": "bestanden",
+      "remark": "K7: RHYTHM_TAP: Hinweis 3; KNOWLEDGE_MC tempo: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l1.simple-meter.count-in",
+      "contentVersion": 51,
+      "fingerprint": "8e4546c15e17eeac4e3204da09f37fe6da018e42f2e9b6713f54da36a593231a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (rhythm.l1.simple-meter.count-in.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l1.simple-meter.count-in.exercises",
+      "contentVersion": 51,
+      "fingerprint": "039bc3f93aaffdf52910248aa23357de00d98671041cc52a3576f44c168ac902",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: RHYTHM_TAP: Frage, Hinweis 2, Hinweis 3; METER_IDENTIFY: Optionen, Lösungstext, Erklärung, Hinweis 2, Hinweis 3; METER_IDENTIFY: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l1.simple-meter.meter",
+      "contentVersion": 51,
+      "fingerprint": "426e812ded0e52a8e782fc734db78b4a82851f8d5ccd5ae6f50d8d7f2d003f07",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (rhythm.l1.simple-meter.meter.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l1.simple-meter.meter.exercises",
+      "contentVersion": 51,
+      "fingerprint": "ba4445e39a1ee9bdcca162fdd7818c98e9a206b90e9d695711105f97682e4a73",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: RHYTHM_TAP: Frage, Hinweis 2, Hinweis 3; METER_IDENTIFY: Optionen, Lösungstext, Erklärung, Hinweis 2, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l1.simple-meter.read",
+      "contentVersion": 51,
+      "fingerprint": "4695765dfdc1a268c3f8642bde47d55659dc71d2284f137560d3eacd49a05a18",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (rhythm.l1.simple-meter.read.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l1.simple-meter.read.exercises",
+      "contentVersion": 51,
+      "fingerprint": "59683418c9c82f6d34b3f88ceac5bfb27b4c71816b6503fb4d96accbc159db0c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: METER_IDENTIFY: Hinweis 2; RHYTHM_TAP: Frage, Hinweis 2, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "rhythm.l1.values.article",
+      "contentVersion": 51,
+      "fingerprint": "2aa5497cbbd2891d157b0aa8e341939ba3a29931017dab3ee20a1c55462687b4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: Abschnitte entsprechen den geänderten Karten bzw. dem geänderten Abschnittstext; DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "rhythm.l1.values.card-complete",
+      "contentVersion": 51,
+      "fingerprint": "3776face3a0f2210eca92b12dc95e0b92f24d7b34459c3b84f0cd447205be2c2",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 Sprache (C): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "rhythm.l1.values.card-long",
+      "contentVersion": 51,
+      "fingerprint": "00b72d0cfee04813e40dd00f24cb402b3bd52c843d305185ab3beaa3c97e7ea1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 Sprache (C): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "rhythm.l1.values.card-shapes",
+      "contentVersion": 51,
+      "fingerprint": "7fa75634473b65b5b52fd589ec687d452aa43d9a43557fc89781557ce96188a9",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 Sprache (C): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "rhythm.l1.values.card-short-rests",
+      "contentVersion": 51,
+      "fingerprint": "f05c4ca32ef83eef7e7523aea5280c82512796fd288c4f4fedbe5f9e7ea3b296",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 Sprache (C): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l1.values.fill",
+      "contentVersion": 51,
+      "fingerprint": "d74a8724bcc753796a82081f005bab222008ae639d8bab66d30d631075e1730a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (rhythm.l1.values.fill.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l1.values.fill.exercises",
+      "contentVersion": 51,
+      "fingerprint": "beea0e1eb28b436efee83857fb3fe1f721b83d9deb30d0e3d175a3da99e831cf",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC barlines: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l1.values.notes",
+      "contentVersion": 51,
+      "fingerprint": "028778989fe4309412af9b5eb7b749fd4c6d670984dc356b686c9e50e0672771",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (rhythm.l1.values.notes.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l1.values.notes.exercises",
+      "contentVersion": 51,
+      "fingerprint": "1838e64354a440c564ad152871fa451216e4830fa35d91a864ed7092bc0de7be",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC noteValues: Hinweis 2; KNOWLEDGE_MC noteValues: Hinweis 1. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l1.values.rests",
+      "contentVersion": 51,
+      "fingerprint": "1e5076e5dd4a783de5a96df7fb86c1083170ca637eaf0e78f4386656a8f5e115",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (rhythm.l1.values.rests.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l1.values.rests.exercises",
+      "contentVersion": 51,
+      "fingerprint": "481e66acc10c16cdc0403316c52cb6bce0f7fc7ecd740fa059ba417450914dfc",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC rests: Hinweis 1. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l2.subdivision.apply",
+      "contentVersion": 51,
+      "fingerprint": "bfeff085b47c5c77d97d4045611aa41e2b0f74c602f6c2b2d91c26c7e041d2b3",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (rhythm.l2.subdivision.apply.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l2.subdivision.apply.exercises",
+      "contentVersion": 51,
+      "fingerprint": "7f03170d3921eff2336fca742e935f90d54ea94fff358a360467dc92ecfbdf84",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: RHYTHM_TAP: Frage, Hinweis 2, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "rhythm.l2.subdivision.article",
+      "contentVersion": 51,
+      "fingerprint": "79857c3cda7c1f0e5ed86b082833286629367c52763eaf93797cc59a8de757c2",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: Abschnitte entsprechen den geänderten Karten bzw. dem geänderten Abschnittstext; DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "rhythm.l2.subdivision.card-equal",
+      "contentVersion": 51,
+      "fingerprint": "79d8b467fd584bd6f7cd894d1a9a9ada09afc1726df30d70ca69a272371a23f4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D9 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "rhythm.l2.subdivision.card-group",
+      "contentVersion": 51,
+      "fingerprint": "196a035f152553babda793767f17870d2ddd12be241b4503b0a866756483891e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "D8 behoben: neues Beispiel mit sechs Achteln, im Notenbild zwei Balkengruppen zu drei, sechs gleich lange Einsätze im Zeitverlauf. DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "rhythm.l2.subdivision.card-tap",
+      "contentVersion": 51,
+      "fingerprint": "ab2465eb1c53a475905b0257e3ce04b0e09835a89387b0a8b8803c449ec63b2c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 Sprache (C): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l2.subdivision.foundation",
+      "contentVersion": 51,
+      "fingerprint": "e00c90435fb1f44b26d0bd2705799d2cecc55d27713c96a605f6179911fc7ae7",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (rhythm.l2.subdivision.foundation.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l2.subdivision.foundation.exercises",
+      "contentVersion": 51,
+      "fingerprint": "e165d21cd127886b9a6089b7c459a1d20a3c8ddea3e4293ec422b70d4d605d61",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: RHYTHM_TAP: Frage, Hinweis 2, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l2.subdivision.practice",
+      "contentVersion": 51,
+      "fingerprint": "32c2e0c0adef949ffa7d2e17e1a1330e8ed3bf39d05ffd8c9ec6d30bc717f4b9",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (rhythm.l2.subdivision.practice.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l2.subdivision.practice.exercises",
+      "contentVersion": 51,
+      "fingerprint": "8b48b7b572fa5b9cbd914bc554471440dd2342defe00f580bf4be446b7e5462f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: METER_IDENTIFY: Optionen, Lösungstext, Erklärung, Hinweis 2, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l4.complex.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "517dab67a49e7c6a12469da13de956b2b4218ae87745c4162ca490292bb46aca",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (rhythm.l4.complex.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l4.complex.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "2e92fbc22dd3ad5e02fde18cfda5c8a781ec1531101f9ae8ac5d81706f21ffec",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: RHYTHM_TAP: Frage, Hinweis 2, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l4.complex.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "e7581ec72aa3def3832c5badb4f246a627bd24263abb757a0482b769aa5308fa",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (rhythm.l4.complex.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l4.complex.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "fc8da10efcf69f14ea0431e4978fe3a9e858c8bfdd043aed69806d212a8eff41",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC complexRhythm: Hinweis 2; RHYTHM_TAP: Frage, Hinweis 2, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l4.complex.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "93c82d097366d22aa9fe5de783862ff1c83cb9dbd1e3a96b1e142d6742f8df64",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (rhythm.l4.complex.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l4.complex.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "19e5502920a0426a5c2845ca35893aaaff6d797d22a44549c24a1f14dab66cb4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: RHYTHM_TAP: Frage, Hinweis 2, Hinweis 3; KNOWLEDGE_MC complexRhythm: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "satz.l4.figured-bass.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "981d4c173b060a4721f70eb4f6bef22b980f0c9ab570b0d6e9d9dd363d891b8c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (satz.l4.figured-bass.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "satz.l4.figured-bass.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "e4a45a50b1e65aced7d2c3ccf14182c7fab23c4164f6f1dfd5c412c4c87ac52d",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC figuredBass: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "satz.l4.figured-bass.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "8ce062bf672f22cce98e0cae05dd896680aa3f3dd225acd8adeae9464121dcaf",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (satz.l4.figured-bass.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "satz.l4.figured-bass.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "5dc156534e0df743b7bd696cd1ab8326674002a50de5e6cfa2712f3ebef7c6c8",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC figuredBass: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "satz.l4.voice-leading.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "c88ef2cfda0919520a39d619cccd8ebe82cb04ea476ddbaddaae4ade3aa186ac",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (satz.l4.voice-leading.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "satz.l4.voice-leading.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "b5936275239397a6cb0ec21e44298d3ca6a83cfd334b379039fdf98bcf7d8833",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC voiceLeading: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "satz.l4.voice-leading.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "debf5f3f12848a3a85eebddf9534e303c5dfae4ab241f22a3da918c332d666d7",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (satz.l4.voice-leading.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "satz.l4.voice-leading.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "98df685524370608632871f8e6b7e4e4c4e8a91bde268e460f07f84c089ac23a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC voiceLeading: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "satz.l4.voice-leading.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "4e3741b88fe41a95b73e78780daf02ace93fe8f43c92bec11bcbe643ba26d210",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (satz.l4.voice-leading.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "satz.l4.voice-leading.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "d0682b4de3c5b4d82eea5c83033fc966205d244a13d983e1ac1e8efbe5459123",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC voiceLeading: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "scales.l2.keys.apply",
+      "contentVersion": 51,
+      "fingerprint": "392f303188b3ed0a0892bef0f7c0836ac3e3f9b2659fafae1bd0612e63512043",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (scales.l2.keys.apply.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "scales.l2.keys.apply.exercises",
+      "contentVersion": 51,
+      "fingerprint": "420015fe3922fc846578bd352d28864b5a1be1bbab02c31b5825ed218c1cb57a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: CONTEXT_CHOICE relative-key: Erklärung, Hinweis 2, Hinweis 3. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "scales.l2.major.apply",
+      "contentVersion": 51,
+      "fingerprint": "cd74adeec41a104e039405c166e72a939b1d6579aedcb780ce612e0222336ed4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (scales.l2.major.apply.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "scales.l2.major.apply.exercises",
+      "contentVersion": 51,
+      "fingerprint": "dd7e992989feba55f833639abd2a0e95ca23dfd3b01e867ef6611c21f543ee4e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: CONTEXT_CHOICE scale-degree: Hinweis 1. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "scales.l2.major.article",
+      "contentVersion": 51,
+      "fingerprint": "747734b87711583a7266ebdef4a70e707d615f1fb238ef70e62fb803383b54b2",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: Abschnitte entsprechen den geänderten Karten bzw. dem geänderten Abschnittstext; DE/US/GB gelesen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "scales.l2.major.card-check",
+      "contentVersion": 51,
+      "fingerprint": "f1ba9591ed9c78ea0ef16b2d7b17d367878335763d30547d37f293e3c07e954a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7 D10 (Codex-Befund): Text gegen Beispiel und Übung geprüft, DE/US/GB gelesen; Beispiel unverändert."
+    },
+    {
+      "kind": "lessons",
+      "id": "scales.l3.modes.lesson1",
+      "contentVersion": 51,
+      "fingerprint": "69831d825a82088727dce067fbd7da45bbbd5f9e7628b38f055203207570cbb9",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (scales.l3.modes.lesson1.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "scales.l3.modes.lesson1.exercises",
+      "contentVersion": 51,
+      "fingerprint": "8db3dd6363a161a1778a66fbd47ceb702db161ccd84fc10e4722676596a1f302",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC modes: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "scales.l3.modes.lesson2",
+      "contentVersion": 51,
+      "fingerprint": "e285e7c8b1e84bc92c952a7554809ace67323e300318236723138bd264d220e5",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (scales.l3.modes.lesson2.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "scales.l3.modes.lesson2.exercises",
+      "contentVersion": 51,
+      "fingerprint": "d88b141781ba98b3358dd6164c2b5783e0c46ca4d595e2c5b03ca063cb645ee7",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC modes: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "scales.l3.modes.lesson3",
+      "contentVersion": 51,
+      "fingerprint": "98a796587abad34ea6b9ba66c02337268241a5995656028130fe8318429d5cc9",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: nur über Quellen geändert (scales.l3.modes.lesson3.exercises); Titel und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "scales.l3.modes.lesson3.exercises",
+      "contentVersion": 51,
+      "fingerprint": "d428c83c068ad591c51f9fd555b353027cc18764406756e7ce282f694da7003a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K7: KNOWLEDGE_MC modes: Hinweis 2. Aufgaben, Lösungen, Wertung und Klang über 64 Seeds unverändert; geänderte Texte in DE/US/GB gelesen."
+    }
+  ]
+}

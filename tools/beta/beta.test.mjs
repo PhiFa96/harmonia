@@ -94,7 +94,9 @@ function completedStudy() {
 test('beta preparation keeps real approvals and observations open', () => {
   validateReadiness(readiness);
   validateMessages();
-  assert.ok(actualBetaProblems('web').includes('content.publishedLessons'));
+  // ADR 0090: Stufen 1–2 sind freigegeben, Inhalte blockieren die Beta nicht mehr.
+  assert.ok(!actualBetaProblems('web').includes('content.publishedLessons'));
+  assert.ok(actualBetaProblems('web').includes('channels.web'));
   assert.ok(actualBetaProblems('ios').includes('channels.ios'));
   assert.ok(betaCompletionProblems(emptyStudy(), now).includes('30–100 actual testers'));
   assert.throws(

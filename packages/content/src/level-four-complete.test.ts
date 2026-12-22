@@ -60,7 +60,11 @@ describe('Stufe 4 als interner Entwurf', () => {
       13,
     );
     expect(learningPath(catalogue, []).filter((unit) => unit.level === 4)).toHaveLength(15);
-    expect(publicCatalogue(catalogue).lessons).toHaveLength(0);
+    expect(
+      publicCatalogue(catalogue).lessons.filter((entry) =>
+        lessons.some((lesson) => lesson.id === entry.id),
+      ),
+    ).toHaveLength(0);
   });
 
   it.each(lessons.map((lesson) => lesson.id))(

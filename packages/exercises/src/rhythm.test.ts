@@ -390,7 +390,7 @@ describe('Rhythmus- und Taktaufgaben', () => {
       const meter = generateRhythm({ meters: ['3/4', '6/8'] }, createRng(1), 'METER_IDENTIFY');
       expect(choiceLabel(meter, 'meter:6/8', locale)).toContain(
         locale === 'de'
-          ? 'punktierte Viertelnote'
+          ? 'einer punktierten Viertelnote'
           : locale === 'en-GB'
             ? 'dotted crotchet'
             : 'dotted quarter note',

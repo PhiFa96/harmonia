@@ -12,6 +12,7 @@ import {
 } from '@harmonia/exercises';
 import { catalogue, curriculumPlan } from './authoring.ts';
 import { exerciseSpecSchema, publicCatalogue, resolveLesson } from './index.ts';
+import { expectOnlyStagesOneTwoPublic } from './testing/released-scope.ts';
 function required<T>(v: T | undefined): T {
   if (v === undefined) throw new Error('Fehlt');
   return v;
@@ -37,11 +38,7 @@ describe('Erste Stufe-2-Einheit', () => {
       expect(cards.some((c) => c.skillIds.includes(id))).toBe(true);
       expect(article.skillIds).toContain(id);
     }
-    expect(publicCatalogue(catalogue)).toMatchObject({
-      lessons: [],
-      knowledgeCards: [],
-      knowledgeArticles: [],
-    });
+    expectOnlyStagesOneTwoPublic(catalogue, publicCatalogue(catalogue));
   });
   it.each([
     ['bass', 8],
@@ -52,8 +49,8 @@ describe('Erste Stufe-2-Einheit', () => {
     // M5-K6 N-1d: Der Basslesesatz hat einen geänderten Hinweis 1.
     expect(lesson).toMatchObject(
       name === 'bass'
-        ? { status: 'in_pruefung', contentVersion: 40 }
-        : { status: 'in_pruefung', contentVersion: 35 },
+        ? { status: 'freigegeben', contentVersion: 40 }
+        : { status: 'freigegeben', contentVersion: 35 },
     );
     expect(lesson.exercises).toHaveLength(count);
     expect(lesson.introduction).toHaveLength(3);

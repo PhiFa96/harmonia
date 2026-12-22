@@ -106,7 +106,7 @@ describe('Klaviaturlektionen im vorhandenen Spieler', () => {
       const attempt = required(mockSave.mock.calls[0])[0];
       expect(attempt.session.lesson).toMatchObject({
         id: `notation.l1.keyboard.${name}`,
-        contentVersion: name === 'keys' ? 4 : name === 'accidentals' ? 40 : 36,
+        contentVersion: 51,
       });
       expect(attempt.summary).toMatchObject({ correct: count, answered: count, reviewTotal: 0 });
     },

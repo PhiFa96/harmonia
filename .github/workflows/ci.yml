@@ -37,8 +37,9 @@ jobs:
 
       - name: Lint und Paket-Abhängigkeiten
         # TypeScript project service retains several workspace programs; hosted runners default to a smaller heap.
+        # Since ADR 0090 the published catalogue JSON holds stages 1–2 (peak about 5.2 GB RSS locally).
         env:
-          NODE_OPTIONS: --max-old-space-size=4096
+          NODE_OPTIONS: --max-old-space-size=8192
         run: pnpm lint
 
       - name: Typprüfung

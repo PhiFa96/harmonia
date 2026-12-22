@@ -1,4 +1,4 @@
-import { realpathSync, statSync } from 'node:fs';
+import { existsSync, realpathSync, statSync } from 'node:fs';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import {
   catalogueLessonArticles,
@@ -67,6 +67,20 @@ export function createProtocol(catalogue, contentMessages, input, root) {
     logs.set(entry.id, entries);
   }
 
+  const waivers = new Map();
+  for (const waiver of log.provisionalReleases ?? []) {
+    const problems = reportProblems(waiver.reports, root);
+    if (!existsSync(resolve(root, waiver.decision)))
+      problems.push(`Entscheidung fehlt: ${waiver.decision}`);
+    invalidReports.push(...problems.map((problem) => `vorläufige Freigabe: ${problem}`));
+    if (problems.length) continue;
+    for (const id of waiver.ids) {
+      const list = waivers.get(id) ?? [];
+      list.push(waiver);
+      waivers.set(id, list);
+    }
+  }
+
   const evidence = new Map();
   async function subject({ kind, record }) {
     return {
@@ -108,20 +122,33 @@ export function createProtocol(catalogue, contentMessages, input, root) {
       ),
     );
     const blocked = current.some(({ entry }) => entry.result === 'nachbessern');
+    // ADR 0090: a documented product decision may stand in for the second round.
+    const provisional =
+      !distinct &&
+      first.some((one) => (waivers.get(record.id) ?? []).some((waiver) => one.date <= waiver.date));
     const problems = [];
     if (!first.length) problems.push('Erstdurchgang fehlt');
-    if (!second.length) problems.push('Zweitdurchgang fehlt');
+    if (provisional) {
+      // The second round is replaced by the decision, see ADR 0090.
+    } else if (!second.length) problems.push('Zweitdurchgang fehlt');
     else if (first.length && !distinct)
       problems.push(
         'Zweitdurchgang braucht eine andere Prüfkennung und ein Datum ab dem Erstdurchgang',
       );
     if (
-      (!first.length || !second.length) &&
+      (!first.length || (!second.length && !provisional)) &&
       history.some(({ entry }) => !sameRecord(entry, target))
     )
       problems.push('Prüfwert veraltet');
     if (blocked) problems.push('nachbessern protokolliert');
-    const result = { first, second, blocked, problems, complete: distinct && !blocked };
+    const result = {
+      first,
+      second,
+      blocked,
+      provisional,
+      problems,
+      complete: (distinct || provisional) && !blocked,
+    };
     evidence.set(record.id, result);
     return result;
   }
@@ -181,6 +208,7 @@ export function createProtocol(catalogue, contentMessages, input, root) {
         kind: reference.kind,
         status: reference.record.status,
         ready: proof.complete,
+        provisional: proof.provisional,
         problems: proof.problems,
         dependencies: [...graph.dependencies.get(id)]
           .sort()

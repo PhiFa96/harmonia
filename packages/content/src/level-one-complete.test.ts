@@ -19,6 +19,7 @@ import {
 import type { ExerciseItem } from '@harmonia/exercises';
 import { catalogue, curriculumPlan } from './authoring.ts';
 import { publicCatalogue, resolveLesson } from './index.ts';
+import { expectOnlyStagesOneTwoPublic } from './testing/released-scope.ts';
 const units = [
   'aural.l1.pulse-rhythm',
   'aural.l1.pitch-intervals',
@@ -85,25 +86,9 @@ describe('Vollständige interne Stufe 1', () => {
       catalogue.knowledgeArticles.filter((a) => a.skillIds.some((id) => firstSkills.has(id))),
     ).toHaveLength(13);
     expect(curriculumPlan.contentVersion).toBe(catalogue.contentVersion);
-    expect(publicCatalogue(catalogue)).toMatchObject({
-      lessons: [],
-      knowledgeCards: [],
-      knowledgeArticles: [],
-    });
+    expectOnlyStagesOneTwoPublic(catalogue, publicCatalogue(catalogue));
   });
   it('vier Einheiten haben je 8/10/12 Aufgaben, neun Karten und eigene vollständige Beispiele', () => {
-    const revised = new Set([
-      'aural.l1.pulse-rhythm.pulse',
-      'aural.l1.pulse-rhythm.choice',
-      'aural.l1.pitch-intervals.direction',
-      'aural.l1.pitch-intervals.intervals',
-      'history.l1.sources.sound',
-      'history.l1.sources.documents',
-      'history.l1.sources.context',
-      'history.l1.overview.periods',
-      'history.l1.overview.genre',
-      'history.l1.overview.observation',
-    ]);
     expect(newLessons).toHaveLength(12);
     for (const unit of units) {
       const lessons = newLessons.filter((l) => l.unitId === unit);
@@ -112,13 +97,9 @@ describe('Vollständige interne Stufe 1', () => {
       );
       for (const lesson of lessons) {
         expect(lesson).toMatchObject({
-          status: 'in_pruefung',
-          contentVersion:
-            lesson.id === 'aural.l1.pitch-intervals.intervals'
-              ? 37
-              : revised.has(lesson.id)
-                ? 36
-                : 11,
+          status: 'freigegeben',
+          // M5-K7: alle zwölf Lektionen haben geänderte Hinweise.
+          contentVersion: 51,
         });
       }
       expect(catalogue.knowledgeCards.filter((c) => c.id.startsWith(unit + '.'))).toHaveLength(9);

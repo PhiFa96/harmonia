@@ -2,7 +2,7 @@ import { choirAnswer, choirAnswerId } from '@harmonia/exercises';
 import { describe, expect, it } from 'vitest';
 import { catalogue, firstLesson } from './authoring.ts';
 import { catalogue as publishedCatalogue } from './published.ts';
-import { resolveLesson } from './catalogue.ts';
+import { publicCatalogue, resolveLesson } from './catalogue.ts';
 import {
   EvidenceError,
   learningEventSchema,
@@ -28,6 +28,7 @@ import {
   startLessonReview,
 } from '@harmonia/exercises';
 import type { ExerciseItem, LessonDefinition } from '@harmonia/exercises';
+import { withoutReleases } from './testing/released-scope.ts';
 
 function wrongAnswer(item: ExerciseItem): string {
   if (item.type === 'CHOIR_PART')
@@ -230,8 +231,10 @@ describe('Erstversuch als geprüfter Lernnachweis', () => {
         contentVersion: firstLesson.contentVersion + 1,
       }),
     ).toThrow('changed');
-    expect(() => validateLearningEvent(publishedCatalogue, event)).toThrow('changed');
-    expect(learningPath(publishedCatalogue, [])).toEqual([]);
+    const unreleased = publicCatalogue(withoutReleases(catalogue));
+    expect(() => validateLearningEvent(unreleased, event)).toThrow('changed');
+    expect(learningPath(unreleased, [])).toEqual([]);
+    expect(learningPath(publishedCatalogue, []).length).toBeGreaterThan(0);
   });
   it.each(catalogue.lessons.map((l) => l.id))(
     'reproduziert echte Aufgaben und Wiederholungen in %s',

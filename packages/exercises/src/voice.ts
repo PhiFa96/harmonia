@@ -130,10 +130,15 @@ export function generateVoiceSequence(
   };
 }
 
-export function intervalPhrase(interval: Interval, options: IntervalNameOptions): string {
+/** `full` behält auch bei der Oktave den Qualitätsnamen, etwa wenn nach der Qualität gefragt ist. */
+export function intervalPhrase(
+  interval: Interval,
+  options: IntervalNameOptions,
+  full = false,
+): string {
   const name = intervalName(interval, { ...options, showDirection: false });
   if (options.language !== 'en') return name;
-  if (interval.quality === 'P' && interval.number === 8) return 'an octave';
+  if (!full && interval.quality === 'P' && interval.number === 8) return 'an octave';
   return `${interval.quality === 'A' ? 'an' : 'a'} ${name}`;
 }
 
