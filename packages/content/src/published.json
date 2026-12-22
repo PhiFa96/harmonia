@@ -1132,137 +1132,6 @@
   ],
   "exerciseSets": [
     {
-      "id": "fundament.reading-and-listening.exercises",
-      "contentVersion": 40,
-      "status": "freigegeben",
-      "titleKey": "content.firstLesson.title",
-      "skillIds": ["notation.note-name", "interval.identify.visual", "interval.identify.aural"],
-      "exercises": [
-        {
-          "spec": {
-            "type": "NOTE_NAME",
-            "params": {
-              "clefs": ["treble"],
-              "range": { "minMidi": 60, "maxMidi": 71 },
-              "maxAccidentals": 0
-            }
-          },
-          "count": 1
-        },
-        {
-          "spec": {
-            "type": "INTERVAL_IDENTIFY_VISUAL",
-            "params": {
-              "clefs": ["treble"],
-              "range": { "minMidi": 60, "maxMidi": 79 },
-              "maxAccidentals": 1,
-              "intervals": ["m3", "M3", "P4", "P5"],
-              "direction": "up"
-            }
-          },
-          "count": 1
-        },
-        {
-          "spec": {
-            "type": "INTERVAL_IDENTIFY_AURAL",
-            "params": {
-              "clefs": ["treble"],
-              "range": { "minMidi": 60, "maxMidi": 79 },
-              "maxAccidentals": 0,
-              "intervals": ["m3", "M3", "P4", "P5"],
-              "playback": "melodic-up"
-            }
-          },
-          "count": 1
-        },
-        {
-          "spec": {
-            "type": "NOTE_NAME",
-            "params": {
-              "clefs": ["treble"],
-              "range": { "minMidi": 60, "maxMidi": 71 },
-              "maxAccidentals": 0
-            }
-          },
-          "count": 1
-        },
-        {
-          "spec": {
-            "type": "INTERVAL_IDENTIFY_VISUAL",
-            "params": {
-              "clefs": ["treble"],
-              "range": { "minMidi": 60, "maxMidi": 79 },
-              "maxAccidentals": 1,
-              "intervals": ["m3", "M3", "P4", "P5"],
-              "direction": "up"
-            }
-          },
-          "count": 1
-        },
-        {
-          "spec": {
-            "type": "INTERVAL_IDENTIFY_AURAL",
-            "params": {
-              "clefs": ["treble"],
-              "range": { "minMidi": 60, "maxMidi": 79 },
-              "maxAccidentals": 0,
-              "intervals": ["m3", "M3", "P4", "P5"],
-              "playback": "melodic-up"
-            }
-          },
-          "count": 1
-        },
-        {
-          "spec": {
-            "type": "NOTE_NAME",
-            "params": {
-              "clefs": ["treble"],
-              "range": { "minMidi": 60, "maxMidi": 71 },
-              "maxAccidentals": 0
-            }
-          },
-          "count": 1
-        },
-        {
-          "spec": {
-            "type": "INTERVAL_IDENTIFY_VISUAL",
-            "params": {
-              "clefs": ["treble"],
-              "range": { "minMidi": 60, "maxMidi": 79 },
-              "maxAccidentals": 1,
-              "intervals": ["m3", "M3", "P4", "P5"],
-              "direction": "up"
-            }
-          },
-          "count": 1
-        },
-        {
-          "spec": {
-            "type": "INTERVAL_IDENTIFY_AURAL",
-            "params": {
-              "clefs": ["treble"],
-              "range": { "minMidi": 60, "maxMidi": 79 },
-              "maxAccidentals": 0,
-              "intervals": ["m3", "M3", "P4", "P5"],
-              "playback": "melodic-up"
-            }
-          },
-          "count": 1
-        },
-        {
-          "spec": {
-            "type": "NOTE_NAME",
-            "params": {
-              "clefs": ["treble"],
-              "range": { "minMidi": 60, "maxMidi": 71 },
-              "maxAccidentals": 0
-            }
-          },
-          "count": 1
-        }
-      ]
-    },
-    {
       "id": "notation.l1.staff.anchor.exercises",
       "contentVersion": 40,
       "status": "freigegeben",
@@ -1279,38 +1148,6 @@
             }
           },
           "count": 8
-        }
-      ]
-    },
-    {
-      "id": "notation.l1.staff.positions.exercises",
-      "contentVersion": 40,
-      "status": "freigegeben",
-      "titleKey": "content.notationStart.positionsLesson",
-      "skillIds": ["notation.staff", "notation.treble-clef", "notation.treble-natural"],
-      "exercises": [
-        {
-          "spec": {
-            "type": "NOTE_NAME",
-            "params": {
-              "clefs": ["treble"],
-              "range": { "minMidi": 64, "maxMidi": 77 },
-              "maxAccidentals": 0
-            }
-          },
-          "count": 6
-        },
-        {
-          "spec": {
-            "type": "NOTE_NAME",
-            "params": {
-              "clefs": ["treble"],
-              "range": { "minMidi": 64, "maxMidi": 77 },
-              "maxAccidentals": 0,
-              "question": "staff-position"
-            }
-          },
-          "count": 4
         }
       ]
     },
@@ -1373,36 +1210,6 @@
             }
           },
           "count": 10
-        }
-      ]
-    },
-    {
-      "id": "rhythm.l1.values.fill.exercises",
-      "contentVersion": 40,
-      "status": "freigegeben",
-      "titleKey": "content.valuesStart.fillLesson",
-      "skillIds": ["rhythm.note-values", "rhythm.rests", "rhythm.measure-fill", "rhythm.barlines"],
-      "exercises": [
-        {
-          "spec": {
-            "type": "KNOWLEDGE_MC",
-            "params": { "includeRepeats": true, "presentation": "symbol", "topics": ["barlines"] }
-          },
-          "count": 4
-        },
-        {
-          "spec": {
-            "type": "KNOWLEDGE_MC",
-            "params": { "presentation": "measure-gap", "topics": ["noteValues"], "maxDots": 0 }
-          },
-          "count": 4
-        },
-        {
-          "spec": {
-            "type": "KNOWLEDGE_MC",
-            "params": { "presentation": "measure-gap", "topics": ["rests"], "maxDots": 0 }
-          },
-          "count": 4
         }
       ]
     },
@@ -1477,96 +1284,6 @@
             }
           },
           "count": 4
-        }
-      ]
-    },
-    {
-      "id": "aural.l1.pitch-intervals.intervals.exercises",
-      "contentVersion": 37,
-      "status": "freigegeben",
-      "titleKey": "content.auralPitchStart.lesson3",
-      "skillIds": ["aural.third-fourth-fifth"],
-      "exercises": [
-        {
-          "spec": {
-            "type": "INTERVAL_IDENTIFY_AURAL",
-            "params": {
-              "clefs": ["treble"],
-              "range": { "minMidi": 64, "maxMidi": 77 },
-              "maxAccidentals": 0,
-              "intervals": ["m3", "M3"],
-              "playback": "melodic-up"
-            }
-          },
-          "count": 3
-        },
-        {
-          "spec": {
-            "type": "INTERVAL_IDENTIFY_AURAL",
-            "params": {
-              "clefs": ["treble"],
-              "range": { "minMidi": 64, "maxMidi": 77 },
-              "maxAccidentals": 0,
-              "intervals": ["P4", "P5"],
-              "playback": "melodic-up"
-            }
-          },
-          "count": 3
-        },
-        {
-          "spec": {
-            "type": "INTERVAL_IDENTIFY_AURAL",
-            "params": {
-              "clefs": ["treble"],
-              "range": { "minMidi": 64, "maxMidi": 77 },
-              "maxAccidentals": 0,
-              "intervals": ["m3", "M3", "P4", "P5"],
-              "playback": "melodic-up"
-            }
-          },
-          "count": 6
-        }
-      ]
-    },
-    {
-      "id": "history.l1.sources.documents.exercises",
-      "contentVersion": 36,
-      "status": "freigegeben",
-      "titleKey": "content.historySourcesStart.lesson2",
-      "skillIds": ["history.source-types"],
-      "exercises": [
-        { "spec": { "type": "KNOWLEDGE_MC", "params": { "topics": ["sourceTypes"] } }, "count": 4 },
-        {
-          "spec": { "type": "MATCH", "params": { "topics": ["sourceTypes"], "count": 3 } },
-          "count": 6
-        }
-      ]
-    },
-    {
-      "id": "history.l1.sources.context.exercises",
-      "contentVersion": 36,
-      "status": "freigegeben",
-      "titleKey": "content.historySourcesStart.lesson3",
-      "skillIds": ["history.context"],
-      "exercises": [
-        { "spec": { "type": "KNOWLEDGE_MC", "params": { "topics": ["context"] } }, "count": 6 },
-        { "spec": { "type": "MATCH", "params": { "topics": ["context"], "count": 3 } }, "count": 6 }
-      ]
-    },
-    {
-      "id": "history.l1.overview.genre.exercises",
-      "contentVersion": 36,
-      "status": "freigegeben",
-      "titleKey": "content.historyOverviewStart.lesson2",
-      "skillIds": ["history.genre-function"],
-      "exercises": [
-        {
-          "spec": { "type": "KNOWLEDGE_MC", "params": { "topics": ["genreContext"] } },
-          "count": 4
-        },
-        {
-          "spec": { "type": "MATCH", "params": { "topics": ["genreContext"], "count": 3 } },
-          "count": 6
         }
       ]
     },
@@ -1756,65 +1473,6 @@
       ]
     },
     {
-      "id": "intervals.l2.qualities-build.foundation.exercises",
-      "contentVersion": 34,
-      "status": "freigegeben",
-      "titleKey": "content.levelTwoQualitiesBuild.lesson0",
-      "skillIds": ["interval.simple-qualities"],
-      "exercises": [
-        {
-          "spec": {
-            "type": "INTERVAL_IDENTIFY_VISUAL",
-            "params": {
-              "clefs": ["treble"],
-              "range": { "minMidi": 60, "maxMidi": 84 },
-              "maxAccidentals": 1,
-              "intervals": [
-                "P1",
-                "m2",
-                "M2",
-                "m3",
-                "M3",
-                "P4",
-                "A4",
-                "d5",
-                "P5",
-                "m6",
-                "M6",
-                "m7",
-                "M7",
-                "P8"
-              ],
-              "direction": "up"
-            }
-          },
-          "count": 8
-        }
-      ]
-    },
-    {
-      "id": "intervals.l2.qualities-build.apply.exercises",
-      "contentVersion": 34,
-      "status": "freigegeben",
-      "titleKey": "content.levelTwoQualitiesBuild.lesson2",
-      "skillIds": ["interval.enharmonic-distinction"],
-      "exercises": [
-        {
-          "spec": {
-            "type": "INTERVAL_IDENTIFY_VISUAL",
-            "params": {
-              "clefs": ["treble"],
-              "range": { "minMidi": 60, "maxMidi": 84 },
-              "maxAccidentals": 1,
-              "intervals": ["A4", "d5", "M3", "d4"],
-              "direction": "up"
-            }
-          },
-          "count": 12
-        }
-      ]
-    },
-    {
       "id": "intervals.l2.inversion.apply.exercises",
       "contentVersion": 34,
       "status": "freigegeben",
@@ -1979,28 +1637,6 @@
           "spec": {
             "type": "CONTEXT_CHOICE",
             "params": { "topics": ["chord-member"], "rootPosition": true }
-          },
-          "count": 8
-        }
-      ]
-    },
-    {
-      "id": "aural.l2.melody.foundation.exercises",
-      "contentVersion": 37,
-      "status": "freigegeben",
-      "titleKey": "content.levelTwoMelody.lesson0",
-      "skillIds": ["aural.simple-intervals"],
-      "exercises": [
-        {
-          "spec": {
-            "type": "INTERVAL_IDENTIFY_AURAL",
-            "params": {
-              "clefs": ["treble"],
-              "range": { "minMidi": 60, "maxMidi": 84 },
-              "maxAccidentals": 1,
-              "intervals": ["m2", "M2", "m3", "M3", "P4", "P5", "m6", "M6", "m7", "M7", "P8"],
-              "playback": "melodic-up"
-            }
           },
           "count": 8
         }
@@ -6894,34 +6530,6 @@
       "exerciseSetIds": ["rhythm.l2.dotted-tied.apply.exercises"]
     },
     {
-      "id": "intervals.l2.qualities-build.foundation",
-      "contentVersion": 34,
-      "status": "freigegeben",
-      "titleKey": "content.levelTwoQualitiesBuild.lesson0",
-      "unitId": "intervals.l2.qualities-build",
-      "skillIds": ["interval.simple-qualities"],
-      "introductionCardIds": [
-        "intervals.l2.qualities-build.card-number",
-        "intervals.l2.qualities-build.card-families",
-        "intervals.l2.qualities-build.card-qualities"
-      ],
-      "exerciseSetIds": ["intervals.l2.qualities-build.foundation.exercises"]
-    },
-    {
-      "id": "intervals.l2.qualities-build.apply",
-      "contentVersion": 34,
-      "status": "freigegeben",
-      "titleKey": "content.levelTwoQualitiesBuild.lesson2",
-      "unitId": "intervals.l2.qualities-build",
-      "skillIds": ["interval.enharmonic-distinction"],
-      "introductionCardIds": [
-        "intervals.l2.qualities-build.card-tritone",
-        "intervals.l2.qualities-build.card-third-fourth",
-        "intervals.l2.qualities-build.card-context"
-      ],
-      "exerciseSetIds": ["intervals.l2.qualities-build.apply.exercises"]
-    },
-    {
       "id": "scales.l2.key-reading.lesson",
       "contentVersion": 38,
       "status": "freigegeben",
@@ -7004,21 +6612,6 @@
         "scales.l2.keys.card-nearby"
       ],
       "exerciseSetIds": ["scales.l2.keys.practice.exercises"]
-    },
-    {
-      "id": "aural.l2.melody.foundation",
-      "contentVersion": 37,
-      "status": "freigegeben",
-      "titleKey": "content.levelTwoMelody.lesson0",
-      "unitId": "aural.l2.melody",
-      "skillIds": ["aural.simple-intervals"],
-      "introductionCardIds": [
-        "aural.l2.melody.card-seconds",
-        "aural.l2.melody.card-thirds-sixths",
-        "aural.l2.melody.card-frame"
-      ],
-      "exerciseSetIds": ["aural.l2.melody.foundation.exercises"],
-      "distinctTasks": true
     },
     {
       "id": "history.l2.jazz-pop-sources.foundation",

@@ -854,8 +854,23 @@ export function exerciseFeedback(
   };
 }
 
-function narrowChoices(choices: readonly string[], answer: string): string[] {
-  const distractor = choices.find((choice) => choice !== answer);
+/** FNV-1a mit Nachmischung; nur für eine feste, positionsunabhängige Auswahl. */
+function stableHash(text: string): number {
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < text.length; index += 1)
+    hash = Math.imul(hash ^ text.charCodeAt(index), 0x01000193);
+  hash = Math.imul(hash ^ (hash >>> 16), 0x85ebca6b);
+  return (hash ^ (hash >>> 13)) >>> 0;
+}
+
+/**
+ * Lösung und ein Ablenker in Anzeigereihenfolge. Der Ablenker folgt fest aus der Aufgabe, aber
+ * nicht aus seiner Position: Mit der ersten falschen Option stünde die Lösung sonst meist hinten.
+ */
+function narrowChoices(item: { readonly choices: readonly string[] }, answer: string): string[] {
+  const { choices } = item;
+  const others = choices.filter((choice) => choice !== answer);
+  const distractor = others[stableHash(JSON.stringify(item)) % Math.max(1, others.length)];
   return choices.filter((choice) => choice === distractor || choice === answer);
 }
 
@@ -1080,9 +1095,14 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
             : item.presentation === 'score'
               ? 'exercise.keyScoreHint1'
               : 'exercise.keyHint1'
-          : item.pitch.alter === 0
-            ? 'exercise.keyHint2_natural'
-            : 'exercise.keyHint2',
+          : item.presentation === 'score'
+            ? // Der Name ist aus dem Notenbild zu lesen; der Hinweis nennt ihn nicht.
+              item.pitch.alter === 0
+              ? 'exercise.keyScoreHint2_natural'
+              : 'exercise.keyScoreHint2'
+            : item.pitch.alter === 0
+              ? 'exercise.keyHint2_natural'
+              : 'exercise.keyHint2',
       values: {},
     };
   if ('pitch' in item)
@@ -1140,9 +1160,7 @@ export function hintText(item: ExerciseItem, hint: ExerciseHint, locale: TextLoc
     ).message;
   if (hint.key === 'solution') return '';
   if (hint.key === 'exercise.choiceHint2') {
-    // Die Generierung mischt die Optionen mit dem Aufgaben-Seed. Dieselbe Reihenfolge
-    // bestimmt den Ablenker und verhindert eine feste Position der richtigen Antwort.
-    const choices = narrowChoices(item.choices, expectedAnswer(item));
+    const choices = narrowChoices(item, expectedAnswer(item));
     if (choices.length < 2) return hintText(item, exerciseHints(item, 1), locale);
     const candidates = choices.map((choice) => choiceLabel(item, choice, locale)).join(' / ');
     return translate(locale, hint.key, { candidates });
@@ -1542,7 +1560,7 @@ function knowledgeValues(item: KnowledgeExerciseItem, locale: TextLocale) {
         .join('; '),
     };
   }
-  const candidates = narrowChoices(item.choices, knowledgeFactId(item.fact))
+  const candidates = narrowChoices(item, knowledgeFactId(item.fact))
     .map((id) => knowledgeChoiceFact(item, id))
     .filter((fact): fact is KnowledgeFact => !!fact);
   return {

@@ -97,7 +97,7 @@ export const enGB = {
     'contextExplain_fifth-neighbour':
       'Neighbouring circle-of-fifths positions differ by exactly one signature step. Tonic and mode are considered together.',
     'contextHint2_popular-source_programme':
-      'A programme is printed before the event. On its own it does not show that everything took place as planned.',
+      'Is a programme printed before or after the event? Consider what it therefore cannot know yet.',
     'contextHint2_jazz-source':
       'A recording documents its recorded sound; a programme an announcement; a report its author’s view.',
     listeningExplanation_observation:

@@ -56,8 +56,8 @@ describe('M5-K7: Befunde der Fachprüfung mit Codex', () => {
         diatonic: true,
       },
     })) {
-      expect(exercisePrompt(item, 'de')).toContain('in enger Lage');
-      expect(exercisePrompt(item, 'en-US')).toContain('in close position');
+      expect(exercisePrompt(item, 'de')).toMatch(/in Grundstellung und enger Lage.*Basston/u);
+      expect(exercisePrompt(item, 'en-US')).toMatch(/in root position, close position.*bass note/u);
       expect(hint(item, 2, 'en-US')).toMatch(/you need a \w+ third and a \w+ fifth\./);
       expect(hint(item, 2, 'de')).toMatch(/brauchst du eine \S+ Terz und eine \S+ Quinte\./);
     }
@@ -162,8 +162,15 @@ describe('M5-K7: Befunde der Fachprüfung mit Codex', () => {
     for (const item of items({
       type: 'KEY_FIND',
       params: { ...staff, range: { minMidi: 57, maxMidi: 84 }, presentation: 'score' },
-    }))
-      expect(hint(item, 1, 'de')).toContain('nächstgelegene C');
+    })) {
+      if (item.type !== 'KEY_FIND') throw new Error('Tastenaufgabe erwartet');
+      // Der Zielton kann selbst ein C sein; der Name steht erst in der Lösung.
+      expect(hint(item, 1, 'de')).toContain('genau dort, darüber oder darunter');
+      expect(hint(item, 2, 'de')).not.toMatch(/Gesucht ist|Suche zuerst [A-H]\./u);
+      expect(hint(item, 2, 'de')).toContain(
+        item.pitch.alter === 0 ? 'bis zum gelesenen Ton' : 'des gelesenen Stammtons',
+      );
+    }
     for (const item of items({
       type: 'KEY_FIND',
       params: {
@@ -250,6 +257,52 @@ describe('M5-K7: Befunde der Fachprüfung mit Codex', () => {
     })) {
       expect(feedback(item, 'de')).toMatch(/ergeben eine (große Terz|reine Oktave)/u);
       expect(feedback(item, 'en-US')).toMatch(/give a (major third|perfect octave)/u);
+    }
+  });
+
+  it('Gegenprüfung G10: Der Zweierhinweis verrät die Lösung nicht durch die Reihenfolge', () => {
+    const specs: readonly ExerciseSpec[] = [
+      { type: 'KNOWLEDGE_MC', params: { topics: ['noteValues'] } },
+      {
+        type: 'CHORD_IDENTIFY',
+        params: {
+          ...staff,
+          types: ['major', 'minor', 'diminished', 'augmented'],
+          inversions: [0],
+          presentation: 'visual',
+        },
+      },
+    ];
+    for (const spec of specs) {
+      let first = 0;
+      const all = items(spec, 400);
+      for (const item of all) {
+        if (!('choices' in item)) throw new Error('Auswahlaufgabe erwartet');
+        const answer = choiceLabel(item, expectedAnswer(item), 'de');
+        const text = hint(item, 2, 'de');
+        const pair = item.choices
+          .map((choice) => choiceLabel(item, choice, 'de'))
+          .filter((label) => text.includes(label))
+          .sort((left, right) => text.indexOf(left) - text.indexOf(right));
+        expect(pair).toContain(answer);
+        expect(text).toBe(hint(item, 2, 'de'));
+        if (text.indexOf(answer) === Math.min(...pair.map((label) => text.indexOf(label)))) first++;
+      }
+      expect(first / all.length).toBeGreaterThan(0.4);
+      expect(first / all.length).toBeLessThan(0.6);
+    }
+  });
+  it('Gegenprüfung G7: Der Quellenhinweis wiederholt keine Antwortoption', () => {
+    for (const item of items({ type: 'CONTEXT_CHOICE', params: { topics: ['popular-source'] } }))
+      expect(hint(item, 2, 'de')).toMatch(/\?|Überlege/u);
+  });
+  it('Gegenprüfung G9: Das Vorzeichen wird nur bei Bedarf angepasst', () => {
+    for (const item of items({
+      type: 'INTERVAL_BUILD',
+      params: { ...staff, intervals: ['P5', 'M3'], direction: 'up' },
+    })) {
+      expect(hint(item, 2, 'de')).toContain('falls nötig');
+      expect(hint(item, 2, 'en-GB')).toContain('if needed');
     }
   });
 });

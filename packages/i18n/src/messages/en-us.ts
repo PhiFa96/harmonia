@@ -1168,9 +1168,9 @@ export const enUS = {
     listeningMajorScale: 'Major scale',
     listeningMinorScale: 'Natural minor',
     question_CHORD_DIATONIC:
-      'Build the diatonic triad on degree {{degree}} in {{key}} in close position. Given root: {{bass}}.',
+      'Build the diatonic triad on degree {{degree}} in {{key}} in $t(glossary:rootPosition), close position. Given $t(glossary:bassNote_one): {{bass}}.',
     question_CHORD_DIATONIC_minor:
-      'Build the diatonic triad on degree {{degree}} in {{key}} in close position. Use natural minor; given root: {{bass}}.',
+      'Build the diatonic triad on degree {{degree}} in {{key}} in $t(glossary:rootPosition), close position. Use natural minor; given $t(glossary:bassNote_one): {{bass}}.',
     'question_listening_rhythm-choice-dotted':
       'Which complete score matches the dotted rhythm you heard?',
     'question_listening_pulse-subdivision':
@@ -1553,15 +1553,15 @@ export const enUS = {
     'contextHint1_popular-source':
       'Ask whether the source documents sound, an announcement, a view or distribution.',
     'contextHint2_popular-source_recording':
-      'A recording preserves what sounded in this performance. On its own it says nothing about other performances or how the work was created.',
+      'Imagine playing the recording: what could you check for yourself, and what would another source have to tell you?',
     'contextHint2_popular-source_programme':
-      'A program is printed before the event. On its own it does not show that everything took place as planned.',
+      'Is a program printed before or after the event? Consider what it therefore cannot know yet.',
     'contextHint2_popular-source_report':
-      'A report conveys what its author noticed and how the author judged it.',
+      'A report has an author. Consider whether another person in the audience might describe the same thing differently.',
     'contextHint2_popular-source_broadcast':
-      'A broadcast shows that music was distributed through this medium, not automatically when or for whom the work was created.',
+      'What follows from the mere fact that this broadcast took place? Keep that apart from how the music was created and received.',
     'contextHint2_popular-source_stream':
-      'A stream shows that music was distributed through this medium, not automatically when or for whom the work was created.',
+      'What follows from the mere fact that this stream existed? Keep that apart from how the music was created and received.',
     'contextExplain_popular-source':
       'Recording, media channel and composition are different levels. The answer stays at the level actually documented.',
     'contextQuestion_source-comparison':
@@ -1676,7 +1676,7 @@ export const enUS = {
       'Stored sound is played back; it can contain voices, instruments or electronic sounds.',
     knowledgeHistory_soundSources_electronic: '$t(glossary:electronicSound_cap)',
     knowledgeHistoryDefinition_soundSources_electronic:
-      'The sound first arises as a signal inside a device or program, not from vibrating vocal folds, strings or air columns and not from something stored earlier.',
+      'The sound first arises as a signal inside a device or program, not from vibrating vocal folds, strings or air columns and not by simply playing back a finished recording.',
     knowledgeHint_sourceTypes:
       'Read the described property carefully. Distinguish the term from related categories and consider the limits of the source.',
     knowledgeHistory_sourceTypes_score: '$t(glossary:scoreSource_one_cap)',
@@ -1708,7 +1708,7 @@ export const enUS = {
     knowledgeHint_periods:
       'Read the described property carefully. Distinguish the term from related categories and consider the limits of the source.',
     knowledgeHint_ORDER_periods:
-      'First find the earliest and the latest period. Place the others between them and check the requested direction.',
+      'First find the earliest and the latest period. Place the rest between them and check the requested direction.',
     knowledgeHistory_periods_medieval: '$t(glossary:medieval_cap)',
     knowledgeHistoryDefinition_periods_medieval:
       'In this broad overview of European art music, roughly 500–1400; boundaries vary by region and topic.',
@@ -2220,13 +2220,17 @@ export const enUS = {
     keyNameHint1:
       'Find the $t(glossary:twoBlackKeys_other): C is immediately to their left, and D is between their keys. Count along the white keys to the requested $t(glossary:naturalNote_one) in the shown range.',
     keyScoreHint1:
-      'First read the $t(glossary:clef_one) and the note position, including its $t(glossary:ledgerLine_other). Work out the complete $t(glossary:noteName_one). Find the nearest C on the $t(glossary:keyboard_one), then move up or down to the matching key.',
+      'First read the $t(glossary:clef_one) and the note position, including its $t(glossary:ledgerLine_other). Work out the complete $t(glossary:noteName_one). Take a C on the $t(glossary:keyboard_one) as your reference and decide whether your note is exactly there, above it or below it.',
     keyHint2_natural:
       'You are looking for the white key {{natural}}. C is immediately to the left of a group of two black keys, F immediately to the left of a group of three. Count the white keys from there.',
+    keyScoreHint2_natural:
+      'C is immediately to the left of a group of two black keys, F immediately to the left of a group of three. Count the white keys from there to the note you read, and check its octave.',
+    keyScoreHint2:
+      'First find the white key of the natural note you read. {{alteration}} Moving to the immediately adjacent key is one $t(glossary:semitone_one), including between E and F and between B and C.',
     keyHint2:
       'First find {{natural}}. {{alteration}} Moving to the immediately adjacent key is one $t(glossary:semitone_one), including between E and F and between B and C.',
     buildHint2:
-      'The pitch distance is {{distance}}. First count the letter names in the requested direction, including the starting note. Then adjust the target note’s accidental.',
+      'The pitch distance is {{distance}}. First count the letter names in the requested direction, including the starting note. Then adjust the target note’s accidental if needed.',
     inputSolution: 'This is the solution',
     staffInputHint:
       'Tap the empty measure or adjust the rest with your screen reader. Drag to move your note. Choose its accidental with the controls below.',

@@ -25,8 +25,7 @@
       "card8Body": "Die reine Quarte umfasst fünf Halbtöne, die reine Quinte sieben. Beide Aufgaben spielen die Töne nacheinander aufwärts, nicht gleichzeitig. Vergleiche den Abstand zum ersten Ton. Die Klangquelle kann in einer anderen Tonlage beginnen; der Intervallname hängt vom Verhältnis der beiden Töne ab, nicht von einem absoluten Tonnamen.",
       "card8Example1": "e¹–a¹: reine Quarte.",
       "card8Example2": "e¹–h¹: reine Quinte.",
-      "card8Title": "Reine Quarte und Quinte aufwärts hören",
-      "lesson3": "Terz, Quarte und Quinte aufwärts hören"
+      "card8Title": "Reine Quarte und Quinte aufwärts hören"
     },
     "auralRhythmStart": {
       "articleTitle": "Puls und kurze Rhythmen hören",
@@ -244,7 +243,6 @@
       "notesBody": "Ein $t(glossary:staff_one) hat fünf Linien. Zwischenräume und Hilfslinien setzen die Tonfolge C, D, E, F, G, A, H fort. Im $t(glossary:trebleClef_one) liegt g¹ auf der zweiten Linie von unten. Ein $t(glossary:sharp_one) erhöht, ein $t(glossary:flat_one) erniedrigt einen Ton um einen $t(glossary:semitone_one). Das erniedrigte H heißt auf Deutsch B.",
       "notesTitle": "Notennamen im Violinschlüssel",
       "referenceG": "g¹ auf der zweiten Linie",
-      "title": "Noten und Intervalle entdecken",
       "unitTitle": "Noten lesen und hören"
     },
     "firstQualityStart": {
@@ -303,8 +301,7 @@
       "card8Title": "Herkunftsangabe und Schlussfolgerung markieren",
       "card9Body": "Wenn Belege fehlen oder einander widersprechen, ist $t(glossary:uncertainty) eine korrekte Beschreibung. Du musst keinen Aufführungsort und keine Epoche erraten. Prüfe, ob eine Aussage wirklich durch Hören oder eine passende Quelle gestützt ist. Im eigenen Klaviermodell sind Tonanfänge und gleichzeitige Töne überprüfbar; eine historische Herkunft ist nicht behauptet. So bleibt die Beobachtung präzise und die Geschichte quellenbezogen.",
       "card9Example1": "Ein gemeinsamer Einsatz belegt noch keine historische Herkunft. Eigenes Klavier-Lehrmodell.",
-      "card9Title": "Offene Fragen ausdrücklich benennen",
-      "lesson2": "Gattung, Besetzung und Anlass trennen"
+      "card9Title": "Offene Fragen ausdrücklich benennen"
     },
     "historySourcesStart": {
       "card1Body": "Eine $t(glossary:voice_one) entsteht beim Singen durch schwingende Stimmlippen. Ein $t(glossary:instrument_one) nutzt beispielsweise eine schwingende Saite, Membran oder Luftsäule. Elektronische Geräte können Audiosignale erzeugen. Dies sind Beschreibungen der Erzeugung, keine gegenseitig ausschließenden Etiketten für eine ganze Aufnahme: Eine Darbietung kann mehrere Klangquellen verbinden.",
@@ -327,9 +324,7 @@
       "card8Title": "Komposition, Aufführung und Aufnahme datieren",
       "card9Body": "Der $t(glossary:occasion_one) benennt das Ereignis, etwa eine Hochzeit oder ein Benefizkonzert. Die $t(glossary:author) fragt danach, wer Musik oder Bericht verfasste. Ausführende, Komponierende und berichtende Personen können verschieden sein. Im fiktiven Beispiel ist „Benefizkonzert“ der Anlass. Diese Kategorien helfen, Quellen gezielt zu lesen und unbelegte Vermutungen als solche zu erkennen.",
       "card9Example1": "Fiktive Unterrichtsangabe: Anlass Benefizkonzert. Eigenes Klavier-Lehrmodell.",
-      "card9Title": "Anlass und Urheberschaft zuordnen",
-      "lesson2": "Notentext, Aufnahme und Bericht einordnen",
-      "lesson3": "Ort, Zeit und Anlass einer Quelle zuordnen"
+      "card9Title": "Anlass und Urheberschaft zuordnen"
     },
     "intervalSizeStart": {
       "articleTitle": "Intervallnummer, Richtung und Bewegung lesen",
@@ -583,7 +578,6 @@
       "frameBody": "Reine Quarte, Quinte und Oktave umfassen fünf, sieben und zwölf Halbtonschritte. Die kleine Septime liegt zwei, die große einen Halbtonschritt unter der Oktave. Klanggleiche Schreibweisen wie übermäßige Quarte und verminderte Quinte werden hier nicht gegeneinander angeboten.",
       "frameCaption": "Quarte, Quinte, kleine/große Septime und Oktave",
       "frameTitle": "Quarte, Quinte, Septime und Oktave",
-      "lesson0": "Einfache Intervalle hören",
       "locateBody": "Gefragt ist die Position des geänderten Tons, nicht sein absoluter Name. Vergleiche A und B Ton für Ton. Wenn nur die dritte Höhe anders klingt, wähle Ton 3. Bei Bedarf hörst du beide Quellen erneut; die Trennpause gehört nicht zur Melodie.",
       "locateCaption": "G statt F an Position 3 im zweiten Modell",
       "locateTitle": "Die geänderte Stelle lokalisieren",
@@ -703,8 +697,6 @@
       "familiesBody": "Prime, Quarte, Quinte und Oktave gehören zu den reinen Klassen. Sekunde, Terz, Sexte und Septime unterscheiden zunächst klein und groß. Übermäßige und verminderte Veränderungen sind in beiden Familien möglich. In dieser Einheit lernst du einfache Intervalle bis zur Oktave.",
       "familiesCaption": "Reine Quarte: vier Stammtöne, fünf Halbtonschritte",
       "familiesTitle": "Rein oder klein und groß",
-      "lesson0": "Intervallnummer und Qualität",
-      "lesson2": "Enharmonische Intervalle unterscheiden",
       "numberBody": "Die $t(glossary:intervalQuality_one) braucht sowohl Stammtonabstand als auch Halbtonabstand. Zähle für die Nummer beide Endtöne mit. C–E ist eine Terz; C–F eine Quarte. Prüfe anschließend die klingenden Schritte. Eine einzelne Halbtonzahl bestimmt die vollständige Schreibweise des Intervalls nicht.",
       "numberCaption": "C–E: Nummer 3 und vier Halbtonschritte",
       "numberTitle": "Zwei Abstände gemeinsam prüfen",
@@ -823,7 +815,6 @@
       "neighborsBody": "Wechsle im $t(glossary:staff_one) von einer Linie zum nächsten Zwischenraum oder umgekehrt: So gelangst du zum nächsten $t(glossary:naturalNote_one). Unter g¹ liegt f¹ im ersten Zwischenraum; darüber liegen a¹ im zweiten Zwischenraum und h¹ auf der dritten Linie. Lies das Beispiel als F, G, A, H. Die Aufgaben dieser Lektion bleiben bei diesen vier Tonnamen. Im Englischen heißt der deutsche Ton H B.",
       "neighborsCaption": "Nachbartöne: f¹–g¹–a¹–h¹",
       "neighborsTitle": "Von G zu den Nachbartönen",
-      "positionsLesson": "Linien und Zwischenräume",
       "readingArticle": "Für jede neue Note prüfst du zuerst den $t(glossary:clef_one), dann die Position des Notenkopfs und schließlich die Buchstabenfolge. Gehe Schritt für Schritt vom bekannten G aus oder verwende bereits sicher gelernte Linien- und Zwischenraumtöne. Prüfe deinen Tonnamen am Klangbeispiel, ohne ihn allein aus dem Klang erraten zu müssen. Kleine regelmäßige Sätze bauen Sicherheit auf; ein längerer gemischter Satz festigt dieselben Grundlagen. Die Aufgaben werden bei jedem Durchgang neu erzeugt. Ein Fehler erzeugt am Ende eine andere geschriebene Note, damit du die Zählweise erneut anwendest.",
       "readingBody": "Prüfe zuerst den $t(glossary:clef_one). Finde dann die Linie oder den Zwischenraum des Notenkopfs. Gehe vom bekannten G auf der zweiten Linie bis zur gesuchten Position und zähle die $t(glossary:naturalNote_other). Höre das Beispiel erst an, wenn du möchtest. Lies zunächst G, A, H, C, D, C, H, A; das Klangbeispiel spielt dieselbe Folge. Hinweise erklären die Zählweise, und Fehler werden anschließend mit neuen Noten wiederholt.",
       "readingCaption": "Tonfolge: g¹–a¹–h¹–c²–d²–c²–h¹–a¹",
@@ -967,7 +958,6 @@
       "capacityCaption": "2 + 1 + 1 = 4 Viertelwerte",
       "capacityTitle": "Für diese Aufgaben passen vier Viertel in einen Takt",
       "eighthCaption": "Acht Achtel: zwei Töne pro Viertelschlag",
-      "fillLesson": "Takte vollständig ergänzen",
       "halfRestCaption": "Zwei Schläge Stille, dann ein Ton für zwei Schläge",
       "longRestsBody": "Eine $t(glossary:rest_one) bedeutet: Für ihre Dauer bleibt diese Stimme still. Der $t(glossary:pulse) läuft weiter. Die $t(glossary:rests.whole_one) hängt als Rechteck unter einer Linie; die $t(glossary:rests.half_one) sitzt als Rechteck auf einer Linie. Im Notensystem hängt die ganze Pause an der vierten Linie von unten, die halbe sitzt auf der dritten. In einzelnen Übungszeichen bleibt eine kurze Bezugslinie sichtbar. Hier im Vier-Viertel-Takt dauern sie vier beziehungsweise zwei Viertelschläge. Das Zeichen der ganzen Pause kann auch einen ganzen Takt Stille unabhängig von der Taktart anzeigen; diese Sonderfunktion verwenden wir hier nur im Vier-Viertel-Takt. Das erste Klangbeispiel bleibt vollständig still; zähle vier Schläge mit.",
       "longRestsTitle": "Stille hat eine genaue Dauer",
@@ -1010,8 +1000,7 @@
       "card8Body": "A perfect fourth spans five $t(glossary:semitone_other); a perfect fifth spans seven. These questions play pitches in ascending sequence rather than simultaneously. Compare the distance from the first pitch. The example can start in a different register; the interval name depends on the relationship, not an absolute note name.",
       "card8Example1": "E4–A4: perfect fourth.",
       "card8Example2": "E4–B4: perfect fifth.",
-      "card8Title": "Hear ascending perfect fourths and fifths",
-      "lesson3": "Hear ascending thirds, fourths and fifths"
+      "card8Title": "Hear ascending perfect fourths and fifths"
     },
     "auralRhythmStart": {
       "articleTitle": "Hear pulse and short rhythms",
@@ -1229,7 +1218,6 @@
       "notesBody": "A $t(glossary:staff_one) has five lines. Spaces and ledger lines continue the sequence C, D, E, F, G, A, B. In the $t(glossary:trebleClef_one), G4 is on the second line from the bottom. A $t(glossary:sharp_one) raises a note by one $t(glossary:semitone_one); a $t(glossary:flat_one) lowers it by one $t(glossary:semitone_one).",
       "notesTitle": "Note names in the treble clef",
       "referenceG": "G4 on the second line",
-      "title": "Discover notes and intervals",
       "unitTitle": "Read and hear notes"
     },
     "firstQualityStart": {
@@ -1288,8 +1276,7 @@
       "card8Title": "Identify source label and inference",
       "card9Body": "When evidence is missing or contradictory, $t(glossary:uncertainty) is an accurate description. You do not need to guess a venue or period. Check whether a statement is supported by hearing or an appropriate source. Starts and simultaneous pitches can be checked in the original piano model; historical provenance is not claimed. This keeps observation precise and history connected to sources.",
       "card9Example1": "A joint start does not establish historical provenance. Original piano teaching model.",
-      "card9Title": "Identify open questions explicitly",
-      "lesson2": "Distinguish genre, forces and occasion"
+      "card9Title": "Identify open questions explicitly"
     },
     "historySourcesStart": {
       "card1Body": "A $t(glossary:voice_one) is produced in singing by vibrating vocal folds. An $t(glossary:instrument_one) uses a vibrating string, membrane or air column, for example. Electronic devices can generate audio signals. These describe production rather than mutually exclusive labels for an entire recording: one performance can combine several sound sources.",
@@ -1312,9 +1299,7 @@
       "card8Title": "Date composition, performance and recording separately",
       "card9Body": "The $t(glossary:occasion_one) names the event, such as a wedding or benefit concert. $t(glossary:author_cap) asks who wrote the music or report. Performers, composers and reporters can be different people. In the fictional example, “benefit concert” is the occasion. These categories help read sources purposefully and identify unsupported guesses.",
       "card9Example1": "Fictional teaching information: occasion benefit concert. Original piano teaching model.",
-      "card9Title": "Identify occasion and authorship",
-      "lesson2": "Identify scores, recordings and reports",
-      "lesson3": "Identify place, time and occasion in a source"
+      "card9Title": "Identify occasion and authorship"
     },
     "intervalSizeStart": {
       "articleTitle": "Read interval number, direction and motion",
@@ -1568,7 +1553,6 @@
       "frameBody": "Perfect fourth, fifth and octave span five, seven and twelve semitones. Minor seventh lies two semitones below the octave; major seventh lies one below. Sounding equivalents such as augmented fourth and diminished fifth are not offered against each other here.",
       "frameCaption": "Fourth, fifth, minor/major seventh and octave",
       "frameTitle": "Fourth, fifth, seventh and octave",
-      "lesson0": "Hear simple intervals",
       "locateBody": "The question asks for the changed note’s position rather than its absolute name. Compare A and B note by note. If only pitch three differs, choose note 3. Replay both sources if needed; the separating pause is not part of the melody.",
       "locateCaption": "G replaces F at position 3 in the second model",
       "locateTitle": "Locate the changed position",
@@ -1688,8 +1672,6 @@
       "familiesBody": "Unison, fourth, fifth and octave belong to the perfect classes. Second, third, sixth and seventh initially distinguish minor and major. Augmented and diminished alterations are possible in both families. This unit covers simple intervals through the octave.",
       "familiesCaption": "Perfect fourth: four letter names, five semitones",
       "familiesTitle": "Perfect or minor and major",
-      "lesson0": "Interval number and quality",
-      "lesson2": "Distinguish enharmonic intervals",
       "numberBody": "The $t(glossary:intervalQuality_one) requires both letter-name distance and semitone distance. Include both endpoints when counting the number. C–E is a third; C–F is a fourth. Then check sounding steps. A semitone count alone does not determine an interval’s full spelling.",
       "numberCaption": "C–E: number 3 and four semitones",
       "numberTitle": "Check two distances together",
@@ -1808,7 +1790,6 @@
       "neighborsBody": "Move from a line to the next space or from a space to the next line: you reach the next $t(glossary:naturalNote_one). Below G4 is F4 in the first space; above it are A4 in the second space and B4 on the third line. Read this example as F, G, A, B. This lesson only asks for these four note names. The international B corresponds to the German H.",
       "neighborsCaption": "Neighboring notes: F4–G4–A4–B4",
       "neighborsTitle": "Find the notes next to G",
-      "positionsLesson": "Lines and spaces",
       "readingArticle": "For each new note, check the $t(glossary:clef_one), then the position of the notehead, then the letter sequence. Work step by step from the known G or use line and space notes you already know reliably. Check your reading with the audio example; you do not need to guess the note name from sound alone. Short, regular sets build confidence, and a longer mixed set consolidates the same basics. Each run generates new questions. A mistake leads to a different written note in the review so that you apply the reading method again.",
       "readingBody": "Check the $t(glossary:clef_one) first. Find the line or space of the notehead. Count $t(glossary:naturalNote_other) from the known G on the second line to the required position. Listen to the example when you choose to. Start by reading G, A, B, C, D, C, B, A; the audio plays that same sequence. Hints explain how to count, and mistakes are followed by new notes in the review.",
       "readingCaption": "Note sequence: G4–A4–B4–C5–D5–C5–B4–A4",
@@ -1952,7 +1933,6 @@
       "capacityCaption": "2 + 1 + 1 = 4 beat units",
       "capacityTitle": "These measures hold four beat units",
       "eighthCaption": "Eight $t(glossary:notes.eighth_other): two sounds per beat",
-      "fillLesson": "Complete measures exactly",
       "halfRestCaption": "Two silent beats, then a sound lasting two beats",
       "longRestsBody": "A $t(glossary:rest_one) means that this voice stays silent for its duration. The $t(glossary:pulse) continues. A $t(glossary:rests.whole_one) is a rectangle hanging below a line; a $t(glossary:rests.half_one) sits on a line. On the staff, the first hangs from the fourth line from the bottom; the second sits on the third. Individual question symbols retain a short reference line. Here in four-four time their durations are four and two beats. The hanging rectangle can also indicate a complete silent measure regardless of time signature; here we use that function only in four-four. The first audio example is completely silent; keep counting four beats.",
       "longRestsTitle": "Silence has an exact duration",
@@ -1995,8 +1975,7 @@
       "card8Body": "A perfect fourth spans five semitones; a perfect fifth spans seven. These questions play pitches in ascending sequence rather than simultaneously. Compare the distance from the first pitch. The example can start in a different register; the interval name depends on the relationship, not an absolute note name.",
       "card8Example1": "E4–A4: perfect fourth.",
       "card8Example2": "E4–B4: perfect fifth.",
-      "card8Title": "Hear ascending perfect fourths and fifths",
-      "lesson3": "Hear ascending thirds, fourths and fifths"
+      "card8Title": "Hear ascending perfect fourths and fifths"
     },
     "auralRhythmStart": {
       "articleTitle": "Hear pulse and short rhythms",
@@ -2214,7 +2193,6 @@
       "notesBody": "A $t(glossary:staff_one) has five lines. Spaces and ledger lines continue the sequence C, D, E, F, G, A, B. In the $t(glossary:trebleClef_one), G4 is on the second line from the bottom. A $t(glossary:sharp_one) raises a note by one $t(glossary:semitone_one); a $t(glossary:flat_one) lowers it by one $t(glossary:semitone_one).",
       "notesTitle": "Note names in the treble clef",
       "referenceG": "G4 on the second line",
-      "title": "Discover notes and intervals",
       "unitTitle": "Read and hear notes"
     },
     "firstQualityStart": {
@@ -2273,8 +2251,7 @@
       "card8Title": "Identify source label and inference",
       "card9Body": "When evidence is missing or contradictory, $t(glossary:uncertainty) is an accurate description. You do not need to guess a venue or period. Check whether a statement is supported by hearing or an appropriate source. Starts and simultaneous pitches can be checked in the original piano model; historical provenance is not claimed. This keeps observation precise and history connected to sources.",
       "card9Example1": "A joint start does not establish historical provenance. Original piano teaching model.",
-      "card9Title": "Identify open questions explicitly",
-      "lesson2": "Distinguish genre, forces and occasion"
+      "card9Title": "Identify open questions explicitly"
     },
     "historySourcesStart": {
       "card1Body": "A $t(glossary:voice_one) is produced in singing by vibrating vocal folds. An $t(glossary:instrument_one) uses a vibrating string, membrane or air column, for example. Electronic devices can generate audio signals. These describe production rather than mutually exclusive labels for an entire recording: one performance can combine several sound sources.",
@@ -2297,9 +2274,7 @@
       "card8Title": "Date composition, performance and recording separately",
       "card9Body": "The $t(glossary:occasion_one) names the event, such as a wedding or benefit concert. $t(glossary:author_cap) asks who wrote the music or report. Performers, composers and reporters can be different people. In the fictional example, “benefit concert” is the occasion. These categories help read sources purposefully and identify unsupported guesses.",
       "card9Example1": "Fictional teaching information: occasion benefit concert. Original piano teaching model.",
-      "card9Title": "Identify occasion and authorship",
-      "lesson2": "Identify scores, recordings and reports",
-      "lesson3": "Identify place, time and occasion in a source"
+      "card9Title": "Identify occasion and authorship"
     },
     "intervalSizeStart": {
       "articleTitle": "Read interval number, direction and motion",
@@ -2553,7 +2528,6 @@
       "frameBody": "Perfect fourth, fifth and octave span five, seven and twelve semitones. Minor seventh lies two semitones below the octave; major seventh lies one below. Sounding equivalents such as augmented fourth and diminished fifth are not offered against each other here.",
       "frameCaption": "Fourth, fifth, minor/major seventh and octave",
       "frameTitle": "Fourth, fifth, seventh and octave",
-      "lesson0": "Hear simple intervals",
       "locateBody": "The question asks for the changed note’s position rather than its absolute name. Compare A and B note by note. If only pitch three differs, choose note 3. Replay both sources if needed; the separating pause is not part of the melody.",
       "locateCaption": "G replaces F at position 3 in the second model",
       "locateTitle": "Locate the changed position",
@@ -2673,8 +2647,6 @@
       "familiesBody": "Unison, fourth, fifth and octave belong to the perfect classes. Second, third, sixth and seventh initially distinguish minor and major. Augmented and diminished alterations are possible in both families. This unit covers simple intervals through the octave.",
       "familiesCaption": "Perfect fourth: four letter names, five semitones",
       "familiesTitle": "Perfect or minor and major",
-      "lesson0": "Interval number and quality",
-      "lesson2": "Distinguish enharmonic intervals",
       "numberBody": "The $t(glossary:intervalQuality_one) requires both letter-name distance and semitone distance. Include both endpoints when counting the number. C–E is a third; C–F is a fourth. Then check sounding steps. A semitone count alone does not determine an interval’s full spelling.",
       "numberCaption": "C–E: number 3 and four semitones",
       "numberTitle": "Check two distances together",
@@ -2793,7 +2765,6 @@
       "neighborsBody": "Move from a line to the next space or from a space to the next line: you reach the next $t(glossary:naturalNote_one). Below G4 is F4 in the first space; above it are A4 in the second space and B4 on the third line. Read this example as F, G, A, B. This lesson only asks for these four note names. The international B corresponds to the German H.",
       "neighborsCaption": "Neighbouring notes: F4–G4–A4–B4",
       "neighborsTitle": "Find the notes next to G",
-      "positionsLesson": "Lines and spaces",
       "readingArticle": "For each new note, check the $t(glossary:clef_one), then the position of the notehead, then the letter sequence. Work step by step from the known G or use line and space notes you already know reliably. Check your reading with the audio example; you do not need to guess the note name from sound alone. Short, regular sets build confidence, and a longer mixed set consolidates the same basics. Each run generates new questions. A mistake leads to a different written note in the review so that you apply the reading method again.",
       "readingBody": "Check the $t(glossary:clef_one) first. Find the line or space of the notehead. Count $t(glossary:naturalNote_other) from the known G on the second line to the required position. Listen to the example when you choose to. Start by reading G, A, B, C, D, C, B, A; the audio plays that same sequence. Hints explain how to count, and mistakes are followed by new notes in the review.",
       "readingCaption": "Note sequence: G4–A4–B4–C5–D5–C5–B4–A4",
@@ -2937,7 +2908,6 @@
       "capacityCaption": "2 + 1 + 1 = 4 beat units",
       "capacityTitle": "These bars hold four beat units",
       "eighthCaption": "Eight $t(glossary:notes.eighth_other): two sounds per beat",
-      "fillLesson": "Complete bars exactly",
       "halfRestCaption": "Two silent beats, then a sound lasting two beats",
       "longRestsBody": "A $t(glossary:rest_one) means that this voice stays silent for its duration. The $t(glossary:pulse) continues. A $t(glossary:rests.whole_one) is a rectangle hanging below a line; a $t(glossary:rests.half_one) sits on a line. On the $t(glossary:staff_one), the first hangs from the fourth line from the bottom; the second sits on the third. Individual question symbols retain a short reference line. Here in four-four time their durations are four and two beats. The hanging rectangle can also indicate a complete silent bar regardless of time signature; here we use that function only in four-four. The first audio example is completely silent; keep counting four beats.",
       "longRestsTitle": "Silence has an exact duration",

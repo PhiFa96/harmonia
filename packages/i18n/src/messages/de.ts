@@ -1199,9 +1199,9 @@ export const de = {
     listeningMajorScale: 'Durtonleiter',
     listeningMinorScale: 'Natürliches Moll',
     question_CHORD_DIATONIC:
-      'Baue den leitereigenen Dreiklang auf Stufe {{degree}} in {{key}} in enger Lage. Vorgegebener Grundton: {{bass}}.',
+      'Baue den leitereigenen Dreiklang auf Stufe {{degree}} in {{key}} in $t(glossary:rootPosition) und enger Lage. Vorgegebener $t(glossary:bassNote_one): {{bass}}.',
     question_CHORD_DIATONIC_minor:
-      'Baue den leitereigenen Dreiklang auf Stufe {{degree}} in {{key}} in enger Lage. Verwende natürliches Moll; vorgegebener Grundton: {{bass}}.',
+      'Baue den leitereigenen Dreiklang auf Stufe {{degree}} in {{key}} in $t(glossary:rootPosition) und enger Lage. Verwende natürliches Moll; vorgegebener $t(glossary:bassNote_one): {{bass}}.',
     'question_listening_rhythm-choice-dotted':
       'Welches vollständige Notenbild passt zum gehörten punktierten Rhythmus?',
     'question_listening_pulse-subdivision':
@@ -1592,15 +1592,15 @@ export const de = {
     'contextHint1_popular-source':
       'Frage, ob die Quelle Klang, Ankündigung, Meinung oder Verbreitung dokumentiert.',
     'contextHint2_popular-source_recording':
-      'Eine Aufnahme hält fest, was bei dieser Aufführung klang. Über andere Aufführungen oder die Entstehung des Werks sagt sie allein nichts.',
+      'Spiele die Aufnahme in Gedanken ab: Was könntest du dabei selbst nachprüfen, und was müsste dir eine andere Quelle sagen?',
     'contextHint2_popular-source_programme':
-      'Ein Programm wird vor der Veranstaltung gedruckt. Ob alles so stattfand, belegt es allein nicht.',
+      'Wird ein Programm vor oder nach der Veranstaltung gedruckt? Überlege, was es deshalb noch nicht wissen kann.',
     'contextHint2_popular-source_report':
-      'Ein Bericht gibt wieder, was sein Verfasser wahrnahm und wie er es bewertete.',
+      'Ein Bericht hat einen Verfasser. Überlege, ob eine andere Person im Publikum dasselbe anders beschreiben könnte.',
     'contextHint2_popular-source_broadcast':
-      'Eine Sendung belegt, dass Musik über dieses Medium verbreitet wurde, nicht automatisch, wann oder für wen das Werk entstand.',
+      'Was lässt sich allein daraus schließen, dass es diese Sendung gab? Trenne das von Entstehung und Wirkung der Musik.',
     'contextHint2_popular-source_stream':
-      'Ein Stream belegt, dass Musik über dieses Medium verbreitet wurde, nicht automatisch, wann oder für wen das Werk entstand.',
+      'Was lässt sich allein daraus schließen, dass es diesen Stream gab? Trenne das von Entstehung und Wirkung der Musik.',
     'contextExplain_popular-source':
       'Aufnahme, Medienkanal und Werkentstehung sind unterschiedliche Ebenen. Die Antwort bleibt bei der tatsächlich dokumentierten Ebene.',
     'contextQuestion_source-comparison':
@@ -1716,7 +1716,7 @@ export const de = {
       'Gespeicherter Klang wird wiedergegeben; er kann Stimmen, Instrumente oder elektronische Klänge enthalten.',
     knowledgeHistory_soundSources_electronic: '$t(glossary:electronicSound)',
     knowledgeHistoryDefinition_soundSources_electronic:
-      'Der Klang entsteht erst als Signal in einem Gerät oder Programm, nicht durch schwingende Stimmlippen, Saiten oder Luftsäulen und nicht aus einer gespeicherten Vorlage.',
+      'Der Klang entsteht erst als Signal in einem Gerät oder Programm, nicht durch schwingende Stimmlippen, Saiten oder Luftsäulen und nicht durch bloßes Abspielen einer fertigen Aufnahme.',
     knowledgeHint_sourceTypes:
       'Lies die beschriebene Eigenschaft genau. Trenne den Begriff von verwandten Kategorien und beachte die Grenzen der Quelle.',
     knowledgeHistory_sourceTypes_score: '$t(glossary:scoreSource_one)',
@@ -1748,7 +1748,7 @@ export const de = {
     knowledgeHint_periods:
       'Lies die beschriebene Eigenschaft genau. Trenne den Begriff von verwandten Kategorien und beachte die Grenzen der Quelle.',
     knowledgeHint_ORDER_periods:
-      'Suche zuerst die früheste und die späteste Epoche. Ordne die übrigen dazwischen ein und beachte die gefragte Richtung.',
+      'Suche zuerst die früheste und die späteste Epoche. Ordne den Rest dazwischen ein und beachte die gefragte Richtung.',
     knowledgeHistory_periods_medieval: '$t(glossary:medieval)',
     knowledgeHistoryDefinition_periods_medieval:
       'In dieser groben europäischen Kunstmusik-Übersicht etwa 500–1400; die Grenzen unterscheiden sich nach Region und Thema.',
@@ -2263,13 +2263,17 @@ export const de = {
     keyNameHint1:
       'Suche die $t(glossary:twoBlackKeys_other): C liegt direkt links davon, D zwischen den beiden schwarzen Tasten. Zähle von dort bis zum gesuchten $t(glossary:naturalNote_one) im gezeigten Ausschnitt.',
     keyScoreHint1:
-      'Lies zuerst den $t(glossary:clef_one) und die Position der Note, einschließlich der $t(glossary:ledgerLine_other). Bestimme dann den vollständigen Tonnamen. Suche auf der $t(glossary:keyboard_one) das nächstgelegene C und gehe von dort aufwärts oder abwärts zur passenden Taste.',
+      'Lies zuerst den $t(glossary:clef_one) und die Position der Note, einschließlich der $t(glossary:ledgerLine_other). Bestimme dann den vollständigen Tonnamen. Nimm auf der $t(glossary:keyboard_one) ein C als Bezug und bestimme, ob dein Ton genau dort, darüber oder darunter liegt.',
     keyHint2_natural:
       'Gesucht ist die weiße Taste {{natural}}. C liegt direkt links neben einer Zweiergruppe schwarzer Tasten, F direkt links neben einer Dreiergruppe. Zähle von dort die weißen Tasten ab.',
+    keyScoreHint2_natural:
+      'C liegt direkt links neben einer Zweiergruppe schwarzer Tasten, F direkt links neben einer Dreiergruppe. Zähle von dort die weißen Tasten bis zum gelesenen Ton und achte auf die Oktavlage.',
+    keyScoreHint2:
+      'Suche zuerst die weiße Taste des gelesenen Stammtons. {{alteration}} Jeder Schritt zur unmittelbar benachbarten Taste ist ein Halbtonschritt, auch zwischen E und F sowie H und C.',
     keyHint2:
       'Suche zuerst {{natural}}. {{alteration}} Jeder Schritt zur unmittelbar benachbarten Taste ist ein Halbtonschritt, auch zwischen E und F sowie H und C.',
     buildHint2:
-      'Der Klangabstand ist {{distance}}. Zähle zuerst die Stammtöne in der gefragten Richtung, einschließlich des Anfangstons. Passe dann das Vorzeichen des Zieltons an.',
+      'Der Klangabstand ist {{distance}}. Zähle zuerst die Stammtöne in der gefragten Richtung, einschließlich des Anfangstons. Passe dann, falls nötig, das Vorzeichen des Zieltons an.',
     inputSolution: 'So sieht die Lösung aus',
     staffInputHint:
       'Tippe in den leeren Takt oder verstelle die Pause mit dem Screenreader. Ziehen verschiebt deine Note. Wähle das Vorzeichen mit der Leiste darunter.',
