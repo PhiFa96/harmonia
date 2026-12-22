@@ -1,6 +1,6 @@
 import { SYNTH } from '@harmonia/audio';
 
-import { FALLBACK_INSTRUMENT, resumeWithin } from '@/audio/startup';
+import { ensureClockRuns, FALLBACK_INSTRUMENT, resumeWithin } from '@/audio/startup';
 
 beforeEach(() => {
   jest.useFakeTimers();
@@ -27,6 +27,49 @@ describe('Start der Klangausgabe', () => {
     await resumeWithin(() => Promise.resolve(), cleanup, 4000);
     jest.advanceTimersByTime(10_000);
     expect(cleanup).not.toHaveBeenCalled();
+  });
+
+  it('räumt auch auf, wenn der Browser den Start ablehnt', async () => {
+    const cleanup = jest.fn();
+    await expect(
+      resumeWithin(() => Promise.reject(new Error('interrupted')), cleanup),
+    ).rejects.toThrow('interrupted');
+    expect(cleanup).toHaveBeenCalledTimes(1);
+  });
+
+  it('startet eine eingefrorene Audio-Uhr neu', async () => {
+    let time = 5;
+    let frozen = true;
+    const context = {
+      get currentTime() {
+        return frozen ? time : (time += 0.01);
+      },
+      suspend: jest.fn(() => Promise.resolve()),
+      resume: jest.fn(() => {
+        frozen = false;
+        return Promise.resolve();
+      }),
+    };
+    const result = ensureClockRuns(context);
+    await jest.advanceTimersByTimeAsync(1000);
+    await result;
+    expect(context.suspend).toHaveBeenCalledTimes(1);
+    expect(context.resume).toHaveBeenCalledTimes(1);
+    const again = ensureClockRuns(context);
+    await jest.advanceTimersByTimeAsync(20);
+    await again;
+    expect(context.suspend).toHaveBeenCalledTimes(1);
+  });
+
+  it('meldet eine Audio-Uhr, die auch nach dem Neustart steht', async () => {
+    const context = {
+      currentTime: 5,
+      suspend: () => Promise.resolve(),
+      resume: () => Promise.resolve(),
+    };
+    const outcome = expect(ensureClockRuns(context)).rejects.toThrow('not running');
+    await jest.advanceTimersByTimeAsync(1000);
+    await outcome;
   });
 
   it('gleicht den Ersatzklang an die leiseren Klavierproben an', () => {

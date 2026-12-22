@@ -9,7 +9,7 @@ import { create } from 'zustand';
 
 import { webAudioLatency } from './latency';
 import { loadPiano } from './piano';
-import { FALLBACK_INSTRUMENT, resumeWithin } from './startup.ts';
+import { ensureClockRuns, FALLBACK_INSTRUMENT, resumeWithin } from './startup.ts';
 import { useSettings } from '../state/settings.ts';
 
 /** Klavierproben: laden beim ersten Klang; bis dahin klingt der einfache Synthesizer. */
@@ -20,6 +20,7 @@ export const usePianoStatus = create<{ readonly status: PianoStatus }>()(() => (
 }));
 
 let engine: AudioEngine | undefined;
+let suspend: (() => Promise<void>) | undefined;
 
 /**
  * Klang-Engine, beim ersten Aufruf erzeugt. Im Web erst aus einer Nutzeraktion heraus aufrufen
@@ -49,19 +50,27 @@ export function getAudioEngine(): AudioEngine {
       },
       reportedLatency: () => webAudioLatency(context),
     });
+    // Mehrere schnelle Anschläge teilen sich einen Start und dieselbe Prüfung der Uhr.
+    let starting: Promise<void> | undefined;
     const created: AudioEngine = {
       ...base,
       resume: () =>
-        resumeWithin(
-          () => base.resume(),
+        (starting ??= resumeWithin(
+          async () => {
+            await base.resume();
+            if (Platform.OS === 'web') await ensureClockRuns(context);
+          },
           () => {
             // Dieser Kontext startet nicht mehr: Der nächste Versuch bekommt einen frischen.
             if (engine === created) engine = undefined;
             context.close().catch(() => undefined);
           },
-        ),
+        ).finally(() => {
+          starting = undefined;
+        })),
     };
     engine = created;
+    suspend = () => context.suspend().then(() => undefined);
     usePianoStatus.setState({ status: 'loading' });
     loadPiano(context).then(
       (piano) => {
@@ -77,6 +86,17 @@ export function getAudioEngine(): AudioEngine {
   }
   return engine;
 }
+
+if (Platform.OS === 'web' && typeof document !== 'undefined') {
+  // Safari verliert den Ton manchmal nach einem Tabwechsel (WebKit-Fehler 276687). Im Hintergrund
+  // spielt Harmonia nichts; der nächste Klang startet den angehaltenen Kontext über `resume()` neu.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden || !engine) return;
+    engine.stopAll();
+    suspend?.().catch(() => undefined);
+  });
+}
+
 useSettings.subscribe((next, previous) => {
   if (next.referenceHz !== previous.referenceHz) {
     engine?.stopAll();

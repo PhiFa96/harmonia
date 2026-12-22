@@ -56,8 +56,11 @@ export function startPianoKey(
     startedAt = Date.now();
     if (released) finish();
   };
-  if (engine.context.state === 'running') begin();
-  else engine.resume().then(begin, stop);
+  if (engine.context.state === 'running') {
+    begin();
+    // Prüft nebenbei, ob die Uhr wirklich läuft, und startet sie sonst neu.
+    engine.resume().catch(stop);
+  } else engine.resume().then(begin, stop);
   return {
     release: () => {
       if (released || ended) return;
