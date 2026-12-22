@@ -610,7 +610,7 @@ try {
     const source = {
       kind: 'practice',
       set: 'reading',
-      contentVersion: 1,
+      contentVersion: 2,
       seed: 'tutor-test',
       index: 0,
     };
@@ -1034,7 +1034,7 @@ try {
   const gradingSource = {
     kind: 'practice',
     set: 'reading',
-    contentVersion: 1,
+    contentVersion: 2,
     seed: 'rate-probe',
     index: 0,
   };

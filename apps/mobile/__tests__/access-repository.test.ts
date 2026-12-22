@@ -5,7 +5,7 @@ import { initializeAccessDatabase, createAccessRepository } from '@/access/repos
 import type { LessonDatabase } from '@/storage/lesson-repository';
 const policy = { ...DEFAULT_ACCESS_POLICY, checkoutEnabled: true };
 let db: DatabaseSync, repo: ReturnType<typeof createAccessRepository>;
-const source: AccessSource = { kind: 'practice', set: 'reading', seed: 1, contentVersion: 1 };
+const source: AccessSource = { kind: 'practice', set: 'reading', seed: 1, contentVersion: 2 };
 beforeEach(async () => {
   db = new DatabaseSync(':memory:');
   const adapter: LessonDatabase = {

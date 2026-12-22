@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 2,
+  "round": "erst",
+  "reviewer": "claude-code",
+  "date": "2026-12-22",
+  "reports": ["docs/quality/m5/k8-erstdurchgang.md"],
+  "rows": [
+    {
+      "kind": "lessons",
+      "id": "aural.l2.triads.apply",
+      "contentVersion": 52,
+      "fingerprint": "de3bbab0f3a85bd154e6e9834f683811a62d38d211b2e724dbdc15bc44507dcc",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K8: nur über den Übungssatz aural.l2.triads.apply.exercises geändert; Titel, Karten und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l2.triads.apply.exercises",
+      "contentVersion": 52,
+      "fingerprint": "aa48a61ec23b858f80afcd9f7899f058bc7a1c850d0235d2129a20cdb1e8aedb",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K8: Auswahl mit zwei Akkordarten in allen Umkehrungen und Klang nach der Wertung über 64 Seeds nachgerechnet; Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l4.preparation.lesson1",
+      "contentVersion": 52,
+      "fingerprint": "34ed6e511064aeafd18366e024ea133f400d2e98fb36223137ff79d63ae3adb7",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K8: nur über den Übungssatz aural.l4.preparation.lesson1.exercises geändert; Titel, Karten und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l4.preparation.lesson1.exercises",
+      "contentVersion": 52,
+      "fingerprint": "da255b615afeda24aa755171437c7b11d7407a0d91b21c89696be6d15e10cf41",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K8: Auswahl mit zwei Akkordarten in allen Umkehrungen und Klang nach der Wertung über 64 Seeds nachgerechnet; Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "chords.l4.extensions.lesson3",
+      "contentVersion": 52,
+      "fingerprint": "b19791a57987a6e54c519b8e8b8e9b2e8ffe2475c85046ff506d344e3159a480",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K8: nur über den Übungssatz chords.l4.extensions.lesson3.exercises geändert; Titel, Karten und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "chords.l4.extensions.lesson3.exercises",
+      "contentVersion": 52,
+      "fingerprint": "34a181e69dac64d15a96cdc58177e4888c53e60461b1608485ca5f41b23a8204",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K8: Auswahl mit zwei Akkordarten in allen Umkehrungen und Klang nach der Wertung über 64 Seeds nachgerechnet; Texte in DE/US/GB gelesen."
+    },
+    {
+      "kind": "lessons",
+      "id": "jazzpop.l4.voicings.lesson3",
+      "contentVersion": 52,
+      "fingerprint": "071ec6c1b7ddcb9d02ad496ab3b15ea43b59ed9d805f37f98b155806d818102f",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K8: nur über den Übungssatz jazzpop.l4.voicings.lesson3.exercises geändert; Titel, Karten und Aufgabenzahl unverändert."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "jazzpop.l4.voicings.lesson3.exercises",
+      "contentVersion": 52,
+      "fingerprint": "bab65caf53da43d3e55bcf8a3d6eb26d4ca2b41477e53f7ee7af5b05016092b2",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K8: Auswahl mit zwei Akkordarten in allen Umkehrungen und Klang nach der Wertung über 64 Seeds nachgerechnet; Texte in DE/US/GB gelesen."
+    }
+  ]
+}

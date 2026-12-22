@@ -15,7 +15,7 @@ import {
 const actor = '11111111-1111-4111-8111-111111111111';
 const secret = 'synthetic-receipt-signing-secret-only-for-tests';
 const now = 1_800_000_000_000;
-const source = { kind: 'practice', set: 'reading', contentVersion: 1, seed: 'receipt', index: 0 };
+const source = { kind: 'practice', set: 'reading', contentVersion: 2, seed: 'receipt', index: 0 };
 const item = resolveReportSource(catalogue, source).item;
 const answer = expectedAnswer(item);
 const attempt = { source, answer };

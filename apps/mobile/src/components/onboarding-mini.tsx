@@ -4,6 +4,7 @@ import type { RefObject } from 'react';
 import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { AppState } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { PRACTICE_CONTENT_VERSION } from '@harmonia/exercises';
 import { AppText, Button, Card } from '@harmonia/ui/native';
 import { ExerciseTask } from './exercise-task';
 import { getAudioEngine } from '@/audio';
@@ -108,7 +109,7 @@ export function OnboardingMini({
         reportSource={{
           kind: 'practice',
           set: 'mini',
-          contentVersion: 1,
+          contentVersion: PRACTICE_CONTENT_VERSION,
           seed: data.mini.seed,
           index: 0,
         }}

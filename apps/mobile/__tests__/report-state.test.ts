@@ -36,7 +36,7 @@ function report(id = '00000000-0000-4000-8000-000000000001'): ContentReport {
     locale: 'de',
     category: 'notation',
     message: 'Beispiel',
-    source: { kind: 'practice', set: 'mini', seed: 1, index: 0, contentVersion: 1 },
+    source: { kind: 'practice', set: 'mini', seed: 1, index: 0, contentVersion: 2 },
     answer: null,
     hintLevel: 0,
     checked: false,

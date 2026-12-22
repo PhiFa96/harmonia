@@ -12,7 +12,7 @@ const scope = {
   mode: 'explain',
   hintLevel: null,
   context: {
-    source: { kind: 'practice', set: 'pitch', contentVersion: 1, seed: 'tutor-context', index: 0 },
+    source: { kind: 'practice', set: 'pitch', contentVersion: 2, seed: 'tutor-context', index: 0 },
     answer: 'submitted-answer',
     checked: false,
   },

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 51,
+  "contentVersion": 52,
   "areas": [
     {
       "id": "fundament",
@@ -4928,8 +4928,8 @@
       ]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "aural.l2.triads.apply.exercises",
       "titleKey": "content.levelTwoTriads.lesson2",
       "skillIds": ["aural.triad-inversions"],
@@ -6358,7 +6358,7 @@
     },
     {
       "id": "chords.l4.extensions.lesson3.exercises",
-      "contentVersion": 51,
+      "contentVersion": 52,
       "status": "in_pruefung",
       "titleKey": "content.levelFour.units.extendedChords.lesson3",
       "skillIds": ["chords.l4.extensions.s3"],
@@ -6910,7 +6910,7 @@
     },
     {
       "id": "jazzpop.l4.voicings.lesson3.exercises",
-      "contentVersion": 51,
+      "contentVersion": 52,
       "status": "in_pruefung",
       "titleKey": "content.levelFour.units.jazzVoicings.lesson3",
       "skillIds": ["jazzpop.l4.voicings.s3"],
@@ -7107,7 +7107,7 @@
     },
     {
       "id": "aural.l4.preparation.lesson1.exercises",
-      "contentVersion": 51,
+      "contentVersion": 52,
       "status": "in_pruefung",
       "titleKey": "content.levelFour.units.examAural.lesson1",
       "skillIds": ["aural.l4.preparation.s1"],
@@ -20674,8 +20674,8 @@
       "exerciseSetIds": ["aural.l2.triads.practice.exercises"]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "aural.l2.triads.apply",
       "titleKey": "content.levelTwoTriads.lesson2",
       "unitId": "aural.l2.triads",
@@ -21256,7 +21256,7 @@
     },
     {
       "id": "chords.l4.extensions.lesson3",
-      "contentVersion": 51,
+      "contentVersion": 52,
       "status": "in_pruefung",
       "titleKey": "content.levelFour.units.extendedChords.lesson3",
       "unitId": "chords.l4.extensions",
@@ -21448,7 +21448,7 @@
     },
     {
       "id": "jazzpop.l4.voicings.lesson3",
-      "contentVersion": 51,
+      "contentVersion": 52,
       "status": "in_pruefung",
       "titleKey": "content.levelFour.units.jazzVoicings.lesson3",
       "unitId": "jazzpop.l4.voicings",
@@ -21533,7 +21533,7 @@
     },
     {
       "id": "aural.l4.preparation.lesson1",
-      "contentVersion": 51,
+      "contentVersion": 52,
       "status": "in_pruefung",
       "titleKey": "content.levelFour.units.examAural.lesson1",
       "unitId": "aural.l4.preparation",

@@ -97,6 +97,7 @@ import {
 } from './tonality.ts';
 import type { ChordItem, KeySignatureItem, ScaleItem, RhythmItem } from './types.ts';
 import {
+  asksAuralInversion,
   chordAnswerPitches,
   chordFromId,
   chordTargets,
@@ -794,9 +795,11 @@ export function exerciseFeedback(
         },
       );
     }
-  } else if (isChordItem(item))
+  } else if (isChordItem(item)) {
     message = translate(locale, chordExplanationKey(item), chordExplanationValues(item, locale));
-  else if (isScaleItem(item)) {
+    if (asksAuralInversion(item))
+      message += ` ${translate(locale, 'exercise.chordBassReplay', {})}`;
+  } else if (isScaleItem(item)) {
     message = translate(locale, 'exercise.scaleExplanation', {
       tonic: noteName(item.tonic, locale),
       scale: translate(locale, `exercise.scaleNoun_${item.scaleType}`),

@@ -17,7 +17,7 @@ jest.mock('@/auth/config', () => ({
   configuredAuth: () =>
     mockConfigured ? { url: 'https://example.invalid', key: 'public-fixture' } : null,
 }));
-const source: AccessSource = { kind: 'practice', set: 'reading', seed: 1, contentVersion: 1 };
+const source: AccessSource = { kind: 'practice', set: 'reading', seed: 1, contentVersion: 2 };
 const status = () => guestAccessStatus(DEFAULT_ACCESS_POLICY, null, Date.now());
 const grant = (id: string): AccessGrant => ({
   id,

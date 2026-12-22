@@ -113,7 +113,7 @@ describe('Reproduzierbare Inhaltsmeldungen und Feedback', () => {
           set,
           seed: 12345,
           index,
-          contentVersion: 1,
+          contentVersion: 2,
         });
         expect(resolved.item).toEqual(item);
         expect(resolved.contentId).toBe(`practice:${set}`);
@@ -124,7 +124,7 @@ describe('Reproduzierbare Inhaltsmeldungen und Feedback', () => {
           set,
           seed: 12345,
           index: session.items.length,
-          contentVersion: 1,
+          contentVersion: 2,
         }),
       ).toThrow();
     },

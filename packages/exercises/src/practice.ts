@@ -203,7 +203,7 @@ export function createHarmonySession(seed: number | string) {
   );
 }
 
-export const PRACTICE_CONTENT_VERSION = 1;
+export const PRACTICE_CONTENT_VERSION = 2;
 export const PRACTICE_SETS = [
   'reading',
   'pitch',

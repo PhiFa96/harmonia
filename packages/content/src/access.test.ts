@@ -55,7 +55,7 @@ describe('Regenerating energy and canonical access', () => {
     expect(accessReserveSchema.safeParse({ id: 'x', source, cost: 1 }).success).toBe(false);
     for (const set of ['reading', 'pitch', 'tonality', 'chords', 'rhythm', 'knowledge'] as const)
       expect(
-        accessSourceDetails(catalogue, { kind: 'practice', set, seed: 1, contentVersion: 1 }).cost,
+        accessSourceDetails(catalogue, { kind: 'practice', set, seed: 1, contentVersion: 2 }).cost,
       ).toBeGreaterThan(0);
   });
   it('only prepares ad slots after a free session', () => {

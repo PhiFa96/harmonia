@@ -109,8 +109,10 @@ export function ExerciseTask({
   const music = useSettings();
   const { colors, reduceMotion } = useUiTheme();
   const media = useMemo(() => feedbackMedia(item), [item]);
-  const audio = useExercisePlayback(media.audio ?? item);
   const result = session.result;
+  const audio = useExercisePlayback(
+    (result || session.hintLevel === 3 ? media.replay : undefined) ?? media.audio ?? item,
+  );
   const questionView = questionMedium(item, !!result || session.hintLevel === 3);
   const feedback = result ? exerciseFeedback(item, result, locale) : undefined;
   const prompt = exercisePrompt(item, locale);

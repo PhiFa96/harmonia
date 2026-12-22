@@ -251,7 +251,7 @@ export default function PracticeScreen() {
               reportSource={{
                 kind: 'practice',
                 set: mode,
-                contentVersion: 1,
+                contentVersion: PRACTICE_CONTENT_VERSION,
                 seed,
                 index: session.index,
               }}

@@ -102,7 +102,8 @@ export function exerciseSound(item: ExerciseItem): Sound[] {
       : item.type === 'CONTEXT_CHOICE' && item.source.kind === 'score'
         ? item.source.score
         : undefined;
-  const audio = feedbackMedia(item).audio;
+  const media = feedbackMedia(item);
+  const audio = media.replay ?? media.audio;
   return (
     [
       ['Frage', score],

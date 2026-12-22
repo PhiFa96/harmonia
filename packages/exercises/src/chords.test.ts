@@ -144,7 +144,8 @@ describe('Dreiklangübungen', () => {
             expect(chordAnswerPitches(item, null)).toEqual([item.bass, null, null]);
           } else {
             expect(new Set(item.choices).size).toBe(item.choices.length);
-            expect(item.choices.length).toBeLessThanOrEqual(4);
+            // Hören mit Umkehrungen: zwei Arten in je drei Lagen (M5-K8), sonst höchstens vier.
+            expect(item.choices.length).toBeLessThanOrEqual(item.presentation === 'aural' ? 6 : 4);
             expect(item.choices.filter((answer) => evaluateExercise(item, answer).correct)).toEqual(
               [expectedAnswer(item)],
             );

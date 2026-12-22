@@ -10,7 +10,7 @@ const secret = 'synthetic-isolated-attempt-service-test-key';
 const source = {
   kind: 'practice',
   set: 'reading',
-  contentVersion: 1,
+  contentVersion: 2,
   seed: 'service-test',
   index: 0,
 };

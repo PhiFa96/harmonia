@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 51,
+  "contentVersion": 52,
   "areas": [
     {
       "id": "fundament",
@@ -3043,29 +3043,6 @@
             }
           },
           "count": 10
-        }
-      ]
-    },
-    {
-      "id": "aural.l2.triads.apply.exercises",
-      "contentVersion": 51,
-      "status": "freigegeben",
-      "titleKey": "content.levelTwoTriads.lesson2",
-      "skillIds": ["aural.triad-inversions"],
-      "exercises": [
-        {
-          "spec": {
-            "type": "CHORD_IDENTIFY",
-            "params": {
-              "clefs": ["treble"],
-              "range": { "minMidi": 60, "maxMidi": 84 },
-              "maxAccidentals": 1,
-              "types": ["major", "minor"],
-              "inversions": [0, 1, 2],
-              "presentation": "aural"
-            }
-          },
-          "count": 12
         }
       ]
     },
@@ -11079,20 +11056,6 @@
         "aural.l2.triads.card-compare-four"
       ],
       "exerciseSetIds": ["aural.l2.triads.practice.exercises"]
-    },
-    {
-      "id": "aural.l2.triads.apply",
-      "contentVersion": 51,
-      "status": "freigegeben",
-      "titleKey": "content.levelTwoTriads.lesson2",
-      "unitId": "aural.l2.triads",
-      "skillIds": ["aural.triad-inversions"],
-      "introductionCardIds": [
-        "aural.l2.triads.card-bass-ear",
-        "aural.l2.triads.card-close-position",
-        "aural.l2.triads.card-quality-position"
-      ],
-      "exerciseSetIds": ["aural.l2.triads.apply.exercises"]
     },
     {
       "id": "history.l2.period-contexts.foundation",

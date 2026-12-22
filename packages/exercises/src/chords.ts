@@ -109,12 +109,74 @@ export function chordTargets(item: ChordItem): readonly Pitch[] {
     ? chordPitches(resolvedChord(item), { octave: item.bass.octave })
     : item.pitches;
 }
+/** Fragt die Höraufgabe neben der Akkordart auch die Umkehrung ab? */
+export function asksAuralInversion(item: ExerciseItem): item is ChordItem {
+  return (
+    item.type === 'CHORD_IDENTIFY' &&
+    item.presentation === 'aural' &&
+    new Set(item.choices.map((choice) => chordFromId(choice).inversion)).size > 1
+  );
+}
+/**
+ * Die gehörte und eine zweite Akkordart, jeweils in allen gefragten Umkehrungen. So fehlt die
+ * naheliegende Verwechslung nie (Grundstellung statt Umkehrung), und weder Art noch Lage lässt
+ * sich aus der Zusammenstellung erraten. Feste Reihenfolge: je Umkehrung eine Zeile.
+ */
+function auralInversionChoices(
+  heard: Chord,
+  types: readonly (TriadType | SeventhType)[],
+  inversions: readonly number[],
+  rng: Rng,
+): string[] {
+  const usable = types.filter(
+    (quality) =>
+      quality === heard.type ||
+      (chordIntervals(quality).length === chordIntervals(heard.type).length &&
+        isWritable(heard.root, quality)),
+  );
+  const others = usable.filter((quality) => quality !== heard.type);
+  const other = others.length ? rng.pick(others) : undefined;
+  const qualities = usable.filter((quality) => quality === heard.type || quality === other);
+  return [...inversions]
+    .sort((a, b) => a - b)
+    .filter((inversion) => inversion < chordIntervals(heard.type).length)
+    .flatMap((inversion) =>
+      qualities.map((quality) => chordChoiceId(chord(heard.root, quality, inversion))),
+    );
+}
+function isWritable(root: NoteName, quality: TriadType | SeventhType): boolean {
+  try {
+    chord(root, quality, 0);
+    return true;
+  } catch (error) {
+    if (error instanceof RangeError) return false;
+    throw error;
+  }
+}
 /** Klingender Grundtonbezug aus demselben Register: auch symmetrische Dreiklänge bleiben hörbar eindeutig. */
 export function chordReferencePitch(item: ChordItem): Pitch {
   const rootChroma = chroma({ ...item.chord.root, octave: 4 });
   const pitch = chordTargets(item).find((pitch) => chroma(pitch) === rootChroma);
   if (!pitch) throw new RangeError('Grundtonbezug fehlt im vollständigen Akkord');
   return pitch;
+}
+/** Nach der Wertung: Grundton, Akkord, Basston allein und noch einmal der Akkord. */
+export function chordBassReplay(item: ChordItem): Score {
+  const targets = chordTargets(item);
+  const [bass] = [...targets].sort((a, b) => midi(a) - midi(b));
+  if (!bass) throw new RangeError('Akkord ohne Basston');
+  const stack = targets.map((pitch) => ({ pitch, tie: false }));
+  return singleStaffScore(
+    [
+      [
+        note(chordReferencePitch(item), duration('quarter')),
+        notationChord(stack, duration('half')),
+        note(bass, duration('quarter')),
+      ],
+      [notationChord(stack, duration('whole'))],
+    ],
+    { clef: item.clef },
+  );
 }
 function stackScore(pitches: readonly Pitch[], clef: ChordItem['clef']): Score {
   // Gleiche Notenköpfe können nicht doppelt gezeichnet werden; die Antwort selbst bleibt unverändert.
@@ -315,6 +377,14 @@ export function generateChord(
       ),
   );
   const chosen = rng.pick(rng.pick(groups));
+  if (presentation === 'aural' && inversions.length > 1)
+    return {
+      type,
+      ...chosen,
+      presentation,
+      score: stackScore(chosen.pitches, chosen.clef),
+      choices: auralInversionChoices(chosen.chord, types, inversions, rng),
+    };
   const available = types.flatMap((quality) =>
     inversions
       .filter((inversion) => inversion < chordIntervals(quality).length)

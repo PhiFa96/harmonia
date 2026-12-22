@@ -2126,6 +2126,8 @@ export const enUS = {
       'Arrange the three letter names mentally in thirds. The bottom note of that arrangement is the $t(glossary:root_one). Compare it with the actual lowest note: root, third or fifth in the bass determines $t(glossary:rootPosition) or $t(glossary:inversion_one).',
     chordSeventhHint1:
       'Arrange four chord notes in thirds. Root, third, fifth or seventh in the bass determines the inversion.',
+    chordBassReplay:
+      'When you listen again, the chord is followed by its $t(glossary:bassNote_one) alone, then by the chord once more.',
     chordHint2:
       'The $t(glossary:root_one) is {{root}}. From there you need {{third}} and {{fifth}}. The given or heard $t(glossary:bassNote_one) {{bass}} shows the $t(glossary:inversion_one); place the other chord tones as close above it as possible.',
     chordSeventhHint2:

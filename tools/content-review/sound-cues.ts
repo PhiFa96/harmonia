@@ -44,10 +44,17 @@ export function taskCues(item: ExerciseItem): SoundCue[] {
   const cues: SoundCue[] = [];
   if ((question || feedback) && canPlayExercise(source))
     cues.push({
-      role: question && feedback ? 'Frage und Erklärung' : question ? 'Frage' : 'Erklärung',
+      role:
+        question && feedback && !media.replay
+          ? 'Frage und Erklärung'
+          : question
+            ? 'Frage'
+            : 'Erklärung',
       type: 'play',
       source,
     });
+  if (media.replay)
+    cues.push({ role: 'Erklärung mit einzelnem Basston', type: 'play', source: media.replay });
   // VoiceLeadingAnswerInput spielt nach der Lösung die Beispielaussetzung (eigene Eingaben sind frei).
   if (item.type === 'VOICE_LEADING')
     cues.push({

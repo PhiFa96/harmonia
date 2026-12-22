@@ -366,7 +366,7 @@ it('behält den kanonischen Aufgabenkontext samt Hinweisstufe bei Rückfragen', 
   const source = {
     kind: 'practice' as const,
     set: 'pitch' as const,
-    contentVersion: 1 as const,
+    contentVersion: 2 as const,
     seed: 'original-seed',
     index: 0,
   };
@@ -410,7 +410,7 @@ function auralTask() {
     if (item)
       return {
         item,
-        source: { kind: 'practice' as const, set, contentVersion: 1 as const, seed, index },
+        source: { kind: 'practice' as const, set, contentVersion: 2 as const, seed, index },
       };
   }
   throw new Error('Missing aural fixture');

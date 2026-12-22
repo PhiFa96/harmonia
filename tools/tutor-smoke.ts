@@ -391,7 +391,7 @@ if (!task) throw new Error('Task');
 const source = {
   kind: 'practice' as const,
   set: 'pitch' as const,
-  contentVersion: PRACTICE_CONTENT_VERSION as 1,
+  contentVersion: PRACTICE_CONTENT_VERSION,
   seed: 'tutor-context',
   index: 0,
 };
@@ -602,7 +602,7 @@ for (const set of PRACTICE_SETS.filter((value) => value !== 'harmony')) {
     const source = {
       kind: 'practice' as const,
       set,
-      contentVersion: PRACTICE_CONTENT_VERSION as 1,
+      contentVersion: PRACTICE_CONTENT_VERSION,
       seed: 'tutor-free-types',
       index,
     };

@@ -87,7 +87,7 @@ try {
     405,
   );
   const free = PRACTICE_SETS.map((set) =>
-    report({ kind: 'practice', set, seed: 'real-report', index: 0, contentVersion: 1 }),
+    report({ kind: 'practice', set, seed: 'real-report', index: 0, contentVersion: 2 }),
   );
   assert.deepEqual((await submit(a.token, free)).data, {
     accepted: free.map((r) => r.id),

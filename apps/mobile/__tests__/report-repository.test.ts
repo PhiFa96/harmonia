@@ -8,7 +8,7 @@ export const reportFixture = (id = '00000000-0000-4000-8000-000000000001'): Cont
   locale: 'de',
   category: 'audio',
   message: 'Beispiel',
-  source: { kind: 'practice', set: 'mini', seed: 42, contentVersion: 1, index: 0 },
+  source: { kind: 'practice', set: 'mini', seed: 42, contentVersion: 2, index: 0 },
   answer: null,
   hintLevel: 1,
   checked: false,

@@ -2168,6 +2168,8 @@ export const de = {
       'Ordne die drei Stammtöne gedanklich in Terzschichtung. Der unterste Ton dieser Schichtung ist der $t(glossary:root_one). Vergleiche ihn mit dem tatsächlich tiefsten Ton: Grundton, Terz oder Quinte im Bass bestimmen die $t(glossary:rootPosition) oder $t(glossary:inversion_one).',
     chordSeventhHint1:
       'Ordne vier Akkordtöne in Terzschichtung. Grundton, Terz, Quinte oder Septime im Bass bestimmen die Umkehrung.',
+    chordBassReplay:
+      'Beim erneuten Anhören folgt auf den Akkord sein $t(glossary:bassNote_one) allein, dann noch einmal der Akkord.',
     chordHint2:
       'Der $t(glossary:root_one) ist {{root}}. Von dort brauchst du eine {{third}} und eine {{fifth}}. Der vorgegebene oder gehörte $t(glossary:bassNote_one) {{bass}} zeigt dir die $t(glossary:inversion_one); die übrigen Akkordtöne stehen möglichst nah darüber.',
     chordSeventhHint2:

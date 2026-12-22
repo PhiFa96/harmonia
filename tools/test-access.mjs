@@ -80,7 +80,7 @@ async function user() {
 try {
   const a = await user(),
     b = await user(),
-    source = { kind: 'practice', set: 'reading', contentVersion: 1, seed: 'energy-test' },
+    source = { kind: 'practice', set: 'reading', contentVersion: 2, seed: 'energy-test' },
     cost = accessSourceDetails(catalogue, source).cost;
   const reserve = (user, id, bodySource = source) =>
     call('/functions/v1/access', {

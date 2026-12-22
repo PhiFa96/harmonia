@@ -56,7 +56,7 @@ const base: TutorRequest = {
 const sourceTask = {
   kind: 'practice' as const,
   set: 'pitch' as const,
-  contentVersion: PRACTICE_CONTENT_VERSION as 1,
+  contentVersion: PRACTICE_CONTENT_VERSION,
   seed: 'tutor-live-original',
   index: 0,
 };
