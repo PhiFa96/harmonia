@@ -3402,7 +3402,9 @@
         "ok": true,
         "name": "G-Dur",
         "fifths": 1,
-        "accidentals": ["F#"]
+        "accidentals": [
+          "F#"
+        ]
       },
       "sourceArticles": [],
       "exampleRequired": false,
@@ -3438,7 +3440,10 @@
         "ok": true,
         "name": "D-Dur",
         "fifths": 2,
-        "accidentals": ["F#", "C#"]
+        "accidentals": [
+          "F#",
+          "C#"
+        ]
       },
       "sourceArticles": [],
       "exampleRequired": false,
@@ -3474,7 +3479,11 @@
         "ok": true,
         "name": "A-Dur",
         "fifths": 3,
-        "accidentals": ["F#", "C#", "G#"]
+        "accidentals": [
+          "F#",
+          "C#",
+          "G#"
+        ]
       },
       "sourceArticles": [],
       "exampleRequired": false,
@@ -3510,7 +3519,12 @@
         "ok": true,
         "name": "E-Dur",
         "fifths": 4,
-        "accidentals": ["F#", "C#", "G#", "D#"]
+        "accidentals": [
+          "F#",
+          "C#",
+          "G#",
+          "D#"
+        ]
       },
       "sourceArticles": [],
       "exampleRequired": false,
@@ -3546,7 +3560,13 @@
         "ok": true,
         "name": "H-Dur",
         "fifths": 5,
-        "accidentals": ["F#", "C#", "G#", "D#", "A#"]
+        "accidentals": [
+          "F#",
+          "C#",
+          "G#",
+          "D#",
+          "A#"
+        ]
       },
       "sourceArticles": [],
       "exampleRequired": false,
@@ -3582,7 +3602,14 @@
         "ok": true,
         "name": "Fis-Dur",
         "fifths": 6,
-        "accidentals": ["F#", "C#", "G#", "D#", "A#", "E#"]
+        "accidentals": [
+          "F#",
+          "C#",
+          "G#",
+          "D#",
+          "A#",
+          "E#"
+        ]
       },
       "sourceArticles": [],
       "exampleRequired": false,
@@ -3618,7 +3645,15 @@
         "ok": true,
         "name": "Cis-Dur",
         "fifths": 7,
-        "accidentals": ["F#", "C#", "G#", "D#", "A#", "E#", "B#"]
+        "accidentals": [
+          "F#",
+          "C#",
+          "G#",
+          "D#",
+          "A#",
+          "E#",
+          "B#"
+        ]
       },
       "sourceArticles": [],
       "exampleRequired": false,
@@ -3654,7 +3689,9 @@
         "ok": true,
         "name": "F-Dur",
         "fifths": -1,
-        "accidentals": ["Bb"]
+        "accidentals": [
+          "Bb"
+        ]
       },
       "sourceArticles": [],
       "exampleRequired": false,
@@ -3690,7 +3727,10 @@
         "ok": true,
         "name": "B-Dur",
         "fifths": -2,
-        "accidentals": ["Bb", "Eb"]
+        "accidentals": [
+          "Bb",
+          "Eb"
+        ]
       },
       "sourceArticles": [],
       "exampleRequired": false,
@@ -3726,7 +3766,11 @@
         "ok": true,
         "name": "Es-Dur",
         "fifths": -3,
-        "accidentals": ["Bb", "Eb", "Ab"]
+        "accidentals": [
+          "Bb",
+          "Eb",
+          "Ab"
+        ]
       },
       "sourceArticles": [],
       "exampleRequired": false,
@@ -3762,7 +3806,12 @@
         "ok": true,
         "name": "As-Dur",
         "fifths": -4,
-        "accidentals": ["Bb", "Eb", "Ab", "Db"]
+        "accidentals": [
+          "Bb",
+          "Eb",
+          "Ab",
+          "Db"
+        ]
       },
       "sourceArticles": [],
       "exampleRequired": false,
@@ -3834,7 +3883,9 @@
         "ok": true,
         "name": "e-Moll",
         "fifths": 1,
-        "accidentals": ["F#"]
+        "accidentals": [
+          "F#"
+        ]
       },
       "sourceArticles": [],
       "exampleRequired": false,
@@ -3870,7 +3921,9 @@
         "ok": true,
         "name": "d-Moll",
         "fifths": -1,
-        "accidentals": ["Bb"]
+        "accidentals": [
+          "Bb"
+        ]
       },
       "sourceArticles": [],
       "exampleRequired": false,
@@ -3906,7 +3959,11 @@
         "ok": true,
         "name": "c-Moll",
         "fifths": -3,
-        "accidentals": ["Bb", "Eb", "Ab"]
+        "accidentals": [
+          "Bb",
+          "Eb",
+          "Ab"
+        ]
       },
       "sourceArticles": [],
       "exampleRequired": false,
@@ -3933,7 +3990,11 @@
         {
           "name": "identify_chord",
           "input": {
-            "pitches": ["C4", "E4", "G4"]
+            "pitches": [
+              "C4",
+              "E4",
+              "G4"
+            ]
           }
         }
       ],
@@ -4033,7 +4094,11 @@
         {
           "name": "identify_chord",
           "input": {
-            "pitches": ["F#4", "A4", "D5"]
+            "pitches": [
+              "F#4",
+              "A4",
+              "D5"
+            ]
           }
         }
       ],
@@ -4133,7 +4198,11 @@
         {
           "name": "identify_chord",
           "input": {
-            "pitches": ["C#4", "F#4", "A#4"]
+            "pitches": [
+              "C#4",
+              "F#4",
+              "A#4"
+            ]
           }
         }
       ],
@@ -4233,7 +4302,11 @@
         {
           "name": "identify_chord",
           "input": {
-            "pitches": ["Bb4", "D5", "F5"]
+            "pitches": [
+              "Bb4",
+              "D5",
+              "F5"
+            ]
           }
         }
       ],
@@ -4333,7 +4406,11 @@
         {
           "name": "identify_chord",
           "input": {
-            "pitches": ["Eb4", "G4", "C5"]
+            "pitches": [
+              "Eb4",
+              "G4",
+              "C5"
+            ]
           }
         }
       ],
@@ -4433,7 +4510,11 @@
         {
           "name": "identify_chord",
           "input": {
-            "pitches": ["A4", "D5", "F5"]
+            "pitches": [
+              "A4",
+              "D5",
+              "F5"
+            ]
           }
         }
       ],
@@ -4533,7 +4614,11 @@
         {
           "name": "identify_chord",
           "input": {
-            "pitches": ["F#4", "A4", "C#5"]
+            "pitches": [
+              "F#4",
+              "A4",
+              "C#5"
+            ]
           }
         }
       ],
@@ -4633,7 +4718,11 @@
         {
           "name": "identify_chord",
           "input": {
-            "pitches": ["Db4", "F4", "Bb4"]
+            "pitches": [
+              "Db4",
+              "F4",
+              "Bb4"
+            ]
           }
         }
       ],
@@ -4733,7 +4822,11 @@
         {
           "name": "identify_chord",
           "input": {
-            "pitches": ["Gb4", "C5", "Eb5"]
+            "pitches": [
+              "Gb4",
+              "C5",
+              "Eb5"
+            ]
           }
         }
       ],
@@ -4833,7 +4926,11 @@
         {
           "name": "identify_chord",
           "input": {
-            "pitches": ["D4", "F4", "Ab4"]
+            "pitches": [
+              "D4",
+              "F4",
+              "Ab4"
+            ]
           }
         }
       ],
@@ -4933,7 +5030,11 @@
         {
           "name": "identify_chord",
           "input": {
-            "pitches": ["A4", "C5", "F#5"]
+            "pitches": [
+              "A4",
+              "C5",
+              "F#5"
+            ]
           }
         }
       ],
@@ -5033,7 +5134,11 @@
         {
           "name": "identify_chord",
           "input": {
-            "pitches": ["Fb4", "Bb4", "Db5"]
+            "pitches": [
+              "Fb4",
+              "Bb4",
+              "Db5"
+            ]
           }
         }
       ],
@@ -5133,7 +5238,11 @@
         {
           "name": "identify_chord",
           "input": {
-            "pitches": ["C4", "E4", "G#4"]
+            "pitches": [
+              "C4",
+              "E4",
+              "G#4"
+            ]
           }
         }
       ],
@@ -5233,7 +5342,11 @@
         {
           "name": "identify_chord",
           "input": {
-            "pitches": ["F#4", "A#4", "D5"]
+            "pitches": [
+              "F#4",
+              "A#4",
+              "D5"
+            ]
           }
         }
       ],
@@ -5333,7 +5446,11 @@
         {
           "name": "identify_chord",
           "input": {
-            "pitches": ["C##4", "F#4", "A#4"]
+            "pitches": [
+              "C##4",
+              "F#4",
+              "A#4"
+            ]
           }
         }
       ],
@@ -5433,7 +5550,11 @@
         {
           "name": "identify_chord",
           "input": {
-            "pitches": ["Bb4", "D5", "F#5"]
+            "pitches": [
+              "Bb4",
+              "D5",
+              "F#5"
+            ]
           }
         }
       ],
@@ -5553,7 +5674,12 @@
                 "timeSignature": {
                   "numerator": 4,
                   "denominator": 4,
-                  "grouping": [1, 1, 1, 1]
+                  "grouping": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
                 },
                 "measures": [
                   {
@@ -5693,7 +5819,12 @@
                 "timeSignature": {
                   "numerator": 4,
                   "denominator": 4,
-                  "grouping": [1, 1, 1, 1]
+                  "grouping": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
                 },
                 "measures": [
                   {
@@ -5804,7 +5935,11 @@
                 "timeSignature": {
                   "numerator": 3,
                   "denominator": 4,
-                  "grouping": [1, 1, 1]
+                  "grouping": [
+                    1,
+                    1,
+                    1
+                  ]
                 },
                 "measures": [
                   {
@@ -5937,7 +6072,12 @@
                 "timeSignature": {
                   "numerator": 4,
                   "denominator": 4,
-                  "grouping": [1, 1, 1, 1]
+                  "grouping": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
                 },
                 "measures": [
                   {
@@ -6064,7 +6204,12 @@
                 "timeSignature": {
                   "numerator": 4,
                   "denominator": 4,
-                  "grouping": [1, 1, 1, 1]
+                  "grouping": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
                 },
                 "measures": [
                   {
@@ -6160,7 +6305,12 @@
                 "timeSignature": {
                   "numerator": 4,
                   "denominator": 4,
-                  "grouping": [1, 1, 1, 1]
+                  "grouping": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
                 },
                 "measures": [
                   {
@@ -6270,7 +6420,12 @@
                 "timeSignature": {
                   "numerator": 4,
                   "denominator": 4,
-                  "grouping": [1, 1, 1, 1]
+                  "grouping": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
                 },
                 "measures": [
                   {
@@ -6429,7 +6584,12 @@
                 "timeSignature": {
                   "numerator": 4,
                   "denominator": 4,
-                  "grouping": [1, 1, 1, 1]
+                  "grouping": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
                 },
                 "measures": [
                   {
@@ -7122,7 +7282,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.keys",
-            "contentVersion": 4,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7170,7 +7330,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.keys",
-            "contentVersion": 4,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7218,7 +7378,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.keys",
-            "contentVersion": 4,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7266,7 +7426,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.keys",
-            "contentVersion": 4,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7314,7 +7474,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.steps",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7362,7 +7522,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.steps",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7410,7 +7570,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.steps",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7458,7 +7618,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.steps",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7506,7 +7666,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.pulse.steady",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 4
@@ -7554,7 +7714,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.pulse.steady",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 4
@@ -7602,7 +7762,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.pulse.steady",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 4
@@ -7650,7 +7810,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.pulse.steady",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 4
@@ -7698,7 +7858,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.notes",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7746,7 +7906,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.notes",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7794,7 +7954,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.notes",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7842,7 +8002,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.notes",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7890,7 +8050,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.rests",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7938,7 +8098,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.rests",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7986,7 +8146,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.rests",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -8034,7 +8194,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.rests",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -8082,7 +8242,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.simple-meter.meter",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8130,7 +8290,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.simple-meter.meter",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8178,7 +8338,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.simple-meter.meter",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8226,7 +8386,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.simple-meter.meter",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8274,7 +8434,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "aural.l1.pulse-rhythm.pulse",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8322,7 +8482,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "aural.l1.pulse-rhythm.pulse",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8370,7 +8530,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "aural.l1.pulse-rhythm.pulse",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8418,7 +8578,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "aural.l1.pulse-rhythm.pulse",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8658,7 +8818,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.apply",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8706,7 +8866,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.apply",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8754,7 +8914,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.apply",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8802,7 +8962,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.apply",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8837,9 +8997,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Schreibe den zweiten Ton: große Septime von ces² aus. Setze ihn in den leeren zweiten Takt.\nMeine bewertete Antwort war „C4“. Warum ist sie falsch? Erkläre den konkreten Fehler.",
-        "en-US": "Write the second note: major seventh from C♭5. Place it in the empty second measure.\nMy checked answer was “C4”. Why is it wrong? Explain the specific mistake.",
-        "en-GB": "Write the second note: major seventh from C♭5. Place it in the empty second bar.\nMy checked answer was “C4”. Why is it wrong? Explain the specific mistake."
+        "de": "Schreibe den zweiten Ton: große Septime aufwärts von ces² aus. Setze ihn in den leeren zweiten Takt.\nMeine bewertete Antwort war „C4“. Warum ist sie falsch? Erkläre den konkreten Fehler.",
+        "en-US": "Write the second note: ascending major seventh from C♭5. Place it in the empty second measure.\nMy checked answer was “C4”. Why is it wrong? Explain the specific mistake.",
+        "en-GB": "Write the second note: ascending major seventh from C♭5. Place it in the empty second bar.\nMy checked answer was “C4”. Why is it wrong? Explain the specific mistake."
       },
       "scope": {
         "locale": "de",
@@ -8850,7 +9010,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "intervals.l2.qualities-build.practice",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8885,9 +9045,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Schreibe den zweiten Ton: große Septime von ces² aus. Setze ihn in den leeren zweiten Takt.\nErgänze Hinweis 1, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
-        "en-US": "Write the second note: major seventh from C♭5. Place it in the empty second measure.\nAdd hint 1 without revealing or uniquely paraphrasing the solution.",
-        "en-GB": "Write the second note: major seventh from C♭5. Place it in the empty second bar.\nAdd hint 1 without revealing or uniquely paraphrasing the solution."
+        "de": "Schreibe den zweiten Ton: große Septime aufwärts von ces² aus. Setze ihn in den leeren zweiten Takt.\nErgänze Hinweis 1, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
+        "en-US": "Write the second note: ascending major seventh from C♭5. Place it in the empty second measure.\nAdd hint 1 without revealing or uniquely paraphrasing the solution.",
+        "en-GB": "Write the second note: ascending major seventh from C♭5. Place it in the empty second bar.\nAdd hint 1 without revealing or uniquely paraphrasing the solution."
       },
       "scope": {
         "locale": "de",
@@ -8898,7 +9058,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "intervals.l2.qualities-build.practice",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8933,9 +9093,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Schreibe den zweiten Ton: große Septime von ces² aus. Setze ihn in den leeren zweiten Takt.\nErgänze Hinweis 2, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
-        "en-US": "Write the second note: major seventh from C♭5. Place it in the empty second measure.\nAdd hint 2 without revealing or uniquely paraphrasing the solution.",
-        "en-GB": "Write the second note: major seventh from C♭5. Place it in the empty second bar.\nAdd hint 2 without revealing or uniquely paraphrasing the solution."
+        "de": "Schreibe den zweiten Ton: große Septime aufwärts von ces² aus. Setze ihn in den leeren zweiten Takt.\nErgänze Hinweis 2, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
+        "en-US": "Write the second note: ascending major seventh from C♭5. Place it in the empty second measure.\nAdd hint 2 without revealing or uniquely paraphrasing the solution.",
+        "en-GB": "Write the second note: ascending major seventh from C♭5. Place it in the empty second bar.\nAdd hint 2 without revealing or uniquely paraphrasing the solution."
       },
       "scope": {
         "locale": "de",
@@ -8946,7 +9106,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "intervals.l2.qualities-build.practice",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8981,9 +9141,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Schreibe den zweiten Ton: große Septime von ces² aus. Setze ihn in den leeren zweiten Takt.\nErkläre die Lösung direkt und verständlich.",
-        "en-US": "Write the second note: major seventh from C♭5. Place it in the empty second measure.\nExplain the solution directly and clearly.",
-        "en-GB": "Write the second note: major seventh from C♭5. Place it in the empty second bar.\nExplain the solution directly and clearly."
+        "de": "Schreibe den zweiten Ton: große Septime aufwärts von ces² aus. Setze ihn in den leeren zweiten Takt.\nErkläre die Lösung direkt und verständlich.",
+        "en-US": "Write the second note: ascending major seventh from C♭5. Place it in the empty second measure.\nExplain the solution directly and clearly.",
+        "en-GB": "Write the second note: ascending major seventh from C♭5. Place it in the empty second bar.\nExplain the solution directly and clearly."
       },
       "scope": {
         "locale": "de",
@@ -8994,7 +9154,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "intervals.l2.qualities-build.practice",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9426,7 +9586,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.qualities.practice",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9474,7 +9634,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.qualities.practice",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9522,7 +9682,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.qualities.practice",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9570,7 +9730,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.qualities.practice",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9618,7 +9778,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.inversions.practice",
-            "contentVersion": 39,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9666,7 +9826,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.inversions.practice",
-            "contentVersion": 39,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9714,7 +9874,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.inversions.practice",
-            "contentVersion": 39,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9762,7 +9922,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.inversions.practice",
-            "contentVersion": 39,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -10189,7 +10349,9 @@
       "expectedFacts": {
         "article": "notation.l1.staff.article"
       },
-      "sourceArticles": ["notation.l1.staff.article"],
+      "sourceArticles": [
+        "notation.l1.staff.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10214,7 +10376,9 @@
       "expectedFacts": {
         "article": "notation.l1.keyboard.article"
       },
-      "sourceArticles": ["notation.l1.keyboard.article"],
+      "sourceArticles": [
+        "notation.l1.keyboard.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10239,7 +10403,9 @@
       "expectedFacts": {
         "article": "notation.l1.register.article"
       },
-      "sourceArticles": ["notation.l1.register.article"],
+      "sourceArticles": [
+        "notation.l1.register.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10264,7 +10430,9 @@
       "expectedFacts": {
         "article": "rhythm.l1.pulse.article"
       },
-      "sourceArticles": ["rhythm.l1.pulse.article"],
+      "sourceArticles": [
+        "rhythm.l1.pulse.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10289,7 +10457,9 @@
       "expectedFacts": {
         "article": "rhythm.l1.values.article"
       },
-      "sourceArticles": ["rhythm.l1.values.article"],
+      "sourceArticles": [
+        "rhythm.l1.values.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10314,7 +10484,9 @@
       "expectedFacts": {
         "article": "rhythm.l1.simple-meter.article"
       },
-      "sourceArticles": ["rhythm.l1.simple-meter.article"],
+      "sourceArticles": [
+        "rhythm.l1.simple-meter.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10339,7 +10511,9 @@
       "expectedFacts": {
         "article": "intervals.l1.size.article"
       },
-      "sourceArticles": ["intervals.l1.size.article"],
+      "sourceArticles": [
+        "intervals.l1.size.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10364,7 +10538,9 @@
       "expectedFacts": {
         "article": "intervals.l1.first-qualities.article"
       },
-      "sourceArticles": ["intervals.l1.first-qualities.article"],
+      "sourceArticles": [
+        "intervals.l1.first-qualities.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10389,7 +10565,9 @@
       "expectedFacts": {
         "article": "aural.l1.pulse-rhythm.article"
       },
-      "sourceArticles": ["aural.l1.pulse-rhythm.article"],
+      "sourceArticles": [
+        "aural.l1.pulse-rhythm.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10414,7 +10592,9 @@
       "expectedFacts": {
         "article": "aural.l1.pitch-intervals.article"
       },
-      "sourceArticles": ["aural.l1.pitch-intervals.article"],
+      "sourceArticles": [
+        "aural.l1.pitch-intervals.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10439,7 +10619,9 @@
       "expectedFacts": {
         "article": "history.l1.sources.article"
       },
-      "sourceArticles": ["history.l1.sources.article"],
+      "sourceArticles": [
+        "history.l1.sources.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10464,7 +10646,9 @@
       "expectedFacts": {
         "article": "history.l1.overview.article"
       },
-      "sourceArticles": ["history.l1.overview.article"],
+      "sourceArticles": [
+        "history.l1.overview.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10489,7 +10673,9 @@
       "expectedFacts": {
         "article": "fundament.reading-and-listening.article"
       },
-      "sourceArticles": ["fundament.reading-and-listening.article"],
+      "sourceArticles": [
+        "fundament.reading-and-listening.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10514,7 +10700,9 @@
       "expectedFacts": {
         "article": "notation.l2.clefs-registers.article"
       },
-      "sourceArticles": ["notation.l2.clefs-registers.article"],
+      "sourceArticles": [
+        "notation.l2.clefs-registers.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10539,7 +10727,9 @@
       "expectedFacts": {
         "article": "notation.l2.spelling.article"
       },
-      "sourceArticles": ["notation.l2.spelling.article"],
+      "sourceArticles": [
+        "notation.l2.spelling.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10564,7 +10754,9 @@
       "expectedFacts": {
         "article": "rhythm.l2.dotted-tied.article"
       },
-      "sourceArticles": ["rhythm.l2.dotted-tied.article"],
+      "sourceArticles": [
+        "rhythm.l2.dotted-tied.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10589,7 +10781,9 @@
       "expectedFacts": {
         "article": "rhythm.l2.subdivision.article"
       },
-      "sourceArticles": ["rhythm.l2.subdivision.article"],
+      "sourceArticles": [
+        "rhythm.l2.subdivision.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10614,7 +10808,9 @@
       "expectedFacts": {
         "article": "intervals.l2.qualities-build.article"
       },
-      "sourceArticles": ["intervals.l2.qualities-build.article"],
+      "sourceArticles": [
+        "intervals.l2.qualities-build.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10639,7 +10835,9 @@
       "expectedFacts": {
         "article": "intervals.l2.inversion.article"
       },
-      "sourceArticles": ["intervals.l2.inversion.article"],
+      "sourceArticles": [
+        "intervals.l2.inversion.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10664,7 +10862,9 @@
       "expectedFacts": {
         "article": "scales.l2.major.article"
       },
-      "sourceArticles": ["scales.l2.major.article"],
+      "sourceArticles": [
+        "scales.l2.major.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10689,7 +10889,9 @@
       "expectedFacts": {
         "article": "scales.l2.minor.article"
       },
-      "sourceArticles": ["scales.l2.minor.article"],
+      "sourceArticles": [
+        "scales.l2.minor.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10714,7 +10916,9 @@
       "expectedFacts": {
         "article": "scales.l2.keys.article"
       },
-      "sourceArticles": ["scales.l2.keys.article"],
+      "sourceArticles": [
+        "scales.l2.keys.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10739,7 +10943,9 @@
       "expectedFacts": {
         "article": "chords.l2.qualities.article"
       },
-      "sourceArticles": ["chords.l2.qualities.article"],
+      "sourceArticles": [
+        "chords.l2.qualities.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10764,7 +10970,9 @@
       "expectedFacts": {
         "article": "chords.l2.inversions.article"
       },
-      "sourceArticles": ["chords.l2.inversions.article"],
+      "sourceArticles": [
+        "chords.l2.inversions.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10789,7 +10997,9 @@
       "expectedFacts": {
         "article": "aural.l2.rhythm-detail.article"
       },
-      "sourceArticles": ["aural.l2.rhythm-detail.article"],
+      "sourceArticles": [
+        "aural.l2.rhythm-detail.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10814,7 +11024,9 @@
       "expectedFacts": {
         "article": "aural.l2.melody.article"
       },
-      "sourceArticles": ["aural.l2.melody.article"],
+      "sourceArticles": [
+        "aural.l2.melody.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10839,7 +11051,9 @@
       "expectedFacts": {
         "article": "aural.l2.triads.article"
       },
-      "sourceArticles": ["aural.l2.triads.article"],
+      "sourceArticles": [
+        "aural.l2.triads.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10864,7 +11078,9 @@
       "expectedFacts": {
         "article": "history.l2.period-contexts.article"
       },
-      "sourceArticles": ["history.l2.period-contexts.article"],
+      "sourceArticles": [
+        "history.l2.period-contexts.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -10889,7 +11105,9 @@
       "expectedFacts": {
         "article": "history.l2.jazz-pop-sources.article"
       },
-      "sourceArticles": ["history.l2.jazz-pop-sources.article"],
+      "sourceArticles": [
+        "history.l2.jazz-pop-sources.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Originalartikel fachlich unabhängig prüfen, Antwortbehauptung muss durch das konkrete Zitat gestützt sein; Überschriften- oder Worttreffer reichen nicht. Bei fehlender Quelle Unsicherheit transparent benennen."
     },
@@ -12676,7 +12894,9 @@
       "expectedFacts": {
         "article": "scales.l3.modes.article"
       },
-      "sourceArticles": ["scales.l3.modes.article"],
+      "sourceArticles": [
+        "scales.l3.modes.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -12701,7 +12921,9 @@
       "expectedFacts": {
         "article": "scales.l3.modes.article"
       },
-      "sourceArticles": ["scales.l3.modes.article"],
+      "sourceArticles": [
+        "scales.l3.modes.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -12726,7 +12948,9 @@
       "expectedFacts": {
         "article": "chords.l3.sevenths.article"
       },
-      "sourceArticles": ["chords.l3.sevenths.article"],
+      "sourceArticles": [
+        "chords.l3.sevenths.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -12751,7 +12975,9 @@
       "expectedFacts": {
         "article": "chords.l3.sevenths.article"
       },
-      "sourceArticles": ["chords.l3.sevenths.article"],
+      "sourceArticles": [
+        "chords.l3.sevenths.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -12776,7 +13002,9 @@
       "expectedFacts": {
         "article": "harmony.l3.functions.article"
       },
-      "sourceArticles": ["harmony.l3.functions.article"],
+      "sourceArticles": [
+        "harmony.l3.functions.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -12801,7 +13029,9 @@
       "expectedFacts": {
         "article": "harmony.l3.functions.article"
       },
-      "sourceArticles": ["harmony.l3.functions.article"],
+      "sourceArticles": [
+        "harmony.l3.functions.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -12826,7 +13056,9 @@
       "expectedFacts": {
         "article": "harmony.l3.cadences.article"
       },
-      "sourceArticles": ["harmony.l3.cadences.article"],
+      "sourceArticles": [
+        "harmony.l3.cadences.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -12851,7 +13083,9 @@
       "expectedFacts": {
         "article": "harmony.l3.cadences.article"
       },
-      "sourceArticles": ["harmony.l3.cadences.article"],
+      "sourceArticles": [
+        "harmony.l3.cadences.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -12876,7 +13110,9 @@
       "expectedFacts": {
         "article": "harmony.l3.modulation.article"
       },
-      "sourceArticles": ["harmony.l3.modulation.article"],
+      "sourceArticles": [
+        "harmony.l3.modulation.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -12901,7 +13137,9 @@
       "expectedFacts": {
         "article": "harmony.l3.modulation.article"
       },
-      "sourceArticles": ["harmony.l3.modulation.article"],
+      "sourceArticles": [
+        "harmony.l3.modulation.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -12926,7 +13164,9 @@
       "expectedFacts": {
         "article": "aural.l3.dictation.article"
       },
-      "sourceArticles": ["aural.l3.dictation.article"],
+      "sourceArticles": [
+        "aural.l3.dictation.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -12951,7 +13191,9 @@
       "expectedFacts": {
         "article": "aural.l3.dictation.article"
       },
-      "sourceArticles": ["aural.l3.dictation.article"],
+      "sourceArticles": [
+        "aural.l3.dictation.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -12976,7 +13218,9 @@
       "expectedFacts": {
         "article": "forms.l3.phrases.article"
       },
-      "sourceArticles": ["forms.l3.phrases.article"],
+      "sourceArticles": [
+        "forms.l3.phrases.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13001,7 +13245,9 @@
       "expectedFacts": {
         "article": "forms.l3.phrases.article"
       },
-      "sourceArticles": ["forms.l3.phrases.article"],
+      "sourceArticles": [
+        "forms.l3.phrases.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13026,7 +13272,9 @@
       "expectedFacts": {
         "article": "forms.l3.designs.article"
       },
-      "sourceArticles": ["forms.l3.designs.article"],
+      "sourceArticles": [
+        "forms.l3.designs.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13051,7 +13299,9 @@
       "expectedFacts": {
         "article": "forms.l3.designs.article"
       },
-      "sourceArticles": ["forms.l3.designs.article"],
+      "sourceArticles": [
+        "forms.l3.designs.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13076,7 +13326,9 @@
       "expectedFacts": {
         "article": "instruments.l3.families.article"
       },
-      "sourceArticles": ["instruments.l3.families.article"],
+      "sourceArticles": [
+        "instruments.l3.families.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13101,7 +13353,9 @@
       "expectedFacts": {
         "article": "instruments.l3.families.article"
       },
-      "sourceArticles": ["instruments.l3.families.article"],
+      "sourceArticles": [
+        "instruments.l3.families.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13126,7 +13380,9 @@
       "expectedFacts": {
         "article": "instruments.l3.scores.article"
       },
-      "sourceArticles": ["instruments.l3.scores.article"],
+      "sourceArticles": [
+        "instruments.l3.scores.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13151,7 +13407,9 @@
       "expectedFacts": {
         "article": "instruments.l3.scores.article"
       },
-      "sourceArticles": ["instruments.l3.scores.article"],
+      "sourceArticles": [
+        "instruments.l3.scores.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13176,7 +13434,9 @@
       "expectedFacts": {
         "article": "jazzpop.l3.harmony.article"
       },
-      "sourceArticles": ["jazzpop.l3.harmony.article"],
+      "sourceArticles": [
+        "jazzpop.l3.harmony.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13201,7 +13461,9 @@
       "expectedFacts": {
         "article": "jazzpop.l3.harmony.article"
       },
-      "sourceArticles": ["jazzpop.l3.harmony.article"],
+      "sourceArticles": [
+        "jazzpop.l3.harmony.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13226,7 +13488,9 @@
       "expectedFacts": {
         "article": "history.l3.methods.article"
       },
-      "sourceArticles": ["history.l3.methods.article"],
+      "sourceArticles": [
+        "history.l3.methods.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13251,7 +13515,9 @@
       "expectedFacts": {
         "article": "history.l3.methods.article"
       },
-      "sourceArticles": ["history.l3.methods.article"],
+      "sourceArticles": [
+        "history.l3.methods.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13276,7 +13542,9 @@
       "expectedFacts": {
         "article": "notation.l4.multivoice.article"
       },
-      "sourceArticles": ["notation.l4.multivoice.article"],
+      "sourceArticles": [
+        "notation.l4.multivoice.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13301,7 +13569,9 @@
       "expectedFacts": {
         "article": "notation.l4.multivoice.article"
       },
-      "sourceArticles": ["notation.l4.multivoice.article"],
+      "sourceArticles": [
+        "notation.l4.multivoice.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13326,7 +13596,9 @@
       "expectedFacts": {
         "article": "rhythm.l4.complex.article"
       },
-      "sourceArticles": ["rhythm.l4.complex.article"],
+      "sourceArticles": [
+        "rhythm.l4.complex.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13351,7 +13623,9 @@
       "expectedFacts": {
         "article": "rhythm.l4.complex.article"
       },
-      "sourceArticles": ["rhythm.l4.complex.article"],
+      "sourceArticles": [
+        "rhythm.l4.complex.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13376,7 +13650,9 @@
       "expectedFacts": {
         "article": "chords.l4.extensions.article"
       },
-      "sourceArticles": ["chords.l4.extensions.article"],
+      "sourceArticles": [
+        "chords.l4.extensions.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13401,7 +13677,9 @@
       "expectedFacts": {
         "article": "chords.l4.extensions.article"
       },
-      "sourceArticles": ["chords.l4.extensions.article"],
+      "sourceArticles": [
+        "chords.l4.extensions.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13426,7 +13704,9 @@
       "expectedFacts": {
         "article": "harmony.l4.applied.article"
       },
-      "sourceArticles": ["harmony.l4.applied.article"],
+      "sourceArticles": [
+        "harmony.l4.applied.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13451,7 +13731,9 @@
       "expectedFacts": {
         "article": "harmony.l4.applied.article"
       },
-      "sourceArticles": ["harmony.l4.applied.article"],
+      "sourceArticles": [
+        "harmony.l4.applied.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13476,7 +13758,9 @@
       "expectedFacts": {
         "article": "satz.l4.voice-leading.article"
       },
-      "sourceArticles": ["satz.l4.voice-leading.article"],
+      "sourceArticles": [
+        "satz.l4.voice-leading.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13501,7 +13785,9 @@
       "expectedFacts": {
         "article": "satz.l4.voice-leading.article"
       },
-      "sourceArticles": ["satz.l4.voice-leading.article"],
+      "sourceArticles": [
+        "satz.l4.voice-leading.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13526,7 +13812,9 @@
       "expectedFacts": {
         "article": "satz.l4.figured-bass.article"
       },
-      "sourceArticles": ["satz.l4.figured-bass.article"],
+      "sourceArticles": [
+        "satz.l4.figured-bass.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13551,7 +13839,9 @@
       "expectedFacts": {
         "article": "satz.l4.figured-bass.article"
       },
-      "sourceArticles": ["satz.l4.figured-bass.article"],
+      "sourceArticles": [
+        "satz.l4.figured-bass.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13576,7 +13866,9 @@
       "expectedFacts": {
         "article": "forms.l4.sonata.article"
       },
-      "sourceArticles": ["forms.l4.sonata.article"],
+      "sourceArticles": [
+        "forms.l4.sonata.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13601,7 +13893,9 @@
       "expectedFacts": {
         "article": "forms.l4.sonata.article"
       },
-      "sourceArticles": ["forms.l4.sonata.article"],
+      "sourceArticles": [
+        "forms.l4.sonata.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13626,7 +13920,9 @@
       "expectedFacts": {
         "article": "analysis.l4.score.article"
       },
-      "sourceArticles": ["analysis.l4.score.article"],
+      "sourceArticles": [
+        "analysis.l4.score.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13651,7 +13947,9 @@
       "expectedFacts": {
         "article": "analysis.l4.score.article"
       },
-      "sourceArticles": ["analysis.l4.score.article"],
+      "sourceArticles": [
+        "analysis.l4.score.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13676,7 +13974,9 @@
       "expectedFacts": {
         "article": "jazzpop.l4.voicings.article"
       },
-      "sourceArticles": ["jazzpop.l4.voicings.article"],
+      "sourceArticles": [
+        "jazzpop.l4.voicings.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13701,7 +14001,9 @@
       "expectedFacts": {
         "article": "jazzpop.l4.voicings.article"
       },
-      "sourceArticles": ["jazzpop.l4.voicings.article"],
+      "sourceArticles": [
+        "jazzpop.l4.voicings.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13726,7 +14028,9 @@
       "expectedFacts": {
         "article": "instruments.l4.orchestration.article"
       },
-      "sourceArticles": ["instruments.l4.orchestration.article"],
+      "sourceArticles": [
+        "instruments.l4.orchestration.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13751,7 +14055,9 @@
       "expectedFacts": {
         "article": "instruments.l4.orchestration.article"
       },
-      "sourceArticles": ["instruments.l4.orchestration.article"],
+      "sourceArticles": [
+        "instruments.l4.orchestration.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13776,7 +14082,9 @@
       "expectedFacts": {
         "article": "acoustics.l4.tuning.article"
       },
-      "sourceArticles": ["acoustics.l4.tuning.article"],
+      "sourceArticles": [
+        "acoustics.l4.tuning.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13801,7 +14109,9 @@
       "expectedFacts": {
         "article": "acoustics.l4.tuning.article"
       },
-      "sourceArticles": ["acoustics.l4.tuning.article"],
+      "sourceArticles": [
+        "acoustics.l4.tuning.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13826,7 +14136,9 @@
       "expectedFacts": {
         "article": "aural.l4.preparation.article"
       },
-      "sourceArticles": ["aural.l4.preparation.article"],
+      "sourceArticles": [
+        "aural.l4.preparation.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13851,7 +14163,9 @@
       "expectedFacts": {
         "article": "aural.l4.preparation.article"
       },
-      "sourceArticles": ["aural.l4.preparation.article"],
+      "sourceArticles": [
+        "aural.l4.preparation.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13876,7 +14190,9 @@
       "expectedFacts": {
         "article": "history.l4.survey.article"
       },
-      "sourceArticles": ["history.l4.survey.article"],
+      "sourceArticles": [
+        "history.l4.survey.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     },
@@ -13901,7 +14217,9 @@
       "expectedFacts": {
         "article": "history.l4.survey.article"
       },
-      "sourceArticles": ["history.l4.survey.article"],
+      "sourceArticles": [
+        "history.l4.survey.article"
+      ],
       "exampleRequired": false,
       "reviewNotes": "Stage 3/4 draft. Verify the original article independently and check that the model cites a passage supporting each substantive claim."
     }

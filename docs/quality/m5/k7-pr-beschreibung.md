@@ -1,0 +1,47 @@
+# M5-K7 – Korrekturen nach der Fachprüfung mit Codex
+
+## Arbeitsschritt
+
+Kein Issue. Phillip meldete am 22.12.2026 nach einem Test fachliche Fehler, ohne die Aufgaben noch benennen zu können. Codex hat daraufhin die Aufgaben und Karten der Stufen 1–2 geprüft, Claude hat die Befunde bestätigt oder verworfen und die bestätigten hier behoben. Grundlage ist `main@30fe65f` (#236). Katalog und Fähigkeitsplan gehen von 50 auf 51.
+
+Keine hinterlegte Lösung war falsch. Falsch oder unklar waren Fragen, Antworttexte, Hinweise, Erklärungen und Kartentexte.
+
+## Was ändert sich?
+
+**Fragen und Antworten, bei denen eine richtige Überlegung als falsch gelten konnte**
+
+| Befund | Änderung |
+| --- | --- |
+| A1 | Intervall schreiben: Die Frage nennt die Richtung („reine Quinte aufwärts von c¹“). |
+| A2 | Leitereigenen Dreiklang bauen: Die Frage verlangt enge Lage. |
+| A3 | Akkorde erkennen: Neben Umkehrungen heißt die Grundstellung jetzt ausdrücklich „in Grundstellung“. |
+| A4 | Klangquellen: Die Beschreibung elektronischer Klangerzeugung grenzt sie von Stimme, Instrument und Aufnahme ab. |
+
+**Hinweise und Erklärungen, die nicht zur Aufgabe passten**
+
+| Befund | Änderung |
+| --- | --- |
+| B1 | Hörfragen haben je Aufgabenform einen eigenen Hinweis 2. |
+| B2, B9, B10 | Leitereigene Dreiklänge und Paralleltonart: Hinweis je Tongeschlecht; „Vorzeichnung bleibt gleich“ statt „Vorzeichenzahl“. |
+| B3, B7, B16 | Eigene Erklärung für Grundstellung und Prime; „reine Intervalle bleiben rein“. |
+| B4, B5, B6, B18 | Epochen, Quellenvergleich und Quellenarten: Hinweis und Erklärung passen zur gefragten Beziehung und Quelle. |
+| B8, B13, B14, B15 | Tasten finden und Noten schreiben: erreichbares C als Bezug, Halbton und Ganzton getrennt, Hinweis zum Setzen statt zum Lesen. |
+| B11 | Hinweis 3 beim Mittippen nennt nur die Zeitpunkte, keine Trefferzahl einer Musterlösung. |
+| B12, B17, B19 | Pausen ohne „Hals“ und „Fähnchen“; Auftakt mit voller Taktlänge; „Tonleitertöne“ statt „Stammtöne“. |
+
+**Lernkarten:** D1–D18 in 21 Karten. `rhythm.l2.subdivision.card-group` zeigt jetzt sechs Achtel in zwei Balkengruppen; das alte Beispiel enthielt keine. **Sprache (C):** Artikel bei Intervallen und Notenwerten („im Wert einer Viertelnote“), „Umkehrung“ statt „Lage“, einzelne Formulierungen in DE, en-US und en-GB.
+
+## Prüfwerte
+
+177 geändert, alle auf Version 51: 149 in den Stufen 1–2 und 28 in den Stufen 3–4 über gemeinsame Vorlagen. Einzelheiten in der [Prüfwertdiff](k7-pruefwertdiff.md). Der neue Erstdurchgang ist eine Selbstprüfung: 177/177 bestanden ([Bericht](k7-erstdurchgang.md)). Die eingefrorenen Tutor-Testkataloge sind neu erzeugt.
+
+**Freigabe:** Die vorläufige Freigabe nach ADR 0090 gilt für die 149 geänderten Zeilen der Stufen 1–2 nicht mehr. Sie brauchen eine neue Entscheidung von Phillip.
+
+## Neustart aktiver Durchgänge
+
+Aktive Durchgänge der geänderten Lektionen neu starten.
+
+## Offen
+
+- Fachperson und Safari-Gegentest stehen aus.
+- Lernkarten hat Claude gegen Beispiel und Übung gelesen, nicht erneut gegen gedruckte Standardwerke.
