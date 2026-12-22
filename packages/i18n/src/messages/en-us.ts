@@ -1628,7 +1628,7 @@ export const enUS = {
     listeningHint2_pulse:
       'Count from the higher sound as 1 until the next higher sound arrives. That one already belongs to the next group.',
     'listeningHint2_rhythm-compare':
-      'Tap example A and compare it with B: does every onset arrive at the same time? Do the notes last equally long, and are the rests in the same places?',
+      'Tap example A and compare it with B: does every onset fall at the matching moment? Do the note lengths and the rests match too?',
     'listeningHint2_rhythm-choice':
       'Tap the rhythm you heard. Listen for long notes and rests, and rule out scores that show something else in that place.',
     'listeningHint2_rhythm-choice-dotted':
@@ -1640,7 +1640,7 @@ export const enUS = {
     'listeningHint2_pitch-direction':
       'Hum the first note. Then check whether your voice must go higher, go lower or stay on the same note for the second.',
     'listeningHint2_melody-compare':
-      'All notes last equally long. Compare the pitches note by note; a single difference makes the two sequences different.',
+      'Listen only to the pitches; the rhythm does not change. Compare note by note; a single deviation counts.',
     'listeningHint2_melodic-memory':
       'Hum A in your head and count the notes while listening to B: one, two, three, four. Remember the number at which B departs from A.',
     'listeningHint2_scale-mode':

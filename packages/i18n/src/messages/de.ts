@@ -1668,7 +1668,7 @@ export const de = {
     listeningHint2_pulse:
       'Zähle ab dem höheren Klang mit 1 weiter, bis der nächste höhere Klang kommt. Dieser gehört schon zur nächsten Gruppe.',
     'listeningHint2_rhythm-compare':
-      'Klopfe Beispiel A nach und vergleiche es mit B: Kommt jeder Einsatz zur selben Zeit? Dauern die Töne gleich lang, und liegen die Pausen an derselben Stelle?',
+      'Klopfe Beispiel A nach und vergleiche es mit B: Fällt jeder Einsatz auf denselben Zeitpunkt? Stimmen auch die Tondauern und die Pausen überein?',
     'listeningHint2_rhythm-choice':
       'Klopfe den gehörten Rhythmus nach. Achte auf lange Töne und Pausen und schließe Notenbilder aus, die an dieser Stelle etwas anderes zeigen.',
     'listeningHint2_rhythm-choice-dotted':
@@ -1680,7 +1680,7 @@ export const de = {
     'listeningHint2_pitch-direction':
       'Summe den ersten Ton nach. Prüfe dann, ob du für den zweiten mit der Stimme höher gehen, tiefer gehen oder auf demselben Ton bleiben musst.',
     'listeningHint2_melody-compare':
-      'Alle Töne dauern gleich lang. Vergleiche Ton für Ton die Tonhöhen; schon eine einzige Abweichung macht die Tonfolgen verschieden.',
+      'Achte nur auf die Tonhöhen, der Rhythmus ändert sich nicht. Vergleiche Ton für Ton; schon eine einzige Abweichung zählt.',
     'listeningHint2_melodic-memory':
       'Summe A in Gedanken nach und zähle beim Hören von B die Töne mit: eins, zwei, drei, vier. Merke dir, bei welcher Zahl B von A abweicht.',
     'listeningHint2_scale-mode':

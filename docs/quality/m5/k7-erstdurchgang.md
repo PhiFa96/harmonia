@@ -29,6 +29,7 @@ Beim Nachlesen gefunden und vor dem Eintrag behoben:
 
 - „Die Aufgaben fragen nach dem Tonnamen, noch nicht die genaue Oktave“ → „noch nicht nach der genauen Oktave“;
 - die englische Erklärung zu Intervallqualitäten nannte „an octave“, obwohl nach der Qualität gefragt ist → „a perfect octave“.
+- zwei Hörhinweise enthielten eine der beiden Antworten als Wort („Dauern die Töne gleich lang“, „macht die Tonfolgen verschieden“) → ohne „gleich“ und „verschieden“ formuliert, ebenso in Englisch.
 
 ## Grenzen
 
