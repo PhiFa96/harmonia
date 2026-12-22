@@ -1,0 +1,33 @@
+{
+  "$hinweis": "Zentrale Betreiberangaben. Bearbeiten mit `pnpm betreiber:formular` oder direkt hier. Leere Angaben bleiben null. Siehe config/README.md.",
+  "version": 1,
+  "brand": {
+    "appName": "Harmonia"
+  },
+  "operator": {
+    "companyName": null,
+    "legalForm": null,
+    "representative": null,
+    "street": null,
+    "postalCode": null,
+    "city": null,
+    "country": null,
+    "email": null,
+    "phone": null,
+    "registerCourt": null,
+    "registerNumber": null,
+    "vatId": null,
+    "contentResponsible": null
+  },
+  "contact": {
+    "supportEmail": null,
+    "privacyEmail": null
+  },
+  "dataProtectionOfficer": {
+    "name": null,
+    "email": null
+  },
+  "web": {
+    "publicOrigin": null
+  }
+}

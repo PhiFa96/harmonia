@@ -1,4 +1,8 @@
-import manifest from '../legal-readiness.json';
+import rawManifest from '../legal-readiness.json';
+import operatorFile from '../../../config/betreiber.json';
+import { validateOperatorConfig, withOperator } from '@/legal/operator';
+
+const manifest = withOperator(rawManifest, validateOperatorConfig(operatorFile));
 import { legalReleaseMissing } from '@/legal/readiness';
 import { legalReady } from '@/legal/config';
 it('keeps release blocked when operator or documentary evidence is missing', () => {

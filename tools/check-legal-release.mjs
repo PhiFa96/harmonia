@@ -1,10 +1,8 @@
 import { aiActReleaseProblems } from './ai-act/model.mjs';
-import { readFileSync } from 'node:fs';
 import { legalFeatureRequirements } from './release/legal-scope.mjs';
 import { legalReleaseMissing } from '../apps/mobile/src/legal/readiness.ts';
-const input = JSON.parse(
-  readFileSync(new URL('../apps/mobile/legal-readiness.json', import.meta.url), 'utf8'),
-);
+import { legalManifest } from './operator/load.mjs';
+const input = legalManifest();
 const scope = process.env.RELEASE_SCOPE ?? 'full-v1';
 if (!['kern-v1', 'full-v1'].includes(scope)) throw new Error('Unbekannter Release-Umfang');
 const excluded = new Set(

@@ -1,10 +1,4 @@
 {
-  "operator": {
-    "name": null,
-    "address": null,
-    "email": null,
-    "legalForm": null
-  },
   "documents": {
     "imprint": {
       "reviewed": false,
