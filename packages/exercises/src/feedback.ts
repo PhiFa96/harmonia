@@ -16,7 +16,7 @@ import {
   textLocale,
   notationSystem,
 } from '@harmonia/i18n';
-import type { NoteName, Pitch } from '@harmonia/theory';
+import type { Duration, NoteName, Pitch } from '@harmonia/theory';
 import { octaveName, octaveNamePitch } from './octave-names.ts';
 import { grandStaffTarget } from '@harmonia/notation';
 import { answerPitch, inputTarget, isPitchInput } from './pitch-input.ts';
@@ -310,7 +310,7 @@ export function choiceLabel(item: ExerciseItem, answer: string, locale: TextLoca
     if (answer === 'beat:6:eighth' || answer === 'beat:3:eighth')
       return translate(locale, 'exercise.meterOption', {
         count: SUBDIVISION_BEAT_DISTRACTORS[answer],
-        beat: durationName(duration('eighth'), engineLanguage(locale)),
+        beatOf: durationPhrase(duration('eighth'), locale),
       });
     const meter = meterFromId(answer),
       value = {
@@ -746,7 +746,10 @@ export function exerciseFeedback(
       path: intervalReadingPath(item)
         .map((pitch) => noteName(pitch, locale))
         .join(' → '),
-      answer: choiceLabel(item, intervalReadingAnswer(item), locale),
+      answer:
+        item.question === 'quality'
+          ? intervalPhrase(parseInterval(intervalReadingAnswer(item)), engineLanguage(locale))
+          : choiceLabel(item, intervalReadingAnswer(item), locale),
       distance: translate(locale, 'exercise.halfSteps', { count: intervalReadingSemitones(item) }),
     });
   } else if (isKnowledgeItem(item)) {
@@ -787,13 +790,7 @@ export function exerciseFeedback(
           missing: assessment.missing,
           extra: assessment.extras.length,
           tolerance: assessment.toleranceMs,
-          pattern: translate(
-            locale,
-            item.presentation === 'pulse' ? 'exercise.pulsePattern' : 'exercise.rhythmPattern',
-            {
-              times: rhythmOnsets(item).join(', '),
-            },
-          ),
+          pattern: tapPattern(item, locale),
         },
       );
     }
@@ -896,7 +893,12 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
   if (item.type === 'KEY_FIND' && item.presentation === 'step')
     return {
       level,
-      key: level === 1 ? 'exercise.keyStepHint1' : 'exercise.keyStepHint2',
+      key:
+        level === 1
+          ? 'exercise.keyStepHint1'
+          : Math.abs(midi(inputTarget(item)) - midi(sourcePitch(item.score))) === 1
+            ? 'exercise.keyStepHint2_semitone'
+            : 'exercise.keyStepHint2',
       values: {},
     };
   if (level === 2 && item.choices.length === 2) {
@@ -973,7 +975,9 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
       key:
         item.presentation === 'symbol'
           ? level === 1
-            ? 'exercise.durationSymbolHint1'
+            ? item.fact.topic === 'rests'
+              ? 'exercise.durationSymbolHint1_rest'
+              : 'exercise.durationSymbolHint1'
             : 'exercise.durationSymbolHint2'
           : level === 1
             ? 'exercise.measureGapHint1'
@@ -1076,7 +1080,9 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
             : item.presentation === 'score'
               ? 'exercise.keyScoreHint1'
               : 'exercise.keyHint1'
-          : 'exercise.keyHint2',
+          : item.pitch.alter === 0
+            ? 'exercise.keyHint2_natural'
+            : 'exercise.keyHint2',
       values: {},
     };
   if ('pitch' in item)
@@ -1084,9 +1090,13 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
       level,
       key:
         level === 1
-          ? item.pitch.alter === 0
-            ? 'exercise.noteHint1_natural'
-            : 'exercise.noteHint1'
+          ? item.type === 'NOTE_PLACE'
+            ? item.pitch.alter === 0
+              ? 'exercise.placeHint1_natural'
+              : 'exercise.placeHint1'
+            : item.pitch.alter === 0
+              ? 'exercise.noteHint1_natural'
+              : 'exercise.noteHint1'
           : 'exercise.noteHint2',
       values: level === 1 ? {} : { line: reference(item).line },
     };
@@ -1110,6 +1120,13 @@ export function hintText(item: ExerciseItem, hint: ExerciseHint, locale: TextLoc
     return hint.level === 3
       ? contextExplanation(item, locale)
       : contextHint(item, hint.level, locale);
+  // Beim Mittippen läse sich die Auswertung der Musterlösung wie das eigene Ergebnis (M5-K7 B11).
+  if (hint.level === 3 && item.type === 'RHYTHM_TAP')
+    return translate(
+      locale,
+      item.presentation === 'pulse' ? 'exercise.pulseSolution' : 'exercise.rhythmSolution',
+      { pattern: tapPattern(item, locale) },
+    );
   if (hint.level === 3)
     return exerciseFeedback(
       item,
@@ -1177,7 +1194,7 @@ export function hintText(item: ExerciseItem, hint: ExerciseHint, locale: TextLoc
     return translate(locale, hint.key, hint.values);
   if (item.type === 'KEY_FIND' && item.presentation === 'step') return translate(locale, hint.key);
   if (item.type === 'KEY_FIND' && hint.level === 2)
-    return translate(locale, 'exercise.keyHint2', {
+    return translate(locale, hint.key, {
       natural: noteName({ ...inputTarget(item), alter: 0 }, locale, item.presentation !== 'name'),
       alteration: alterationText(item.pitch, locale),
     });
@@ -1467,7 +1484,7 @@ export function knowledgeDefinition(fact: KnowledgeFact, locale: TextLocale): st
       if (!beat) throw new RangeError('Unbekannter Grundschlag');
       return translate(locale, 'exercise.knowledgeMeter', {
         count: beats(meter).length,
-        beat: durationName(beat, engineLanguage(locale)),
+        beatOf: durationPhrase(beat, locale),
         groups: meter.grouping.join(' + '),
       });
     }
@@ -1537,12 +1554,28 @@ function knowledgeValues(item: KnowledgeExerciseItem, locale: TextLocale) {
     candidates: candidates.map((fact) => knowledgeFactLabel(fact, locale)).join(' / '),
   };
 }
+/** Notenwert mit Artikel nach „im Wert“ bzw. „the value of“: „einer punktierten Viertelnote“. */
+function durationPhrase(value: Duration, locale: TextLocale): string {
+  const language = engineLanguage(locale),
+    name = durationName(value, language);
+  return language.language === 'en'
+    ? `${/^[aeiou]/u.test(name) ? 'an' : 'a'} ${name}`
+    : `einer ${name.replace(/\b([a-zäöü]+e)\b/gu, '$1n')}`;
+}
+function tapPattern(item: RhythmItem, locale: TextLocale): string {
+  return translate(
+    locale,
+    item.presentation === 'pulse' ? 'exercise.pulsePattern' : 'exercise.rhythmPattern',
+    { times: rhythmOnsets(item).join(', ') },
+  );
+}
 function rhythmValues(item: RhythmItem, locale: TextLocale) {
   const meter = rhythmMeter(item);
   return {
     meter: formatTimeSignature(meter),
     count: rhythmBeatCount(item),
     beat: durationName(rhythmBeat(item), engineLanguage(locale)),
+    beatOf: durationPhrase(rhythmBeat(item), locale),
     bpm: item.bpm,
     groups: meter.grouping.join(' + '),
     division: meter.grouping[0] === 3 ? 3 : 2,

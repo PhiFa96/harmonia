@@ -96,6 +96,8 @@ export const enGB = {
       'Compare consecutive semitone steps upwards. Classical melodic minor is explicitly considered in its ascending form here.',
     'contextExplain_fifth-neighbour':
       'Neighbouring circle-of-fifths positions differ by exactly one signature step. Tonic and mode are considered together.',
+    'contextHint2_popular-source_programme':
+      'A programme is printed before the event. On its own it does not show that everything took place as planned.',
     'contextHint2_jazz-source':
       'A recording documents its recorded sound; a programme an announcement; a report its author’s view.',
     listeningExplanation_observation:
@@ -205,7 +207,7 @@ export const enGB = {
     pickupDescription:
       'Time signature {{meter}}. First bar before the bar line: {{events}} A complete bar follows.',
     pickupHint2:
-      'Compare that sum with the numerator of the time signature: 2/4, 3/4 or 4/4. Two quavers equal one crotchet.',
+      'Compare that sum with the full length of the bar, here {{count}} crotchets. Two quavers equal one crotchet.',
     pickupScroll: 'Scroll the notation sideways to see the full following bar.',
     meterHint1:
       'The numerator gives the number of units; the denominator gives their note value. In 6/8, 9/8 and 12/8, three quavers form one beat.',

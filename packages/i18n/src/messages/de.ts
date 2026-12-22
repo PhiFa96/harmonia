@@ -1125,7 +1125,9 @@ export const de = {
     naturalHint: 'Lies die Zeichen vor beiden Notenköpfen in ihrer Reihenfolge.',
     keyStepHint1: 'Beginne bei der markierten Taste und prüfe die gefragte Richtung.',
     keyStepHint2:
-      'Zähle jede Taste mit, auch die schwarzen. Ein Ganzton umfasst zwei Halbtonschritte.',
+      'Ein Ganzton umfasst zwei Halbtonschritte. Zähle auch die schwarzen Tasten; die Ausgangstaste zählt nicht mit.',
+    keyStepHint2_semitone:
+      'Ein Halbton führt zur unmittelbar benachbarten Taste, ob schwarz oder weiß. Die Ausgangstaste zählt nicht mit.',
     keyStepDescription: 'Die Ausgangstaste {{start}} ist markiert.',
     staffOffset_one:
       'Der Abstand von der untersten Linie zur Mitte des Notenkopfs beträgt {{count}} Notenschritt.',
@@ -1494,7 +1496,7 @@ export const de = {
     'contextHint2_interval-inversion':
       'Rein bleibt rein; klein wird groß; übermäßig wird vermindert und umgekehrt.',
     'contextExplain_interval-inversion':
-      'Die Umkehrung ergänzt die Nummer zu 9 und kehrt die Qualität um. Prime und Oktave sind der Randfall dieses Modells.',
+      'Die Umkehrung ergänzt die Nummer zu 9. Reine Intervalle bleiben rein; sonst wechselt die Qualität: groß und klein, übermäßig und vermindert tauschen. Prime und Oktave sind der Randfall dieses Modells.',
     'contextQuestion_interval-reduction':
       'Welches einfache Intervall entspricht dem notierten Abstand nach Wegnahme ganzer Oktaven?',
     'contextHint1_interval-reduction': 'Eine zusätzliche Oktave erhöht die Intervallnummer um 7.',
@@ -1512,7 +1514,7 @@ export const de = {
     'contextQuestion_scale-degree':
       'Auf welcher Stufe der gezeigten Durtonleiter liegt {{focus}}? Zähle den Anfangston als 1.',
     'contextHint1_scale-degree':
-      'Die Tonika ist Stufe 1; die nächsten Stammtöne folgen als 2, 3 und so weiter.',
+      'Die Tonika ist Stufe 1; die weiteren Tonleitertöne folgen als 2, 3 und so weiter.',
     'contextHint2_scale-degree':
       'Lies vom tatsächlichen Anfangston aus. C ist nicht in jeder Tonart Stufe 1.',
     'contextExplain_scale-degree':
@@ -1529,9 +1531,11 @@ export const de = {
     'contextHint1_relative-key':
       'Paralleltonarten haben verschiedene Grundtöne und verschiedene Modi, aber dieselbe Vorzeichnung.',
     'contextHint2_relative-key':
-      'Zu Dur liegt die Molltonika eine kleine Terz tiefer. Gleichnamiges Moll wäre eine Varianttonart.',
+      'Von Dur aus liegt der Grundton der Paralleltonart eine kleine Terz tiefer. Gleichnamiges Moll wäre eine Varianttonart.',
+    'contextHint2_relative-key_minor':
+      'Von Moll aus liegt der Grundton der Paralleltonart eine kleine Terz höher. Gleichnamiges Dur wäre eine Varianttonart.',
     'contextExplain_relative-key':
-      'Die Vorzeichenzahl bleibt gleich, der Modus wechselt. Deutsches Paralleltonart entspricht englischem relative key, nicht parallel key.',
+      'Die Vorzeichnung bleibt gleich, also Art und Anzahl der Vorzeichen; der Modus wechselt. Deutsches Paralleltonart entspricht englischem relative key, nicht parallel key.',
     'contextQuestion_chord-member':
       'Welcher Ton ist hier {{role}} des Dreiklangs? Die Lage kann wechseln.',
     'contextHint1_chord-member':
@@ -1587,8 +1591,16 @@ export const de = {
       'Welche Aussage wird von dieser fiktiven Quelle zu populärer Musik tatsächlich gestützt?',
     'contextHint1_popular-source':
       'Frage, ob die Quelle Klang, Ankündigung, Meinung oder Verbreitung dokumentiert.',
-    'contextHint2_popular-source':
-      'Sendung und Stream belegen Medienverbreitung, nicht automatisch die Entstehung des Werks oder die ursprüngliche Besetzung.',
+    'contextHint2_popular-source_recording':
+      'Eine Aufnahme hält fest, was bei dieser Aufführung klang. Über andere Aufführungen oder die Entstehung des Werks sagt sie allein nichts.',
+    'contextHint2_popular-source_programme':
+      'Ein Programm wird vor der Veranstaltung gedruckt. Ob alles so stattfand, belegt es allein nicht.',
+    'contextHint2_popular-source_report':
+      'Ein Bericht gibt wieder, was sein Verfasser wahrnahm und wie er es bewertete.',
+    'contextHint2_popular-source_broadcast':
+      'Eine Sendung belegt, dass Musik über dieses Medium verbreitet wurde, nicht automatisch, wann oder für wen das Werk entstand.',
+    'contextHint2_popular-source_stream':
+      'Ein Stream belegt, dass Musik über dieses Medium verbreitet wurde, nicht automatisch, wann oder für wen das Werk entstand.',
     'contextExplain_popular-source':
       'Aufnahme, Medienkanal und Werkentstehung sind unterschiedliche Ebenen. Die Antwort bleibt bei der tatsächlich dokumentierten Ebene.',
     'contextQuestion_source-comparison':
@@ -1668,7 +1680,7 @@ export const de = {
     'listeningHint2_pitch-direction':
       'Summe den ersten Ton nach. Prüfe dann, ob du für den zweiten mit der Stimme höher gehen, tiefer gehen oder auf demselben Ton bleiben musst.',
     'listeningHint2_melody-compare':
-      'Vergleiche Ton für Ton: zuerst die Tonhöhen, dann die Tondauern. Schon eine einzige Abweichung macht die Tonfolgen verschieden.',
+      'Alle Töne dauern gleich lang. Vergleiche Ton für Ton die Tonhöhen; schon eine einzige Abweichung macht die Tonfolgen verschieden.',
     'listeningHint2_melodic-memory':
       'Summe A in Gedanken nach und zähle beim Hören von B die Töne mit: eins, zwei, drei, vier. Merke dir, bei welcher Zahl B von A abweicht.',
     'listeningHint2_scale-mode':
@@ -1790,7 +1802,9 @@ export const de = {
     measureGapExplanation:
       'Die vorhandenen Werte ergeben {{used}} Viertelwerte. 4 − {{used}} = {{missing}}. Es fehlt: {{answer}}. Pausen zählen mit; Taktstriche haben keine Dauer.',
     durationSymbolHint1:
-      'Betrachte Form, Füllung, Hals und Fähnchen. Bei den rechteckigen Pausen ist die Lage zur Linie entscheidend.',
+      'Betrachte den Notenkopf: Ist er gefüllt? Achte dann auf den Hals und die Zahl der Fähnchen.',
+    durationSymbolHint1_rest:
+      'Bei den rechteckigen Pausen entscheidet, ob sie an der Linie hängen oder auf ihr liegen. Bei den schrägen Zeichen zählt die Zahl der Haken.',
     durationSymbolHint2:
       'Bei Noten halbiert jeder Schritt von ganz zu halb, Viertel, Achtel und Sechzehntel die Dauer. Pausenzeichen haben dieselben Zeitwerte.',
     measureGapHint1:
@@ -1916,6 +1930,8 @@ export const de = {
       'Tippe genau {{count}} Mal in gleichmäßigen Abständen bei {{bpm}} Schlägen pro Minute. Gedrückthalten zählt als ein Anschlag.',
     pulseExplanation:
       '{{matched}} von {{total}} Schlägen innerhalb von ±{{tolerance}} ms; {{missing}} fehlen oder liegen außerhalb, {{extra}} sind zusätzlich. {{pattern}} Tippe jeden Klick einmal. Die betonte 1 ist nicht länger als die anderen Schläge.',
+    pulseSolution:
+      '{{pattern}} Tippe jeden Klick einmal. Die betonte 1 ist nicht länger als die anderen Schläge.',
     pulsePattern: 'Schläge nach Aufnahmebeginn: {{times}} ms.',
     pulseTapHint:
       'Tippe auf jeden Klick. Mit der Tastatur: Leertaste oder Enter auf diesem Knopf. Gedrückthalten zählt einmal.',
@@ -1939,7 +1955,7 @@ export const de = {
     knowledgeScale:
       '$t(glossary:scale_one) aufwärts: Die aufeinanderfolgenden Schritte über eine Oktave zählen {{pattern}} $t(glossary:semitone_other).',
     knowledgeMeter:
-      '{{count}} Grundschläge pro $t(glossary:measure_one), jeweils im Wert {{beat}}. Gruppierung in Nenner-Einheiten: {{groups}}.',
+      '{{count}} Grundschläge pro $t(glossary:measure_one), jeweils im Wert {{beatOf}}. Gruppierung in Nenner-Einheiten: {{groups}}.',
     knowledgeHint_accidentals:
       'Vergleiche Erhöhen, Erniedrigen und Aufheben einer Alteration. $t(glossary:sharp_other) und $t(glossary:flat_other) verändern die natürliche Tonhöhe um einen $t(glossary:semitone_one), doppelte Zeichen um zwei.',
     knowledgeHint_noteValues:
@@ -1997,7 +2013,7 @@ export const de = {
     type_METER_IDENTIFY: '$t(glossary:meter_one) gliedern',
     type_PICKUP_IDENTIFY: '$t(glossary:pickup_one) erkennen',
     question_RHYTHM_TAP:
-      'Tippe jeden Notenanfang dieses Takts. Ein $t(glossary:beat_one) ist eine {{beat}}; das $t(glossary:tempo) beträgt {{bpm}} Schläge pro Minute. Nach einem Einzähltakt beginnt deine Aufnahme.',
+      'Tippe jeden Notenanfang dieses Takts. Ein $t(glossary:beat_one) hat den Wert {{beatOf}}; das $t(glossary:tempo) beträgt {{bpm}} Schläge pro Minute. Nach einem Einzähltakt beginnt deine Aufnahme.',
     question_METER_IDENTIFY:
       'Wie gliedert sich diese $t(glossary:meter_one)? Wähle die Zahl der Grundschläge und ihren Notenwert.',
     question_PICKUP_IDENTIFY:
@@ -2010,13 +2026,15 @@ export const de = {
       'Taktangabe {{meter}}. Erster Takt vor dem Taktstrich: {{events}} Danach folgt ein vollständiger Takt.',
     pickupHint1: 'Addiere nur die Notenwerte vor dem ersten Taktstrich.',
     pickupHint2:
-      'Vergleiche diese Summe mit dem Zähler der Taktangabe: 2/4, 3/4 oder 4/4. Zwei Achtel ergeben einen Viertelwert.',
+      'Vergleiche diese Summe mit der vollen Taktlänge, hier {{count}} Viertelwerte. Zwei Achtel ergeben einen Viertelwert.',
     pickupScroll: 'Verschiebe das Notenbild seitlich, um den ganzen folgenden Takt zu sehen.',
-    meterOption: '{{count}} Grundschläge mit dem Wert {{beat}}',
+    meterOption: '{{count}} Grundschläge mit dem Wert {{beatOf}}',
     meterExplanation:
-      '{{meter}}: {{count}} Grundschläge pro $t(glossary:measure_one), jeweils im Wert {{beat}}. Jeder Grundschlag wird in {{division}} gleiche Teile unterteilt. Die Gruppierung in Einheiten des Nenners ist {{groups}}. Der Zähler zählt Nenner-Einheiten, nicht immer die Grundschläge.',
+      '{{meter}}: {{count}} Grundschläge pro $t(glossary:measure_one), jeweils im Wert {{beatOf}}. Jeder Grundschlag wird in {{division}} gleiche Teile unterteilt. Die Gruppierung in Einheiten des Nenners ist {{groups}}. Der Zähler zählt Nenner-Einheiten, nicht immer die Grundschläge.',
     rhythmExplanation:
       '{{matched}} von {{total}} Notenanfängen innerhalb von ±{{tolerance}} ms; {{missing}} fehlen oder liegen außerhalb, {{extra}} sind zusätzlich. {{pattern}} Tippe nur die Notenanfänge; während einer Pause bleibt die Hand still. Auch ein fehlender oder zusätzlicher Anschlag zählt als Fehler.',
+    rhythmSolution:
+      '{{pattern}} Tippe nur die Notenanfänge; während einer Pause bleibt die Hand still.',
     rhythmPattern: 'Notenanfänge nach Taktbeginn: {{times}} ms.',
     rhythmDescription: 'Taktangabe {{meter}}. {{events}}',
     rhythmEvent: '{{index}}: {{kind}}, {{duration}}.',
@@ -2025,7 +2043,7 @@ export const de = {
     rhythmHint1:
       'Zähle den Grundschlag weiter. Tippe nur beim Beginn einer Note, nicht für ihre gesamte Dauer. Pausen haben eine Dauer, aber keinen Anschlag.',
     rhythmHint2:
-      'Dieser Takt enthält {{onsets}}. Halte {{beats}} im Wert {{beat}} bei {{bpm}} Schlägen pro Minute.',
+      'Dieser Takt enthält {{onsets}}. Halte {{beats}} im Wert {{beatOf}} bei {{bpm}} Schlägen pro Minute.',
     rhythmOnsetCount_one: '{{count}} Notenanfang',
     rhythmOnsetCount_other: '{{count}} Notenanfänge',
     rhythmSteadyBeatCount_one: '{{count}} gleichmäßigen Grundschlag',
@@ -2245,7 +2263,9 @@ export const de = {
     keyNameHint1:
       'Suche die $t(glossary:twoBlackKeys_other): C liegt direkt links davon, D zwischen den beiden schwarzen Tasten. Zähle von dort bis zum gesuchten $t(glossary:naturalNote_one) im gezeigten Ausschnitt.',
     keyScoreHint1:
-      'Lies zuerst den $t(glossary:clef_one) und die Position der Note, einschließlich der $t(glossary:ledgerLine_other). Bestimme dann den vollständigen Tonnamen. Suche auf der $t(glossary:keyboard_one) das C in derselben $t(glossary:octave_one) und gehe von dort zur passenden Taste.',
+      'Lies zuerst den $t(glossary:clef_one) und die Position der Note, einschließlich der $t(glossary:ledgerLine_other). Bestimme dann den vollständigen Tonnamen. Suche auf der $t(glossary:keyboard_one) das nächstgelegene C und gehe von dort aufwärts oder abwärts zur passenden Taste.',
+    keyHint2_natural:
+      'Gesucht ist die weiße Taste {{natural}}. C liegt direkt links neben einer Zweiergruppe schwarzer Tasten, F direkt links neben einer Dreiergruppe. Zähle von dort die weißen Tasten ab.',
     keyHint2:
       'Suche zuerst {{natural}}. {{alteration}} Jeder Schritt zur unmittelbar benachbarten Taste ist ein Halbtonschritt, auch zwischen E und F sowie H und C.',
     buildHint2:
@@ -2280,9 +2300,9 @@ export const de = {
     intervalReadingExplanation_semitones:
       '{{from}} → {{to}}: Abstand {{distance}}. Gezählt werden Übergänge zwischen unmittelbar benachbarten Tasten, auch über schwarze Tasten. Die Starttaste zählt als 0; zwei gleiche Tonhöhen haben Abstand 0.',
     intervalReadingExplanation_quality:
-      '{{from}} → {{to}}: Stammtonfolge {{path}}, Intervallnummer {{count}}, Klangabstand {{distance}}. Nummer und Abstand zusammen ergeben {{answer}}.',
+      '{{from}} → {{to}}: Stammtonfolge {{path}}, Intervallnummer {{count}}, Klangabstand {{distance}}. Nummer und Abstand zusammen ergeben eine {{answer}}.',
     intervalReadingExplanation_perfect:
-      '{{from}} → {{to}}: Intervallnummer {{count}}, Klangabstand {{distance}}. Eine reine Quarte hat 5, eine reine Quinte 7 und eine reine Oktave 12 Halbtöne. Nummer und Abstand müssen zusammen passen. Antwort: {{answer}}.',
+      '{{from}} → {{to}}: Intervallnummer {{count}}, Klangabstand {{distance}}. Eine reine Quarte hat 5, eine reine Quinte 7 und eine reine Oktave 12 Halbtöne. Nummer und Abstand müssen zusammenpassen. Antwort: {{answer}}.',
     intervalReadingHint_semitones_1:
       'Beginne bei der ersten markierten Taste mit 0. Jeder Übergang zur nächsten Taste zählt 1, unabhängig von der Tastenfarbe.',
     intervalReadingHint_semitones_2:
@@ -2390,6 +2410,10 @@ export const de = {
     // M5-K6 N-1d: Noten ohne Versetzungszeichen erwähnen keines.
     noteHint1_natural:
       'Beginne beim $t(glossary:clef_one). Zähle die Linien und Zwischenräume bis zur Note.',
+    placeHint1:
+      'Beginne beim $t(glossary:clef_one). Suche die Linie oder den Zwischenraum für den Stammton in der verlangten Lage und setze danach das $t(glossary:accidental_one).',
+    placeHint1_natural:
+      'Beginne beim $t(glossary:clef_one). Suche die Linie oder den Zwischenraum für den Ton in der verlangten Lage.',
     noteHint2:
       '{{reference}} liegt auf Linie {{line}} von unten. Jede nächste Linie oder jeder nächste Zwischenraum führt zum nächsten Stammton.',
     visualHint1:

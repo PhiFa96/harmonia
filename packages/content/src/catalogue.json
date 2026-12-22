@@ -10832,7 +10832,7 @@
       "skillIds": ["rhythm.group-6-8"],
       "examples": [
         {
-          "score": "treble | 6/8 | G4/4 G4/8 G4/8 G4/4",
+          "score": "treble | 6/8 | G4/8 G4/8 G4/8 G4/8 G4/8 G4/8",
           "captionKey": "content.levelTwoSubdivision.groupCaption"
         }
       ]
@@ -16521,7 +16521,7 @@
           "bodyKey": "content.levelTwoSubdivision.groupBody",
           "examples": [
             {
-              "score": "treble | 6/8 | G4/4 G4/8 G4/8 G4/4",
+              "score": "treble | 6/8 | G4/8 G4/8 G4/8 G4/8 G4/8 G4/8",
               "captionKey": "content.levelTwoSubdivision.groupCaption"
             }
           ]

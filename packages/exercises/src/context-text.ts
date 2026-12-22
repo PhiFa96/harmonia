@@ -650,11 +650,25 @@ export function contextHint(item: ContextItem, level: 1 | 2, locale: TextLocale)
       `exercise.contextHint2_source-comparison_${item.source.relation}`,
       contextValues(item, locale),
     );
+  if (level === 2 && item.topic === 'relative-key' && item.source.kind === 'key')
+    return t(
+      locale,
+      item.source.key.mode === 'minor'
+        ? 'exercise.contextHint2_relative-key_minor'
+        : 'exercise.contextHint2_relative-key',
+      contextValues(item, locale),
+    );
+  if (level === 2 && item.topic === 'popular-source' && item.source.kind === 'document')
+    return t(
+      locale,
+      `exercise.contextHint2_popular-source_${item.source.medium}`,
+      contextValues(item, locale),
+    );
   if (level === 1 && item.source.kind === 'frequency' && item.source.tuning === 'equal')
     return t(locale, 'exercise.contextHint1_tuning-frequency_equal', contextValues(item, locale));
   return t(
     locale,
-    `exercise.contextHint${String(level) as '1' | '2'}_${item.topic}`,
+    `exercise.contextHint${String(level) as '1' | '2'}_${item.topic}` as `exercise.${keyof Messages['exercise']}`,
     contextValues(item, locale),
   );
 }

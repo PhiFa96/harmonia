@@ -1097,7 +1097,9 @@ export const enUS = {
     naturalHint: 'Read the signs before the two noteheads from left to right.',
     keyStepHint1: 'Start at the marked key and check which direction to move.',
     keyStepHint2:
-      'Count every key, including black keys. A $t(glossary:wholeTone_one) is two $t(glossary:semitone_other).',
+      'A $t(glossary:wholeTone_one) is two $t(glossary:semitone_other). Count black keys too, but do not count the starting key.',
+    keyStepHint2_semitone:
+      'A $t(glossary:semitone_one) leads to the immediately adjacent key, black or white. Do not count the starting key.',
     keyStepDescription: 'The starting key {{start}} is marked.',
     staffOffset_one: 'The notehead lies {{count}} step above the bottom line.',
     staffOffset_other: 'The notehead lies {{count}} steps above the bottom line.',
@@ -1457,7 +1459,7 @@ export const enUS = {
     'contextHint2_interval-inversion':
       'Perfect stays perfect; minor becomes major; augmented becomes diminished, and conversely.',
     'contextExplain_interval-inversion':
-      'Inversion complements the number to 9 and reverses the quality. Unison and octave are the edge case in this model.',
+      'Inversion complements the number to 9. Perfect intervals stay perfect; otherwise the quality changes: major and minor swap, as do augmented and diminished. Unison and octave are the edge case in this model.',
     'contextQuestion_interval-reduction':
       'Which simple interval corresponds to the written distance after removing complete octaves?',
     'contextHint1_interval-reduction': 'An additional octave increases the interval number by 7.',
@@ -1474,7 +1476,7 @@ export const enUS = {
     'contextQuestion_scale-degree':
       'Which degree of the major scale shown is {{focus}}? Count the starting note as 1.',
     'contextHint1_scale-degree':
-      'The tonic is degree 1; following letter names are degrees 2, 3 and so on.',
+      'The tonic is degree 1; the following scale notes are degrees 2, 3 and so on.',
     'contextHint2_scale-degree':
       'Read from the actual starting note. C is not degree 1 in every key.',
     'contextExplain_scale-degree':
@@ -1491,9 +1493,11 @@ export const enUS = {
     'contextHint1_relative-key':
       'Relative keys have different tonics and modes but share the same key signature.',
     'contextHint2_relative-key':
-      'The relative-minor tonic lies a minor third below the major tonic. Same-tonic minor would be a parallel key.',
+      'From a major key, the tonic of the relative minor lies a minor third lower. Minor on the same tonic would be the parallel key.',
+    'contextHint2_relative-key_minor':
+      'From a minor key, the tonic of the relative major lies a minor third higher. Major on the same tonic would be the parallel key.',
     'contextExplain_relative-key':
-      'The signature count is unchanged and the mode changes. German Paralleltonart means English relative key, not parallel key.',
+      'The key signature stays the same, in both type and number of accidentals; the mode changes. German Paralleltonart means English relative key, not parallel key.',
     'contextQuestion_chord-member':
       'Which note is the {{role}} of this triad? Its inversion can vary.',
     'contextHint1_chord-member': 'Mentally rearrange the written triad into root position.',
@@ -1548,8 +1552,16 @@ export const enUS = {
       'Which statement does this fictional source about popular music actually support?',
     'contextHint1_popular-source':
       'Ask whether the source documents sound, an announcement, a view or distribution.',
-    'contextHint2_popular-source':
-      'Broadcasts and streams document distribution, not automatically a work’s creation or original performing forces.',
+    'contextHint2_popular-source_recording':
+      'A recording preserves what sounded in this performance. On its own it says nothing about other performances or how the work was created.',
+    'contextHint2_popular-source_programme':
+      'A program is printed before the event. On its own it does not show that everything took place as planned.',
+    'contextHint2_popular-source_report':
+      'A report conveys what its author noticed and how the author judged it.',
+    'contextHint2_popular-source_broadcast':
+      'A broadcast shows that music was distributed through this medium, not automatically when or for whom the work was created.',
+    'contextHint2_popular-source_stream':
+      'A stream shows that music was distributed through this medium, not automatically when or for whom the work was created.',
     'contextExplain_popular-source':
       'Recording, media channel and composition are different levels. The answer stays at the level actually documented.',
     'contextQuestion_source-comparison':
@@ -1628,7 +1640,7 @@ export const enUS = {
     'listeningHint2_pitch-direction':
       'Hum the first note. Then check whether your voice must go higher, go lower or stay on the same note for the second.',
     'listeningHint2_melody-compare':
-      'Compare note by note: first the pitches, then the durations. A single difference makes the two sequences different.',
+      'All notes last equally long. Compare the pitches note by note; a single difference makes the two sequences different.',
     'listeningHint2_melodic-memory':
       'Hum A in your head and count the notes while listening to B: one, two, three, four. Remember the number at which B departs from A.',
     'listeningHint2_scale-mode':
@@ -1751,7 +1763,9 @@ export const enUS = {
     measureGapExplanation:
       'The given values total {{used}} $t(glossary:notes.quarter_other). 4 − {{used}} = {{missing}}. Missing: {{answer}}. Rests count too; bar lines have no duration.',
     durationSymbolHint1:
-      'Look at the shape, fill, stem and flags. For rectangular rests, their position relative to the line matters.',
+      'Look at the notehead: is it filled? Then check for a stem and count the flags.',
+    durationSymbolHint1_rest:
+      'For rectangular rests, check whether they hang from the line or sit on it. For slanted symbols, count the hooks.',
     durationSymbolHint2:
       'Each step from $t(glossary:notes.whole_one) to $t(glossary:notes.half_one), $t(glossary:notes.quarter_one), $t(glossary:notes.eighth_one) and $t(glossary:notes.sixteenth_one) halves the duration. Rest symbols have matching values.',
     measureGapHint1:
@@ -1877,6 +1891,8 @@ export const enUS = {
       'Tap exactly {{count}} times at evenly spaced intervals at {{bpm}} beats per minute. Holding the button counts as one tap.',
     pulseExplanation:
       '{{matched}} of {{total}} beats within ±{{tolerance}} ms; {{missing}} are missing or outside the window, {{extra}} are extra. {{pattern}} Tap every click once. The accented 1 is no longer than other beats.',
+    pulseSolution:
+      '{{pattern}} Tap every click once. The accented 1 is no longer than other beats.',
     pulsePattern: 'Beats after recording starts: {{times}} ms.',
     pulseTapHint:
       'Tap every click. With a keyboard, press Space or Enter on this button. Holding a key counts once.',
@@ -1899,7 +1915,7 @@ export const enUS = {
     knowledgeScale:
       'Ascending $t(glossary:scale_one): consecutive steps over an octave contain {{pattern}} $t(glossary:semitone_other).',
     knowledgeMeter:
-      '{{count}} beats per $t(glossary:measure_one), each with the value {{beat}}. Grouping in denominator units: {{groups}}.',
+      '{{count}} beats per $t(glossary:measure_one), each with the value of {{beatOf}}. Grouping in denominator units: {{groups}}.',
     knowledgeHint_accidentals:
       'Compare raising, lowering and removing an alteration: $t(glossary:sharp_other) and $t(glossary:flat_other) change the natural pitch by one $t(glossary:semitone_one), double signs by two.',
     knowledgeHint_noteValues:
@@ -1956,7 +1972,7 @@ export const enUS = {
     type_METER_IDENTIFY: 'Group the $t(glossary:meter_one)',
     type_PICKUP_IDENTIFY: 'Recognize a $t(glossary:pickup_one)',
     question_RHYTHM_TAP:
-      'Tap each note onset in this $t(glossary:measure_one). Each $t(glossary:beat_one) has the value {{beat}}; the $t(glossary:tempo) is {{bpm}} beats per minute. Your recording starts after one count-in $t(glossary:measure_one).',
+      'Tap each note onset in this $t(glossary:measure_one). Each $t(glossary:beat_one) has the value of {{beatOf}}; the $t(glossary:tempo) is {{bpm}} beats per minute. Your recording starts after one count-in $t(glossary:measure_one).',
     question_METER_IDENTIFY:
       'How is this $t(glossary:meter_one) grouped? Choose the number of beats and their note value.',
     question_PICKUP_IDENTIFY:
@@ -1969,13 +1985,14 @@ export const enUS = {
       'Time signature {{meter}}. First measure before the bar line: {{events}} A complete measure follows.',
     pickupHint1: 'Add only the note values before the first bar line.',
     pickupHint2:
-      'Compare that sum with the numerator of the time signature: 2/4, 3/4 or 4/4. Two eighth notes equal one quarter note.',
+      'Compare that sum with the full length of the measure, here {{count}} quarter notes. Two eighth notes equal one quarter note.',
     pickupScroll: 'Scroll the notation sideways to see the full following measure.',
-    meterOption: '{{count}} beats with the value {{beat}}',
+    meterOption: '{{count}} beats with the value of {{beatOf}}',
     meterExplanation:
-      '{{meter}}: {{count}} beats per $t(glossary:measure_one), each with the value {{beat}}. Each beat divides into {{division}} equal parts. The grouping in denominator units is {{groups}}. The numerator counts denominator units, which are not always the beats.',
+      '{{meter}}: {{count}} beats per $t(glossary:measure_one), each with the value of {{beatOf}}. Each beat divides into {{division}} equal parts. The grouping in denominator units is {{groups}}. The numerator counts denominator units, which are not always the beats.',
     rhythmExplanation:
       '{{matched}} of {{total}} note onsets within ±{{tolerance}} ms; {{missing}} are missing or outside the window, {{extra}} are extra. {{pattern}} Tap note onsets only; stay silent during rests. Any missing or extra tap counts as an error.',
+    rhythmSolution: '{{pattern}} Tap note onsets only; stay silent during rests.',
     rhythmPattern: 'Note onsets after the start of the $t(glossary:measure_one): {{times}} ms.',
     rhythmDescription: 'Time signature {{meter}}. {{events}}',
     rhythmEvent: '{{index}}: {{kind}}, {{duration}}.',
@@ -1984,7 +2001,7 @@ export const enUS = {
     rhythmHint1:
       'Keep counting the beat. Tap only when a note begins, not throughout its duration. Rests have duration but no tap.',
     rhythmHint2:
-      'This $t(glossary:measure_one) has {{onsets}}. Keep {{beats}} with the value {{beat}} at {{bpm}} beats per minute.',
+      'This $t(glossary:measure_one) has {{onsets}}. Keep {{beats}} with the value of {{beatOf}} at {{bpm}} beats per minute.',
     rhythmOnsetCount_one: '{{count}} note onset',
     rhythmOnsetCount_other: '{{count}} note onsets',
     rhythmSteadyBeatCount_one: '{{count}} steady beat',
@@ -2193,7 +2210,7 @@ export const enUS = {
       'Write the second note: {{interval}} from {{from}}. Place it in the empty second measure.',
     intervalAscending: 'ascending {{interval}}',
     writtenPitch:
-      'The complete answer is {{note}}. The letter, accidental and octave must match; an equally sounding note with a different spelling does not count here.',
+      'The complete answer is {{note}}. The letter, accidental and octave must match; an enharmonically equivalent note with a different spelling does not count here.',
     keyExplanation:
       'The required key sounds as {{note}}. Start from the natural note {{natural}} in the same octave. {{alteration}} Equally sounding spellings belong to the same key; a different octave does not count.',
     keyNameExplanation:
@@ -2203,7 +2220,9 @@ export const enUS = {
     keyNameHint1:
       'Find the $t(glossary:twoBlackKeys_other): C is immediately to their left, and D is between their keys. Count along the white keys to the requested $t(glossary:naturalNote_one) in the shown range.',
     keyScoreHint1:
-      'First read the $t(glossary:clef_one) and the note position, including its $t(glossary:ledgerLine_other). Work out the complete $t(glossary:noteName_one). Find C in the same $t(glossary:octave_one) on the $t(glossary:keyboard_one), then move to the matching key.',
+      'First read the $t(glossary:clef_one) and the note position, including its $t(glossary:ledgerLine_other). Work out the complete $t(glossary:noteName_one). Find the nearest C on the $t(glossary:keyboard_one), then move up or down to the matching key.',
+    keyHint2_natural:
+      'You are looking for the white key {{natural}}. C is immediately to the left of a group of two black keys, F immediately to the left of a group of three. Count the white keys from there.',
     keyHint2:
       'First find {{natural}}. {{alteration}} Moving to the immediately adjacent key is one $t(glossary:semitone_one), including between E and F and between B and C.',
     buildHint2:
@@ -2342,6 +2361,10 @@ export const enUS = {
       'Start with the $t(glossary:clef_one). Count lines and spaces before reading the $t(glossary:accidental_one).',
     noteHint1_natural:
       'Start with the $t(glossary:clef_one). Count the lines and spaces up to the note.',
+    placeHint1:
+      'Start with the $t(glossary:clef_one). Find the line or space for the letter name in the required octave, then add the $t(glossary:accidental_one).',
+    placeHint1_natural:
+      'Start with the $t(glossary:clef_one). Find the line or space for the note in the required octave.',
     noteHint2:
       '{{reference}} is on line {{line}} from the bottom. Each next line or space moves to the next letter name.',
     visualHint1:

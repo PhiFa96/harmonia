@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import {
   choiceLabel,
   evaluateExercise,
+  exerciseDescription,
   exerciseFeedback,
   exerciseHints,
   exercisePrompt,
@@ -155,5 +156,100 @@ describe('M5-K7: Befunde der Fachprüfung mit Codex', () => {
     ).map((item) => feedback(item, 'de'));
     expect(found.some((text) => text.includes('sie zählt einmal'))).toBe(true);
     expect(found.some((text) => text.includes('Beide Endpositionen'))).toBe(true);
+  });
+
+  it('B8 und B15: Der Weg zur Taste beginnt bei einem erreichbaren C und nicht beim Ziel', () => {
+    for (const item of items({
+      type: 'KEY_FIND',
+      params: { ...staff, range: { minMidi: 57, maxMidi: 84 }, presentation: 'score' },
+    }))
+      expect(hint(item, 1, 'de')).toContain('nächstgelegene C');
+    for (const item of items({
+      type: 'KEY_FIND',
+      params: {
+        ...staff,
+        range: { minMidi: 60, maxMidi: 71 },
+        maxAccidentals: 0,
+        presentation: 'name',
+      },
+    }))
+      expect(hint(item, 2, 'de')).toMatch(/^Gesucht ist die weiße Taste [A-H]\. C liegt/u);
+  });
+  it('B9 und B10: Die Paralleltonart wird von beiden Seiten aus richtig beschrieben', () => {
+    const modes = new Set<string>();
+    for (const item of items({ type: 'CONTEXT_CHOICE', params: { topics: ['relative-key'] } })) {
+      if (item.type !== 'CONTEXT_CHOICE' || item.source.kind !== 'key')
+        throw new Error('Tonartquelle erwartet');
+      modes.add(item.source.key.mode);
+      const minor = item.source.key.mode === 'minor';
+      expect(hint(item, 2, 'de')).toContain(minor ? 'Terz höher' : 'Terz tiefer');
+      expect(hint(item, 2, 'en-US')).toContain(minor ? 'third higher' : 'third lower');
+      expect(feedback(item, 'de')).toContain('Die Vorzeichnung bleibt gleich');
+    }
+    expect(modes.size).toBe(2);
+  });
+  it('B11: Hinweis 3 beim Mittippen nennt Zeitpunkte und keine Trefferzahl', () => {
+    for (const level of ['pulse', 'quarters', 'triplets'] as const)
+      for (const item of items(
+        { type: 'RHYTHM_TAP', params: { level, meters: ['2/4', '3/4'] } },
+        6,
+      ))
+        for (const locale of LOCALES) {
+          const text = hintText(item, exerciseHints(item, 3), locale);
+          expect(text).toMatch(/\d+(, \d+)+ ms/u);
+          expect(text).not.toMatch(/±| von \d| of \d/u);
+        }
+  });
+  it('B12: Pausen bekommen keinen Hinweis auf Hals oder Fähnchen', () => {
+    for (const topic of ['rests', 'noteValues'] as const)
+      for (const item of items({
+        type: 'KNOWLEDGE_MC',
+        params: { topics: [topic], maxDots: 0, presentation: 'symbol' },
+      }))
+        expect(/Hals|Fähnchen/u.test(hint(item, 1, 'de'))).toBe(topic === 'noteValues');
+  });
+  it('B14: Schreibaufgaben erklären das Setzen, nicht das Lesen', () => {
+    for (const item of items({ type: 'NOTE_PLACE', params: staff })) {
+      if (item.type !== 'NOTE_PLACE') throw new Error('Schreibaufgabe erwartet');
+      expect(hint(item, 1, 'de')).toContain('in der verlangten Lage');
+      expect(hint(item, 1, 'de').includes('Versetzungszeichen')).toBe(item.pitch.alter !== 0);
+    }
+  });
+  it('B17: Der Auftakthinweis nennt die volle Taktlänge', () => {
+    for (const item of items({
+      type: 'METER_IDENTIFY',
+      params: { meters: ['2/4', '3/4', '4/4'], presentation: 'pickup' },
+    })) {
+      const top = /(\d)\/4/u.exec(exerciseDescription(item, 'de'))?.[1];
+      expect(hint(item, 2, 'de')).toContain(`hier ${String(top)} Viertelwerte`);
+    }
+  });
+  it('B18: Der Quellenhinweis passt zur gezeigten Quellenart', () => {
+    const words = {
+      recording: 'Aufnahme',
+      programme: 'Programm',
+      report: 'Bericht',
+      broadcast: 'Sendung',
+      stream: 'Stream',
+    } as const;
+    for (const item of items({ type: 'CONTEXT_CHOICE', params: { topics: ['popular-source'] } })) {
+      if (item.type !== 'CONTEXT_CHOICE' || item.source.kind !== 'document')
+        throw new Error('Dokument erwartet');
+      expect(hint(item, 2, 'de')).toContain(words[item.source.medium]);
+    }
+  });
+  it('C5 und C11: Intervall und Notenwert stehen mit Artikel', () => {
+    const meter = items({ type: 'METER_IDENTIFY', params: { meters: ['6/8', '2/4'] } });
+    for (const item of meter) {
+      expect(feedback(item, 'de')).toMatch(/im Wert einer (punktierten )?Viertelnote/u);
+      expect(feedback(item, 'en-US')).toMatch(/the value of a (dotted )?quarter note/u);
+    }
+    for (const item of items({
+      type: 'INTERVAL_IDENTIFY_VISUAL',
+      params: { ...staff, maxAccidentals: 0, intervals: ['m3', 'M3'], question: 'quality' },
+    })) {
+      expect(feedback(item, 'de')).toMatch(/ergeben eine (kleine|große) Terz/u);
+      expect(feedback(item, 'en-US')).toMatch(/give a (minor|major) third/u);
+    }
   });
 });
