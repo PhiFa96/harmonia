@@ -412,7 +412,7 @@ test('Die bestehende Lektion behält ID, Inhaltsversion und zehn generierte Aufg
   const data = parseCatalogue(catalogue, checks());
   const lesson = resolveLesson(data, data.lessons[0].id);
   assert.equal(lesson.id, 'fundament.reading-and-listening.1');
-  assert.equal(lesson.contentVersion, 40);
+  assert.equal(lesson.contentVersion, 51);
   assert.equal(lesson.exercises.length, 10);
   assert.equal(lesson.introduction.length, 3);
 });
@@ -1095,7 +1095,7 @@ test('K2 N1–N4, R1, R9: Korrekturen in den aufgelösten Katalogtexten', () => 
     ['levelTwoDottedTied', 'eighthBody', 'three semiquavers to one'],
     ['levelTwoDottedTied', 'dotBody', 'metre'],
     ['levelTwoDottedTied', 'lesson2', 'Bar lines and syncopation'],
-    ['levelTwoSubdivision', 'groupCaption', 'Crotchet plus quaver, then quaver plus crotchet'],
+    ['levelTwoSubdivision', 'groupCaption', 'Six quavers in two beamed groups of three'],
     ['levelTwoSubdivision', 'threeBody', 'metre'],
     ['levelTwoSubdivision', 'simpleBody', 'metre'],
     ['levelTwoSubdivision', 'distinguishBody', 'metre'],

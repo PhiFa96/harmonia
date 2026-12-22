@@ -200,7 +200,7 @@ function sourceEvents(item: ContextItem) {
     s.measures.flatMap((m) => required(m.voices[0]).events),
   );
 }
-function sourcePitches(item: ContextItem) {
+export function sourcePitches(item: ContextItem) {
   return sourceEvents(item).flatMap(eventPitches);
 }
 function written(p: Pitch) {

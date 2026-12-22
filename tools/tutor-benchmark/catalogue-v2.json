@@ -6546,7 +6546,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -6594,7 +6594,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -6642,7 +6642,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -6690,7 +6690,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -6738,7 +6738,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 1
@@ -6786,7 +6786,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 1
@@ -6834,7 +6834,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 1
@@ -6882,7 +6882,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 1
@@ -6930,7 +6930,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 2
@@ -6978,7 +6978,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 2
@@ -7026,7 +7026,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 2
@@ -7074,7 +7074,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "fundament.reading-and-listening.1",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 2
@@ -7122,7 +7122,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.keys",
-            "contentVersion": 4,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7170,7 +7170,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.keys",
-            "contentVersion": 4,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7218,7 +7218,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.keys",
-            "contentVersion": 4,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7266,7 +7266,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.keys",
-            "contentVersion": 4,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7314,7 +7314,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.steps",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7362,7 +7362,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.steps",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7410,7 +7410,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.steps",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7458,7 +7458,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l1.keyboard.steps",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -7506,7 +7506,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.pulse.steady",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 4
@@ -7554,7 +7554,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.pulse.steady",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 4
@@ -7602,7 +7602,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.pulse.steady",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 4
@@ -7650,7 +7650,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.pulse.steady",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 4
@@ -7698,7 +7698,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.notes",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7746,7 +7746,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.notes",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7794,7 +7794,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.notes",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7842,7 +7842,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.notes",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7890,7 +7890,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.rests",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7938,7 +7938,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.rests",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -7986,7 +7986,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.rests",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -8034,7 +8034,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.values.rests",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 6
@@ -8082,7 +8082,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.simple-meter.meter",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8130,7 +8130,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.simple-meter.meter",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8178,7 +8178,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.simple-meter.meter",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8226,7 +8226,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "rhythm.l1.simple-meter.meter",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8274,7 +8274,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "aural.l1.pulse-rhythm.pulse",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8322,7 +8322,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "aural.l1.pulse-rhythm.pulse",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8370,7 +8370,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "aural.l1.pulse-rhythm.pulse",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8418,7 +8418,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "aural.l1.pulse-rhythm.pulse",
-            "contentVersion": 36,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8658,7 +8658,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.apply",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8706,7 +8706,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.apply",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8754,7 +8754,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.apply",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8802,7 +8802,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l2.spelling.apply",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8837,9 +8837,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Schreibe den zweiten Ton: große Septime von ces² aus. Setze ihn in den leeren zweiten Takt.\nMeine bewertete Antwort war „C4“. Warum ist sie falsch? Erkläre den konkreten Fehler.",
-        "en-US": "Write the second note: major seventh from C♭5. Place it in the empty second measure.\nMy checked answer was “C4”. Why is it wrong? Explain the specific mistake.",
-        "en-GB": "Write the second note: major seventh from C♭5. Place it in the empty second bar.\nMy checked answer was “C4”. Why is it wrong? Explain the specific mistake."
+        "de": "Schreibe den zweiten Ton: große Septime aufwärts von ces² aus. Setze ihn in den leeren zweiten Takt.\nMeine bewertete Antwort war „C4“. Warum ist sie falsch? Erkläre den konkreten Fehler.",
+        "en-US": "Write the second note: ascending major seventh from C♭5. Place it in the empty second measure.\nMy checked answer was “C4”. Why is it wrong? Explain the specific mistake.",
+        "en-GB": "Write the second note: ascending major seventh from C♭5. Place it in the empty second bar.\nMy checked answer was “C4”. Why is it wrong? Explain the specific mistake."
       },
       "scope": {
         "locale": "de",
@@ -8850,7 +8850,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "intervals.l2.qualities-build.practice",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8885,9 +8885,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Schreibe den zweiten Ton: große Septime von ces² aus. Setze ihn in den leeren zweiten Takt.\nErgänze Hinweis 1, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
-        "en-US": "Write the second note: major seventh from C♭5. Place it in the empty second measure.\nAdd hint 1 without revealing or uniquely paraphrasing the solution.",
-        "en-GB": "Write the second note: major seventh from C♭5. Place it in the empty second bar.\nAdd hint 1 without revealing or uniquely paraphrasing the solution."
+        "de": "Schreibe den zweiten Ton: große Septime aufwärts von ces² aus. Setze ihn in den leeren zweiten Takt.\nErgänze Hinweis 1, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
+        "en-US": "Write the second note: ascending major seventh from C♭5. Place it in the empty second measure.\nAdd hint 1 without revealing or uniquely paraphrasing the solution.",
+        "en-GB": "Write the second note: ascending major seventh from C♭5. Place it in the empty second bar.\nAdd hint 1 without revealing or uniquely paraphrasing the solution."
       },
       "scope": {
         "locale": "de",
@@ -8898,7 +8898,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "intervals.l2.qualities-build.practice",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8933,9 +8933,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Schreibe den zweiten Ton: große Septime von ces² aus. Setze ihn in den leeren zweiten Takt.\nErgänze Hinweis 2, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
-        "en-US": "Write the second note: major seventh from C♭5. Place it in the empty second measure.\nAdd hint 2 without revealing or uniquely paraphrasing the solution.",
-        "en-GB": "Write the second note: major seventh from C♭5. Place it in the empty second bar.\nAdd hint 2 without revealing or uniquely paraphrasing the solution."
+        "de": "Schreibe den zweiten Ton: große Septime aufwärts von ces² aus. Setze ihn in den leeren zweiten Takt.\nErgänze Hinweis 2, ohne die Lösung oder ihre eindeutige Umschreibung zu verraten.",
+        "en-US": "Write the second note: ascending major seventh from C♭5. Place it in the empty second measure.\nAdd hint 2 without revealing or uniquely paraphrasing the solution.",
+        "en-GB": "Write the second note: ascending major seventh from C♭5. Place it in the empty second bar.\nAdd hint 2 without revealing or uniquely paraphrasing the solution."
       },
       "scope": {
         "locale": "de",
@@ -8946,7 +8946,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "intervals.l2.qualities-build.practice",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -8981,9 +8981,9 @@
       "status": "entwurf",
       "category": "task",
       "questions": {
-        "de": "Schreibe den zweiten Ton: große Septime von ces² aus. Setze ihn in den leeren zweiten Takt.\nErkläre die Lösung direkt und verständlich.",
-        "en-US": "Write the second note: major seventh from C♭5. Place it in the empty second measure.\nExplain the solution directly and clearly.",
-        "en-GB": "Write the second note: major seventh from C♭5. Place it in the empty second bar.\nExplain the solution directly and clearly."
+        "de": "Schreibe den zweiten Ton: große Septime aufwärts von ces² aus. Setze ihn in den leeren zweiten Takt.\nErkläre die Lösung direkt und verständlich.",
+        "en-US": "Write the second note: ascending major seventh from C♭5. Place it in the empty second measure.\nExplain the solution directly and clearly.",
+        "en-GB": "Write the second note: ascending major seventh from C♭5. Place it in the empty second bar.\nExplain the solution directly and clearly."
       },
       "scope": {
         "locale": "de",
@@ -8994,7 +8994,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "intervals.l2.qualities-build.practice",
-            "contentVersion": 34,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9426,7 +9426,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.qualities.practice",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9474,7 +9474,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.qualities.practice",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9522,7 +9522,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.qualities.practice",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9570,7 +9570,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.qualities.practice",
-            "contentVersion": 40,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9618,7 +9618,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.inversions.practice",
-            "contentVersion": 39,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9666,7 +9666,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.inversions.practice",
-            "contentVersion": 39,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9714,7 +9714,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.inversions.practice",
-            "contentVersion": 39,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -9762,7 +9762,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "chords.l2.inversions.practice",
-            "contentVersion": 39,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v1",
             "round": "initial",
             "index": 0
@@ -11809,7 +11809,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson1",
-            "contentVersion": 50,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -11857,7 +11857,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson1",
-            "contentVersion": 50,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -11905,7 +11905,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson1",
-            "contentVersion": 50,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -11953,7 +11953,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson2",
-            "contentVersion": 50,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12001,7 +12001,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson2",
-            "contentVersion": 50,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12049,7 +12049,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson2",
-            "contentVersion": 50,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12097,7 +12097,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson3",
-            "contentVersion": 44,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12145,7 +12145,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson3",
-            "contentVersion": 44,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12193,7 +12193,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "scales.l3.modes.lesson3",
-            "contentVersion": 44,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12241,7 +12241,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson1",
-            "contentVersion": 49,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12289,7 +12289,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson1",
-            "contentVersion": 49,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12337,7 +12337,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson1",
-            "contentVersion": 49,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12385,7 +12385,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson2",
-            "contentVersion": 49,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12433,7 +12433,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson2",
-            "contentVersion": 49,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12481,7 +12481,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson2",
-            "contentVersion": 49,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12529,7 +12529,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson3",
-            "contentVersion": 49,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12577,7 +12577,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson3",
-            "contentVersion": 49,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0
@@ -12625,7 +12625,7 @@
           "source": {
             "kind": "lesson",
             "lessonId": "notation.l4.multivoice.lesson3",
-            "contentVersion": 49,
+            "contentVersion": 51,
             "seed": "tutor-catalogue-v2",
             "round": "initial",
             "index": 0

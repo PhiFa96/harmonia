@@ -16,7 +16,7 @@ import {
   textLocale,
   notationSystem,
 } from '@harmonia/i18n';
-import type { NoteName, Pitch } from '@harmonia/theory';
+import type { Duration, NoteName, Pitch } from '@harmonia/theory';
 import { octaveName, octaveNamePitch } from './octave-names.ts';
 import { grandStaffTarget } from '@harmonia/notation';
 import { answerPitch, inputTarget, isPitchInput } from './pitch-input.ts';
@@ -310,7 +310,7 @@ export function choiceLabel(item: ExerciseItem, answer: string, locale: TextLoca
     if (answer === 'beat:6:eighth' || answer === 'beat:3:eighth')
       return translate(locale, 'exercise.meterOption', {
         count: SUBDIVISION_BEAT_DISTRACTORS[answer],
-        beat: durationName(duration('eighth'), engineLanguage(locale)),
+        beatOf: durationPhrase(duration('eighth'), locale),
       });
     const meter = meterFromId(answer),
       value = {
@@ -322,7 +322,13 @@ export function choiceLabel(item: ExerciseItem, answer: string, locale: TextLoca
       };
     return translate(locale, 'exercise.meterOption', rhythmValues(value, locale));
   }
-  if (isChordItem(item)) return chordName(chordFromId(answer), engineLanguage(locale));
+  if (isChordItem(item)) {
+    const name = chordName(chordFromId(answer), engineLanguage(locale));
+    // Auch ein Sextakkord ist ein Dreiklang: Bei gemischten Umkehrungen die Grundstellung nennen.
+    return answer.endsWith(':0') && item.choices.some((choice) => !choice.endsWith(':0'))
+      ? translate(locale, 'exercise.chordRootPositionOption', { name })
+      : name;
+  }
   if (isScaleItem(item)) {
     const type = MVP_SCALE_TYPES.find((type) => scaleChoiceId(type) === answer);
     return type
@@ -590,11 +596,18 @@ export function exercisePrompt(item: ExerciseItem, locale: TextLocale): string {
         }
       : item.type === 'INTERVAL_BUILD'
         ? {
-            interval: intervalName(intervalBetween(item.from, item.to), engineLanguage(locale)),
+            interval: directedIntervalName(item.from, item.to, locale),
             from: noteName(item.from, locale),
           }
         : {},
   );
+}
+/** Nennt auch die Richtung aufwärts; ohne sie wäre „reine Quinte von c¹“ zweideutig. */
+function directedIntervalName(from: Pitch, to: Pitch, locale: TextLocale): string {
+  const interval = intervalName(intervalBetween(from, to), engineLanguage(locale));
+  return midi(to) > midi(from)
+    ? translate(locale, 'exercise.intervalAscending', { interval })
+    : interval;
 }
 function reference(
   item: Exclude<ExerciseItem, KnowledgeExerciseItem | ListeningItem | ContextItem>,
@@ -722,14 +735,21 @@ export function exerciseFeedback(
     });
   } else if (isIntervalReadingItem(item)) {
     const [from, to] = intervalReadingPitches(item);
-    message = translate(locale, `exercise.intervalReadingExplanation_${item.question}`, {
+    const key =
+      item.question === 'number' && intervalReadingNumber(item) === 1
+        ? 'exercise.intervalReadingExplanation_number_unison'
+        : (`exercise.intervalReadingExplanation_${item.question}` as const);
+    message = translate(locale, key, {
       from: noteName(from, locale),
       to: noteName(to, locale),
       count: intervalReadingNumber(item),
       path: intervalReadingPath(item)
         .map((pitch) => noteName(pitch, locale))
         .join(' → '),
-      answer: choiceLabel(item, intervalReadingAnswer(item), locale),
+      answer:
+        item.question === 'quality'
+          ? intervalPhrase(parseInterval(intervalReadingAnswer(item)), engineLanguage(locale), true)
+          : choiceLabel(item, intervalReadingAnswer(item), locale),
       distance: translate(locale, 'exercise.halfSteps', { count: intervalReadingSemitones(item) }),
     });
   } else if (isKnowledgeItem(item)) {
@@ -770,13 +790,7 @@ export function exerciseFeedback(
           missing: assessment.missing,
           extra: assessment.extras.length,
           tolerance: assessment.toleranceMs,
-          pattern: translate(
-            locale,
-            item.presentation === 'pulse' ? 'exercise.pulsePattern' : 'exercise.rhythmPattern',
-            {
-              times: rhythmOnsets(item).join(', '),
-            },
-          ),
+          pattern: tapPattern(item, locale),
         },
       );
     }
@@ -840,8 +854,23 @@ export function exerciseFeedback(
   };
 }
 
-function narrowChoices(choices: readonly string[], answer: string): string[] {
-  const distractor = choices.find((choice) => choice !== answer);
+/** FNV-1a mit Nachmischung; nur für eine feste, positionsunabhängige Auswahl. */
+function stableHash(text: string): number {
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < text.length; index += 1)
+    hash = Math.imul(hash ^ text.charCodeAt(index), 0x01000193);
+  hash = Math.imul(hash ^ (hash >>> 16), 0x85ebca6b);
+  return (hash ^ (hash >>> 13)) >>> 0;
+}
+
+/**
+ * Lösung und ein Ablenker in Anzeigereihenfolge. Der Ablenker folgt fest aus der Aufgabe, aber
+ * nicht aus seiner Position: Mit der ersten falschen Option stünde die Lösung sonst meist hinten.
+ */
+function narrowChoices(item: { readonly choices: readonly string[] }, answer: string): string[] {
+  const { choices } = item;
+  const others = choices.filter((choice) => choice !== answer);
+  const distractor = others[stableHash(JSON.stringify(item)) % Math.max(1, others.length)];
   return choices.filter((choice) => choice === distractor || choice === answer);
 }
 
@@ -879,7 +908,12 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
   if (item.type === 'KEY_FIND' && item.presentation === 'step')
     return {
       level,
-      key: level === 1 ? 'exercise.keyStepHint1' : 'exercise.keyStepHint2',
+      key:
+        level === 1
+          ? 'exercise.keyStepHint1'
+          : Math.abs(midi(inputTarget(item)) - midi(sourcePitch(item.score))) === 1
+            ? 'exercise.keyStepHint2_semitone'
+            : 'exercise.keyStepHint2',
       values: {},
     };
   if (level === 2 && item.choices.length === 2) {
@@ -928,7 +962,7 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
   if (item.type === 'LISTENING_CHOICE')
     return {
       level,
-      key: level === 1 ? 'exercise.listeningHint1' : 'exercise.listeningHint2',
+      key: level === 1 ? 'exercise.listeningHint1' : `exercise.listeningHint2_${item.question}`,
       values: {},
     };
   if (isIntervalReadingItem(item)) {
@@ -956,7 +990,9 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
       key:
         item.presentation === 'symbol'
           ? level === 1
-            ? 'exercise.durationSymbolHint1'
+            ? item.fact.topic === 'rests'
+              ? 'exercise.durationSymbolHint1_rest'
+              : 'exercise.durationSymbolHint1'
             : 'exercise.durationSymbolHint2'
           : level === 1
             ? 'exercise.measureGapHint1'
@@ -970,7 +1006,9 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
         level === 2
           ? `exercise.knowledgeHint2_${item.type}`
           : item.type === 'ORDER'
-            ? `exercise.knowledgeHint_${item.topic}`
+            ? item.topic === 'periods'
+              ? 'exercise.knowledgeHint_ORDER_periods'
+              : `exercise.knowledgeHint_${item.topic}`
             : `exercise.knowledgeHint_${item.type === 'MATCH' ? (item.facts[0]?.topic ?? 'accidentals') : item.fact.topic}`,
       values: {},
     };
@@ -1057,7 +1095,14 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
             : item.presentation === 'score'
               ? 'exercise.keyScoreHint1'
               : 'exercise.keyHint1'
-          : 'exercise.keyHint2',
+          : item.presentation === 'score'
+            ? // Der Name ist aus dem Notenbild zu lesen; der Hinweis nennt ihn nicht.
+              item.pitch.alter === 0
+              ? 'exercise.keyScoreHint2_natural'
+              : 'exercise.keyScoreHint2'
+            : item.pitch.alter === 0
+              ? 'exercise.keyHint2_natural'
+              : 'exercise.keyHint2',
       values: {},
     };
   if ('pitch' in item)
@@ -1065,9 +1110,13 @@ export function exerciseHints(item: ExerciseItem, level: 1 | 2 | 3): ExerciseHin
       level,
       key:
         level === 1
-          ? item.pitch.alter === 0
-            ? 'exercise.noteHint1_natural'
-            : 'exercise.noteHint1'
+          ? item.type === 'NOTE_PLACE'
+            ? item.pitch.alter === 0
+              ? 'exercise.placeHint1_natural'
+              : 'exercise.placeHint1'
+            : item.pitch.alter === 0
+              ? 'exercise.noteHint1_natural'
+              : 'exercise.noteHint1'
           : 'exercise.noteHint2',
       values: level === 1 ? {} : { line: reference(item).line },
     };
@@ -1091,6 +1140,13 @@ export function hintText(item: ExerciseItem, hint: ExerciseHint, locale: TextLoc
     return hint.level === 3
       ? contextExplanation(item, locale)
       : contextHint(item, hint.level, locale);
+  // Beim Mittippen läse sich die Auswertung der Musterlösung wie das eigene Ergebnis (M5-K7 B11).
+  if (hint.level === 3 && item.type === 'RHYTHM_TAP')
+    return translate(
+      locale,
+      item.presentation === 'pulse' ? 'exercise.pulseSolution' : 'exercise.rhythmSolution',
+      { pattern: tapPattern(item, locale) },
+    );
   if (hint.level === 3)
     return exerciseFeedback(
       item,
@@ -1104,9 +1160,7 @@ export function hintText(item: ExerciseItem, hint: ExerciseHint, locale: TextLoc
     ).message;
   if (hint.key === 'solution') return '';
   if (hint.key === 'exercise.choiceHint2') {
-    // Die Generierung mischt die Optionen mit dem Aufgaben-Seed. Dieselbe Reihenfolge
-    // bestimmt den Ablenker und verhindert eine feste Position der richtigen Antwort.
-    const choices = narrowChoices(item.choices, expectedAnswer(item));
+    const choices = narrowChoices(item, expectedAnswer(item));
     if (choices.length < 2) return hintText(item, exerciseHints(item, 1), locale);
     const candidates = choices.map((choice) => choiceLabel(item, choice, locale)).join(' / ');
     return translate(locale, hint.key, { candidates });
@@ -1134,11 +1188,7 @@ export function hintText(item: ExerciseItem, hint: ExerciseHint, locale: TextLoc
   }
 
   if (isChordItem(item))
-    return translate(
-      locale,
-      hint.key,
-      hint.level === 2 ? chordExplanationValues(item, locale) : {},
-    );
+    return translate(locale, hint.key, hint.level === 2 ? chordHintValues(item, locale) : {});
   if (isScaleItem(item)) return translate(locale, hint.key, hint.values);
   if (isKeySignatureItem(item))
     return translate(
@@ -1162,7 +1212,7 @@ export function hintText(item: ExerciseItem, hint: ExerciseHint, locale: TextLoc
     return translate(locale, hint.key, hint.values);
   if (item.type === 'KEY_FIND' && item.presentation === 'step') return translate(locale, hint.key);
   if (item.type === 'KEY_FIND' && hint.level === 2)
-    return translate(locale, 'exercise.keyHint2', {
+    return translate(locale, hint.key, {
       natural: noteName({ ...inputTarget(item), alter: 0 }, locale, item.presentation !== 'name'),
       alteration: alterationText(item.pitch, locale),
     });
@@ -1452,7 +1502,7 @@ export function knowledgeDefinition(fact: KnowledgeFact, locale: TextLocale): st
       if (!beat) throw new RangeError('Unbekannter Grundschlag');
       return translate(locale, 'exercise.knowledgeMeter', {
         count: beats(meter).length,
-        beat: durationName(beat, engineLanguage(locale)),
+        beatOf: durationPhrase(beat, locale),
         groups: meter.grouping.join(' + '),
       });
     }
@@ -1510,7 +1560,7 @@ function knowledgeValues(item: KnowledgeExerciseItem, locale: TextLocale) {
         .join('; '),
     };
   }
-  const candidates = narrowChoices(item.choices, knowledgeFactId(item.fact))
+  const candidates = narrowChoices(item, knowledgeFactId(item.fact))
     .map((id) => knowledgeChoiceFact(item, id))
     .filter((fact): fact is KnowledgeFact => !!fact);
   return {
@@ -1522,12 +1572,28 @@ function knowledgeValues(item: KnowledgeExerciseItem, locale: TextLocale) {
     candidates: candidates.map((fact) => knowledgeFactLabel(fact, locale)).join(' / '),
   };
 }
+/** Notenwert mit Artikel nach „im Wert“ bzw. „the value of“: „einer punktierten Viertelnote“. */
+function durationPhrase(value: Duration, locale: TextLocale): string {
+  const language = engineLanguage(locale),
+    name = durationName(value, language);
+  return language.language === 'en'
+    ? `${/^[aeiou]/u.test(name) ? 'an' : 'a'} ${name}`
+    : `einer ${name.replace(/\b([a-zäöü]+e)\b/gu, '$1n')}`;
+}
+function tapPattern(item: RhythmItem, locale: TextLocale): string {
+  return translate(
+    locale,
+    item.presentation === 'pulse' ? 'exercise.pulsePattern' : 'exercise.rhythmPattern',
+    { times: rhythmOnsets(item).join(', ') },
+  );
+}
 function rhythmValues(item: RhythmItem, locale: TextLocale) {
   const meter = rhythmMeter(item);
   return {
     meter: formatTimeSignature(meter),
     count: rhythmBeatCount(item),
     beat: durationName(rhythmBeat(item), engineLanguage(locale)),
+    beatOf: durationPhrase(rhythmBeat(item), locale),
     bpm: item.bpm,
     groups: meter.grouping.join(' + '),
     division: meter.grouping[0] === 3 ? 3 : 2,
@@ -1595,6 +1661,18 @@ function chordExplanationValues(item: ChordItem, locale: TextLocale) {
       engineLanguage(locale).language,
       intervals.length === 4 ? 4 : 3,
     ),
+  };
+}
+/** Hinweis 2 nennt Terz und Quinte im Englischen mit Artikel („a minor third“). */
+function chordHintValues(item: ChordItem, locale: TextLocale) {
+  const values = chordExplanationValues(item, locale),
+    [, third, fifth] = chordIntervals(resolvedChord(item).type);
+  if (!third || !fifth || isSeventhChord(item) || engineLanguage(locale).language !== 'en')
+    return values;
+  return {
+    ...values,
+    third: intervalPhrase(third, engineLanguage(locale)),
+    fifth: intervalPhrase(fifth, engineLanguage(locale)),
   };
 }
 function scalePattern(item: ScaleItem): string {

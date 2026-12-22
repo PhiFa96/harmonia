@@ -125,14 +125,14 @@ describe('Lokale Ergebnisse mit echter SQLite', () => {
     expect(db.prepare('SELECT COUNT(*) AS n FROM lesson_attempts').get()?.['n']).toBe(4);
     expect(db.prepare('PRAGMA user_version').get()?.['user_version']).toBe(1);
   });
-  it('speichert vollständige Oktavantworten und den Score-Tastenausschnitt neben Version 4', async () => {
+  it('speichert vollständige Oktavantworten und den Score-Tastenausschnitt neben der Klaviaturlektion', async () => {
     await initializeLessonDatabase(adapter(db));
     const repository = createLessonRepository(adapter(db));
     for (const [id, version] of [
-      ['notation.l1.keyboard.keys', 4],
+      ['notation.l1.keyboard.keys', 51],
       ['notation.l1.register.octaves', 40],
       ['notation.l1.register.ledger', 40],
-      ['notation.l1.register.match', 6],
+      ['notation.l1.register.match', 51],
     ] as const) {
       const content = required(resolveLesson(catalogue, id));
       let session = createLessonSession(content, 'sqlite-register');

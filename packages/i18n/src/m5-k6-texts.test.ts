@@ -63,8 +63,8 @@ describe('M5-K6 Lerntexte', () => {
   });
 
   it('H-11 und H-13: amerikanische Formen in en-US, britische in en-GB', () => {
-    expect(text('en-US', 'content.levelTwoSpelling.naturalCaption')).toContain('canceled F');
-    expect(text('en-GB', 'content.levelTwoSpelling.naturalCaption')).toContain('cancelled F');
+    expect(text('en-US', 'content.levelTwoSpelling.naturalCaption')).toContain('F-natural');
+    expect(text('en-GB', 'content.levelTwoSpelling.naturalCaption')).toContain('F-natural');
     for (const key of [
       'levelTwoInversion.invertBody',
       'levelTwoInversion.descendingBody',

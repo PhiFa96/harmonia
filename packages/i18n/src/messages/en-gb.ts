@@ -78,6 +78,10 @@ export const enGB = {
     // M5-K4 S-5: en-US schreibt neighbor/program, en-GB behält die britischen Formen.
     contextSocial_neighbourhood:
       'Fictional neighbourhood report, {{year}}: African American musicians organise local performances and exchange musical ideas within their community.',
+    'contextHint2_source-comparison_advertised-performed':
+      'A programme states what is planned. A report describes what happened. Check which role each claim has.',
+    'contextExplain_source-comparison_advertised-performed':
+      'The programme documents only the announcement; the report describes the performance itself. What was planned and what happened are different claims, even when the years match.',
     'contextComparison_advertised-performed':
       'A programme from {{year}} advertises performing forces. A report from {{secondYear}} describes the forces that actually performed at the same event.',
     // M5-K6 H-13: en-US schreibt toward/upward, en-GB behält towards/upwards.
@@ -92,6 +96,8 @@ export const enGB = {
       'Compare consecutive semitone steps upwards. Classical melodic minor is explicitly considered in its ascending form here.',
     'contextExplain_fifth-neighbour':
       'Neighbouring circle-of-fifths positions differ by exactly one signature step. Tonic and mode are considered together.',
+    'contextHint2_popular-source_programme':
+      'Is a programme printed before or after the event? Consider what it therefore cannot know yet.',
     'contextHint2_jazz-source':
       'A recording documents its recorded sound; a programme an announcement; a report its author’s view.',
     listeningExplanation_observation:
@@ -201,7 +207,7 @@ export const enGB = {
     pickupDescription:
       'Time signature {{meter}}. First bar before the bar line: {{events}} A complete bar follows.',
     pickupHint2:
-      'Compare that sum with the numerator of the time signature: 2/4, 3/4 or 4/4. Two quavers equal one crotchet.',
+      'Compare that sum with the full length of the bar, here {{count}} crotchets. Two quavers equal one crotchet.',
     pickupScroll: 'Scroll the notation sideways to see the full following bar.',
     meterHint1:
       'The numerator gives the number of units; the denominator gives their note value. In 6/8, 9/8 and 12/8, three quavers form one beat.',

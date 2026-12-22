@@ -32,8 +32,8 @@ describe('Erste Notationseinheit in Stufe 1', () => {
     (name, count, min, max, cards) => {
       const content = required(resolveLesson(catalogue, `notation.l1.staff.${name}`));
       expect(content).toMatchObject({
-        // M5-K6 N-1d: alle drei Lesesätze haben einen geänderten Hinweis 1.
-        contentVersion: 40,
+        // M5-K6 N-1d ändert Hinweis 1 aller Lesesätze, M5-K7 Hinweis 2 von positions.
+        contentVersion: name === 'positions' ? 51 : 40,
         status: 'freigegeben',
       });
       expect(content.introduction).toHaveLength(cards);
@@ -107,7 +107,7 @@ describe('Erste Notationseinheit in Stufe 1', () => {
   it('erhält die bisherige Lektion und erhöht nur den Katalog und seinen Plan', () => {
     expect(firstLesson).toMatchObject({
       id: 'fundament.reading-and-listening.1',
-      contentVersion: 40,
+      contentVersion: 51,
     });
     expect(firstLesson.exercises).toHaveLength(10);
     expect(curriculumPlan.contentVersion).toBe(catalogue.contentVersion);

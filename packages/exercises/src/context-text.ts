@@ -17,6 +17,7 @@ import {
   intervalName,
   scaleTypeName,
   diatonicIndex,
+  diatonicTriads,
   durationName,
   key,
   keyName,
@@ -24,11 +25,12 @@ import {
   parseNoteName,
   parsePitch,
   pitchName,
+  formatNoteName,
   formatPitch,
 } from '@harmonia/theory';
-import type { NoteName } from '@harmonia/theory';
+import type { Key, NoteName } from '@harmonia/theory';
 import type { ContextItem } from './context.ts';
-import { contextAnswer } from './context.ts';
+import { contextAnswer, sourcePitches } from './context.ts';
 import { counterpointContextFindings } from './advanced-context.ts';
 import { counterpointCantusEnding } from './counterpoint-context.ts';
 import type { ChurchMode } from './level-three-context.ts';
@@ -162,6 +164,9 @@ export function contextValues(
         : {}),
       key: keyName(source.key, engineLanguage(locale)),
       degree: source.degree ?? 1,
+      ...(item.topic === 'diatonic-triad'
+        ? { notes: diatonicTriadNotes(source.key, source.degree ?? 1, locale) }
+        : {}),
       direction: t(locale, source.direction === -1 ? 'exercise.down' : 'exercise.up'),
     };
   return {
@@ -170,6 +175,11 @@ export function contextValues(
     feature: t(locale, `exercise.contextFeature_${source.feature}`),
     medium: t(locale, `exercise.contextMedium_${source.medium}`),
   };
+}
+function diatonicTriadNotes(key: Key, degree: number, locale: TextLocale): string {
+  const triad = diatonicTriads(key)[degree - 1];
+  if (!triad) throw new RangeError('Stufe 1–7 erwartet');
+  return triad.notes.map((tone) => named(`${formatNoteName(tone)}4`, locale, false)).join(' – ');
 }
 /** Werte der Stufe-3-Quellen (M5 N-D3); jeweils aus der sichtbaren Quelle bestimmt. */
 function levelThreeScoreValues(
@@ -598,6 +608,16 @@ function reworkExplanationKey(item: ContextItem): `exercise.${keyof Messages['ex
     return contextAnswer(item) === 'grouping:2+2+2'
       ? 'exercise.contextExplain_hemiola_hemiola'
       : 'exercise.contextExplain_hemiola';
+  if (item.topic === 'chord-root' && source.kind === 'score') {
+    const [only] = identifyChord(sourcePitches(item)).filter((m) => !m.omitted.length);
+    if (only?.chord.inversion === 0) return 'exercise.contextExplain_chord-root_root';
+  }
+  if (item.topic === 'source-comparison' && source.kind === 'document')
+    return source.relation === 'same-event'
+      ? source.year === source.secondYear
+        ? 'exercise.contextExplain_source-comparison_agree'
+        : 'exercise.contextExplain_source-comparison'
+      : `exercise.contextExplain_source-comparison_${source.relation ?? 'work-recording'}`;
   // Die beiden Quellen mit eigenen Varianten sind oben abgefangen.
   return `exercise.contextExplain_${item.topic}` as `exercise.${keyof Messages['exercise']}`;
 }
@@ -610,11 +630,45 @@ export function contextHint(item: ContextItem, level: 1 | 2, locale: TextLocale)
         : 'exercise.contextHint2_chord-member_root',
       contextValues(item, locale),
     );
+  if (level === 2 && item.topic === 'diatonic-triad' && item.source.kind === 'key')
+    return t(
+      locale,
+      item.source.key.mode === 'minor'
+        ? 'exercise.contextHint2_diatonic-triad_minor'
+        : 'exercise.contextHint2_diatonic-triad',
+      contextValues(item, locale),
+    );
+  if (
+    level === 2 &&
+    item.topic === 'source-comparison' &&
+    item.source.kind === 'document' &&
+    item.source.relation &&
+    item.source.relation !== 'same-event'
+  )
+    return t(
+      locale,
+      `exercise.contextHint2_source-comparison_${item.source.relation}`,
+      contextValues(item, locale),
+    );
+  if (level === 2 && item.topic === 'relative-key' && item.source.kind === 'key')
+    return t(
+      locale,
+      item.source.key.mode === 'minor'
+        ? 'exercise.contextHint2_relative-key_minor'
+        : 'exercise.contextHint2_relative-key',
+      contextValues(item, locale),
+    );
+  if (level === 2 && item.topic === 'popular-source' && item.source.kind === 'document')
+    return t(
+      locale,
+      `exercise.contextHint2_popular-source_${item.source.medium}`,
+      contextValues(item, locale),
+    );
   if (level === 1 && item.source.kind === 'frequency' && item.source.tuning === 'equal')
     return t(locale, 'exercise.contextHint1_tuning-frequency_equal', contextValues(item, locale));
   return t(
     locale,
-    `exercise.contextHint${String(level) as '1' | '2'}_${item.topic}`,
+    `exercise.contextHint${String(level) as '1' | '2'}_${item.topic}` as `exercise.${keyof Messages['exercise']}`,
     contextValues(item, locale),
   );
 }

@@ -27,7 +27,7 @@ describe('Intervallgröße, Richtung und Schritt/Sprung', () => {
   ] as const)('%s: %s Aufgaben und 150 vollständige Fehlerdurchgänge', (name, count) => {
     const lesson = required(resolveLesson(catalogue, `intervals.l1.size.${name}`));
     expect(lesson).toMatchObject({
-      contentVersion: name === 'numbers' ? 9 : 36,
+      contentVersion: name === 'motion' ? 36 : 51,
       status: 'freigegeben',
     });
     expect(lesson.introduction).toHaveLength(3);
@@ -81,7 +81,7 @@ describe('Intervallgröße, Richtung und Schritt/Sprung', () => {
     expect(
       catalogue.skills.find((skill) => skill.id === 'interval.generic-size')?.prerequisites,
     ).toEqual(['notation.treble-natural']);
-    expect(resolveLesson(catalogue, 'rhythm.l1.simple-meter.meter')?.contentVersion).toBe(34);
+    expect(resolveLesson(catalogue, 'rhythm.l1.simple-meter.meter')?.contentVersion).toBe(51);
   });
   it('nur visuelle Erkennung übernimmt die Grundlagenfrage', () => {
     const params = {
