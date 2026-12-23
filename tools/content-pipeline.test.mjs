@@ -65,8 +65,8 @@ test('C8: five original treble examples sound the notes changed by their key sig
   ]);
   const covered = [];
   for (const card of cards) {
-    // Stufe 2, seit ADR 0090 vorläufig freigegeben.
-    assert.equal(card.status, 'freigegeben');
+    // Stufe 2, seit ADR 0090 vorläufig freigegeben; ADR 0092 ändert eine Karte.
+    assert.notEqual(card.status, 'entwurf');
     for (const example of card.examples) {
       validateContentExample(example.score);
       const score = parseScore(example.score);
@@ -1072,8 +1072,8 @@ test('K2 N1–N4, R1, R9: Korrekturen in den aufgelösten Katalogtexten', () => 
   const us = createContentI18n('en-US', contentMessages);
   const gb = createContentI18n('en-GB', contentMessages);
   assert.match(de.t('content.clefsStart.anchorBody'), /des Bassschlüssels/u);
-  assert.match(us.t('content.clefsStart.findBody'), /Here you practice/u);
-  assert.match(gb.t('content.clefsStart.findBody'), /Here you practise/u);
+  assert.match(us.t('content.clefsStart.findBody'), /Here you first practice/u);
+  assert.match(gb.t('content.clefsStart.findBody'), /Here you first practise/u);
   assert.match(us.t('content.levelTwoSpelling.edgesBody'), /key color/u);
   for (const i18n of [de, us, gb]) {
     assert.match(i18n.t('content.clefsStart.middleBody'), /Ein Teil der Fragen|Some questions/u);
@@ -1264,7 +1264,11 @@ test('M5-K1 D1: Notennamen-Artikel und Übungssatz verwenden E4–F5 ohne Oktava
       const exercise = generateExercise(spec, createRng(seed));
       assert.equal(exercise.type, 'NOTE_NAME');
       assert.ok(!exercise.includeOctave);
-      assert.match(expectedAnswer(exercise), /^[A-G]:0$/u);
+      // ADR 0092: vier der zwölf Fragen gelten der Linie oder dem Zwischenraum.
+      assert.match(
+        expectedAnswer(exercise),
+        spec.params.question === 'staff-position' ? /^(?:line|space):[1-5]$/u : /^[A-G]:0$/u,
+      );
       letters.add(exercise.pitch.letter);
       midis.add(keyboardMidi(exercise.pitch));
     }

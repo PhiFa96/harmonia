@@ -43,6 +43,8 @@ Der simulierte Weg nimmt 85 % richtige Antworten und vier Lektionen am Tag an. E
 
 ## Offen: kleiner Aufgabenvorrat
 
+Nachtrag 23.12.2026: Diese elf Lektionen erweitert [ADR 0092](0092-groesserer-aufgabenvorrat.md).
+
 Die verbleibenden Wiederholungen entstehen durch Ursache 3. Lektionen mit mindestens fünf unvermeidbaren Wiederholungen je Durchgang:
 
 | Lektion | Aufgaben | Wiederholungen vorher | nachher |

@@ -128,6 +128,8 @@ export const enGB = {
     listeningOutline: 'Outline: beat four is missing. Each option spans one crotchet value.',
     contextEvent: 'Bar {{measure}}, event {{index}}: {{duration}}. {{positions}}',
     contextFraction: '{{fraction}} × crotchet value',
+    'contextFeature_dance-suite': 'suite of stylised dances',
+    'contextFeature_programme-music': 'orchestral work with an extramusical programme',
     'contextQuestion_accidental-scope':
       'Name note {{target}}, including its octave. Check bar lines, naturals and register.',
     'contextHint1_accidental-scope':

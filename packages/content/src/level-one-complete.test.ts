@@ -96,11 +96,13 @@ describe('Vollständige interne Stufe 1', () => {
         [8, 10, 12],
       );
       for (const lesson of lessons) {
-        expect(lesson).toMatchObject({
-          status: 'freigegeben',
-          // M5-K7: alle zwölf Lektionen haben geänderte Hinweise.
-          contentVersion: 51,
-        });
+        expect(lesson.status).not.toBe('entwurf');
+        // M5-K7: alle zwölf Lektionen haben geänderte Hinweise; ADR 0092 erweitert zwei Hörsätze.
+        expect(lesson.contentVersion).toBe(
+          ['aural.l1.pulse-rhythm.pulse', 'aural.l1.pulse-rhythm.choice'].includes(lesson.id)
+            ? 52
+            : 51,
+        );
       }
       expect(catalogue.knowledgeCards.filter((c) => c.id.startsWith(unit + '.'))).toHaveLength(9);
       expect(

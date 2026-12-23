@@ -17,7 +17,7 @@ import {
   keyFromFifths,
 } from '@harmonia/theory';
 import type { Rng } from '@harmonia/theory';
-import type { ListeningItem, ListeningParams } from './types.ts';
+import type { ListeningItem, ListeningParams, ListeningQuestion } from './types.ts';
 
 export const LISTENING_QUESTIONS = [
   'pulse',
@@ -41,12 +41,56 @@ export const LISTENING_RHYTHMS = [
   'G4/8 G4/8 G4/4 r/4 G4/4',
   'G4/4 r/8 G4/8 G4/4 G4/4',
 ] as const;
+/** Zusätzliche Rhythmen für `variety: 'extended'`: gleiche Werte, höchstens sechs Zeichen je Takt. */
+export const EXTENDED_RHYTHMS = [
+  ...LISTENING_RHYTHMS,
+  'G4/4 G4/4 G4/4 G4/8 G4/8',
+  'G4/8 G4/8 G4/8 G4/8 G4/4 G4/4',
+  'G4/4 G4/8 G4/8 G4/8 G4/8 G4/4',
+  'G4/8 G4/8 G4/4 G4/8 G4/8 G4/4',
+  'G4/4 r/4 G4/4 G4/4',
+  'G4/4 G4/4 r/4 G4/4',
+  'G4/4 G4/4 r/8 G4/8 G4/4',
+  'G4/4 r/4 G4/8 G4/8 G4/4',
+] as const;
+/** Höherer Anfangston und tieferer Folgeton; das erste Paar ist die ursprüngliche Quelle. */
+export const PULSE_PITCHES = [
+  ['C6', 'G5'],
+  ['A5', 'E5'],
+  ['F5', 'C5'],
+] as const;
+/** Erste drei Zählzeiten eines 4/4-Takts; die erste Fassung ist die ursprüngliche Quelle. */
+export const COMPLETION_OUTLINES = [
+  'G4/4 G4/4 G4/4',
+  'G4/8 G4/8 G4/4 G4/4',
+  'G4/4 G4/8 G4/8 G4/4',
+  'G4/2 G4/4',
+] as const;
+const VARIED_QUESTIONS: readonly ListeningQuestion[] = [
+  'pulse',
+  'rhythm-choice',
+  'pulse-subdivision',
+  'rhythm-completion',
+];
+/** Genau ein höherer Anfangston je Gruppe, alle übrigen Töne gleich und tiefer. */
+function markedGroups(heights: readonly number[], size: number): boolean {
+  const [start, other] = heights;
+  return (
+    start !== undefined &&
+    other !== undefined &&
+    PULSE_PITCHES.some(
+      ([high, low]) => midi(parsePitch(high)) === start && midi(parsePitch(low)) === other,
+    ) &&
+    heights.length % size === 0 &&
+    heights.every((height, i) => height === (i % size === 0 ? start : other))
+  );
+}
 function required<T>(value: T | undefined): T {
   if (value === undefined) throw new RangeError('Hörquelle fehlt');
   return value;
 }
 function rhythm(index: number): Score {
-  const source = LISTENING_RHYTHMS[index];
+  const source = EXTENDED_RHYTHMS[index];
   if (!source) throw new RangeError('Rhythmus fehlt');
   return parseScore(`treble | 4/4 | ${source}`);
 }
@@ -83,6 +127,11 @@ function soundKey(score: Score, pitch: boolean): string {
     t.tones.map((n) => [n.onsetSeconds, n.durationSeconds, ...(pitch ? [midi(n.pitch)] : [])]),
   ]);
 }
+const soundEvent = (tone: ReturnType<typeof scoreTimeline>['tones'][number]) => [
+  tone.onsetSeconds,
+  tone.durationSeconds,
+  midi(tone.pitch),
+];
 export function listeningAnswer(item: ListeningItem): string {
   const clips = checked(item),
     first = clips[0],
@@ -94,11 +143,10 @@ export function listeningAnswer(item: ListeningItem): string {
     if (
       ![2, 3, 4].includes(n) ||
       first.durationSeconds !== n ||
-      notes.some(
-        (tone, i) =>
-          tone.onsetSeconds !== i ||
-          tone.durationSeconds !== 1 ||
-          midi(tone.pitch) !== (i === 0 ? 84 : 79),
+      notes.some((tone, i) => tone.onsetSeconds !== i || tone.durationSeconds !== 1) ||
+      !markedGroups(
+        notes.map((tone) => midi(tone.pitch)),
+        n,
       ) ||
       soundKey(required(item.clips[0]), true) !== soundKey(required(item.clips[1]), true)
     )
@@ -140,17 +188,19 @@ export function listeningAnswer(item: ListeningItem): string {
   }
   if (item.question === 'pulse-subdivision') {
     const notes = first.tones,
-      n = notes.length / 2;
+      heights = notes.map((t) => midi(t.pitch)),
+      n = heights.indexOf(required(heights[0]), 1);
     if (
       ![2, 3].includes(n) ||
-      notes.some((t, i) => midi(t.pitch) !== (i % n === 0 ? 84 : 79)) ||
+      ![2, 3, 4].includes(notes.length / n) ||
+      !markedGroups(heights, n) ||
       notes.some(
         (t, i) =>
           Math.abs(t.onsetSeconds - (i * first.durationSeconds) / notes.length) > 1e-9 ||
           Math.abs(t.durationSeconds - first.durationSeconds / notes.length) > 1e-9,
       )
     )
-      throw new RangeError('Zwei regelmäßige Gruppen mit hörbarem Start erwartet');
+      throw new RangeError('Zwei bis vier regelmäßige Gruppen mit hörbarem Start erwartet');
     return `listening:subdivision:${String(n)}`;
   }
   if (item.question === 'melodic-memory') {
@@ -186,16 +236,13 @@ export function listeningAnswer(item: ListeningItem): string {
     if (
       prompt.durationSeconds !== 3 ||
       first.durationSeconds !== 4 ||
-      prompt.tones.some(
-        (t, i) =>
-          soundKey(singleStaffScore([[note(t.pitch, duration('quarter'))]]), true) !==
-            soundKey(
-              singleStaffScore([[note(required(first.tones[i]).pitch, duration('quarter'))]]),
-              true,
-            ) ||
-          t.onsetSeconds !== i ||
-          t.durationSeconds !== 1,
-      )
+      !COMPLETION_OUTLINES.some(
+        (source) =>
+          soundKey(required(item.promptScore), true) ===
+          soundKey(parseScore(`treble | 4/4 | ${source}`), true),
+      ) ||
+      JSON.stringify(prompt.tones.map(soundEvent)) !==
+        JSON.stringify(first.tones.filter((t) => t.onsetSeconds < 3).map(soundEvent))
     )
       throw new RangeError('Rhythmusgerüst muss die ersten drei Viertel wiedergeben');
     const tail = first.tones
@@ -245,7 +292,7 @@ export function listeningTimeline(item: ListeningItem) {
       ...(item.question === 'pulse-subdivision'
         ? {
             beat:
-              score.staves[0]?.timeSignature.numerator === 6
+              score.staves[0]?.timeSignature.denominator === 8
                 ? duration('quarter', 1)
                 : duration('quarter'),
           }
@@ -261,12 +308,15 @@ export function listeningTimeline(item: ListeningItem) {
 export function generateListening(params: ListeningParams, rng: Rng): ListeningItem {
   if (
     !LISTENING_QUESTIONS.includes(params.question) ||
+    (params.variety !== undefined &&
+      ((params.variety as string) !== 'extended' || !VARIED_QUESTIONS.includes(params.question))) ||
     params.tempos?.length === 0 ||
     params.tempos?.some((n) => !Number.isInteger(n) || n < 60 || n > 120)
   )
     throw new RangeError('Ungültige Hörparameter');
   const bpm = rng.pick(params.tempos ?? [72, 90, 108]),
-    question = params.question;
+    question = params.question,
+    extended = params.variety === 'extended';
   let clips: readonly Score[],
     candidates: readonly Score[] | undefined,
     choices: readonly string[],
@@ -287,20 +337,27 @@ export function generateListening(params: ListeningParams, rng: Rng): ListeningI
     choices = [1, 2, 3].map((n) => `listening:option:${String(n)}`);
   } else if (question === 'pulse-subdivision') {
     const n = rng.pick([2, 3]),
-      events = Array.from({ length: n * 2 }, (_, i) =>
-        note(parsePitch(i % n === 0 ? 'C6' : 'G5'), duration('eighth')),
+      groups = extended ? rng.pick([2, 3, 4]) : 2,
+      [high, low] = extended ? rng.pick(PULSE_PITCHES) : PULSE_PITCHES[0],
+      events = Array.from({ length: n * groups }, (_, i) =>
+        note(parsePitch(i % n === 0 ? high : low), duration('eighth')),
       );
     clips = [
-      singleStaffScore([events], { timeSignature: parseTimeSignature(n === 2 ? '2/4' : '6/8') }),
+      singleStaffScore([events], {
+        timeSignature: parseTimeSignature(
+          n === 2 ? `${String(groups)}/4` : `${String(groups * 3)}/8`,
+        ),
+      }),
     ];
     choices = [2, 3].map((n) => `listening:subdivision:${String(n)}`);
   } else if (question === 'rhythm-completion') {
     const cells = ['G4/4', 'G4/8 G4/8', 'G4/8. G4/16', 'G4/8 r/8'];
     const selected = rng.shuffle(cells).slice(0, 3),
-      answer = rng.pick(selected);
+      answer = rng.pick(selected),
+      outline = extended ? rng.pick(COMPLETION_OUTLINES) : COMPLETION_OUTLINES[0];
     candidates = selected.map((s) => parseScore(`treble | 4/4 | ${s}`));
-    clips = [parseScore(`treble | 4/4 | G4/4 G4/4 G4/4 ${answer}`)];
-    promptScore = parseScore('treble | 4/4 | G4/4 G4/4 G4/4');
+    clips = [parseScore(`treble | 4/4 | ${outline} ${answer}`)];
+    promptScore = parseScore(`treble | 4/4 | ${outline}`);
     choices = [1, 2, 3].map((n) => `listening:option:${String(n)}`);
   } else if (question === 'scale-mode') {
     const type = rng.pick(['major', 'naturalMinor'] as const),
@@ -326,10 +383,11 @@ export function generateListening(params: ListeningParams, rng: Rng): ListeningI
     choices = [1, 2, 3, 4].map((n) => `listening:position:${String(n)}`);
   } else if (question === 'pulse') {
     const n = rng.pick([2, 3, 4]),
+      [high, low] = extended ? rng.pick(PULSE_PITCHES) : PULSE_PITCHES[0],
       score = singleStaffScore(
         [
           Array.from({ length: n }, (_, i) =>
-            note(parsePitch(i === 0 ? 'C6' : 'G5'), duration('quarter')),
+            note(parsePitch(i === 0 ? high : low), duration('quarter')),
           ),
         ],
         { timeSignature: parseTimeSignature(`${String(n)}/4`) },
@@ -337,7 +395,7 @@ export function generateListening(params: ListeningParams, rng: Rng): ListeningI
     clips = [score, score];
     choices = [2, 3, 4].map((n) => `listening:pulse:${String(n)}`);
   } else if (question === 'rhythm-compare' || question === 'rhythm-choice') {
-    const indices = rng.shuffle(LISTENING_RHYTHMS.map((_, i) => i)),
+    const indices = rng.shuffle((extended ? EXTENDED_RHYTHMS : LISTENING_RHYTHMS).map((_, i) => i)),
       a = indices[0],
       b = indices[1];
     if (a === undefined || b === undefined) throw new RangeError('Rhythmen fehlen');

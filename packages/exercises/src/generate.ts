@@ -54,7 +54,18 @@ export function intervalAnswerId(interval: Interval): string {
   return formatInterval({ ...interval, direction: 1 });
 }
 
-function choosePitch(params: NoteParams, rng: Rng, editable = false, naturalInRange = false) {
+/** Höchstens zwei Hilfslinien je System: Violinschlüssel ab A3, Bassschlüssel bis E4. */
+const GRAND_RANGES = {
+  treble: { minMidi: 57, maxMidi: 69 },
+  bass: { minMidi: 52, maxMidi: 64 },
+} as const;
+function choosePitch(
+  params: NoteParams,
+  rng: Rng,
+  editable = false,
+  naturalInRange = false,
+  limits?: typeof GRAND_RANGES,
+) {
   const allowedClefs = clefs(params);
   const limit = accidentalLimit(params, 0);
   const pools = allowedClefs.map((clef) => {
@@ -63,6 +74,8 @@ function choosePitch(params: NoteParams, rng: Rng, editable = false, naturalInRa
       clef,
       pitches: pitchPool(range, limit).filter(
         (pitch) =>
+          (!limits ||
+            (midi(pitch) >= limits[clef].minMidi && midi(pitch) <= limits[clef].maxMidi)) &&
           (!editable || (stepOf(pitch, clef) >= MIN_STEP && stepOf(pitch, clef) <= MAX_STEP)) &&
           (!naturalInRange ||
             (midi({ ...pitch, alter: 0 }) >= range.minMidi &&
@@ -199,9 +212,9 @@ export function generateKeyFind(params: KeyFindParams, rng: Rng): KeyFindItem {
     if ((params.maxAccidentals ?? 0) !== 0)
       throw new RangeError('Der Einstieg ins große System verwendet natürliche Töne');
     const range = params.range ?? { minMidi: 57, maxMidi: 64 };
-    if (range.minMidi < 57 || range.maxMidi > 64)
-      throw new RangeError('Großes Lernsystem: A3 bis E4');
-    const { clef, pitch } = choosePitch({ ...params, range }, rng);
+    if (range.minMidi < 52 || range.maxMidi > 69)
+      throw new RangeError('Großes Lernsystem: E3 bis A4');
+    const { clef, pitch } = choosePitch({ ...params, range }, rng, false, false, GRAND_RANGES);
     const score = grandStaffExample(pitch, clef);
     return {
       type: 'KEY_FIND',

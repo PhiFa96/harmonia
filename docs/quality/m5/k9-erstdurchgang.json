@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 2,
+  "round": "erst",
+  "reviewer": "claude-code",
+  "date": "2026-12-23",
+  "reports": ["docs/quality/m5/k9-erstdurchgang.md"],
+  "rows": [
+    {
+      "kind": "lessons",
+      "id": "aural.l1.pulse-rhythm.choice",
+      "contentVersion": 52,
+      "fingerprint": "818121885c4ad257d05be059d542449c28c1be8eca464630180bb4c2e7d96456",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: 14 statt 6 Rhythmen zur Auswahl. Aufgabenzahl, Titel und Ziel mit dem geänderten Übungssatz verglichen."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l1.pulse-rhythm.choice.exercises",
+      "contentVersion": 52,
+      "fingerprint": "168f6de88b072335529662f70da34dcac17c7dec2542598987c6669426d765fa",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: 14 statt 6 Rhythmen zur Auswahl. Antworten über 64 Seeds je Aufgabenart nachgerechnet (Begriffsfragen über Tests), Textmuster in DE/US/GB gelesen, Klang gemessen, soweit vorhanden."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l1.pulse-rhythm.pulse",
+      "contentVersion": 52,
+      "fingerprint": "bb3e26ffaee301889d7cb05649188ed696103a1cea581976a629721ed97e7cd9",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: Pulsgruppen in drei Tonlagen. Aufgabenzahl, Titel und Ziel mit dem geänderten Übungssatz verglichen."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l1.pulse-rhythm.pulse.exercises",
+      "contentVersion": 52,
+      "fingerprint": "77e5861f9b24274160ce2b40805d04649d35834980565824aeb23368ba59bc19",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: Pulsgruppen in drei Tonlagen. Antworten über 64 Seeds je Aufgabenart nachgerechnet (Begriffsfragen über Tests), Textmuster in DE/US/GB gelesen, Klang gemessen, soweit vorhanden."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l2.rhythm-detail.apply",
+      "contentVersion": 52,
+      "fingerprint": "71fdc0ef07791529cb36cb980188b0e1d72636195e7f5b6ebf1ac75bfcf71f5b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: vier Notengerüste statt eines. Aufgabenzahl, Titel und Ziel mit dem geänderten Übungssatz verglichen."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l2.rhythm-detail.apply.exercises",
+      "contentVersion": 52,
+      "fingerprint": "61a485a01f1fadaffae37245b11ab999a397b3cc4a99211abefb0a301c27e0ae",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: vier Notengerüste statt eines. Antworten über 64 Seeds je Aufgabenart nachgerechnet (Begriffsfragen über Tests), Textmuster in DE/US/GB gelesen, Klang gemessen, soweit vorhanden."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "aural.l2.rhythm-detail.article",
+      "contentVersion": 52,
+      "fingerprint": "d89f89d27f093f9ec7182abbadc0a80a19d8e991d59bdf358123390d1842b3a8",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: Karte zum Ergänzen: Rhythmus der ersten drei Zählzeiten wechselt. Geänderte Abschnitte in DE/US/GB gelesen und mit der Karte verglichen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "aural.l2.rhythm-detail.card-complete",
+      "contentVersion": 52,
+      "fingerprint": "d3ba875edd950cc13247671b45631b986ceacc411dc30ddb6aa2ee6600531265",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: Karte zum Ergänzen: Rhythmus der ersten drei Zählzeiten wechselt. Text in DE/US/GB alt gegen neu gelesen und mit Beispiel und Übung verglichen."
+    },
+    {
+      "kind": "lessons",
+      "id": "aural.l2.rhythm-detail.practice",
+      "contentVersion": 52,
+      "fingerprint": "d7f0fb2ab3ded6e04086f02eca93f762f706862c0cc02e4a9af8ed6720f3c6b5",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: Unterteilung mit zwei bis vier Grundschlägen in drei Tonlagen. Aufgabenzahl, Titel und Ziel mit dem geänderten Übungssatz verglichen."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "aural.l2.rhythm-detail.practice.exercises",
+      "contentVersion": 52,
+      "fingerprint": "22ffc5ff15fe60a5aac4a4e5bd51796db03669a7f5c4c3104432218122cffe37",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: Unterteilung mit zwei bis vier Grundschlägen in drei Tonlagen. Antworten über 64 Seeds je Aufgabenart nachgerechnet (Begriffsfragen über Tests), Textmuster in DE/US/GB gelesen, Klang gemessen, soweit vorhanden."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l2.period-contexts.apply",
+      "contentVersion": 52,
+      "fingerprint": "299eec0ddc7c7687978463453575e7987658a71710d08a31dbcd7c261a91bb11",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K9: Lehrdossiers mit drei Jahren und drei Merkmalen je Epoche. Aufgabenzahl, Titel und Ziel mit dem geänderten Übungssatz verglichen."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l2.period-contexts.apply.exercises",
+      "contentVersion": 52,
+      "fingerprint": "d9ed12c5c8ad966c173fb581be6284eb17d2ef5d7d44e8084fdc3b9bef273ad4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K9: Lehrdossiers mit drei Jahren und drei Merkmalen je Epoche. Antworten über 64 Seeds je Aufgabenart nachgerechnet (Begriffsfragen über Tests), Textmuster in DE/US/GB gelesen, Klang gemessen, soweit vorhanden."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "history.l2.period-contexts.article",
+      "contentVersion": 52,
+      "fingerprint": "54dbdfb66bb0c3a1329c95253ef78ad9aaa8622ed5a469b5e5e3ee359b94703a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: Lehrdossiers mit drei Jahren und drei Merkmalen je Epoche. Geänderte Abschnitte in DE/US/GB gelesen und mit der Karte verglichen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l2.period-contexts.card-baroque",
+      "contentVersion": 52,
+      "fingerprint": "2fc8680e23efd89e021c0a844d0ba49894efc5406b2bf5e956bda0f838659b72",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: Lehrdossiers mit drei Jahren und drei Merkmalen je Epoche. Text in DE/US/GB alt gegen neu gelesen und mit Beispiel und Übung verglichen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l2.period-contexts.card-classical",
+      "contentVersion": 52,
+      "fingerprint": "c5f2e957d0a450e748c6042f62dfd7abd3f3af0fb93545313e8c5112938cf004",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: Lehrdossiers mit drei Jahren und drei Merkmalen je Epoche. Text in DE/US/GB alt gegen neu gelesen und mit Beispiel und Übung verglichen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l2.period-contexts.card-medieval",
+      "contentVersion": 52,
+      "fingerprint": "130c833d69b5b4ec7eae422cbaf2e43db029b83f8aa2c34653ba6800007cfa5c",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: Lehrdossiers mit drei Jahren und drei Merkmalen je Epoche. Text in DE/US/GB alt gegen neu gelesen und mit Beispiel und Übung verglichen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l2.period-contexts.card-renaissance",
+      "contentVersion": 52,
+      "fingerprint": "d4b78115dc938218f1b1593bfb8d1f1bf3b81451c0bb4d510a208059e9a3eb06",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: Lehrdossiers mit drei Jahren und drei Merkmalen je Epoche. Text in DE/US/GB alt gegen neu gelesen und mit Beispiel und Übung verglichen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l2.period-contexts.card-romantic",
+      "contentVersion": 52,
+      "fingerprint": "60daec7a5829b0ea2c98e5114adb884fc214fa3eb06eeb6eee4668cbcd74a39b",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: Lehrdossiers mit drei Jahren und drei Merkmalen je Epoche. Text in DE/US/GB alt gegen neu gelesen und mit Beispiel und Übung verglichen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "history.l2.period-contexts.card-since1900",
+      "contentVersion": 52,
+      "fingerprint": "97c42f37de15b6387d3fa49767dce5dcf4ce0a645af3a0a8bf915fb7f47f4711",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: Lehrdossiers mit drei Jahren und drei Merkmalen je Epoche. Text in DE/US/GB alt gegen neu gelesen und mit Beispiel und Übung verglichen."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l2.period-contexts.foundation",
+      "contentVersion": 52,
+      "fingerprint": "fd72749cc7fdf479a514c05ca2de2f23de25590bbe7899d01cdceeb52591e87e",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K9: Lehrdossiers mit drei Jahren und drei Merkmalen je Epoche. Aufgabenzahl, Titel und Ziel mit dem geänderten Übungssatz verglichen."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l2.period-contexts.foundation.exercises",
+      "contentVersion": 52,
+      "fingerprint": "0741d6377d3ef8328cf6e58c282feae676a0601b3d5ce89630eda098cee3948a",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K9: Lehrdossiers mit drei Jahren und drei Merkmalen je Epoche. Antworten über 64 Seeds je Aufgabenart nachgerechnet (Begriffsfragen über Tests), Textmuster in DE/US/GB gelesen, Klang gemessen, soweit vorhanden."
+    },
+    {
+      "kind": "lessons",
+      "id": "history.l2.period-contexts.practice",
+      "contentVersion": 52,
+      "fingerprint": "f140544d88a4757328328627caa7cd40ef4893c13e19a6d8743b8c46eebf33f4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K9: Lehrdossiers mit drei Jahren und drei Merkmalen je Epoche. Aufgabenzahl, Titel und Ziel mit dem geänderten Übungssatz verglichen."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "history.l2.period-contexts.practice.exercises",
+      "contentVersion": 52,
+      "fingerprint": "1fcaada48be982c06b6c318271ca9803e1ab2f65603676b264e694ffd2806784",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb"],
+      "result": "bestanden",
+      "remark": "K9: Lehrdossiers mit drei Jahren und drei Merkmalen je Epoche. Antworten über 64 Seeds je Aufgabenart nachgerechnet (Begriffsfragen über Tests), Textmuster in DE/US/GB gelesen, Klang gemessen, soweit vorhanden."
+    },
+    {
+      "kind": "lessons",
+      "id": "notation.l1.staff.reading",
+      "contentVersion": 52,
+      "fingerprint": "e4cec48fc3c7eeda3750989663728efae8dac95b9a358eb6b4fd7101fcb1ac02",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: vier Fragen nach Linie oder Zwischenraum. Aufgabenzahl, Titel und Ziel mit dem geänderten Übungssatz verglichen."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "notation.l1.staff.reading.exercises",
+      "contentVersion": 52,
+      "fingerprint": "b6c0d40ca4eae92613ef889ad1597ebc466d467dc92e7ddc2fd12b7e3a22a014",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: vier Fragen nach Linie oder Zwischenraum. Antworten über 64 Seeds je Aufgabenart nachgerechnet (Begriffsfragen über Tests), Textmuster in DE/US/GB gelesen, Klang gemessen, soweit vorhanden."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "notation.l2.clefs-registers.article",
+      "contentVersion": 52,
+      "fingerprint": "1c68645ba59eed6734a5e02ec9639d51925df544819528d52b9a8858646b0da4",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: zweiter Aufgabenteil mit Tonraum E3–A4. Geänderte Abschnitte in DE/US/GB gelesen und mit der Karte verglichen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "notation.l2.clefs-registers.card-find",
+      "contentVersion": 52,
+      "fingerprint": "1bd463f3538954963bb0088767b8e901a5995e55ee88d2d4315be520a09ac985",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: zweiter Aufgabenteil mit Tonraum E3–A4. Text in DE/US/GB alt gegen neu gelesen und mit Beispiel und Übung verglichen."
+    },
+    {
+      "kind": "lessons",
+      "id": "notation.l2.clefs-registers.grand",
+      "contentVersion": 52,
+      "fingerprint": "c30729fa9aefeb3b1421f0bbfddbf9e8d70182bbd2503fc7f9bc00f8727e8abf",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: zweiter Aufgabenteil mit Tonraum E3–A4. Aufgabenzahl, Titel und Ziel mit dem geänderten Übungssatz verglichen."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "notation.l2.clefs-registers.grand.exercises",
+      "contentVersion": 52,
+      "fingerprint": "10a7ba5af1711106f489bbcad69e6d66e68c44aa81508360785a7b1f6df958bd",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: zweiter Aufgabenteil mit Tonraum E3–A4. Antworten über 64 Seeds je Aufgabenart nachgerechnet (Begriffsfragen über Tests), Textmuster in DE/US/GB gelesen, Klang gemessen, soweit vorhanden."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "rhythm.l1.pulse.article",
+      "contentVersion": 52,
+      "fingerprint": "d1a70fdbf9b637243c6bc372b3fb721f6e6c2b40b7ef5caad1bbc503c3344ec1",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "klang"],
+      "result": "bestanden",
+      "remark": "K9: Zählgruppen, Puls und Tempo gemischt, vier Tippaufgaben. Geänderte Abschnitte in DE/US/GB gelesen und mit der Karte verglichen."
+    },
+    {
+      "kind": "lessons",
+      "id": "rhythm.l1.pulse.groups",
+      "contentVersion": 52,
+      "fingerprint": "051b422298cfb7e473bc4b6cb4bb7b73dabd6a22ffd625be826c19556132df37",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "klang"],
+      "result": "bestanden",
+      "remark": "K9: Zählgruppen, Puls und Tempo gemischt, vier Tippaufgaben. Aufgabenzahl, Titel und Ziel mit dem geänderten Übungssatz verglichen."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "rhythm.l1.pulse.groups.exercises",
+      "contentVersion": 52,
+      "fingerprint": "20a8af80bbfde0d2bfe0ea067ada4b5db6aaeffd2a0bb47c9d2b930f035543e8",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "klang"],
+      "result": "bestanden",
+      "remark": "K9: Zählgruppen, Puls und Tempo gemischt, vier Tippaufgaben. Antworten über 64 Seeds je Aufgabenart nachgerechnet (Begriffsfragen über Tests), Textmuster in DE/US/GB gelesen, Klang gemessen, soweit vorhanden."
+    },
+    {
+      "kind": "knowledgeArticles",
+      "id": "scales.l2.key-reading.article",
+      "contentVersion": 52,
+      "fingerprint": "78d01243d58d20355eb5d5523f957fbca29630aed2bc078ecaaf1185d2971e35",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: fünf Fragen nach dem Ton unter der Vorzeichnung. Geänderte Abschnitte in DE/US/GB gelesen und mit der Karte verglichen."
+    },
+    {
+      "kind": "knowledgeCards",
+      "id": "scales.l2.key-reading.card-scope",
+      "contentVersion": 52,
+      "fingerprint": "32280fc15c544c7c06baeb64986e884bea46872c467170f27453d938dd984b84",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: fünf Fragen nach dem Ton unter der Vorzeichnung. Text in DE/US/GB alt gegen neu gelesen und mit Beispiel und Übung verglichen."
+    },
+    {
+      "kind": "exerciseSets",
+      "id": "scales.l2.key-reading.exercises",
+      "contentVersion": 52,
+      "fingerprint": "c031f437c33139cbb912737711ce0e42b772014065d94999131b9c565366deeb",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: fünf Fragen nach dem Ton unter der Vorzeichnung. Antworten über 64 Seeds je Aufgabenart nachgerechnet (Begriffsfragen über Tests), Textmuster in DE/US/GB gelesen, Klang gemessen, soweit vorhanden."
+    },
+    {
+      "kind": "lessons",
+      "id": "scales.l2.key-reading.lesson",
+      "contentVersion": 52,
+      "fingerprint": "21a30db3da75301734e6f8820929847dd5af6940416c7549869784bc8a052a88",
+      "areas": ["fachlich", "sprache-de", "sprache-en-us", "sprache-en-gb", "notation", "klang"],
+      "result": "bestanden",
+      "remark": "K9: fünf Fragen nach dem Ton unter der Vorzeichnung. Aufgabenzahl, Titel und Ziel mit dem geänderten Übungssatz verglichen."
+    }
+  ]
+}

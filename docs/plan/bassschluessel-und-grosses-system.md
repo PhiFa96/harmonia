@@ -7,7 +7,7 @@ Stand 13.10.2026: Die erste der 16 geplanten Stufe-2-Einheiten ist intern umgese
 | Lektion | Aufgaben | Lernziel |
 |---|---:|---|
 | `notation.l2.clefs-registers.bass` | 8 | Vier natürliche Tonnamen c–h/B3, dann vier vollständige Tonhöhen c/C3–c¹/C4 im Bassschlüssel |
-| `notation.l2.clefs-registers.grand` | 10 | Vier Tastenfragen h/B3–c¹/C4, dann sechs a/A3–e¹/E4 in Violin- oder Basssystem |
+| `notation.l2.clefs-registers.grand` | 10 | Vier Tastenfragen a/A3–d¹/D4, dann sechs e/E3–a¹/A4 (seit ADR 0092) in Violin- oder Basssystem |
 | `notation.l2.clefs-registers.names` | 12 | Sechs Helmholtz-Namen in wissenschaftliche Namen übersetzen, dann sechs in Gegenrichtung; natürliche Quelltöne C3–F5 |
 
 Jede Lektion beginnt mit drei Wissenskarten. Die neun Karten enthalten 15 eigene vollständige Noten-/Klangbeispiele samt festem Klaviaturdiagramm und Oktavbeschriftung. Der neue Wissensartikel hat neun Abschnitte und bewahrt die Beispiele; eine eigene Artikel-Leseroute gehört weiterhin zur späteren Wissensbasis.
@@ -20,7 +20,7 @@ Bei den Oktavnamen gelten C2 = C, C3 = c, C4 = c¹, C5 = c². Wissenschaftliche 
 
 Es bleiben 18 Übungstypen und sechs freie Sätze. `KEY_FIND.presentation: grand-staff` und `NOTE_NAME.presentation: octave-name` erweitern bestehende Typen. Neue Schemaparameter bleiben in der Inhaltsauflösung erhalten; unpassende Parameterkombinationen werden abgewiesen.
 
-`grandStaffExample`/`grandStaffTarget` unterstützen genau zwei Systeme in der Reihenfolge Violin/Bass: keine Vorzeichnung, 4/4, ein Takt mit einer Stimme und einem unpunktierten ganzen Ereignis je System, genau eine natürliche Note und eine ganze Pause. Der Übungsgenerator begrenzt die Quelle auf A3–E4. Weitere Stimmen, mehrere Zielnoten, Vorzeichen, Wechsel oder außerhalb des lesbaren Bereichs liegende Quellen werden nicht als dieses Lernbild interpretiert. Allgemeiner mehrstimmiger Notensatz bleibt Phase 3; `layoutScore` behält seine bisherigen Grenzen.
+`grandStaffExample`/`grandStaffTarget` unterstützen genau zwei Systeme in der Reihenfolge Violin/Bass: keine Vorzeichnung, 4/4, ein Takt mit einer Stimme und einem unpunktierten ganzen Ereignis je System, genau eine natürliche Note und eine ganze Pause. Der Übungsgenerator begrenzt die Quelle seit ADR 0092 auf E3–A4, im Violinschlüssel ab A3 und im Bassschlüssel bis E4. Weitere Stimmen, mehrere Zielnoten, Vorzeichen, Wechsel oder außerhalb des lesbaren Bereichs liegende Quellen werden nicht als dieses Lernbild interpretiert. Allgemeiner mehrstimmiger Notensatz bleibt Phase 3; `layoutScore` behält seine bisherigen Grenzen.
 
 `layoutGrandStaff` richtet Taktangaben und Taktstriche beider Systeme aus, verbindet sie links und setzt die ganze Taktpause mittig. `GrandStaffView` verwendet denselben SVG-Renderer und Bravura-Font wie bisher, ist in Einführung, Aufgaben und Bausteingalerie integriert und erhält die Themenfarbe. Die App stellt lokalisierte Bildbeschreibungen bereit; vor der Wertung nennen Aufgaben Position und Schlüssel statt des Lösungsnamens. Überbreite Einführungsbeispiele verwenden weiterhin den vorhandenen horizontalen Scrollhinweis. Tasteneingaben behalten ihre vorgegebenen Ausschnitte und die bisherige Bedienung per Tastatur, Maus und Touch.
 

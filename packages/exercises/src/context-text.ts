@@ -20,7 +20,9 @@ import {
   diatonicTriads,
   durationName,
   key,
+  keyFromFifths,
   keyName,
+  keySignature,
   parseInterval,
   parseNoteName,
   parsePitch,
@@ -112,6 +114,7 @@ export function contextValues(
               )
               .join(' ') || t(locale, 'exercise.counterpointNoFinding')
           : '',
+      ...(item.topic === 'signature-note' ? signatureNoteValues(item, locale) : {}),
       target: (source.target ?? 0) + 1,
       focus: source.focus
         ? named(
@@ -174,6 +177,18 @@ export function contextValues(
     secondYear: source.secondYear ?? source.year,
     feature: t(locale, `exercise.contextFeature_${source.feature}`),
     medium: t(locale, `exercise.contextMedium_${source.medium}`),
+  };
+}
+/** Vorzeichnung und gemeinter Ton; beide aus der gezeigten Quelle bestimmt. */
+function signatureNoteValues(item: ContextItem, locale: TextLocale): Record<string, string> {
+  if (item.source.kind !== 'score') return {};
+  const fifths = item.source.score.staves[0]?.keySignature.fifths ?? 0;
+  return {
+    signature:
+      keySignature(keyFromFifths(fifths))
+        .map((tone) => named(`${formatNoteName(tone)}4`, locale, false))
+        .join(', ') || t(locale, 'exercise.contextSignatureEmpty'),
+    note: contextChoiceLabel(item, contextAnswer(item), locale),
   };
 }
 function diatonicTriadNotes(key: Key, degree: number, locale: TextLocale): string {
@@ -619,6 +634,12 @@ function reworkExplanationKey(item: ContextItem): `exercise.${keyof Messages['ex
         : 'exercise.contextExplain_source-comparison'
       : `exercise.contextExplain_source-comparison_${source.relation ?? 'work-recording'}`;
   // Die beiden Quellen mit eigenen Varianten sind oben abgefangen.
+  if (item.topic === 'signature-note' && source.kind === 'score') {
+    if (!source.score.staves[0]?.keySignature.fifths)
+      return 'exercise.contextExplain_signature-note_empty';
+    if (sourcePitches(item)[0]?.alter === 0)
+      return 'exercise.contextExplain_signature-note_natural';
+  }
   return `exercise.contextExplain_${item.topic}` as `exercise.${keyof Messages['exercise']}`;
 }
 export function contextHint(item: ContextItem, level: 1 | 2, locale: TextLocale) {
@@ -746,7 +767,11 @@ export function contextNotationDescription(item: ContextItem, locale: TextLocale
         .join(' ');
       const description = t(locale, 'exercise.notationDescription', {
         clef: capitalizeFirst(t(locale, `glossary:${staff.clef}Clef_one`)),
-        notes,
+        // Ohne die Vorzeichnung wäre diese Frage mit der Beschreibung allein nicht lösbar.
+        notes:
+          item.topic === 'signature-note'
+            ? `${capitalizeFirst(t(locale, 'exercise.contextSignature', contextValues(item, locale)))} ${notes}`
+            : notes,
       });
       return score.staves.length === 1
         ? description

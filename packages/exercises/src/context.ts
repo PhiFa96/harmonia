@@ -23,6 +23,7 @@ import {
   parseInterval,
   parsePitch,
   relativeKey,
+  signatureAlter,
   simplify,
   transposeBy,
   transpose,
@@ -31,6 +32,7 @@ import {
 import type { Score } from '@harmonia/notation';
 import {
   eventPitches,
+  keySignature,
   note,
   parseScore,
   rest,
@@ -72,6 +74,7 @@ import {
 export const CONTEXT_TOPICS = [
   ...ADVANCED_CONTEXT_TOPICS,
   'accidental-scope',
+  'signature-note',
   'enharmonic-spelling',
   'dotted-duration',
   'tied-duration',
@@ -102,9 +105,27 @@ export const CONTEXT_TOPICS = [
   ...REWORK_CONTEXT_TOPICS,
 ] as const;
 export type ContextTopic = (typeof CONTEXT_TOPICS)[number];
+/**
+ * Werkjahre und Merkmale der Lehrdossiers. Jedes Merkmal passt zu jedem Jahr seiner Epoche, und
+ * jedes Jahr liegt mindestens 25 Jahre von den Grenzen der Übersicht entfernt.
+ */
+export const PERIOD_DOSSIERS = [
+  { years: [1150, 1250, 1320], features: ['monophony', 'secular-song', 'chant-polyphony'] },
+  { years: [1480, 1520, 1550], features: ['imitation', 'part-song', 'mass-setting'] },
+  { years: [1650, 1690, 1720], features: ['continuo', 'opera', 'dance-suite'] },
+  { years: [1775, 1780, 1790], features: ['phrases', 'string-quartet', 'public-symphony'] },
+  { years: [1845, 1850, 1870], features: ['chromaticism', 'character-piece', 'programme-music'] },
+  { years: [1955, 1965, 1980], features: ['electronics', 'twelve-tone', 'instruments-tape'] },
+] as const;
+export type PeriodFeature = (typeof PERIOD_DOSSIERS)[number]['features'][number];
+/** Ursprüngliche Lehrdossiers mit einem Merkmal je Werkjahr. */
+const SINGLE_DOSSIER_YEARS: readonly number[] = [1250, 1550, 1720, 1780, 1850, 1950];
+const PERIOD_YEARS: readonly number[] = PERIOD_DOSSIERS.flatMap((entry) => [...entry.years]);
 export interface ContextParams {
   readonly topics: readonly ContextTopic[];
   readonly years?: readonly number[];
+  /** Nur `period-context`: je Epoche drei Merkmale statt eines Merkmals je Werkjahr (ADR 0092). */
+  readonly features?: 'varied';
   readonly modes?: readonly Mode[];
   readonly rootPosition?: boolean;
   readonly rhythmNotation?: 'visible-beats';
@@ -134,8 +155,7 @@ export type ContextSource =
   | {
       readonly kind: 'document';
       readonly year: number;
-      readonly feature:
-        'monophony' | 'imitation' | 'continuo' | 'phrases' | 'chromaticism' | 'electronics';
+      readonly feature: PeriodFeature;
       readonly socialContext?: 'neighbourhood' | 'migration' | 'recording-business';
       readonly medium: 'recording' | 'programme' | 'report' | 'broadcast' | 'stream';
       readonly secondYear?: number;
@@ -259,6 +279,17 @@ export function contextAnswer(item: ContextItem): string {
       const event = required(sourceEvents(item)[source.target ?? -1]);
       if (event.kind !== 'note') throw new RangeError('Einzelton erwartet');
       return written(event.pitch);
+    }
+    case 'signature-note': {
+      const event = required(sourceEvents(item)[0]);
+      const signature = required(sourceScore(item).staves[0]).keySignature;
+      if (event.kind !== 'note' || sourceEvents(item).length !== 1)
+        throw new RangeError('Genau eine Note nach der Vorzeichnung erwartet');
+      // Ohne Versetzungszeichen gilt allein die Vorzeichnung; die Lage ist dafür unerheblich.
+      const alter = signatureAlter(keyFromFifths(signature.fifths), event.pitch.letter);
+      if (event.pitch.alter !== alter)
+        throw new RangeError('Die Note darf kein eigenes Versetzungszeichen tragen');
+      return written({ ...event.pitch, alter });
     }
     case 'enharmonic-spelling': {
       const p = required(sourcePitches(item)[0]);
@@ -517,9 +548,16 @@ export function generateContext(params: ContextParams, rng: Rng): ContextItem {
     params.years &&
     (params.years.length < 2 ||
       params.topics.some((t) => t !== 'period-context') ||
-      params.years.some((n) => ![1250, 1550, 1720, 1780, 1850, 1950].includes(n)))
+      params.years.some(
+        (n) => !(params.features ? PERIOD_YEARS : SINGLE_DOSSIER_YEARS).includes(n),
+      ))
   )
     throw new RangeError('Jahresauswahl gilt nur für die sechs Perioden-Lehrdossiers');
+  if (
+    params.features !== undefined &&
+    ((params.features as string) !== 'varied' || params.topics.some((t) => t !== 'period-context'))
+  )
+    throw new RangeError('Merkmalsauswahl gilt nur für die Perioden-Lehrdossiers');
   if (
     params.scaleModes &&
     (!params.scaleModes.length ||
@@ -637,6 +675,27 @@ export function generateContext(params: ContextParams, rng: Rng): ContextItem {
         : singleStaffScore([[note(pitch, duration('half')), note(target, duration('half'))]]);
     source = { kind: 'score', score, target: 1 };
     available = [-1, 0, 1].map((alter) => written({ ...target, alter }));
+  } else if (topic === 'signature-note') {
+    // In drei von fünf Fällen wirkt die Vorzeichnung; sonst wäre der Stammton fast immer richtig.
+    const affected = rng.int(1, 5) <= 3;
+    const { signature, position } = rng.pick(
+      [-2, -1, 0, 1, 2].flatMap((fifths) => {
+        const signature = keyFromFifths(fifths);
+        return ['E4', 'F4', 'G4', 'A4', 'B4', 'C5', 'D5', 'E5', 'F5']
+          .map((name) => ({ signature, position: parsePitch(name) }))
+          .filter(
+            ({ position }) => (signatureAlter(signature, position.letter) !== 0) === affected,
+          );
+      }),
+    );
+    const pitch = { ...position, alter: signatureAlter(signature, position.letter) };
+    source = {
+      kind: 'score',
+      score: singleStaffScore([[note(pitch, duration('whole'))]], {
+        keySignature: keySignature(signature),
+      }),
+    };
+    available = [-1, 0, 1].map((alter) => written({ ...position, alter }));
   } else if (topic === 'enharmonic-spelling') {
     const pitch = parsePitch(
       rng.pick(['C#4', 'D#4', 'F#4', 'G#4', 'A#4', 'Bb4', 'Db4', 'E#4', 'B#3']),
@@ -802,7 +861,7 @@ export function generateContext(params: ContextParams, rng: Rng): ContextItem {
   } else {
     const year = rng.pick(
         topic === 'period-context'
-          ? (params.years ?? [1250, 1550, 1720, 1780, 1850, 1950])
+          ? (params.years ?? (params.features ? PERIOD_YEARS : SINGLE_DOSSIER_YEARS))
           : [1917, 1923, 1936, 1965, 1980, 2018],
       ),
       features = [
@@ -816,7 +875,14 @@ export function generateContext(params: ContextParams, rng: Rng): ContextItem {
     source = {
       kind: 'document',
       year,
-      feature: required(features[Math.max(0, [1250, 1550, 1720, 1780, 1850, 1950].indexOf(year))]),
+      feature:
+        topic === 'period-context' && params.features
+          ? rng.pick(
+              required(
+                PERIOD_DOSSIERS.find((entry) => (entry.years as readonly number[]).includes(year)),
+              ).features,
+            )
+          : required(features[Math.max(0, SINGLE_DOSSIER_YEARS.indexOf(year))]),
       ...(topic === 'jazz-roots'
         ? { socialContext: rng.pick(['neighbourhood', 'migration', 'recording-business'] as const) }
         : {}),
