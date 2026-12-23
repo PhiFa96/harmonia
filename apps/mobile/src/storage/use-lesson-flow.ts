@@ -12,7 +12,7 @@ import { useLearningState } from '../state/learning.ts';
 import { getLearningRepository } from './learning.ts';
 import { trackAnalytics } from '@/analytics/track';
 import { lessonSelectionGroup, lessonSelectionExperiment } from '@/content/adaptive-config';
-import { isPracticeLesson } from '@harmonia/content';
+import { isAdaptivePlanKey, isPracticeLesson } from '@harmonia/content';
 
 type Plan = NonNullable<ReturnType<typeof lessonPlan>>;
 /** Besitzer und Speicherart gehören zum Durchgang, auch wenn später das Konto wechselt. */
@@ -86,7 +86,7 @@ export function useLessonFlow(plan: Plan) {
           ...(state.draft.selectionExperiment
             ? { selectionExperiment: state.draft.selectionExperiment }
             : {}),
-          selectionUsed: state.draft.planKey.startsWith('["flow:2"') ? 'adaptive' : 'fixed',
+          selectionUsed: isAdaptivePlanKey(state.draft.planKey) ? 'adaptive' : 'fixed',
         },
         owner,
       );

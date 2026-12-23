@@ -11,6 +11,7 @@ import {
   weaknessPlan,
   WEAKNESS_LESSON_ID,
   REVIEW_LESSON_ID,
+  isAdaptivePlanKey,
   isPracticeLesson,
   practiceSourceLessons,
   reviewSkillPlan,
@@ -401,7 +402,7 @@ function LessonPlayer({
                       repeatCount: content.repetitionCount,
                     })}
               </AppText>
-              {!practice && content.planKey.startsWith('["flow:2"') ? (
+              {!practice && isAdaptivePlanKey(content.planKey) ? (
                 <AppText tone="muted">{t('adaptive.lessonHint')}</AppText>
               ) : null}
               {content.introduction.length > 0 ? (

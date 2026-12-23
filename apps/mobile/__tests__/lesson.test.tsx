@@ -1,5 +1,6 @@
 import { act as settleAct } from 'expo-router/testing-library';
-import { firstLesson } from '@harmonia/content/authoring';
+import { catalogue, firstLesson } from '@harmonia/content/authoring';
+import { lessonPlan } from '@harmonia/content';
 import type { LessonSession } from '@harmonia/exercises';
 import {
   activeLessonSession,
@@ -45,6 +46,8 @@ jest.mock('@/audio', () => ({
     },
   }),
 }));
+// Die App spielt den Plan der Lektion, nicht den bloßen Übungssatz (ADR 0091).
+const plannedLesson = lessonPlan(catalogue, firstLesson.id) ?? firstLesson;
 const SEED = 20120;
 let clock: jest.SpyInstance;
 beforeEach(() => {
@@ -135,7 +138,7 @@ describe('Vollständige Lektion', () => {
   }, 60_000);
   it('Warum übernimmt die falsche Erstantwort und kehrt zum unveränderten Feedback zurück', async () => {
     const router = await start(),
-      state = createLessonSession(firstLesson, SEED),
+      state = createLessonSession(plannedLesson, SEED),
       item = itemOf(state);
     const wrong = required(item.choices.find((choice) => choice !== expectedAnswer(item)));
     await fireEvent.press(screen.getByTestId(`answer-${wrong}`));
@@ -189,7 +192,7 @@ describe('Vollständige Lektion', () => {
     });
     await fireEvent.press(screen.getByText('Lösung erklären'));
     expect(screen.queryByText('Lösung mit KI erklären')).toBeNull();
-    const checkedAnswer = expectedAnswer(itemOf(createLessonSession(firstLesson, SEED)));
+    const checkedAnswer = expectedAnswer(itemOf(createLessonSession(plannedLesson, SEED)));
     await fireEvent.press(screen.getByTestId(`answer-${checkedAnswer}`));
     await fireEvent.press(screen.getByText('Prüfen'));
     await fireEvent.press(screen.getByText('Lösung mit KI erklären'));
@@ -205,7 +208,7 @@ describe('Vollständige Lektion', () => {
   it('zehn richtige Antworten führen direkt zum Ergebnis und werden einmal gespeichert', async () => {
     await start();
     expect(screen.getByText('Aufgabe 1 von 10')).toBeTruthy();
-    await finish(createLessonSession(firstLesson, SEED));
+    await finish(createLessonSession(plannedLesson, SEED));
     expect(screen.getByText('Im Erstversuch: 10 von 10 richtig.')).toBeTruthy();
     expect(screen.queryByText('Wiederholung starten')).toBeNull();
     await waitFor(() => {
@@ -219,7 +222,7 @@ describe('Vollständige Lektion', () => {
   });
   it('zeigt neue Varianten für Fehler, zählt beide Runden getrennt und behält Hinweise', async () => {
     await start();
-    let state = createLessonSession(firstLesson, SEED);
+    let state = createLessonSession(plannedLesson, SEED);
     await fireEvent.press(screen.getByText('Hinweis 1'));
     state = revealLessonHint(state);
     state = await finish(state, [0, 2]);
@@ -239,7 +242,7 @@ describe('Vollständige Lektion', () => {
   });
   it('Hör-Pause überspringt drei Hörfragen, zählt sieben Antworten und setzt sich im neuen Durchgang zurück', async () => {
     await start();
-    let state = createLessonSession(firstLesson, SEED);
+    let state = createLessonSession(plannedLesson, SEED);
     state = await next(await answer(state));
     state = await next(await answer(state));
     await fireEvent.press(screen.getByText('Gerade nicht hören'));
@@ -260,7 +263,7 @@ describe('Vollständige Lektion', () => {
   it('bietet bei Speicherfehler einen erneuten Versuch mit derselben ID und demselben Ergebnis', async () => {
     mockSave.mockRejectedValueOnce(new Error('Speicher voll'));
     await start();
-    await finish(createLessonSession(firstLesson, SEED));
+    await finish(createLessonSession(plannedLesson, SEED));
     await waitFor(() => {
       expect(screen.getByText('Speichern erneut versuchen')).toBeTruthy();
     });

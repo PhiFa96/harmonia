@@ -97,7 +97,7 @@ describe('M5 N-S: Lektionsstruktur der Stufe 4', () => {
         if (plan)
           expect(createLessonSession(plan, seed).initial.items.length).toBe(plan.exercises.length);
     }
-  });
+  }, 60_000);
 
   const targeted = units
     .flatMap((unit) => lessonsOf(unit.id))

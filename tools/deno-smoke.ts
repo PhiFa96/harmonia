@@ -247,7 +247,7 @@ for (const item of priorSession.initial.items)
   priorSession = nextLessonExercise(answerLesson(priorSession, expectedAnswer(item)));
 const ratings = localLearningRatings(catalogue, [lessonEvent('deno-prior', priorSession, 1, 2)]);
 const adaptive = adaptiveLessonPlan(catalogue, selectedId, ratings, 2);
-check('Adaptiver Quellenplan unter Deno', adaptive?.planKey.startsWith('["flow:2"'), true);
+check('Adaptiver Quellenplan unter Deno', adaptive?.planKey.startsWith('["flow:4"'), true);
 const weak = weaknessPlan(catalogue, ratings, [selectedId], 2);
 if (!weak) throw new Error('Schwächenplan fehlt');
 check('Zehn gezielte Fragen unter Deno', weak.exercises.length, 10);

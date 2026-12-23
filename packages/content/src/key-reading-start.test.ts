@@ -136,7 +136,7 @@ describe('key-signature reading without a bass-clef prerequisite (C8)', () => {
       },
       1000,
     );
-    expect(adaptive?.planKey.startsWith('["flow:2"')).toBe(true);
+    expect(adaptive?.planKey.startsWith('["flow:4"')).toBe(true);
     for (const plan of [fixed, adaptive]) {
       if (!plan) throw Error('Missing adaptive reading plan');
       expect(plan.newCount).toBe(10);
@@ -154,7 +154,7 @@ describe('key-signature reading without a bass-clef prerequisite (C8)', () => {
     );
     if (!bass) throw Error('Missing bass source');
     const forged = JSON.stringify([
-      'flow:2',
+      'flow:4',
       lessonId,
       28,
       Array.from({ length: 10 }, (_, index) => index),

@@ -50,8 +50,22 @@ function repetitionSources(catalogue: ContentCatalogue, id: string) {
   );
 }
 
+/**
+ * Planformate seit ADR 0091. Ihre Durchgänge verteilen die Aufgaben (`spreadTasks`); die früheren
+ * Formate `flow:1`, `flow:2`, `weak:1` und `review:1` bleiben mit ihrer alten Ziehung abspielbar.
+ */
+const FIXED_FLOW = 'flow:3';
+const ADAPTIVE_FLOW = 'flow:4';
+const LEGACY_FIXED_FLOW = 'flow:1';
+export function isAdaptivePlanKey(key: string): boolean {
+  return key.startsWith('["flow:2"') || key.startsWith(`["${ADAPTIVE_FLOW}"`);
+}
 /** Wiederholung ausschließlich aus früheren Lektionen und der Voraussetzungshülle. Feste Altpläne bleiben reproduzierbar. */
-function fixedLessonPlan(catalogue: ContentCatalogue, id: string) {
+function fixedLessonPlan(
+  catalogue: ContentCatalogue,
+  id: string,
+  format: typeof FIXED_FLOW | typeof LEGACY_FIXED_FLOW = FIXED_FLOW,
+) {
   const content = resolveLesson(catalogue, id);
   const record = catalogue.lessons.find((l) => l.id === id);
   if (!content || !record) return undefined;
@@ -106,13 +120,14 @@ function fixedLessonPlan(catalogue: ContentCatalogue, id: string) {
       exerciseSources.push(entry.origin);
     }
   const planKey = JSON.stringify([
-    'flow:1',
+    format,
     content.id,
     content.contentVersion,
     repeats.map((r) => [r.source.id, r.source.contentVersion, r.index]),
   ]);
   return {
     ...content,
+    ...(format === FIXED_FLOW ? { spreadTasks: true as const } : {}),
     exercises,
     planKey,
     repetitionIndices,
@@ -145,19 +160,19 @@ function dereference(catalogue: ContentCatalogue, ref: Reference) {
   return lesson?.contentVersion === ref[1] && origin ? origin : undefined;
 }
 const adaptiveKeySchema = z.tuple([
-  z.literal('flow:2'),
+  z.enum(['flow:2', ADAPTIVE_FLOW]),
   z.string(),
   z.number().int().positive(),
   z.array(z.number().int().min(0).max(199)).max(200),
   z.array(referenceSchema).max(5),
 ]);
 const weaknessKeySchema = z.tuple([
-  z.literal('weak:1'),
+  z.enum(['weak:1', 'weak:2']),
   z.number().int().positive(),
   z.array(referenceSchema).length(10),
 ]);
 const reviewKeySchema = z.tuple([
-  z.literal('review:1'),
+  z.enum(['review:1', 'review:2']),
   z.number().int().positive(),
   z.array(referenceSchema).min(1).max(10),
 ]);
@@ -173,6 +188,10 @@ export function lessonPlan(catalogue: ContentCatalogue, id: string, key?: string
   if (key === undefined) return fixedLessonPlan(catalogue, id);
   const fixed = fixedLessonPlan(catalogue, id);
   if (key === fixed?.planKey) return fixed;
+  if (key.startsWith(`["${LEGACY_FIXED_FLOW}"`)) {
+    const legacy = fixedLessonPlan(catalogue, id, LEGACY_FIXED_FLOW);
+    return key === legacy?.planKey ? legacy : undefined;
+  }
   if (key.length > 4096) return undefined;
   try {
     const input: unknown = JSON.parse(key);
@@ -186,6 +205,7 @@ export function lessonPlan(catalogue: ContentCatalogue, id: string, key?: string
       const exerciseSources = origins.filter((source) => source !== undefined);
       return {
         ...first,
+        ...(parsed[0].endsWith(':2') ? { spreadTasks: true as const } : {}),
         id,
         minimumChoirCorrect: undefined,
         contentVersion: catalogue.contentVersion,
@@ -241,6 +261,7 @@ export function lessonPlan(catalogue: ContentCatalogue, id: string, key?: string
       }
     return {
       ...fixed,
+      spreadTasks: parsed[0] === ADAPTIVE_FLOW ? (true as const) : undefined,
       planKey: key,
       exerciseSources,
       repetitionIndices,
@@ -249,6 +270,40 @@ export function lessonPlan(catalogue: ContentCatalogue, id: string, key?: string
   } catch {
     return undefined;
   }
+}
+
+/** Spielraum um den Zielbereich 0,70–0,85, in dem der Abstand zur letzten Übung entscheidet. */
+const ROTATION_RANGE = { min: 0.6, max: 0.95 } as const;
+/**
+ * Ohne Rotation gewinnt stets dieselbe Quelle, die dem Zielwert am nächsten liegt. Unter den
+ * passenden Quellen kommt deshalb zuerst, was am längsten nicht geübt wurde. Aufgabenprofile, die
+ * die Lektion selbst übt, stehen hinten. Bei Gleichstand bleibt die adaptive Reihenfolge.
+ */
+function rotateSuitable<T extends { bucketId: string; skillIds: readonly string[] }>(
+  ordered: readonly T[],
+  snapshot: RatingSnapshot,
+  at: number,
+  ownBuckets: ReadonlySet<string>,
+): T[] {
+  const rank = (candidate: T) => {
+    if (ownBuckets.has(candidate.bucketId)) return 2;
+    const p = candidateProbability(snapshot, candidate, at);
+    return p !== null && p >= ROTATION_RANGE.min && p <= ROTATION_RANGE.max ? 0 : 1;
+  };
+  return ordered
+    .map((candidate, index) => ({
+      candidate,
+      index,
+      rank: rank(candidate),
+      practisedAt: Object.hasOwn(snapshot.buckets, candidate.bucketId)
+        ? (snapshot.buckets[candidate.bucketId]?.updatedAt ?? 0)
+        : 0,
+    }))
+    .sort(
+      (a, b) =>
+        a.rank - b.rank || (a.rank === 0 ? a.practisedAt - b.practisedAt : 0) || a.index - b.index,
+    )
+    .map(({ candidate }) => candidate);
 }
 
 /** Freeze the selection at start: offline replay never depends on later global ratings. */
@@ -262,13 +317,18 @@ export function adaptiveLessonPlan(
   if (!fixed || !Object.keys(snapshot.skills).length) return fixed;
   const authored = candidates(catalogue, [id]);
   const ordered = adaptiveOrder(authored, snapshot, at);
-  const pool = adaptiveOrder(
-    candidates(
-      catalogue,
-      repetitionSources(catalogue, id).map((l) => l.id),
+  const pool = rotateSuitable(
+    adaptiveOrder(
+      candidates(
+        catalogue,
+        repetitionSources(catalogue, id).map((l) => l.id),
+      ),
+      snapshot,
+      at,
     ),
     snapshot,
     at,
+    new Set(authored.map((source) => source.bucketId)),
   );
   // Beim Erststart sind die eigenen Fähigkeiten meist neu, die Wiederholungen stammen aber aus
   // bewertetem Stoff: Es genügt, wenn irgendeine eigene Aufgabe oder eine Wiederholungsaufgabe
@@ -290,7 +350,13 @@ export function adaptiveLessonPlan(
   return lessonPlan(
     catalogue,
     id,
-    JSON.stringify(['flow:2', id, fixed.contentVersion, ordered.map((c) => c.ref[2]), repeats]),
+    JSON.stringify([
+      ADAPTIVE_FLOW,
+      id,
+      fixed.contentVersion,
+      ordered.map((c) => c.ref[2]),
+      repeats,
+    ]),
   );
 }
 
@@ -319,17 +385,20 @@ export function weaknessPlan(
     ),
   );
   const used = new Set<string>();
+  const usedBuckets = new Set<string>();
   const refs = Array.from({ length: 10 }, (_, i) => {
     const group = groups[i % groups.length] ?? [];
-    const candidate = group.find((c) => !used.has(JSON.stringify(c.ref))) ?? group[0];
+    const unused = group.filter((c) => !used.has(JSON.stringify(c.ref)));
+    const candidate = unused.find((c) => !usedBuckets.has(c.bucketId)) ?? unused[0] ?? group[0];
     if (!candidate) throw new Error('Missing weakness source');
     used.add(JSON.stringify(candidate.ref));
+    usedBuckets.add(candidate.bucketId);
     return candidate.ref;
   });
   return lessonPlan(
     catalogue,
     WEAKNESS_LESSON_ID,
-    JSON.stringify(['weak:1', catalogue.contentVersion, refs]),
+    JSON.stringify(['weak:2', catalogue.contentVersion, refs]),
   );
 }
 
@@ -362,7 +431,7 @@ export function reviewSkillPlan(
     ? lessonPlan(
         catalogue,
         REVIEW_LESSON_ID,
-        JSON.stringify(['review:1', catalogue.contentVersion, refs]),
+        JSON.stringify(['review:2', catalogue.contentVersion, refs]),
       )
     : undefined;
 }

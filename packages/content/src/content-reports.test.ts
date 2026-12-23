@@ -82,6 +82,7 @@ describe('Reproduzierbare Inhaltsmeldungen und Feedback', () => {
           expect(media).toEqual({});
       });
     },
+    20_000,
   );
   it('prüft freie Sätze und die Abdeckung aller Aufgabentypen', () => {
     const types = new Set(

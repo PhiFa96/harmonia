@@ -168,7 +168,7 @@ describe.each(voices)('%s: independent mixed plan, offline replay and server evi
     );
     const snapshot: RatingSnapshot = { skills: rated, buckets: {} };
     const adaptive = adaptiveLessonPlan(catalogue, id, snapshot, 1000);
-    expect(adaptive?.planKey.startsWith('["flow:2"')).toBe(true);
+    expect(adaptive?.planKey.startsWith('["flow:4"')).toBe(true);
     for (const plan of [fixed, adaptive]) {
       if (!plan) throw Error('Missing plan');
       expect(lessonPlan(catalogue, id, plan.planKey)).toEqual(plan);
@@ -180,7 +180,7 @@ describe.each(voices)('%s: independent mixed plan, offline replay and server evi
       const peer = lessons.find((lesson) => lesson.id !== id);
       if (!peer) throw Error('Missing peer');
       const forged = JSON.stringify([
-        'flow:2',
+        'flow:4',
         id,
         29,
         [0, 1],

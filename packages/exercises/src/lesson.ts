@@ -33,6 +33,8 @@ export interface LessonDefinition {
   /** Optional authored completion rule; mixed/review tasks cannot satisfy it. */
   readonly minimumChoirCorrect?: 1 | undefined;
   readonly distinctTasks?: true | undefined;
+  /** Ab `flow:3`: gleiche Aufgaben vermeiden, unvermeidbare Wiederholungen verteilen (ADR 0091). */
+  readonly spreadTasks?: true | undefined;
   readonly repetitionIndices?: readonly number[];
 }
 export interface LessonSession {
@@ -44,10 +46,80 @@ export interface LessonSession {
   /** Wiederholungsindex → ursprünglicher Aufgabenindex. */
   readonly reviewOrigins: readonly number[];
 }
+/** Züge je Aufgabe. Kleine Aufgabenvorräte sind damit praktisch vollständig ausgeschöpft. */
+const SPREAD_DRAWS = 48;
+/** Genügt, wenn die Aufgabe schon neu ist, und für jede Aufgabe der Wiederholungsrunde. */
+const SHORT_DRAWS = 12;
+/** So viele andere Aufgaben liegen mindestens zwischen zwei gleichen, sofern der Vorrat reicht. */
+const SPREAD_GAP = 2;
+/**
+ * Was Lernende als dieselbe Aufgabe sehen. Anders als `itemVariantKey` unterscheidet der Schlüssel
+ * auch verschiedene Notenbilder mit gleicher Antwort (zwei verschiedene Sprünge, zwei Auftakte).
+ */
+export function visibleTaskKey(item: ExerciseItem): string {
+  if (
+    isIntervalReadingItem(item) ||
+    item.type === 'METER_IDENTIFY' ||
+    (item.type === 'KEY_FIND' && item.presentation === 'step')
+  )
+    return JSON.stringify([
+      item.type,
+      'question' in item ? item.question : item.presentation,
+      item.score,
+    ]);
+  if (item.type === 'NOTE_NAME')
+    return JSON.stringify([item.question, item.presentation, itemVariantKey(item)]);
+  return itemVariantKey(item);
+}
+/**
+ * Zieht je Aufgabe mehrere Kandidaten und nimmt den ersten neuen. Reicht der Vorrat nicht, kommt
+ * zuerst die am seltensten gezeigte Aufgabe und nicht eine der beiden letzten. Drei gleiche
+ * Antworten in Folge werden nur als letztes Kriterium vermieden, damit Antworten nicht vorhersagbar
+ * werden.
+ */
+function spreadItems(lesson: LessonDefinition, seed: string | number): ExerciseItem[] {
+  const rng = createRng(seed);
+  const seen: string[] = [];
+  const answers: string[] = [];
+  // `distinctTasks` sagt lauter verschiedene Aufgaben zu (ADR 0088) und sucht dafür länger.
+  const full = lesson.distinctTasks ? 256 : SPREAD_DRAWS;
+  // Vorlagen, für die sich keine neue Aufgabe mehr fand. Dort genügt die halbe Suche.
+  const exhausted = new Set<string>();
+  return lesson.exercises.map((spec) => {
+    const specKey = JSON.stringify(spec);
+    const draws = exhausted.has(specKey) ? full / 2 : full;
+    let best: { item: ExerciseItem; key: string; answer: string; penalty: number } | undefined;
+    for (let draw = 0; draw < draws && best?.penalty !== 0; draw++) {
+      if (best && best.penalty < 10 && draw >= SHORT_DRAWS) break;
+      const item = generateExercise(spec, rng);
+      const key = visibleTaskKey(item);
+      const answer = expectedAnswer(item);
+      const run = answers.length >= 2 && answers.slice(-2).every((previous) => previous === answer);
+      const penalty =
+        seen.filter((previous) => previous === key).length * 100 +
+        (seen.slice(-SPREAD_GAP).includes(key) ? 10 : 0) +
+        (run ? 1 : 0);
+      if (!best || penalty < best.penalty) best = { item, key, answer, penalty };
+    }
+    if (!best) throw new RangeError('Aufgabe fehlt');
+    if (best.penalty >= 100) exhausted.add(specKey);
+    seen.push(best.key);
+    answers.push(best.answer);
+    return best.item;
+  });
+}
 export function createLessonSession(
   lesson: LessonDefinition,
   seed: string | number,
 ): LessonSession {
+  if (lesson.spreadTasks)
+    return {
+      lesson,
+      seed,
+      phase: 'initial',
+      reviewOrigins: [],
+      initial: createSession(spreadItems(lesson, seed)),
+    };
   const rng = createRng(seed);
   const variants = new Set<string>();
   const items = lesson.exercises.map((spec) => {
@@ -169,11 +241,16 @@ function harmonyAnswer(item: ExerciseItem): string | undefined {
   if (item.type === 'FUNCTION_ANALYSIS') return functionAnswer(item);
   return undefined;
 }
-function newVariant(lesson: LessonSession, index: number): ExerciseItem {
+function newVariant(
+  lesson: LessonSession,
+  index: number,
+  avoid: ReadonlySet<string> = new Set(),
+): ExerciseItem {
   const spec = lesson.lesson.exercises[index];
   const original = lesson.initial.items[index];
   if (!spec || !original) throw new RangeError('Wiederholungsaufgabe fehlt');
   const rng = createRng(`${String(lesson.seed)}:review:${String(index)}`);
+  let known: ExerciseItem | undefined;
   for (let attempt = 0; attempt < 256; attempt++) {
     // A fixed initial key must still permit a different musical review task.
     // Keep legacy specs on their original generation path for seed replay.
@@ -240,17 +317,47 @@ function newVariant(lesson: LessonSession, index: number): ExerciseItem {
         original.type !== 'LISTENING_CHOICE' ||
         listeningAnswer(item) !== listeningAnswer(original)) &&
       (!harmonyAnswerMustChange(spec, item) || harmonyAnswer(item) !== harmonyAnswer(original))
-    )
-      return item;
+    ) {
+      if (!avoid.has(visibleTaskKey(item))) return item;
+      known ??= item;
+    }
+    if (known && attempt >= SHORT_DRAWS) break;
   }
+  if (known) return known;
   throw new RangeError('Die Parameter müssen mindestens zwei Aufgabenvarianten erlauben');
+}
+/**
+ * Wiederholungsaufgaben in fester Reihenfolge der Ausgangsaufgaben. Jede meidet den ganzen ersten
+ * Durchgang und alle vorherigen Wiederholungen, unabhängig davon, welche Fehler gemacht wurden.
+ * So liefert ein einzelner Index auf dem Server dieselbe Aufgabe wie in der App.
+ */
+function reviewItems(lesson: LessonSession, indices: readonly number[]): ExerciseItem[] {
+  if (!lesson.lesson.spreadTasks) return indices.map((index) => newVariant(lesson, index));
+  const avoid = new Set(lesson.initial.items.map(visibleTaskKey));
+  const wanted = new Map<number, ExerciseItem>();
+  const last = Math.max(-1, ...indices);
+  for (let index = 0; index <= last; index++) {
+    try {
+      const item = newVariant(lesson, index, avoid);
+      avoid.add(visibleTaskKey(item));
+      if (indices.includes(index)) wanted.set(index, item);
+    } catch (error) {
+      // Eine richtig gelöste Aufgabe ohne zweite Variante darf spätere Wiederholungen nicht sperren.
+      if (indices.includes(index)) throw error;
+    }
+  }
+  return indices.map((index) => {
+    const item = wanted.get(index);
+    if (!item) throw new RangeError('Wiederholungsaufgabe fehlt');
+    return item;
+  });
 }
 function finishInitial(lesson: LessonSession): LessonSession {
   const reviewOrigins = lesson.initial.records
     .filter((record) => !record.result.correct)
     .map((record) => record.index);
   if (reviewOrigins.length === 0) return { ...lesson, phase: 'complete' };
-  let review = createSession(reviewOrigins.map((index) => newVariant(lesson, index)));
+  let review = createSession(reviewItems(lesson, reviewOrigins));
   if (lesson.initial.skipAural) review = skipAuralExercises(review);
   return {
     ...lesson,
@@ -308,5 +415,7 @@ export function lessonReviewItem(
   seed: number | string,
   originalIndex: number,
 ): ExerciseItem {
-  return newVariant(createLessonSession(lesson, seed), originalIndex);
+  const [item] = reviewItems(createLessonSession(lesson, seed), [originalIndex]);
+  if (!item) throw new RangeError('Wiederholungsaufgabe fehlt');
+  return item;
 }
