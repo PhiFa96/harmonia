@@ -542,6 +542,7 @@ export const enUS = {
     product: 'Which web subscription?',
     ordinary: 'Ordinary cancellation',
     extraordinary: 'Extraordinary cancellation',
+    withdrawal: 'Withdrawal',
     reason: 'Reason for cancellation',
     date: 'Requested end date',
     dateBody: 'Choose the earliest possible date or enter a date as YYYY-MM-DD.',

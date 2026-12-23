@@ -549,6 +549,7 @@ export const de = {
     product: 'Welches Web-Abo?',
     ordinary: 'Ordentliche Kündigung',
     extraordinary: 'Außerordentliche Kündigung',
+    withdrawal: 'Widerruf',
     reason: 'Kündigungsgrund',
     date: 'Gewünschter Beendigungszeitpunkt',
     dateBody: 'Wähle den frühestmöglichen Zeitpunkt oder gib ein Datum als JJJJ-MM-TT ein.',

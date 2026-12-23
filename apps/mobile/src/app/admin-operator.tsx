@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { Stack, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import type { ParseKeys } from 'i18next';
 import { LAYOUT, RADIUS, SPACE } from '@harmonia/ui';
 import { AppText, Button, Card, useUiTheme } from '@harmonia/ui/native';
 import { useAuthState } from '@/auth';
@@ -48,6 +49,8 @@ function toConfig(values: Values): unknown {
 /** Firmendaten bearbeiten, nur für Admin-Konten (ADR 0093). */
 export default function AdminOperatorScreen() {
   const { t } = useTranslation(),
+    // Feldschlüssel entstehen aus OPERATOR_FIELDS; check:i18n und der Test prüfen, dass es sie gibt.
+    text = (key: string): string => t(key as unknown as ParseKeys),
     router = useRouter(),
     { colors } = useUiTheme(),
     session = useAuthState((s) => s.session);
@@ -79,7 +82,9 @@ export default function AdminOperatorScreen() {
   const missingText = (missing: readonly string[]) =>
     missing.length
       ? t('operatorAdmin.missing', {
-          fields: missing.map((id) => t(`operatorAdmin.field_${id.replace('.', '_')}`)).join(', '),
+          fields: missing
+            .map((id) => text(`operatorAdmin.field_${id.replace('.', '_')}`))
+            .join(', '),
         })
       : t('operatorAdmin.complete');
   const save = async () => {
@@ -155,7 +160,7 @@ export default function AdminOperatorScreen() {
                   <AppText variant="title3">{t(`operatorAdmin.section_${section}`)}</AppText>
                   {OPERATOR_FIELDS.filter((field) => field.section === section).map((field) => {
                     const id = fieldId(field),
-                      label = t(`operatorAdmin.field_${field.section}_${field.key}`);
+                      label = text(`operatorAdmin.field_${field.section}_${field.key}`);
                     return (
                       <View key={id} style={styles.field}>
                         <AppText>
@@ -164,7 +169,7 @@ export default function AdminOperatorScreen() {
                         </AppText>
                         {field.help ? (
                           <AppText variant="footnote" tone="muted">
-                            {t(`operatorAdmin.help_${field.section}_${field.key}`)}
+                            {text(`operatorAdmin.help_${field.section}_${field.key}`)}
                           </AppText>
                         ) : null}
                         <TextInput
