@@ -23715,6 +23715,24 @@
         "scales.l2.key-reading.exercises",
         "scales.l2.key-reading.lesson"
       ]
+    },
+    {
+      "decision": "docs/decisions/0090-vorlaeufige-freigabe-nach-erstdurchgang.md",
+      "decidedBy": "Phillip",
+      "date": "2026-12-23",
+      "reports": [
+        "docs/quality/m5/vorlaeufige-freigabe/k10.md",
+        "docs/quality/m5/k10-erstdurchgang.md"
+      ],
+      "ids": [
+        "aural.l2.rhythm-detail.article",
+        "aural.l2.rhythm-detail.card-tempo-reference",
+        "history.l2.period-contexts.article",
+        "history.l2.period-contexts.card-since1900",
+        "notation.l1.staff.article",
+        "notation.l2.clefs-registers.article",
+        "notation.l2.clefs-registers.card-find"
+      ]
     }
   ]
 }

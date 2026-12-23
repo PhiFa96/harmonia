@@ -21,7 +21,7 @@ Rund 8.600 Aufgaben erzeugt, 5.987 unabhängig nachgerechnet, 0 Abweichungen ([B
 
 ## Freigabe
 
-Offen. Die sieben Zeilen und zwölf abhängige Lektionen stehen auf `in_pruefung`, öffentlich sind auf diesem Branch 74 statt 86 Lektionen. Solange das so ist, scheitern vier Tests in `packages/content`: drei setzen die öffentliche Notenlese-Lektion voraus, einer den Status `freigegeben` des Artikels. Vor dem Merge braucht es Phillips Entscheidung über die vorläufige Freigabe.
+Phillip hat die sieben Zeilen am 23.12.2026 vorläufig freigegeben und dem Zusammenführen nach grüner CI zugestimmt ([Bericht](vorlaeufige-freigabe/k10.md)). Damit sind wieder 86 Lektionen öffentlich.
 
 ## Grenzen
 
