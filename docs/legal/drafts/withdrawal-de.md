@@ -10,7 +10,7 @@ Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertr
 
 Um Ihr Widerrufsrecht auszuüben, müssen Sie uns ({{operator.companyName}}, {{operator.street}}, {{operator.postalCode}} {{operator.city}}, {{operator.country}}, ((Telefon {{operator.phone}}, ))E-Mail {{operator.email}}) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das unten stehende Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.
 
-Sie können den Widerruf auch über die Widerrufsfunktion „Vertrag widerrufen“ auf unserer Website erklären. [[offen: Die Widerrufsfunktion nach § 356a BGB ist in der App noch nicht umgesetzt; sie muss vor dem Start des Web-Verkaufs bereitstehen und hier mit Fundstelle genannt werden.]]
+Sie können den Widerruf auch über die Widerrufsfunktion „Vertrag widerrufen“ erklären. Sie finden sie in der Fußzeile unserer Website, unter „Recht und Datenschutz“ in der App und direkt unter {{web.publicOrigin}}/withdraw. Nach dem Klick auf „Widerruf bestätigen“ erhalten Sie eine Eingangsbestätigung mit Inhalt, Datum und Uhrzeit, die Sie speichern können. [[offen: Versand der Eingangsbestätigung per E-Mail nach § 356a Abs. 4 BGB, sobald der E-Mail-Anbieter feststeht.]]
 
 Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.
 

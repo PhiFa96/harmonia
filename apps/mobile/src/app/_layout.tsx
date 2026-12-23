@@ -87,7 +87,9 @@ export default function RootLayout() {
             {...(Platform.OS === 'web' ? { role: 'main' as const } : {})}
           >
             {device.phase !== 'ready' &&
-            !['/cancel-subscription', '/legal', '/privacy', '/auth/callback'].includes(pathname) ? (
+            !['/cancel-subscription', '/withdraw', '/legal', '/privacy', '/auth/callback'].includes(
+              pathname,
+            ) ? (
               <View style={bootStyles.container}>
                 <Card>
                   <AppText aria-live="polite">
@@ -138,6 +140,8 @@ export default function RootLayout() {
                 </Stack.Protected>
                 <Stack.Screen name="report" />
                 <Stack.Screen name="cancel-subscription" />
+                <Stack.Screen name="withdraw" />
+                <Stack.Screen name="admin-operator" />
                 <Stack.Screen name="legal" />
                 <Stack.Screen name="privacy" />
                 <Stack.Screen name="auth/callback" />

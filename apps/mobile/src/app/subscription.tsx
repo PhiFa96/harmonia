@@ -123,6 +123,13 @@ export default function SubscriptionScreen() {
                   }}
                 />
               ) : null}
+              <Button
+                variant="ghost"
+                label={t('withdrawal.title')}
+                onPress={() => {
+                  router.push('/withdraw');
+                }}
+              />
               {linkError ? <AppText aria-live="polite">{t('billing.linkError')}</AppText> : null}
             </>
           )}

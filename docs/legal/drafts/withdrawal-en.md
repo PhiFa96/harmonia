@@ -10,7 +10,7 @@ You have the right to withdraw from this contract within fourteen days without g
 
 To exercise the right of withdrawal, you must inform us ({{operator.companyName}}, {{operator.street}}, {{operator.postalCode}} {{operator.city}}, {{operator.country}}, ((phone {{operator.phone}}, ))email {{operator.email}}) of your decision to withdraw from this contract by an unequivocal statement (for example a letter sent by post or an email). You may use the model withdrawal form below, but it is not obligatory.
 
-You can also withdraw using the “Withdraw from contract” function on our website. [[open: the withdrawal function under Section 356a BGB is not yet built into the app; it must be available before web sales start and be referenced here.]]
+You can also withdraw using the “Withdraw from contract” function. It is linked in the footer of our website, under “Legal and privacy” in the app, and directly at {{web.publicOrigin}}/withdraw. After you select “Confirm withdrawal”, you receive a confirmation of receipt with its content, date and time, which you can save. [[open: sending the confirmation of receipt by email under Section 356a(4) BGB once the email provider is chosen.]]
 
 To meet the withdrawal deadline, it is sufficient for you to send your communication concerning your exercise of the right of withdrawal before the withdrawal period has expired.
 

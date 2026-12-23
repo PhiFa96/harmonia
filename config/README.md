@@ -10,9 +10,22 @@
 | App (`apps/mobile/app.config.ts`) | App-Name je Variante (z. B. „Harmonia (Vorschau)“). |
 | Freigabe-Gates (`check:legal`, `check:storefront`, `check:beta`, `p2:status`) | Prüfen die Pflichtangaben aus dieser Datei; die Belege der Kanzlei bleiben in `apps/mobile/legal-readiness.json`. |
 
-## Eintragen
+## Eintragen über das Admin-Konto (empfohlen)
 
-Am bequemsten über das Formular:
+In der App unter **Profil → Firmendaten (Admin)**. Der Eintrag erscheint nur, wenn du mit einem Admin-Konto angemeldet bist (ADR 0093). Speichern prüft dieselben Formate wie das Formular und hält einen Verlauf aller Änderungen.
+
+Einmalig dein Konto als Admin eintragen: im Supabase-Dashboard unter *SQL Editor*, nachdem du dich in der App einmal mit deiner E-Mail angemeldet hast:
+
+```sql
+insert into public.operator_admins(user_id)
+select id from auth.users where email = 'deine@adresse.de';
+```
+
+Vor jedem Build übernimmt `pnpm betreiber:pull` den gespeicherten Stand in diese Datei (braucht `EXPO_PUBLIC_SUPABASE_URL` und `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`). `pnpm betreiber:pull --check` meldet nur, ob die Datei abweicht. Danach die Datei wie gewohnt committen.
+
+## Eintragen über das lokale Formular
+
+Ohne Server geht es über das Formular:
 
 ```sh
 pnpm betreiber:formular

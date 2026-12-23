@@ -3,7 +3,7 @@ import { APP_LOCALES, LOCALE_NAMES } from '@harmonia/i18n';
 import { LAYOUT, SPACE } from '@harmonia/ui';
 import { AppText, ListGroup, ListItem } from '@harmonia/ui/native';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
@@ -15,6 +15,8 @@ import { MotivationCard } from '@/components/motivation-card';
 import { ReportStatus } from '@/components/report-status';
 import { LearningProfile } from '@/components/learning-profile';
 import { ProfilePreferences } from '@/components/profile-preferences';
+import { refreshOperatorAdmin, useOperatorAdmin } from '@/admin/operator';
+import { useAuthState } from '@/auth';
 
 type LanguageChoice = AppLocale | 'device';
 
@@ -22,6 +24,11 @@ export default function ProfileScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const settings = useSettings();
+  const sessionUser = useAuthState((s) => s.session?.user.id ?? null);
+  const operatorAdmin = useOperatorAdmin((s) => s.admin && s.owner === sessionUser);
+  useEffect(() => {
+    void refreshOperatorAdmin();
+  }, [sessionUser]);
   const [sheet, setSheet] = useState<'language' | 'appearance' | null>(null);
   const close = () => {
     setSheet(null);
@@ -125,8 +132,17 @@ export default function ProfileScreen() {
             onPress={() => {
               router.push('/legal');
             }}
-            last
+            last={!operatorAdmin}
           />
+          {operatorAdmin ? (
+            <ListItem
+              label={t('operatorAdmin.entry')}
+              onPress={() => {
+                router.push('/admin-operator');
+              }}
+              last
+            />
+          ) : null}
         </ListGroup>
         <AppText variant="title3">{t('profile.licenses')}</AppText>
         <AppText variant="footnote" tone="muted">
