@@ -27,6 +27,10 @@ K7 hat nach der Fachprüfung mit Codex 169 Datensätze der Stufen 1–2 geänder
 
 K9 hat 36 Datensätze der Stufen 1–2 geändert (ADR 0092). Phillip hat am 23.12.2026 entschieden, sie nach dem Erstdurchgang wieder vorläufig freizugeben, ohne Gegenprüfung durch Codex. Umfang und Nachweis: [Bericht](../quality/m5/vorlaeufige-freigabe/k9.md). Die Punkte 1–5 gelten unverändert.
 
+## Zweite Ergänzung vom 23.12.2026 (K10)
+
+K10 hat vier Lerntexte korrigiert und damit sieben Prüfwerte der Stufen 1–2 geändert. Phillip hat am 23.12.2026 entschieden, sie nach dem Erstdurchgang wieder vorläufig freizugeben, ohne Gegenprüfung durch Codex. Umfang und Nachweis: [Bericht](../quality/m5/vorlaeufige-freigabe/k10.md). Die Punkte 1–5 gelten unverändert.
+
 ## Folgen und Grenzen
 
 - Die Erstdurchgänge sind Selbstprüfungen von Claude, zum Teil seiner eigenen Korrekturen (K4–K6). Diese Freigabe beruht damit auf **einer** Prüfung, nicht auf zwei unabhängigen. Fehler, die der Erstdurchgang übersehen hat, können ausgeliefert werden; die Inhaltsmeldungen (P2.13) bleiben der Weg für Rückmeldungen.

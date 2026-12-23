@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 52,
+  "contentVersion": 53,
   "areas": [
     {
       "id": "fundament",
@@ -10443,7 +10443,7 @@
       ]
     },
     {
-      "contentVersion": 52,
+      "contentVersion": 53,
       "status": "freigegeben",
       "id": "notation.l2.clefs-registers.card-find",
       "titleKey": "content.clefsStart.findTitle",
@@ -11867,7 +11867,7 @@
       ]
     },
     {
-      "contentVersion": 51,
+      "contentVersion": 53,
       "status": "freigegeben",
       "id": "aural.l2.rhythm-detail.card-tempo-reference",
       "titleKey": "content.levelTwoRhythmDetail.tempoReferenceTitle",
@@ -12273,7 +12273,7 @@
       ]
     },
     {
-      "contentVersion": 52,
+      "contentVersion": 53,
       "status": "freigegeben",
       "id": "history.l2.period-contexts.card-since1900",
       "titleKey": "content.levelTwoPeriodContexts.since1900Title",
@@ -14646,7 +14646,7 @@
   ],
   "knowledgeArticles": [
     {
-      "contentVersion": 34,
+      "contentVersion": 53,
       "status": "freigegeben",
       "id": "notation.l1.staff.article",
       "titleKey": "content.notationStart.articleTitle",
@@ -16094,7 +16094,7 @@
       ]
     },
     {
-      "contentVersion": 52,
+      "contentVersion": 53,
       "status": "freigegeben",
       "id": "notation.l2.clefs-registers.article",
       "titleKey": "content.clefsStart.articleTitle",
@@ -17295,7 +17295,7 @@
       ]
     },
     {
-      "contentVersion": 52,
+      "contentVersion": 53,
       "status": "freigegeben",
       "id": "aural.l2.rhythm-detail.article",
       "titleKey": "content.levelTwoRhythmDetail.articleTitle",
@@ -17596,7 +17596,7 @@
       ]
     },
     {
-      "contentVersion": 52,
+      "contentVersion": 53,
       "status": "freigegeben",
       "id": "history.l2.period-contexts.article",
       "titleKey": "content.levelTwoPeriodContexts.articleTitle",
