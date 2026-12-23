@@ -87,4 +87,23 @@ describe('Regenerating energy and canonical access', () => {
       cancellationRequestSchema.safeParse({ id, body: { ...body, date: '2026-02-30' } }).success,
     ).toBe(false);
   });
+  it('accepts a § 356a withdrawal only with contract identification and immediate effect', () => {
+    const id = '00000000-0000-4000-8000-000000000002';
+    const body = {
+      name: 'Test',
+      email: 'Test@Example.invalid',
+      contract: 'Premium, Jahresabo vom 03.01.2027',
+      tier: 'premium',
+      kind: 'withdrawal',
+      reason: '',
+      date: 'earliest',
+      locale: 'de',
+    };
+    const parsed = cancellationRequestSchema.safeParse({ id, body });
+    expect(parsed.success && parsed.data.body.email).toBe('test@example.invalid');
+    for (const change of [{ contract: '' }, { reason: 'Grund' }, { date: '2027-01-10' }])
+      expect(
+        cancellationRequestSchema.safeParse({ id, body: { ...body, ...change } }).success,
+      ).toBe(false);
+  });
 });

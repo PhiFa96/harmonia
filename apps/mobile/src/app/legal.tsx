@@ -58,6 +58,13 @@ export default function LegalScreen() {
               router.push('/cancel-subscription');
             }}
           />
+          <Button
+            variant="secondary"
+            label={t('withdrawal.title')}
+            onPress={() => {
+              router.push('/withdraw');
+            }}
+          />
           <AppText variant="title2">{t('profile.licenses')}</AppText>
           {(
             [

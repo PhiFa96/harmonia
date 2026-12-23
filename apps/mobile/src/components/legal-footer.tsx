@@ -13,6 +13,9 @@ export function LegalFooter() {
       <Link href="/cancel-subscription" accessibilityRole="link">
         <AppText variant="footnote">{t('cancellation.title')}</AppText>
       </Link>
+      <Link href="/withdraw" accessibilityRole="link">
+        <AppText variant="footnote">{t('withdrawal.title')}</AppText>
+      </Link>
     </View>
   ) : null;
 }

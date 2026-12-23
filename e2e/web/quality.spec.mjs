@@ -189,7 +189,7 @@ for (const scenario of [
       }
     },
   );
-for (const path of ['/legal', '/privacy', '/cancel-subscription'])
+for (const path of ['/legal', '/privacy', '/cancel-subscription', '/withdraw'])
   test('Public accessible ' + path, async ({ page }) => {
     await page.goto(path);
     await page.getByRole('heading').last().waitFor();

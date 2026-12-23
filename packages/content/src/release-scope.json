@@ -25,6 +25,7 @@
       "content-reports",
       "learning-sync",
       "motivation",
+      "operator",
       "privacy",
       "privacy-retention"
     ]
@@ -45,6 +46,7 @@
       "friends",
       "learning-sync",
       "motivation",
+      "operator",
       "privacy",
       "privacy-retention",
       "reminder-dispatch",

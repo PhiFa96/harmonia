@@ -18,6 +18,9 @@ export const enGB = {
     practiceResult:
       'Your independent answers help select future questions. This practice session does not unlock lessons or award XP or coins.',
   },
+  operatorAdmin: {
+    field_operator_representative: 'Authorised representative',
+  },
   billing: {
     ends: 'Cancelled. Access until {{date}}.',
     renewal:

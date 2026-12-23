@@ -111,6 +111,10 @@ enabled = false
 verify_jwt = false
 import_map = "./functions/deno.json"
 
+[functions.operator]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
 [functions.privacy]
 verify_jwt = false
 import_map = "./functions/deno.json"
