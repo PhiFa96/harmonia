@@ -66,7 +66,7 @@ describe('canonical adaptive plans', () => {
   it.each(catalogue.lessons)('retains all authored questions and repetitions: $id', (lesson) => {
     const fixed = required(lessonPlan(catalogue, lesson.id));
     const adaptive = required(adaptiveLessonPlan(catalogue, lesson.id, snapshot, at));
-    expect(adaptive.planKey.startsWith('["flow:2"')).toBe(true);
+    expect(adaptive.planKey.startsWith('["flow:4"')).toBe(true);
     expect(adaptive.newCount).toBe(fixed.newCount);
     expect(adaptive.repetitionCount).toBe(fixed.repetitionCount);
     const originals = required(lessonExerciseSources(catalogue, lesson.id));
@@ -172,7 +172,7 @@ describe('canonical adaptive plans', () => {
       const plan = required(adaptiveLessonPlan(catalogue, lesson.id, earlier, at));
       expect(plan.newCount).toBe(fixed.newCount);
       expect(plan.repetitionCount).toBe(fixed.repetitionCount);
-      if (plan.planKey.startsWith('["flow:2"')) {
+      if (plan.planKey.startsWith('["flow:4"')) {
         adaptive++;
         expect(lessonPlan(catalogue, lesson.id, plan.planKey)).toEqual(plan);
         // Mandatory questions keep their authored order while none of their skills is rated.

@@ -263,7 +263,7 @@ describe('canonical review evidence', () => {
     expect(practiceSourceLessons(plan.planKey)).toEqual([definition.id]);
     expect(lessonPlan(catalogue, plan.id, plan.planKey)).toEqual(plan);
     expect(
-      lessonPlan(catalogue, plan.id, plan.planKey.replace('review:1', 'weak:1')),
+      lessonPlan(catalogue, plan.id, plan.planKey.replace('review:2', 'weak:2')),
     ).toBeUndefined();
     let s = createLessonSession(plan, 'due');
     for (const item of s.initial.items)

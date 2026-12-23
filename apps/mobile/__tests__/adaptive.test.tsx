@@ -64,7 +64,7 @@ it('opens a ten-question weakness session, persists its plan, and does not show 
     expect(screen.getByTestId('exercise-question')).toBeTruthy();
   });
   const draft = required(useLearningState.getState().drafts[WEAKNESS_LESSON_ID]);
-  expect(draft.planKey.startsWith('["weak:1"')).toBe(true);
+  expect(draft.planKey.startsWith('["weak:2"')).toBe(true);
   const selected = required(
     weaknessPlan(
       catalogue,

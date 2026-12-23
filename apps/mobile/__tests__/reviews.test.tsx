@@ -98,7 +98,7 @@ it('opens due skills with the shared paused lesson flow and canonical references
     expect(screen.getByTestId('exercise-question')).toBeTruthy();
   });
   const draft = learning.useLearningState.getState().drafts[REVIEW_LESSON_ID];
-  expect(draft?.planKey.startsWith('["review:1"')).toBe(true);
+  expect(draft?.planKey.startsWith('["review:2"')).toBe(true);
   expect(screen.queryByText(/Neue Aufgaben/)).toBeNull();
   await act(() => {
     learning.useLearningState.setState({

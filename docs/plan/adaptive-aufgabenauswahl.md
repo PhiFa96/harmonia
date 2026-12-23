@@ -42,3 +42,7 @@ Automatisierte Prüfung umfasst den Zielbereich und Fallbacks, alle 85 aktuellen
 Lokal am 16.10.2026 geprüft: vollständiger Paket-/App-/Tool-Durchgang plus gezielte Regressionen nach den letzten Änderungen; 380 pgTAP-Prüfungen; 75 echte lokale Rating-/Auswahl-API-Prüfungen; bestehende Lern-Sync- und Datenschutz-Integration (226 Offline-Versuche bzw. 105 Prüfungen); Deno, Übersetzungen, Typen, ESLint und Formatierung. Alle 20 Browserprüfungen bestehen, einschließlich drei neuer DE/US/UK-Durchgänge vom unabhängigen Gast-Nachweis bis zum gespeicherten Schwächentraining, dunkler Darstellung, reduzierter Bewegung und axe. Gemessen ausschließlich im lokalen Chromium: Start-P95 rund 1,405 s, Lektionsöffnung-P95 rund 280 ms. Keine akustischen oder physischen Gerätebelege. Der Produktions-Export enthält keine unveröffentlichten Inhalte und besteht die Größenbudgets. GitHub-CI und Reviews folgen erst über Claudes späteren PR.
 
 Offen bleiben der reale Beta-A/B-Vergleich ohne verschlechterte Abschlussquote, die empirische Kalibrierung der Aufgabenprofile und Diagnose-Anker sowie echte iOS-/Android-Geräteabnahme. Es gibt weiterhin keine fachliche Freigabe von Entwurfsinhalten oder öffentliche P2-Launch-Abnahme. Automatische Tests ersetzen diese Nachweise nicht.
+
+## Nachtrag 23.12.2026
+
+Neue Pläne verwenden `flow:3`, `flow:4`, `weak:2` und `review:2`. Sie vermeiden gleiche Aufgaben im Durchgang und wechseln die Wiederholungsquellen. Details und Messwerte: [ADR 0091](../decisions/0091-verschiedene-aufgaben-je-durchgang.md).
