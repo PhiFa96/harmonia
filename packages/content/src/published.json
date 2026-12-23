@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 52,
+  "contentVersion": 53,
   "areas": [
     {
       "id": "fundament",
@@ -5040,7 +5040,7 @@
     },
     {
       "id": "notation.l2.clefs-registers.card-find",
-      "contentVersion": 52,
+      "contentVersion": 53,
       "status": "freigegeben",
       "titleKey": "content.clefsStart.findTitle",
       "skillIds": ["notation.grand-staff"],
@@ -6431,7 +6431,7 @@
     },
     {
       "id": "aural.l2.rhythm-detail.card-tempo-reference",
-      "contentVersion": 51,
+      "contentVersion": 53,
       "status": "freigegeben",
       "titleKey": "content.levelTwoRhythmDetail.tempoReferenceTitle",
       "skillIds": ["aural.simple-compound-pulse"],
@@ -6837,7 +6837,7 @@
     },
     {
       "id": "history.l2.period-contexts.card-since1900",
-      "contentVersion": 52,
+      "contentVersion": 53,
       "status": "freigegeben",
       "titleKey": "content.levelTwoPeriodContexts.since1900Title",
       "skillIds": ["history.romantic-modern"],
@@ -7043,7 +7043,7 @@
   "knowledgeArticles": [
     {
       "id": "notation.l1.staff.article",
-      "contentVersion": 34,
+      "contentVersion": 53,
       "status": "freigegeben",
       "titleKey": "content.notationStart.articleTitle",
       "skillIds": ["notation.staff", "notation.treble-clef", "notation.treble-natural"],
@@ -8335,7 +8335,7 @@
     },
     {
       "id": "notation.l2.clefs-registers.article",
-      "contentVersion": 52,
+      "contentVersion": 53,
       "status": "freigegeben",
       "titleKey": "content.clefsStart.articleTitle",
       "skillIds": ["notation.bass-natural", "notation.grand-staff", "notation.octave-systems"],
@@ -9476,7 +9476,7 @@
     },
     {
       "id": "aural.l2.rhythm-detail.article",
-      "contentVersion": 52,
+      "contentVersion": 53,
       "status": "freigegeben",
       "titleKey": "content.levelTwoRhythmDetail.articleTitle",
       "skillIds": [
@@ -9777,7 +9777,7 @@
     },
     {
       "id": "history.l2.period-contexts.article",
-      "contentVersion": 52,
+      "contentVersion": 53,
       "status": "freigegeben",
       "titleKey": "content.levelTwoPeriodContexts.articleTitle",
       "skillIds": [

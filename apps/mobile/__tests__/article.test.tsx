@@ -82,7 +82,7 @@ it('öffnet die genaue freigegebene Quelle und zeigt ursprüngliche Beispiele', 
   expect(screen.getByText('Zitierter Abschnitt')).toBeTruthy();
   // ADR 0090: Stufe 1 ist freigegeben und zeigt keinen Vorschauhinweis mehr.
   expect(screen.queryByText(/Dieser Artikel wartet noch auf die fachliche Freigabe/)).toBeNull();
-  expect(screen.getByText('Artikelversion 34')).toBeTruthy();
+  expect(screen.getByText('Artikelversion 53')).toBeTruthy();
   expect(mockPlay).not.toHaveBeenCalled();
   if (source.article.sections[0]?.examples.length) {
     const button = screen.getAllByText('Klangbeispiel')[0];
