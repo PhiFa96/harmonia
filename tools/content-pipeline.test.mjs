@@ -1072,8 +1072,8 @@ test('K2 N1–N4, R1, R9: Korrekturen in den aufgelösten Katalogtexten', () => 
   const us = createContentI18n('en-US', contentMessages);
   const gb = createContentI18n('en-GB', contentMessages);
   assert.match(de.t('content.clefsStart.anchorBody'), /des Bassschlüssels/u);
-  assert.match(us.t('content.clefsStart.findBody'), /Here you first practice/u);
-  assert.match(gb.t('content.clefsStart.findBody'), /Here you first practise/u);
+  assert.match(us.t('content.clefsStart.findBody'), /Here you practice/u);
+  assert.match(gb.t('content.clefsStart.findBody'), /Here you practise/u);
   assert.match(us.t('content.levelTwoSpelling.edgesBody'), /key color/u);
   for (const i18n of [de, us, gb]) {
     assert.match(i18n.t('content.clefsStart.middleBody'), /Ein Teil der Fragen|Some questions/u);
@@ -1248,8 +1248,8 @@ test('M5-K1 D1: Notennamen-Artikel und Übungssatz verwenden E4–F5 ohne Oktava
     assert.match(
       i18n.t(section.bodyKey),
       locale === 'de'
-        ? /nur den Tonnamen, noch nicht die Oktavlage/
-        : /asks for the note name alone/,
+        ? /nach dem Tonnamen gefragt wird, gehört die Oktavlage noch nicht zur Antwort/
+        : /asks for the note name, the octave is not yet part of the answer/,
     );
   }
   const bank = catalogue.exerciseSets.find(

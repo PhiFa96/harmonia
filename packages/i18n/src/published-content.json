@@ -80,12 +80,7 @@
       "anchorExample1": "f = F3 auf Linie 4",
       "anchorExample2": "d–f: zwei Stammtonschritte",
       "anchorTitle": "Der F-Bezugston",
-      "articleTitle": "Bassschlüssel, großes System und Oktavnamen",
       "bassLesson": "Im Bassschlüssel lesen",
-      "findBody": "Lies zuerst den Schlüssel des Systems mit der Note. Bestimme dann Stammton und $t(glossary:octaveRegister_one), bevor du die Taste wählst. Hier übst du zuerst die Töne um c¹/C4, dann e/E3 bis a¹/A4; die Klaviatur zeigt jeweils diesen Ausschnitt. h/B3 ist die weiße Taste direkt links von c¹/C4. Eine Pause im anderen System fügt keinen zweiten Zielton hinzu.",
-      "findExample1": "h = B3 unten",
-      "findExample2": "e¹ = E4 oben",
-      "findTitle": "Vom System zur richtigen Taste",
       "grandLesson": "Zwei Systeme, eine Klaviatur",
       "helmBody": "Die $t(glossary:helmholtzNotation) verwendet Groß-/Kleinschreibung und Hochzahlen: C heißt großes C (C2), c heißt kleines c (C3), c¹ eingestrichenes c (C4), c² zweigestrichenes c (C5). Innerhalb der Lage gelten dieselben Zeichen für alle Stammtöne: c–h, dann c¹–h¹. Unsere Übungen beginnen bei C3; die Karte zeigt auch C2 zum Vergleich.",
       "helmExample1": "C = C2; c = C3",
@@ -712,7 +707,6 @@
       "thirdTitle": "Die kleine Terz als Merkmal"
     },
     "levelTwoPeriodContexts": {
-      "articleTitle": "Europäische Epochen und Quellenkontexte",
       "baroqueBody": "Ein Lehrdossier mit Werkjahr 1720 passt hier zum Barock, grob 1600 bis 1750. $t(glossary:continuo) verbindet eine Bassgrundlage mit akkordischer Ausführung; Besetzung und Ausführung können variieren. Kirchenmusik, höfische Musik, Oper mit Rezitativ und Arie sowie instrumentale Gattungen wie die Tanzsuite hatten unterschiedliche Aufgaben. Ein Bassmotiv allein beweist keine barocke Herkunft.",
       "baroqueCaption": "Eigene Bassgrundlage als Lehrmodell",
       "baroqueClassicalBody": "Barock und Klassik bezeichnen grobe historische Zusammenhänge, keine durch ein einziges Klangdetail garantierten Etiketten. Vergleiche Werkjahr, Funktion und die genannten Merkmale. Eine heutige Bearbeitung kann alte und neue Eigenschaften verbinden. Halte dabei Werkentstehung und Aufführungsdatum auseinander.",
@@ -739,10 +733,7 @@
       "renaissanceTitle": "Ein Renaissance-Lehrdossier",
       "romanticBody": "Ein Werkjahr 1850 passt zur Romantik dieser Übersicht, grob 1820 bis 1900. Erweiterte Chromatik, kurze Charakterstücke für Klavier und Orchesterwerke mit außermusikalischem Programm sind mögliche Merkmale. Sie ersetzen keine konkrete Quellenprüfung. Nicht jede romantische Musik ist programmatisch, groß besetzt oder klanglich gleich.",
       "romanticCaption": "Eigenes chromatisches Tonfolgenmodell",
-      "romanticTitle": "Erweiterte Chromatik und Öffentlichkeit",
-      "since1900Body": "Musik seit 1900 ist keine einzelne Stilart. Tonale, erweiterte und anders organisierte Tonhöhenwelten, neue Medien und elektronische Klangerzeugung bestehen nebeneinander. Beispiele sind die Zwölftontechnik, die alle zwölf Töne in einer Reihe ordnet, und Stücke für Instrumente und Tonband. Unser Lehrdossier mit Werkjahr 1950 nennt Elektronik ausdrücklich. Das Klaviermodell ist keine elektronische oder historische Originalaufnahme.",
-      "since1900Caption": "Eigene Tonfolge; keine Stilbestimmung aus dem Klang",
-      "since1900Title": "Mehrere Entwicklungen nebeneinander"
+      "romanticTitle": "Erweiterte Chromatik und Öffentlichkeit"
     },
     "levelTwoQualities": {
       "articleTitle": "Die vier Dreiklangarten",
@@ -811,7 +802,6 @@
       "tritoneTitle": "Sechs Halbtöne, zwei Intervallnamen"
     },
     "levelTwoRhythmDetail": {
-      "articleTitle": "Rhythmusdetail hören und ergänzen",
       "completeBody": "Höre den letzten Grundschlag gezielt und merke dir, ob ein langer Ton, zwei gleiche kurze Töne oder ein ungleiches Paar erklingt. Du kannst die ganze Quelle erneut spielen. Die ersten drei Zählzeiten bilden eine verlässliche Zeitreferenz, auch wenn ihr Rhythmus von Aufgabe zu Aufgabe wechselt; sie sind nicht der gesuchte Baustein.",
       "completeCaption": "Die vierte Zählzeit enthält punktierte Achtel plus Sechzehntel",
       "completeTitle": "Den Schluss im Gedächtnis behalten",
@@ -833,9 +823,6 @@
       "smallValuesBody": "Punktierte Achtel plus Sechzehntel teilen einen Viertelnotenwert ungleich. Eine Pause verschiebt die folgenden Einsätze, ohne selbst einen Klang zu erzeugen. Zähle beim Hören gleichmäßige kleine Unterteilungen. Das passende Notenbild muss sowohl Einsätze als auch Pausendauern bewahren.",
       "smallValuesCaption": "Punktierte Achtel, Sechzehntel und spätere Pause",
       "smallValuesTitle": "Auch kleine Punktierungen vergleichen",
-      "tempoReferenceBody": "In der Übung bleiben die Grundschläge das Tempomaß: in 2/4 die Viertel, in 6/8 die punktierte Viertel. Dadurch sind zwei- und dreiteilige Gruppen bei gleichem Grundschlagtempo vergleichbar. Die Hörbeispiele der Karten beziehen ihr Tempo dagegen immer auf die Viertel: 90 Viertel pro Minute.",
-      "tempoReferenceCaption": "Zwei Grundschläge in 6/8",
-      "tempoReferenceTitle": "Das Grundschlagtempo bewahren",
       "threePartsBody": "Bei dreiteiliger Unterteilung umfasst die Gruppe den höheren Anfang und zwei tiefere Unterteilungen. Die nächste hohe Note beginnt eine neue Gruppe. Die Aufgabe vergleicht ausdrücklich zwei- und dreiteilige Grundschläge; sie verlangt keine Taktartbestimmung aus einem mehrdeutigen Klang.",
       "threePartsCaption": "Drei Teile je markiertem Grundschlag",
       "threePartsTitle": "Drei gleich lange Teile hören",
@@ -943,16 +930,13 @@
       "wholeChordTitle": "Den vollständigen Akkord beurteilen"
     },
     "notationStart": {
-      "anchorArticle": "Der $t(glossary:trebleClef_one) ist ein G-Schlüssel: Er bezeichnet die zweite Linie von unten als g¹, international G4. Von dieser Referenz aus führen abwechselnde Linien und Zwischenräume durch die Folge der $t(glossary:naturalNote_other). Diese Buchstabenschritte sind keine gleich großen Klangabstände; $t(glossary:semitone_other) und $t(glossary:wholeTone_other) behandelst du im nächsten Notationsblock. Die $t(glossary:naturalNote_other) C, D, E, F, G, A, H sind unalterierte Töne. Der deutsche Ton H entspricht dem internationalen B; das deutsche B bezeichnet dagegen das erniedrigte H. Diese Aufgaben verwenden keine Alterationen.",
       "anchorBody": "Der $t(glossary:trebleClef_one) legt g¹ auf der zweiten Linie von unten fest. Darum heißt er auch G-Schlüssel. Die $t(glossary:naturalNote_other) heißen auf Deutsch C, D, E, F, G, A, H; danach wiederholt sich die Buchstabenfolge. Ein $t(glossary:naturalNote_one) ist ein Ton ohne Erhöhung oder Erniedrigung. In diesen Aufgaben gibt es noch keine $t(glossary:accidental_other).",
       "anchorCaption": "g¹ auf der zweiten Linie von unten",
       "anchorLesson": "Den $t(glossary:trebleClef_one) lesen",
       "anchorTitle": "G als Orientierung",
-      "articleTitle": "$t(glossary:staff_one) und $t(glossary:trebleClef_one) verstehen",
       "linesBody": "Im $t(glossary:trebleClef_one) heißen die fünf Linientöne von unten nach oben E, G, H, D, F. Zwischen zwei Linien liegt ein weiterer $t(glossary:naturalNote_one) im Zwischenraum. Nutze G auf der zweiten Linie als Bezug: eine Position tiefer ist F, noch eine tiefer E. Springe beim Zählen nicht über die Zwischenräume hinweg. Die Aufgaben fragen nach dem Tonnamen, noch nicht nach der genauen $t(glossary:octave_one).",
       "linesCaption": "Linientöne: e¹–g¹–h¹–d²–f²",
       "linesTitle": "Töne auf den Linien",
-      "namesArticle": "Im $t(glossary:trebleClef_one) liegen E, G, H, D, F auf den fünf Linien und F, A, C, E in den vier Zwischenräumen. Zusammengenommen liest du E, F, G, A, H, C, D, E, F. Nach H beginnt die Buchstabenfolge wieder bei C; zugleich steigt die $t(glossary:pitch_one) weiter an. Ein Tonname kann daher in mehreren $t(glossary:octave_other) vorkommen. Die deutsche Anzeige verwendet etwa e¹ und e², die internationale E4 und E5. Dieser Übungssatz fragt nur den Tonnamen, noch nicht die Oktavlage. Eine spätere Einheit übt die vollständige Oktavlage.",
       "namesBody": "Nach H folgt wieder C. Die $t(glossary:naturalNote_other) bilden die wiederkehrende Folge C, D, E, F, G, A, H. Aufwärts im $t(glossary:staff_one) gehen ihre Positionen nach oben, abwärts nach unten. In der gezeigten Folge erscheinen E und F zweimal, jeweils in unterschiedlicher Lage. Bei der Frage nach dem Tonnamen bleibt die Antwort in beiden Lagen E beziehungsweise F. Die genaue $t(glossary:octave_one) lernst du in einer späteren Einheit.",
       "namesCaption": "Alle neun Positionen: e¹ bis f²",
       "namesTitle": "Die Buchstabenfolge wiederholt sich",
@@ -960,7 +944,6 @@
       "neighborsCaption": "Nachbartöne: f¹–g¹–a¹–h¹",
       "neighborsTitle": "Von G zu den Nachbartönen",
       "positionsLesson": "Linien und Zwischenräume",
-      "readingArticle": "Für jede neue Note prüfst du zuerst den $t(glossary:clef_one), dann die Position des Notenkopfs und schließlich die Buchstabenfolge. Gehe Schritt für Schritt vom bekannten G aus oder verwende bereits sicher gelernte Linien- und Zwischenraumtöne. Prüfe deinen Tonnamen am Klangbeispiel, ohne ihn allein aus dem Klang erraten zu müssen. Kleine regelmäßige Sätze bauen Sicherheit auf; ein längerer gemischter Satz festigt dieselben Grundlagen. Die Aufgaben werden bei jedem Durchgang neu erzeugt. Ein Fehler erzeugt am Ende eine andere geschriebene Note, damit du die Zählweise erneut anwendest.",
       "readingBody": "Prüfe zuerst den $t(glossary:clef_one). Finde dann die Linie oder den Zwischenraum des Notenkopfs. Gehe vom bekannten G auf der zweiten Linie bis zur gesuchten Position und zähle die $t(glossary:naturalNote_other). Höre das Beispiel erst an, wenn du möchtest. Lies zunächst G, A, H, C, D, C, H, A; das Klangbeispiel spielt dieselbe Folge. Hinweise erklären die Zählweise, und Fehler werden anschließend mit neuen Noten wiederholt.",
       "readingCaption": "Tonfolge: g¹–a¹–h¹–c²–d²–c²–h¹–a¹",
       "readingLesson": "$t(glossary:naturalNote_other) sicher lesen",
@@ -968,7 +951,6 @@
       "spacesBody": "Die vier Zwischenräume heißen im $t(glossary:trebleClef_one) von unten nach oben F, A, C, E. Linie und Zwischenraum wechseln sich ab. Zusammen entsteht von der untersten zur obersten Linie die Folge E, F, G, A, H, C, D, E, F. Achte auf die Mitte des Notenkopfs: Sie zeigt die Position, nicht das Ende des Notenhalses.",
       "spacesCaption": "Zwischenräume: f¹–a¹–c²–e²",
       "spacesTitle": "Töne in den Zwischenräumen",
-      "staffArticle": "Eine $t(glossary:note_one) verbindet mehrere Informationen. Die Lage des Notenkopfs im $t(glossary:staff_one) beschreibt zusammen mit dem $t(glossary:clef_one) die $t(glossary:pitch_one). Die Form der Note gibt ihren Wert an; Notenwerte behandelst du im Rhythmusbereich. Für den Einstieg trennst du diese Fragen: Hier liest du die Tonhöhe. Fünf Linien und vier Zwischenräume ergeben neun Positionen innerhalb des Systems. Du zählst von der untersten Linie aus. Für weiter entfernte Positionen außerhalb des Systems brauchst du später $t(glossary:ledgerLine_other).",
       "staffBody": "Ein $t(glossary:staff_one) hat fünf Linien und vier Zwischenräume. Zähle die Linien von unten nach oben. Eine $t(glossary:note_one) kann auf einer Linie oder in einem Zwischenraum stehen. Ihre Höhe im System hilft dir, die $t(glossary:pitch_one) zu lesen. Im Beispiel liegt die Note auf der zweiten Linie von unten. Der $t(glossary:clef_one) am Anfang legt fest, welcher Ton dort gemeint ist.",
       "staffTitle": "Fünf Linien, vier Zwischenräume"
     },
@@ -1232,12 +1214,7 @@
       "anchorExample1": "f = F3 on line 4",
       "anchorExample2": "d–f: two letter-name steps",
       "anchorTitle": "The F reference note",
-      "articleTitle": "Bass clef, grand staff and octave names",
       "bassLesson": "Read the bass clef",
-      "findBody": "Read the clef of the staff containing the note first. Then identify its letter name and $t(glossary:octaveRegister_one) before choosing a key. Here you first practice the notes around c¹/C4, then e/E3 through a¹/A4; the keyboard shows the matching range. b/B3 is the white key immediately left of c¹/C4. A rest on the other staff adds no second target pitch.",
-      "findExample1": "b = B3 below",
-      "findExample2": "e¹ = E4 above",
-      "findTitle": "From staff to the right key",
       "grandLesson": "Two staves, one keyboard",
       "helmBody": "The $t(glossary:helmholtzNotation) uses case and superscripts: C is great C (C2), c is small c (C3), c¹ is one-line c (C4), and c² is two-line c (C5). The same register marking applies to all seven letter names: c–b, then c¹–b¹. Our exercises start at C3; the card also shows C2 for comparison.",
       "helmExample1": "C = C2; c = C3",
@@ -1864,7 +1841,6 @@
       "thirdTitle": "The minor third as a feature"
     },
     "levelTwoPeriodContexts": {
-      "articleTitle": "European periods and source contexts",
       "baroqueBody": "A teaching dossier on a work from 1720 fits the Baroque here, roughly 1600 to 1750. $t(glossary:continuo_cap) combines a bass foundation with chordal realization; instruments and execution can vary. Church music, court music, opera with recitative and aria, and instrumental genres such as the dance suite served different functions. A bass motif alone does not establish Baroque provenance.",
       "baroqueCaption": "Original bass foundation as a teaching model",
       "baroqueClassicalBody": "Baroque and Classical describe broad historical contexts rather than labels guaranteed by one sonic detail. Compare composition year, function and stated features. A modern arrangement can combine older and newer traits. Distinguish composition from performance dates.",
@@ -1891,10 +1867,7 @@
       "renaissanceTitle": "A Renaissance teaching dossier",
       "romanticBody": "Composition year 1850 fits this overview’s Romantic period, roughly 1820 to 1900. Expanded chromaticism, short character pieces for piano and orchestral works with an extramusical program are possible features. They do not replace source checking. Romantic music is not uniformly programmatic, large-scale or alike in sound.",
       "romanticCaption": "Original chromatic pitch-sequence model",
-      "romanticTitle": "Expanded chromaticism and public life",
-      "since1900Body": "Music since 1900 is not a single style. Tonal, expanded and differently organized pitch systems coexist with new media and electronic sound production. Examples include twelve-tone technique, which orders all twelve notes in a row, and pieces for instruments and tape. The teaching dossier on a work from 1950 explicitly mentions electronics. The piano model is not an electronic or historical original recording.",
-      "since1900Caption": "Original pitch sequence; no style dating from sound",
-      "since1900Title": "Several developments coexist"
+      "romanticTitle": "Expanded chromaticism and public life"
     },
     "levelTwoQualities": {
       "articleTitle": "The four triad qualities",
@@ -1963,7 +1936,6 @@
       "tritoneTitle": "Six semitones, two interval names"
     },
     "levelTwoRhythmDetail": {
-      "articleTitle": "Hear and complete rhythmic details",
       "completeBody": "Focus on the final beat and retain whether it contains a long note, two equal short notes or an unequal pair. You can replay the whole source. The first three beats provide a time reference, even though their rhythm changes from task to task; they are not the queried cell.",
       "completeCaption": "Beat four contains dotted eighth plus sixteenth",
       "completeTitle": "Retain the ending",
@@ -1985,9 +1957,6 @@
       "smallValuesBody": "Dotted eighth plus sixteenth divides one quarter-note value unequally. A rest shifts later onsets without making a sound itself. Count equal small subdivisions while listening. The matching score must preserve onsets and rest durations.",
       "smallValuesCaption": "Dotted eighth, sixteenth, and a later rest",
       "smallValuesTitle": "Compare shorter dotted values too",
-      "tempoReferenceBody": "The task uses beats as its tempo reference: quarters in 2/4 and dotted quarters in 6/8. This makes duple and triple groups comparable at the same beat rate. The sound examples on these cards instead always relate their tempo to the quarter note: 90 quarters per minute.",
-      "tempoReferenceCaption": "Two beats in 6/8",
-      "tempoReferenceTitle": "Keep the beat-rate reference",
       "threePartsBody": "Triple subdivision groups the higher start with two lower subdivisions. The next higher note starts a new group. This task explicitly contrasts duple and triple beats; it does not ask for meter identification from ambiguous sound.",
       "threePartsCaption": "Three parts per marked beat",
       "threePartsTitle": "Hear three equal parts",
@@ -2095,16 +2064,13 @@
       "wholeChordTitle": "Judge the complete chord"
     },
     "notationStart": {
-      "anchorArticle": "The $t(glossary:trebleClef_one) is a G clef: it identifies the second line from the bottom as G4, or g¹ in German notation. Alternating lines and spaces lead from that reference through the sequence of $t(glossary:naturalNote_other). These letter steps are not equal distances in sound; the next notation unit covers $t(glossary:semitone_other) and $t(glossary:wholeTone_other). The $t(glossary:naturalNote_other) C, D, E, F, G, A, B are unaltered notes. The international B corresponds to German H; German B means the lowered H. These questions do not use alterations.",
       "anchorBody": "The $t(glossary:trebleClef_one) places G4 on the second line from the bottom. It is also called the G clef. The $t(glossary:naturalNote_other) are C, D, E, F, G, A, B; then the letter sequence repeats. A $t(glossary:naturalNote_one) is a note without a raised or lowered pitch. These questions do not yet use $t(glossary:accidental_other).",
       "anchorCaption": "G4 on the second line from the bottom",
       "anchorLesson": "Read the $t(glossary:trebleClef_one)",
       "anchorTitle": "Use G as your reference",
-      "articleTitle": "Understand the $t(glossary:staff_one) and $t(glossary:trebleClef_one)",
       "linesBody": "In the $t(glossary:trebleClef_one), the five line notes from bottom to top are E, G, B, D, F. Another $t(glossary:naturalNote_one) sits in the space between each pair of lines. Use G on the second line as your reference: one position below it is F, and one more is E. Include the spaces when counting. The questions ask for the note name, not yet its exact $t(glossary:octave_one).",
       "linesCaption": "Line notes: E4–G4–B4–D5–F5",
       "linesTitle": "Notes on the lines",
-      "namesArticle": "In the $t(glossary:trebleClef_one), E, G, B, D, F sit on the five lines, and F, A, C, E occupy the four spaces. Together they read E, F, G, A, B, C, D, E, F. The letter sequence starts again at C after B while the pitch continues to rise. A note name can therefore appear in several $t(glossary:octave_other). International notation uses E4 and E5, for example; German notation uses e¹ and e². This exercise set asks for the note name alone. A later unit practices the complete octave register.",
       "namesBody": "After B comes C again. The $t(glossary:naturalNote_other) form the repeating sequence C, D, E, F, G, A, B. Their positions rise as you move up the $t(glossary:staff_one), and fall as you move down. This example includes E and F twice, each in a different register. When asked for the note name, the answer remains E or F in both registers. You will learn the exact $t(glossary:octave_one) in a later unit.",
       "namesCaption": "All nine positions: E4 to F5",
       "namesTitle": "The letter sequence repeats",
@@ -2112,7 +2078,6 @@
       "neighborsCaption": "Neighboring notes: F4–G4–A4–B4",
       "neighborsTitle": "Find the notes next to G",
       "positionsLesson": "Lines and spaces",
-      "readingArticle": "For each new note, check the $t(glossary:clef_one), then the position of the notehead, then the letter sequence. Work step by step from the known G or use line and space notes you already know reliably. Check your reading with the audio example; you do not need to guess the note name from sound alone. Short, regular sets build confidence, and a longer mixed set consolidates the same basics. Each run generates new questions. A mistake leads to a different written note in the review so that you apply the reading method again.",
       "readingBody": "Check the $t(glossary:clef_one) first. Find the line or space of the notehead. Count $t(glossary:naturalNote_other) from the known G on the second line to the required position. Listen to the example when you choose to. Start by reading G, A, B, C, D, C, B, A; the audio plays that same sequence. Hints explain how to count, and mistakes are followed by new notes in the review.",
       "readingCaption": "Note sequence: G4–A4–B4–C5–D5–C5–B4–A4",
       "readingLesson": "Read $t(glossary:naturalNote_other) confidently",
@@ -2120,7 +2085,6 @@
       "spacesBody": "The four spaces in the $t(glossary:trebleClef_one) are F, A, C, E from bottom to top. Lines and spaces alternate. Together, from the lowest to the highest line, they give E, F, G, A, B, C, D, E, F. Look at the center of the notehead: it shows the position, not the end of the stem.",
       "spacesCaption": "Spaces: F4–A4–C5–E5",
       "spacesTitle": "Notes in the spaces",
-      "staffArticle": "A $t(glossary:note_one) combines several kinds of information. The position of its notehead on the $t(glossary:staff_one), together with the $t(glossary:clef_one), describes its $t(glossary:pitch_one). Its shape indicates its value; you will study note values in the rhythm area. Keep those questions separate at first: here you read pitch. Five lines and four spaces give nine positions within the staff. Count from the lowest line. Later, pitches farther beyond the $t(glossary:staff_one) need $t(glossary:ledgerLine_other).",
       "staffBody": "A $t(glossary:staff_one) has five lines and four spaces. Count the lines from bottom to top. A $t(glossary:note_one) can sit on a line or in a space. Its position helps you read the $t(glossary:pitch_one). In this example, the note is on the second line from the bottom. The $t(glossary:clef_one) at the beginning tells you which pitch that line represents.",
       "staffTitle": "Five lines, four spaces"
     },
@@ -2384,12 +2348,7 @@
       "anchorExample1": "f = F3 on line 4",
       "anchorExample2": "d–f: two letter-name steps",
       "anchorTitle": "The F reference note",
-      "articleTitle": "Bass clef, grand stave and octave names",
       "bassLesson": "Read the bass clef",
-      "findBody": "Read the clef of the stave containing the note first. Then identify its letter name and $t(glossary:octaveRegister_one) before choosing a key. Here you first practise the notes around c¹/C4, then e/E3 through a¹/A4; the keyboard shows the matching range. b/B3 is the white key immediately left of c¹/C4. A rest on the other stave adds no second target pitch.",
-      "findExample1": "b = B3 below",
-      "findExample2": "e¹ = E4 above",
-      "findTitle": "From stave to the right key",
       "grandLesson": "Two staves, one keyboard",
       "helmBody": "The $t(glossary:helmholtzNotation) uses case and superscripts: C is great C (C2), c is small c (C3), c¹ is one-line c (C4), and c² is two-line c (C5). The same register marking applies to all seven letter names: c–b, then c¹–b¹. Our exercises start at C3; the card also shows C2 for comparison.",
       "helmExample1": "C = C2; c = C3",
@@ -3016,7 +2975,6 @@
       "thirdTitle": "The minor third as a feature"
     },
     "levelTwoPeriodContexts": {
-      "articleTitle": "European periods and source contexts",
       "baroqueBody": "A teaching dossier on a work from 1720 fits the Baroque here, roughly 1600 to 1750. $t(glossary:continuo_cap) combines a bass foundation with chordal realization; instruments and execution can vary. Church music, court music, opera with recitative and aria, and instrumental genres such as the dance suite served different functions. A bass motif alone does not establish Baroque provenance.",
       "baroqueCaption": "Original bass foundation as a teaching model",
       "baroqueClassicalBody": "Baroque and Classical describe broad historical contexts rather than labels guaranteed by one sonic detail. Compare composition year, function and stated features. A modern arrangement can combine older and newer traits. Distinguish composition from performance dates.",
@@ -3043,10 +3001,7 @@
       "renaissanceTitle": "A Renaissance teaching dossier",
       "romanticBody": "Composition year 1850 fits this overview’s Romantic period, roughly 1820 to 1900. Expanded chromaticism, short character pieces for piano and orchestral works with an extramusical programme are possible features. They do not replace source checking. Romantic music is not uniformly programmatic, large-scale or alike in sound.",
       "romanticCaption": "Original chromatic pitch-sequence model",
-      "romanticTitle": "Expanded chromaticism and public life",
-      "since1900Body": "Music since 1900 is not a single style. Tonal, expanded and differently organized pitch systems coexist with new media and electronic sound production. Examples include twelve-tone technique, which orders all twelve notes in a row, and pieces for instruments and tape. The teaching dossier on a work from 1950 explicitly mentions electronics. The piano model is not an electronic or historical original recording.",
-      "since1900Caption": "Original pitch sequence; no style dating from sound",
-      "since1900Title": "Several developments coexist"
+      "romanticTitle": "Expanded chromaticism and public life"
     },
     "levelTwoQualities": {
       "articleTitle": "The four triad qualities",
@@ -3115,7 +3070,6 @@
       "tritoneTitle": "Six semitones, two interval names"
     },
     "levelTwoRhythmDetail": {
-      "articleTitle": "Hear and complete rhythmic details",
       "completeBody": "Focus on the final beat and retain whether it contains a long note, two equal short notes or an unequal pair. You can replay the whole source. The first three beats provide a time reference, even though their rhythm changes from task to task; they are not the queried cell.",
       "completeCaption": "Beat four contains dotted quaver plus semiquaver",
       "completeTitle": "Retain the ending",
@@ -3137,9 +3091,6 @@
       "smallValuesBody": "Dotted quaver plus semiquaver divides one crotchet value unequally. A rest shifts later onsets without making a sound itself. Count equal small subdivisions while listening. The matching score must preserve onsets and rest durations.",
       "smallValuesCaption": "Dotted quaver, semiquaver, and a later rest",
       "smallValuesTitle": "Compare shorter dotted values too",
-      "tempoReferenceBody": "The task uses beats as its tempo reference: crotchets in 2/4 and dotted crotchets in 6/8. This makes duple and triple groups comparable at the same beat rate. The sound examples on these cards instead always relate their tempo to the crotchet: 90 crotchets per minute.",
-      "tempoReferenceCaption": "Two beats in 6/8",
-      "tempoReferenceTitle": "Keep the beat-rate reference",
       "threePartsBody": "Triple subdivision groups the higher start with two lower subdivisions. The next higher note starts a new group. This task explicitly contrasts duple and triple beats; it does not ask for $t(glossary:meter) identification from ambiguous sound.",
       "threePartsCaption": "Three parts per marked beat",
       "threePartsTitle": "Hear three equal parts",
@@ -3247,16 +3198,13 @@
       "wholeChordTitle": "Judge the complete chord"
     },
     "notationStart": {
-      "anchorArticle": "The $t(glossary:trebleClef_one) is a G clef: it identifies the second line from the bottom as G4, or g¹ in German notation. Alternating lines and spaces lead from that reference through the sequence of $t(glossary:naturalNote_other). These letter steps are not equal distances in sound; the next notation unit covers $t(glossary:semitone_other) and $t(glossary:wholeTone_other). The $t(glossary:naturalNote_other) C, D, E, F, G, A, B are unaltered notes. The international B corresponds to German H; German B means the lowered H. These questions do not use alterations.",
       "anchorBody": "The $t(glossary:trebleClef_one) places G4 on the second line from the bottom. It is also called the G clef. The $t(glossary:naturalNote_other) are C, D, E, F, G, A, B; then the letter sequence repeats. A $t(glossary:naturalNote_one) is a note without a raised or lowered pitch. These questions do not yet use $t(glossary:accidental_other).",
       "anchorCaption": "G4 on the second line from the bottom",
       "anchorLesson": "Read the $t(glossary:trebleClef_one)",
       "anchorTitle": "Use G as your reference",
-      "articleTitle": "Understand the $t(glossary:staff_one) and $t(glossary:trebleClef_one)",
       "linesBody": "In the $t(glossary:trebleClef_one), the five line notes from bottom to top are E, G, B, D, F. Another $t(glossary:naturalNote_one) sits in the space between each pair of lines. Use G on the second line as your reference: one position below it is F, and one more is E. Include the spaces when counting. The questions ask for the note name, not yet its exact $t(glossary:octave_one).",
       "linesCaption": "Line notes: E4–G4–B4–D5–F5",
       "linesTitle": "Notes on the lines",
-      "namesArticle": "In the $t(glossary:trebleClef_one), E, G, B, D, F sit on the five lines, and F, A, C, E occupy the four spaces. Together they read E, F, G, A, B, C, D, E, F. The letter sequence starts again at C after B while the pitch continues to rise. A note name can therefore appear in several $t(glossary:octave_other). International notation uses E4 and E5, for example; German notation uses e¹ and e². This exercise set asks for the note name alone. A later unit practises the complete octave register.",
       "namesBody": "After B comes C again. The $t(glossary:naturalNote_other) form the repeating sequence C, D, E, F, G, A, B. Their positions rise as you move up the $t(glossary:staff_one), and fall as you move down. This example includes E and F twice, each in a different register. When asked for the note name, the answer remains E or F in both registers. You will learn the exact $t(glossary:octave_one) in a later unit.",
       "namesCaption": "All nine positions: E4 to F5",
       "namesTitle": "The letter sequence repeats",
@@ -3264,7 +3212,6 @@
       "neighborsCaption": "Neighbouring notes: F4–G4–A4–B4",
       "neighborsTitle": "Find the notes next to G",
       "positionsLesson": "Lines and spaces",
-      "readingArticle": "For each new note, check the $t(glossary:clef_one), then the position of the notehead, then the letter sequence. Work step by step from the known G or use line and space notes you already know reliably. Check your reading with the audio example; you do not need to guess the note name from sound alone. Short, regular sets build confidence, and a longer mixed set consolidates the same basics. Each run generates new questions. A mistake leads to a different written note in the review so that you apply the reading method again.",
       "readingBody": "Check the $t(glossary:clef_one) first. Find the line or space of the notehead. Count $t(glossary:naturalNote_other) from the known G on the second line to the required position. Listen to the example when you choose to. Start by reading G, A, B, C, D, C, B, A; the audio plays that same sequence. Hints explain how to count, and mistakes are followed by new notes in the review.",
       "readingCaption": "Note sequence: G4–A4–B4–C5–D5–C5–B4–A4",
       "readingLesson": "Read $t(glossary:naturalNote_other) confidently",
@@ -3272,7 +3219,6 @@
       "spacesBody": "The four spaces in the $t(glossary:trebleClef_one) are F, A, C, E from bottom to top. Lines and spaces alternate. Together, from the lowest to the highest line, they give E, F, G, A, B, C, D, E, F. Look at the centre of the notehead: it shows the position, not the end of the stem.",
       "spacesCaption": "Spaces: F4–A4–C5–E5",
       "spacesTitle": "Notes in the spaces",
-      "staffArticle": "A $t(glossary:note_one) combines several kinds of information. The position of its notehead on the $t(glossary:staff_one), together with the $t(glossary:clef_one), describes its $t(glossary:pitch_one). Its shape indicates its value; you will study note values in the rhythm area. Keep those questions separate at first: here you read pitch. Five lines and four spaces give nine positions within the stave. Count from the lowest line. Later, positions outside the stave need $t(glossary:ledgerLine_other).",
       "staffBody": "A $t(glossary:staff_one) has five lines and four spaces. Count the lines from bottom to top. A $t(glossary:note_one) can sit on a line or in a space. Its position helps you read the $t(glossary:pitch_one). In this example, the note is on the second line from the bottom. The $t(glossary:clef_one) at the beginning tells you which pitch that line represents.",
       "staffTitle": "Five lines, four spaces"
     },

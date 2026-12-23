@@ -1,5 +1,4 @@
 {
-  "notation.l1.staff.article": 1,
   "notation.l1.keyboard.article": 1,
   "notation.l1.register.article": 1,
   "rhythm.l1.pulse.article": 1,
@@ -12,7 +11,6 @@
   "history.l1.sources.article": 1,
   "history.l1.overview.article": 1,
   "fundament.reading-and-listening.article": 1,
-  "notation.l2.clefs-registers.article": 2,
   "notation.l2.spelling.article": 2,
   "rhythm.l2.dotted-tied.article": 2,
   "rhythm.l2.subdivision.article": 2,
@@ -23,10 +21,8 @@
   "scales.l2.keys.article": 2,
   "chords.l2.qualities.article": 2,
   "chords.l2.inversions.article": 2,
-  "aural.l2.rhythm-detail.article": 2,
   "aural.l2.melody.article": 2,
   "aural.l2.triads.article": 2,
-  "history.l2.period-contexts.article": 2,
   "history.l2.jazz-pop-sources.article": 2,
   "scales.l2.key-reading.article": 2
 }

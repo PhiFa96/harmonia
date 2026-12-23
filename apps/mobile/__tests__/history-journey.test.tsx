@@ -407,7 +407,7 @@ it('reports a failed source lookup and permits retrying without losing the curre
       expect(push).toHaveBeenCalled();
     });
     expect(push.mock.calls[0]?.[0]).toEqual(
-      expect.stringContaining('version=52&locale=de&section=4'),
+      expect.stringContaining('version=53&locale=de&section=4'),
     );
     expect(screen.queryByRole('alert')).toBeNull();
   } finally {

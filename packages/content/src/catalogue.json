@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 52,
+  "contentVersion": 53,
   "areas": [
     {
       "id": "fundament",
@@ -10443,8 +10443,8 @@
       ]
     },
     {
-      "contentVersion": 52,
-      "status": "freigegeben",
+      "contentVersion": 53,
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.card-find",
       "titleKey": "content.clefsStart.findTitle",
       "bodyKey": "content.clefsStart.findBody",
@@ -11867,8 +11867,8 @@
       ]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 53,
+      "status": "in_pruefung",
       "id": "aural.l2.rhythm-detail.card-tempo-reference",
       "titleKey": "content.levelTwoRhythmDetail.tempoReferenceTitle",
       "bodyKey": "content.levelTwoRhythmDetail.tempoReferenceBody",
@@ -12273,8 +12273,8 @@
       ]
     },
     {
-      "contentVersion": 52,
-      "status": "freigegeben",
+      "contentVersion": 53,
+      "status": "in_pruefung",
       "id": "history.l2.period-contexts.card-since1900",
       "titleKey": "content.levelTwoPeriodContexts.since1900Title",
       "bodyKey": "content.levelTwoPeriodContexts.since1900Body",
@@ -14646,8 +14646,8 @@
   ],
   "knowledgeArticles": [
     {
-      "contentVersion": 34,
-      "status": "freigegeben",
+      "contentVersion": 53,
+      "status": "in_pruefung",
       "id": "notation.l1.staff.article",
       "titleKey": "content.notationStart.articleTitle",
       "skillIds": ["notation.staff", "notation.treble-clef", "notation.treble-natural"],
@@ -16094,8 +16094,8 @@
       ]
     },
     {
-      "contentVersion": 52,
-      "status": "freigegeben",
+      "contentVersion": 53,
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.article",
       "titleKey": "content.clefsStart.articleTitle",
       "skillIds": ["notation.bass-natural", "notation.grand-staff", "notation.octave-systems"],
@@ -17295,8 +17295,8 @@
       ]
     },
     {
-      "contentVersion": 52,
-      "status": "freigegeben",
+      "contentVersion": 53,
+      "status": "in_pruefung",
       "id": "aural.l2.rhythm-detail.article",
       "titleKey": "content.levelTwoRhythmDetail.articleTitle",
       "skillIds": [
@@ -17596,8 +17596,8 @@
       ]
     },
     {
-      "contentVersion": 52,
-      "status": "freigegeben",
+      "contentVersion": 53,
+      "status": "in_pruefung",
       "id": "history.l2.period-contexts.article",
       "titleKey": "content.levelTwoPeriodContexts.articleTitle",
       "skillIds": [
@@ -19642,7 +19642,7 @@
     },
     {
       "contentVersion": 40,
-      "status": "freigegeben",
+      "status": "in_pruefung",
       "id": "notation.l1.staff.anchor",
       "titleKey": "content.notationStart.anchorLesson",
       "unitId": "notation.l1.staff",
@@ -19656,7 +19656,7 @@
     },
     {
       "contentVersion": 51,
-      "status": "freigegeben",
+      "status": "in_pruefung",
       "id": "notation.l1.staff.positions",
       "titleKey": "content.notationStart.positionsLesson",
       "unitId": "notation.l1.staff",
@@ -19666,7 +19666,7 @@
     },
     {
       "contentVersion": 52,
-      "status": "freigegeben",
+      "status": "in_pruefung",
       "id": "notation.l1.staff.reading",
       "titleKey": "content.notationStart.readingLesson",
       "unitId": "notation.l1.staff",
@@ -20134,7 +20134,7 @@
     },
     {
       "contentVersion": 40,
-      "status": "freigegeben",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.bass",
       "titleKey": "content.clefsStart.bassLesson",
       "unitId": "notation.l2.clefs-registers",
@@ -20148,7 +20148,7 @@
     },
     {
       "contentVersion": 52,
-      "status": "freigegeben",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.grand",
       "titleKey": "content.clefsStart.grandLesson",
       "unitId": "notation.l2.clefs-registers",
@@ -20162,7 +20162,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "freigegeben",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.names",
       "titleKey": "content.clefsStart.namesLesson",
       "unitId": "notation.l2.clefs-registers",
@@ -20610,7 +20610,7 @@
     },
     {
       "contentVersion": 51,
-      "status": "freigegeben",
+      "status": "in_pruefung",
       "id": "aural.l2.rhythm-detail.foundation",
       "titleKey": "content.levelTwoRhythmDetail.lesson0",
       "unitId": "aural.l2.rhythm-detail",
@@ -20624,7 +20624,7 @@
     },
     {
       "contentVersion": 52,
-      "status": "freigegeben",
+      "status": "in_pruefung",
       "id": "aural.l2.rhythm-detail.practice",
       "titleKey": "content.levelTwoRhythmDetail.lesson1",
       "unitId": "aural.l2.rhythm-detail",
@@ -20638,7 +20638,7 @@
     },
     {
       "contentVersion": 52,
-      "status": "freigegeben",
+      "status": "in_pruefung",
       "id": "aural.l2.rhythm-detail.apply",
       "titleKey": "content.levelTwoRhythmDetail.lesson2",
       "unitId": "aural.l2.rhythm-detail",
@@ -20738,7 +20738,7 @@
     },
     {
       "contentVersion": 52,
-      "status": "freigegeben",
+      "status": "in_pruefung",
       "id": "history.l2.period-contexts.foundation",
       "titleKey": "content.levelTwoPeriodContexts.lesson0",
       "unitId": "history.l2.period-contexts",
@@ -20752,7 +20752,7 @@
     },
     {
       "contentVersion": 52,
-      "status": "freigegeben",
+      "status": "in_pruefung",
       "id": "history.l2.period-contexts.practice",
       "titleKey": "content.levelTwoPeriodContexts.lesson1",
       "unitId": "history.l2.period-contexts",
@@ -20766,7 +20766,7 @@
     },
     {
       "contentVersion": 52,
-      "status": "freigegeben",
+      "status": "in_pruefung",
       "id": "history.l2.period-contexts.apply",
       "titleKey": "content.levelTwoPeriodContexts.lesson2",
       "unitId": "history.l2.period-contexts",
