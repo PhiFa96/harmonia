@@ -15,7 +15,7 @@ Kein Issue. Phillip meldete am 23.12.2026, dass nach dem Lernen oft die gleichen
 
 Aufgabenzahl und Lernziele der Lektionen bleiben gleich. Aufgaben, die im selben Durchgang schon vorkamen: 9,7 % → 3,6 % (86 Lektionen, je 60 Durchgänge). Einzelheiten in [ADR 0092](../../decisions/0092-groesserer-aufgabenvorrat.md).
 
-**Freigabe:** 36 Prüfwerte sind geändert ([Prüfwertdiff](k9-pruefwertdiff.md)). Bis zu Phillips erneuter vorläufiger Freigabe (ADR 0090) sind 70 statt 86 Lektionen öffentlich. Vor dem Zusammenführen einholen. Bis dahin ist `pnpm check:knowledge` (Job „Deno-Kompatibilität“) absichtlich rot: Es verlangt, dass alle Artikel der Stufen 1–2 öffentlich sind, und fünf warten auf die Freigabe.
+**Freigabe:** 36 Prüfwerte sind geändert ([Prüfwertdiff](k9-pruefwertdiff.md)). Phillip hat sie am 23.12.2026 wieder vorläufig freigegeben und dem Zusammenführen zugestimmt ([Bericht](vorlaeufige-freigabe/k9.md)). Damit sind wieder 86 Lektionen öffentlich.
 
 ## Fachliche Prüfung
 

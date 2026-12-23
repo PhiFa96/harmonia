@@ -23577,6 +23577,53 @@
         "history.l2.jazz-pop-sources.practice",
         "history.l2.jazz-pop-sources.apply"
       ]
+    },
+    {
+      "decision": "docs/decisions/0090-vorlaeufige-freigabe-nach-erstdurchgang.md",
+      "decidedBy": "Phillip",
+      "date": "2026-12-23",
+      "reports": [
+        "docs/quality/m5/vorlaeufige-freigabe/k9.md",
+        "docs/quality/m5/k9-erstdurchgang.md"
+      ],
+      "ids": [
+        "aural.l1.pulse-rhythm.choice",
+        "aural.l1.pulse-rhythm.choice.exercises",
+        "aural.l1.pulse-rhythm.pulse",
+        "aural.l1.pulse-rhythm.pulse.exercises",
+        "aural.l2.rhythm-detail.apply",
+        "aural.l2.rhythm-detail.apply.exercises",
+        "aural.l2.rhythm-detail.article",
+        "aural.l2.rhythm-detail.card-complete",
+        "aural.l2.rhythm-detail.practice",
+        "aural.l2.rhythm-detail.practice.exercises",
+        "history.l2.period-contexts.apply",
+        "history.l2.period-contexts.apply.exercises",
+        "history.l2.period-contexts.article",
+        "history.l2.period-contexts.card-baroque",
+        "history.l2.period-contexts.card-classical",
+        "history.l2.period-contexts.card-medieval",
+        "history.l2.period-contexts.card-renaissance",
+        "history.l2.period-contexts.card-romantic",
+        "history.l2.period-contexts.card-since1900",
+        "history.l2.period-contexts.foundation",
+        "history.l2.period-contexts.foundation.exercises",
+        "history.l2.period-contexts.practice",
+        "history.l2.period-contexts.practice.exercises",
+        "notation.l1.staff.reading",
+        "notation.l1.staff.reading.exercises",
+        "notation.l2.clefs-registers.article",
+        "notation.l2.clefs-registers.card-find",
+        "notation.l2.clefs-registers.grand",
+        "notation.l2.clefs-registers.grand.exercises",
+        "rhythm.l1.pulse.article",
+        "rhythm.l1.pulse.groups",
+        "rhythm.l1.pulse.groups.exercises",
+        "scales.l2.key-reading.article",
+        "scales.l2.key-reading.card-scope",
+        "scales.l2.key-reading.exercises",
+        "scales.l2.key-reading.lesson"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 # ADR 0092: Größerer Aufgabenvorrat für elf Lektionen
 
-- **Status:** angenommen, die Freigabe der geänderten Datensätze liegt bei Phillip (ADR 0090)
+- **Status:** angenommen, geänderte Datensätze am 23.12.2026 wieder vorläufig freigegeben (ADR 0090)
 - **Datum:** 23.12.2026
 - **Ergänzt:** [ADR 0091](0091-verschiedene-aufgaben-je-durchgang.md)
 
@@ -40,8 +40,8 @@ In neun der elf Lektionen wiederholt sich keine Aufgabe mehr, in `staff.reading`
 
 ## Folgen
 
-- Katalog und Fähigkeitsplan stehen auf 52. Die 36 Datensätze brauchen einen Erstdurchgang und Phillips erneute vorläufige Freigabe.
-- Fünf unveränderte Lektionen verweisen auf geänderte Artikel und stehen bis dahin auf `in_pruefung`.
+- Katalog und Fähigkeitsplan stehen auf 52. Die 36 Datensätze haben einen neuen Erstdurchgang; Phillip hat sie am 23.12.2026 wieder vorläufig freigegeben ([Bericht](../quality/m5/vorlaeufige-freigabe/k9.md)).
+- Fünf unveränderte Lektionen verweisen auf geänderte Artikel und standen bis zur Freigabe ebenfalls auf `in_pruefung`.
 - Aktive Durchgänge der elf Lektionen müssen neu gestartet werden.
 
 ## Verworfene Alternativen
