@@ -1217,7 +1217,7 @@ export const de = {
     'listeningExplanation_pulse-subdivision':
       'Der höhere Ton markiert jeden Grundschlaganfang. Die gleich langen Unterteilungen bis zum nächsten Anfang bilden die Gruppe. Antwort: {{answer}}. Eine gehörte Gruppe allein bestimmt noch keine Taktart.',
     'listeningExplanation_rhythm-completion':
-      'Die ersten drei Viertel stimmen mit dem Gerüst überein. Der letzte Baustein wird mit dem tatsächlichen Klang der vierten Zählzeit verglichen. Antwort: {{answer}}.',
+      'Die ersten drei Zählzeiten stimmen mit dem Gerüst überein. Der letzte Baustein wird mit dem tatsächlichen Klang der vierten Zählzeit verglichen. Antwort: {{answer}}.',
     'listeningExplanation_scale-mode':
       'Die Tonabstände werden vom ersten Ton aus verglichen. Dur und natürliches Moll unterscheiden sich besonders an Stufe 3, 6 und 7. Antwort: {{answer}}.',
     'listeningExplanation_melodic-memory':
@@ -1422,6 +1422,19 @@ export const de = {
     contextFeature_phrases: 'regelmäßige Periodenbildung',
     contextFeature_chromaticism: 'erweiterte $t(glossary:chromaticism)',
     contextFeature_electronics: 'elektronische Klangerzeugung',
+    // ADR 0092: weitere Merkmale der Lehrdossiers.
+    'contextFeature_secular-song': 'einstimmiges weltliches Lied',
+    'contextFeature_chant-polyphony': 'Mehrstimmigkeit über einer Choralmelodie',
+    'contextFeature_part-song': 'mehrstimmiges weltliches Lied',
+    'contextFeature_mass-setting': 'mehrstimmige Vertonung der Messe',
+    contextFeature_opera: 'Oper mit Rezitativ und Arie',
+    'contextFeature_dance-suite': 'Suite aus stilisierten Tänzen',
+    'contextFeature_string-quartet': 'Streichquartett in vier Sätzen',
+    'contextFeature_public-symphony': 'Sinfonie für ein öffentliches Konzert',
+    'contextFeature_character-piece': 'kurzes Charakterstück für Klavier',
+    'contextFeature_programme-music': 'Orchesterwerk mit außermusikalischem Programm',
+    'contextFeature_twelve-tone': 'Zwölftontechnik',
+    'contextFeature_instruments-tape': 'Zusammenspiel von Instrumenten und Tonband',
     contextMedium_recording: '$t(glossary:recording_one)',
     contextMedium_programme: '$t(glossary:programmeSource_one)',
     contextMedium_report: '$t(glossary:report_one)',
@@ -1449,6 +1462,20 @@ export const de = {
       'Am Taktstrich gilt wieder die Vorzeichnung. Ein Auflösungszeichen hebt die zuvor geltende Veränderung auf.',
     'contextExplain_accidental-scope':
       'Die tatsächliche Schreibweise des gefragten Tons berücksichtigt den Zustand in seinem Takt und seiner Oktavlage.',
+    'contextQuestion_signature-note':
+      'Wie heißt der notierte Ton einschließlich Oktavlage? Beachte die $t(glossary:keySignature_one) am Anfang.',
+    'contextHint1_signature-note':
+      'Lies zuerst die $t(glossary:keySignature_one): Für welche Stammtöne steht dort ein Zeichen?',
+    'contextHint2_signature-note':
+      'Die Zeichen am Anfang gelten für ihren Stammton in jeder Oktavlage, auch wenn direkt vor der Note nichts steht.',
+    'contextExplain_signature-note':
+      'In der $t(glossary:keySignature_one) steht: {{signature}}. Das gilt in jeder Oktavlage. Deshalb ist {{note}} gemeint, obwohl direkt vor der Note kein Zeichen steht.',
+    'contextExplain_signature-note_natural':
+      'In der $t(glossary:keySignature_one) steht: {{signature}}. Der Stammton dieser Note kommt dort nicht vor. Deshalb bleibt er unverändert: {{note}}.',
+    'contextExplain_signature-note_empty':
+      'Die $t(glossary:keySignature_one) enthält keine Zeichen. Deshalb bleibt der Stammton unverändert: {{note}}.',
+    contextSignature: '$t(glossary:keySignature_one): {{signature}}.',
+    contextSignatureEmpty: 'ohne Zeichen',
     'contextQuestion_enharmonic-spelling':
       'Welche andere Schreibweise klingt auf dem gleichstufigen Klavier wie der notierte Ton?',
     'contextHint1_enharmonic-spelling': 'Vergleiche klingende Tasten, nicht nur Buchstaben.',

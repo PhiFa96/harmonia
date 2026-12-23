@@ -56,10 +56,11 @@ export const RATING_PARAMETERS = {
   ],
   MATCH: ['includeRepeats', 'topics', 'maxDots', 'maxAccidentals', 'count'],
   ORDER: ['topics', 'maxDots', 'count', 'direction'],
-  LISTENING_CHOICE: ['question', 'tempos'],
+  LISTENING_CHOICE: ['question', 'tempos', 'variety'],
   CONTEXT_CHOICE: [
     'topics',
     'years',
+    'features',
     'modes',
     'rootPosition',
     'rhythmNotation',

@@ -1387,6 +1387,18 @@ export const enUS = {
     contextFeature_phrases: 'regular periodic phrases',
     contextFeature_chromaticism: 'expanded $t(glossary:chromaticism)',
     contextFeature_electronics: 'electronic sound production',
+    'contextFeature_secular-song': 'monophonic secular song',
+    'contextFeature_chant-polyphony': 'polyphony built on a chant melody',
+    'contextFeature_part-song': 'polyphonic secular song',
+    'contextFeature_mass-setting': 'polyphonic setting of the Mass',
+    contextFeature_opera: 'opera with recitative and aria',
+    'contextFeature_dance-suite': 'suite of stylized dances',
+    'contextFeature_string-quartet': 'string quartet in four movements',
+    'contextFeature_public-symphony': 'symphony for a public concert',
+    'contextFeature_character-piece': 'short character piece for piano',
+    'contextFeature_programme-music': 'orchestral work with an extramusical program',
+    'contextFeature_twelve-tone': 'twelve-tone technique',
+    'contextFeature_instruments-tape': 'instruments combined with tape',
     contextMedium_recording: '$t(glossary:recording_one)',
     contextMedium_programme: '$t(glossary:programmeSource_one)',
     contextMedium_report: '$t(glossary:report_one)',
@@ -1414,6 +1426,20 @@ export const enUS = {
       'At the barline, the key signature applies again. A natural cancels the alteration previously in force.',
     'contextExplain_accidental-scope':
       'The target note’s actual spelling accounts for the accidental state in its measure and register.',
+    'contextQuestion_signature-note':
+      'Name the written note, including its octave. Take the $t(glossary:keySignature_one) at the beginning into account.',
+    'contextHint1_signature-note':
+      'Read the $t(glossary:keySignature_one) first: which letter names have a sign there?',
+    'contextHint2_signature-note':
+      'The signs at the beginning apply to their letter name in every octave, even when nothing is printed directly before the note.',
+    'contextExplain_signature-note':
+      'The $t(glossary:keySignature_one) shows: {{signature}}. It applies in every octave. The note is therefore {{note}}, although no sign is printed directly before it.',
+    'contextExplain_signature-note_natural':
+      'The $t(glossary:keySignature_one) shows: {{signature}}. This note’s letter name does not appear there, so it stays unaltered: {{note}}.',
+    'contextExplain_signature-note_empty':
+      'The $t(glossary:keySignature_one) contains no signs, so the letter name stays unaltered: {{note}}.',
+    contextSignature: '$t(glossary:keySignature_one): {{signature}}.',
+    contextSignatureEmpty: 'no signs',
     'contextQuestion_enharmonic-spelling':
       'Which different spelling sounds like the written note on an equal-tempered piano?',
     'contextHint1_enharmonic-spelling': 'Compare sounding keys, not just letters.',

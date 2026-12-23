@@ -47,8 +47,8 @@ describe('M5 N-BG3: Versionen', () => {
       ...catalogue.lessons,
     ];
     for (const record of records)
-      // Erst K7 (Katalog 51) ändert die Stufen 1–2 wieder; die Pakete dazwischen nicht.
-      if (/\.l[12]\./u.test(record.id) && record.contentVersion !== 51)
+      // Erst K7 (Katalog 51) und ADR 0092 (Katalog 52) ändern die Stufen 1–2 wieder; die Pakete dazwischen nicht.
+      if (/\.l[12]\./u.test(record.id) && record.contentVersion < 51)
         expect(record.contentVersion, record.id).toBeLessThan(46);
   });
 });

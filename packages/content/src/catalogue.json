@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 51,
+  "contentVersion": 52,
   "areas": [
     {
       "id": "fundament",
@@ -2781,14 +2781,13 @@
       ]
     },
     {
-      "contentVersion": 40,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "notation.l1.staff.reading.exercises",
       "titleKey": "content.notationStart.readingLesson",
       "skillIds": ["notation.staff", "notation.treble-clef", "notation.treble-natural"],
       "exercises": [
         {
-          "count": 12,
           "spec": {
             "type": "NOTE_NAME",
             "params": {
@@ -2799,7 +2798,23 @@
               },
               "maxAccidentals": 0
             }
-          }
+          },
+          "count": 8
+        },
+        {
+          "spec": {
+            "type": "NOTE_NAME",
+            "params": {
+              "clefs": ["treble"],
+              "range": {
+                "minMidi": 64,
+                "maxMidi": 77
+              },
+              "maxAccidentals": 0,
+              "question": "staff-position"
+            }
+          },
+          "count": 4
         }
       ]
     },
@@ -3058,8 +3073,8 @@
       ]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.groups.exercises",
       "titleKey": "content.pulseStart.groupsLesson",
       "skillIds": ["rhythm.pulse", "rhythm.tempo", "rhythm.beat-group"],
@@ -3075,6 +3090,24 @@
         },
         {
           "spec": {
+            "type": "KNOWLEDGE_MC",
+            "params": {
+              "topics": ["pulse"]
+            }
+          },
+          "count": 2
+        },
+        {
+          "spec": {
+            "type": "KNOWLEDGE_MC",
+            "params": {
+              "topics": ["tempo"]
+            }
+          },
+          "count": 2
+        },
+        {
+          "spec": {
             "type": "RHYTHM_TAP",
             "params": {
               "meters": ["2/4", "3/4", "4/4"],
@@ -3084,7 +3117,7 @@
               "toleranceMs": 160
             }
           },
-          "count": 8
+          "count": 4
         }
       ]
     },
@@ -3580,8 +3613,8 @@
       ]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.pulse.exercises",
       "titleKey": "content.auralRhythmStart.lesson1",
       "skillIds": ["aural.pulse"],
@@ -3591,7 +3624,8 @@
             "type": "LISTENING_CHOICE",
             "params": {
               "question": "pulse",
-              "tempos": [72, 90, 108]
+              "tempos": [72, 90, 108],
+              "variety": "extended"
             }
           },
           "count": 8
@@ -3618,8 +3652,8 @@
       ]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.choice.exercises",
       "titleKey": "content.auralRhythmStart.lesson3",
       "skillIds": ["aural.rhythm-choice-basic"],
@@ -3629,7 +3663,8 @@
             "type": "LISTENING_CHOICE",
             "params": {
               "question": "rhythm-choice",
-              "tempos": [72, 90, 108]
+              "tempos": [72, 90, 108],
+              "variety": "extended"
             }
           },
           "count": 12
@@ -3939,8 +3974,8 @@
       ]
     },
     {
-      "contentVersion": 35,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.grand.exercises",
       "titleKey": "content.clefsStart.grandLesson",
       "skillIds": ["notation.bass-natural", "notation.grand-staff"],
@@ -3951,8 +3986,8 @@
             "params": {
               "clefs": ["treble", "bass"],
               "range": {
-                "minMidi": 59,
-                "maxMidi": 60
+                "minMidi": 57,
+                "maxMidi": 62
               },
               "maxAccidentals": 0,
               "presentation": "grand-staff"
@@ -3966,8 +4001,8 @@
             "params": {
               "clefs": ["treble", "bass"],
               "range": {
-                "minMidi": 57,
-                "maxMidi": 64
+                "minMidi": 52,
+                "maxMidi": 69
               },
               "maxAccidentals": 0,
               "presentation": "grand-staff"
@@ -4775,8 +4810,8 @@
       ]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "aural.l2.rhythm-detail.practice.exercises",
       "titleKey": "content.levelTwoRhythmDetail.lesson1",
       "skillIds": ["aural.simple-compound-pulse"],
@@ -4786,7 +4821,8 @@
             "type": "LISTENING_CHOICE",
             "params": {
               "question": "pulse-subdivision",
-              "tempos": [72, 90, 108]
+              "tempos": [72, 90, 108],
+              "variety": "extended"
             }
           },
           "count": 10
@@ -4794,8 +4830,8 @@
       ]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "aural.l2.rhythm-detail.apply.exercises",
       "titleKey": "content.levelTwoRhythmDetail.lesson2",
       "skillIds": ["aural.rhythm-completion"],
@@ -4805,7 +4841,8 @@
             "type": "LISTENING_CHOICE",
             "params": {
               "question": "rhythm-completion",
-              "tempos": [72, 90, 108]
+              "tempos": [72, 90, 108],
+              "variety": "extended"
             }
           },
           "count": 12
@@ -4954,8 +4991,8 @@
       ]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "history.l2.period-contexts.foundation.exercises",
       "titleKey": "content.levelTwoPeriodContexts.lesson0",
       "skillIds": ["history.medieval-renaissance"],
@@ -4965,7 +5002,8 @@
             "type": "CONTEXT_CHOICE",
             "params": {
               "topics": ["period-context"],
-              "years": [1250, 1550]
+              "years": [1150, 1250, 1320, 1480, 1520, 1550],
+              "features": "varied"
             }
           },
           "count": 8
@@ -4973,8 +5011,8 @@
       ]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "history.l2.period-contexts.practice.exercises",
       "titleKey": "content.levelTwoPeriodContexts.lesson1",
       "skillIds": ["history.baroque-classical"],
@@ -4984,7 +5022,8 @@
             "type": "CONTEXT_CHOICE",
             "params": {
               "topics": ["period-context"],
-              "years": [1720, 1780]
+              "years": [1650, 1690, 1720, 1775, 1780, 1790],
+              "features": "varied"
             }
           },
           "count": 10
@@ -4992,8 +5031,8 @@
       ]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "history.l2.period-contexts.apply.exercises",
       "titleKey": "content.levelTwoPeriodContexts.lesson2",
       "skillIds": ["history.romantic-modern"],
@@ -5003,7 +5042,8 @@
             "type": "CONTEXT_CHOICE",
             "params": {
               "topics": ["period-context"],
-              "years": [1850, 1950]
+              "years": [1845, 1850, 1870, 1955, 1965, 1980],
+              "features": "varied"
             }
           },
           "count": 12
@@ -8315,8 +8355,8 @@
     },
     {
       "id": "scales.l2.key-reading.exercises",
-      "contentVersion": 28,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "titleKey": "content.signatureReading.lessonTitle",
       "skillIds": ["key.signature-read-treble"],
       "exercises": [
@@ -8329,7 +8369,16 @@
               "fifths": [-2, -1, 0, 1, 2]
             }
           },
-          "count": 10
+          "count": 5
+        },
+        {
+          "spec": {
+            "type": "CONTEXT_CHOICE",
+            "params": {
+              "topics": ["signature-note"]
+            }
+          },
+          "count": 5
         }
       ]
     }
@@ -10394,8 +10443,8 @@
       ]
     },
     {
-      "contentVersion": 35,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.card-find",
       "titleKey": "content.clefsStart.findTitle",
       "bodyKey": "content.clefsStart.findBody",
@@ -11846,8 +11895,8 @@
       ]
     },
     {
-      "contentVersion": 13,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "aural.l2.rhythm-detail.card-complete",
       "titleKey": "content.levelTwoRhythmDetail.completeTitle",
       "bodyKey": "content.levelTwoRhythmDetail.completeBody",
@@ -12126,8 +12175,8 @@
       ]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "history.l2.period-contexts.card-medieval",
       "titleKey": "content.levelTwoPeriodContexts.medievalTitle",
       "bodyKey": "content.levelTwoPeriodContexts.medievalBody",
@@ -12140,8 +12189,8 @@
       ]
     },
     {
-      "contentVersion": 13,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "history.l2.period-contexts.card-renaissance",
       "titleKey": "content.levelTwoPeriodContexts.renaissanceTitle",
       "bodyKey": "content.levelTwoPeriodContexts.renaissanceBody",
@@ -12168,8 +12217,8 @@
       ]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "history.l2.period-contexts.card-baroque",
       "titleKey": "content.levelTwoPeriodContexts.baroqueTitle",
       "bodyKey": "content.levelTwoPeriodContexts.baroqueBody",
@@ -12182,8 +12231,8 @@
       ]
     },
     {
-      "contentVersion": 13,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "history.l2.period-contexts.card-classical",
       "titleKey": "content.levelTwoPeriodContexts.classicalTitle",
       "bodyKey": "content.levelTwoPeriodContexts.classicalBody",
@@ -12210,8 +12259,8 @@
       ]
     },
     {
-      "contentVersion": 13,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "history.l2.period-contexts.card-romantic",
       "titleKey": "content.levelTwoPeriodContexts.romanticTitle",
       "bodyKey": "content.levelTwoPeriodContexts.romanticBody",
@@ -12224,8 +12273,8 @@
       ]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "history.l2.period-contexts.card-since1900",
       "titleKey": "content.levelTwoPeriodContexts.since1900Title",
       "bodyKey": "content.levelTwoPeriodContexts.since1900Body",
@@ -14546,8 +14595,8 @@
     },
     {
       "id": "scales.l2.key-reading.card-scope",
-      "contentVersion": 38,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "titleKey": "content.signatureReading.scopeTitle",
       "skillIds": ["key.signature-read-treble"],
       "bodyKey": "content.signatureReading.scopeBody",
@@ -14877,8 +14926,8 @@
       ]
     },
     {
-      "contentVersion": 34,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.article",
       "titleKey": "content.pulseStart.articleTitle",
       "skillIds": ["rhythm.pulse", "rhythm.tempo", "rhythm.beat-group"],
@@ -16045,8 +16094,8 @@
       ]
     },
     {
-      "contentVersion": 35,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.article",
       "titleKey": "content.clefsStart.articleTitle",
       "skillIds": ["notation.bass-natural", "notation.grand-staff", "notation.octave-systems"],
@@ -17246,8 +17295,8 @@
       ]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "aural.l2.rhythm-detail.article",
       "titleKey": "content.levelTwoRhythmDetail.articleTitle",
       "skillIds": [
@@ -17547,8 +17596,8 @@
       ]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "history.l2.period-contexts.article",
       "titleKey": "content.levelTwoPeriodContexts.articleTitle",
       "skillIds": [
@@ -19530,8 +19579,8 @@
     },
     {
       "id": "scales.l2.key-reading.article",
-      "contentVersion": 40,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "titleKey": "content.signatureReading.articleTitle",
       "skillIds": ["key.signature-read-treble"],
       "sections": [
@@ -19616,8 +19665,8 @@
       "exerciseSetIds": ["notation.l1.staff.positions.exercises"]
     },
     {
-      "contentVersion": 40,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "notation.l1.staff.reading",
       "titleKey": "content.notationStart.readingLesson",
       "unitId": "notation.l1.staff",
@@ -19709,7 +19758,7 @@
     },
     {
       "contentVersion": 51,
-      "status": "freigegeben",
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.steady",
       "titleKey": "content.pulseStart.steadyLesson",
       "unitId": "rhythm.l1.pulse",
@@ -19723,7 +19772,7 @@
     },
     {
       "contentVersion": 51,
-      "status": "freigegeben",
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.tempo",
       "titleKey": "content.pulseStart.tempoLesson",
       "unitId": "rhythm.l1.pulse",
@@ -19736,8 +19785,8 @@
       "exerciseSetIds": ["rhythm.l1.pulse.tempo.exercises"]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "rhythm.l1.pulse.groups",
       "titleKey": "content.pulseStart.groupsLesson",
       "unitId": "rhythm.l1.pulse",
@@ -19915,8 +19964,8 @@
       "exerciseSetIds": ["intervals.l1.first-qualities.perfect.exercises"]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.pulse",
       "titleKey": "content.auralRhythmStart.lesson1",
       "unitId": "aural.l1.pulse-rhythm",
@@ -19943,8 +19992,8 @@
       "exerciseSetIds": ["aural.l1.pulse-rhythm.compare.exercises"]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "aural.l1.pulse-rhythm.choice",
       "titleKey": "content.auralRhythmStart.lesson3",
       "unitId": "aural.l1.pulse-rhythm",
@@ -20085,7 +20134,7 @@
     },
     {
       "contentVersion": 40,
-      "status": "freigegeben",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.bass",
       "titleKey": "content.clefsStart.bassLesson",
       "unitId": "notation.l2.clefs-registers",
@@ -20098,8 +20147,8 @@
       "exerciseSetIds": ["notation.l2.clefs-registers.bass.exercises"]
     },
     {
-      "contentVersion": 35,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.grand",
       "titleKey": "content.clefsStart.grandLesson",
       "unitId": "notation.l2.clefs-registers",
@@ -20113,7 +20162,7 @@
     },
     {
       "contentVersion": 35,
-      "status": "freigegeben",
+      "status": "in_pruefung",
       "id": "notation.l2.clefs-registers.names",
       "titleKey": "content.clefsStart.namesLesson",
       "unitId": "notation.l2.clefs-registers",
@@ -20337,8 +20386,8 @@
     },
     {
       "id": "scales.l2.key-reading.lesson",
-      "contentVersion": 38,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "titleKey": "content.signatureReading.lessonTitle",
       "unitId": "scales.l2.key-reading",
       "skillIds": ["key.signature-read-treble"],
@@ -20561,7 +20610,7 @@
     },
     {
       "contentVersion": 51,
-      "status": "freigegeben",
+      "status": "in_pruefung",
       "id": "aural.l2.rhythm-detail.foundation",
       "titleKey": "content.levelTwoRhythmDetail.lesson0",
       "unitId": "aural.l2.rhythm-detail",
@@ -20574,8 +20623,8 @@
       "exerciseSetIds": ["aural.l2.rhythm-detail.foundation.exercises"]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "aural.l2.rhythm-detail.practice",
       "titleKey": "content.levelTwoRhythmDetail.lesson1",
       "unitId": "aural.l2.rhythm-detail",
@@ -20588,8 +20637,8 @@
       "exerciseSetIds": ["aural.l2.rhythm-detail.practice.exercises"]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "aural.l2.rhythm-detail.apply",
       "titleKey": "content.levelTwoRhythmDetail.lesson2",
       "unitId": "aural.l2.rhythm-detail",
@@ -20688,8 +20737,8 @@
       "exerciseSetIds": ["aural.l2.triads.apply.exercises"]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "history.l2.period-contexts.foundation",
       "titleKey": "content.levelTwoPeriodContexts.lesson0",
       "unitId": "history.l2.period-contexts",
@@ -20702,8 +20751,8 @@
       "exerciseSetIds": ["history.l2.period-contexts.foundation.exercises"]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "history.l2.period-contexts.practice",
       "titleKey": "content.levelTwoPeriodContexts.lesson1",
       "unitId": "history.l2.period-contexts",
@@ -20716,8 +20765,8 @@
       "exerciseSetIds": ["history.l2.period-contexts.practice.exercises"]
     },
     {
-      "contentVersion": 51,
-      "status": "freigegeben",
+      "contentVersion": 52,
+      "status": "in_pruefung",
       "id": "history.l2.period-contexts.apply",
       "titleKey": "content.levelTwoPeriodContexts.lesson2",
       "unitId": "history.l2.period-contexts",

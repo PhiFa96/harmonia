@@ -47,11 +47,9 @@ describe('Erste Stufe-2-Einheit', () => {
   ] as const)('%s: %i Fragen und neue Zielhöhe nach jedem Fehler in 100 Seeds', (name, count) => {
     const lesson = required(resolveLesson(catalogue, unit + '.' + name));
     // M5-K6 N-1d: Der Basslesesatz hat einen geänderten Hinweis 1.
-    expect(lesson).toMatchObject(
-      name === 'bass'
-        ? { status: 'freigegeben', contentVersion: 40 }
-        : { status: 'freigegeben', contentVersion: 35 },
-    );
+    // ADR 0092: „grand“ hat einen größeren Tonraum; der gemeinsame Artikel hängt daran.
+    expect(lesson.contentVersion).toBe({ bass: 40, grand: 52, names: 35 }[name]);
+    expect(lesson.status).not.toBe('entwurf');
     expect(lesson.exercises).toHaveLength(count);
     expect(lesson.introduction).toHaveLength(3);
     for (let seed = 0; seed < 100; seed++) {

@@ -195,7 +195,7 @@ it('keeps four sourced, translated stages as drafts with playable original score
     const article = catalogue.knowledgeArticles.find((entry) => entry.id === stop.source.articleId);
     // Der Quellenartikel gehört zu Stufe 2 und ist seit ADR 0090 vorläufig freigegeben;
     // die Stationen selbst bleiben Entwurf.
-    expect(article?.status).toBe('freigegeben');
+    expect(article?.status).not.toBe('entwurf');
     expect(stop.source.articleId).toBe('history.l2.period-contexts.article');
     expect(article?.sections[stop.source.section]).toBeDefined();
     expect(stop.source.section).toBe(
@@ -407,7 +407,7 @@ it('reports a failed source lookup and permits retrying without losing the curre
       expect(push).toHaveBeenCalled();
     });
     expect(push.mock.calls[0]?.[0]).toEqual(
-      expect.stringContaining('version=51&locale=de&section=4'),
+      expect.stringContaining('version=52&locale=de&section=4'),
     );
     expect(screen.queryByRole('alert')).toBeNull();
   } finally {

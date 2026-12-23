@@ -158,7 +158,7 @@ describe('Pulslektionen mit Audio-Uhr im Spieler', () => {
       const saved = required(mockSave.mock.calls[0]?.[0]);
       expect(saved.session.lesson).toMatchObject({
         id: `rhythm.l1.pulse.${name}`,
-        contentVersion: 51,
+        contentVersion: name === 'groups' ? 52 : 51,
       });
       expect(saved.summary).toMatchObject({ answered: count, correct: count });
       expect(saved.session.initial.records.map((record) => record.result.answer)).toEqual(

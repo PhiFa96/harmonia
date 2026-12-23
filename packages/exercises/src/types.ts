@@ -158,6 +158,8 @@ export type ListeningQuestion =
 export interface ListeningParams {
   readonly question: ListeningQuestion;
   readonly tempos?: readonly number[];
+  /** Mehr Rhythmen, Gruppen und Klanghöhen (ADR 0092); ohne Angabe bleibt die alte Ziehung. */
+  readonly variety?: 'extended';
 }
 export interface ListeningItem {
   readonly type: 'LISTENING_CHOICE';

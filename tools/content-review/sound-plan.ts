@@ -84,7 +84,7 @@ export function expectedSound(cue: SoundCue): ExpectedSound {
         start += 0.75;
       }
       const compound =
-        source.question === 'pulse-subdivision' && clip.staves[0]?.timeSignature.numerator === 6;
+        source.question === 'pulse-subdivision' && clip.staves[0]?.timeSignature.denominator === 8;
       const meta = scoreTimeline(clip, {
         bpm: source.bpm,
         ...(compound ? { beat: duration('quarter', 1) } : {}),

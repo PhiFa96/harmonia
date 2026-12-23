@@ -88,7 +88,7 @@ describe('key-signature reading without a bass-clef prerequisite (C8)', () => {
     expect(publicCatalogue(catalogue).units.some((unit) => unit.id === unitId)).toBe(true);
   });
 
-  it('uses ten treble-only recognition questions, with independent C/G/D/F/B-flat answers', () => {
+  it('uses five key and five note questions in treble clef, with independent C/G/D/F/B-flat answers', () => {
     const lesson = resolveLesson(catalogue, lessonId);
     if (!lesson) throw Error('Missing signature reading lesson');
     const answers = new Map([
@@ -99,11 +99,26 @@ describe('key-signature reading without a bass-clef prerequisite (C8)', () => {
       [2, 'D'],
     ]);
     const covered = new Set<number>();
+    let notes = 0;
     for (let seed = 0; seed < 100; seed++) {
       const session = createLessonSession(lesson, seed);
       expect(createLessonSession(lesson, seed)).toEqual(session);
       expect(session.initial.items).toHaveLength(10);
       for (const item of session.initial.items) {
+        if (item.type === 'CONTEXT_CHOICE' && item.source.kind === 'score') {
+          // ADR 0092: note under a signature; the expected spelling comes from this table.
+          const staff = item.source.score.staves[0];
+          const fifths = staff?.keySignature.fifths ?? 9;
+          const signs = { '-2': 'BE', '-1': 'B', '0': '', '1': 'F', '2': 'FC' }[String(fifths)];
+          const event = staff?.measures[0]?.voices[0]?.events[0];
+          if (signs === undefined || event?.kind !== 'note') throw Error('Unexpected source');
+          const { letter, octave } = event.pitch;
+          const sign = signs.includes(letter) ? (fifths > 0 ? '#' : 'b') : '';
+          expect(staff?.clef).toBe('treble');
+          expect(expectedAnswer(item)).toBe(`pitch:${letter}${sign}${String(octave)}`);
+          notes++;
+          continue;
+        }
         if (item.type !== 'KEYSIG_IDENTIFY') throw Error('Not a reading question');
         const fifths = keyFifths(item.key);
         covered.add(fifths);
@@ -116,6 +131,7 @@ describe('key-signature reading without a bass-clef prerequisite (C8)', () => {
           expect(evaluateExercise(item, choice).correct).toBe(choice === answer);
       }
     }
+    expect(notes).toBe(500);
     expect([...covered].sort((a, b) => a - b)).toEqual([-2, -1, 0, 1, 2]);
   });
 

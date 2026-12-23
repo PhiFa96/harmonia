@@ -326,6 +326,14 @@ function contextual(item, checks) {
   switch (topic) {
     case 'accidental-scope':
       return `pitch:${scientific(events(score)[source.target].pitch)}`;
+    case 'signature-note': {
+      // Eigene Reihenfolge der Vorzeichen, nicht die Tabelle der Theorie-Engine.
+      const count = score.staves[0].keySignature.fifths;
+      const order = count > 0 ? 'FCGDAEB' : 'BEADGCF';
+      const [shown] = notes();
+      const altered = order.slice(0, Math.abs(count)).includes(shown.letter);
+      return `pitch:${scientific({ ...shown, alter: altered ? Math.sign(count) : 0 })}`;
+    }
     case 'enharmonic-spelling': {
       const original = notes()[0];
       return (
@@ -388,6 +396,7 @@ function contextual(item, checks) {
 function listening(item) {
   const [first, second] = item.clips;
   switch (item.question) {
+    case 'rhythm-choice':
     case 'rhythm-choice-dotted':
     case 'rhythm-completion': {
       const cut = item.question === 'rhythm-completion' ? totalTicks(item.promptScore) : 0;
@@ -399,9 +408,12 @@ function listening(item) {
       );
       return `listening:option:${index + 1}`;
     }
+    case 'pulse':
     case 'pulse-subdivision': {
-      const heights = pitches(first).map(midi);
-      return `listening:subdivision:${heights.indexOf(heights[0], 1)}`;
+      // Pulsgruppen klingen lückenlos nacheinander; ein Ausschnitt ist genau eine Gruppe.
+      const heights = item.clips.flatMap((clip) => pitches(clip).map(midi));
+      const kind = item.question === 'pulse' ? 'pulse' : 'subdivision';
+      return `listening:${kind}:${heights.indexOf(heights[0], 1)}`;
     }
     case 'scale-mode': {
       const heights = pitches(first).map(midi);

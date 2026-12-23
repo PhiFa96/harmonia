@@ -159,6 +159,7 @@ export const exerciseSpecSchema = z
           .object({
             topics: z.array(z.enum(CONTEXT_TOPICS)).nonempty(),
             years: z.array(z.number().int()).nonempty().optional(),
+            features: z.literal('varied').optional(),
             modes: z
               .array(z.enum(['major', 'minor']))
               .nonempty()
@@ -178,6 +179,7 @@ export const exerciseSpecSchema = z
           .object({
             question: z.enum(LISTENING_QUESTIONS),
             tempos: z.array(z.number().int().min(60).max(120)).nonempty().optional(),
+            variety: z.literal('extended').optional(),
           })
           .strict(),
       })
@@ -343,6 +345,7 @@ export const exerciseSpecSchema = z
           topics: value.params.topics,
           ...(value.params.rhythmNotation ? { rhythmNotation: value.params.rhythmNotation } : {}),
           ...(value.params.years ? { years: value.params.years } : {}),
+          ...(value.params.features ? { features: value.params.features } : {}),
           ...(value.params.modes ? { modes: value.params.modes } : {}),
           ...(value.params.rootPosition === undefined
             ? {}
@@ -357,6 +360,7 @@ export const exerciseSpecSchema = z
         params: {
           question: value.params.question,
           ...(value.params.tempos ? { tempos: value.params.tempos } : {}),
+          ...(value.params.variety ? { variety: value.params.variety } : {}),
         },
       };
     if (value.type === 'KNOWLEDGE_MC')

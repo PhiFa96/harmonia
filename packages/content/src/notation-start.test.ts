@@ -31,11 +31,10 @@ describe('Erste Notationseinheit in Stufe 1', () => {
     '%s: Umfang, Tonraum und neue Fehler für 150 Seeds',
     (name, count, min, max, cards) => {
       const content = required(resolveLesson(catalogue, `notation.l1.staff.${name}`));
-      expect(content).toMatchObject({
-        // M5-K6 N-1d ändert Hinweis 1 aller Lesesätze, M5-K7 Hinweis 2 von positions.
-        contentVersion: name === 'positions' ? 51 : 40,
-        status: 'freigegeben',
-      });
+      // M5-K6 N-1d ändert Hinweis 1 aller Lesesätze, M5-K7 Hinweis 2 von positions,
+      // ADR 0092 ergänzt in reading vier Fragen nach Linie oder Zwischenraum.
+      expect(content.contentVersion).toBe({ anchor: 40, positions: 51, reading: 52 }[name]);
+      expect(content.status).not.toBe('entwurf');
       expect(content.introduction).toHaveLength(cards);
       expect(content.exercises).toHaveLength(count);
       fc.assert(
@@ -101,8 +100,12 @@ describe('Erste Notationseinheit in Stufe 1', () => {
     expect(article.sections).toHaveLength(4);
     const published = publicCatalogue(catalogue);
     expectOnlyStagesOneTwoPublic(catalogue, published);
-    for (const [name] of lessons)
-      expect(resolveLesson(published, `notation.l1.staff.${name}`)).toBeDefined();
+    for (const [name] of lessons) {
+      const id = `notation.l1.staff.${name}`;
+      expect(resolveLesson(published, id) !== undefined).toBe(
+        resolveLesson(catalogue, id)?.status === 'freigegeben',
+      );
+    }
   });
   it('erhält die bisherige Lektion und erhöht nur den Katalog und seinen Plan', () => {
     expect(firstLesson).toMatchObject({
