@@ -33,11 +33,17 @@ it('offers „Widerruf bestätigen“ only after review and shows a receipt with
   );
   expect(screen.queryByRole('button', { name: 'Widerruf bestätigen' })).toBeNull();
   await fireEvent.changeText(screen.getByLabelText('Vollständiger Name'), 'Erika Muster');
-  await fireEvent.changeText(screen.getByLabelText('E-Mail-Adresse für die Eingangsbestätigung'), 'erika@example.org');
+  await fireEvent.changeText(
+    screen.getByLabelText('E-Mail-Adresse für die Eingangsbestätigung'),
+    'erika@example.org',
+  );
   await fireEvent.press(screen.getByRole('button', { name: 'Weiter' }));
   // Ohne Vertragsangabe keine Bestätigung.
   expect(screen.getByRole('alert')).toBeTruthy();
-  await fireEvent.changeText(screen.getByLabelText('Welchen Vertrag widerrufst du?'), 'Bestellung 4711');
+  await fireEvent.changeText(
+    screen.getByLabelText('Welchen Vertrag widerrufst du?'),
+    'Bestellung 4711',
+  );
   await fireEvent.press(screen.getByRole('button', { name: 'Weiter' }));
   await fireEvent.press(screen.getByRole('button', { name: 'Widerruf bestätigen' }));
   await waitFor(() => {
