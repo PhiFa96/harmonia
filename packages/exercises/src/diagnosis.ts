@@ -20,6 +20,7 @@ import {
   keyFromFifths,
   keyName,
   keySignature,
+  LETTERS,
   midi,
   parseInterval,
   parsePitch,
@@ -58,6 +59,7 @@ import {
 } from './tonality.ts';
 import type {
   ChordItem,
+  ExerciseClef,
   Evaluation,
   ExerciseItem,
   IntervalItem,
@@ -154,11 +156,32 @@ function noteFinding(item: NoteItem, answer: string, locale: TextLocale): Findin
     const distance = Math.abs(diatonicIndex(chosen as Pitch) - diatonicIndex(correct as Pitch));
     if (distance === 1) return { key: 'diagnosis.noteNeighbour', values: labels };
     if (distance === 2) return { key: 'diagnosis.noteThird', values: labels };
-    return undefined;
+    return clefPathFinding(item, labels.correct, locale);
   }
   if (steps === 1 || steps === 6) return { key: 'diagnosis.noteNeighbour', values: labels };
   if (steps === 2 || steps === 5) return { key: 'diagnosis.noteThird', values: labels };
-  return undefined;
+  return clefPathFinding(item, labels.correct, locale);
+}
+/** Ton, dessen Linie der Schlüssel selbst festlegt. */
+const CLEF_NOTES: Readonly<Record<ExerciseClef, Pitch>> = {
+  treble: { letter: 'G', alter: 0, octave: 4 },
+  bass: { letter: 'F', alter: 0, octave: 3 },
+};
+/** Weit daneben hilft kein Vergleich mit der eigenen Antwort, sondern ein sicherer Weg zur Note. */
+function clefPathFinding(item: NoteItem, correct: string, locale: TextLocale): Finding {
+  const start = diatonicIndex(CLEF_NOTES[item.clef]),
+    end = diatonicIndex(item.pitch);
+  if (start === end) return { key: 'diagnosis.noteOnClefLine', values: { correct } };
+  const path = Array.from(
+    { length: Math.abs(end - start) + 1 },
+    (_, index) => LETTERS[mod7(start + Math.sign(end - start) * index)],
+  )
+    .flatMap((letter) => (letter ? [plainName({ letter, alter: 0 }, locale)] : []))
+    .join(' – ');
+  return {
+    key: item.clef === 'treble' ? 'diagnosis.noteFromTreble' : 'diagnosis.noteFromBass',
+    values: { path, correct },
+  };
 }
 
 function intervalDiagnosis(

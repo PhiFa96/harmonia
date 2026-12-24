@@ -2525,6 +2525,12 @@ export const enUS = {
       'That was close: {{chosen}} is right next to {{correct}}. Count the $t(glossary:staffLine_other) and $t(glossary:staffSpace_other) one by one.',
     noteThird:
       '{{chosen}} and {{correct}} are two letter names apart. Moving from one $t(glossary:staffLine_one) to the next is always two steps, because there is a $t(glossary:staffSpace_one) in between.',
+    noteOnClefLine:
+      'The clef itself sets this $t(glossary:staffLine_one). The note here is {{correct}}. Remember it as your starting point for all other notes.',
+    noteFromTreble:
+      'In the $t(glossary:trebleClef_one), the second $t(glossary:staffLine_one) from the bottom is G. From there, step through every line and every $t(glossary:staffSpace_one): {{path}}. The note here is {{correct}}.',
+    noteFromBass:
+      'In the $t(glossary:bassClef_one), the second $t(glossary:staffLine_one) from the top is F. From there, step through every line and every $t(glossary:staffSpace_one): {{path}}. The note here is {{correct}}.',
     numberShort:
       'Your number is one too small. For the interval number, count both the first and the last note.',
     numberLong:

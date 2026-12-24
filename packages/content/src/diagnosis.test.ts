@@ -45,6 +45,19 @@ describe('Diagnose falscher Antworten über den Katalog', () => {
       }
     expect(count).toBeGreaterThan(1000);
   });
+  it('erklärt jeden falsch gelesenen Notennamen im Notensystem', () => {
+    let count = 0;
+    for (const { item, answer } of wrongAnswers()) {
+      if (item.type !== 'NOTE_NAME' || item.question || item.presentation) continue;
+      count++;
+      for (const locale of LOCALES)
+        expect(
+          diagnoseAnswer(item, evaluateExercise(item, answer), locale)?.message,
+          `${answer} statt ${expectedAnswer(item)}`,
+        ).toBeTruthy();
+    }
+    expect(count).toBeGreaterThan(50);
+  });
   it('spielt im Vergleich genau das gewählte und das richtige Intervall', () => {
     let count = 0;
     for (const { item, answer } of wrongAnswers()) {
