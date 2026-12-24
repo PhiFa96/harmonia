@@ -1,6 +1,7 @@
 // Knopf: sechs Varianten, zwei Größen. Alle außer „ghost“ sind Tasten mit Unterkante (key-surface.tsx).
 
-import type { StyleProp, ViewStyle } from 'react-native';
+import type { Ref } from 'react';
+import type { StyleProp, ViewInstance, ViewStyle } from 'react-native';
 import { Platform, StyleSheet, Text } from 'react-native';
 
 import type { ColorTokens } from '../tokens.ts';
@@ -14,6 +15,8 @@ import { useUiTheme } from './theme.tsx';
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'success' | 'danger' | 'hero';
 
 export interface ButtonProps {
+  /** Ziel für den Fokus, z. B. „Weiter“ nach dem Prüfen */
+  readonly ref?: Ref<ViewInstance>;
   readonly label: string;
   /** Vollständige Beschriftung für assistive Eingaben; Standard: sichtbares label. */
   readonly accessibilityLabel?: string;
@@ -23,7 +26,7 @@ export interface ButtonProps {
   /** large: 56 pt (Hauptaktion), medium: 48 pt. Standard: large */
   readonly size?: 'large' | 'medium';
   readonly disabled?: boolean;
-  /** Auswahlzustand bei Knöpfen für eine feste Auswahl. */
+  /** Auswahlzustand bei Knöpfen für eine feste Auswahl: Die gewählte Taste bleibt gedrückt. */
   readonly selected?: boolean;
   /** Symbol vor der Beschriftung */
   readonly icon?: IconName;
@@ -39,9 +42,12 @@ interface Look {
   readonly edge?: string;
 }
 
-function look(variant: ButtonVariant, c: ColorTokens, disabled: boolean): Look {
+function look(variant: ButtonVariant, c: ColorTokens, disabled: boolean, chosen: boolean): Look {
   if (disabled) {
     return { face: variant === 'ghost' ? 'transparent' : c.sunken, foreground: c.textMuted };
+  }
+  if (chosen) {
+    return { face: c.primarySoft, foreground: c.primaryText, border: c.primary, edge: c.primary };
   }
   switch (variant) {
     case 'primary':
@@ -65,6 +71,7 @@ function look(variant: ButtonVariant, c: ColorTokens, disabled: boolean): Look {
 }
 
 export function Button({
+  ref,
   label,
   accessibilityLabel = label,
   onPress,
@@ -78,9 +85,10 @@ export function Button({
   testID,
 }: ButtonProps) {
   const { colors } = useUiTheme();
-  const { face, foreground, border, edge } = look(variant, colors, disabled);
+  const { face, foreground, border, edge } = look(variant, colors, disabled, selected === true);
   return (
     <KeySurface
+      ref={ref}
       role="button"
       aria-label={accessibilityLabel}
       aria-disabled={disabled}
@@ -96,6 +104,7 @@ export function Button({
       face={face}
       edge={edge}
       border={border}
+      held={selected === true && !disabled}
       style={[
         styles.base,
         { minHeight: size === 'large' ? TOUCH.buttonLarge : TOUCH.buttonMedium },

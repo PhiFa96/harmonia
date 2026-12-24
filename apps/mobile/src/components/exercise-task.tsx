@@ -23,18 +23,10 @@ import {
 import { engineLanguage } from '@harmonia/i18n';
 import { layoutScore, describeScore } from '@harmonia/notation';
 import { ScoreView, GrandStaffView } from '@harmonia/notation/native';
-import { RADIUS, SPACE } from '@harmonia/ui';
-import {
-  AppText,
-  Button,
-  Card,
-  FeedbackBanner,
-  MusicText,
-  ProgressBar,
-  useUiTheme,
-} from '@harmonia/ui/native';
-import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { SPACE } from '@harmonia/ui';
+import { AppText, Button, Card, useUiTheme } from '@harmonia/ui/native';
+import { router } from 'expo-router';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ViewInstance, ScrollViewInstance } from 'react-native';
@@ -42,6 +34,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { useMusicLocale } from '@/i18n';
 import { useSettings } from '@/state/settings';
 import { AnswerDiagnosisCard } from './answer-diagnosis';
+import { Arrive } from './arrive';
 import { ExerciseChoices } from './exercise-choices';
 import { ChordAnswerInput } from './chord-answer-input';
 import { DictationAnswerInput } from './dictation-answer-input';
@@ -55,9 +48,14 @@ import { DurationQuestion } from './duration-question';
 import { KeyboardExample } from './keyboard-example';
 import { MatchAnswerInput, OrderAnswerInput } from './knowledge-answer-input';
 import { playAnswerSound } from '@/audio/answer-sounds';
+import { ListenStage } from './listen-stage';
+import { PromptText } from './prompt-text';
 import { ScoreScroll } from './score-scroll';
+import { CheckDock, FeedbackDock } from './task-dock';
+import { TaskProgress } from './task-progress';
 import { feedbackCanPlay, questionMedium } from '@/exercises/exercise-media';
 import { useExercisePlayback } from './use-exercise-playback';
+import { useReveal } from './use-reveal';
 import { openTaskTutor } from '@/tutor/state';
 import { taskTutorScore } from '@/tutor/context';
 
@@ -75,6 +73,8 @@ interface Props {
   readonly progressText: string;
   readonly progressLabel: string;
   readonly progressValue?: number;
+  /** Woher die Aufgabe stammt, z. B. „Bekanntes festigen“; steht neben dem Zähler. */
+  readonly progressNote?: string;
   readonly hearingPausedText: string;
   readonly continueLabel: string;
   /** Hilfe nach einer falschen Antwort, z. B. die passende Wissenskarte. */
@@ -100,6 +100,7 @@ export function ExerciseTask({
   progressText,
   progressLabel,
   progressValue,
+  progressNote,
   hearingPausedText,
   continueLabel,
   afterMistake,
@@ -113,7 +114,7 @@ export function ExerciseTask({
   const { t } = useTranslation();
   const locale = useMusicLocale();
   const music = useSettings();
-  const { colors, reduceMotion } = useUiTheme();
+  const { colors } = useUiTheme();
   const media = useMemo(() => feedbackMedia(item), [item]);
   const result = session.result;
   // Die Kadenzfrage braucht den Tonika-Dreiklang vorab; danach genügt die Akkordfolge selbst.
@@ -151,8 +152,9 @@ export function ExerciseTask({
     );
     router.push('/tutor-task');
   };
-  const feedbackRegion = useRef<ViewInstance>(null);
-  const revealMistake = useRef(false);
+  // Nach dem Prüfen wird die Leiste unten höher: Antworten und Erklärung rücken wieder ins Bild.
+  const review = useRef<ViewInstance>(null);
+  useReveal(scroll, review, scrollAfterCheck && result !== undefined);
   const [scoreWidth, setScoreWidth] = useState(0);
   const semitoneRange = useMemo(
     () =>
@@ -176,542 +178,484 @@ export function ExerciseTask({
     rhythmWidth && scoreWidth
       ? Math.min(14, Math.max(1, scoreWidth - 2 * SPACE.s - 2) / rhythmWidth)
       : 14;
-  useFocusEffect(
-    useCallback(() => {
-      if (result && Platform.OS === 'web')
-        (feedbackRegion.current as unknown as HTMLElement | null)
-          ?.querySelector<HTMLElement>('[data-testid="exercise-next"]')
-          ?.focus({ preventScroll: true });
-    }, [result]),
-  );
+  const checkDisabled =
+    interactionDisabled ||
+    answer === null ||
+    !evaluateExercise(item, answer).validAnswer ||
+    (item.type !== 'RHYTHM_TAP' && isAuralExercise(item) && !audio.heard && session.hintLevel < 3);
+  const check = () => {
+    if (checkDisabled) return;
+    audio.stop();
+    onCheck(answer);
+  };
   return (
     <>
-      <AppText variant="small" tone="muted">
-        {progressText}
-      </AppText>
-      <ProgressBar
-        value={
-          progressValue ?? (session.records.length + session.skipped.length) / session.items.length
-        }
+      <TaskProgress
+        session={session}
+        value={progressValue}
         label={progressLabel}
-        valueText={progressText}
+        text={progressText}
+        note={progressNote}
       />
       {session.skipAural ? (
         <AppText variant="footnote" tone="muted" aria-live="polite">
           {hearingPausedText}
         </AppText>
       ) : null}
-      <View
-        ref={question}
-        testID="exercise-question"
-        aria-label={prompt}
-        {...(Platform.OS === 'web' ? { tabIndex: -1 } : {})}
-      >
-        {!music.sound ? (
-          <View>
-            <AppText>{t('profile.soundDisabled')}</AppText>
-            <Button
-              label={t('profile.enableSound')}
-              onPress={() => {
-                music.setSound(true);
-              }}
-            />
-          </View>
-        ) : null}
-        <AppText variant="overline" tone="muted">
-          {t(
-            item.type === 'RHYTHM_TAP' && item.presentation === 'pulse'
-              ? 'exercise.type_PULSE_TAP'
-              : item.type === 'METER_IDENTIFY' && item.presentation === 'pickup'
-                ? 'exercise.type_PICKUP_IDENTIFY'
-                : isIntervalReadingItem(item)
-                  ? `exercise.type_interval_${item.question}`
-                  : item.type === 'FUNCTION_ANALYSIS' && item.notation === 'function'
-                    ? 'exercise.type_FUNCTION_ANALYSIS_function'
-                    : `exercise.type_${item.type}`,
-          )}
-        </AppText>
-        <MusicText variant="title2">{prompt}</MusicText>
-      </View>
-      {item.type === 'CONTEXT_CHOICE' ? (
-        <Card>
-          <ContextQuestion item={item} />
-        </Card>
-      ) : item.type === 'KNOWLEDGE_MC' && item.presentation ? (
-        <Card>
-          <DurationQuestion item={item} />
-        </Card>
-      ) : item.type === 'RHYTHM_TAP' && item.presentation === 'pulse' ? (
-        <Card>
-          <PulseExample item={item} />
-        </Card>
-      ) : questionView === 'none' ? null : questionView === 'score' && 'score' in item ? (
-        <Card
-          padding={SPACE.s}
-          onLayout={(event) => {
-            setScoreWidth(event.nativeEvent.layout.width);
-          }}
-        >
-          <ScoreScroll contentContainerStyle={styles.score}>
-            <View accessible role="img" aria-label={exerciseDescription(item, locale)}>
-              <View aria-hidden importantForAccessibility="no-hide-descendants">
-                {item.type === 'KEY_FIND' && item.presentation === 'grand-staff' ? (
-                  <GrandStaffView score={item.score} staffSpace={staffSpace} color={colors.text} />
-                ) : (
-                  <ScoreView
-                    score={item.score}
-                    staffSpace={staffSpace}
-                    color={colors.text}
-                    describeOptions={engineLanguage(locale)}
-                    layoutOptions={{ endBarline: 'final' }}
-                  />
-                )}
-              </View>
-            </View>
-          </ScoreScroll>
-          {semitoneRange ? (
-            <View testID="interval-semitone-keyboard" style={{ marginTop: SPACE.m }}>
-              <KeyboardExample score={item.score} range={semitoneRange} />
-            </View>
-          ) : null}
-        </Card>
-      ) : isVoiceItem(item) ? null : (
-        <Card>
-          <AppText tone="muted">{t('exercise.headphones')}</AppText>
+      {!music.sound ? (
+        <Card style={styles.soundOff}>
+          <AppText>{t('profile.soundDisabled')}</AppText>
           <Button
+            size="medium"
+            variant="secondary"
             icon="speaker"
-            label={
-              audio.playing
-                ? t('exercise.stop')
-                : audio.heard
-                  ? t('exercise.replay')
-                  : t('exercise.play')
-            }
-            onPress={
-              audio.playing
-                ? audio.stop
-                : () => {
-                    void audio.play();
-                  }
-            }
-            style={styles.audioButton}
+            label={t('profile.enableSound')}
+            onPress={() => {
+              music.setSound(true);
+            }}
           />
         </Card>
-      )}
-      {item.type === 'LISTENING_CHOICE' && item.promptScore ? (
-        <Card>
-          <AppText>{t('exercise.listeningOutline')}</AppText>
-          <ScoreScroll>
-            <ScoreView
-              score={item.promptScore}
-              staffSpace={14}
-              color={colors.text}
-              describeOptions={engineLanguage(locale)}
-              layoutOptions={{ endBarline: 'none' }}
-            />
-          </ScoreScroll>
-        </Card>
       ) : null}
-      {item.type === 'LISTENING_CHOICE' &&
-      (item.candidates || result || session.hintLevel === 3) ? (
-        <View style={{ gap: SPACE.s }} testID="listening-scores">
-          {(item.candidates ?? item.clips).map((score, index) => (
-            <Card
-              key={index}
-              padding={SPACE.s}
-              onLayout={(event) => {
-                setScoreWidth(event.nativeEvent.layout.width);
-              }}
-            >
-              <AppText variant="small">
-                {t(
-                  item.candidates
-                    ? item.question === 'rhythm-completion'
-                      ? 'exercise.listeningCell'
-                      : 'exercise.listeningOption'
-                    : 'exercise.listeningClip',
-                  {
-                    count: index + 1,
-                  },
-                )}
-              </AppText>
-              <ScoreScroll>
-                <View
-                  accessible
-                  role="img"
-                  aria-label={describeScore(score, engineLanguage(locale))
-                    .map((e) => e.text)
-                    .join('; ')}
-                >
-                  <View aria-hidden importantForAccessibility="no-hide-descendants">
+      <Arrive key={`${String(session.index)}:${itemVariantKey(item)}`} style={styles.task}>
+        <View
+          ref={question}
+          testID="exercise-question"
+          aria-label={prompt}
+          style={styles.question}
+          {...(Platform.OS === 'web' ? { tabIndex: -1 } : {})}
+        >
+          <AppText variant="overline" tone="muted">
+            {t(
+              item.type === 'RHYTHM_TAP' && item.presentation === 'pulse'
+                ? 'exercise.type_PULSE_TAP'
+                : item.type === 'METER_IDENTIFY' && item.presentation === 'pickup'
+                  ? 'exercise.type_PICKUP_IDENTIFY'
+                  : isIntervalReadingItem(item)
+                    ? `exercise.type_interval_${item.question}`
+                    : item.type === 'FUNCTION_ANALYSIS' && item.notation === 'function'
+                      ? 'exercise.type_FUNCTION_ANALYSIS_function'
+                      : `exercise.type_${item.type}`,
+            )}
+          </AppText>
+          <PromptText>{prompt}</PromptText>
+        </View>
+        {item.type === 'CONTEXT_CHOICE' ? (
+          <Card>
+            <ContextQuestion item={item} />
+          </Card>
+        ) : item.type === 'KNOWLEDGE_MC' && item.presentation ? (
+          <Card>
+            <DurationQuestion item={item} />
+          </Card>
+        ) : item.type === 'RHYTHM_TAP' && item.presentation === 'pulse' ? (
+          <Card>
+            <PulseExample item={item} />
+          </Card>
+        ) : questionView === 'none' ? null : questionView === 'score' && 'score' in item ? (
+          <Card
+            padding={SPACE.s}
+            onLayout={(event) => {
+              setScoreWidth(event.nativeEvent.layout.width);
+            }}
+          >
+            <ScoreScroll contentContainerStyle={styles.score}>
+              <View accessible role="img" aria-label={exerciseDescription(item, locale)}>
+                <View aria-hidden importantForAccessibility="no-hide-descendants">
+                  {item.type === 'KEY_FIND' && item.presentation === 'grand-staff' ? (
+                    <GrandStaffView
+                      score={item.score}
+                      staffSpace={staffSpace}
+                      color={colors.text}
+                    />
+                  ) : (
                     <ScoreView
-                      score={score}
-                      staffSpace={
-                        scoreWidth
-                          ? Math.min(
-                              14,
-                              Math.max(1, scoreWidth - 2 * SPACE.s - 2) /
-                                (layoutScore(score, { endBarline: 'final' }).width + 2),
-                            )
-                          : 14
-                      }
+                      score={item.score}
+                      staffSpace={staffSpace}
                       color={colors.text}
                       describeOptions={engineLanguage(locale)}
-                      layoutOptions={
-                        item.question === 'rhythm-completion'
-                          ? { endBarline: 'none', showTimeSignature: false }
-                          : { endBarline: 'final' }
-                      }
+                      layoutOptions={{ endBarline: 'final' }}
                     />
-                  </View>
+                  )}
                 </View>
-              </ScoreScroll>
-            </Card>
-          ))}
-        </View>
-      ) : null}
-      {pickup && scoreWidth > 0 && pickupWidth > scoreWidth - 2 * SPACE.s - 2 ? (
-        <AppText variant="footnote" tone="muted">
-          {t('exercise.pickupScroll')}
-        </AppText>
-      ) : null}
-      {isAuralExercise(item) && !isVoiceItem(item) && !result ? (
-        <Button
-          size="medium"
-          variant="ghost"
-          label={t('exercise.noHearing')}
-          onPress={() => {
-            audio.stop();
-            onSkip();
-          }}
-        />
-      ) : null}
-      {(isVoiceItem(item) || item.type === 'CHOIR_PART') && !result && onSkipVoice ? (
-        <Button
-          variant="ghost"
-          label={t('voice.skip')}
-          onPress={() => {
-            audio.stop();
-            onSkipVoice();
-          }}
-        />
-      ) : null}
-      {audio.error ? (
-        <AppText tone="danger" aria-live="polite">
-          {t('exercise.audioError')}
-        </AppText>
-      ) : null}
-      {item.type === 'CHOIR_PART' ? (
-        <ChoirAnswerInput
-          key={`${String(session.index)}:${itemVariantKey(item)}`}
-          item={item}
-          answer={answer}
-          {...(result ? { result } : {})}
-          disabled={interactionDisabled}
-          onSelect={onSelect}
-          {...(hintsAllowed
-            ? {
-                onInspect: () => {
-                  if (session.hintLevel === 0) onHint();
-                },
-              }
-            : {})}
-        />
-      ) : item.type === 'VOICE_LEADING' ? (
-        <VoiceLeadingAnswerInput
-          key={`${String(session.index)}:${itemVariantKey(item)}`}
-          item={item}
-          answer={answer}
-          {...(result ? { result } : {})}
-          showSolution={!!result || session.hintLevel === 3}
-          disabled={interactionDisabled}
-          {...(hintsAllowed
-            ? {
-                onInspect: () => {
-                  if (session.hintLevel === 0) onHint();
-                },
-              }
-            : {})}
-          onSelect={onSelect}
-        />
-      ) : item.type === 'MATCH' ? (
-        <MatchAnswerInput
-          key={`${String(session.index)}:${itemVariantKey(item)}`}
-          item={item}
-          answer={answer}
-          {...(result ? { result } : {})}
-          onSelect={onSelect}
-        />
-      ) : item.type === 'ORDER' ? (
-        <OrderAnswerInput
-          key={`${String(session.index)}:${itemVariantKey(item)}`}
-          item={item}
-          answer={answer}
-          {...(result ? { result } : {})}
-          onSelect={onSelect}
-        />
-      ) : item.type === 'RHYTHM_TAP' ? (
-        <RhythmAnswerInput
-          key={`${String(session.index)}:${itemVariantKey(item)}`}
-          item={item}
-          answer={answer}
-          {...(result ? { result } : {})}
-          showSolution={!!result || session.hintLevel === 3}
-          onSelect={onSelect}
-          beforeStart={audio.stop}
-          practiceAllowed={hintsAllowed}
-          onPracticeStart={() => {
-            if (session.hintLevel === 0) onHint();
-          }}
-          onPreview={(tempo) => {
-            void audio.play(tempo);
-          }}
-        />
-      ) : item.type === 'CHORD_BUILD' ? (
-        <ChordAnswerInput
-          key={`${String(session.index)}:${itemVariantKey(item)}`}
-          item={item}
-          answer={answer}
-          {...(result ? { result } : {})}
-          showSolution={!!result || session.hintLevel === 3}
-          onSelect={onSelect}
-        />
-      ) : item.type === 'MELODY_DICTATION' || item.type === 'RHYTHM_DICTATION' ? (
-        <DictationAnswerInput
-          key={`${String(session.index)}:${itemVariantKey(item)}`}
-          item={item}
-          answer={answer}
-          {...(result ? { result } : {})}
-          onSelect={onSelect}
-        />
-      ) : item.type === 'SCALE_BUILD' ? (
-        <ScaleAnswerInput
-          key={`${String(session.index)}:${itemVariantKey(item)}`}
-          item={item}
-          answer={answer}
-          {...(result ? { result } : {})}
-          showSolution={!!result || session.hintLevel === 3}
-          onSelect={onSelect}
-        />
-      ) : item.type === 'KEYSIG_BUILD' ? (
-        <SignatureAnswerInput
-          key={`${String(session.index)}:${itemVariantKey(item)}`}
-          item={item}
-          answer={answer}
-          {...(result ? { result } : {})}
-          showSolution={!!result || session.hintLevel === 3}
-          onSelect={onSelect}
-        />
-      ) : isPitchInput(item) ? (
-        <PitchAnswerInput
-          key={`${String(session.index)}:${itemVariantKey(item)}`}
-          item={item}
-          answer={answer}
-          {...(result ? { result } : {})}
-          showSolution={!!result || session.hintLevel === 3}
-          onSelect={onSelect}
-        />
-      ) : isVoiceItem(item) ? (
-        <MicrophoneAnswerInput
-          key={`${String(session.index)}:${itemVariantKey(item)}`}
-          item={item}
-          answer={answer}
-          {...(result ? { result } : {})}
-          disabled={interactionDisabled}
-          playing={audio.playing}
-          heard={audio.heard}
-          onSelect={onSelect}
-          onBeforeCapture={audio.stop}
-          onPreview={async () => {
-            if (audio.playing) {
+              </View>
+            </ScoreScroll>
+            {semitoneRange ? (
+              <View testID="interval-semitone-keyboard" style={{ marginTop: SPACE.m }}>
+                <KeyboardExample score={item.score} range={semitoneRange} />
+              </View>
+            ) : null}
+          </Card>
+        ) : isVoiceItem(item) ? null : (
+          <ListenStage audio={audio} />
+        )}
+        {item.type === 'LISTENING_CHOICE' && item.promptScore ? (
+          <Card>
+            <AppText>{t('exercise.listeningOutline')}</AppText>
+            <ScoreScroll>
+              <ScoreView
+                score={item.promptScore}
+                staffSpace={14}
+                color={colors.text}
+                describeOptions={engineLanguage(locale)}
+                layoutOptions={{ endBarline: 'none' }}
+              />
+            </ScoreScroll>
+          </Card>
+        ) : null}
+        {item.type === 'LISTENING_CHOICE' &&
+        (item.candidates || result || session.hintLevel === 3) ? (
+          <View style={{ gap: SPACE.s }} testID="listening-scores">
+            {(item.candidates ?? item.clips).map((score, index) => (
+              <Card
+                key={index}
+                padding={SPACE.s}
+                onLayout={(event) => {
+                  setScoreWidth(event.nativeEvent.layout.width);
+                }}
+              >
+                <AppText variant="small">
+                  {t(
+                    item.candidates
+                      ? item.question === 'rhythm-completion'
+                        ? 'exercise.listeningCell'
+                        : 'exercise.listeningOption'
+                      : 'exercise.listeningClip',
+                    {
+                      count: index + 1,
+                    },
+                  )}
+                </AppText>
+                <ScoreScroll>
+                  <View
+                    accessible
+                    role="img"
+                    aria-label={describeScore(score, engineLanguage(locale))
+                      .map((e) => e.text)
+                      .join('; ')}
+                  >
+                    <View aria-hidden importantForAccessibility="no-hide-descendants">
+                      <ScoreView
+                        score={score}
+                        staffSpace={
+                          scoreWidth
+                            ? Math.min(
+                                14,
+                                Math.max(1, scoreWidth - 2 * SPACE.s - 2) /
+                                  (layoutScore(score, { endBarline: 'final' }).width + 2),
+                              )
+                            : 14
+                        }
+                        color={colors.text}
+                        describeOptions={engineLanguage(locale)}
+                        layoutOptions={
+                          item.question === 'rhythm-completion'
+                            ? { endBarline: 'none', showTimeSignature: false }
+                            : { endBarline: 'final' }
+                        }
+                      />
+                    </View>
+                  </View>
+                </ScoreScroll>
+              </Card>
+            ))}
+          </View>
+        ) : null}
+        {pickup && scoreWidth > 0 && pickupWidth > scoreWidth - 2 * SPACE.s - 2 ? (
+          <AppText variant="footnote" tone="muted">
+            {t('exercise.pickupScroll')}
+          </AppText>
+        ) : null}
+        {isAuralExercise(item) && !isVoiceItem(item) && !result ? (
+          <Button
+            size="medium"
+            variant="ghost"
+            label={t('exercise.noHearing')}
+            onPress={() => {
               audio.stop();
-              return;
-            }
-            if (item.type === 'SIGHT_SING' && session.hintLevel === 0 && music.sound) onHint();
-            await audio.play();
-          }}
-        />
-      ) : (
-        <ExerciseChoices
-          item={item}
-          answer={answer}
-          disabled={interactionDisabled}
-          {...(result ? { result } : {})}
-          onSelect={onSelect}
-        />
-      )}
-      {(result || session.hintLevel === 3) && media.score ? (
-        <Card>
-          <AppText variant="title3">{t('exercise.solutionImage')}</AppText>
-          <ScoreScroll>
-            <ScoreView
-              score={media.score}
-              staffSpace={14}
-              color={colors.text}
-              describeOptions={engineLanguage(locale)}
-              layoutOptions={{ endBarline: 'final' }}
+              onSkip();
+            }}
+          />
+        ) : null}
+        {(isVoiceItem(item) || item.type === 'CHOIR_PART') && !result && onSkipVoice ? (
+          <Button
+            variant="ghost"
+            label={t('voice.skip')}
+            onPress={() => {
+              audio.stop();
+              onSkipVoice();
+            }}
+          />
+        ) : null}
+        {audio.error ? (
+          <AppText tone="danger" aria-live="polite">
+            {t('exercise.audioError')}
+          </AppText>
+        ) : null}
+        <View ref={review} style={styles.task}>
+          {item.type === 'CHOIR_PART' ? (
+            <ChoirAnswerInput
+              key={`${String(session.index)}:${itemVariantKey(item)}`}
+              item={item}
+              answer={answer}
+              {...(result ? { result } : {})}
+              disabled={interactionDisabled}
+              onSelect={onSelect}
+              {...(hintsAllowed
+                ? {
+                    onInspect: () => {
+                      if (session.hintLevel === 0) onHint();
+                    },
+                  }
+                : {})}
             />
-          </ScoreScroll>
-        </Card>
-      ) : null}
-      {!result ? (
-        <>
-          {session.hintLevel !== 0 ? (
-            <Card>
-              <AppText variant="title3">{t('exercise.hintHeading')}</AppText>
-              <MusicText aria-live="polite">
-                {hintText(item, exerciseHints(item, session.hintLevel), locale)}
-              </MusicText>
-            </Card>
-          ) : null}
-          {hintsAllowed ? (
-            <Button
-              size="medium"
-              variant="ghost"
-              label={
-                session.hintLevel >= 2
-                  ? t('exercise.solution')
-                  : t('exercise.hint', { level: session.hintLevel + 1 })
-              }
-              disabled={session.hintLevel === 3}
-              onPress={() => {
-                onHint();
+          ) : item.type === 'VOICE_LEADING' ? (
+            <VoiceLeadingAnswerInput
+              key={`${String(session.index)}:${itemVariantKey(item)}`}
+              item={item}
+              answer={answer}
+              {...(result ? { result } : {})}
+              showSolution={!!result || session.hintLevel === 3}
+              disabled={interactionDisabled}
+              {...(hintsAllowed
+                ? {
+                    onInspect: () => {
+                      if (session.hintLevel === 0) onHint();
+                    },
+                  }
+                : {})}
+              onSelect={onSelect}
+            />
+          ) : item.type === 'MATCH' ? (
+            <MatchAnswerInput
+              key={`${String(session.index)}:${itemVariantKey(item)}`}
+              item={item}
+              answer={answer}
+              {...(result ? { result } : {})}
+              onSelect={onSelect}
+            />
+          ) : item.type === 'ORDER' ? (
+            <OrderAnswerInput
+              key={`${String(session.index)}:${itemVariantKey(item)}`}
+              item={item}
+              answer={answer}
+              {...(result ? { result } : {})}
+              onSelect={onSelect}
+            />
+          ) : item.type === 'RHYTHM_TAP' ? (
+            <RhythmAnswerInput
+              key={`${String(session.index)}:${itemVariantKey(item)}`}
+              item={item}
+              answer={answer}
+              {...(result ? { result } : {})}
+              showSolution={!!result || session.hintLevel === 3}
+              onSelect={onSelect}
+              beforeStart={audio.stop}
+              practiceAllowed={hintsAllowed}
+              onPracticeStart={() => {
+                if (session.hintLevel === 0) onHint();
+              }}
+              onPreview={(tempo) => {
+                void audio.play(tempo);
               }}
             />
+          ) : item.type === 'CHORD_BUILD' ? (
+            <ChordAnswerInput
+              key={`${String(session.index)}:${itemVariantKey(item)}`}
+              item={item}
+              answer={answer}
+              {...(result ? { result } : {})}
+              showSolution={!!result || session.hintLevel === 3}
+              onSelect={onSelect}
+            />
+          ) : item.type === 'MELODY_DICTATION' || item.type === 'RHYTHM_DICTATION' ? (
+            <DictationAnswerInput
+              key={`${String(session.index)}:${itemVariantKey(item)}`}
+              item={item}
+              answer={answer}
+              {...(result ? { result } : {})}
+              onSelect={onSelect}
+            />
+          ) : item.type === 'SCALE_BUILD' ? (
+            <ScaleAnswerInput
+              key={`${String(session.index)}:${itemVariantKey(item)}`}
+              item={item}
+              answer={answer}
+              {...(result ? { result } : {})}
+              showSolution={!!result || session.hintLevel === 3}
+              onSelect={onSelect}
+            />
+          ) : item.type === 'KEYSIG_BUILD' ? (
+            <SignatureAnswerInput
+              key={`${String(session.index)}:${itemVariantKey(item)}`}
+              item={item}
+              answer={answer}
+              {...(result ? { result } : {})}
+              showSolution={!!result || session.hintLevel === 3}
+              onSelect={onSelect}
+            />
+          ) : isPitchInput(item) ? (
+            <PitchAnswerInput
+              key={`${String(session.index)}:${itemVariantKey(item)}`}
+              item={item}
+              answer={answer}
+              {...(result ? { result } : {})}
+              showSolution={!!result || session.hintLevel === 3}
+              onSelect={onSelect}
+            />
+          ) : isVoiceItem(item) ? (
+            <MicrophoneAnswerInput
+              key={`${String(session.index)}:${itemVariantKey(item)}`}
+              item={item}
+              answer={answer}
+              {...(result ? { result } : {})}
+              disabled={interactionDisabled}
+              playing={audio.playing}
+              heard={audio.heard}
+              onSelect={onSelect}
+              onBeforeCapture={audio.stop}
+              onPreview={async () => {
+                if (audio.playing) {
+                  audio.stop();
+                  return;
+                }
+                if (item.type === 'SIGHT_SING' && session.hintLevel === 0 && music.sound) onHint();
+                await audio.play();
+              }}
+            />
+          ) : (
+            <ExerciseChoices
+              item={item}
+              answer={answer}
+              disabled={interactionDisabled}
+              {...(result ? { result } : {})}
+              onSelect={onSelect}
+              onSubmit={check}
+            />
+          )}
+          {(result || session.hintLevel === 3) && media.score ? (
+            <Card>
+              <AppText variant="title3">{t('exercise.solutionImage')}</AppText>
+              <ScoreScroll>
+                <ScoreView
+                  score={media.score}
+                  staffSpace={14}
+                  color={colors.text}
+                  describeOptions={engineLanguage(locale)}
+                  layoutOptions={{ endBarline: 'final' }}
+                />
+              </ScoreScroll>
+            </Card>
           ) : null}
-          {enabledInRelease('tutor') &&
-          reportSource &&
-          (session.hintLevel === 1 || session.hintLevel === 2) ? (
+          {result && !result.correct && hintsAllowed ? (
+            <>
+              <AnswerDiagnosisCard item={item} result={result} />
+              {afterMistake}
+            </>
+          ) : null}
+        </View>
+        {!result &&
+        enabledInRelease('tutor') &&
+        reportSource &&
+        (session.hintLevel === 1 || session.hintLevel === 2) ? (
+          <Button
+            variant="ghost"
+            size="medium"
+            icon="sparkle"
+            label={t('tutor.aiHint', { level: session.hintLevel })}
+            onPress={() => {
+              audio.stop();
+              onReportOpen?.();
+              openTaskTutor(
+                {
+                  locale: locale.locale,
+                  noteNaming: locale.noteNaming,
+                  harmonySystem: music.harmonySystem,
+                  mode: 'hint',
+                  hintLevel:
+                    session.hintLevel === 1 || session.hintLevel === 2 ? session.hintLevel : null,
+                  context: { source: reportSource, answer, checked: false },
+                },
+                prompt,
+                taskTutorScore(item, 'hint'),
+              );
+              router.push('/tutor-task');
+            }}
+          />
+        ) : null}
+        {result && enabledInRelease('tutor') && reportSource ? (
+          <>
             <Button
               variant="ghost"
               size="medium"
               icon="sparkle"
-              label={t('tutor.aiHint', { level: session.hintLevel })}
+              label={t('tutor.why')}
               onPress={() => {
-                audio.stop();
-                onReportOpen?.();
-                openTaskTutor(
-                  {
-                    locale: locale.locale,
-                    noteNaming: locale.noteNaming,
-                    harmonySystem: music.harmonySystem,
-                    mode: 'hint',
-                    hintLevel:
-                      session.hintLevel === 1 || session.hintLevel === 2 ? session.hintLevel : null,
-                    context: { source: reportSource, answer, checked: false },
-                  },
-                  prompt,
-                  taskTutorScore(item, 'hint'),
-                );
-                router.push('/tutor-task');
+                openAnswerTutor('explain');
               }}
             />
-          ) : null}
-          <Button
-            label={t('practice.check')}
-            disabled={
-              interactionDisabled ||
-              answer === null ||
-              !evaluateExercise(item, answer).validAnswer ||
-              (item.type !== 'RHYTHM_TAP' &&
-                isAuralExercise(item) &&
-                !audio.heard &&
-                session.hintLevel < 3)
-            }
-            onPress={() => {
-              if (
-                interactionDisabled ||
-                answer === null ||
-                !evaluateExercise(item, answer).validAnswer ||
-                (item.type !== 'RHYTHM_TAP' &&
-                  isAuralExercise(item) &&
-                  !audio.heard &&
-                  session.hintLevel < 3)
-              )
-                return;
-              audio.stop();
-              onCheck(answer);
-              // Nach einem Fehler beginnt die Ansicht bei der Erklärung statt an ihrem Ende.
-              revealMistake.current = scrollAfterCheck && !evaluateExercise(item, answer).correct;
-              if (scrollAfterCheck && !revealMistake.current)
-                requestAnimationFrame(() => {
-                  scroll.current?.scrollToEnd({ animated: !reduceMotion });
-                });
-            }}
-          />
-        </>
-      ) : feedback ? (
-        <View
-          ref={feedbackRegion}
-          style={styles.feedbackActions}
-          onLayout={(event) => {
-            if (!revealMistake.current) return;
-            revealMistake.current = false;
-            scroll.current?.scrollTo({ y: event.nativeEvent.layout.y, animated: !reduceMotion });
-          }}
-        >
-          <FeedbackBanner
-            kind={result.correct ? 'correct' : 'wrong'}
-            title={feedback.title}
-            message={feedback.message}
-            {...(feedbackCanPlay(item, media)
+            <Button
+              variant="ghost"
+              size="medium"
+              icon="sparkle"
+              label={t('tutor.aiSolution')}
+              onPress={() => {
+                openAnswerTutor('solution');
+              }}
+            />
+          </>
+        ) : null}
+      </Arrive>
+      {result && feedback ? (
+        <FeedbackDock
+          kind={result.correct ? 'correct' : 'wrong'}
+          title={feedback.title}
+          message={feedback.message}
+          replay={
+            feedbackCanPlay(item, media)
               ? {
-                  onReplay: () => {
-                    void audio.play();
-                  },
-                  replayLabel: t(
+                  label: t(
                     media.label === 'source'
                       ? 'exercise.sourceReplay'
                       : media.label === 'key'
                         ? 'exercise.keyReplay'
                         : 'exercise.replay',
                   ),
+                  onPress: () => {
+                    void audio.play();
+                  },
                 }
-              : {})}
-            style={styles.feedback}
-          >
-            {session.hintLevel > 0 ? (
-              <AppText variant="footnote">{t('exercise.assisted')}</AppText>
-            ) : null}
-          </FeedbackBanner>
-          {hintsAllowed && !result.correct ? (
-            <>
-              <AnswerDiagnosisCard item={item} result={result} />
-              {afterMistake}
-            </>
-          ) : null}
-          <Button
-            testID="exercise-next"
-            label={continueLabel}
-            onPress={() => {
-              audio.stop();
-              onNext();
-            }}
-          />
-          {enabledInRelease('tutor') && reportSource ? (
-            <>
-              <Button
-                variant="ghost"
-                size="medium"
-                icon="sparkle"
-                label={t('tutor.why')}
-                onPress={() => {
-                  openAnswerTutor('explain');
-                }}
-              />
-              <Button
-                variant="ghost"
-                size="medium"
-                icon="sparkle"
-                label={t('tutor.aiSolution')}
-                onPress={() => {
-                  openAnswerTutor('solution');
-                }}
-              />
-            </>
-          ) : null}
-        </View>
-      ) : null}
+              : undefined
+          }
+          note={session.hintLevel > 0 ? t('exercise.assisted') : undefined}
+          continueLabel={continueLabel}
+          onContinue={() => {
+            audio.stop();
+            onNext();
+          }}
+        />
+      ) : (
+        <CheckDock
+          hint={
+            session.hintLevel === 0
+              ? undefined
+              : hintText(item, exerciseHints(item, session.hintLevel), locale)
+          }
+          {...(hintsAllowed
+            ? {
+                nextHint: {
+                  label:
+                    session.hintLevel >= 2
+                      ? t('exercise.solution')
+                      : t('exercise.hint', { level: session.hintLevel + 1 }),
+                  disabled: session.hintLevel === 3,
+                  onPress: onHint,
+                },
+              }
+            : {})}
+          disabled={checkDisabled}
+          onCheck={check}
+        />
+      )}
       {reportSource ? (
         <Button
           size="medium"
@@ -737,7 +681,7 @@ export function ExerciseTask({
 }
 const styles = StyleSheet.create({
   score: { flexGrow: 0, justifyContent: 'center', minWidth: '100%' },
-  audioButton: { marginTop: SPACE.m, marginBottom: SPACE.s },
-  feedback: { borderRadius: RADIUS.card },
-  feedbackActions: { gap: SPACE.s },
+  task: { gap: SPACE.l },
+  question: { gap: SPACE.xs },
+  soundOff: { gap: SPACE.m },
 });

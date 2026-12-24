@@ -44,8 +44,8 @@ export function RuleLookup({
                 <Button
                   key={entry.id}
                   size="medium"
-                  variant={index === selected ? 'primary' : 'secondary'}
-                  disabled={index === selected}
+                  variant="secondary"
+                  selected={index === selected}
                   label={text(entry.titleKey)}
                   onPress={() => {
                     setSelected(index);

@@ -157,7 +157,7 @@ describe('Einstufung: echte Routen, Eingaben und Ergebnisse', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Test jetzt beenden' }));
     expect(screen.getByText('Vorläufiges Ergebnis')).toBeTruthy();
     expect(screen.getAllByText('Niveau noch nicht einschätzbar')).toHaveLength(7);
-    expect(screen.queryByText(/Getestet ·/)).toBeNull();
+    expect(screen.queryByText('Getestet')).toBeNull();
     expect(
       screen.getByText('0 beantwortet · 0 selbstständig richtig · 0 mit Hilfe · 0 ausgelassen'),
     ).toBeTruthy();
@@ -170,7 +170,7 @@ describe('Einstufung: echte Routen, Eingaben und Ergebnisse', () => {
     const router = await renderRouter('./src/app', { initialUrl: '/placement' });
     expect(screen.getByText('Dein Einstieg')).toBeTruthy();
     expect(screen.getAllByText('Geschätztes Niveau: Stufe 2')).toHaveLength(7);
-    expect(screen.getAllByText(/Getestet ·/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Getestet').length).toBeGreaterThan(0);
     expect(screen.getByText('Empfohlener erster Schritt')).toBeTruthy();
     const start = screen.getAllByText('Hier weiterlernen')[0];
     if (!start) throw new Error('Startpunkt fehlt');

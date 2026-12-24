@@ -12,6 +12,9 @@ export function useWebChoiceInput(
     readonly select: (value: string) => void;
     /** Pfeile/Pos1/Ende bewegen nur den Fokus, z. B. wenn Auswählen einen Dialog schließt (WCAG 3.2.2). */
     readonly focusOnly?: boolean;
+    /** Die gewählte Antwort; Enter darauf ruft `submit` auf, wie in einem HTML-Formular. */
+    readonly selected?: string | null;
+    readonly submit?: () => void;
   },
 ) {
   const current = useRef(options);
@@ -52,6 +55,10 @@ export function useWebChoiceInput(
       event.stopPropagation();
       if (event.repeat && (event.key === ' ' || event.key === 'Enter')) return;
       const value = current.current.choices[next];
+      if (event.key === 'Enter' && current.current.submit && value === current.current.selected) {
+        current.current.submit();
+        return;
+      }
       if (current.current.focusOnly && event.key !== ' ' && event.key !== 'Enter') {
         radios[next]?.focus({ preventScroll: true });
         return;

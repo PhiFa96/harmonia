@@ -1,27 +1,43 @@
 import { LAYOUT, SPACE } from '@harmonia/ui';
 import type { ReactNode, Ref } from 'react';
+import { useContext } from 'react';
 import type { ScrollViewInstance } from 'react-native';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
+import { DockFrame } from './action-dock';
 import { useWide } from './use-wide';
 
 export interface PageProps {
   readonly ref?: Ref<ScrollViewInstance>;
   /** Nutzt auf breiten Bildschirmen den Platz für zwei Spalten */
   readonly spread?: boolean;
+  /** Eigene Seite ohne Tab-Leiste, z. B. eine Lektion: hält unten Abstand zum Home-Balken. */
+  readonly standalone?: boolean;
   readonly children: ReactNode;
 }
 
-/** Seite eines Tabs: scrollt, ist mittig und behält überall denselben Rand. */
-export function Page({ ref, spread = false, children }: PageProps) {
+/** Seite der App: scrollt, ist mittig, behält überall denselben Rand und trägt die Leiste unten. */
+export function Page({ ref, spread = false, standalone = false, children }: PageProps) {
   const wide = useWide();
+  const bottom = useContext(SafeAreaInsetsContext)?.bottom ?? 0;
+  const inset = standalone ? bottom : 0;
   return (
-    <ScrollView
-      {...(ref === undefined ? {} : { ref })}
-      contentContainerStyle={[styles.container, wide ? styles.containerWide : null]}
-    >
-      <View style={[styles.content, wide && spread ? styles.contentWide : null]}>{children}</View>
-    </ScrollView>
+    <DockFrame inset={inset}>
+      <ScrollView
+        {...(ref === undefined ? {} : { ref })}
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={[
+          styles.container,
+          wide ? styles.containerWide : null,
+          inset ? { paddingBottom: SPACE.xxxl + inset } : null,
+        ]}
+        // Eigene Seiten lassen sich im Web sofort mit den Pfeiltasten scrollen.
+        {...(Platform.OS === 'web' && standalone ? { tabIndex: 0 } : {})}
+      >
+        <View style={[styles.content, wide && spread ? styles.contentWide : null]}>{children}</View>
+      </ScrollView>
+    </DockFrame>
   );
 }
 

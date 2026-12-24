@@ -6,6 +6,8 @@ import type { ColorValue } from 'react-native';
 import { View } from 'react-native';
 import Svg, { Circle, Ellipse, Path } from 'react-native-svg';
 
+import { roundedRect } from '../shape.ts';
+
 /** Alle Symbole; die Galerie zeigt sie als Übersicht. */
 export const ICON_NAMES = [
   'check',
@@ -16,6 +18,7 @@ export const ICON_NAMES = [
   'chevronDown',
   'speaker',
   'play',
+  'stop',
   'headphones',
   'sparkle',
   'lock',
@@ -56,6 +59,7 @@ export const ICON_NAMES = [
   'mail',
   'document',
   'infinity',
+  'bulb',
 ] as const;
 export type IconName = (typeof ICON_NAMES)[number];
 
@@ -123,6 +127,18 @@ function shape(name: IconName, line: Line, color: ColorValue, filled: boolean) {
           d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"
           fill={color}
         />
+      );
+    case 'stop':
+      return <Path d={roundedRect(6, 6, 12, 12, 2.5)} fill={color} />;
+    case 'bulb':
+      return (
+        <>
+          <Path
+            d="M8.8 16.2c0-1.6-.7-2.4-1.5-3.3a6.3 6.3 0 1 1 9.4 0c-.8.9-1.5 1.7-1.5 3.3z"
+            {...line}
+          />
+          <Path d="M9.6 20h4.8" {...line} />
+        </>
       );
     case 'headphones':
       return (

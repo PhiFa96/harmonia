@@ -941,7 +941,10 @@ export const de = {
   },
   content: contentMessages.de,
   flow: {
-    mix: '{{newCount}} Aufgaben zum aktuellen Stoff und {{repeatCount}} Wiederholungsaufgaben.',
+    mixNew_one: '{{count}} Aufgabe zum aktuellen Stoff',
+    mixNew_other: '{{count}} Aufgaben zum aktuellen Stoff',
+    mixRepeat_one: '{{count}} Wiederholungsaufgabe',
+    mixRepeat_other: '{{count}} Wiederholungsaufgaben',
     newMaterial: 'Aktueller Stoff',
     repetition: 'Bekanntes festigen',
     errorPractice: 'Fehler in neuer Variante üben',
@@ -978,8 +981,10 @@ export const de = {
       'Der Einstufungstest braucht fachlich freigegebene Kursaufgaben. Für diese App-Version sind noch keine verfügbar. Du kannst inzwischen frei üben.',
     intro:
       '15–25 Aufgaben prüfen die wichtigsten Fähigkeiten aus Stufe 1–2. Die Schwierigkeit passt sich in jedem Bereich an deine Antworten an.',
-    rules:
-      'Keine Zeitbegrenzung. Du kannst pausieren oder früher beenden. Hinweise helfen dir, zählen aber nicht als selbstständig gelöste Aufgaben. Hörfragen kannst du ohne Nachteil auslassen. Der Test vergibt keine XP.',
+    ruleTime: 'Keine Zeitbegrenzung. Du kannst pausieren oder früher beenden.',
+    ruleHints: 'Hinweise helfen dir, zählen aber nicht als selbstständig gelöste Aufgaben.',
+    ruleHearing: 'Hörfragen kannst du ohne Nachteil auslassen.',
+    ruleXp: 'Der Test vergibt keine XP.',
     start: 'Test beginnen',
     restart: 'Mit den aktuellen Aufgaben neu starten',
     retake: 'Einstufungstest wiederholen',
@@ -1010,22 +1015,22 @@ export const de = {
     partialBody:
       'Du hast den Test früher beendet. Diese Stichprobe reicht nicht für das Überspringen von Einheiten. Die Empfehlungen beginnen bei den Grundlagen.',
     summary:
-      '{{answered}} beantwortet · {{correct}} selbstständig richtig · {{assisted}} mit Hilfe · {{skipped}} ausgelassen',
+      '{{answered}}\u00a0beantwortet · {{correct}}\u00a0selbstständig\u00a0richtig · {{assisted}}\u00a0mit\u00a0Hilfe · {{skipped}}\u00a0ausgelassen',
     estimateHint:
       'Eine Schätzung aus wenigen Aufgaben, kein Zeugnis und kein Nachweis aller Fähigkeiten. Stufe 2 ist die obere Grenze dieses Tests.',
     notRated: 'Niveau noch nicht einschätzbar',
     foundation: 'Grundlagen noch nicht sicher nachgewiesen',
     level: 'Geschätztes Niveau: Stufe {{level}}',
     areaEvidence:
-      '{{independent}} selbstständig beantwortet · {{correct}} richtig · {{assisted}} mit Hilfe · {{skipped}} ausgelassen',
+      '{{independent}}\u00a0selbstständig\u00a0beantwortet · {{correct}}\u00a0richtig · {{assisted}}\u00a0mit\u00a0Hilfe · {{skipped}}\u00a0ausgelassen',
     uncertain: 'Die Stichprobe ist klein oder uneinheitlich. Prüfe hier lieber die Grundlagen.',
     startPoint: 'Startpunkt: {{title}}',
     startLearning: 'Hier weiterlernen',
     startNamed: 'Weiterlernen: {{title}}',
     testedHint:
       'Als getestet eingeschätzte Einheiten bleiben freiwillig zugänglich. Sie zählen nicht als abgeschlossene Lektionen.',
-    testedUnit: 'Getestet · {{title}} · freiwillig wiederholen',
-    prerequisite: 'Hilfreiche Grundlage zuerst: {{title}}',
+    testedUnit: 'Getestet',
+    prerequisite: 'Zuerst',
     overallStart: 'Empfohlener erster Schritt',
   },
   onboarding: {
@@ -2707,6 +2712,7 @@ export const de = {
     home: 'Zurück zum Lernen',
     introProgress: 'Einführung {{current}} von {{total}}',
     introNext: 'Nächste Einführungskarte',
+    introBack: 'Vorherige Einführungskarte',
     example: 'Klangbeispiel',
     chooseExample: 'Beispiel auswählen',
     progressLabel: 'Fortschritt der Lektion',

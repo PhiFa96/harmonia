@@ -359,4 +359,6 @@ export const MOTION = {
   breathePeriod: 2400,
   /** Nachschwingen der Notenlinien nach einem Anschlag (ms) */
   stringDecay: 900,
+  /** Ein Durchlauf der schwingenden Notenlinien, solange eine Höraufgabe klingt (ms) */
+  soundingPeriod: 1800,
 } as const;

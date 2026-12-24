@@ -923,7 +923,10 @@ export const enUS = {
   },
   content: contentMessages['en-US'],
   flow: {
-    mix: '{{newCount}} questions on the current material and {{repeatCount}} review questions.',
+    mixNew_one: '{{count}} question on the current material',
+    mixNew_other: '{{count}} questions on the current material',
+    mixRepeat_one: '{{count}} review question',
+    mixRepeat_other: '{{count}} review questions',
     newMaterial: 'Current material',
     repetition: 'Reinforce what you know',
     errorPractice: 'Practice mistakes with a new variation',
@@ -957,8 +960,10 @@ export const enUS = {
       'The placement test needs reviewed course exercises. None are available in this app version yet. You can practice freely meanwhile.',
     intro:
       '15–25 tasks sample the key skills in levels 1–2. Difficulty adapts to your answers in each subject area.',
-    rules:
-      'No time limit. Pause or finish early whenever you like. Hints help you but do not count as independent answers. Skip listening tasks without a penalty. The test awards no XP.',
+    ruleTime: 'No time limit. Pause or finish early whenever you like.',
+    ruleHints: 'Hints help you but do not count as independent answers.',
+    ruleHearing: 'Skip listening tasks without a penalty.',
+    ruleXp: 'The test awards no XP.',
     start: 'Start test',
     restart: 'Start again with the current tasks',
     retake: 'Repeat placement test',
@@ -986,22 +991,22 @@ export const enUS = {
     partialBody:
       'You finished the test early. This sample is too small to skip units. Recommendations start with the basics.',
     summary:
-      '{{answered}} answered · {{correct}} independently correct · {{assisted}} with help · {{skipped}} skipped',
+      '{{answered}}\u00a0answered · {{correct}}\u00a0independently\u00a0correct · {{assisted}}\u00a0with\u00a0help · {{skipped}}\u00a0skipped',
     estimateHint:
       'An estimate from a few tasks, not a qualification or proof of every skill. Level 2 is the ceiling of this test.',
     notRated: 'Not enough evidence to estimate a level',
     foundation: 'Basic skills not yet reliably demonstrated',
     level: 'Estimated level: {{level}}',
     areaEvidence:
-      '{{independent}} independently answered · {{correct}} correct · {{assisted}} with help · {{skipped}} skipped',
+      '{{independent}}\u00a0independently\u00a0answered · {{correct}}\u00a0correct · {{assisted}}\u00a0with\u00a0help · {{skipped}}\u00a0skipped',
     uncertain: 'The sample is small or inconsistent. Reviewing the basics is recommended here.',
     startPoint: 'Starting point: {{title}}',
     startLearning: 'Continue learning here',
     startNamed: 'Continue learning: {{title}}',
     testedHint:
       'Units estimated as tested remain available for optional practice. They do not count as completed lessons.',
-    testedUnit: 'Tested · {{title}} · optional review',
-    prerequisite: 'Helpful foundation first: {{title}}',
+    testedUnit: 'Tested',
+    prerequisite: 'First',
     overallStart: 'Recommended first step',
   },
   onboarding: {
@@ -2655,6 +2660,7 @@ export const enUS = {
     home: 'Back to learning',
     introProgress: 'Introduction {{current}} of {{total}}',
     introNext: 'Next introduction card',
+    introBack: 'Previous introduction card',
     example: 'Sound example',
     chooseExample: 'Choose an example',
     progressLabel: 'Lesson progress',

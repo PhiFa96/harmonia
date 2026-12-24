@@ -17,7 +17,6 @@ import {
   reviewSkillPlan,
   dueReviews,
   nextLesson,
-  skillResults,
 } from '@harmonia/content';
 import {
   activeLessonSession,
@@ -26,19 +25,21 @@ import {
   lessonSummary,
   nextExercise,
 } from '@harmonia/exercises';
-import { LAYOUT, SPACE } from '@harmonia/ui';
-import { AppText, Button, Card, Icon, useUiTheme } from '@harmonia/ui/native';
+import { RADIUS, SPACE } from '@harmonia/ui';
+import { AppText, Button, Card, Chip, Stage } from '@harmonia/ui/native';
 import { router, Stack, useFocusEffect, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ViewInstance, ScrollViewInstance } from 'react-native';
-import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
+import { DockBar, Docked } from '@/components/action-dock';
 import { ExerciseTask } from '@/components/exercise-task';
 import { playAnswerSound } from '@/audio/answer-sounds';
 import { LessonIntroduction } from '@/components/lesson-introduction';
-import { LessonMastery } from '@/components/lesson-mastery';
+import { LessonResult } from '@/components/lesson-result';
+import { Page } from '@/components/page';
+import { RoundRecap } from '@/components/task-progress';
 import { RuleLookup } from '@/components/rule-lookup';
-import { LessonCompletionStatus } from '@/components/lesson-completion-status';
 import { useLocale } from '@/i18n';
 import { useLessonFlow } from '@/storage/use-lesson-flow';
 import { useLessonResult } from '@/storage/use-lesson-result';
@@ -119,7 +120,7 @@ export default function LessonScreen() {
     .find((l) => l.id === content?.id)?.status;
   if (!content)
     return (
-      <View style={styles.container}>
+      <Page standalone>
         <Stack.Screen options={{ headerShown: true, title: t('tabs.learn') }} />
         <Card>
           <AppText>{t('learn.unavailable')}</AppText>
@@ -131,7 +132,7 @@ export default function LessonScreen() {
             router.dismissTo('/');
           }}
         />
-      </View>
+      </Page>
     );
   const reached = new Set(
     learning.path
@@ -144,7 +145,7 @@ export default function LessonScreen() {
     : status && status !== 'locked';
   if (learning.phase !== 'ready' || learning.scope !== owner || !accessible)
     return (
-      <View style={styles.container}>
+      <Page standalone>
         <Stack.Screen options={{ headerShown: true, title: t('tabs.learn') }} />
         <Card>
           <AppText role="alert">
@@ -165,7 +166,7 @@ export default function LessonScreen() {
             router.dismissTo('/');
           }}
         />
-      </View>
+      </Page>
     );
   return (
     <LessonPlayer
@@ -183,7 +184,6 @@ function LessonPlayer({
   const { t } = useTranslation();
   const contentText = useContentText();
   const locale = useLocale();
-  const { colors } = useUiTheme();
   const flow = useLessonFlow(initialContent);
   const content = flow.plan;
   const practice = isPracticeLesson(content.id);
@@ -356,74 +356,91 @@ function LessonPlayer({
         content.exerciseSources[record.index]?.skillIds.some((id) => skillIds.includes(id)),
     ).length ?? 0;
   const following = qualified ? nextLesson(learning.path, content.id) : undefined;
-  const finished = storage.status === 'saved' || storage.status === 'memory';
+  useEffect(() => {
+    // Die Meldung steht oben; gestartet wird unten in der Leiste.
+    if (flow.accessError) scroll.current?.scrollTo({ y: 0, animated: false });
+  }, [flow.accessError]);
+  const waiting = flow.resume && !paused;
+  const complete = !waiting && !paused && lesson?.phase === 'complete';
+  // Auf der ersten Karte steht der Titel groß auf der Seite, darüber wäre er doppelt.
+  const cover = !waiting && !paused && !lesson && flow.draft.introCard === 0;
   return (
-    <>
-      <Stack.Screen options={{ headerShown: true, title }} />
-      <ScrollView
-        ref={scroll}
-        contentContainerStyle={styles.container}
-        {...(Platform.OS === 'web' ? { tabIndex: 0 } : {})}
-      >
-        <View style={styles.content}>
-          {flow.accessError ? <AppText role="alert">{t('paywall.accessError')}</AppText> : null}
-          {flow.accessPending ? <AppText aria-live="polite">{t('paywall.loading')}</AppText> : null}
-          {flow.resume && !paused ? (
-            <Card>
-              <View style={styles.result}>
-                <AppText variant="title2">
-                  {t(flow.changed ? 'flow.changed' : 'flow.resumeTitle')}
-                </AppText>
-                <AppText>{t(flow.changed ? 'flow.changedHint' : 'flow.resumeHint')}</AppText>
-                {!flow.changed ? <Button label={t('flow.resume')} onPress={flow.continue} /> : null}
-                <Button
-                  variant="secondary"
-                  label={t('flow.newAttempt')}
-                  onPress={() => {
-                    flow.restart();
-                  }}
-                />
-              </View>
-            </Card>
-          ) : paused ? (
-            <Card>
-              <View style={styles.result}>
-                <AppText variant="title2">{t('flow.pauseTitle')}</AppText>
-                <AppText>{t('flow.pauseHint')}</AppText>
-                <Button
-                  label={t('flow.continueHere')}
-                  onPress={() => {
-                    setPaused(false);
-                    repeatExit.current = null;
-                  }}
-                />
-                <Button
-                  variant="secondary"
-                  label={t(practice ? 'adaptive.returnPractice' : 'flow.pauseLeave')}
-                  disabled={flow.status === 'saving' || flow.status === 'error'}
-                  onPress={() => {
-                    void leave();
-                  }}
-                />
-                <Button
-                  variant="ghost"
-                  label={t('flow.discard')}
-                  onPress={() => {
-                    void leave(true);
-                  }}
-                />
-                {flow.status === 'error' || exitError ? (
-                  <AppText role="alert" tone="danger">
-                    {t('flow.saveError')}
-                  </AppText>
-                ) : null}
-                {flow.status === 'error' ? (
-                  <Button label={t('lesson.retrySave')} onPress={flow.retry} />
-                ) : null}
-              </View>
-            </Card>
-          ) : !lesson ? (
-            <>
+    <Page ref={scroll} standalone spread={complete}>
+      <Stack.Screen options={{ headerShown: true, title, headerTitle: cover ? '' : title }} />
+      {flow.accessError ? (
+        <AppText role="alert" tone="danger">
+          {t('paywall.accessError')}
+        </AppText>
+      ) : null}
+      {flow.accessPending ? <AppText aria-live="polite">{t('paywall.loading')}</AppText> : null}
+      {waiting ? (
+        <>
+          <Stage style={styles.stage}>
+            <AppText variant="title1" tone="onHero">
+              {t(flow.changed ? 'flow.changed' : 'flow.resumeTitle')}
+            </AppText>
+            <AppText tone="onHeroMuted">
+              {t(flow.changed ? 'flow.changedHint' : 'flow.resumeHint')}
+            </AppText>
+            <Button
+              variant="hero"
+              icon={flow.changed ? 'refresh' : 'play'}
+              label={t(flow.changed ? 'flow.newAttempt' : 'flow.resume')}
+              onPress={() => {
+                if (flow.changed) flow.restart();
+                else flow.continue();
+              }}
+            />
+          </Stage>
+          {flow.changed ? null : (
+            <Button
+              variant="ghost"
+              label={t('flow.newAttempt')}
+              onPress={() => {
+                flow.restart();
+              }}
+            />
+          )}
+        </>
+      ) : paused ? (
+        <Card style={styles.pause}>
+          <AppText variant="title2">{t('flow.pauseTitle')}</AppText>
+          <AppText>{t('flow.pauseHint')}</AppText>
+          <Button
+            label={t('flow.continueHere')}
+            onPress={() => {
+              setPaused(false);
+              repeatExit.current = null;
+            }}
+          />
+          <Button
+            variant="secondary"
+            label={t(practice ? 'adaptive.returnPractice' : 'flow.pauseLeave')}
+            disabled={flow.status === 'saving' || flow.status === 'error'}
+            onPress={() => {
+              void leave();
+            }}
+          />
+          <Button
+            variant="ghost"
+            label={t('flow.discard')}
+            onPress={() => {
+              void leave(true);
+            }}
+          />
+          {flow.status === 'error' || exitError ? (
+            <AppText role="alert" tone="danger">
+              {t('flow.saveError')}
+            </AppText>
+          ) : null}
+          {flow.status === 'error' ? (
+            <Button label={t('lesson.retrySave')} onPress={flow.retry} />
+          ) : null}
+        </Card>
+      ) : !lesson ? (
+        <>
+          {cover ? (
+            <View style={styles.cover}>
               <View
                 ref={question}
                 aria-label={heading}
@@ -431,311 +448,213 @@ function LessonPlayer({
               >
                 <AppText variant="title1">{title}</AppText>
               </View>
-              <AppText variant="footnote" tone="muted">
-                {practice
-                  ? t('adaptive.weaknessIntro')
-                  : t('flow.mix', {
-                      newCount: content.newCount,
-                      repeatCount: content.repetitionCount,
-                    })}
-              </AppText>
-              {!practice && isAdaptivePlanKey(content.planKey) ? (
-                <AppText tone="muted">{t('adaptive.lessonHint')}</AppText>
-              ) : null}
-              {content.introduction.length > 0 ? (
-                <LessonIntroduction
-                  lesson={content}
-                  showCompletionRule={!practice}
-                  initialCard={flow.draft.introCard}
-                  onCardSave={flow.card}
-                  onStart={start}
-                  onCardChange={focusQuestion}
-                />
+              {practice ? (
+                <AppText tone="muted">{t('adaptive.weaknessIntro')}</AppText>
               ) : (
+                <View style={styles.chips}>
+                  <Chip
+                    tone="primary"
+                    icon="note"
+                    label={t('flow.mixNew', { count: content.newCount })}
+                  />
+                  {content.repetitionCount > 0 ? (
+                    <Chip
+                      icon="refresh"
+                      label={t('flow.mixRepeat', { count: content.repetitionCount })}
+                    />
+                  ) : null}
+                </View>
+              )}
+            </View>
+          ) : null}
+          {content.introduction.length > 0 ? (
+            <LessonIntroduction
+              lesson={content}
+              showCompletionRule={!practice}
+              initialCard={flow.draft.introCard}
+              onCardSave={flow.card}
+              onStart={start}
+              onCardChange={focusQuestion}
+            />
+          ) : (
+            <Docked>
+              <DockBar>
                 <Button
                   label={t('lesson.start', { count: content.exercises.length })}
                   onPress={start}
                 />
-              )}
-            </>
-          ) : item && session ? (
-            <>
-              <AppText variant="footnote" tone="muted">
-                {t(
-                  practice
-                    ? 'adaptive.practiceLabel'
-                    : lesson.phase === 'review'
-                      ? 'flow.errorPractice'
-                      : content.repetitionIndices.includes(session.index)
-                        ? 'flow.repetition'
-                        : 'flow.newMaterial',
-                )}
+              </DockBar>
+            </Docked>
+          )}
+          {cover && !practice && isAdaptivePlanKey(content.planKey) ? (
+            <AppText variant="footnote" tone="muted">
+              {t('adaptive.lessonHint')}
+            </AppText>
+          ) : null}
+        </>
+      ) : item && session ? (
+        <ExerciseTask
+          session={session}
+          reportSource={{
+            kind: 'lesson',
+            lessonId: lesson.lesson.id,
+            contentVersion: lesson.lesson.contentVersion,
+            ...(lesson.lesson.planKey ? { planKey: lesson.lesson.planKey } : {}),
+            seed: lesson.seed,
+            round: lesson.phase === 'review' ? 'review' : 'initial',
+            index:
+              lesson.phase === 'review'
+                ? (lesson.reviewOrigins[session.index] ?? -1)
+                : session.index,
+          }}
+          item={item}
+          answer={answer}
+          question={question}
+          scroll={scroll}
+          progressText={t(
+            lesson.phase === 'review' ? 'lesson.reviewProgress' : 'exercise.progress',
+            { current: session.index + 1, total: session.items.length },
+          )}
+          progressLabel={t(
+            lesson.phase === 'review' ? 'lesson.reviewProgressLabel' : 'lesson.progressLabel',
+          )}
+          progressNote={t(
+            practice
+              ? 'adaptive.practiceLabel'
+              : lesson.phase === 'review'
+                ? 'flow.errorPractice'
+                : content.repetitionIndices.includes(session.index)
+                  ? 'flow.repetition'
+                  : 'flow.newMaterial',
+          )}
+          hearingPausedText={t('lesson.hearingPaused')}
+          afterMistake={
+            <RuleLookup
+              key={`${lesson.phase}:${String(session.index)}`}
+              cards={ruleCards}
+              repeated={mistakes + (lesson.phase === 'review' ? 1 : 0) > 1}
+            />
+          }
+          continueLabel={t(
+            currentItem(nextExercise(session)) ? 'exercise.next' : 'lesson.roundEnd',
+          )}
+          onSelect={flow.select}
+          onCheck={(value) => {
+            flow.act({ type: 'answer', answer: value });
+          }}
+          onHint={() => {
+            flow.act({ type: 'hint' });
+          }}
+          onSkip={() => {
+            flow.act({ type: 'skip' });
+          }}
+          onSkipVoice={() => {
+            flow.act({ type: 'skipVoice' });
+          }}
+          onNext={() => {
+            flow.act({ type: 'next' });
+          }}
+        />
+      ) : lesson.phase === 'review-intro' && summary ? (
+        <>
+          <View
+            ref={question}
+            aria-label={heading}
+            {...(Platform.OS === 'web' ? { tabIndex: -1 } : {})}
+          >
+            <AppText variant="title1">{t('lesson.reviewTitle')}</AppText>
+          </View>
+          <Card style={styles.pause}>
+            <RoundRecap
+              session={lesson.initial}
+              label={t('lesson.progressLabel')}
+              text={t('lesson.initialResult', summary)}
+            />
+            <AppText>
+              {t('lesson.reviewIntro', { count: summary.reviewTotal - summary.reviewSkipped })}
+            </AppText>
+            {summary.reviewSkipped > 0 ? (
+              <AppText tone="muted">
+                {t('lesson.reviewSkipped', { count: summary.reviewSkipped })}
               </AppText>
-              <ExerciseTask
-                session={session}
-                reportSource={{
-                  kind: 'lesson',
-                  lessonId: lesson.lesson.id,
-                  contentVersion: lesson.lesson.contentVersion,
-                  ...(lesson.lesson.planKey ? { planKey: lesson.lesson.planKey } : {}),
-                  seed: lesson.seed,
-                  round: lesson.phase === 'review' ? 'review' : 'initial',
-                  index:
-                    lesson.phase === 'review'
-                      ? (lesson.reviewOrigins[session.index] ?? -1)
-                      : session.index,
-                }}
-                item={item}
-                answer={answer}
-                question={question}
-                scroll={scroll}
-                progressText={t(
-                  lesson.phase === 'review' ? 'lesson.reviewProgress' : 'exercise.progress',
-                  { current: session.index + 1, total: session.items.length },
-                )}
-                progressLabel={t(
-                  lesson.phase === 'review' ? 'lesson.reviewProgressLabel' : 'lesson.progressLabel',
-                )}
-                hearingPausedText={t('lesson.hearingPaused')}
-                afterMistake={
-                  <RuleLookup
-                    key={`${lesson.phase}:${String(session.index)}`}
-                    cards={ruleCards}
-                    repeated={mistakes + (lesson.phase === 'review' ? 1 : 0) > 1}
-                  />
-                }
-                continueLabel={t(
-                  currentItem(nextExercise(session)) ? 'exercise.next' : 'lesson.roundEnd',
-                )}
-                onSelect={flow.select}
-                onCheck={(value) => {
-                  flow.act({ type: 'answer', answer: value });
-                }}
-                onHint={() => {
-                  flow.act({ type: 'hint' });
-                }}
-                onSkip={() => {
-                  flow.act({ type: 'skip' });
-                }}
-                onSkipVoice={() => {
-                  flow.act({ type: 'skipVoice' });
-                }}
-                onNext={() => {
-                  flow.act({ type: 'next' });
-                }}
-              />
-            </>
-          ) : lesson.phase === 'review-intro' && summary ? (
-            <>
-              <View
-                ref={question}
-                aria-label={heading}
-                {...(Platform.OS === 'web' ? { tabIndex: -1 } : {})}
-              >
-                <AppText variant="title1">{t('lesson.reviewTitle')}</AppText>
-              </View>
-              <Card>
-                <AppText>
-                  {t('lesson.reviewIntro', { count: summary.reviewTotal - summary.reviewSkipped })}
-                </AppText>
-              </Card>
-              {summary.reviewSkipped > 0 ? (
-                <AppText tone="muted">
-                  {t('lesson.reviewSkipped', { count: summary.reviewSkipped })}
-                </AppText>
-              ) : null}
+            ) : null}
+          </Card>
+          <Docked>
+            <DockBar>
               <Button
                 label={t('lesson.reviewStart')}
                 onPress={() => {
                   flow.act({ type: 'review' });
                 }}
               />
-            </>
-          ) : lesson.phase === 'complete' && summary ? (
-            <>
-              <View
-                ref={question}
-                aria-label={heading}
-                {...(Platform.OS === 'web' ? { tabIndex: -1 } : {})}
-              >
-                <AppText variant="title1">
-                  {t(practice ? 'exercise.complete' : 'lesson.complete')}
-                </AppText>
-              </View>
-              <Card>
-                <View style={styles.result}>
-                  <Icon
-                    name={!practice && lessonProgress(lesson).passed ? 'check' : 'target'}
-                    color={colors.primaryText}
-                    size={SPACE.xxl}
-                  />
-                  <AppText variant="title2">{t('lesson.initialResult', summary)}</AppText>
-                  {!practice ? (
-                    <LessonCompletionStatus
-                      progress={lessonProgress(lesson)}
-                      minimumChoirCorrect={content.minimumChoirCorrect}
-                    />
-                  ) : null}
-                </View>
-              </Card>
-              <LessonMastery results={skillResults(content, lesson)} />
-              <AppText aria-live="polite" tone={storage.status === 'error' ? 'danger' : 'muted'}>
-                {storage.status === 'memory'
-                  ? t('onboarding.temporaryHint')
-                  : storage.status === 'saved'
-                    ? t('lesson.saved')
-                    : storage.status === 'error'
-                      ? t('lesson.saveError')
-                      : t('lesson.saving')}
-              </AppText>
-              {storage.status === 'error' ? (
-                <Button label={t('lesson.retrySave')} onPress={storage.retrySave} />
-              ) : null}
-              {following && following.id !== content.id ? (
-                <>
-                  <AppText tone="muted">{t('mastery.nextReason')}</AppText>
-                  <Button
-                    testID="lesson-next"
-                    label={t('mastery.next', { title: contentText(following.titleKey) })}
-                    disabled={!finished}
-                    onPress={() => {
-                      router.replace({ pathname: '/lesson', params: { id: following.id } });
-                    }}
-                  />
-                </>
-              ) : !practice && !qualified && !repeated ? (
-                <AppText>{t('mastery.retryReason')}</AppText>
-              ) : null}
-              <Button
-                variant={following && following.id !== content.id ? 'secondary' : 'primary'}
-                label={t(practice ? 'exercise.restart' : 'lesson.restart')}
-                disabled={!finished}
-                onPress={() => {
-                  flow.restart(true);
-                }}
-              />
-              <Button
-                variant="ghost"
-                label={t(practice ? 'adaptive.returnPractice' : 'lesson.home')}
-                disabled={!finished}
-                onPress={() => {
-                  router.dismissTo(practice ? '/practice' : '/');
-                }}
-              />
-              <Card>
-                <View style={styles.result}>
-                  {practice ? (
-                    <AppText>
-                      {t(
-                        content.id === REVIEW_LESSON_ID
-                          ? 'review.noRewards'
-                          : 'adaptive.practiceResult',
-                      )}
-                    </AppText>
-                  ) : (
-                    <>
-                      <AppText variant="title2">{t('flow.xp', { count: xp })}</AppText>
-                      <AppText>{t('flow.streak', { count: streak })}</AppText>
-                      <AppText>{t('motivation.coinsEarned', { count: coins })}</AppText>
-                      <AppText>
-                        {t('motivation.dailyProgress', {
-                          xp: motivationView.summary.todayXP,
-                          goal: motivationView.preferences.dailyGoal,
-                        })}
-                      </AppText>
-                      {!own?.reward ? (
-                        <AppText variant="footnote" tone="muted">
-                          {t('flow.localReward')}
-                        </AppText>
-                      ) : null}
-                      <AppText variant="footnote" tone="muted">
-                        {t('path.resultHint')}
-                      </AppText>
-                    </>
-                  )}
-                  {summary.accuracy !== null ? (
-                    <AppText>
-                      {t('lesson.accuracy', { value: Math.round(summary.accuracy * 100) })}
-                    </AppText>
-                  ) : null}
-                  <AppText>
-                    {t('exercise.independent', { count: summary.independentCorrect })}
-                  </AppText>
-                  {summary.assisted > 0 ? (
-                    <AppText>{t('exercise.assistedSummary', { count: summary.assisted })}</AppText>
-                  ) : null}
-                  {summary.skipped > 0 ? (
-                    <AppText>{t('exercise.skippedSummary', { count: summary.skipped })}</AppText>
-                  ) : null}
-                  {summary.reviewTotal > 0 ? (
-                    <AppText>
-                      {t('lesson.reviewResult', {
-                        correct: summary.reviewCorrect,
-                        count: summary.reviewAnswered,
-                      })}
-                    </AppText>
-                  ) : null}
-                  {summary.reviewAssisted > 0 ? (
-                    <AppText>
-                      {t('lesson.reviewAssisted', { count: summary.reviewAssisted })}
-                    </AppText>
-                  ) : null}
-                  {summary.reviewSkipped > 0 ? (
-                    <AppText>{t('lesson.reviewSkipped', { count: summary.reviewSkipped })}</AppText>
-                  ) : null}
-                  <AppText>
-                    {summary.unresolved > 0
-                      ? t('lesson.unresolved', { count: summary.unresolved })
-                      : t('lesson.allResolved')}
-                  </AppText>
-                  {storage.attempt ? (
-                    <AppText tone="muted">
-                      {t('lesson.duration', {
-                        minutes: Math.floor(storage.attempt.durationMs / 60000),
-                        seconds: Math.floor(storage.attempt.durationMs / 1000) % 60,
-                      })}
-                    </AppText>
-                  ) : null}
-                </View>
-              </Card>
-            </>
+            </DockBar>
+          </Docked>
+        </>
+      ) : lesson.phase === 'complete' ? (
+        <LessonResult
+          content={content}
+          lesson={lesson}
+          titleRef={question}
+          practice={practice}
+          progress={lessonProgress(lesson)}
+          reward={{ xp, coins, streak, confirmed: own?.reward !== undefined }}
+          today={{
+            xp: motivationView.summary.todayXP,
+            goal: motivationView.preferences.dailyGoal,
+          }}
+          storage={storage}
+          following={following}
+          repeated={repeated}
+          onRestart={() => {
+            flow.restart(true);
+          }}
+          onOpen={(id) => {
+            router.replace({ pathname: '/lesson', params: { id } });
+          }}
+          onLeave={() => {
+            router.dismissTo(practice ? '/practice' : '/');
+          }}
+        />
+      ) : null}
+      {!waiting && !paused && lesson?.phase !== 'complete' ? (
+        <View style={styles.footer}>
+          <AppText
+            variant="footnote"
+            tone={flow.status === 'error' ? 'danger' : 'muted'}
+            style={styles.center}
+            aria-live="polite"
+          >
+            {t(
+              flow.status === 'error'
+                ? 'flow.saveError'
+                : flow.status === 'saving'
+                  ? 'lesson.saving'
+                  : flow.status === 'memory'
+                    ? 'onboarding.temporaryHint'
+                    : 'flow.saved',
+            )}
+          </AppText>
+          {flow.status === 'error' ? (
+            <Button label={t('lesson.retrySave')} onPress={flow.retry} />
           ) : null}
-          {!flow.resume && !paused && lesson?.phase !== 'complete' ? (
-            <>
-              <AppText
-                variant="footnote"
-                tone={flow.status === 'error' ? 'danger' : 'muted'}
-                aria-live="polite"
-              >
-                {t(
-                  flow.status === 'error'
-                    ? 'flow.saveError'
-                    : flow.status === 'saving'
-                      ? 'lesson.saving'
-                      : flow.status === 'memory'
-                        ? 'onboarding.temporaryHint'
-                        : 'flow.saved',
-                )}
-              </AppText>
-              {flow.status === 'error' ? (
-                <Button label={t('lesson.retrySave')} onPress={flow.retry} />
-              ) : null}
-              <Button
-                variant="ghost"
-                label={t('flow.pause')}
-                onPress={() => {
-                  setPaused(true);
-                }}
-              />
-            </>
-          ) : null}
+          <Button
+            size="medium"
+            variant="ghost"
+            label={t('flow.pause')}
+            onPress={() => {
+              setPaused(true);
+            }}
+          />
         </View>
-      </ScrollView>
-    </>
+      ) : null}
+    </Page>
   );
 }
 const styles = StyleSheet.create({
-  container: { padding: LAYOUT.screenPadding, paddingBottom: SPACE.xxxl },
-  content: { width: '100%', maxWidth: LAYOUT.maxContentWidth, alignSelf: 'center', gap: SPACE.m },
-  result: { gap: SPACE.m },
+  stage: { borderRadius: RADIUS.sheet, padding: SPACE.xl, gap: SPACE.l },
+  pause: { gap: SPACE.m },
+  cover: { gap: SPACE.m },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.s },
+  footer: { gap: SPACE.s },
+  center: { textAlign: 'center' },
 });

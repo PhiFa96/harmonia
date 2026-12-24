@@ -46,7 +46,8 @@ export const enGB = {
   },
   content: contentMessages['en-GB'],
   flow: {
-    mix: '{{newCount}} questions on the current material and {{repeatCount}} revision questions.',
+    mixRepeat_one: '{{count}} revision question',
+    mixRepeat_other: '{{count}} revision questions',
     errorPractice: 'Practise mistakes with a new variation',
   },
   learn: {

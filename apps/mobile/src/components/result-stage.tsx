@@ -1,3 +1,4 @@
+import type { Wave } from '@harmonia/ui';
 import { RADIUS, SPACE } from '@harmonia/ui';
 import type { ChipProps } from '@harmonia/ui/native';
 import { AppText, Chip, ProgressRing, Stage, useUiTheme } from '@harmonia/ui/native';
@@ -20,6 +21,19 @@ export interface ResultStageProps {
   readonly children?: ReactNode;
 }
 
+const RING = 132;
+/** Die Notenlinien laufen hinter dem Ring, der wie eine große Note darauf sitzt; der Text bleibt frei. */
+const RIBBON = {
+  gap: 13,
+  wave: (width: number): Wave => ({
+    axis: 'x',
+    center: SPACE.xl + RING / 2,
+    amplitude: 12,
+    length: width * 1.1,
+    phase: 0.6,
+  }),
+};
+
 /** Ergebnis eines Durchgangs auf violetter Bühne: Ring, Überschrift, Satz, Belohnungen. */
 export function ResultStage({
   title,
@@ -32,10 +46,10 @@ export function ResultStage({
 }: ResultStageProps) {
   const { colors } = useUiTheme();
   return (
-    <Stage celebrate={celebrate} style={styles.stage}>
+    <Stage ribbon={RIBBON} celebrate={celebrate} style={styles.stage}>
       {score.total > 0 ? (
         <ProgressRing
-          size={132}
+          size={RING}
           thickness={14}
           value={score.correct / score.total}
           label={title}

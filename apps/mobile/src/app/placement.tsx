@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Stack, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback } from 'react';
 import type { ViewInstance, ScrollViewInstance } from 'react-native';
-import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
-import { LAYOUT, SPACE } from '@harmonia/ui';
+import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
+import { SPACE } from '@harmonia/ui';
 import { AppText, Button, Card } from '@harmonia/ui/native';
 import { currentPlacementTask, PLACEMENT_MAX } from '@harmonia/exercises';
 import {
@@ -20,11 +20,28 @@ import {
 import { resumePlacement } from '@/placement/model';
 import type { PlacementReplay } from '@/placement/model';
 import { useContentText } from '@/content/use-content-text';
+import { DockBar, Docked } from '@/components/action-dock';
+import { BannerStage, BannerTitle } from '@/components/banner-stage';
+import { DetailRow } from '@/components/detail-row';
 import { ExerciseTask } from '@/components/exercise-task';
+import { Page } from '@/components/page';
 import { PlacementResults } from '@/components/placement-results';
 import { PlacementStatus } from '@/components/placement-status';
 import { useAuthState } from '@/auth';
 import { initializeLearning, startTemporaryLearning, useLearningState } from '@/state/learning';
+
+/** Fünf Noten für die Stufen des Kurses; eine davon wird der Startpunkt. */
+const START_NOTES = [1, 3, 4, 6, 7].map((position, index) => ({
+  position,
+  accent: index === 2,
+  faint: index > 2,
+}));
+const RULES = [
+  { icon: 'clock', key: 'placement.ruleTime' },
+  { icon: 'bulb', key: 'placement.ruleHints' },
+  { icon: 'headphones', key: 'placement.ruleHearing' },
+  { icon: 'star', key: 'placement.ruleXp' },
+] as const;
 
 export default function PlacementScreen() {
   const { t } = useTranslation(),
@@ -32,7 +49,7 @@ export default function PlacementScreen() {
     owner = useAuthState((s) => s.session?.user.id ?? 'guest');
   if (learning.phase !== 'ready' || learning.scope !== owner)
     return (
-      <View style={styles.container}>
+      <Page standalone>
         <Stack.Screen options={{ headerShown: true, title: t('placement.title') }} />
         <Card>
           <AppText>{t(learning.phase === 'error' ? 'path.loadError' : 'path.loading')}</AppText>
@@ -52,7 +69,7 @@ export default function PlacementScreen() {
             />
           </>
         ) : null}
-      </View>
+      </Page>
     );
   return <OwnedPlacementScreen key={owner} />;
 }
@@ -97,143 +114,148 @@ function OwnedPlacementScreen() {
     current: (state?.index ?? 0) + 1,
     max: PLACEMENT_MAX,
   });
+  const taking = store.phase === 'ready' && !restored.error && !state?.ended && !!item;
+  const results = store.phase === 'ready' && !restored.error && !!state?.ended;
   return (
-    <>
+    <Page ref={scroll} standalone spread={results}>
       <Stack.Screen options={{ headerShown: true, title: t('placement.title') }} />
-      <ScrollView
-        ref={scroll}
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={styles.container}
-      >
-        <View style={styles.content}>
-          {store.phase !== 'ready' ? (
-            <Card>
-              <AppText role={store.phase === 'error' ? 'alert' : undefined}>
-                {t(store.phase === 'error' ? 'placement.loadError' : 'onboarding.loading')}
-              </AppText>
-              {store.phase === 'error' ? (
-                <Button
-                  label={t('onboarding.retry')}
-                  onPress={() => {
-                    void initializePlacement();
-                  }}
-                />
-              ) : null}
-            </Card>
-          ) : !bank.areas.length ? (
-            <Card>
-              <AppText>{t('placement.unavailable')}</AppText>
-            </Card>
-          ) : restored.error ? (
-            <>
-              <Card>
-                <AppText role="alert">{t('placement.changed')}</AppText>
-              </Card>
-              <Button
-                label={t('placement.restart')}
-                onPress={() => {
-                  startPlacement();
-                }}
-              />
-              <Button
-                variant="ghost"
-                label={t('onboarding.temporary')}
-                onPress={startTemporaryPlacement}
-              />
-              {store.data.active ? (
-                <Button variant="ghost" label={t('placement.discard')} onPress={discardPlacement} />
-              ) : null}
-            </>
-          ) : state?.ended ? (
-            <>
-              <PlacementResults state={state} />
-              <Button
-                variant="secondary"
-                label={t('placement.retake')}
-                onPress={() => {
-                  startPlacement();
-                }}
-              />
-            </>
-          ) : task && item ? (
-            <>
-              <AppText variant="overline" tone="muted">
-                {area ? text(area.titleKey) : t('placement.title')}
-              </AppText>
-              <ExerciseTask
-                key={`${state?.seed ?? ''}:${String(state?.index)}`}
-                session={task.session}
-                {...(snapshot
-                  ? {
-                      reportSource: {
-                        kind: 'placement' as const,
-                        bankKey: snapshot.bankKey,
-                        seed: snapshot.seed,
-                        actions: [...snapshot.actions],
-                      },
-                    }
-                  : {})}
-                item={item}
-                answer={snapshot?.answer ?? null}
-                question={question}
-                scroll={scroll}
-                progressText={progress}
-                progressLabel={t('placement.progressLabel')}
-                progressValue={(state?.index ?? 0) / PLACEMENT_MAX}
-                hearingPausedText={t('placement.hearingPaused')}
-                continueLabel={t('onboarding.continue')}
-                onSelect={selectPlacement}
-                onCheck={(answer) => {
-                  dispatchPlacement({ type: 'answer', answer });
-                }}
-                onHint={() => {
-                  dispatchPlacement({ type: 'hint' });
-                }}
-                onSkip={() => {
-                  dispatchPlacement({ type: 'skip' });
-                }}
-                onNext={() => {
-                  dispatchPlacement({ type: 'next' });
-                }}
-              />
-              <Button variant="ghost" size="medium" label={t('placement.pause')} onPress={close} />
-              <Button
-                variant="ghost"
-                size="medium"
-                label={t('placement.finishEarly')}
-                onPress={() => {
-                  dispatchPlacement({ type: 'finish' });
-                }}
-              />
-              <AppText variant="footnote" tone="muted">
-                {t('placement.pauseHint')}
-              </AppText>
-            </>
-          ) : (
-            <>
-              <View ref={question} {...(Platform.OS === 'web' ? { tabIndex: -1 } : {})}>
-                <AppText variant="title1">{t('placement.title')}</AppText>
-              </View>
-              <AppText>{t('placement.intro')}</AppText>
-              <Card>
-                <AppText>{t('placement.rules')}</AppText>
-              </Card>
+      {store.phase !== 'ready' ? (
+        <Card style={styles.card}>
+          <AppText role={store.phase === 'error' ? 'alert' : undefined}>
+            {t(store.phase === 'error' ? 'placement.loadError' : 'onboarding.loading')}
+          </AppText>
+          {store.phase === 'error' ? (
+            <Button
+              label={t('onboarding.retry')}
+              onPress={() => {
+                void initializePlacement();
+              }}
+            />
+          ) : null}
+        </Card>
+      ) : !bank.areas.length ? (
+        <Card>
+          <AppText>{t('placement.unavailable')}</AppText>
+        </Card>
+      ) : restored.error ? (
+        <>
+          <Card>
+            <AppText role="alert">{t('placement.changed')}</AppText>
+          </Card>
+          <Button
+            label={t('placement.restart')}
+            onPress={() => {
+              startPlacement();
+            }}
+          />
+          <Button
+            variant="ghost"
+            label={t('onboarding.temporary')}
+            onPress={startTemporaryPlacement}
+          />
+          {store.data.active ? (
+            <Button variant="ghost" label={t('placement.discard')} onPress={discardPlacement} />
+          ) : null}
+        </>
+      ) : state?.ended ? (
+        <>
+          <PlacementResults state={state} titleRef={question} />
+          <Button
+            variant="secondary"
+            label={t('placement.retake')}
+            onPress={() => {
+              startPlacement();
+            }}
+          />
+        </>
+      ) : task && item ? (
+        <>
+          <ExerciseTask
+            key={`${state?.seed ?? ''}:${String(state?.index)}`}
+            session={task.session}
+            {...(snapshot
+              ? {
+                  reportSource: {
+                    kind: 'placement' as const,
+                    bankKey: snapshot.bankKey,
+                    seed: snapshot.seed,
+                    actions: [...snapshot.actions],
+                  },
+                }
+              : {})}
+            item={item}
+            answer={snapshot?.answer ?? null}
+            question={question}
+            scroll={scroll}
+            progressText={progress}
+            progressLabel={t('placement.progressLabel')}
+            progressValue={(state?.index ?? 0) / PLACEMENT_MAX}
+            {...(area ? { progressNote: text(area.titleKey) } : {})}
+            hearingPausedText={t('placement.hearingPaused')}
+            continueLabel={t('onboarding.continue')}
+            onSelect={selectPlacement}
+            onCheck={(answer) => {
+              dispatchPlacement({ type: 'answer', answer });
+            }}
+            onHint={() => {
+              dispatchPlacement({ type: 'hint' });
+            }}
+            onSkip={() => {
+              dispatchPlacement({ type: 'skip' });
+            }}
+            onNext={() => {
+              dispatchPlacement({ type: 'next' });
+            }}
+          />
+          <View style={styles.footer}>
+            <AppText variant="footnote" tone="muted" style={styles.center}>
+              {t('placement.pauseHint')}
+            </AppText>
+            <Button variant="ghost" size="medium" label={t('placement.pause')} onPress={close} />
+            <Button
+              variant="ghost"
+              size="medium"
+              label={t('placement.finishEarly')}
+              onPress={() => {
+                dispatchPlacement({ type: 'finish' });
+              }}
+            />
+          </View>
+        </>
+      ) : (
+        <>
+          <BannerStage wide={false} notes={START_NOTES}>
+            <View ref={question} {...(Platform.OS === 'web' ? { tabIndex: -1 } : {})}>
+              <BannerTitle>{t('placement.title')}</BannerTitle>
+            </View>
+            <AppText tone="onHeroMuted">{t('placement.intro')}</AppText>
+          </BannerStage>
+          <Card style={styles.card}>
+            {RULES.map(({ icon, key }) => (
+              <DetailRow key={key} icon={icon} text={t(key)} />
+            ))}
+          </Card>
+          <Docked>
+            <DockBar>
               <Button
                 label={t('placement.start')}
                 onPress={() => {
                   startPlacement();
                 }}
               />
-            </>
-          )}
-          <PlacementStatus />
-          <Button variant="secondary" label={t('placement.close')} onPress={close} />
-        </View>
-      </ScrollView>
-    </>
+            </DockBar>
+          </Docked>
+        </>
+      )}
+      <PlacementStatus />
+      {taking ? null : (
+        <Button variant="ghost" size="medium" label={t('placement.close')} onPress={close} />
+      )}
+    </Page>
   );
 }
 const styles = StyleSheet.create({
-  container: { padding: LAYOUT.screenPadding, paddingBottom: SPACE.xxxl },
-  content: { width: '100%', maxWidth: LAYOUT.maxContentWidth, alignSelf: 'center', gap: SPACE.m },
+  card: { gap: SPACE.m },
+  footer: { gap: SPACE.s },
+  center: { textAlign: 'center' },
 });
