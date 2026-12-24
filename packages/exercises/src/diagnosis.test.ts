@@ -127,3 +127,26 @@ describe('Diagnose der Schlüsselverwechslung', () => {
     );
   });
 });
+
+describe('Weit danebenliegende Notennamen', () => {
+  const far = (clef: 'treble' | 'bass', correct: string, chosen: string) =>
+    message(
+      item(
+        { type: 'NOTE_NAME', params: { clefs: [clef], maxAccidentals: 0 } },
+        (value) => pitchAnswerId(value.pitch) === correct && value.choices.includes(chosen),
+      ),
+      chosen,
+    );
+  it('führt vom Ton des Schlüssels über jede Linie und jeden Zwischenraum zur Note', () => {
+    expect(far('treble', 'C5', 'G:0')).toBe(
+      'Im Violinschlüssel gehört die zweite Linie von unten zum G. Gehe von dort über jede Linie und jeden Zwischenraum: G – A – H – C. Hier steht C.',
+    );
+    expect(far('treble', 'E4', 'B:0')).toContain('G – F – E. Hier steht E.');
+    expect(far('bass', 'C3', 'F:0')).toBe(
+      'Im Bassschlüssel gehört die zweite Linie von oben zum F. Gehe von dort über jede Linie und jeden Zwischenraum: F – E – D – C. Hier steht C.',
+    );
+  });
+  it('nennt die Linie des Schlüssels selbst als Ausgangspunkt', () => {
+    expect(far('treble', 'G4', 'D:0')).toContain('legt der Schlüssel selbst fest. Hier steht G.');
+  });
+});

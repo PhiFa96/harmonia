@@ -2561,6 +2561,12 @@ export const de = {
       'Das war knapp: {{chosen}} liegt direkt neben {{correct}}. Zähle $t(glossary:staffLine_other) und $t(glossary:staffSpace_other) einzeln ab.',
     noteThird:
       '{{chosen}} und {{correct}} liegen zwei Stammtonschritte auseinander. Von einer $t(glossary:staffLine_one) zur nächsten sind es immer zwei Schritte, denn dazwischen liegt ein $t(glossary:staffSpace_one).',
+    noteOnClefLine:
+      'Diese $t(glossary:staffLine_one) legt der Schlüssel selbst fest. Hier steht {{correct}}. Merke sie dir als Ausgangspunkt für alle anderen Noten.',
+    noteFromTreble:
+      'Im $t(glossary:trebleClef_one) gehört die zweite $t(glossary:staffLine_one) von unten zum G. Gehe von dort über jede Linie und jeden $t(glossary:staffSpace_one): {{path}}. Hier steht {{correct}}.',
+    noteFromBass:
+      'Im $t(glossary:bassClef_one) gehört die zweite $t(glossary:staffLine_one) von oben zum F. Gehe von dort über jede Linie und jeden $t(glossary:staffSpace_one): {{path}}. Hier steht {{correct}}.',
     numberShort:
       'Deine Zahl ist um eins zu klein. Bei der Intervallnummer zählen der erste und der letzte Ton beide mit.',
     numberLong:
