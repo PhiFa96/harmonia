@@ -1,7 +1,7 @@
 import type { AudioEngine, Playback } from '@harmonia/audio';
 import type { ScaleItem } from '@harmonia/exercises';
 import { scalePitches } from '@harmonia/exercises';
-import { needsKeys } from '@harmonia/audio';
+import { needsKeys } from '@harmonia/notation';
 
 /** Reihenfolge bewahren; ein Abbruch stoppt ausschließlich die Stimmen dieser Aufgabe. */
 export function playScale(engine: AudioEngine, item: ScaleItem): Playback {

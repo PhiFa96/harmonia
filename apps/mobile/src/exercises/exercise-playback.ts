@@ -10,7 +10,7 @@ import {
 } from '@harmonia/exercises';
 import type { ExerciseItem } from '@harmonia/exercises';
 import type { Pitch, Score } from '@harmonia/notation';
-import { needsKeys } from '@harmonia/audio';
+import { needsKeys } from '@harmonia/notation';
 import { playScale } from './play-scale.ts';
 import { playChordExercise } from './play-chord.ts';
 import { playRhythm } from './play-rhythm.ts';
