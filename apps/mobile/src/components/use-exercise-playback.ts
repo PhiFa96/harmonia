@@ -13,7 +13,11 @@ import { EXAMPLE_BPM } from '@/exercises/play-example';
 let stopActive: (() => void) | null = null;
 
 /** Keine automatische Wiedergabe. Ein verspätetes resume() darf nach dem Verlassen nicht klingen. */
-export function useExercisePlayback(item: ExerciseItem | Score | undefined, bpm = EXAMPLE_BPM) {
+export function useExercisePlayback(
+  item: ExerciseItem | Score | undefined,
+  bpm = EXAMPLE_BPM,
+  task = false,
+) {
   const current = useRef(item);
   current.current = item;
   const focused = useRef(true);
@@ -76,7 +80,7 @@ export function useExercisePlayback(item: ExerciseItem | Score | undefined, bpm 
       const engine = getAudioEngine();
       await engine.resume();
       if (token !== request.current || current.current !== item || !canPlay()) return;
-      playback.current = playExercise(engine, item, bpm, rhythmBpm);
+      playback.current = playExercise(engine, item, bpm, rhythmBpm, task);
       setPlaying(true);
       setHeard(true);
       timer.current = setTimeout(

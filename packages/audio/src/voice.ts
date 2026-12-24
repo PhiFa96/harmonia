@@ -27,6 +27,8 @@ export interface Voice {
   /** Klangquelle (Oszillator oder Puffer). */
   readonly source: Pick<OscillatorLike, 'stop' | 'disconnect'>;
   readonly envelope: GainLike;
+  /** Weitere Knoten der Stimme, die am Ende abgehängt werden. */
+  readonly extra?: readonly AudioNodeLike[];
   /** Audio-Zeit, ab der die Stimme verklungen und gestoppt ist. */
   readonly end: number;
 }
@@ -40,8 +42,16 @@ export interface Instrument {
     when: number,
     duration: number,
     peak: number,
+    /** Anschlagstärke 0–1 für die Klangfarbe; ohne Angabe gilt `peak`. */
+    velocity?: number,
   ): Voice;
 }
+
+/** Synthetischer Metronomklick; Ersatz, solange keine Schlagzeugprobe geladen ist. */
+export const SYNTH_CLICK: Instrument = {
+  play: (ctx, output, frequency, when, duration, peak) =>
+    scheduleTone(ctx, output, frequency, when, { duration, peak, wave: 'sine', attack: 0.001 }),
+};
 
 /** Einfacher Klang ohne Proben (Spike, Rückfallebene, solange die Proben laden). */
 export const SYNTH: Instrument = {

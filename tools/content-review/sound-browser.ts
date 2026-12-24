@@ -1,23 +1,31 @@
 import { PIANO_SAMPLES } from '../../apps/mobile/src/audio/piano-samples.ts';
+import woodblock from '../../apps/mobile/assets/sounds/percussion/woodblock.mp3';
+import { PIANO_SOUND, WOODBLOCK_SOUND } from '../../apps/mobile/src/audio/sampler-options.ts';
 import { createAudioEngine, createSampler } from '../../packages/audio/src/index.ts';
 import { playCue } from './sound-cues.ts';
 import type { SoundCue } from './sound-cues.ts';
 
 const sampleRate = 48000;
 const decoder = new OfflineAudioContext(1, 1, sampleRate);
+/** The local harness bundles the exact app assets as URLs. */
+async function load(midi: number, cents: number, asset: unknown) {
+  const response = await fetch(String(asset));
+  if (!response.ok) throw new Error(`Probe ${String(midi)} fehlt`);
+  return { midi, cents, buffer: await decoder.decodeAudioData(await response.arrayBuffer()) };
+}
 const piano = Promise.all(
-  PIANO_SAMPLES.map(async ({ midi, cents, asset }) => {
-    // The local harness bundles the exact app assets as URLs.
-    const response = await fetch(String(asset));
-    if (!response.ok) throw new Error(`Klavierprobe ${String(midi)} fehlt`);
-    return { midi, cents, buffer: await decoder.decodeAudioData(await response.arrayBuffer()) };
-  }),
-).then((samples) => createSampler(samples));
+  PIANO_SAMPLES.map(({ midi, cents, asset }) => load(midi, cents, asset)),
+).then((samples) => createSampler(samples, PIANO_SOUND));
+const click = load(WOODBLOCK_SOUND.midi, WOODBLOCK_SOUND.cents, woodblock).then((sample) =>
+  createSampler([sample], WOODBLOCK_SOUND.sound),
+);
 
 export async function render(cue: SoundCue, frames: number) {
   const context = new OfflineAudioContext(1, frames, sampleRate);
   const engine = createAudioEngine(context, {
     instrument: await piano,
+    click: await click,
+    room: true,
     timers: {
       setInterval: () => {
         throw new Error('Offline-Timer');

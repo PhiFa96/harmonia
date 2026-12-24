@@ -1,6 +1,7 @@
 // Bereitet Klavierproben für die App auf (P1.17):
-// Auswahl in kleinen Terzen (A, C, Dis, Fis von A0 bis C8), Stille am Anfang entfernen, auf 4 s kürzen
-// mit Ausblenden, Mono, jede Probe auf gleiche Lautheit (EBU R128, LUFS), damit benachbarte Töne aus
+// Auswahl in kleinen Terzen (A, C, Dis, Fis von A0 bis C8), Stille am Anfang entfernen, auf 5 s kürzen
+// mit Ausblenden, Stereo wie aufgenommen (das frühere Mittel beider Kanäle löschte Obertöne aus),
+// jede Probe auf gleiche Lautheit (EBU R128, LUFS), damit benachbarte Töne aus
 // verschiedenen Aufnahmen nicht springen; danach gemeinsam so, dass keine Spitze −1 dBFS übersteigt.
 // MP3 (VBR). Schreibt die Dateien nach apps/mobile/assets/sounds/piano und eine Liste für die App.
 //
@@ -12,6 +13,7 @@
 // {sharp} durch dieselbe Schreibweise mit „#“ (D#4). Beispiele:
 //   Tone.js-Kopie (OGG Vorbis):   --pattern "{note}.ogg"
 //   Salamander-Original (FLAC):   --pattern "{sharp}v8.flac"   (Dateinamen vorher prüfen)
+//   npm @audio-samples/piano-mp3-velocity8 (heutiger Stand):   --pattern "{sharp}v8.mp3"
 //
 // Voraussetzung: ffmpeg mit libmp3lame.
 
@@ -25,8 +27,8 @@ const root = new URL('..', import.meta.url).pathname;
 const OUT_DIR = join(root, 'apps/mobile/assets/sounds/piano');
 const LIST_FILE = join(root, 'apps/mobile/src/audio/piano-samples.ts');
 
-const LENGTH = 4; // Sekunden
-const FADE = 0.5; // Ausblenden am Ende (Sekunden)
+const LENGTH = 5; // Sekunden
+const FADE = 0.8; // Ausblenden am Ende (Sekunden)
 const PEAK_DB = -1; // lauteste Probe nach der Aufbereitung
 const QUALITY = 4; // LAME VBR-Qualität (0 = beste, 9 = kleinste)
 const ATTACK = 0.6; // Lautheit wird über den Anschlag gemessen (Sekunden)
@@ -64,12 +66,12 @@ function ffmpeg(...a) {
   return result.stderr;
 }
 
-/** Filterkette ohne Verstärkung: Stille vorn weg (2 ms Vorlauf bleiben), kürzen, ausblenden, Mono. */
+/** Filterkette ohne Verstärkung: Stille vorn weg (2 ms Vorlauf bleiben), kürzen, ausblenden, Stereo. */
 const shape = [
   'silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.002',
   `atrim=0:${LENGTH}`,
   `afade=t=out:st=${LENGTH - FADE}:d=${FADE}`,
-  'pan=mono|c0=0.5*c0+0.5*c1',
+  'aformat=channel_layouts=stereo',
 ].join(',');
 
 // 1. Durchgang: Lautheit (EBU R128, integriert) und Spitzenpegel jeder Probe nach der Formung
@@ -147,7 +149,7 @@ writeFileSync(
   `// Generiert von tools/prepare-samples.mjs – nicht von Hand ändern.
 // Klavier: ${sourceText}, Alexander Holm, Lizenz CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
 // Bearbeitet: Auswahl in kleinen Terzen, Stille am Anfang entfernt, auf ${String(LENGTH)} s gekürzt und ausgeblendet,
-// Mono, gleiche Lautheit je Probe (EBU R128, mittlere Verstärkung ${gain.toFixed(1)} dB), MP3 (LAME VBR ${String(QUALITY)}).
+// Stereo, gleiche Lautheit je Probe (EBU R128, mittlere Verstärkung ${gain.toFixed(1)} dB), MP3 (LAME VBR ${String(QUALITY)}).
 
 ${imports}
 

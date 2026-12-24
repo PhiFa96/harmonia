@@ -34,6 +34,7 @@ import { useTranslation } from 'react-i18next';
 import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { ExerciseTask } from '@/components/exercise-task';
+import { playAnswerSound } from '@/audio/answer-sounds';
 import { LessonIntroduction } from '@/components/lesson-introduction';
 import { LessonMastery } from '@/components/lesson-mastery';
 import { RuleLookup } from '@/components/rule-lookup';
@@ -305,6 +306,14 @@ function LessonPlayer({
       : undefined,
   );
   const streak = motivationView.summary.streak.current;
+  const passedNow = lesson?.phase === 'complete' && !practice && qualified;
+  const phaseBefore = useRef(lesson?.phase);
+  useEffect(() => {
+    // Nur beim Übergang, nicht beim erneuten Öffnen eines fertigen Durchgangs
+    if (phaseBefore.current !== undefined && phaseBefore.current !== 'complete' && passedNow)
+      playAnswerSound('complete');
+    phaseBefore.current = lesson?.phase;
+  }, [lesson?.phase, passedNow]);
   const heading = item
     ? exercisePrompt(item, locale)
     : lesson?.phase === 'review-intro'

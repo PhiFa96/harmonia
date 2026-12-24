@@ -1,14 +1,15 @@
 // Klang in der App: eine Engine aus @harmonia/audio auf dem AudioContext von react-native-audio-api
 // (iOS/Android nativ, im Web die Web Audio API des Browsers).
 
-import type { AudioEngine } from '@harmonia/audio';
+import type { AudioEngine, Instrument } from '@harmonia/audio';
 import { createAudioEngine } from '@harmonia/audio';
+import type { Pitch } from '@harmonia/notation';
 import { Platform } from 'react-native';
 import { AudioContext, AudioManager } from 'react-native-audio-api';
 import { create } from 'zustand';
 
 import { webAudioLatency } from './latency';
-import { loadPiano } from './piano';
+import { loadClick, loadPiano, loadStrings } from './instruments';
 import { ensureClockRuns, FALLBACK_INSTRUMENT, resumeWithin } from './startup.ts';
 import { useSettings } from '../state/settings.ts';
 
@@ -21,6 +22,8 @@ export const usePianoStatus = create<{ readonly status: PianoStatus }>()(() => (
 
 let engine: AudioEngine | undefined;
 let suspend: (() => Promise<void>) | undefined;
+/** Wählt das Instrument der Übungen; lädt die Streicher erst, wenn jemand sie nutzt. */
+let applyInstrument: (() => Promise<void>) | undefined;
 
 /**
  * Klang-Engine, beim ersten Aufruf erzeugt. Im Web erst aus einer Nutzeraktion heraus aufrufen
@@ -39,6 +42,7 @@ export function getAudioEngine(): AudioEngine {
     const context = new AudioContext();
     const base = createAudioEngine(context, {
       instrument: FALLBACK_INSTRUMENT,
+      room: true,
       referenceHz: useSettings.getState().referenceHz,
       volume: useSettings.getState().sound ? 0.8 : 0,
       // Als Pfeilfunktionen: Browser verlangen beim Aufruf `window` als `this` („Illegal invocation“)
@@ -72,10 +76,39 @@ export function getAudioEngine(): AudioEngine {
     engine = created;
     suspend = () => context.suspend().then(() => undefined);
     usePianoStatus.setState({ status: 'loading' });
-    loadPiano(context).then(
-      (piano) => {
+    let piano: Instrument | undefined;
+    let strings: Promise<Instrument> | undefined;
+    applyInstrument = async () => {
+      if (!piano) return;
+      if (useSettings.getState().exerciseInstrument === 'piano') {
         created.setInstrument(piano);
+        return;
+      }
+      strings ??= loadStrings(context);
+      try {
+        const loaded = await strings;
+        if (useSettings.getState().exerciseInstrument === 'strings') created.setInstrument(loaded);
+      } catch (error) {
+        // Das Klavier klingt weiter; die nächste Auswahl versucht es erneut.
+        strings = undefined;
+        console.warn('Streicherproben konnten nicht geladen werden', error);
+      }
+    };
+    loadClick(context).then(
+      (click) => {
+        created.setClick(click);
+      },
+      (error: unknown) => {
+        console.warn('Metronomklang konnte nicht geladen werden', error);
+      },
+    );
+    loadPiano(context).then(
+      (loaded) => {
+        piano = loaded;
+        created.setKeys(loaded);
+        created.setInstrument(loaded);
         usePianoStatus.setState({ status: 'ready' });
+        void applyInstrument?.();
       },
       (error: unknown) => {
         // Klang bleibt nutzbar (Synthesizer); Fehler sichtbar machen, bis es ein Fehlerprotokoll gibt (Sentry)
@@ -85,6 +118,30 @@ export function getAudioEngine(): AudioEngine {
     );
   }
   return engine;
+}
+
+/** Kurze Hörprobe nach der Wahl eines Instruments; ein Fehler lässt nur die Probe aus. */
+export async function previewInstrument(): Promise<void> {
+  if (!useSettings.getState().sound) return;
+  try {
+    const active = getAudioEngine();
+    await active.resume();
+    await applyInstrument?.();
+    active.stopAll();
+    const chord: readonly Pitch[] = [
+      { letter: 'C', alter: 0, octave: 4 },
+      { letter: 'E', alter: 0, octave: 4 },
+      { letter: 'G', alter: 0, octave: 4 },
+      { letter: 'C', alter: 0, octave: 5 },
+    ];
+    const start = active.context.currentTime + 0.05;
+    chord.forEach((pitch, index) => {
+      active.playPitch(pitch, { when: start + index * 0.4, duration: 0.4 });
+    });
+    active.playChord(chord, { when: start + 1.6, duration: 1.8 });
+  } catch (error) {
+    console.warn('Hörprobe nicht möglich', error);
+  }
 }
 
 if (Platform.OS === 'web' && typeof document !== 'undefined') {
@@ -102,6 +159,7 @@ useSettings.subscribe((next, previous) => {
     engine?.stopAll();
     engine?.setReferenceHz(next.referenceHz);
   }
+  if (next.exerciseInstrument !== previous.exerciseInstrument) void applyInstrument?.();
   if (next.sound !== previous.sound) {
     engine?.stopAll();
     engine?.setVolume(next.sound ? 0.8 : 0);

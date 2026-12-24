@@ -158,6 +158,9 @@ export default function ProfileScreen() {
           {t('profile.pianoLicense')}
         </AppText>
         <AppText variant="footnote" tone="muted">
+          {t('profile.stringsLicense')}
+        </AppText>
+        <AppText variant="footnote" tone="muted">
           {t('profile.fsrsLicense')}
         </AppText>
       </View>

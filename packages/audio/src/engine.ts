@@ -7,8 +7,11 @@ import { frequency } from '@harmonia/theory';
 import type { BeatClock } from './clock.ts';
 import { startBeatClock } from './clock.ts';
 import type { AudioContextLike, GainLike, Timers } from './context.ts';
+import type { Chime } from './chime.ts';
+import { scheduleChime } from './chime.ts';
+import { connectRoom } from './room.ts';
 import type { Instrument, Voice } from './voice.ts';
-import { SYNTH, scheduleTone } from './voice.ts';
+import { SYNTH, SYNTH_CLICK } from './voice.ts';
 
 export interface AudioEngineOptions {
   /** Kammerton a¹ in Hz. Standard: 440. */
@@ -19,8 +22,12 @@ export interface AudioEngineOptions {
   readonly timers: Timers;
   /** Vom System gemeldete Latenz, falls der Kontext sie nicht selbst anbietet (z. B. hinter einer Hülle). */
   readonly reportedLatency?: () => { readonly base?: number; readonly output?: number };
-  /** Klang der Töne (Standard: einfacher Synthesizer). Das Metronom klickt immer synthetisch. */
+  /** Klang der Töne (Standard: einfacher Synthesizer). */
   readonly instrument?: Instrument;
+  /** Klang des Metronoms (Standard: synthetischer Klick). */
+  readonly click?: Instrument;
+  /** Kleiner Raum um die Töne; das Metronom bleibt trocken. Standard: aus. */
+  readonly room?: boolean;
 }
 
 export interface PlayOptions {
@@ -30,6 +37,8 @@ export interface PlayOptions {
   readonly duration?: number;
   /** Lautstärke 0–1. Standard: 0,8. */
   readonly velocity?: number;
+  /** Auf der Klaviatur spielen, auch wenn für Beispiele ein anderes Instrument gewählt ist. */
+  readonly keys?: boolean;
 }
 
 export interface ChordOptions extends PlayOptions {
@@ -82,11 +91,19 @@ export interface AudioEngine {
   ): Playback;
   playChord(pitches: readonly Pitch[], options?: ChordOptions): Playback;
   playSequence(events: readonly SequenceEvent[], options: SequenceOptions): Playback;
+  /** Ein einzelner Metronomschlag; stoppt wie playPitch nur sich selbst. */
+  playClick(accent: boolean, options?: Pick<PlayOptions, 'when' | 'velocity'>): Playback;
+  /** Klangzeichen der App (richtig, falsch, geschafft) in der eingestellten Stimmung. */
+  playChime(chime: Chime): Playback;
   startMetronome(tempo: number, beatsPerBar: number): Playback;
   /** Alles sofort beenden (mit kurzer Ausblendung gegen Knacken). */
   stopAll(): void;
   /** Instrument wechseln, z. B. sobald die Klavierproben geladen sind. Gilt für neue Töne. */
   setInstrument(instrument: Instrument): void;
+  /** Klang für `keys`; ohne Angabe gilt das normale Instrument. */
+  setKeys(instrument: Instrument | undefined): void;
+  /** Metronomklang wechseln. Gilt für neue Schläge. */
+  setClick(click: Instrument): void;
   setReferenceHz(referenceHz: number): void;
   setVolume(volume: number): void;
   latency(): LatencyInfo;
@@ -94,7 +111,7 @@ export interface AudioEngine {
 
 const DEFAULT_DURATION = 1.5;
 const DEFAULT_VELOCITY = 0.8;
-const CLICK = { duration: 0.05, peak: 0.6, wave: 'sine', attack: 0.001 } as const;
+const CLICK = { duration: 0.05, peak: 0.6 } as const;
 const CLICK_HZ = { accent: 1500, beat: 1000 } as const;
 /** Kleiner Vorlauf für geplante Abläufe, damit der erste Ton nicht schon vorbei ist. */
 const LEAD = 0.05;
@@ -106,32 +123,59 @@ export function createAudioEngine(ctx: AudioContextLike, options: AudioEngineOpt
   const master: GainLike = ctx.createGain();
   master.gain.value = options.volume ?? 0.8;
   master.connect(ctx.destination);
+  let keysInstrument: Instrument | undefined;
+  let clickInstrument = options.click ?? SYNTH_CLICK;
+  /** Eingang der Töne: direkt zur Ausgabe oder zusätzlich in den Raum. */
+  const tones = options.room ? connectRoom(ctx, master) : master;
 
   const active = new Set<Voice>();
   const clocks = new Set<BeatClock>();
+
+  const release = (voice: Voice): void => {
+    voice.source.disconnect();
+    voice.envelope.disconnect();
+    voice.extra?.forEach((node) => node.disconnect());
+    active.delete(voice);
+  };
 
   /** Verklungene Stimmen abhängen, damit sie freigegeben werden können. */
   const prune = (): void => {
     const now = ctx.currentTime;
     for (const voice of active) {
       if (voice.end < now) {
-        voice.source.disconnect();
-        voice.envelope.disconnect();
-        active.delete(voice);
+        release(voice);
       }
     }
   };
 
-  const tone = (hz: number, when: number, duration: number, peak: number): Voice => {
+  const tone = (
+    hz: number,
+    when: number,
+    duration: number,
+    peak: number,
+    velocity: number,
+    keys = false,
+  ): Voice => {
     prune();
-    const voice = instrument.play(ctx, master, hz, when, duration, peak);
+    const voice = ((keys ? keysInstrument : undefined) ?? instrument).play(
+      ctx,
+      tones,
+      hz,
+      when,
+      duration,
+      peak,
+      velocity,
+    );
     active.add(voice);
     return voice;
   };
 
-  const click = (accent: boolean, when: number): void => {
+  const click = (accent: boolean, when: number, peak: number = CLICK.peak): Voice => {
     prune();
-    active.add(scheduleTone(ctx, master, accent ? CLICK_HZ.accent : CLICK_HZ.beat, when, CLICK));
+    const hz = accent ? CLICK_HZ.accent : CLICK_HZ.beat;
+    const voice = clickInstrument.play(ctx, master, hz, when, CLICK.duration, peak);
+    active.add(voice);
+    return voice;
   };
 
   const playback = (startTime: number, endTime: number, stop: () => void): Playback => ({
@@ -145,10 +189,11 @@ export function createAudioEngine(ctx: AudioContextLike, options: AudioEngineOpt
     const duration = opts.duration ?? DEFAULT_DURATION;
     const arpeggio = opts.arpeggio ?? 0;
     // Gleichzeitige Töne leiser, damit die Summe nicht übersteuert
-    const peak = (opts.velocity ?? DEFAULT_VELOCITY) / Math.sqrt(Math.max(1, pitches.length));
+    const velocity = opts.velocity ?? DEFAULT_VELOCITY;
+    const peak = velocity / Math.sqrt(Math.max(1, pitches.length));
     const sorted = [...pitches].sort((a, b) => frequency(a) - frequency(b));
     const voices = sorted.map((p, i) =>
-      tone(frequency(p, referenceHz), start + i * arpeggio, duration, peak),
+      tone(frequency(p, referenceHz), start + i * arpeggio, duration, peak, velocity, opts.keys),
     );
     const end = start + Math.max(0, sorted.length - 1) * arpeggio + duration;
     // Loslassen einer Klaviertaste darf die anderen Finger oder das Metronom nicht abschalten.
@@ -169,18 +214,14 @@ export function createAudioEngine(ctx: AudioContextLike, options: AudioEngineOpt
         } catch {
           // Disconnecting the route below silences even an already closed source.
         }
-        voice.source.disconnect();
-        voice.envelope.disconnect();
-        active.delete(voice);
+        release(voice);
       }
       return;
     }
     for (const voice of voices) {
       if (!active.has(voice)) continue;
       if (voice.end <= now) {
-        voice.source.disconnect();
-        voice.envelope.disconnect();
-        active.delete(voice);
+        release(voice);
         continue;
       }
       // Kurz ausblenden statt hart abschneiden (sonst knackt es), dann stoppen
@@ -235,8 +276,8 @@ export function createAudioEngine(ctx: AudioContextLike, options: AudioEngineOpt
       const start = opts.when ?? ctx.currentTime;
       const peak = opts.velocity ?? DEFAULT_VELOCITY;
       const voices = [
-        tone(frequency(lower, referenceHz), start, duration, peak),
-        tone(frequency(upper, referenceHz), start + duration, duration, peak),
+        tone(frequency(lower, referenceHz), start, duration, peak, peak, opts.keys),
+        tone(frequency(upper, referenceHz), start + duration, duration, peak, peak, opts.keys),
       ];
       return playback(start, start + 2 * duration, () => {
         stopVoices(voices);
@@ -256,7 +297,7 @@ export function createAudioEngine(ctx: AudioContextLike, options: AudioEngineOpt
         const peak = DEFAULT_VELOCITY / Math.sqrt(Math.max(1, event.pitches.length));
         for (const p of event.pitches) {
           // Etwas kürzer als der Notenwert, damit gleiche Töne hintereinander getrennt klingen
-          tone(frequency(p, referenceHz), when, duration * 0.95, peak);
+          tone(frequency(p, referenceHz), when, duration * 0.95, peak, DEFAULT_VELOCITY);
         }
         beat += event.beats;
         end = Math.max(end, when + duration);
@@ -265,6 +306,22 @@ export function createAudioEngine(ctx: AudioContextLike, options: AudioEngineOpt
         startClock(opts.tempo, clickStart, countIn + Math.ceil(beat), opts.metronome);
       }
       return playback(start, end, stopAll);
+    },
+    playClick: (accent, opts = {}) => {
+      const start = opts.when ?? ctx.currentTime;
+      const voice = click(accent, start, opts.velocity);
+      return playback(start, start + CLICK.duration, () => {
+        stopVoices([voice]);
+      });
+    },
+    playChime: (chime) => {
+      prune();
+      const start = ctx.currentTime;
+      const voices = scheduleChime(ctx, tones, chime, start, referenceHz);
+      for (const voice of voices) active.add(voice);
+      return playback(start, Math.max(...voices.map((voice) => voice.end)), () => {
+        stopVoices(voices);
+      });
     },
     startMetronome: (tempo, beatsPerBar) => {
       const start = ctx.currentTime + LEAD;
@@ -277,6 +334,12 @@ export function createAudioEngine(ctx: AudioContextLike, options: AudioEngineOpt
     stopAll,
     setInstrument: (next) => {
       instrument = next;
+    },
+    setKeys: (next) => {
+      keysInstrument = next;
+    },
+    setClick: (next) => {
+      clickInstrument = next;
     },
     setReferenceHz: (next) => {
       if (!Number.isFinite(next) || next <= 0) throw new Error('Invalid reference frequency');

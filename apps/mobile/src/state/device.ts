@@ -35,6 +35,8 @@ function snapshot(data = useDeviceState.getState().data): DeviceSnapshot {
     harmonySystem,
     sound,
     referenceHz,
+    exerciseInstrument,
+    answerSounds,
   } = useSettings.getState();
   return {
     schemaVersion: 1,
@@ -47,6 +49,8 @@ function snapshot(data = useDeviceState.getState().data): DeviceSnapshot {
       harmonySystem,
       sound,
       referenceHz,
+      exerciseInstrument,
+      answerSounds,
     },
     onboarding: data,
   };

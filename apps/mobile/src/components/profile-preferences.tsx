@@ -3,7 +3,8 @@ import { TextInput, View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { AppText, Button, ListGroup, ListItem, useUiTheme } from '@harmonia/ui/native';
 import { SPACE, RADIUS, TYPOGRAPHY } from '@harmonia/ui';
-import { useSettings } from '@/state/settings';
+import { previewInstrument } from '@/audio';
+import { EXERCISE_INSTRUMENTS, useSettings } from '@/state/settings';
 import { useProfile, changeProfile, initializeProfile, syncProfile } from '@/state/profile';
 import { useAuthState } from '@/auth';
 import { useDeviceState } from '@/state/device';
@@ -15,7 +16,7 @@ export function ProfilePreferences() {
     auth = useAuthState(),
     storage = useDeviceState((s) => s.storage),
     { colors } = useUiTheme();
-  const [sheet, setSheet] = useState<'names' | 'harmony' | 'pitch' | null>(null),
+  const [sheet, setSheet] = useState<'names' | 'harmony' | 'pitch' | 'instrument' | null>(null),
     [name, setName] = useState(''),
     [busy, setBusy] = useState(false),
     [failed, setFailed] = useState(false);
@@ -54,6 +55,17 @@ export function ProfilePreferences() {
           toggle={{ value: settings.sound, onValueChange: settings.setSound }}
         />
         <ListItem
+          label={t('profile.answerSounds')}
+          toggle={{ value: settings.answerSounds, onValueChange: settings.setAnswerSounds }}
+        />
+        <ListItem
+          label={t('profile.exerciseInstrument')}
+          value={t(`profile.instrument_${settings.exerciseInstrument}`)}
+          onPress={() => {
+            setSheet('instrument');
+          }}
+        />
+        <ListItem
           label={t('profile.referencePitch')}
           value={t('profile.hz', { value: settings.referenceHz })}
           onPress={() => {
@@ -64,6 +76,9 @@ export function ProfilePreferences() {
       </ListGroup>
       <AppText variant="footnote" tone="muted">
         {t('profile.musicSettingsHint')}
+      </AppText>
+      <AppText variant="footnote" tone="muted">
+        {t('profile.exerciseInstrumentHint')}
       </AppText>
       <AppText
         aria-live="polite"
@@ -168,6 +183,22 @@ export function ProfilePreferences() {
         selected={settings.harmonySystem}
         onSelect={(value) => {
           settings.setHarmonySystem(value);
+        }}
+        onClose={() => {
+          setSheet(null);
+        }}
+      />
+      <OptionSheet
+        visible={sheet === 'instrument'}
+        title={t('profile.exerciseInstrument')}
+        options={EXERCISE_INSTRUMENTS.map((value) => ({
+          value,
+          label: t(`profile.instrument_${value}`),
+        }))}
+        selected={settings.exerciseInstrument}
+        onSelect={(value) => {
+          settings.setExerciseInstrument(value);
+          void previewInstrument();
         }}
         onClose={() => {
           setSheet(null);

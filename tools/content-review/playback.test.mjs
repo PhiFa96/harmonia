@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createAudioEngine, createSampler } from '../../packages/audio/src/index.ts';
+import { createAudioEngine, createSampler, needsKeys } from '../../packages/audio/src/index.ts';
 import {
   FakeBuffer,
   FakeContext,
@@ -18,15 +18,18 @@ import { parseScore } from '../../packages/notation/src/index.ts';
 import { playExercise } from '../../apps/mobile/src/exercises/exercise-playback.ts';
 import { playCadence } from '../../apps/mobile/src/exercises/play-cadence.ts';
 import { playChordExercise } from '../../apps/mobile/src/exercises/play-chord.ts';
-import { playExample } from '../../apps/mobile/src/exercises/play-example.ts';
+import { playExample, playTaskScore } from '../../apps/mobile/src/exercises/play-example.ts';
 import { playListening } from '../../apps/mobile/src/exercises/play-listening.ts';
 import { playRhythm } from '../../apps/mobile/src/exercises/play-rhythm.ts';
 import { playScale } from '../../apps/mobile/src/exercises/play-scale.ts';
 import { catalogue } from '../../packages/content/src/authoring.ts';
 
-// Dispatch from the pre-extraction hook at b19e161. The existing playback functions
-// and real engine share a controlled clock, with sampler starts and stops recorded.
-function previous(engine, item, bpm, rhythmBpm) {
+// Dispatch as intended since ADR 0096: scores of lesson texts are performed, scores of tasks stay
+// neutral, single pitches decide between keyboard and chosen instrument. Real engine and playback
+// functions share a controlled clock, with sampler starts and stops recorded.
+const keys = (...pitches) => needsKeys(pitches.map((pitch) => ({ pitch, durationSeconds: 0.8 })));
+
+function expected(engine, item, bpm, rhythmBpm) {
   if ('staves' in item) return playExample(engine, item, bpm);
   if (item.type === 'LISTENING_CHOICE') return playListening(engine, item);
   if (item.type === 'CADENCE_IDENTIFY') return playCadence(engine, item, bpm);
@@ -34,16 +37,17 @@ function previous(engine, item, bpm, rhythmBpm) {
     return playRhythm(engine, { ...item, bpm: rhythmBpm ?? item.bpm }, 'demo');
   if (isChordItem(item)) return playChordExercise(engine, item);
   if (isScaleItem(item)) return playScale(engine, item);
-  if (isVoiceItem(item)) return playExample(engine, item.score, bpm);
-  if ('pitch' in item) return engine.playPitch(item.pitch, { duration: 0.8 });
+  if (isVoiceItem(item)) return playTaskScore(engine, item.score, bpm);
+  if ('pitch' in item)
+    return engine.playPitch(item.pitch, { duration: 0.8, keys: keys(item.pitch) });
   if ('from' in item)
     return engine.playInterval(
       item.from,
       item.to,
       item.playback === 'harmonic' ? 'harmonic' : 'melodic',
-      { duration: 0.8 },
+      { duration: 0.8, keys: keys(item.from, item.to) },
     );
-  return playExample(engine, item.score, bpm);
+  return playTaskScore(engine, item.score, bpm);
 }
 
 function trace(play, item) {
@@ -75,7 +79,7 @@ function trace(play, item) {
   };
 }
 
-test('Extrahierter App-Ablauf bewahrt Stimmen, Zeiten, Pegel und Stopps', () => {
+test('App-Ablauf bindet Stimmen, Zeiten, Pegel und Stopps je Quelle', () => {
   const specs = catalogue.exerciseSets.flatMap((set) => set.exercises.map(({ spec }) => spec));
   const items = [
     'LISTENING_CHOICE',
@@ -94,5 +98,10 @@ test('Extrahierter App-Ablauf bewahrt Stimmen, Zeiten, Pegel und Stopps', () => 
     return generateExercise(spec, createRng(7));
   });
   for (const item of [parseScore('treble 4/4 | C4/4 D4/4 r/4 F4/4'), ...items])
-    assert.deepEqual(trace(playExercise, item), trace(previous, item));
+    assert.deepEqual(trace(playExercise, item), trace(expected, item));
+  const score = parseScore('treble 4/4 | C4/4 D4/4 r/4 F4/4');
+  assert.deepEqual(
+    trace((engine, item, bpm) => playExercise(engine, item, bpm, undefined, true), score),
+    trace((engine, item, bpm) => playTaskScore(engine, item, bpm), score),
+  );
 });

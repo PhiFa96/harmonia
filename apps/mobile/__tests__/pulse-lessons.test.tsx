@@ -49,6 +49,15 @@ jest.mock('@/audio', () => ({
       mockStops.push(stop);
       return { startTime: options.when, endTime: options.when + options.duration, stop };
     },
+    playClick: (accent: boolean, options: { when: number; velocity: number }) => {
+      mockPlay(
+        { letter: accent ? 'C' : 'G', alter: 0, octave: accent ? 6 : 5 },
+        { ...options, duration: 0.05 },
+      );
+      const stop = jest.fn();
+      mockStops.push(stop);
+      return { startTime: options.when, endTime: options.when + 0.05, stop };
+    },
   }),
 }));
 const SEED = 20767;
