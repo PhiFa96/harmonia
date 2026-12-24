@@ -16,6 +16,8 @@ import {
   practiceSourceLessons,
   reviewSkillPlan,
   dueReviews,
+  nextLesson,
+  skillResults,
 } from '@harmonia/content';
 import {
   activeLessonSession,
@@ -33,6 +35,8 @@ import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { ExerciseTask } from '@/components/exercise-task';
 import { LessonIntroduction } from '@/components/lesson-introduction';
+import { LessonMastery } from '@/components/lesson-mastery';
+import { RuleLookup } from '@/components/rule-lookup';
 import { LessonCompletionStatus } from '@/components/lesson-completion-status';
 import { useLocale } from '@/i18n';
 import { useLessonFlow } from '@/storage/use-lesson-flow';
@@ -320,6 +324,30 @@ function LessonPlayer({
     }, [focusQuestion, item, lesson?.phase]),
   );
   const start = flow.start;
+  // Karten zur aktuellen Fähigkeit; die Karten dieser Lektion stehen vorn.
+  const initialIndex =
+    lesson && session
+      ? lesson.phase === 'review'
+        ? (lesson.reviewOrigins[session.index] ?? -1)
+        : session.index
+      : -1;
+  const skillIds = content.exerciseSources[initialIndex]?.skillIds ?? [];
+  const introduced = new Set(content.introduction.map((card) => card.titleKey));
+  const matching = catalogue.knowledgeCards.filter((card) =>
+    card.skillIds.some((id) => skillIds.includes(id)),
+  );
+  const ruleCards = [
+    ...matching.filter((card) => introduced.has(card.titleKey)),
+    ...matching.filter((card) => !introduced.has(card.titleKey)),
+  ];
+  const mistakes =
+    lesson?.initial.records.filter(
+      (record) =>
+        !record.result.correct &&
+        content.exerciseSources[record.index]?.skillIds.some((id) => skillIds.includes(id)),
+    ).length ?? 0;
+  const following = qualified ? nextLesson(learning.path, content.id) : undefined;
+  const finished = storage.status === 'saved' || storage.status === 'memory';
   return (
     <>
       <Stack.Screen options={{ headerShown: true, title }} />
@@ -460,6 +488,13 @@ function LessonPlayer({
                   lesson.phase === 'review' ? 'lesson.reviewProgressLabel' : 'lesson.progressLabel',
                 )}
                 hearingPausedText={t('lesson.hearingPaused')}
+                afterMistake={
+                  <RuleLookup
+                    key={`${lesson.phase}:${String(session.index)}`}
+                    cards={ruleCards}
+                    repeated={mistakes + (lesson.phase === 'review' ? 1 : 0) > 1}
+                  />
+                }
                 continueLabel={t(
                   currentItem(nextExercise(session)) ? 'exercise.next' : 'lesson.roundEnd',
                 )}
@@ -526,6 +561,60 @@ function LessonPlayer({
                     size={SPACE.xxl}
                   />
                   <AppText variant="title2">{t('lesson.initialResult', summary)}</AppText>
+                  {!practice ? (
+                    <LessonCompletionStatus
+                      progress={lessonProgress(lesson)}
+                      minimumChoirCorrect={content.minimumChoirCorrect}
+                    />
+                  ) : null}
+                </View>
+              </Card>
+              <LessonMastery results={skillResults(content, lesson)} />
+              <AppText aria-live="polite" tone={storage.status === 'error' ? 'danger' : 'muted'}>
+                {storage.status === 'memory'
+                  ? t('onboarding.temporaryHint')
+                  : storage.status === 'saved'
+                    ? t('lesson.saved')
+                    : storage.status === 'error'
+                      ? t('lesson.saveError')
+                      : t('lesson.saving')}
+              </AppText>
+              {storage.status === 'error' ? (
+                <Button label={t('lesson.retrySave')} onPress={storage.retrySave} />
+              ) : null}
+              {following && following.id !== content.id ? (
+                <>
+                  <AppText tone="muted">{t('mastery.nextReason')}</AppText>
+                  <Button
+                    testID="lesson-next"
+                    label={t('mastery.next', { title: contentText(following.titleKey) })}
+                    disabled={!finished}
+                    onPress={() => {
+                      router.replace({ pathname: '/lesson', params: { id: following.id } });
+                    }}
+                  />
+                </>
+              ) : !practice && !qualified && !repeated ? (
+                <AppText>{t('mastery.retryReason')}</AppText>
+              ) : null}
+              <Button
+                variant={following && following.id !== content.id ? 'secondary' : 'primary'}
+                label={t(practice ? 'exercise.restart' : 'lesson.restart')}
+                disabled={!finished}
+                onPress={() => {
+                  flow.restart(true);
+                }}
+              />
+              <Button
+                variant="ghost"
+                label={t(practice ? 'adaptive.returnPractice' : 'lesson.home')}
+                disabled={!finished}
+                onPress={() => {
+                  router.dismissTo(practice ? '/practice' : '/');
+                }}
+              />
+              <Card>
+                <View style={styles.result}>
                   {practice ? (
                     <AppText>
                       {t(
@@ -550,10 +639,6 @@ function LessonPlayer({
                           {t('flow.localReward')}
                         </AppText>
                       ) : null}
-                      <LessonCompletionStatus
-                        progress={lessonProgress(lesson)}
-                        minimumChoirCorrect={content.minimumChoirCorrect}
-                      />
                       <AppText variant="footnote" tone="muted">
                         {t('path.resultHint')}
                       </AppText>
@@ -604,33 +689,6 @@ function LessonPlayer({
                   ) : null}
                 </View>
               </Card>
-              <AppText aria-live="polite" tone={storage.status === 'error' ? 'danger' : 'muted'}>
-                {storage.status === 'memory'
-                  ? t('onboarding.temporaryHint')
-                  : storage.status === 'saved'
-                    ? t('lesson.saved')
-                    : storage.status === 'error'
-                      ? t('lesson.saveError')
-                      : t('lesson.saving')}
-              </AppText>
-              {storage.status === 'error' ? (
-                <Button label={t('lesson.retrySave')} onPress={storage.retrySave} />
-              ) : null}
-              <Button
-                label={t(practice ? 'exercise.restart' : 'lesson.restart')}
-                disabled={storage.status !== 'saved' && storage.status !== 'memory'}
-                onPress={() => {
-                  flow.restart(true);
-                }}
-              />
-              <Button
-                variant="ghost"
-                label={t(practice ? 'adaptive.returnPractice' : 'lesson.home')}
-                disabled={storage.status !== 'saved' && storage.status !== 'memory'}
-                onPress={() => {
-                  router.dismissTo(practice ? '/practice' : '/');
-                }}
-              />
             </>
           ) : null}
           {!flow.resume && !paused && lesson?.phase !== 'complete' ? (

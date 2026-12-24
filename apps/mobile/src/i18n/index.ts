@@ -9,6 +9,7 @@ import type { AppLocale } from '@harmonia/i18n';
 import type { MusicLocale } from '@harmonia/i18n';
 import { createI18n, resolveLocale } from '@harmonia/i18n';
 import { getLocales } from 'expo-localization';
+import { useMemo } from 'react';
 import { initReactI18next } from 'react-i18next';
 
 import { useSettings } from '@/state/settings';
@@ -47,5 +48,7 @@ export function useLocale(): AppLocale {
 export function useMusicLocale(): MusicLocale {
   const locale = useLocale(),
     choice = useSettings((s) => s.noteNaming);
-  return { locale, noteNaming: choice === 'auto' ? (locale === 'de' ? 'de' : 'intl') : choice };
+  const noteNaming = choice === 'auto' ? (locale === 'de' ? 'de' : 'intl') : choice;
+  // Stabil, damit daraus abgeleitete Klangbeispiele nicht bei jedem Rendern neu entstehen.
+  return useMemo(() => ({ locale, noteNaming }), [locale, noteNaming]);
 }
