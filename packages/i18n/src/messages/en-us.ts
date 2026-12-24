@@ -2495,6 +2495,129 @@ export const enUS = {
     positionBottom: 'Note {{index}} is on the bottom line. {{alteration}}',
     positionSteps: 'Note {{index}}: Start on the bottom line. {{steps}} {{alteration}}',
   },
+  diagnosis: {
+    title: 'How your answer differs',
+    listenHint: 'Listen to both versions in turn and notice the difference.',
+    playChosen: 'Your answer: {{answer}}',
+    playCorrect: 'Correct: {{answer}}',
+    noteAccidental:
+      'The letter name is right. Check the $t(glossary:accidental_one): your answer was {{chosen}}, the correct one is {{correct}}.',
+    noteOctave:
+      'The note name is right, but not the $t(glossary:octaveRegister_one): your answer was {{chosen}}, the correct one is {{correct}}.',
+    noteClef:
+      'In the $t(glossary:trebleClef_one), this position is {{chosen}}. Here the $t(glossary:bassClef_one) applies, so the note is {{correct}}.',
+    noteNeighbour:
+      'That was close: {{chosen}} is right next to {{correct}}. Count the $t(glossary:staffLine_other) and $t(glossary:staffSpace_other) one by one.',
+    noteThird:
+      '{{chosen}} and {{correct}} are two letter names apart. Moving from one $t(glossary:staffLine_one) to the next is always two steps, because there is a $t(glossary:staffSpace_one) in between.',
+    noteOnClefLine:
+      'The clef itself sets this $t(glossary:staffLine_one). The note here is {{correct}}. Remember it as your starting point for all other notes.',
+    noteFromTreble:
+      'In the $t(glossary:trebleClef_one), the second $t(glossary:staffLine_one) from the bottom is G. From there, step through every line and every $t(glossary:staffSpace_one): {{path}}. The note here is {{correct}}.',
+    noteFromBass:
+      'In the $t(glossary:bassClef_one), the second $t(glossary:staffLine_one) from the top is F. From there, step through every line and every $t(glossary:staffSpace_one): {{path}}. The note here is {{correct}}.',
+    numberShort:
+      'Your number is one too small. For the interval number, count both the first and the last note.',
+    numberLong:
+      'Your number is one too large. Count the first note as one, then count each letter name exactly once.',
+    semitonesShort:
+      'Your number is one too small. After the starting key, count every key, including the black ones and the final key.',
+    semitonesLong:
+      'Your number is one too large. Count the moves from key to key; the starting key itself is not a move.',
+    auralLarger:
+      'The $t(glossary:interval_one) you heard is {{difference}} larger than your answer. {{chosen}}: {{chosenDistance}}. {{correct}}: {{correctDistance}}.',
+    auralSmaller:
+      'The $t(glossary:interval_one) you heard is {{difference}} smaller than your answer. {{chosen}}: {{chosenDistance}}. {{correct}}: {{correctDistance}}.',
+    intervalQuality:
+      'The interval number is right. The difference is in the distance. {{chosen}}: {{chosenDistance}}. {{correct}}: {{correctDistance}}.',
+    intervalSpelling:
+      'Both names sound the same ({{correctDistance}}). Here the spelling decides: from {{from}} to {{to}} you count {{count}}; your answer would need {{chosenCount}}.',
+    intervalNumber:
+      'First count the letter names, including both notes: from {{from}} to {{to}} you count {{count}}; your answer would need {{chosenCount}}.',
+    chordInversion:
+      'The $t(glossary:root_one) and chord quality are right. The difference is the lowest note: in your answer it would be {{chosen}}, here it is {{correct}}.',
+    chordTones:
+      'The $t(glossary:root_one) is right. Compare the other notes: your answer would contain {{chosen}}, the correct chord has {{correct}}.',
+    chordBassAsRoot:
+      '{{chosen}} is the lowest note here, but not the $t(glossary:root_one). Stack the notes in $t(glossary:third_other), and the $t(glossary:chord_one) starts on {{correct}}.',
+    chordRoot:
+      'Find the $t(glossary:root_one) first: stack the notes in $t(glossary:third_other). The bottom note is then {{correct}}, not {{chosen}}.',
+    buildAccidental:
+      'The letter name is in the right place. Check the $t(glossary:accidental_one): you wrote {{chosen}}, the correct note is {{correct}}.',
+    buildDuplicate: 'One note is entered twice. Still missing: {{correct}}.',
+    buildForeign: 'Not in the $t(glossary:chord_one): {{chosen}}. Missing: {{correct}}.',
+    buildSpelling:
+      '{{chosen}} and {{correct}} sound the same but are spelled differently. The spelling needed here is {{correct}}.',
+    buildDirection:
+      'Your $t(glossary:interval_one) goes the other way. Check whether the question asks for up or down.',
+    buildInterval: 'You built: {{chosen}}. The question asks for: {{correct}}.',
+    scaleTones:
+      'Compare the notes: your answer would contain {{chosen}}, the notation shows {{correct}}.',
+    scaleType:
+      'Your $t(glossary:scale_one) is correct in itself, but it is a different type: {{chosen}}. The question asks for: {{correct}}.',
+    scalePosition_one:
+      'The first note is right. After that you have {{chosen}}; the correct note is {{correct}}.',
+    scalePosition_other:
+      'The first {{count}} notes are right. After that you have {{chosen}}; the correct note is {{correct}}.',
+    signatureCompare: '{{chosen}} has: {{chosenSignature}}. Shown here: {{correctSignature}}.',
+    signatureOrder: 'These are the right accidentals. Now check their fixed order: {{correct}}.',
+    signatureOther:
+      'This is the $t(glossary:keySignature_one) of {{chosen}}. The question asks for {{correct}}.',
+    keyOctave: 'The note name is right, but the key is in a different $t(glossary:octave_one).',
+    keyNatural:
+      'This is the key for the $t(glossary:naturalNote_one) {{natural}}. The $t(glossary:accidental_one) moves it {{direction}} by {{distance}}.',
+    keyDirection:
+      'From the $t(glossary:naturalNote_one) {{natural}} you went the wrong way. On the $t(glossary:keyboard_one), a $t(glossary:sharp_one) moves right and a $t(glossary:flat_one) moves left.',
+    keyRight: 'That was close: the correct key is the next one to the right.',
+    keyLeft: 'That was close: the correct key is the next one to the left.',
+    stepDirection: 'The size of the step is right, but not the direction.',
+    stepSize:
+      'The direction is right, but not the size. Your step: {{chosen}}. Asked for: {{correct}}.',
+    gapLong: 'With your answer, the $t(glossary:measure_one) would be too full.',
+    gapShort: 'With your answer, the $t(glossary:measure_one) would not be full yet.',
+    knowledge: '{{term}} means something else: {{definition}}',
+    match: '{{correct}} of {{total}} pairs are already right.',
+    orderReversed: 'The order is right, but in the opposite direction.',
+  },
+  rule: {
+    open: 'Look up the rule',
+    close: 'Close the rule',
+    repeated: 'This one keeps coming up. Take a moment to read the rule before you go on.',
+    choose: 'Choose a card',
+  },
+  mastery: {
+    title: 'Your skills in this round',
+    newSkills: 'Newly practiced',
+    repeatedSkills: 'Reviewed',
+    secure: 'Secure',
+    growing: 'Getting there',
+    practise: 'Needs practice',
+    detail: '{{correct}} of {{total}} right without the solution',
+    next: 'Next: {{title}}',
+    nextReason: 'You now have the foundation for it.',
+    retryReason: 'Try another round with new questions. Passing it opens the next lesson.',
+  },
+  today: {
+    title: 'Learn today',
+    step: 'Step {{count}}',
+    resumeTitle: 'Finish the round you started',
+    resumeAction: 'Continue',
+    reviewTitle: 'Refresh what you already know',
+    reviewReason_one:
+      '{{count}} topic is due. Recalling it briefly before you forget it helps it stick.',
+    reviewReason_other:
+      '{{count}} topics are due. Recalling them briefly before you forget them helps them stick.',
+    reviewAction: 'Refresh',
+    lessonReasonFirst: 'Your learning path starts here.',
+    lessonReasonRetry: 'You have not passed this lesson yet. New tasks are waiting.',
+    lessonReasonContinue: 'This builds directly on your last lesson.',
+    lessonReasonNew: 'You know everything you need for it.',
+    lessonAction: 'Start lesson',
+    weaknessTitle: 'Practice your weak spots',
+    weaknessReason: 'Ten questions on what you still find difficult.',
+    weaknessAction: 'Practice now',
+    done: 'You have completed every unlocked lesson. Keep going with refreshers and free practice.',
+  },
   lesson: {
     overview:
       'Your first lesson: ten reading and listening questions. Learn the basics, practice with hints and revisit mistakes with new notation examples.',
