@@ -15,6 +15,7 @@ describe('Audio-Test', () => {
   it('erreichbar über das Profil, dort auch der Lizenzhinweis zum Klavier', async () => {
     await renderRouter('./src/app', { initialUrl: '/profile' });
     expect(screen.getByText('Audio-Test (Messungen)')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Lizenzen' }));
     expect(screen.getByText(/Salamander Grand Piano von Alexander Holm, CC BY 3\.0/)).toBeTruthy();
   });
 

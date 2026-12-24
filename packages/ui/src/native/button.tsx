@@ -1,4 +1,4 @@
-// Knopf: fünf Varianten, zwei Größen. Alle außer „ghost“ sind Tasten mit Unterkante (key-surface.tsx).
+// Knopf: sechs Varianten, zwei Größen. Alle außer „ghost“ sind Tasten mit Unterkante (key-surface.tsx).
 
 import type { StyleProp, ViewStyle } from 'react-native';
 import { Platform, StyleSheet, Text } from 'react-native';
@@ -10,7 +10,8 @@ import { Icon } from './icons.tsx';
 import { KeySurface } from './key-surface.tsx';
 import { useUiTheme } from './theme.tsx';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'success' | 'danger';
+/** `hero` ist die weiße Taste auf einer violetten Bühne (stage.tsx). */
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'success' | 'danger' | 'hero';
 
 export interface ButtonProps {
   readonly label: string;
@@ -40,7 +41,7 @@ interface Look {
 
 function look(variant: ButtonVariant, c: ColorTokens, disabled: boolean): Look {
   if (disabled) {
-    return { face: c.sunken, foreground: c.textMuted };
+    return { face: variant === 'ghost' ? 'transparent' : c.sunken, foreground: c.textMuted };
   }
   switch (variant) {
     case 'primary':
@@ -58,6 +59,8 @@ function look(variant: ButtonVariant, c: ColorTokens, disabled: boolean): Look {
       return { face: c.success, foreground: c.onSuccess, edge: c.successEdge };
     case 'danger':
       return { face: c.danger, foreground: c.onDanger, edge: c.dangerEdge };
+    case 'hero':
+      return { face: c.onHero, foreground: c.heroDeep, edge: c.onHeroMuted };
   }
 }
 

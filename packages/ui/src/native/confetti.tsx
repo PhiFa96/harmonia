@@ -14,16 +14,20 @@ import Animated, {
 import Svg, { Ellipse, Path } from 'react-native-svg';
 
 import { roundedRect } from '../shape.ts';
-import type { ColorTokens } from '../tokens.ts';
+import type { ColorRole } from '../tokens.ts';
 import { DURATION } from '../tokens.ts';
 import { useUiTheme } from './theme.tsx';
 
 type Shape = 'head' | 'eighth' | 'bar';
-type Tone = 'primary' | 'accent' | 'success' | 'primarySoft';
+
+/** Farben je Untergrund; auf der violetten Bühne nur helle, damit jedes Teilchen zu sehen ist. */
+const TONES = {
+  background: ['accent', 'primary', 'success', 'primarySoft'],
+  hero: ['accent', 'onHero', 'accent', 'onHeroMuted'],
+} as const satisfies Readonly<Record<string, readonly ColorRole[]>>;
 
 interface Piece {
   readonly shape: Shape;
-  readonly tone: Tone;
   /** Startrichtung: −1 (links) bis 1 (rechts) */
   readonly side: number;
   /** Höhe des Sprungs als Anteil der Fläche */
@@ -35,7 +39,6 @@ interface Piece {
 }
 
 const SHAPES: readonly Shape[] = ['head', 'eighth', 'bar'];
-const TONES: readonly Tone[] = ['accent', 'primary', 'success', 'primarySoft'];
 const COUNT = 26;
 
 /** Feste, gut gemischte Verteilung (goldener Schnitt) statt Zufall: jedes Mal gleich, nie klumpig. */
@@ -44,7 +47,6 @@ const PIECES: readonly Piece[] = Array.from({ length: COUNT }, (_, index) => {
   const silver = (index * 0.414214) % 1;
   return {
     shape: SHAPES[index % SHAPES.length] ?? 'head',
-    tone: TONES[index % TONES.length] ?? 'accent',
     side: golden * 2 - 1,
     lift: 0.45 + silver * 0.5,
     spin: (golden > 0.5 ? 1 : -1) * (120 + silver * 260),
@@ -57,9 +59,11 @@ export interface ConfettiProps {
   /** Fläche, in der gefeiert wird (pt) */
   readonly width: number;
   readonly height: number;
+  /** Untergrund, über dem gefeiert wird. Standard: background */
+  readonly on?: keyof typeof TONES;
 }
 
-export function Confetti({ width, height }: ConfettiProps) {
+export function Confetti({ width, height, on = 'background' }: ConfettiProps) {
   const { colors, reduceMotion } = useUiTheme();
   const time = useSharedValue(0);
   useEffect(() => {
@@ -67,13 +71,14 @@ export function Confetti({ width, height }: ConfettiProps) {
       time.value = withTiming(1, { duration: DURATION.celebrate, easing: Easing.linear });
   }, [reduceMotion, time]);
   if (reduceMotion || width <= 0 || height <= 0) return null;
+  const tones = TONES[on];
   return (
     <View aria-hidden pointerEvents="none" style={StyleSheet.absoluteFill}>
       {PIECES.map((piece, index) => (
         <Particle
           key={index}
           piece={piece}
-          color={toneColor(piece.tone, colors)}
+          color={colors[tones[index % tones.length] ?? 'accent']}
           time={time}
           width={width}
           height={height}
@@ -81,10 +86,6 @@ export function Confetti({ width, height }: ConfettiProps) {
       ))}
     </View>
   );
-}
-
-function toneColor(tone: Tone, colors: ColorTokens): string {
-  return colors[tone];
 }
 
 function Particle({

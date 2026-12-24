@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { LAYOUT, SPACE } from '@harmonia/ui';
 import { AppText, Button, Card } from '@harmonia/ui/native';
 import { legalConfig, legalReady } from '@/legal/config';
+import { LicenseTexts } from '@/components/licenses';
 import { useLocale } from '@/i18n';
 export default function LegalScreen() {
   const { t } = useTranslation(),
@@ -66,19 +67,7 @@ export default function LegalScreen() {
             }}
           />
           <AppText variant="title2">{t('profile.licenses')}</AppText>
-          {(
-            [
-              'bravuraLicense',
-              'figtreeLicense',
-              'accidentalsLicense',
-              'pianoLicense',
-              'fsrsLicense',
-            ] as const
-          ).map((key) => (
-            <AppText key={key} variant="footnote">
-              {t(`profile.${key}`)}
-            </AppText>
-          ))}
+          <LicenseTexts variant="footnote" />
           <AppText variant="footnote">{FSRS_LICENSE}</AppText>
           <AppText variant="title2">{t('legal.aiTitle')}</AppText>
           <AppText>{t('legal.aiBody')}</AppText>

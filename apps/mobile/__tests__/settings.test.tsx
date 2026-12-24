@@ -56,6 +56,7 @@ describe('Einstellungen im Profil', () => {
 
   it('nennt die Lizenz der Textschrift', async () => {
     await renderRouter('./src/app', { initialUrl: '/profile' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Lizenzen' }));
     expect(screen.getByText(/Figtree.*SIL Open Font License 1\.1/)).toBeTruthy();
   });
 });

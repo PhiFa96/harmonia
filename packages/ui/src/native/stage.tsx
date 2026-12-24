@@ -7,19 +7,22 @@ import type { StyleProp, ViewStyle } from 'react-native';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
+import { Confetti } from './confetti.tsx';
 import type { StaffRibbonProps } from './staff-ribbon.tsx';
 import { StaffRibbon } from './staff-ribbon.tsx';
 import { useUiTheme } from './theme.tsx';
 
 export interface StageProps {
-  /** Notenlinien im Hintergrund: Abstand, Deckkraft und Welle. `null` lässt sie weg. */
-  readonly ribbon?: Pick<StaffRibbonProps, 'gap' | 'opacity' | 'wave'> | null;
+  /** Notenlinien im Hintergrund: Abstand, Deckkraft, Welle und Noten darauf. `null` lässt sie weg. */
+  readonly ribbon?: Pick<StaffRibbonProps, 'gap' | 'opacity' | 'wave' | 'notes'> | null;
+  /** Lässt beim Erscheinen einmal Noten fliegen (confetti.tsx) */
+  readonly celebrate?: boolean;
   readonly children?: ReactNode;
   readonly style?: StyleProp<ViewStyle>;
   readonly testID?: string;
 }
 
-export function Stage({ ribbon = {}, children, style, testID }: StageProps) {
+export function Stage({ ribbon = {}, celebrate = false, children, style, testID }: StageProps) {
   const { colors } = useUiTheme();
   const gradient = `stage${useId().replace(/\W/g, '')}`;
   const [size, setSize] = useState({ width: 0, height: 0 });
@@ -47,6 +50,7 @@ export function Stage({ ribbon = {}, children, style, testID }: StageProps) {
       </View>
       {ribbon ? <StaffRibbon width={size.width} height={size.height} {...ribbon} /> : null}
       {children}
+      {celebrate ? <Confetti on="hero" width={size.width} height={size.height} /> : null}
     </View>
   );
 }

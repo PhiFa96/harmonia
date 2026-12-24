@@ -10,6 +10,7 @@ import Svg, { Circle, Ellipse, Path } from 'react-native-svg';
 export const ICON_NAMES = [
   'check',
   'close',
+  'minus',
   'chevronRight',
   'chevronLeft',
   'chevronDown',
@@ -36,6 +37,7 @@ export const ICON_NAMES = [
   'rhythm',
   'steps',
   'keyboard',
+  'tuningFork',
   'ear',
   'eye',
   'book',
@@ -100,6 +102,8 @@ function shape(name: IconName, line: Line, color: ColorValue, filled: boolean) {
       return <Path d="M5 12.5l4.5 4.5L19 7.5" {...line} />;
     case 'close':
       return <Path d="M6 6l12 12M18 6L6 18" {...line} />;
+    case 'minus':
+      return <Path d="M6 12h12" {...line} />;
     case 'chevronRight':
       return <Path d="M9 6l6 6-6 6" {...line} />;
     case 'chevronLeft':
@@ -165,7 +169,8 @@ function shape(name: IconName, line: Line, color: ColorValue, filled: boolean) {
     case 'metronome':
       return (
         <>
-          <Path d="M9 3h6l3.5 18h-13z" {...line} fill={filled ? color : 'none'} />
+          {/* Gefüllt nur leicht getönt, damit das Pendel sichtbar bleibt */}
+          <Path d="M9 3h6l3.5 18h-13z" {...line} fill={filled ? color : 'none'} fillOpacity={0.3} />
           <Path d="M12 15l5-9" {...line} />
           <Path d="M7 16h10" {...line} />
         </>
@@ -274,6 +279,13 @@ function shape(name: IconName, line: Line, color: ColorValue, filled: boolean) {
           />
           <Path d="M9 13.5V19M15 13.5V19" {...line} />
           <Path d="M7.4 5h3.2v8.5H7.4zM13.4 5h3.2v8.5h-3.2z" fill={color} />
+        </>
+      );
+    case 'tuningFork':
+      return (
+        <>
+          <Path d="M8 3v7.5a4 4 0 0 0 8 0V3" {...line} />
+          <Path d="M12 14.5V21" {...line} />
         </>
       );
     case 'ear':

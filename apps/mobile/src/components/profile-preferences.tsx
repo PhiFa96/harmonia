@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
-import { TextInput, View, StyleSheet } from 'react-native';
+import { TextInput, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { AppText, Button, ListGroup, ListItem, useUiTheme } from '@harmonia/ui/native';
 import { SPACE, RADIUS, TYPOGRAPHY } from '@harmonia/ui';
@@ -9,6 +9,7 @@ import { useProfile, changeProfile, initializeProfile, syncProfile } from '@/sta
 import { useAuthState } from '@/auth';
 import { useDeviceState } from '@/state/device';
 import { OptionSheet } from './option-sheet';
+import { Section } from './section';
 export function ProfilePreferences() {
   const { t } = useTranslation(),
     settings = useSettings(),
@@ -31,12 +32,10 @@ export function ProfilePreferences() {
     if (!editing.current) setName(displayName ?? '');
   }, [displayName, profile.scope]);
   return (
-    <View style={{ gap: SPACE.m }}>
-      <AppText variant="overline" tone="muted">
-        {t('profile.musicSettings')}
-      </AppText>
+    <Section title={t('profile.musicSettings')}>
       <ListGroup>
         <ListItem
+          icon="note"
           label={t('profile.noteNaming')}
           value={t(`profile.names_${settings.noteNaming}`)}
           onPress={() => {
@@ -44,6 +43,7 @@ export function ProfilePreferences() {
           }}
         />
         <ListItem
+          icon="chord"
           label={t('profile.harmonySystem')}
           value={t(`profile.harmony_${settings.harmonySystem}`)}
           onPress={() => {
@@ -51,14 +51,17 @@ export function ProfilePreferences() {
           }}
         />
         <ListItem
+          icon="speaker"
           label={t('profile.sound')}
           toggle={{ value: settings.sound, onValueChange: settings.setSound }}
         />
         <ListItem
+          icon="check"
           label={t('profile.answerSounds')}
           toggle={{ value: settings.answerSounds, onValueChange: settings.setAnswerSounds }}
         />
         <ListItem
+          icon="keyboard"
           label={t('profile.exerciseInstrument')}
           value={t(`profile.instrument_${settings.exerciseInstrument}`)}
           onPress={() => {
@@ -66,6 +69,7 @@ export function ProfilePreferences() {
           }}
         />
         <ListItem
+          icon="tuningFork"
           label={t('profile.referencePitch')}
           value={t('profile.hz', { value: settings.referenceHz })}
           onPress={() => {
@@ -219,7 +223,7 @@ export function ProfilePreferences() {
           setSheet(null);
         }}
       />
-    </View>
+    </Section>
   );
 }
 const styles = StyleSheet.create({

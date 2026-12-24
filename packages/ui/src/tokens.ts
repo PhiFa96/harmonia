@@ -189,6 +189,8 @@ export const CONTRAST_PAIRS: readonly {
   { fg: 'onHeroMuted', bg: 'heroDeep', min: 4.5 },
   { fg: 'accent', bg: 'hero', min: 3 },
   { fg: 'accent', bg: 'heroDeep', min: 3 },
+  // Weiße Taste auf der Bühne
+  { fg: 'heroDeep', bg: 'onHero', min: 4.5 },
   // Umriss der Note „hier geht es weiter“ auf dem Lernpfad
   { fg: 'accentEdge', bg: 'background', min: 3 },
 ];
@@ -269,9 +271,14 @@ export const SPACE = { xs: 4, s: 8, m: 12, l: 16, xl: 24, xxl: 32, xxxl: 48 } as
 
 /**
  * Bildschirmrand und größte Inhaltsbreite (Tablet, Web). Ab `wide` gibt es Platz für eine Leiste links
- * und für zwei Spalten in der Einrichtung.
+ * und für zwei Spalten; diese Seiten dürfen bis `maxWideWidth` breit werden.
  */
-export const LAYOUT = { screenPadding: 20, maxContentWidth: 560, wide: 900 } as const;
+export const LAYOUT = {
+  screenPadding: 20,
+  maxContentWidth: 560,
+  maxWideWidth: 920,
+  wide: 900,
+} as const;
 
 export const RADIUS = {
   /** Markierungen */

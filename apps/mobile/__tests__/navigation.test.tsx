@@ -53,6 +53,7 @@ describe('Grundnavigation', () => {
     await act(async () => {
       await Promise.resolve();
     });
+    await fireEvent.press(screen.getByRole('button', { name: 'Lizenzen' }));
     expect(screen.getByText(/^Notenfont Bravura.*SIL Open Font License 1\.1/)).toBeTruthy();
   });
 });

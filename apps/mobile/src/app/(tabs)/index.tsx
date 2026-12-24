@@ -46,7 +46,7 @@ export default function LearnScreen() {
             </AppText>
           </Card>
         ) : null}
-        <MotivationCard compact />
+        <MotivationCard />
         <EnergyCard />
         <PlacementEntry />
         <LearningPath />

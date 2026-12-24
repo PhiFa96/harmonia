@@ -59,7 +59,7 @@ export function ListItem({
       ) : null}
       <AppText style={styles.label}>{label}</AppText>
       {value === undefined ? null : (
-        <AppText variant="small" tone="muted">
+        <AppText variant="small" tone="muted" style={styles.value}>
           {value}
         </AppText>
       )}
@@ -134,6 +134,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  label: { flex: 1 },
+  // Lange Werte (E-Mail-Adresse) und Beschriftungen teilen sich die Zeile und brechen um.
+  label: { flexGrow: 1, flexShrink: 1 },
+  value: { flexShrink: 1, textAlign: 'right' },
   group: { overflow: 'hidden' },
 });
