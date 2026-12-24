@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createAudioEngine, createSampler, needsKeys } from '../../packages/audio/src/index.ts';
+import { createAudioEngine, createSampler } from '../../packages/audio/src/index.ts';
 import {
   FakeBuffer,
   FakeContext,
@@ -14,7 +14,7 @@ import {
   isScaleItem,
   isVoiceItem,
 } from '../../packages/exercises/src/index.ts';
-import { parseScore } from '../../packages/notation/src/index.ts';
+import { needsKeys, parseScore } from '../../packages/notation/src/index.ts';
 import { playExercise } from '../../apps/mobile/src/exercises/exercise-playback.ts';
 import { playCadence } from '../../apps/mobile/src/exercises/play-cadence.ts';
 import { playChordExercise } from '../../apps/mobile/src/exercises/play-chord.ts';

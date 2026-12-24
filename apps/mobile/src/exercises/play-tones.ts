@@ -1,5 +1,6 @@
-import type { AudioEngine, PlannedTone, Playback, PlayOptions } from '@harmonia/audio';
-import { needsKeys } from '@harmonia/audio';
+import type { AudioEngine, Playback, PlayOptions } from '@harmonia/audio';
+import { needsKeys } from '@harmonia/notation';
+import type { PlannedTone } from '@harmonia/notation';
 
 /** Töne auf der Audio-Uhr planen; Stoppen beendet ausschließlich diese Stimmen. */
 export function playTones(

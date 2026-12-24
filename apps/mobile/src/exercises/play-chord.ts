@@ -1,7 +1,7 @@
 import type { AudioEngine, Playback } from '@harmonia/audio';
 import type { ChordItem } from '@harmonia/exercises';
 import { chordReferencePitch, chordTargets } from '@harmonia/exercises';
-import { needsKeys } from '@harmonia/audio';
+import { needsKeys } from '@harmonia/notation';
 
 /** Bezugston und Akkord auf der Audio-Uhr planen; beide gehören ausschließlich dieser Aufgabe. */
 export function playChordExercise(engine: AudioEngine, item: ChordItem): Playback {

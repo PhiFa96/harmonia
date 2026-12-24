@@ -1,6 +1,7 @@
 // Öffentliche Schnittstelle des Notationspakets.
 
 export * from './score.ts';
+export * from './keys.ts';
 export * from './timeline.ts';
 export * from './expression.ts';
 export * from './voice-leading.ts';
