@@ -24,7 +24,20 @@ export const copy = (locale) =>
         appearance: 'Appearance',
         close: 'Close',
       };
+// Judge the resting view: while the feedback slides in, its controls briefly pass over others.
+async function settled(page) {
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every(
+        (animation) =>
+          animation.playState !== 'running' ||
+          !Number.isFinite(animation.effect?.getComputedTiming().endTime),
+      ),
+  );
+}
 export async function audit(page) {
+  await settled(page);
   const result = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'])
     .analyze();
