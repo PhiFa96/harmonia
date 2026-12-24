@@ -9,13 +9,17 @@ import {
   isDictationItem,
 } from '@harmonia/exercises';
 import type { ExerciseItem } from '@harmonia/exercises';
-import type { Score } from '@harmonia/notation';
+import type { Pitch, Score } from '@harmonia/notation';
+import { needsKeys } from '@harmonia/audio';
 import { playScale } from './play-scale.ts';
 import { playChordExercise } from './play-chord.ts';
 import { playRhythm } from './play-rhythm.ts';
 import { playListening } from './play-listening.ts';
 import { playCadence } from './play-cadence.ts';
-import { playExample, EXAMPLE_BPM } from './play-example.ts';
+import { playExample, playTaskScore, EXAMPLE_BPM } from './play-example.ts';
+
+const outside = (...pitches: Pitch[]) =>
+  needsKeys(pitches.map((pitch) => ({ pitch, durationSeconds: 0.8 })));
 
 export function canPlayExercise(source: ExerciseItem | Score): boolean {
   return (
@@ -30,25 +34,28 @@ export function playExercise(
   item: ExerciseItem | Score,
   bpm = EXAMPLE_BPM,
   rhythmBpm?: number,
+  /** Notenbild gehört zu einer Aufgabe: ohne Vortrag, mit dem gewählten Instrument. */
+  task = false,
 ): Playback {
-  if ('staves' in item) return playExample(engine, item, bpm);
+  if ('staves' in item) return (task ? playTaskScore : playExample)(engine, item, bpm);
   if (item.type === 'LISTENING_CHOICE') return playListening(engine, item);
   if (item.type === 'CADENCE_IDENTIFY') return playCadence(engine, item, bpm);
   if (isRhythmItem(item))
     return playRhythm(engine, { ...item, bpm: rhythmBpm ?? item.bpm }, 'demo');
   if (isChordItem(item)) return playChordExercise(engine, item);
   if (isScaleItem(item)) return playScale(engine, item);
-  if (isVoiceItem(item)) return playExample(engine, item.score, bpm);
-  if ('pitch' in item) return engine.playPitch(item.pitch, { duration: 0.8 });
+  if (isVoiceItem(item)) return playTaskScore(engine, item.score, bpm);
+  if ('pitch' in item)
+    return engine.playPitch(item.pitch, { duration: 0.8, keys: outside(item.pitch) });
   if ('from' in item)
     return engine.playInterval(
       item.from,
       item.to,
       item.playback === 'harmonic' ? 'harmonic' : 'melodic',
-      { duration: 0.8 },
+      { duration: 0.8, keys: outside(item.from, item.to) },
     );
   if (!('score' in item)) throw new Error('Keine abspielbare Aufgabe');
-  return playExample(engine, item.score, bpm);
+  return playTaskScore(engine, item.score, bpm);
 }
 
 export function exercisePlaybackMs(

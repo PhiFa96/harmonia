@@ -1,7 +1,7 @@
 import type { AudioEngine, Playback } from '@harmonia/audio';
 import { cadenceTonicPitches } from '@harmonia/exercises';
 import type { CadenceItem } from '@harmonia/exercises';
-import { EXAMPLE_BPM, playExample } from './play-example.ts';
+import { EXAMPLE_BPM, playTaskScore } from './play-example.ts';
 
 const TONIC_SECONDS = 1.2;
 const GAP_SECONDS = 0.3;
@@ -20,7 +20,7 @@ export function playCadence(engine: AudioEngine, item: CadenceItem, bpm = EXAMPL
         duration: TONIC_SECONDS,
       }),
     );
-    voices.push(playExample(engine, item.score, bpm, TONIC_SECONDS + GAP_SECONDS));
+    voices.push(playTaskScore(engine, item.score, bpm, TONIC_SECONDS + GAP_SECONDS));
   } catch (error) {
     voices.forEach((voice) => {
       voice.stop();

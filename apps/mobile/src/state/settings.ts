@@ -1,16 +1,26 @@
 // Globaler Zustand für Einstellungen (Zustand). Serverdaten laufen später über TanStack Query.
 
 import type { AppLocale } from '@harmonia/i18n';
+import { Platform } from 'react-native';
 import { create } from 'zustand';
 
 /** Erscheinungsbild: wie das System, immer hell oder immer dunkel */
 export type Appearance = 'system' | 'light' | 'dark';
+
+/** Klang der Hörübungen; Lerntexte, Klaviatur und Rhythmus klingen immer auf dem Klavier. */
+export const EXERCISE_INSTRUMENTS = ['piano', 'strings'] as const;
+export type ExerciseInstrument = (typeof EXERCISE_INSTRUMENTS)[number];
 
 interface SettingsState {
   readonly noteNaming: 'auto' | 'de' | 'intl';
   readonly harmonySystem: 'functions' | 'roman' | 'both';
   readonly sound: boolean;
   readonly referenceHz: number;
+  readonly exerciseInstrument: ExerciseInstrument;
+  /** Kurze Klangzeichen nach Antworten und am Ende einer Lektion */
+  readonly answerSounds: boolean;
+  readonly setExerciseInstrument: (value: ExerciseInstrument) => void;
+  readonly setAnswerSounds: (value: boolean) => void;
   readonly setNoteNaming: (value: SettingsState['noteNaming']) => void;
   readonly setHarmonySystem: (value: SettingsState['harmonySystem']) => void;
   readonly setSound: (value: boolean) => void;
@@ -32,6 +42,16 @@ export const useSettings = create<SettingsState>()((set) => ({
   harmonySystem: 'both',
   sound: true,
   referenceHz: 440,
+  exerciseInstrument: 'piano',
+  // iOS spielt auch bei Stummschalter (F12). Das passt für Musik, die man selbst startet, aber nicht
+  // für ungefragte Klangzeichen; dort bleiben sie aus, bis man sie einschaltet.
+  answerSounds: Platform.OS !== 'ios',
+  setExerciseInstrument: (exerciseInstrument) => {
+    set({ exerciseInstrument });
+  },
+  setAnswerSounds: (answerSounds) => {
+    set({ answerSounds });
+  },
   setNoteNaming: (noteNaming) => {
     set({ noteNaming });
   },

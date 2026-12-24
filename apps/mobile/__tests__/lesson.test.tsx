@@ -120,7 +120,7 @@ describe('Vollständige Lektion', () => {
     });
     expect(mockPlay).toHaveBeenCalledWith(
       { letter: 'G', alter: 0, octave: 4 },
-      { when: 0.05, duration: 8 / 3 },
+      { when: 0.05, duration: 8 / 3, keys: true, velocity: expect.any(Number) as number },
     );
     await fireEvent.press(screen.getByText('Nächste Einführungskarte'));
     expect(mockStop).toHaveBeenCalled();

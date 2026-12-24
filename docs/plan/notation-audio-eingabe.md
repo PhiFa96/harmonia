@@ -208,7 +208,14 @@ Erweiterungen in Phase 3: Klaviersystem (zwei Systeme mit Klammer), mehrere Stim
       - Kein Sprung am Tonende, danach vollständige Stille
       - Lautstärkesprung zwischen Nachbartönen beim Wechsel der Stützstelle im Mittel 0,75 dB, höchstens 2,2 dB (innerhalb einer Stützstelle 0,3 dB)
     - In der App im Web: Klavier lädt, Abspielraten mit Stimmungsausgleich, keine Warnungen.
-- Weitere Klänge später: Streicher, Chor („Ah“) für den Chor-Trainer, einfache Synthese als Rückfallebene.
+- **Stand seit ADR 0096 (24.12.2026):** ersetzt die Angaben zu Aufbereitung und Größe oben.
+  - **Klavier:** gleiche Aufnahmen aus npm `@audio-samples/piano-mp3-velocity8`, Stereo, 5 s, zusammen 1,56 MB. Aufruf: `node tools/prepare-samples.mjs <Ordner>/audio --pattern "{sharp}v8.mp3" --source "…"`.
+  - **Streicher und Holzblock:** `node tools/prepare-instruments.mjs <music-samples-1> <music-samples-2>` erzeugt 17 Streicherproben (C2–D6, 1,16 MB), den Holzblock und `string-samples.ts`. Die Stimmung wird über das Vibrato gemittelt.
+  - **Einstellungen je Instrument:** `apps/mobile/src/audio/sampler-options.ts`, gemeinsam für App und Klangprüfung.
+  - **Raum, Antworttöne, Wahl zwischen Klavier und Streichern:** `room.ts`, `chime.ts` und `keys.ts` in `@harmonia/audio`.
+  - **Vortrag:** `expressiveTimeline` in `@harmonia/notation`, nur für Lerntexte. Aufgaben nutzen `playTaskScore` ohne Betonung.
+  - `tools/check-samples.mjs` prüft Klavier und Streicher.
+- Chor („Ah“) für den Chor-Trainer, einfache Synthese als Rückfallebene.
 - Funktionen: Einzeltöne, Intervalle (nacheinander und gleichzeitig), Akkorde (auch arpeggiert), Sequenzen mit Tempo, Kadenzen.
 - **Metronom** mit vorausplanender Zeitsteuerung über die Audio-Uhr (nicht über JavaScript-Timer), damit es nicht schwankt.
 - Kammerton einstellbar (Standard 440 Hz).

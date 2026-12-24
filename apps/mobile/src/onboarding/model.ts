@@ -22,6 +22,8 @@ export interface SettingsData {
   readonly harmonySystem?: 'functions' | 'roman' | 'both';
   readonly sound?: boolean;
   readonly referenceHz?: number;
+  readonly exerciseInstrument?: 'piano' | 'strings';
+  readonly answerSounds?: boolean;
   readonly locale: AppLocale | null;
   readonly appearance: 'system' | 'light' | 'dark';
   readonly reduceMotion: boolean;
@@ -188,6 +190,10 @@ export function parseDeviceSnapshot(json: string): DeviceSnapshot {
             Array.from({ length: 52 }, (_, i) => 415 + i),
           ),
         }),
+    ...(s['exerciseInstrument'] === undefined
+      ? {}
+      : { exerciseInstrument: oneOf(s['exerciseInstrument'], ['piano', 'strings']) }),
+    ...(s['answerSounds'] === undefined ? {} : { answerSounds: bool(s['answerSounds']) }),
     locale: oneOf(s['locale'], [null, 'de', 'en-US', 'en-GB']),
     appearance: oneOf(s['appearance'], ['system', 'light', 'dark']),
     reduceMotion: bool(s['reduceMotion']),

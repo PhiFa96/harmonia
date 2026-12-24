@@ -1,7 +1,7 @@
 // Generiert von tools/prepare-samples.mjs – nicht von Hand ändern.
-// Klavier: Salamander Grand Piano (Tone.js-Kopie, OGG Vorbis), Alexander Holm, Lizenz CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
-// Bearbeitet: Auswahl in kleinen Terzen, Stille am Anfang entfernt, auf 4 s gekürzt und ausgeblendet,
-// Mono, gleiche Lautheit je Probe (EBU R128, mittlere Verstärkung 4.5 dB), MP3 (LAME VBR 4).
+// Klavier: Salamander Grand Piano V3 (npm @audio-samples/piano-mp3-velocity8 1.0.5), Alexander Holm, Lizenz CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+// Bearbeitet: Auswahl in kleinen Terzen, Stille am Anfang entfernt, auf 5 s gekürzt und ausgeblendet,
+// Stereo, gleiche Lautheit je Probe (EBU R128, mittlere Verstärkung 3.9 dB), MP3 (LAME VBR 4).
 
 import A0 from '../../assets/sounds/piano/A0.mp3';
 import C1 from '../../assets/sounds/piano/C1.mp3';
@@ -43,26 +43,26 @@ export const PIANO_SAMPLES: readonly {
   readonly asset: number;
   readonly cents: number;
 }[] = [
-  { midi: 21, asset: A0, cents: -7.9 },
-  { midi: 24, asset: C1, cents: -13.4 },
-  { midi: 27, asset: Ds1, cents: 5.8 },
+  { midi: 21, asset: A0, cents: -8.1 },
+  { midi: 24, asset: C1, cents: -13.2 },
+  { midi: 27, asset: Ds1, cents: 5.6 },
   { midi: 30, asset: Fs1, cents: -4.9 },
-  { midi: 33, asset: A1, cents: 2.2 },
-  { midi: 36, asset: C2, cents: 4.3 },
-  { midi: 39, asset: Ds2, cents: 0.8 },
-  { midi: 42, asset: Fs2, cents: -0.4 },
-  { midi: 45, asset: A2, cents: 3.2 },
-  { midi: 48, asset: C3, cents: -4.4 },
-  { midi: 51, asset: Ds3, cents: 1.3 },
-  { midi: 54, asset: Fs3, cents: 0.9 },
-  { midi: 57, asset: A3, cents: 4.6 },
+  { midi: 33, asset: A1, cents: 2.5 },
+  { midi: 36, asset: C2, cents: 3.9 },
+  { midi: 39, asset: Ds2, cents: 0.6 },
+  { midi: 42, asset: Fs2, cents: -0.7 },
+  { midi: 45, asset: A2, cents: 3.7 },
+  { midi: 48, asset: C3, cents: -4.5 },
+  { midi: 51, asset: Ds3, cents: 1.2 },
+  { midi: 54, asset: Fs3, cents: 0.7 },
+  { midi: 57, asset: A3, cents: 4.8 },
   { midi: 60, asset: C4, cents: 2.1 },
-  { midi: 63, asset: Ds4, cents: 6.9 },
-  { midi: 66, asset: Fs4, cents: 2.5 },
-  { midi: 69, asset: A4, cents: 6.4 },
-  { midi: 72, asset: C5, cents: 3.1 },
-  { midi: 75, asset: Ds5, cents: 5.4 },
-  { midi: 78, asset: Fs5, cents: 1.7 },
+  { midi: 63, asset: Ds4, cents: 7.2 },
+  { midi: 66, asset: Fs4, cents: 2.4 },
+  { midi: 69, asset: A4, cents: 6.7 },
+  { midi: 72, asset: C5, cents: 2.9 },
+  { midi: 75, asset: Ds5, cents: 5.6 },
+  { midi: 78, asset: Fs5, cents: 1.4 },
   { midi: 81, asset: A5, cents: 9.7 },
   { midi: 84, asset: C6, cents: 9 },
   { midi: 87, asset: Ds6, cents: 8 },

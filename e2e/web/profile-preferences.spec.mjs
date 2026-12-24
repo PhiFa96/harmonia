@@ -29,7 +29,9 @@ for (const locale of ['de-DE', 'en-US', 'en-GB'])
           chosenNames = de ? international : 'German (H and B)',
           harmony = de ? 'Harmonik-System' : 'Harmony labels',
           pitch = de ? 'Kammerton a¹' : 'Reference pitch A4',
-          sound = de ? 'Klang' : 'Sound';
+          sound = de ? 'Klang' : 'Sound',
+          instrument = de ? 'Instrument der Hörübungen' : 'Ear training instrument',
+          strings = de ? 'Streicher' : 'Strings';
         await page.getByRole('button', { name: new RegExp('^' + names + ',') }).click();
         await page.getByRole('radio', { name: chosenNames, exact: true }).click();
         await page.getByRole('button', { name: new RegExp('^' + harmony + ',') }).click();
@@ -39,6 +41,13 @@ for (const locale of ['de-DE', 'en-US', 'en-GB'])
         await page.getByRole('button', { name: new RegExp('^' + pitch + ',') }).click();
         await audit(page);
         await page.getByRole('radio', { name: '442 Hz', exact: true }).click();
+        // The choice plays a short preview, so the string samples must arrive from the export.
+        const sample = page.waitForResponse(
+          (response) => /strings.*\.mp3/u.test(response.url()) && response.ok(),
+        );
+        await page.getByRole('button', { name: new RegExp('^' + instrument + ',') }).click();
+        await page.getByRole('radio', { name: strings, exact: true }).click();
+        await sample;
         await page.getByRole('switch', { name: sound, exact: true }).click();
         await expect(page.getByRole('switch', { name: sound, exact: true })).not.toBeChecked();
         await expect(
@@ -62,6 +71,9 @@ for (const locale of ['de-DE', 'en-US', 'en-GB'])
         ).toBeVisible();
         await expect(
           page.getByRole('button', { name: pitch + ', 442 Hz', exact: true }),
+        ).toBeVisible();
+        await expect(
+          page.getByRole('button', { name: instrument + ', ' + strings, exact: true }),
         ).toBeVisible();
         await expect(page.getByRole('switch', { name: sound, exact: true })).not.toBeChecked();
         await expect(page.locator('html')).toHaveAttribute('lang', de ? 'de' : locale);

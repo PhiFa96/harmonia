@@ -20,6 +20,7 @@ jest.mock('@/exercises/play-cadence', () => ({
 jest.mock('@/exercises/play-example', () => ({
   EXAMPLE_BPM: 90,
   playExample: () => ({ startTime: 0, endTime: 3, stop: mockStop }),
+  playTaskScore: () => ({ startTime: 0, endTime: 3, stop: mockStop }),
 }));
 
 beforeEach(() => {

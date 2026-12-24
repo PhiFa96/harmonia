@@ -163,10 +163,12 @@ describe('Akkorde schreiben, sehen und hören in der App', () => {
           expect(mockReference).toHaveBeenLastCalledWith(chordReferencePitch(item), {
             when: 10.05,
             duration: 0.65,
+            keys: false,
           });
           expect(mockPlay).toHaveBeenLastCalledWith(chordTargets(item), {
             when: 10.05 + 0.9,
             duration: 1.2,
+            keys: false,
           });
           expect(screen.queryByRole('img')).toBeNull();
         }
