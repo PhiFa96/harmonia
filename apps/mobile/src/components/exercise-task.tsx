@@ -35,12 +35,13 @@ import {
 } from '@harmonia/ui/native';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { RefObject } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ViewInstance, ScrollViewInstance } from 'react-native';
-import { Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { useMusicLocale } from '@/i18n';
 import { useSettings } from '@/state/settings';
+import { AnswerDiagnosisCard } from './answer-diagnosis';
 import { ExerciseChoices } from './exercise-choices';
 import { ChordAnswerInput } from './chord-answer-input';
 import { DictationAnswerInput } from './dictation-answer-input';
@@ -54,6 +55,7 @@ import { DurationQuestion } from './duration-question';
 import { KeyboardExample } from './keyboard-example';
 import { MatchAnswerInput, OrderAnswerInput } from './knowledge-answer-input';
 import { playAnswerSound } from '@/audio/answer-sounds';
+import { ScoreScroll } from './score-scroll';
 import { feedbackCanPlay, questionMedium } from '@/exercises/exercise-media';
 import { useExercisePlayback } from './use-exercise-playback';
 import { openTaskTutor } from '@/tutor/state';
@@ -75,6 +77,8 @@ interface Props {
   readonly progressValue?: number;
   readonly hearingPausedText: string;
   readonly continueLabel: string;
+  /** Hilfe nach einer falschen Antwort, z. B. die passende Wissenskarte. */
+  readonly afterMistake?: ReactNode;
   readonly onSelect: (answer: string | null) => void;
   readonly onCheck: (answer: string) => void;
   readonly onHint: () => void;
@@ -98,6 +102,7 @@ export function ExerciseTask({
   progressValue,
   hearingPausedText,
   continueLabel,
+  afterMistake,
   onSelect,
   onCheck,
   onHint,
@@ -147,6 +152,7 @@ export function ExerciseTask({
     router.push('/tutor-task');
   };
   const feedbackRegion = useRef<ViewInstance>(null);
+  const revealMistake = useRef(false);
   const [scoreWidth, setScoreWidth] = useState(0);
   const semitoneRange = useMemo(
     () =>
@@ -246,7 +252,7 @@ export function ExerciseTask({
             setScoreWidth(event.nativeEvent.layout.width);
           }}
         >
-          <ScrollView horizontal contentContainerStyle={styles.score}>
+          <ScoreScroll contentContainerStyle={styles.score}>
             <View accessible role="img" aria-label={exerciseDescription(item, locale)}>
               <View aria-hidden importantForAccessibility="no-hide-descendants">
                 {item.type === 'KEY_FIND' && item.presentation === 'grand-staff' ? (
@@ -262,7 +268,7 @@ export function ExerciseTask({
                 )}
               </View>
             </View>
-          </ScrollView>
+          </ScoreScroll>
           {semitoneRange ? (
             <View testID="interval-semitone-keyboard" style={{ marginTop: SPACE.m }}>
               <KeyboardExample score={item.score} range={semitoneRange} />
@@ -295,7 +301,7 @@ export function ExerciseTask({
       {item.type === 'LISTENING_CHOICE' && item.promptScore ? (
         <Card>
           <AppText>{t('exercise.listeningOutline')}</AppText>
-          <ScrollView horizontal>
+          <ScoreScroll>
             <ScoreView
               score={item.promptScore}
               staffSpace={14}
@@ -303,7 +309,7 @@ export function ExerciseTask({
               describeOptions={engineLanguage(locale)}
               layoutOptions={{ endBarline: 'none' }}
             />
-          </ScrollView>
+          </ScoreScroll>
         </Card>
       ) : null}
       {item.type === 'LISTENING_CHOICE' &&
@@ -329,7 +335,7 @@ export function ExerciseTask({
                   },
                 )}
               </AppText>
-              <ScrollView horizontal>
+              <ScoreScroll>
                 <View
                   accessible
                   role="img"
@@ -359,7 +365,7 @@ export function ExerciseTask({
                     />
                   </View>
                 </View>
-              </ScrollView>
+              </ScoreScroll>
             </Card>
           ))}
         </View>
@@ -537,7 +543,7 @@ export function ExerciseTask({
       {(result || session.hintLevel === 3) && media.score ? (
         <Card>
           <AppText variant="title3">{t('exercise.solutionImage')}</AppText>
-          <ScrollView horizontal>
+          <ScoreScroll>
             <ScoreView
               score={media.score}
               staffSpace={14}
@@ -545,7 +551,7 @@ export function ExerciseTask({
               describeOptions={engineLanguage(locale)}
               layoutOptions={{ endBarline: 'final' }}
             />
-          </ScrollView>
+          </ScoreScroll>
         </Card>
       ) : null}
       {!result ? (
@@ -625,7 +631,9 @@ export function ExerciseTask({
                 return;
               audio.stop();
               onCheck(answer);
-              if (scrollAfterCheck)
+              // Nach einem Fehler beginnt die Ansicht bei der Erklärung statt an ihrem Ende.
+              revealMistake.current = scrollAfterCheck && !evaluateExercise(item, answer).correct;
+              if (scrollAfterCheck && !revealMistake.current)
                 requestAnimationFrame(() => {
                   scroll.current?.scrollToEnd({ animated: !reduceMotion });
                 });
@@ -633,7 +641,15 @@ export function ExerciseTask({
           />
         </>
       ) : feedback ? (
-        <View ref={feedbackRegion} style={styles.feedbackActions}>
+        <View
+          ref={feedbackRegion}
+          style={styles.feedbackActions}
+          onLayout={(event) => {
+            if (!revealMistake.current) return;
+            revealMistake.current = false;
+            scroll.current?.scrollTo({ y: event.nativeEvent.layout.y, animated: !reduceMotion });
+          }}
+        >
           <FeedbackBanner
             kind={result.correct ? 'correct' : 'wrong'}
             title={feedback.title}
@@ -658,6 +674,12 @@ export function ExerciseTask({
               <AppText variant="footnote">{t('exercise.assisted')}</AppText>
             ) : null}
           </FeedbackBanner>
+          {hintsAllowed && !result.correct ? (
+            <>
+              <AnswerDiagnosisCard item={item} result={result} />
+              {afterMistake}
+            </>
+          ) : null}
           <Button
             testID="exercise-next"
             label={continueLabel}

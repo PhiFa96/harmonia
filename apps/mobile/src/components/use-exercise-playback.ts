@@ -9,6 +9,9 @@ import { useSettings } from '@/state/settings';
 import { canPlayExercise, exercisePlaybackMs, playExercise } from '@/exercises/exercise-playback';
 import { EXAMPLE_BPM } from '@/exercises/play-example';
 
+/** Es klingt immer nur ein Beispiel: Ein neues hält das zuletzt gestartete an. */
+let stopActive: (() => void) | null = null;
+
 /** Keine automatische Wiedergabe. Ein verspätetes resume() darf nach dem Verlassen nicht klingen. */
 export function useExercisePlayback(
   item: ExerciseItem | Score | undefined,
@@ -68,6 +71,8 @@ export function useExercisePlayback(
     }
     const canPlay = () => focused.current && appActive.current;
     if (!item || !canPlayExercise(item) || !canPlay()) return;
+    if (stopActive !== stop) stopActive?.();
+    stopActive = stop;
     stop();
     setError(false);
     const token = request.current;

@@ -1,6 +1,6 @@
 import { act as settleAct } from 'expo-router/testing-library';
 import { catalogue, firstLesson } from '@harmonia/content/authoring';
-import { lessonPlan } from '@harmonia/content';
+import { learningPath, lessonPlan } from '@harmonia/content';
 import type { LessonSession } from '@harmonia/exercises';
 import {
   activeLessonSession,
@@ -18,6 +18,7 @@ import { AppState } from 'react-native';
 import { i18n } from '@/i18n';
 import { router as navigation } from 'expo-router';
 import { useTutor } from '@/tutor/state';
+import { useLearningState } from '@/state/learning';
 import { useSettings } from '@/state/settings';
 import type { LessonAttempt, SavedLessonSummary } from '@/storage/lesson-repository';
 
@@ -204,6 +205,68 @@ describe('Vollständige Lektion', () => {
     await waitFor(() => {
       expect(screen.getByText(/Melde dich mit deinem Konto/)).toBeTruthy();
     });
+  });
+  it('erklärt den Fehler, vergleicht beide Klänge und öffnet die passende Regel erst danach', async () => {
+    await start();
+    let state = createLessonSession(plannedLesson, SEED);
+    while (itemOf(state).type !== 'INTERVAL_IDENTIFY_AURAL')
+      state = await next(await answer(state));
+    expect(screen.queryByTestId('rule-lookup')).toBeNull();
+    const item = itemOf(state);
+    state = await answer(state, false);
+    expect(screen.getByTestId('answer-diagnosis')).toBeTruthy();
+    expect(screen.getByText(/^Das gehörte Intervall ist um/)).toBeTruthy();
+    mockPlay.mockClear();
+    for (const label of [/^Deine Antwort: /, /^Richtig: /])
+      await act(async () => {
+        await fireEvent.press(screen.getByRole('button', { name: label }));
+        await Promise.resolve();
+      });
+    const [chosen, correct] = mockPlay.mock.calls;
+    expect(chosen?.[0]).toEqual(correct?.[0]);
+    expect(chosen?.[1]).not.toEqual(correct?.[1]);
+    // Der zweite Klang hält den ersten an.
+    expect(mockStop).toHaveBeenCalled();
+    expect(item).toMatchObject({ from: correct?.[0], to: correct?.[1] });
+    await fireEvent.press(screen.getByText('Regel dazu nachlesen'));
+    expect(screen.getByText('Klangbeispiel')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Regel schließen'));
+    expect(screen.queryByText('Klangbeispiel')).toBeNull();
+    await next(state);
+    expect(screen.queryByTestId('answer-diagnosis')).toBeNull();
+  });
+  it('zeigt das Können je Thema und führt nach dem Bestehen zur nächsten Lektion', async () => {
+    const router = await start();
+    await finish(createLessonSession(plannedLesson, SEED), [0]);
+    expect(screen.getByTestId('lesson-mastery')).toBeTruthy();
+    expect(screen.getByText('Neu geübt')).toBeTruthy();
+    await waitFor(() => {
+      expect(screen.getByText('Ergebnis auf diesem Gerät gespeichert.')).toBeTruthy();
+    });
+    // Der ersetzte Speicher dieser Datei führt keinen Lernweg; hier steht der Stand nach dem Bestehen.
+    await act(() => {
+      useLearningState.setState({
+        path: learningPath(catalogue, [
+          {
+            lessonId: firstLesson.id,
+            contentVersion: firstLesson.contentVersion,
+            passed: true,
+            eligibleCorrect: 9,
+            total: 10,
+          },
+        ]),
+      });
+    });
+    await fireEvent.press(screen.getByTestId('lesson-next'));
+    expect(router.getPathname()).toBe('/lesson');
+    expect(router.getSearchParams()['id']).not.toBe(firstLesson.id);
+    expect(screen.queryByTestId('lesson-mastery')).toBeNull();
+  });
+  it('nennt nach einem nicht bestandenen Durchgang den Weg statt einer neuen Lektion', async () => {
+    await start();
+    await finish(createLessonSession(plannedLesson, SEED), [0, 1, 2, 3, 4]);
+    expect(screen.queryByTestId('lesson-next')).toBeNull();
+    expect(screen.getByText(/^Übe noch einen Durchgang mit neuen Aufgaben/)).toBeTruthy();
   });
   it('zehn richtige Antworten führen direkt zum Ergebnis und werden einmal gespeichert', async () => {
     await start();
