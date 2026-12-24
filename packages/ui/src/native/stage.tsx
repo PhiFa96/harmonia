@@ -13,8 +13,8 @@ import { StaffRibbon } from './staff-ribbon.tsx';
 import { useUiTheme } from './theme.tsx';
 
 export interface StageProps {
-  /** Notenlinien im Hintergrund: Abstand, Deckkraft, Welle und Noten darauf. `null` lässt sie weg. */
-  readonly ribbon?: Pick<StaffRibbonProps, 'gap' | 'opacity' | 'wave' | 'notes'> | null;
+  /** Notenlinien im Hintergrund, siehe staff-ribbon.tsx. `null` lässt sie weg. */
+  readonly ribbon?: Omit<StaffRibbonProps, 'width' | 'height' | 'color' | 'style'> | null;
   /** Lässt beim Erscheinen einmal Noten fliegen (confetti.tsx) */
   readonly celebrate?: boolean;
   readonly children?: ReactNode;

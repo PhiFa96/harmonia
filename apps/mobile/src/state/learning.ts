@@ -25,7 +25,7 @@ import type {
 import type { LessonAttempt } from '../storage/lesson-repository.ts';
 import type { StoredLearningEvent } from '../storage/learning-repository.ts';
 import { GUEST_SCOPE } from '../storage/learning-repository.ts';
-import { currentStep } from './current-step.ts';
+import { currentStep, lastLessonId } from './current-step.ts';
 import { getLearningRepository } from '../storage/learning.ts';
 import { getLessonRepository } from '../storage/lessons.ts';
 import { useDeviceState } from './device.ts';
@@ -114,9 +114,10 @@ function derive(rows: readonly StoredLearningEvent[]) {
 /** Neuer Lernstand. Geht es in einer anderen Einheit weiter, klappt sie auf und die geschafften zu. */
 function present(rows: readonly StoredLearningEvent[]) {
   const derived = derive(rows);
-  const { path: before, expanded } = useLearningState.getState();
-  const next = currentStep(derived.path)?.unitId;
-  if (next === undefined || next === currentStep(before)?.unitId) return derived;
+  const { path: before, rows: earlier, expanded } = useLearningState.getState();
+  const next = currentStep(derived.path, lastLessonId(rows))?.unitId;
+  if (next === undefined || next === currentStep(before, lastLessonId(earlier))?.unitId)
+    return derived;
   const completed = new Set(
     derived.path.filter((unit) => unit.status === 'completed').map((unit) => unit.id),
   );

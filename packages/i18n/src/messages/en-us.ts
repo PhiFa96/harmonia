@@ -951,7 +951,7 @@ export const enUS = {
   placement: {
     title: 'Placement test',
     open: 'View placement',
-    offer: 'Find a suitable starting point. Take or repeat the test whenever you like.',
+    offer: 'Already know some music theory? Find your starting point.',
     requested: 'Your test is ready. Find your starting point now.',
     unavailable:
       'The placement test needs reviewed course exercises. None are available in this app version yet. You can practice freely meanwhile.',
@@ -964,7 +964,6 @@ export const enUS = {
     retake: 'Repeat placement test',
     resume: 'Continue test',
     paused: 'Your unfinished test is saved. Continue where you left off.',
-    savedResult: 'Your last placement is saved. View the results or take another test.',
     viewResult: 'View result',
     progress: 'Task {{current}} · at most {{max}}',
     progressLabel: 'Placement test progress',
@@ -1107,8 +1106,6 @@ export const enUS = {
     signedIn: 'Signed in: {{email}}',
     signedOut: 'Currently signed out',
     accountOpen: 'Sign in by email',
-    learnWelcome: 'Your learning setup is ready.',
-    learnPreference: 'Your goal: {{goal}} · {{count}} XP a day',
     learnPlacement: 'Your placement preference is saved. Start the test from your learning area.',
     editTitle: 'Your learning goals',
     editBody: 'Changes take effect immediately and are saved on this device.',
@@ -2629,6 +2626,7 @@ export const enUS = {
     weaknessReason: 'Ten questions on what you still find difficult.',
     weaknessAction: 'Practice now',
     done: 'You have completed every unlocked lesson. Keep going with refreshers and free practice.',
+    doneTitle: 'All done',
   },
   lesson: {
     overview:

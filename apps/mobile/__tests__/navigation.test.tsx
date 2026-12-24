@@ -1,6 +1,6 @@
 import type { Locale } from 'expo-localization';
 import { getLocales } from 'expo-localization';
-import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 
 import { deviceLocale, i18n } from '@/i18n';
 import { useSettings } from '@/state/settings';
@@ -61,43 +61,53 @@ describe('Grundnavigation', () => {
 describe('Englisch: US- und UK-Begriffe', () => {
   it('Gerät in Australien: britische Begriffe in Text und Notenbild', async () => {
     setDevice('en', 'AU');
-    await renderRouter('./src/app', { initialUrl: '/' });
+    await renderRouter('./src/app', { initialUrl: '/gallery' });
     await act(async () => {
       await Promise.resolve();
     });
     expect(screen.getByText('Example: C major scale in crotchets')).toBeTruthy();
-    expect(screen.getByLabelText('Crotchet, C 4')).toBeTruthy();
+    expect(
+      within(screen.getByTestId('scale-example')).getByLabelText('Crotchet, C 4'),
+    ).toBeTruthy();
   });
 
   it('Gerät in den USA: amerikanische Begriffe', async () => {
     setDevice('en', 'US');
-    await renderRouter('./src/app', { initialUrl: '/' });
+    await renderRouter('./src/app', { initialUrl: '/gallery' });
     await act(async () => {
       await Promise.resolve();
     });
     expect(screen.getByText('Example: C major scale in quarter notes')).toBeTruthy();
-    expect(screen.getByLabelText('Quarter note, C 4')).toBeTruthy();
+    expect(
+      within(screen.getByTestId('scale-example')).getByLabelText('Quarter note, C 4'),
+    ).toBeTruthy();
   });
 });
 
 describe('Notenbild', () => {
   it('jede Note ist für Screenreader beschriftet (Deutsch)', async () => {
-    await renderRouter('./src/app', { initialUrl: '/' });
+    await renderRouter('./src/app', { initialUrl: '/gallery' });
     await act(async () => {
       await Promise.resolve();
     });
     expect(screen.getByText('Beispiel: C-Dur-Tonleiter in Viertelnoten')).toBeTruthy();
-    expect(screen.getByLabelText('Viertelnote, eingestrichenes c')).toBeTruthy();
-    expect(screen.getByLabelText('Viertelnote, zweigestrichenes c')).toBeTruthy();
-    expect(screen.getAllByRole('img')).toHaveLength(8);
+    expect(
+      within(screen.getByTestId('scale-example')).getByLabelText('Viertelnote, eingestrichenes c'),
+    ).toBeTruthy();
+    expect(
+      within(screen.getByTestId('scale-example')).getByLabelText('Viertelnote, zweigestrichenes c'),
+    ).toBeTruthy();
+    expect(within(screen.getByTestId('scale-example')).getAllByRole('img')).toHaveLength(8);
   });
 
   it('Beschriftung folgt der gewählten Sprache', async () => {
     useSettings.setState({ locale: 'en-US' });
-    await renderRouter('./src/app', { initialUrl: '/' });
+    await renderRouter('./src/app', { initialUrl: '/gallery' });
     await act(async () => {
       await Promise.resolve();
     });
-    expect(screen.getByLabelText('Quarter note, C 4')).toBeTruthy();
+    expect(
+      within(screen.getByTestId('scale-example')).getByLabelText('Quarter note, C 4'),
+    ).toBeTruthy();
   });
 });

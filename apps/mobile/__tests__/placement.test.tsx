@@ -15,6 +15,7 @@ import {
   startPlacement,
   usePlacementState,
 } from '@/state/placement';
+import { useDeviceState } from '@/state/device';
 import { useSettings } from '@/state/settings';
 import { i18n } from '@/i18n';
 
@@ -73,6 +74,11 @@ function finishPerfect() {
     dispatchPlacement({ type: 'next' });
   }
 }
+function requestPlacement(placement: 'requested' | 'later') {
+  const data = useDeviceState.getState().data;
+  if (!data) throw new Error('Geräteeinstellungen fehlen');
+  useDeviceState.setState({ data: { ...data, placement } });
+}
 describe('Einstufung: echte Routen, Eingaben und Ergebnisse', () => {
   it('die Rhythmusaufnahme läuft trotz gespeicherter Eingaben weiter und bewertet einen vollständigen Take', async () => {
     startPlacement(1000000, '1000000:0.5');
@@ -108,7 +114,17 @@ describe('Einstufung: echte Routen, Eingaben und Ergebnisse', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
     expect(task().session.result).toMatchObject({ correct: true });
   });
+  it('bietet den Test nach geschafften Lektionen nur noch auf Wunsch auf der Startseite an', async () => {
+    await renderRouter('./src/app', { initialUrl: '/' });
+    expect(screen.getByText('Dein Lernpfad')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Einstufung ansehen' })).toBeNull();
+    await act(() => {
+      requestPlacement('requested');
+    });
+    expect(screen.getByRole('button', { name: 'Einstufung ansehen' })).toBeTruthy();
+  });
   it('startet über den Lernbereich, prüft eine echte Taste, bewahrt Antwort und Sperre beim Wiederaufruf', async () => {
+    requestPlacement('requested');
     const router = await renderRouter('./src/app', { initialUrl: '/' });
     await fireEvent.press(screen.getByRole('button', { name: 'Einstufung ansehen' }));
     expect(router.getPathname()).toBe('/placement');

@@ -2,7 +2,7 @@ import { releaseRoute } from '@/components/release-route';
 import { ContextQuestion } from '@/components/context-question';
 import { learningPath } from '@harmonia/content';
 import { catalogue } from '@harmonia/content/catalogue';
-import { LOCALE_NAMES } from '@harmonia/i18n';
+import { engineLanguage, LOCALE_NAMES } from '@harmonia/i18n';
 import type { Evaluation } from '@harmonia/exercises';
 import {
   createRng,
@@ -13,7 +13,7 @@ import {
   pulseExample,
 } from '@harmonia/exercises';
 import type { Pitch } from '@harmonia/notation';
-import { GrandStaffView } from '@harmonia/notation/native';
+import { GrandStaffView, ScoreView } from '@harmonia/notation/native';
 import { grandStaffExample } from '@harmonia/notation';
 import { parseScore } from '@harmonia/notation';
 import type { ColorScheme, TextVariant } from '@harmonia/ui';
@@ -35,7 +35,9 @@ import {
   ListItem,
   ProgressBar,
   ProgressRing,
+  Segments,
   StaffRibbon,
+  Stage,
   StatTile,
   Toggle,
   UiProvider,
@@ -43,11 +45,16 @@ import {
 } from '@harmonia/ui/native';
 import { Redirect, Stack } from 'expo-router';
 import type { ReactNode } from 'react';
-import { useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { ViewInstance } from 'react-native';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { useLocale } from '@/i18n';
 import { useSettings } from '@/state/settings';
+import { EntryCard } from '@/components/entry-card';
+import { PlanCard } from '@/components/plan-card';
+import { ResultStage } from '@/components/result-stage';
 import { PianoKeyboard } from '@/components/piano-keyboard';
 import { KeyboardExample } from '@/components/keyboard-example';
 import { DurationQuestion } from '@/components/duration-question';
@@ -70,6 +77,7 @@ const VARIANTS: readonly TextVariant[] = [
   'overline',
 ];
 const KEYBOARD_EXAMPLE = parseScore('treble | 4/4 | C4/2 E4/2');
+const SCALE_EXAMPLE = parseScore('treble | 4/4 | C4/4 D4/4 E4/4 F4/4 | G4/4 A4/4 B4/4 C5/4');
 const GRAND_EXAMPLE = grandStaffExample({ letter: 'C', alter: 0, octave: 4 }, 'bass');
 const REGISTER_EXAMPLE = parseScore('treble | 4/4 | C4/2 C5/2');
 /** Erdachter Lernstand, der jeden Zustand des Pfads zeigt: bestanden, nächste, getestet, gesperrt */
@@ -136,11 +144,7 @@ function GalleryScreen() {
             <Celebration />
             <Symbols />
             <Feedback />
-            <Section title={t('gallery.card')}>
-              <Card>
-                <AppText>{t('gallery.cardText')}</AppText>
-              </Card>
-            </Section>
+            <Entries />
             <Lists />
             <Sheet />
             <Piano />
@@ -152,6 +156,7 @@ function GalleryScreen() {
                 )}
               />
             </Section>
+            <Scale />
             <Section title={t('gallery.grandStaff')}>
               <GrandStaffView score={GRAND_EXAMPLE} color={COLORS[scheme].text} />
             </Section>
@@ -252,6 +257,65 @@ function Buttons() {
         <Button variant="danger" label={t('gallery.danger')} style={styles.grow} />
       </View>
       <Button disabled label={t('gallery.disabled')} />
+      <Stage ribbon={{ fade: [0.2, 0.7] }} style={styles.stageButton}>
+        <Button variant="hero" label={t('gallery.primary')} />
+      </Stage>
+    </Section>
+  );
+}
+
+/** Notenbild mit Beschriftung je Note in der Sprache der App */
+function Scale() {
+  const { t } = useTranslation();
+  const { colors } = useUiTheme();
+  const locale = useLocale();
+  const describeOptions = useMemo(() => engineLanguage(locale), [locale]);
+  return (
+    <Section title={t('learn.exampleScale')}>
+      <Card testID="scale-example">
+        <ScoreView
+          score={SCALE_EXAMPLE}
+          staffSpace={9}
+          color={colors.text}
+          layoutOptions={{ endBarline: 'final' }}
+          describeOptions={describeOptions}
+        />
+      </Card>
+    </Section>
+  );
+}
+
+function Entries() {
+  const { t } = useTranslation();
+  const [period, setPeriod] = useState<'monthly' | 'annual'>('monthly');
+  return (
+    <Section title={t('gallery.card')}>
+      <EntryCard
+        inviting
+        icon="target"
+        title={t('gallery.card')}
+        text={t('gallery.cardText')}
+        action={t('gallery.primary')}
+        onPress={() => undefined}
+      />
+      <Segments
+        label={t('paywall.period')}
+        options={(['monthly', 'annual'] as const).map((value) => ({
+          value,
+          label: t(`paywall.${value}`),
+        }))}
+        selected={period}
+        onSelect={setPeriod}
+      />
+      <PlanCard
+        highlighted
+        icon="crown"
+        title={t('billing.tier_premium')}
+        features={[
+          { text: t('paywall.course_premium'), included: true },
+          { text: t('paywall.tutor_free'), included: false },
+        ]}
+      />
     </Section>
   );
 }
@@ -356,6 +420,7 @@ function Celebration() {
   const { t } = useTranslation();
   const [round, setRound] = useState(0);
   const [width, setWidth] = useState(0);
+  const title = useRef<ViewInstance>(null);
   return (
     <Section title={t('gallery.celebrate')}>
       <View
@@ -375,6 +440,15 @@ function Celebration() {
           }}
         />
       </View>
+      <ResultStage
+        key={`result-${String(round)}`}
+        title={t('gallery.sampleDisplay')}
+        titleRef={title}
+        score={{ correct: 9, total: 10 }}
+        summary={t('gallery.progressValue', { done: 9, total: 10 })}
+        chips={[{ icon: 'flame', label: t('gallery.sampleStreak') }]}
+        celebrate={round > 0}
+      />
     </Section>
   );
 }
@@ -539,6 +613,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  stageButton: { borderRadius: RADIUS.card, padding: SPACE.xl },
   celebration: { height: 260, justifyContent: 'flex-end' },
   wrap: { flexWrap: 'wrap' },
   container: { padding: LAYOUT.screenPadding, paddingBottom: SPACE.xxxl },

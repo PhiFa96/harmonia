@@ -972,7 +972,7 @@ export const de = {
   placement: {
     title: 'Einstufungstest',
     open: 'Einstufung ansehen',
-    offer: 'Finde einen passenden Einstieg. Du kannst den Test jederzeit machen oder wiederholen.',
+    offer: 'Du bringst schon etwas mit? Finde deinen Startpunkt.',
     requested: 'Dein Test ist bereit. Finde jetzt deinen Startpunkt.',
     unavailable:
       'Der Einstufungstest braucht fachlich freigegebene Kursaufgaben. Für diese App-Version sind noch keine verfügbar. Du kannst inzwischen frei üben.',
@@ -985,7 +985,6 @@ export const de = {
     retake: 'Einstufungstest wiederholen',
     resume: 'Test fortsetzen',
     paused: 'Dein begonnener Test ist gespeichert. Setze ihn an derselben Stelle fort.',
-    savedResult: 'Deine letzte Einstufung ist gespeichert. Ergebnisse ansehen oder erneut testen.',
     viewResult: 'Ergebnis ansehen',
     progress: 'Aufgabe {{current}} · höchstens {{max}}',
     progressLabel: 'Fortschritt des Einstufungstests',
@@ -1132,8 +1131,6 @@ export const de = {
     signedIn: 'Angemeldet: {{email}}',
     signedOut: 'Konto derzeit abgemeldet',
     accountOpen: 'Per E-Mail anmelden',
-    learnWelcome: 'Dein Einstieg ist eingerichtet.',
-    learnPreference: 'Dein Ziel: {{goal}} · {{count}} XP am Tag',
     learnPlacement:
       'Dein Einstufungswunsch ist gespeichert. Starte den Test über deinen Lernbereich.',
     editTitle: 'Deine Lernziele',
@@ -2681,6 +2678,7 @@ export const de = {
     weaknessReason: 'Zehn Aufgaben zu dem, was dir noch schwerfällt.',
     weaknessAction: 'Nachüben',
     done: 'Du hast alle freigeschalteten Lektionen geschafft. Bleib mit Auffrischen und freiem Üben dran.',
+    doneTitle: 'Alles geschafft',
   },
   lesson: {
     overview:

@@ -277,6 +277,8 @@ export const LAYOUT = {
   screenPadding: 20,
   maxContentWidth: 560,
   maxWideWidth: 920,
+  /** Randspalte neben langem Inhalt, z. B. neben dem Lernpfad */
+  sideWidth: 344,
   wide: 900,
 } as const;
 

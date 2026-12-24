@@ -1,3 +1,4 @@
+import type { PathUnit } from '@harmonia/content';
 import { PASS_PERCENT } from '@harmonia/content';
 import { catalogue } from '@harmonia/content/catalogue';
 import { SPACE } from '@harmonia/ui';
@@ -7,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useContentText } from '@/content/use-content-text';
-import { currentStep } from '@/state/current-step';
+import { currentStep, lastLessonId } from '@/state/current-step';
 import {
   initializeLearning,
   selectLearningArea,
@@ -19,13 +20,36 @@ import {
 } from '@/state/learning';
 import { PathFilter } from './path-filter';
 import { PathUnits } from './path-units';
+import { useWide } from './use-wide';
+
+const areasOf = (path: readonly PathUnit[]) =>
+  catalogue.areas.filter((area) => path.some((unit) => unit.areaId === area.id));
+
+/** Auswahl von Bereich und Stufe; steht über dem Pfad oder auf breiten Bildschirmen daneben. */
+export function LearningFilter() {
+  const { phase, path, areaId, level } = useLearningState();
+  const areas = areasOf(path);
+  if (phase !== 'ready' || areas.length === 0) return null;
+  return (
+    <PathFilter
+      areas={areas}
+      selectedArea={areas.some((area) => area.id === areaId) ? areaId : null}
+      levels={path.map((unit) => unit.level)}
+      selectedLevel={level}
+    />
+  );
+}
 
 /** Lernpfad: Einheiten und Lektionen auf einem Notensystem, das sich bis zum Schlussstrich schlängelt. */
 export function LearningPath() {
   const { t } = useTranslation();
   const text = useContentText();
   const state = useLearningState();
-  const next = useMemo(() => currentStep(state.path), [state.path]);
+  const wide = useWide();
+  const next = useMemo(
+    () => currentStep(state.path, lastLessonId(state.rows)),
+    [state.path, state.rows],
+  );
   if (state.phase !== 'ready')
     return (
       <Card style={styles.stack}>
@@ -50,7 +74,7 @@ export function LearningPath() {
       </Card>
     );
 
-  const areas = catalogue.areas.filter((area) => state.path.some((u) => u.areaId === area.id));
+  const areas = areasOf(state.path);
   if (areas.length === 0)
     return (
       <Card>
@@ -117,12 +141,7 @@ export function LearningPath() {
           {problem ?? ''}
         </AppText>
       </View>
-      <PathFilter
-        areas={areas}
-        selectedArea={selected}
-        levels={state.path.map((unit) => unit.level)}
-        selectedLevel={state.level}
-      />
+      {wide ? null : <LearningFilter />}
       <PathUnits
         units={units}
         expanded={state.expanded}

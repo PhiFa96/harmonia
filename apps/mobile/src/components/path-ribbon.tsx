@@ -23,8 +23,8 @@ export const LANE = 96;
 const GAP = 7;
 const LINE = 1.6;
 /** Ausschlag im Verhältnis zur Zeilenhöhe. Gleiches Verhältnis heißt gleiche Steigung an jeder Nahtstelle. */
-const SWING = 0.19;
-const MAX_AMPLITUDE = 36;
+const SWING = 0.135;
+const MAX_AMPLITUDE = 25;
 const OVERLAP = 2 * GAP;
 
 export type Side = -1 | 0 | 1;
@@ -124,7 +124,7 @@ const CURRENT_NOTE = { width: 62, height: 47 } as const;
 const TILT = -20;
 /** Höhe der Unterkante (pt) */
 const DEPTH = 4;
-const HALO = 13;
+const HALO = 8;
 
 export interface PathNoteProps {
   readonly height: number;

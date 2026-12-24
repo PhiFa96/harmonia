@@ -164,16 +164,15 @@ export function MotivationCard() {
         }}
         style={styles.card}
       >
-        <DailyGoal view={view} size={64}>
-          <View style={styles.chips}>
-            <Chip
-              tone="accent"
-              icon="flame"
-              label={t('motivation.series', { count: view.summary.streak.current })}
-            />
-            <Chip icon="coin" label={t('motivation.coins', { count: view.summary.coins })} />
-          </View>
-        </DailyGoal>
+        <DailyGoal view={view} size={56} />
+        <View style={styles.chips}>
+          <Chip
+            tone="accent"
+            icon="flame"
+            label={t('motivation.series', { count: view.summary.streak.current })}
+          />
+          <Chip icon="coin" label={t('motivation.coins', { count: view.summary.coins })} />
+        </View>
       </KeyCard>
       <StorageNotes />
     </>
@@ -332,10 +331,10 @@ export function MotivationOverview() {
 
 const styles = StyleSheet.create({
   overview: { gap: SPACE.m },
-  card: { padding: SPACE.l },
+  card: { padding: SPACE.l, gap: SPACE.m },
   goal: { flexDirection: 'row', alignItems: 'center', gap: SPACE.l },
   texts: { flex: 1, gap: SPACE.xs },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.s, marginTop: SPACE.xs },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.s },
   stat: { flexGrow: 1 },
   protection: { gap: SPACE.l },
   rules: { gap: SPACE.m },

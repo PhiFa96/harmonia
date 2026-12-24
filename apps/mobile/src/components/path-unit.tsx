@@ -11,7 +11,6 @@ import {
   KeyCard,
   moveTo,
   ProgressBar,
-  Stage,
   useHaptics,
   useUiTheme,
 } from '@harmonia/ui/native';
@@ -268,8 +267,16 @@ export function PathUnitCard({
     open: { background: colors.primarySoft, mark: colors.primary, icon: areaIcon(unit.areaId) },
     locked: { background: colors.sunken, mark: colors.textMuted, icon: 'lock' },
   }[unit.status] as { background: string; mark: string; icon: IconName };
-  const content = (
-    <View style={styles.card}>
+  const card = (
+    <KeyCard
+      label={t(expanded ? 'path.hideNamed' : 'path.showNamed', { title })}
+      expanded={expanded}
+      onPress={onToggle}
+      face={current ? colors.primarySoft : colors.surface}
+      edge={current ? colors.primary : colors.surfaceEdge}
+      border={current ? colors.primary : colors.surfaceEdge}
+      style={styles.card}
+    >
       <View style={[styles.badge, { backgroundColor: current ? colors.accent : badge.background }]}>
         <Icon
           name={current ? areaIcon(unit.areaId) : badge.icon}
@@ -279,53 +286,35 @@ export function PathUnitCard({
         />
       </View>
       <View style={styles.cardText}>
-        <AppText variant="overline" tone={current ? 'onHeroMuted' : 'muted'}>
+        <AppText variant="overline" tone={current ? 'primary' : 'muted'}>
           {areaTitle}
         </AppText>
-        <AppText variant={current ? 'title2' : 'title3'} tone={current ? 'onHero' : 'default'}>
-          {title}
-        </AppText>
+        <AppText variant={current ? 'title2' : 'title3'}>{title}</AppText>
         {unit.completed > 0 && !reached ? (
           <ProgressBar
-            tone={current ? 'hero' : 'primary'}
             value={unit.completed / unit.lessons.length}
             label={t('path.unitProgress')}
             valueText={progress}
             style={styles.bar}
           />
         ) : null}
-        <AppText variant="footnote" tone={current ? 'onHeroMuted' : 'muted'}>
+        <AppText variant="footnote" tone={current ? 'primary' : 'muted'}>
           {unit.status === 'open'
             ? progress
             : `${t(`path.status_${unit.status}`)} · ${t('path.lessonCount', { count: unit.lessons.length })}`}
         </AppText>
       </View>
       <View style={expanded ? styles.turned : null}>
-        <Icon name="chevronDown" color={current ? colors.onHero : colors.textMuted} />
+        <Icon name="chevronDown" color={current ? colors.primary : colors.textMuted} />
       </View>
-    </View>
+    </KeyCard>
   );
   const independent = unit.lessonOrder === 'independent';
   const missing = independent ? [] : unit.prerequisiteUnitIds;
   const currentIndex = unit.lessons.findIndex((lesson) => lesson.id === currentLessonId);
   return (
     <View testID={`lesson-group-${unit.id}`}>
-      <KeyCard
-        label={t(expanded ? 'path.hideNamed' : 'path.showNamed', { title })}
-        expanded={expanded}
-        onPress={onToggle}
-        face={current ? colors.hero : colors.surface}
-        edge={current ? colors.primaryEdge : colors.surfaceEdge}
-        {...(current ? {} : { border: colors.surfaceEdge })}
-      >
-        {current ? (
-          <Stage ribbon={{ gap: 13, opacity: 0.14 }} style={styles.stage}>
-            {content}
-          </Stage>
-        ) : (
-          content
-        )}
-      </KeyCard>
+      {card}
       {expanded ? (
         <>
           {unit.status === 'tested' || independent || missing.length > 0 ? (
@@ -389,7 +378,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  stage: { borderRadius: RADIUS.card },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
