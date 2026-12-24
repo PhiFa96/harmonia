@@ -28,12 +28,29 @@ export interface ColorTokens {
   readonly accent: string;
   readonly onAccent: string;
   readonly accentText: string;
+  /** Hinterlegung zu accentText (Serie, Belohnung) */
+  readonly accentSoft: string;
   readonly success: string;
   readonly onSuccess: string;
   readonly successSoft: string;
   readonly danger: string;
   readonly onDanger: string;
   readonly dangerSoft: string;
+  /**
+   * Unterkanten: Knöpfe und Antworten sehen aus wie Klaviertasten und sinken beim Antippen ein.
+   * Reiner Schmuck, nie das einzige Merkmal eines Zustands.
+   */
+  readonly primaryEdge: string;
+  readonly accentEdge: string;
+  readonly successEdge: string;
+  readonly dangerEdge: string;
+  /** Unterkante heller Tasten; zugleich die Notenlinien, die noch vor einem liegen */
+  readonly surfaceEdge: string;
+  /** Bühne: violette Fläche mit Notenlinien (Einrichtung, Lernpfad, Premium), Verlauf nach heroDeep */
+  readonly hero: string;
+  readonly heroDeep: string;
+  readonly onHero: string;
+  readonly onHeroMuted: string;
 }
 
 export type ColorRole = keyof ColorTokens;
@@ -54,12 +71,22 @@ export const COLORS: Readonly<Record<ColorScheme, ColorTokens>> = {
     accent: '#F5A524',
     onAccent: '#1A1830',
     accentText: '#8F5300',
+    accentSoft: '#FFF1D6',
     success: '#0B7768',
     onSuccess: '#FFFFFF',
     successSoft: '#E1F3EF',
     danger: '#C43A1E',
     onDanger: '#FFFFFF',
     dangerSoft: '#FCEAE5',
+    primaryEdge: '#3F27A8',
+    accentEdge: '#C27C0E',
+    successEdge: '#075649',
+    dangerEdge: '#8F2510',
+    surfaceEdge: '#CFCAE0',
+    hero: '#5B3FD9',
+    heroDeep: '#3F27A8',
+    onHero: '#FFFFFF',
+    onHeroMuted: '#E3DCFF',
   },
   dark: {
     background: '#0F0E17',
@@ -76,12 +103,22 @@ export const COLORS: Readonly<Record<ColorScheme, ColorTokens>> = {
     accent: '#FFC14D',
     onAccent: '#0F0E17',
     accentText: '#FFC967',
+    accentSoft: '#3A2B0F',
     success: '#34D1AE',
     onSuccess: '#0F0E17',
     successSoft: '#0F2F29',
     danger: '#FF6B57',
     onDanger: '#0F0E17',
     dangerSoft: '#3A1C16',
+    primaryEdge: '#5F4BD0',
+    accentEdge: '#C68E22',
+    successEdge: '#1F8F75',
+    dangerEdge: '#B93F2D',
+    surfaceEdge: '#3A3752',
+    hero: '#4330B0',
+    heroDeep: '#2A1D78',
+    onHero: '#FFFFFF',
+    onHeroMuted: '#D6CEFF',
   },
 };
 
@@ -140,6 +177,20 @@ export const CONTRAST_PAIRS: readonly {
   { fg: 'onDanger', bg: 'danger', min: 4.5 },
   { fg: 'borderStrong', bg: 'background', min: 3 },
   { fg: 'borderStrong', bg: 'surface', min: 3 },
+  { fg: 'text', bg: 'accentSoft', min: 4.5 },
+  { fg: 'textMuted', bg: 'accentSoft', min: 4.5 },
+  { fg: 'accentText', bg: 'accentSoft', min: 4.5 },
+  { fg: 'textMuted', bg: 'primarySoft', min: 4.5 },
+  { fg: 'primary', bg: 'primarySoft', min: 3 },
+  // Bühne: Text und die gelbe Note auf beiden Enden des Verlaufs
+  { fg: 'onHero', bg: 'hero', min: 4.5 },
+  { fg: 'onHero', bg: 'heroDeep', min: 4.5 },
+  { fg: 'onHeroMuted', bg: 'hero', min: 4.5 },
+  { fg: 'onHeroMuted', bg: 'heroDeep', min: 4.5 },
+  { fg: 'accent', bg: 'hero', min: 3 },
+  { fg: 'accent', bg: 'heroDeep', min: 3 },
+  // Umriss der Note „hier geht es weiter“ auf dem Lernpfad
+  { fg: 'accentEdge', bg: 'background', min: 3 },
 ];
 
 // ---------------------------------------------------------------------------
@@ -162,7 +213,7 @@ export type FontFamily = (typeof FONT_FAMILIES)[keyof typeof FONT_FAMILIES];
 export const ACCIDENTAL_FONT = 'HarmoniaAccidentals';
 
 export type TextVariant =
-  'display' | 'title1' | 'title2' | 'title3' | 'body' | 'small' | 'footnote' | 'overline';
+  'hero' | 'display' | 'title1' | 'title2' | 'title3' | 'body' | 'small' | 'footnote' | 'overline';
 
 export interface TextStyleToken {
   readonly fontFamily: FontFamily;
@@ -174,6 +225,13 @@ export interface TextStyleToken {
 
 /** Schriftgrößen in pt; Laufweite in pt (aus em umgerechnet). */
 export const TYPOGRAPHY: Readonly<Record<TextVariant, TextStyleToken>> = {
+  /** Aussage auf einer breiten Bühne (Desktop); auf dem Handy reicht display */
+  hero: {
+    fontFamily: FONT_FAMILIES.extrabold,
+    fontSize: 52,
+    lineHeight: 60,
+    letterSpacing: -1.3,
+  },
   display: {
     fontFamily: FONT_FAMILIES.extrabold,
     fontSize: 34,
@@ -200,7 +258,7 @@ export const TYPOGRAPHY: Readonly<Record<TextVariant, TextStyleToken>> = {
   },
 };
 
-/** Überschriften bekommen für den Screenreader die Rolle „heading“. */
+/** Überschriften bekommen für den Screenreader die Rolle „heading“; hero ist Schmuck neben einer Überschrift. */
 export const HEADING_VARIANTS: readonly TextVariant[] = ['display', 'title1', 'title2', 'title3'];
 
 // ---------------------------------------------------------------------------
@@ -209,8 +267,11 @@ export const HEADING_VARIANTS: readonly TextVariant[] = ['display', 'title1', 't
 /** Raster von 4 pt */
 export const SPACE = { xs: 4, s: 8, m: 12, l: 16, xl: 24, xxl: 32, xxxl: 48 } as const;
 
-/** Bildschirmrand und größte Inhaltsbreite (Tablet, Web) */
-export const LAYOUT = { screenPadding: 20, maxContentWidth: 560 } as const;
+/**
+ * Bildschirmrand und größte Inhaltsbreite (Tablet, Web). Ab `wide` gibt es Platz für eine Leiste links
+ * und für zwei Spalten in der Einrichtung.
+ */
+export const LAYOUT = { screenPadding: 20, maxContentWidth: 560, wide: 900 } as const;
 
 export const RADIUS = {
   /** Markierungen */
@@ -229,6 +290,15 @@ export const RADIUS = {
 
 /** Mindestgröße für Touch-Ziele und Höhe der Knöpfe */
 export const TOUCH = { min: 48, buttonLarge: 56, buttonMedium: 48 } as const;
+
+/**
+ * Tasten (Knöpfe, Antworten, Kacheln) in pt: Höhe der Unterkante, wie weit sie beim Antippen einsinken
+ * und wie weit sie sich unter dem Mauszeiger heben.
+ */
+export const KEY = { edge: 4, travel: 3, lift: 1 } as const;
+
+/** Lichtkante auf gefüllten Flächen (Fortschritt, Abzeichen); reiner Schmuck */
+export const GLOSS = 'rgba(255, 255, 255, 0.28)';
 
 /** Weiche, violett getönte Schatten im Hellmodus (CSS-Syntax); im Dunkelmodus Tiefe durch hellere Flächen. */
 export const ELEVATION: Readonly<
@@ -278,4 +348,6 @@ export const MOTION = {
   slideDistance: 28,
   /** Atmen des aktuellen Lernpfad-Knotens (ms, ganzer Zyklus) */
   breathePeriod: 2400,
+  /** Nachschwingen der Notenlinien nach einem Anschlag (ms) */
+  stringDecay: 900,
 } as const;

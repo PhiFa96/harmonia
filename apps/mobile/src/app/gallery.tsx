@@ -1,5 +1,7 @@
 import { releaseRoute } from '@/components/release-route';
 import { ContextQuestion } from '@/components/context-question';
+import { learningPath } from '@harmonia/content';
+import { catalogue } from '@harmonia/content/catalogue';
 import { LOCALE_NAMES } from '@harmonia/i18n';
 import type { Evaluation } from '@harmonia/exercises';
 import {
@@ -21,11 +23,20 @@ import {
   BottomSheet,
   Button,
   Card,
+  Chip,
+  Confetti,
   FeedbackBanner,
+  ICON_NAMES,
+  Icon,
   ListGroup,
+  Logo,
+  LogoMark,
   MusicText,
   ListItem,
   ProgressBar,
+  ProgressRing,
+  StaffRibbon,
+  StatTile,
   Toggle,
   UiProvider,
   useUiTheme,
@@ -42,6 +53,8 @@ import { KeyboardExample } from '@/components/keyboard-example';
 import { DurationQuestion } from '@/components/duration-question';
 import { PulseExample } from '@/components/pulse-example';
 import { ExerciseChoices } from '@/components/exercise-choices';
+import { PathUnits } from '@/components/path-units';
+import { currentStep } from '@/state/current-step';
 
 // Galerie aller Bausteine (P1.06), nur in Entwicklungsbuilds. Vorschau wahlweise hell oder dunkel,
 // unabhängig vom Erscheinungsbild der App.
@@ -59,6 +72,23 @@ const VARIANTS: readonly TextVariant[] = [
 const KEYBOARD_EXAMPLE = parseScore('treble | 4/4 | C4/2 E4/2');
 const GRAND_EXAMPLE = grandStaffExample({ letter: 'C', alter: 0, octave: 4 }, 'bass');
 const REGISTER_EXAMPLE = parseScore('treble | 4/4 | C4/2 C5/2');
+/** Erdachter Lernstand, der jeden Zustand des Pfads zeigt: bestanden, nächste, getestet, gesperrt */
+const PATH_EXAMPLE = (() => {
+  const passed = catalogue.lessons.filter(
+    (lesson, index, all) => index === 0 || lesson.unitId === all[1]?.unitId,
+  );
+  return learningPath(
+    catalogue,
+    passed.slice(0, 2).map((lesson) => ({
+      lessonId: lesson.id,
+      contentVersion: lesson.contentVersion,
+      passed: true,
+      eligibleCorrect: 8,
+      total: 8,
+    })),
+    ['rhythm.l1.pulse'],
+  ).slice(0, 5);
+})();
 
 function GalleryScreen() {
   const { t } = useTranslation();
@@ -97,9 +127,14 @@ function GalleryScreen() {
                 ))}
               </View>
             </Section>
+            <Brand />
             <Typography />
             <Buttons />
             <Progress />
+            <Tiles />
+            <Path />
+            <Celebration />
+            <Symbols />
             <Feedback />
             <Section title={t('gallery.card')}>
               <Card>
@@ -182,6 +217,7 @@ function Section({ title, children }: { readonly title: string; readonly childre
 function Typography() {
   const { t } = useTranslation();
   const samples: Readonly<Record<TextVariant, string>> = {
+    hero: t('onboarding.claim'),
     display: t('gallery.sampleDisplay'),
     title1: t('gallery.title'),
     title2: t('gallery.sampleTitle'),
@@ -239,6 +275,120 @@ function Progress() {
           setDone((value) => (value >= total ? 0 : value + 1));
         }}
       />
+    </Section>
+  );
+}
+
+function Brand() {
+  const { t } = useTranslation();
+  const { colors } = useUiTheme();
+  const [width, setWidth] = useState(0);
+  return (
+    <Section title={t('gallery.brand')}>
+      <Logo label={t('onboarding.brand')} size={40} />
+      <View
+        style={[styles.stage, { backgroundColor: colors.hero }]}
+        onLayout={(event) => {
+          setWidth(event.nativeEvent.layout.width);
+        }}
+      >
+        <StaffRibbon width={width} height={STAGE_HEIGHT} />
+        <LogoMark size={72} color={colors.onHero} accent={colors.accent} />
+      </View>
+    </Section>
+  );
+}
+
+function Tiles() {
+  const { t } = useTranslation();
+  const { colors } = useUiTheme();
+  const goal = t('gallery.sampleGoal');
+  return (
+    <Section title={t('gallery.tiles')}>
+      <View style={styles.row}>
+        <StatTile
+          icon="flame"
+          tone="accent"
+          value="12"
+          label={t('gallery.sampleStreak')}
+          style={styles.grow}
+        />
+        <StatTile icon="star" value="1.250" label={t('gallery.sampleXp')} style={styles.grow} />
+      </View>
+      <View style={[styles.row, styles.wrap]}>
+        <Chip icon="clock" label={t('gallery.progressValue', { done: 6, total: 10 })} />
+        <Chip tone="primary" icon="path" label={goal} />
+        <Chip tone="accent" icon="flame" label={t('gallery.sampleStreak')} />
+        <Chip tone="success" icon="check" label={t('gallery.success')} />
+        <Chip tone="hero" icon="crown" label={t('gallery.brand')} />
+      </View>
+      <ProgressRing
+        value={0.6}
+        label={goal}
+        valueText={t('gallery.progressValue', { done: 6, total: 10 })}
+      >
+        <Icon name="flame" color={colors.accentText} size={28} />
+      </ProgressRing>
+    </Section>
+  );
+}
+
+function Path() {
+  const { t } = useTranslation();
+  const [expanded, setExpanded] = useState<readonly string[]>(PATH_EXAMPLE.map((unit) => unit.id));
+  return (
+    <Section title={t('path.title')}>
+      <PathUnits
+        units={PATH_EXAMPLE}
+        expanded={expanded}
+        next={currentStep(PATH_EXAMPLE)}
+        onToggle={(id) => {
+          setExpanded(
+            expanded.includes(id) ? expanded.filter((unit) => unit !== id) : [...expanded, id],
+          );
+        }}
+      />
+    </Section>
+  );
+}
+
+function Celebration() {
+  const { t } = useTranslation();
+  const [round, setRound] = useState(0);
+  const [width, setWidth] = useState(0);
+  return (
+    <Section title={t('gallery.celebrate')}>
+      <View
+        style={styles.celebration}
+        onLayout={(event) => {
+          setWidth(event.nativeEvent.layout.width);
+        }}
+      >
+        {round > 0 ? (
+          <Confetti key={round} width={width} height={styles.celebration.height} />
+        ) : null}
+        <Button
+          size="medium"
+          label={t('gallery.celebrate')}
+          onPress={() => {
+            setRound((value) => value + 1);
+          }}
+        />
+      </View>
+    </Section>
+  );
+}
+
+function Symbols() {
+  const { t } = useTranslation();
+  const { colors } = useUiTheme();
+  return (
+    <Section title={t('gallery.symbols')}>
+      <Card style={[styles.row, styles.wrap]}>
+        {ICON_NAMES.map((name) => (
+          <Icon key={name} name={name} color={colors.text} size={32} />
+        ))}
+      </Card>
     </Section>
   );
 }
@@ -380,7 +530,17 @@ function Sheet() {
   );
 }
 
+const STAGE_HEIGHT = 160;
 const styles = StyleSheet.create({
+  stage: {
+    height: STAGE_HEIGHT,
+    borderRadius: RADIUS.card,
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  celebration: { height: 260, justifyContent: 'flex-end' },
+  wrap: { flexWrap: 'wrap' },
   container: { padding: LAYOUT.screenPadding, paddingBottom: SPACE.xxxl },
   content: {
     width: '100%',

@@ -4,30 +4,58 @@
 
 import type { ColorValue } from 'react-native';
 import { View } from 'react-native';
-import Svg, { Circle, Path } from 'react-native-svg';
+import Svg, { Circle, Ellipse, Path } from 'react-native-svg';
 
-export type IconName =
-  | 'check'
-  | 'close'
-  | 'chevronRight'
-  | 'chevronLeft'
-  | 'chevronDown'
-  | 'speaker'
-  | 'play'
-  | 'headphones'
-  | 'sparkle'
-  | 'lock'
-  | 'flame'
-  | 'path'
-  | 'metronome'
-  | 'person'
-  | 'globe'
-  | 'moon'
-  | 'vibration'
-  | 'motion'
-  | 'target'
-  | 'bell'
-  | 'crown';
+/** Alle Symbole; die Galerie zeigt sie als Übersicht. */
+export const ICON_NAMES = [
+  'check',
+  'close',
+  'chevronRight',
+  'chevronLeft',
+  'chevronDown',
+  'speaker',
+  'play',
+  'headphones',
+  'sparkle',
+  'lock',
+  'flame',
+  'path',
+  'metronome',
+  'person',
+  'globe',
+  'moon',
+  'vibration',
+  'motion',
+  'target',
+  'bell',
+  'crown',
+  'arrowRight',
+  'note',
+  'interval',
+  'chord',
+  'rhythm',
+  'steps',
+  'keyboard',
+  'ear',
+  'eye',
+  'book',
+  'school',
+  'trophy',
+  'people',
+  'star',
+  'bolt',
+  'coin',
+  'shield',
+  'calendar',
+  'clock',
+  'refresh',
+  'pencil',
+  'sliders',
+  'mail',
+  'document',
+  'infinity',
+] as const;
+export type IconName = (typeof ICON_NAMES)[number];
 
 export interface IconProps {
   readonly name: IconName;
@@ -191,6 +219,194 @@ function shape(name: IconName, line: Line, color: ColorValue, filled: boolean) {
         </>
       );
     case 'crown':
-      return <Path d="M4 18h16M5 15l-1.5-8 5 3.5L12 5l3.5 5.5 5-3.5L19 15z" {...line} />;
+      return (
+        <Path
+          d="M4.5 19.5h15M5.2 16L3.5 7.5l5 3.4L12 5l3.5 5.9 5-3.4L18.8 16z"
+          {...line}
+          fill={filled ? color : 'none'}
+        />
+      );
+    case 'arrowRight':
+      return <Path d="M5 12h14M13 6l6 6-6 6" {...line} />;
+    case 'note':
+      return (
+        <>
+          <Path d="M9 17.5V6.5l10-2v11" {...line} />
+          <Ellipse cx={6.4} cy={17.7} rx={2.9} ry={2.3} fill={color} />
+          <Ellipse cx={16.4} cy={15.7} rx={2.9} ry={2.3} fill={color} />
+        </>
+      );
+    case 'interval':
+      return (
+        <>
+          <Path d="M17.4 3.5v13.6M7.2 8.4H4.4v9.2h2.8" {...line} />
+          <Ellipse cx={14} cy={17.6} rx={3.5} ry={2.5} fill={color} />
+          <Ellipse cx={14} cy={8.4} rx={3.5} ry={2.5} fill={color} />
+        </>
+      );
+    case 'chord':
+      return (
+        <>
+          <Path d="M16.2 3.5v14.2" {...line} />
+          <Ellipse cx={12.8} cy={18.2} rx={3.5} ry={2.5} fill={color} />
+          <Ellipse cx={12.8} cy={12.8} rx={3.5} ry={2.5} fill={color} />
+          <Ellipse cx={12.8} cy={7.4} rx={3.5} ry={2.5} fill={color} />
+        </>
+      );
+    case 'rhythm':
+      return (
+        <>
+          <Path d="M6.8 17.4V6.2M12.9 17.4V6.2M19 17.4V6.2" {...line} />
+          <Path d="M6.8 6.2H19" {...line} strokeWidth={3.4} />
+          <Ellipse cx={4.7} cy={17.8} rx={2.6} ry={2.1} fill={color} />
+          <Ellipse cx={10.8} cy={17.8} rx={2.6} ry={2.1} fill={color} />
+          <Ellipse cx={16.9} cy={17.8} rx={2.6} ry={2.1} fill={color} />
+        </>
+      );
+    case 'steps':
+      return <Path d="M3 19.5h4.5V15H12v-4.5h4.5V6H21" {...line} />;
+    case 'keyboard':
+      return (
+        <>
+          <Path
+            d="M4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11A1.5 1.5 0 0 1 4.5 5z"
+            {...line}
+          />
+          <Path d="M9 13.5V19M15 13.5V19" {...line} />
+          <Path d="M7.4 5h3.2v8.5H7.4zM13.4 5h3.2v8.5h-3.2z" fill={color} />
+        </>
+      );
+    case 'ear':
+      return (
+        <>
+          <Path
+            d="M6.5 9.8a5.5 5.5 0 0 1 11 0c0 3.6-2.9 4-3.5 6.7-.5 2.2-1.6 4-3.6 4a3.2 3.2 0 0 1-3.2-2.8"
+            {...line}
+          />
+          <Path d="M9.8 10a2.2 2.2 0 0 1 4.4 0c0 1.6-1.6 1.8-2 3.3" {...line} />
+        </>
+      );
+    case 'eye':
+      return (
+        <>
+          <Path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z" {...line} />
+          <Circle cx={12} cy={12} r={2.8} {...line} />
+        </>
+      );
+    case 'book':
+      return (
+        <Path
+          d="M12 6.8C10 5.3 7 4.8 3.5 5.2v13c3.5-.4 6.5.1 8.5 1.6 2-1.5 5-2 8.5-1.6v-13C17 4.8 14 5.3 12 6.8zM12 6.8v13"
+          {...line}
+        />
+      );
+    case 'school':
+      return (
+        <>
+          <Path d="M2.5 9.5L12 5l9.5 4.5L12 14z" {...line} />
+          <Path d="M6.5 11.8v4.4c2.7 2.4 8.3 2.4 11 0v-4.4M21.5 9.5v5" {...line} />
+        </>
+      );
+    case 'trophy':
+      return (
+        <>
+          <Path d="M7.5 4h9v6a4.5 4.5 0 0 1-9 0z" {...line} fill={filled ? color : 'none'} />
+          <Path
+            d="M7.5 6H4c0 3.2 1.3 4.9 4 5.2M16.5 6H20c0 3.2-1.3 4.9-4 5.2M12 14.5V18M8 20.5h8M10 18h4"
+            {...line}
+          />
+        </>
+      );
+    case 'people':
+      return (
+        <>
+          <Circle cx={9} cy={8.5} r={3.3} {...line} />
+          <Path d="M2.8 19.5a6.3 6.3 0 0 1 12.4 0" {...line} />
+          <Path d="M15.8 5.5a3.3 3.3 0 0 1 0 6M17.6 14.2a6.3 6.3 0 0 1 3.6 5.3" {...line} />
+        </>
+      );
+    case 'star':
+      return (
+        <Path
+          d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"
+          {...line}
+          fill={filled ? color : 'none'}
+        />
+      );
+    case 'bolt':
+      return <Path d="M13.5 2.8L5 13.6h5.6l-1 7.6L18.2 10h-5.7z" fill={color} />;
+    case 'coin':
+      return (
+        <>
+          <Circle cx={12} cy={12} r={8.5} {...line} />
+          <Path d="M13.6 7.8v7" {...line} />
+          <Ellipse cx={11.7} cy={15} rx={2.2} ry={1.7} fill={color} />
+        </>
+      );
+    case 'shield':
+      return (
+        <>
+          <Path d="M12 3l7.2 2.6v5.7c0 4.6-3 7.9-7.2 9.7-4.2-1.8-7.2-5.1-7.2-9.7V5.6z" {...line} />
+          <Path d="M8.8 12l2.3 2.3 4.2-4.6" {...line} />
+        </>
+      );
+    case 'calendar':
+      return (
+        <>
+          <Path
+            d="M5.5 5h13A1.5 1.5 0 0 1 20 6.5v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-12A1.5 1.5 0 0 1 5.5 5z"
+            {...line}
+          />
+          <Path d="M4 10h16M8.5 3v4M15.5 3v4" {...line} />
+        </>
+      );
+    case 'clock':
+      return (
+        <>
+          <Circle cx={12} cy={12} r={8.5} {...line} />
+          <Path d="M12 7.5V12l3 2" {...line} />
+        </>
+      );
+    case 'refresh':
+      return <Path d="M19.7 13a7.8 7.8 0 1 1-1.9-6.2L20 9M20 4.2V9h-4.8" {...line} />;
+    case 'pencil':
+      return (
+        <Path
+          d="M4 20l1-4.3L16.3 4.4a2 2 0 0 1 2.8 0l.5.5a2 2 0 0 1 0 2.8L8.3 19zM14 6.7l3.3 3.3"
+          {...line}
+        />
+      );
+    case 'sliders':
+      return (
+        <>
+          <Path d="M3.5 7.5h8.7M17.8 7.5h2.7M3.5 16.5h2.7M11.8 16.5h8.7" {...line} />
+          <Circle cx={15} cy={7.5} r={2.7} {...line} />
+          <Circle cx={9} cy={16.5} r={2.7} {...line} />
+        </>
+      );
+    case 'mail':
+      return (
+        <>
+          <Path
+            d="M4.5 5.5h15A1.5 1.5 0 0 1 21 7v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17V7a1.5 1.5 0 0 1 1.5-1.5z"
+            {...line}
+          />
+          <Path d="M3.8 7.5L12 13.3l8.2-5.8" {...line} />
+        </>
+      );
+    case 'document':
+      return (
+        <>
+          <Path d="M6 3.5h8l4.5 4.5v12.5H6z" {...line} />
+          <Path d="M13.5 3.8V8.5h4.7M9 12.5h6M9 16.3h6" {...line} />
+        </>
+      );
+    case 'infinity':
+      return (
+        <Path
+          d="M7.3 8.5a3.5 3.5 0 1 0 0 7c3.9 0 5.5-7 9.4-7a3.5 3.5 0 1 1 0 7c-3.9 0-5.5-7-9.4-7z"
+          {...line}
+        />
+      );
   }
 }

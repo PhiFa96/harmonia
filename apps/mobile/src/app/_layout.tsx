@@ -13,7 +13,7 @@ import { ACCIDENTAL_FONT, FONT_FAMILIES, COLORS } from '@harmonia/ui';
 import { UiProvider } from '@harmonia/ui/native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
-import { Stack, ThemeProvider, usePathname } from 'expo-router';
+import { Stack, ThemeProvider, usePathname, useSegments } from 'expo-router';
 import type { ErrorBoundaryProps } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useMemo, useState } from 'react';
@@ -38,12 +38,17 @@ import { LegalFooter } from '@/components/legal-footer';
 import { AccessLifecycle } from '@/components/access-lifecycle';
 import { BillingLifecycle } from '@/components/billing-lifecycle';
 import { ProfileLifecycle } from '@/components/profile-lifecycle';
+import { useWide } from '@/components/use-wide';
 
 export default function RootLayout() {
   const [queryClient] = useState(() => new QueryClient());
   const { t } = useTranslation();
   const device = useDeviceState();
   const pathname = usePathname();
+  const [section] = useSegments();
+  // Am Desktop stehen die Rechtslinks in der Seitenleiste bzw. neben der Bühne der Einrichtung.
+  const legalPlaced =
+    useWide() && device.phase === 'ready' && (section === '(tabs)' || section === 'onboarding');
   useEffect(() => {
     void initializeDeviceState();
     void initializeAuth();
@@ -149,7 +154,7 @@ export default function RootLayout() {
                 <Stack.Screen name="+not-found" />
               </Stack>
             )}
-            <LegalFooter />
+            {legalPlaced ? null : <LegalFooter />}
           </View>
           <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
         </QueryClientProvider>

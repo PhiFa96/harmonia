@@ -490,6 +490,7 @@ export const de = {
   },
   legal: {
     title: 'Rechtliche Informationen',
+    footer: 'Impressum & Recht',
     preparation:
       'Harmonia ist noch in Vorbereitung. Geprüfte Rechtstexte und Betreiberangaben müssen vor Veröffentlichung bereitstehen.',
     withdrawal: 'Widerrufsinformationen',
@@ -1037,6 +1038,10 @@ export const de = {
     saveError:
       'Deine letzten Angaben sind noch nicht gespeichert. Versuche es erneut; sie bleiben hier sichtbar.',
     saving: 'Deine Angaben werden gespeichert …',
+    claim: 'Musiktheorie, die klingt.',
+    stageLabel: 'Tonleiter zum Ausprobieren',
+    stageHint: 'Tippe eine Note an',
+    stageNote: '{{note}} spielen',
     languageTitle: 'Musik beginnt mit dir.',
     languageBody: 'Wähle deine Sprache. Gleich probierst du deine erste Aufgabe aus.',
     languageDevice: 'Wie das Gerät',
@@ -1070,8 +1075,7 @@ export const de = {
     placementHint:
       'Du erreichst den Test jederzeit über Lernen und Profil. Dein Niveau ändert sich erst durch den Test.',
     dailyTitle: 'Eine kleine Gewohnheit',
-    dailyBody:
-      'Wähle dein Tagesziel. Erfahrungspunkte (XP) werden später für gelöste Aufgaben vergeben.',
+    dailyBody: 'Wähle dein Tagesziel. Für gelöste Aufgaben bekommst du Erfahrungspunkte (XP).',
     dailyOption: '{{count}} XP am Tag',
     dailyHint: 'Das Ziel kannst du jederzeit an deinen Alltag anpassen.',
     remindersTitle: 'Lernen in deinem Rhythmus',
@@ -1102,7 +1106,7 @@ export const de = {
     account_emailBody: 'Ein Code bestätigt deine Adresse; ein neues Konto entsteht automatisch.',
     ageConfirmed: 'Ich bin mindestens 16 Jahre alt',
     localProgress:
-      'Dein Lernfortschritt wird derzeit auf diesem Gerät gespeichert. Das Konto synchronisiert ihn noch nicht auf andere Geräte.',
+      'Als Gast bleibt dein Lernfortschritt auf diesem Gerät. Mit einem Konto findest du ihn auch auf deinen anderen Geräten.',
     profileTitle: 'Dein Lernstart',
     profileSummary: '{{goal}} · {{experience}}',
     profileEdit: 'Lernziele anpassen',
@@ -2732,6 +2736,8 @@ export const de = {
     title: 'Dein Lernpfad',
     overview:
       '{{completed}} von {{total}} Einheiten bestanden · {{tested}} durch Einstufung getestet',
+    overviewUnits: '{{completed}} von {{total}} Einheiten bestanden',
+    progress: 'Fortschritt im Kurs',
     rule: 'Bestehen: mindestens {{percent}} % richtige Erstversuchsantworten. Hinweise 1–2 sind erlaubt; Lösungen und ausgelassene Aufgaben zählen nicht als richtig.',
     loading: 'Lernpfad wird geladen …',
     loadError:
@@ -2759,6 +2765,8 @@ export const de = {
     status_completed: 'Bestanden',
     status_tested: 'Durch Einstufung getestet',
     unitProgress: 'Bestandene Lektionen',
+    lessonCount_one: '{{count}} Lektion',
+    lessonCount_other: '{{count}} Lektionen',
     lessonProgress: '{{completed}} von {{total}} Lektionen bestanden',
     testedHint:
       'Durch deine Einstufung zugänglich. Die Lektionen kannst du jederzeit üben; sie zählen erst nach einem bestandenen Versuch als bestanden.',
@@ -2821,6 +2829,13 @@ export const de = {
     openSheet: 'Blatt öffnen',
     sheetTitle: 'Erscheinungsbild',
     sheetText: 'Hier stehen Auswahl oder Details. Schließen per Knopf, Tippen daneben oder Zurück.',
+    brand: 'Marke',
+    symbols: 'Symbole',
+    tiles: 'Kennzahlen und Chips',
+    sampleStreak: 'Tage Serie',
+    sampleGoal: 'Tagesziel',
+    sampleXp: 'XP gesamt',
+    celebrate: 'Feiern',
   },
   analytics: {
     choiceTitle: 'Freiwillige Nutzungsstatistik',

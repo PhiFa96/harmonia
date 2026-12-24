@@ -484,6 +484,7 @@ export const enUS = {
   },
   legal: {
     title: 'Legal information',
+    footer: 'Legal & imprint',
     preparation:
       'Harmonia is still in preparation. Reviewed legal documents and operator details must be ready before publication.',
     withdrawal: 'Withdrawal information',
@@ -1013,6 +1014,10 @@ export const enUS = {
     saveError:
       'Your latest preferences have not been saved yet. Try again; they remain visible here.',
     saving: 'Saving your preferences …',
+    claim: 'Music theory you can hear.',
+    stageLabel: 'Scale to try out',
+    stageHint: 'Tap a note',
+    stageNote: 'Play {{note}}',
     languageTitle: 'Music starts with you.',
     languageBody: 'Choose your language. You will try your first question in a moment.',
     languageDevice: 'Same as device',
@@ -1047,7 +1052,7 @@ export const enUS = {
       'Find the test in Learn and Profile whenever you like. Only the test changes your estimated level.',
     dailyTitle: 'A small daily habit',
     dailyBody:
-      'Choose your daily goal. Experience points (XP) will be awarded for solved questions later.',
+      'Choose your daily goal. You earn experience points (XP) for the questions you solve.',
     dailyOption: '{{count}} XP a day',
     dailyHint: 'You can adjust your goal to fit your day at any time.',
     remindersTitle: 'Learn in your own rhythm',
@@ -1076,7 +1081,7 @@ export const enUS = {
     account_emailBody: 'A code confirms your address; a new account is created automatically.',
     ageConfirmed: 'I am at least 16 years old',
     localProgress:
-      'Your learning progress is currently saved on this device. An account does not yet sync it to other devices.',
+      'As a guest, your learning progress stays on this device. With an account, you will find it on your other devices too.',
     profileTitle: 'Your learning setup',
     profileSummary: '{{goal}} · {{experience}}',
     profileEdit: 'Adjust learning goals',
@@ -2676,6 +2681,8 @@ export const enUS = {
   path: {
     title: 'Your learning path',
     overview: '{{completed}} of {{total}} units passed · {{tested}} estimated by placement',
+    overviewUnits: '{{completed}} of {{total}} units passed',
+    progress: 'Course progress',
     rule: 'To pass: at least {{percent}}% correct first-attempt answers. Hints 1–2 are allowed; revealed solutions and skipped tasks do not count as correct.',
     loading: 'Loading your learning path…',
     loadError:
@@ -2700,6 +2707,8 @@ export const enUS = {
     status_completed: 'Passed',
     status_tested: 'Estimated by placement',
     unitProgress: 'Passed lessons',
+    lessonCount_one: '{{count}} lesson',
+    lessonCount_other: '{{count}} lessons',
     lessonProgress: '{{completed}} of {{total}} lessons passed',
     testedHint:
       'Available through your placement estimate. You can practice these lessons at any time; they count as passed only after a passing attempt.',
@@ -2763,6 +2772,13 @@ export const enUS = {
     sheetTitle: 'Appearance',
     sheetText:
       'Choices or details go here. Close with the button, by tapping outside or with Back.',
+    brand: 'Brand',
+    symbols: 'Icons',
+    tiles: 'Stats and chips',
+    sampleStreak: 'day streak',
+    sampleGoal: 'Daily goal',
+    sampleXp: 'total XP',
+    celebrate: 'Celebrate',
   },
   analytics: {
     choiceTitle: 'Optional usage statistics',

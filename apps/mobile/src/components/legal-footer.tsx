@@ -1,25 +1,43 @@
 import { Platform, View, StyleSheet } from 'react-native';
-import { SPACE } from '@harmonia/ui';
+import { SPACE, TOUCH } from '@harmonia/ui';
 import { Link } from 'expo-router';
 import { AppText } from '@harmonia/ui/native';
 import { useTranslation } from 'react-i18next';
-export function LegalFooter() {
+
+/**
+ * Rechtliches, Kündigung und Widerruf im Web: auf jeder Seite sichtbar (§§ 312k, 356a BGB). Schmal eine
+ * Zeile unter dem Inhalt, in der Seitenleiste und der Einrichtung am Desktop `inline`.
+ */
+export function LegalFooter({ inline = false }: { readonly inline?: boolean }) {
   const { t } = useTranslation();
   return Platform.OS === 'web' ? (
-    <View style={styles.footer}>
-      <Link href="/legal" accessibilityRole="link">
-        <AppText variant="footnote">{t('legal.title')}</AppText>
-      </Link>
-      <Link href="/cancel-subscription" accessibilityRole="link">
-        <AppText variant="footnote">{t('cancellation.title')}</AppText>
-      </Link>
-      <Link href="/withdraw" accessibilityRole="link">
-        <AppText variant="footnote">{t('withdrawal.title')}</AppText>
-      </Link>
+    <View style={[styles.footer, inline ? styles.inline : null]}>
+      {(
+        [
+          ['/legal', t('legal.footer')],
+          ['/cancel-subscription', t('cancellation.title')],
+          ['/withdraw', t('withdrawal.title')],
+        ] as const
+      ).map(([href, label]) => (
+        <Link key={href} href={href} accessibilityRole="link" style={styles.link}>
+          <AppText variant="footnote" tone="muted" style={styles.label}>
+            {label}
+          </AppText>
+        </Link>
+      ))}
     </View>
   ) : null;
 }
 
 const styles = StyleSheet.create({
-  footer: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.m, padding: SPACE.s },
+  footer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    columnGap: SPACE.m,
+    paddingHorizontal: SPACE.s,
+  },
+  inline: { justifyContent: 'flex-start', columnGap: SPACE.l, paddingHorizontal: 0 },
+  link: { minHeight: TOUCH.min / 2 + 4, justifyContent: 'center', paddingVertical: SPACE.xs },
+  label: { fontSize: 12, lineHeight: 20 },
 });

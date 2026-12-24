@@ -1,18 +1,14 @@
-// Knopf: fünf Varianten, zwei Größen. Antippen federt auf 96 % (reduziert: kurz abdunkeln) mit leichter Haptik.
+// Knopf: fünf Varianten, zwei Größen. Alle außer „ghost“ sind Tasten mit Unterkante (key-surface.tsx).
 
 import type { StyleProp, ViewStyle } from 'react-native';
-import { Platform, Pressable, StyleSheet, Text } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import { Platform, StyleSheet, Text } from 'react-native';
 
 import type { ColorTokens } from '../tokens.ts';
-import { ELEVATION, FONT_FAMILIES, MOTION, RADIUS, SPACE, TOUCH } from '../tokens.ts';
-import { useHaptics } from './haptics.ts';
+import { FONT_FAMILIES, SPACE, TOUCH } from '../tokens.ts';
 import type { IconName } from './icons.tsx';
 import { Icon } from './icons.tsx';
-import { fadeTo, moveTo } from './motion.ts';
+import { KeySurface } from './key-surface.tsx';
 import { useUiTheme } from './theme.tsx';
-
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'success' | 'danger';
 
@@ -36,26 +32,32 @@ export interface ButtonProps {
 }
 
 interface Look {
-  readonly background: string;
+  readonly face: string;
   readonly foreground: string;
-  readonly border: string | undefined;
+  readonly border?: string;
+  readonly edge?: string;
 }
 
 function look(variant: ButtonVariant, c: ColorTokens, disabled: boolean): Look {
   if (disabled) {
-    return { background: c.sunken, foreground: c.textMuted, border: undefined };
+    return { face: c.sunken, foreground: c.textMuted };
   }
   switch (variant) {
     case 'primary':
-      return { background: c.primary, foreground: c.onPrimary, border: undefined };
+      return { face: c.primary, foreground: c.onPrimary, edge: c.primaryEdge };
     case 'secondary':
-      return { background: c.surface, foreground: c.primaryText, border: c.border };
+      return {
+        face: c.surface,
+        foreground: c.primaryText,
+        border: c.surfaceEdge,
+        edge: c.surfaceEdge,
+      };
     case 'ghost':
-      return { background: 'transparent', foreground: c.primaryText, border: undefined };
+      return { face: 'transparent', foreground: c.primaryText };
     case 'success':
-      return { background: c.success, foreground: c.onSuccess, border: undefined };
+      return { face: c.success, foreground: c.onSuccess, edge: c.successEdge };
     case 'danger':
-      return { background: c.danger, foreground: c.onDanger, border: undefined };
+      return { face: c.danger, foreground: c.onDanger, edge: c.dangerEdge };
   }
 }
 
@@ -72,32 +74,10 @@ export function Button({
   style,
   testID,
 }: ButtonProps) {
-  const theme = useUiTheme();
-  const haptics = useHaptics();
-  const scale = useSharedValue(1);
-  const opacity = useSharedValue(1);
-  const animated = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-    opacity: opacity.value,
-  }));
-  const { background, foreground, border } = look(variant, theme.colors, disabled);
-  const shadow = variant === 'primary' && !disabled ? ELEVATION[theme.scheme].button : undefined;
-
-  const pressIn = () => {
-    haptics.tap();
-    if (theme.reduceMotion) {
-      opacity.value = fadeTo(0.8, true);
-    } else {
-      scale.value = moveTo(MOTION.pressScale, 'firm', false);
-    }
-  };
-  const pressOut = () => {
-    scale.value = moveTo(1, 'firm', theme.reduceMotion);
-    opacity.value = fadeTo(1, true);
-  };
-
+  const { colors } = useUiTheme();
+  const { face, foreground, border, edge } = look(variant, colors, disabled);
   return (
-    <AnimatedPressable
+    <KeySurface
       role="button"
       aria-label={accessibilityLabel}
       aria-disabled={disabled}
@@ -109,22 +89,19 @@ export function Button({
       {...(accessibilityHint === undefined ? {} : { accessibilityHint })}
       {...(testID === undefined ? {} : { testID })}
       disabled={disabled}
-      onPress={onPress}
-      onPressIn={pressIn}
-      onPressOut={pressOut}
+      {...(onPress === undefined ? {} : { onPress })}
+      face={face}
+      edge={edge}
+      border={border}
       style={[
         styles.base,
         { minHeight: size === 'large' ? TOUCH.buttonLarge : TOUCH.buttonMedium },
-        { backgroundColor: background },
-        border ? { borderWidth: 2, borderColor: border } : null,
-        shadow ? { boxShadow: shadow } : null,
-        animated,
         style,
       ]}
     >
       {icon ? <Icon name={icon} color={foreground} size={22} /> : null}
       <Text style={[styles.label, { color: foreground }]}>{label}</Text>
-    </AnimatedPressable>
+    </KeySurface>
   );
 }
 
@@ -136,7 +113,6 @@ const styles = StyleSheet.create({
     gap: SPACE.s,
     paddingHorizontal: SPACE.xl,
     paddingVertical: SPACE.s,
-    borderRadius: RADIUS.control,
   },
   label: {
     fontFamily: FONT_FAMILIES.bold,
