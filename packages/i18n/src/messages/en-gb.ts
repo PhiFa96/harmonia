@@ -10,6 +10,13 @@ import levelThreeExercise from './level-three-exercise.json' with { type: 'json'
 import levelFourExercise from './level-four-exercise.json' with { type: 'json' };
 
 export const enGB = {
+  mastery: {
+    newSkills: 'Newly practised',
+  },
+  today: {
+    weaknessTitle: 'Practise your weak spots',
+    weaknessAction: 'Practise now',
+  },
   adaptive: {
     weaknessTitle: 'Practise weak skills',
     weaknessEmpty:

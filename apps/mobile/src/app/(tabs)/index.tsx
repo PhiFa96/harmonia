@@ -13,7 +13,7 @@ import { LearningPath } from '@/components/learning-path';
 import { useLocale } from '@/i18n';
 import { useDeviceState } from '@/state/device';
 import { DeviceStatus } from '@/components/device-status';
-import { ReviewEntry } from '@/components/review-entry';
+import { TodayPlan } from '@/components/today-plan';
 import { EnergyCard } from '@/components/energy-card';
 import { PlacementEntry } from '@/components/placement-entry';
 
@@ -34,6 +34,7 @@ export default function LearnScreen() {
       <View style={styles.content}>
         <AppText variant="title1">{t('tabs.learn')}</AppText>
         <DeviceStatus />
+        <TodayPlan />
         {profile?.goal ? (
           <Card>
             <AppText variant="title3">{t('onboarding.learnWelcome')}</AppText>
@@ -47,7 +48,6 @@ export default function LearnScreen() {
         ) : null}
         <MotivationCard compact />
         <EnergyCard />
-        <ReviewEntry />
         <PlacementEntry />
         <LearningPath />
         <AppText>{t('learn.exampleScale')}</AppText>

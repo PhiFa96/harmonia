@@ -35,12 +35,13 @@ import {
 } from '@harmonia/ui/native';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import type { RefObject } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useMusicLocale } from '@/i18n';
 import { useSettings } from '@/state/settings';
+import { AnswerDiagnosisCard } from './answer-diagnosis';
 import { ExerciseChoices } from './exercise-choices';
 import { ChordAnswerInput } from './chord-answer-input';
 import { DictationAnswerInput } from './dictation-answer-input';
@@ -74,6 +75,8 @@ interface Props {
   readonly progressValue?: number;
   readonly hearingPausedText: string;
   readonly continueLabel: string;
+  /** Hilfe nach einer falschen Antwort, z. B. die passende Wissenskarte. */
+  readonly afterMistake?: ReactNode;
   readonly onSelect: (answer: string | null) => void;
   readonly onCheck: (answer: string) => void;
   readonly onHint: () => void;
@@ -97,6 +100,7 @@ export function ExerciseTask({
   progressValue,
   hearingPausedText,
   continueLabel,
+  afterMistake,
   onSelect,
   onCheck,
   onHint,
@@ -133,6 +137,7 @@ export function ExerciseTask({
     router.push('/tutor-task');
   };
   const feedbackRegion = useRef<ViewInstance>(null);
+  const revealMistake = useRef(false);
   const [scoreWidth, setScoreWidth] = useState(0);
   const semitoneRange = useMemo(
     () =>
@@ -611,7 +616,9 @@ export function ExerciseTask({
                 return;
               audio.stop();
               onCheck(answer);
-              if (scrollAfterCheck)
+              // Nach einem Fehler beginnt die Ansicht bei der Erklärung statt an ihrem Ende.
+              revealMistake.current = scrollAfterCheck && !evaluateExercise(item, answer).correct;
+              if (scrollAfterCheck && !revealMistake.current)
                 requestAnimationFrame(() => {
                   scroll.current?.scrollToEnd({ animated: !reduceMotion });
                 });
@@ -619,7 +626,15 @@ export function ExerciseTask({
           />
         </>
       ) : feedback ? (
-        <View ref={feedbackRegion} style={styles.feedbackActions}>
+        <View
+          ref={feedbackRegion}
+          style={styles.feedbackActions}
+          onLayout={(event) => {
+            if (!revealMistake.current) return;
+            revealMistake.current = false;
+            scroll.current?.scrollTo({ y: event.nativeEvent.layout.y, animated: !reduceMotion });
+          }}
+        >
           <FeedbackBanner
             kind={result.correct ? 'correct' : 'wrong'}
             title={feedback.title}
@@ -644,6 +659,12 @@ export function ExerciseTask({
               <AppText variant="footnote">{t('exercise.assisted')}</AppText>
             ) : null}
           </FeedbackBanner>
+          {hintsAllowed && !result.correct ? (
+            <>
+              <AnswerDiagnosisCard item={item} result={result} />
+              {afterMistake}
+            </>
+          ) : null}
           <Button
             testID="exercise-next"
             label={continueLabel}

@@ -2550,6 +2550,125 @@ export const de = {
     positionBottom: 'Ton {{index}} liegt auf der untersten Linie. {{alteration}}',
     positionSteps: 'Ton {{index}}: Beginne auf der untersten Linie. {{steps}} {{alteration}}',
   },
+  diagnosis: {
+    title: 'Der Unterschied zu deiner Antwort',
+    listenHint: 'Höre beide Fassungen nacheinander und achte auf den Unterschied.',
+    playChosen: 'Deine Antwort: {{answer}}',
+    playCorrect: 'Richtig: {{answer}}',
+    noteAccidental:
+      'Der $t(glossary:naturalNote_one) stimmt. Achte auf das $t(glossary:accidental_one): Deine Antwort war {{chosen}}, richtig ist {{correct}}.',
+    noteOctave:
+      'Der Tonname stimmt, aber nicht die $t(glossary:octaveRegister_one): Deine Antwort war {{chosen}}, richtig ist {{correct}}.',
+    noteClef:
+      'An dieser Stelle steht im $t(glossary:trebleClef_one) {{chosen}}. Hier gilt aber der $t(glossary:bassClef_one), deshalb heißt die Note {{correct}}.',
+    noteNeighbour:
+      'Das war knapp: {{chosen}} liegt direkt neben {{correct}}. Zähle $t(glossary:staffLine_other) und $t(glossary:staffSpace_other) einzeln ab.',
+    noteThird:
+      '{{chosen}} und {{correct}} liegen zwei Stammtonschritte auseinander. Von einer $t(glossary:staffLine_one) zur nächsten sind es immer zwei Schritte, denn dazwischen liegt ein $t(glossary:staffSpace_one).',
+    numberShort:
+      'Deine Zahl ist um eins zu klein. Bei der Intervallnummer zählen der erste und der letzte Ton beide mit.',
+    numberLong:
+      'Deine Zahl ist um eins zu groß. Beginne beim ersten Ton mit eins und zähle jeden $t(glossary:naturalNote_one) genau einmal.',
+    semitonesShort:
+      'Deine Zahl ist um eins zu klein. Zähle nach der Starttaste jede weitere Taste, auch die schwarzen und die Zieltaste.',
+    semitonesLong:
+      'Deine Zahl ist um eins zu groß. Zähle die Schritte von Taste zu Taste; die Starttaste selbst ist noch kein Schritt.',
+    auralLarger:
+      'Das gehörte $t(glossary:interval_one) ist um {{difference}} größer als deine Antwort. {{chosen}}: {{chosenDistance}}. {{correct}}: {{correctDistance}}.',
+    auralSmaller:
+      'Das gehörte $t(glossary:interval_one) ist um {{difference}} kleiner als deine Antwort. {{chosen}}: {{chosenDistance}}. {{correct}}: {{correctDistance}}.',
+    intervalQuality:
+      'Die Intervallnummer stimmt. Der Unterschied liegt im Abstand. {{chosen}}: {{chosenDistance}}. {{correct}}: {{correctDistance}}.',
+    intervalSpelling:
+      'Beide Namen klingen gleich ({{correctDistance}}). Hier entscheidet die Schreibweise: Von {{from}} bis {{to}} zählst du {{count}}, zu deiner Antwort gehören {{chosenCount}}.',
+    intervalNumber:
+      'Zähle zuerst die $t(glossary:naturalNote_other), beide Töne mitgezählt: Von {{from}} bis {{to}} zählst du {{count}}, zu deiner Antwort gehören {{chosenCount}}.',
+    chordInversion:
+      '$t(glossary:root_one) und Akkordart stimmen. Der Unterschied liegt im tiefsten Ton: Bei deiner Antwort wäre es {{chosen}}, hier ist es {{correct}}.',
+    chordTones:
+      'Der $t(glossary:root_one) stimmt. Vergleiche die übrigen Töne: Zu deiner Antwort gehört {{chosen}}, richtig ist {{correct}}.',
+    chordBassAsRoot:
+      '{{chosen}} ist hier der tiefste Ton, aber nicht der $t(glossary:root_one). Schichte die Töne in $t(glossary:third_other), dann beginnt der $t(glossary:chord_one) mit {{correct}}.',
+    chordRoot:
+      'Suche zuerst den $t(glossary:root_one): Schichte die Töne in $t(glossary:third_other). Unten steht dann {{correct}}, nicht {{chosen}}.',
+    buildAccidental:
+      'Der $t(glossary:naturalNote_one) sitzt richtig. Achte auf das $t(glossary:accidental_one): Du hast {{chosen}} gesetzt, richtig ist {{correct}}.',
+    buildDuplicate: 'Ein Ton ist doppelt gesetzt. Es fehlt noch {{correct}}.',
+    buildForeign: 'Nicht im $t(glossary:chord_one): {{chosen}}. Es fehlt: {{correct}}.',
+    buildSpelling:
+      '{{chosen}} und {{correct}} klingen gleich, werden aber verschieden geschrieben. Gefragt ist hier die Schreibweise {{correct}}.',
+    buildDirection:
+      'Dein $t(glossary:interval_one) geht in die andere Richtung. Lies in der Aufgabe nach, ob es aufwärts oder abwärts geht.',
+    buildInterval: 'Aufgebaut hast du: {{chosen}}. Gefragt ist: {{correct}}.',
+    scaleTones:
+      'Vergleiche die Töne: Zu deiner Antwort gehört {{chosen}}, notiert ist {{correct}}.',
+    scaleType:
+      'Deine $t(glossary:scale_one) ist in sich richtig, aber von anderer Art: {{chosen}}. Gefragt ist: {{correct}}.',
+    scalePosition_one: 'Der erste Ton stimmt. Danach steht {{chosen}}, richtig ist {{correct}}.',
+    scalePosition_other:
+      'Die ersten {{count}} Töne stimmen. Danach steht {{chosen}}, richtig ist {{correct}}.',
+    signatureCompare:
+      'Zu {{chosen}} gehört: {{chosenSignature}}. Hier steht: {{correctSignature}}.',
+    signatureOrder:
+      'Das sind die richtigen Vorzeichen. Achte noch auf ihre feste Reihenfolge: {{correct}}.',
+    signatureOther:
+      'Das ist die $t(glossary:keySignature_one) von {{chosen}}. Gefragt ist {{correct}}.',
+    keyOctave: 'Der Tonname stimmt, aber die Taste liegt in einer anderen $t(glossary:octave_one).',
+    keyNatural:
+      'Das ist die Taste für den $t(glossary:naturalNote_one) {{natural}}. Das $t(glossary:accidental_one) verschiebt ihn um {{distance}} {{direction}}.',
+    keyDirection:
+      'Vom $t(glossary:naturalNote_one) {{natural}} aus ging es in die falsche Richtung. Ein $t(glossary:sharp_one) führt auf der $t(glossary:keyboard_one) nach rechts, ein $t(glossary:flat_one) nach links.',
+    keyRight: 'Das war knapp: Die richtige Taste ist die nächste rechts daneben.',
+    keyLeft: 'Das war knapp: Die richtige Taste ist die nächste links daneben.',
+    stepDirection: 'Die Schrittweite stimmt, aber die Richtung nicht.',
+    stepSize:
+      'Die Richtung stimmt, aber die Weite nicht. Dein Schritt: {{chosen}}. Gefragt: {{correct}}.',
+    gapLong: 'Mit deiner Antwort wäre der $t(glossary:measure_one) zu voll.',
+    gapShort: 'Mit deiner Antwort wäre der $t(glossary:measure_one) noch nicht voll.',
+    knowledge: '{{term}} bedeutet etwas anderes: {{definition}}',
+    match: '{{correct}} von {{total}} Zuordnungen stimmen bereits.',
+    orderReversed: 'Die Reihenfolge stimmt, aber in umgekehrter Richtung.',
+  },
+  rule: {
+    open: 'Regel dazu nachlesen',
+    close: 'Regel schließen',
+    repeated: 'Hier hakt es gerade öfter. Lies die Regel in Ruhe nach, bevor du weitermachst.',
+    choose: 'Karte auswählen',
+  },
+  mastery: {
+    title: 'Dein Können in dieser Runde',
+    newSkills: 'Neu geübt',
+    repeatedSkills: 'Wiederholt',
+    secure: 'Sitzt',
+    growing: 'Auf gutem Weg',
+    practise: 'Noch üben',
+    detail: '{{correct}} von {{total}} ohne Lösungshilfe richtig',
+    next: 'Weiter: {{title}}',
+    nextReason: 'Du hast die Grundlage dafür geschafft.',
+    retryReason:
+      'Übe noch einen Durchgang mit neuen Aufgaben. Bestehst du ihn, öffnet sich die nächste Lektion.',
+  },
+  today: {
+    title: 'Heute lernen',
+    step: 'Schritt {{count}}',
+    resumeTitle: 'Angefangenen Durchgang beenden',
+    resumeAction: 'Weitermachen',
+    reviewTitle: 'Auffrischen, was du schon kannst',
+    reviewReason_one:
+      '{{count}} Thema ist fällig. Kurz abrufen, bevor du es vergisst, festigt es am besten.',
+    reviewReason_other:
+      '{{count}} Themen sind fällig. Kurz abrufen, bevor du sie vergisst, festigt sie am besten.',
+    reviewAction: 'Auffrischen',
+    lessonReasonFirst: 'Hier beginnt dein Lernweg.',
+    lessonReasonRetry: 'Hier fehlt noch ein bestandener Durchgang. Es warten neue Aufgaben.',
+    lessonReasonContinue: 'Das baut direkt auf deiner letzten Lektion auf.',
+    lessonReasonNew: 'Dafür kennst du alle Grundlagen.',
+    lessonAction: 'Lektion beginnen',
+    weaknessTitle: 'Gezielt nachüben',
+    weaknessReason: 'Zehn Aufgaben zu dem, was dir noch schwerfällt.',
+    weaknessAction: 'Nachüben',
+    done: 'Du hast alle freigeschalteten Lektionen geschafft. Bleib mit Auffrischen und freiem Üben dran.',
+  },
   lesson: {
     overview:
       'Deine erste Lektion: zehn Aufgaben zum Lesen und Hören. Lerne die Grundlagen, übe mit Hinweisen und wiederhole deine Fehler mit neuen Notenbeispielen.',
