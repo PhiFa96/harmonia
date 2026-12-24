@@ -38,7 +38,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ViewInstance, ScrollViewInstance } from 'react-native';
-import { Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { useMusicLocale } from '@/i18n';
 import { useSettings } from '@/state/settings';
 import { AnswerDiagnosisCard } from './answer-diagnosis';
@@ -55,6 +55,7 @@ import { DurationQuestion } from './duration-question';
 import { KeyboardExample } from './keyboard-example';
 import { MatchAnswerInput, OrderAnswerInput } from './knowledge-answer-input';
 import { playAnswerSound } from '@/audio/answer-sounds';
+import { ScoreScroll } from './score-scroll';
 import { feedbackCanPlay, questionMedium } from '@/exercises/exercise-media';
 import { useExercisePlayback } from './use-exercise-playback';
 import { openTaskTutor } from '@/tutor/state';
@@ -251,7 +252,7 @@ export function ExerciseTask({
             setScoreWidth(event.nativeEvent.layout.width);
           }}
         >
-          <ScrollView horizontal contentContainerStyle={styles.score}>
+          <ScoreScroll contentContainerStyle={styles.score}>
             <View accessible role="img" aria-label={exerciseDescription(item, locale)}>
               <View aria-hidden importantForAccessibility="no-hide-descendants">
                 {item.type === 'KEY_FIND' && item.presentation === 'grand-staff' ? (
@@ -267,7 +268,7 @@ export function ExerciseTask({
                 )}
               </View>
             </View>
-          </ScrollView>
+          </ScoreScroll>
           {semitoneRange ? (
             <View testID="interval-semitone-keyboard" style={{ marginTop: SPACE.m }}>
               <KeyboardExample score={item.score} range={semitoneRange} />
@@ -300,7 +301,7 @@ export function ExerciseTask({
       {item.type === 'LISTENING_CHOICE' && item.promptScore ? (
         <Card>
           <AppText>{t('exercise.listeningOutline')}</AppText>
-          <ScrollView horizontal>
+          <ScoreScroll>
             <ScoreView
               score={item.promptScore}
               staffSpace={14}
@@ -308,7 +309,7 @@ export function ExerciseTask({
               describeOptions={engineLanguage(locale)}
               layoutOptions={{ endBarline: 'none' }}
             />
-          </ScrollView>
+          </ScoreScroll>
         </Card>
       ) : null}
       {item.type === 'LISTENING_CHOICE' &&
@@ -334,7 +335,7 @@ export function ExerciseTask({
                   },
                 )}
               </AppText>
-              <ScrollView horizontal>
+              <ScoreScroll>
                 <View
                   accessible
                   role="img"
@@ -364,7 +365,7 @@ export function ExerciseTask({
                     />
                   </View>
                 </View>
-              </ScrollView>
+              </ScoreScroll>
             </Card>
           ))}
         </View>
@@ -542,7 +543,7 @@ export function ExerciseTask({
       {(result || session.hintLevel === 3) && media.score ? (
         <Card>
           <AppText variant="title3">{t('exercise.solutionImage')}</AppText>
-          <ScrollView horizontal>
+          <ScoreScroll>
             <ScoreView
               score={media.score}
               staffSpace={14}
@@ -550,7 +551,7 @@ export function ExerciseTask({
               describeOptions={engineLanguage(locale)}
               layoutOptions={{ endBarline: 'final' }}
             />
-          </ScrollView>
+          </ScoreScroll>
         </Card>
       ) : null}
       {!result ? (

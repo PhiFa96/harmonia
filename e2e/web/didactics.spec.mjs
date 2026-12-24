@@ -65,3 +65,34 @@ for (const locale of ['de-DE', 'en-GB'])
       }
     },
   );
+
+test('breite Notenbilder sind per Tastatur erreichbar, passende sind kein eigener Halt', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    locale: 'de-DE',
+    viewport: { width: 390, height: 844 },
+  });
+  try {
+    const page = await context.newPage();
+    await onboard(page, 'de-DE');
+    await page.getByTestId('today-lesson').click();
+    await startLesson(page, 'de-DE');
+    const scores = () =>
+      page.locator('[role="img"]').evaluateAll((images) =>
+        images.flatMap((image) => {
+          let box = image.parentElement;
+          while (box && getComputedStyle(box).overflowX !== 'auto') box = box.parentElement;
+          return box && box.clientHeight < innerHeight / 2
+            ? [{ wide: box.scrollWidth > box.clientWidth, focusable: box.tabIndex === 0 }]
+            : [];
+        }),
+      );
+    await expect.poll(scores).toContainEqual({ wide: false, focusable: false });
+    await page.setViewportSize({ width: 200, height: 844 });
+    await expect.poll(scores).toContainEqual({ wide: true, focusable: true });
+    await audit(page);
+  } finally {
+    await context.close();
+  }
+});
