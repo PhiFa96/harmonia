@@ -87,10 +87,18 @@ export const enUS = {
     title: 'Tuner',
     entry: 'Check your pitch while singing or playing.',
     intro: 'Play or sing one sustained note in a quiet place.',
-    privacyTitle: 'Microphone access',
+    idleTitle: 'Sing or play a note',
+    centerHint: 'When the yellow note sits in the middle, you are in tune.',
+    sameAs: 'sounds the same as {{note}}',
+    keyboard: 'On the $t(glossary:keyboard_one)',
+    dockNote: 'Your sound is analyzed on this device only.',
+    centsInfo:
+      '100 cents make one $t(glossary:semitone_one). Up to 5 cents off counts as in tune here.',
     privacy:
       'The microphone starts only when you press the button. Audio is processed on this device, never saved or uploaded. It stops when you leave or move to the background.',
     reference: 'Reference A: {{hz}} Hz',
+    referenceText: 'The tuner measures against this pitch. You can change it in your profile.',
+    referencePlay: 'Hear reference A',
     start: 'Start microphone',
     stop: 'Stop microphone',
     requesting: 'Requesting microphone access…',
@@ -104,7 +112,7 @@ export const enUS = {
     direction_low: 'Too low',
     direction_center: 'In tune',
     direction_high: 'Too high',
-    scale: 'Center is in tune; left is low, right is high.',
+    scale: 'Distance from being in tune',
   },
   friends: {
     error_rate: 'Too many requests. Try again later.',

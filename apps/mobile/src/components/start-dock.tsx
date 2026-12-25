@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { DockBar, Docked, dockAction, useDockAcross } from './action-dock';
 
-type DockButton = Pick<ButtonProps, 'icon' | 'label' | 'disabled' | 'onPress'>;
+type DockButton = Pick<ButtonProps, 'variant' | 'icon' | 'label' | 'disabled' | 'onPress'>;
 
 export interface StartDockProps {
   /** Was gestartet wird und was es kostet; steht neben der Taste. */

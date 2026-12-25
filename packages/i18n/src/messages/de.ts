@@ -88,10 +88,18 @@ export const de = {
     title: 'Stimmgerät',
     entry: 'Prüfe die Tonhöhe beim Singen oder Spielen.',
     intro: 'Spiele oder singe einen einzelnen, gehaltenen Ton in einer ruhigen Umgebung.',
-    privacyTitle: 'Mikrofonzugriff',
+    idleTitle: 'Sing oder spiel einen Ton',
+    centerHint: 'Steht die gelbe Note in der Mitte, stimmt der Ton.',
+    sameAs: 'klingt wie {{note}}',
+    keyboard: 'Auf der $t(glossary:keyboard_one)',
+    dockNote: 'Der Ton wird nur auf deinem Gerät ausgewertet.',
+    centsInfo:
+      '100 Cent sind ein $t(glossary:semitone_one). Bis zu 5 Cent Abweichung gelten hier als gestimmt.',
     privacy:
       'Das Mikrofon startet erst auf Knopfdruck. Audio wird nur auf deinem Gerät verarbeitet, weder gespeichert noch hochgeladen. Beim Verlassen oder im Hintergrund stoppt es.',
     reference: 'Kammerton A: {{hz}} Hz',
+    referenceText: 'Danach misst das Stimmgerät. Ändern kannst du ihn im Profil.',
+    referencePlay: 'Kammerton anhören',
     start: 'Mikrofon starten',
     stop: 'Mikrofon stoppen',
     requesting: 'Mikrofonzugriff wird angefragt …',
@@ -106,7 +114,7 @@ export const de = {
     direction_low: 'Zu tief',
     direction_center: 'Gestimmt',
     direction_high: 'Zu hoch',
-    scale: 'Mitte = gestimmt; links zu tief, rechts zu hoch.',
+    scale: 'Abweichung vom gestimmten Ton',
   },
   friends: {
     error_rate: 'Zu viele Anfragen. Versuche es später erneut.',

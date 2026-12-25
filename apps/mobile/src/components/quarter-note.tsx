@@ -2,9 +2,10 @@
 // Fläche, damit man die Note um ihn drehen und auf eine Linie setzen kann. Maße in Linienabständen.
 
 import { roundedRect } from '@harmonia/ui';
+import { useId } from 'react';
 import type { ColorValue } from 'react-native';
 import { View } from 'react-native';
-import Svg, { Ellipse, Path } from 'react-native-svg';
+import Svg, { Circle, Defs, Ellipse, Path, RadialGradient, Stop } from 'react-native-svg';
 
 const HEAD = { rx: 0.67, ry: 0.48 } as const;
 const STEM = { width: 0.17, length: 3.2 } as const;
@@ -61,5 +62,22 @@ export function QuarterNote({ gap, up, color, hollow = false, ledger }: QuarterN
         />
       </Svg>
     </View>
+  );
+}
+
+/** Schein um eine leuchtende Note: füllt seine Fläche, in der Mitte am hellsten. */
+export function NoteGlow({ color }: { readonly color: ColorValue }) {
+  const gradient = `glow${useId().replace(/\W/g, '')}`;
+  return (
+    <Svg width="100%" height="100%" viewBox="0 0 2 2">
+      <Defs>
+        <RadialGradient id={gradient} cx="0.5" cy="0.5" r="0.5">
+          <Stop offset="0" stopColor={color} stopOpacity={1} />
+          <Stop offset="0.45" stopColor={color} stopOpacity={0.5} />
+          <Stop offset="1" stopColor={color} stopOpacity={0} />
+        </RadialGradient>
+      </Defs>
+      <Circle cx={1} cy={1} r={1} fill={`url(#${gradient})`} />
+    </Svg>
   );
 }

@@ -176,8 +176,13 @@ export function signatureNoteLabel(note: NoteName, locale: TextLocale): string {
 export function pitchInputLabel(pitch: Pitch, locale: TextLocale): string {
   return noteName(pitch, locale);
 }
-export function pitchInputMidiLabel(value: number, locale: TextLocale): string {
-  return pitchInputLabel(fromMidi(value), locale);
+/** Name einer Taste; `prefer` wählt für schwarze Tasten zwischen Kreuz (cis) und Be (des). */
+export function pitchInputMidiLabel(
+  value: number,
+  locale: TextLocale,
+  prefer: 'sharp' | 'flat' = 'sharp',
+): string {
+  return pitchInputLabel(fromMidi(value, prefer), locale);
 }
 export function choiceLabel(item: ExerciseItem, answer: string, locale: TextLocale): string {
   if (item.type === 'CHOIR_PART') return translate(locale, 'exercise.choirAnswer');

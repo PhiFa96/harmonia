@@ -27,11 +27,14 @@ export function KeyboardExample({
   range,
   showOctaves = false,
   locale: sourceLocale,
+  caption,
 }: {
   readonly score: Score;
   readonly range: KeyboardRange;
   readonly showOctaves?: boolean;
   readonly locale?: TextLocale;
+  /** Satz unter dem Bild. Standard: Die Punkte gehören zum Notenbeispiel; `null` lässt ihn weg. */
+  readonly caption?: string | null;
 }) {
   const { t } = useTranslation(),
     currentLocale = useMusicLocale();
@@ -125,9 +128,11 @@ export function KeyboardExample({
           {t('lesson.scrollKeyboardExample')}
         </AppText>
       ) : null}
-      <AppText variant="footnote" tone="muted">
-        {t('lesson.keyboardMarkers')}
-      </AppText>
+      {caption === null ? null : (
+        <AppText variant="footnote" tone="muted">
+          {caption ?? t('lesson.keyboardMarkers')}
+        </AppText>
+      )}
     </View>
   );
 }
