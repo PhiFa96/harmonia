@@ -134,6 +134,8 @@ export interface LayoutOptions {
    * behalten ihr Aussehen.
    */
   readonly alignStaves?: boolean;
+  /** Pausen weglassen, die nur für noch nicht gesetzte Töne stehen. Alles andere bleibt an seinem Platz. */
+  readonly hideRests?: boolean;
   /**
    * Freie Tonfolge statt Takten: Jeder Takt ist eine gleich breite Spalte ohne Taktstrich, und eine Pause
    * ist ein freier Platz, der leer bleibt. Die Notenlinien füllen die Breite (in Notenlinienabständen).
@@ -240,7 +242,7 @@ function layoutSingleStaff(score: Score, options: LayoutOptions, grid?: ColumnGr
     if (wholeMeasureRest) {
       const width = shared ? shared.end - x : WHOLE_MEASURE_REST_WIDTH;
       const rest = measureEvents[0];
-      if (rest) {
+      if (rest && !options.hideRests) {
         const glyphX = x + (width - glyphWidth('restWhole')) / 2;
         items.push(glyph('restWhole', glyphX, 1, 'rest', { measure: measureIndex, event: 0 }));
       }
@@ -255,7 +257,7 @@ function layoutSingleStaff(score: Score, options: LayoutOptions, grid?: ColumnGr
         for (const e of group) {
           e.x = column + (grid ? secondShift(e, group) : 0);
           placed.set(key(e.measure, e.index, e.voice), e);
-          emitEvent(e, items);
+          if (e.event.kind !== 'rest' || !options.hideRests) emitEvent(e, items);
         }
         x +=
           left +

@@ -10,6 +10,8 @@ import { ScoreFit } from './score-fit';
 import { useSoundingStep } from './use-sounding-step';
 
 const LAYOUT_OPTIONS = { endBarline: 'final', alignStaves: true } as const;
+/** Eine Pause steht hier für einen fehlenden Ton; gezeichnet läge sie auf den Noten der anderen Stimme. */
+const DRAWN_OPTIONS = { ...LAYOUT_OPTIONS, hideRests: true } as const;
 /** Innenrand des Notenbilds aus ScoreView (Notenlinienabstände) */
 const SCORE_PADDING = 1;
 /** Breite von vier Takten ohne Versetzungszeichen; so bleibt das Bild beim Eingeben gleich groß. */
@@ -51,7 +53,7 @@ export function GrandScore({ score, names, startedAt, marks }: Props) {
             score={score}
             step={step}
             staffSpace={staffSpace}
-            layoutOptions={LAYOUT_OPTIONS}
+            layoutOptions={DRAWN_OPTIONS}
             {...(marks ? { marks } : {})}
           />
           <NoteNames names={names} center={(index) => (centers[index] ?? 0) * staffSpace} />

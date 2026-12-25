@@ -103,7 +103,7 @@ export function LevelFiveOverview({ flow }: { readonly flow: LevelFiveFlow }) {
         </View>
       ) : null}
       <LevelFiveStatus flow={flow} />
-      <Grid columns={wide ? 2 : 1}>
+      <Grid columns={wide ? 2 : 1} loose>
         {units.map(({ unit, lessons: own }) => (
           <Section key={unit.id} title={text(unit.titleKey)}>
             <ListGroup>

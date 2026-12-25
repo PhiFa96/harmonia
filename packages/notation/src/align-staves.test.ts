@@ -74,6 +74,18 @@ describe('Notensysteme ausrichten', () => {
     expect(layoutScore(alone, options)).toEqual(layoutScore(alone, { endBarline: 'final' }));
   });
 
+  it('lässt Pausen auf Wunsch weg, ohne ein anderes Zeichen zu bewegen', () => {
+    const score = parseScore(
+      'treble | 4/4 | F4/1 & r/1 | r/1 & r/1\nbass | 4/4 | r/1 & C3/1 | r/2 G2/2',
+    );
+    const isRest = (item: LayoutItem) => item.kind === 'glyph' && item.role === 'rest';
+    const { items } = layoutScore(score, options);
+    expect(items.some(isRest)).toBe(true);
+    expect(layoutScore(score, { ...options, hideRests: true }).items).toEqual(
+      items.filter((item) => !isRest(item)),
+    );
+  });
+
   it('kommt mit ganztaktigen Pausen zurecht', () => {
     const { items } = layoutScore(
       parseScore('treble | 4/4 | r/1 | C5/1\nbass | 4/4 | C3/4 D3/4 E3/4 F3/4 | r/1'),
