@@ -1,13 +1,15 @@
 import { LAYOUT, SPACE } from '@harmonia/ui';
 import { AppText } from '@harmonia/ui/native';
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import { useRef, useState } from 'react';
+import type { ScrollViewInstance } from 'react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { Page } from './page';
 import { useWide } from './use-wide';
 
 export interface SubPageProps {
+  readonly ref?: Ref<ScrollViewInstance>;
   readonly title: string;
   /** Ein oder zwei Sätze unter der Überschrift */
   readonly intro?: string;
@@ -17,12 +19,13 @@ export interface SubPageProps {
 }
 
 /** Nebenseite, z. B. Abo oder Datenschutz: große Überschrift, die beim Scrollen in die Kopfzeile wandert. */
-export function SubPage({ title, intro, spread = false, children }: SubPageProps) {
+export function SubPage({ ref, title, intro, spread = false, children }: SubPageProps) {
   const wide = useWide();
   const [past, setPast] = useState(false);
   const titleEnd = useRef(Number.POSITIVE_INFINITY);
   return (
     <Page
+      {...(ref === undefined ? {} : { ref })}
       title={title}
       titleHidden={!past}
       spread={spread}

@@ -29,15 +29,27 @@ export function editableSlot(
   return others.length ? undefined : only;
 }
 
-/** Alle Zeichen der Note (Kopf, Hilfslinien, Hals), die an diesem Platz entstünde. */
+/** Alle Zeichen der Note (Kopf, Vorzeichen, Hals, Hilfslinien), die an diesem Platz entstünde. */
 export function previewNote(
   score: Score,
   ref: EventRef,
   pitch: Pitch,
   scene: SvgOptions = {},
-  layout: LayoutOptions = {},
+  options: LayoutOptions = {},
 ): readonly SvgElement[] {
-  return svgScene(layoutScore(setPitch(score, ref, pitch), layout), scene).elements.filter(
-    (element) => element.ref !== undefined && sameEvent(element.ref, ref),
+  const layout = layoutScore(setPitch(score, ref, pitch), options);
+  const own = layout.items.filter(
+    (item) => 'ref' in item && item.ref !== undefined && sameEvent(item.ref, ref),
   );
+  // Hilfslinien tragen keinen Bezug auf die Note; sie gehören zu dem Kopf, den sie kreuzen.
+  const heads = own.flatMap((item) =>
+    item.kind === 'glyph' && item.role === 'notehead' ? [item.x] : [],
+  );
+  const ledgerLines = layout.items.filter(
+    (item) =>
+      item.kind === 'line' &&
+      item.role === 'ledgerLine' &&
+      heads.some((x) => item.x1 <= x && x <= item.x2),
+  );
+  return svgScene({ ...layout, items: [...ledgerLines, ...own] }, scene).elements;
 }

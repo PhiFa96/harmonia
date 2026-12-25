@@ -12,6 +12,7 @@ import {
   naturalAtStep,
   pitchAt,
   pitchAtStep,
+  placePitch,
   prevailingAlter,
   removePitch,
   setAlter,
@@ -246,5 +247,23 @@ describe('Bearbeiten', () => {
     expect(() =>
       setPitch(parseScore('treble | 4/4 | C4/1'), { measure: 3, event: 0 }, p('E4')),
     ).toThrow(RangeError);
+  });
+});
+
+describe('Setzen durch Antippen', () => {
+  const ref = { measure: 0, event: 0 };
+
+  it('ersetzt eine Pause oder eine Note an anderer Stelle', () => {
+    const empty = parseScore('treble | r/1');
+    const placed = placePitch(empty, ref, p('G4'));
+    expect(pitchAt(placed, ref)).toEqual(p('G4'));
+    expect(pitchAt(placePitch(placed, ref, p('A4')), ref)).toEqual(p('A4'));
+    expect(pitchAt(placePitch(placed, ref, p('G5')), ref)).toEqual(p('G5'));
+  });
+
+  it('behält das Vorzeichen, wenn dieselbe Stelle noch einmal angetippt wird', () => {
+    const sharp = setAlter(setPitch(parseScore('treble | r/1'), ref, p('G4')), ref, 1);
+    expect(placePitch(sharp, ref, p('G4'))).toBe(sharp);
+    expect(pitchAt(placePitch(sharp, ref, p('G4')), ref)).toEqual(p('G#4'));
   });
 });

@@ -168,13 +168,14 @@ describe('Tonleitern und Vorzeichnungen in der App', () => {
     if (item?.type !== 'SCALE_BUILD') throw new Error('Tonleiter fehlt');
     await tap(item, 0, scalePitches(item)[1] ?? item.tonic, item.score);
     expect(screen.getByText('0 von 7 Antworttönen gesetzt.')).toBeTruthy();
-    const rests = screen.getAllByLabelText('Viertelpause');
+    // Der ausgewählte Platz sagt zusätzlich, dass er an der Reihe ist.
+    const rests = screen.getAllByLabelText(/^Viertelpause/);
     expect(rests).toHaveLength(7);
     const firstRest = rests[0];
     if (!firstRest) throw new Error('Erste Pause fehlt');
     await fireEvent(firstRest, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
     expect(screen.getByText('1 von 7 Antworttönen gesetzt.')).toBeTruthy();
-    await fireEvent.press(screen.getByText('Löschen'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Löschen' }));
     expect(screen.getByText('0 von 7 Antworttönen gesetzt.')).toBeTruthy();
     const pitches = await fill(item, 3);
     await fireEvent.press(screen.getByText('Prüfen'));
@@ -190,16 +191,17 @@ describe('Tonleitern und Vorzeichnungen in der App', () => {
     await reachSignature();
     expect(screen.queryByRole('img')).toBeNull();
     expect(screen.getByText('Noch keine Vorzeichenfolge eingegeben.')).toBeTruthy();
-    await fireEvent.press(screen.getByText('Cis hinzufügen'));
-    await fireEvent.press(screen.getByText('Fis hinzufügen'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Cis hinzufügen' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Fis hinzufügen' }));
     expect(screen.getByText('Deine Vorzeichenfolge: Cis → Fis')).toBeTruthy();
-    await fireEvent.press(screen.getByText('Letztes Vorzeichen entfernen'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Letztes Vorzeichen entfernen' }));
     expect(screen.getByText('Deine Vorzeichenfolge: Cis')).toBeTruthy();
-    await fireEvent.press(screen.getByText('Fis hinzufügen'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Fis hinzufügen' }));
     await fireEvent.press(screen.getByText('Prüfen'));
     expect(screen.getByText('Noch nicht ganz')).toBeTruthy();
     expect(screen.getByText('Deine Vorzeichenfolge: Cis → Fis')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Fis hinzufügen' })).toBeDisabled();
+    expect(screen.queryByRole('button', { name: 'Fis hinzufügen' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Letztes Vorzeichen entfernen' })).toBeNull();
     expect(screen.getByText('So sieht die Lösung aus')).toBeTruthy();
   });
 

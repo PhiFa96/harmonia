@@ -397,9 +397,10 @@ describe('Aufgaben-Screen', () => {
         expect(screen.getByTestId(`piano-key-${String(keyboardMidi(item.pitch))}`)).toBeDisabled();
       else {
         expect(screen.queryByTestId('score-input')).toBeNull();
-        expect(screen.getByRole('button', { name: 'Löschen' })).toBeDisabled();
-        expect(screen.getByRole('radio', { name: 'Kreuz' })).toBeDisabled();
-        expect(screen.getByText('So sieht die Lösung aus')).toBeTruthy();
+        // Nach der Wertung verschwinden die Werkzeuge; eine richtige Antwort ist schon die Lösung.
+        expect(screen.queryByRole('button', { name: 'Löschen' })).toBeNull();
+        expect(screen.queryByRole('radio', { name: 'Kreuz' })).toBeNull();
+        expect(screen.queryByText('So sieht die Lösung aus')).toBeNull();
       }
       state = await next(answerSession(state, expectedAnswer(item)));
     }
@@ -429,7 +430,7 @@ describe('Aufgaben-Screen', () => {
       octave: 4,
     };
     await tapStaff(item, wrong);
-    await fireEvent.press(screen.getByText('Löschen'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Löschen' }));
     expect(screen.getByText('Noch keine Note gesetzt.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
     await fireEvent.press(screen.getByText('Hinweis 1'));

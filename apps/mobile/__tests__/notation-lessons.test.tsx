@@ -83,7 +83,7 @@ describe('Auswahl und Wiedergabe der Notationslektionen', () => {
     await renderRouter('./src/app', { initialUrl: '/' });
     const unit = within(screen.getByTestId('lesson-group-notation.l1.staff'));
     for (const count of [8, 12, 14])
-      expect(unit.getByText(`${String(count)} Aufgaben`)).toBeTruthy();
+      expect(unit.getByText(new RegExp(`^${String(count)} Aufgaben`))).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Linien und Zwischenräume öffnen' }));
     expect(screen.getByText('Einführung 1 von 2')).toBeTruthy();
     expect(screen.getByText('Töne auf den Linien')).toBeTruthy();
@@ -212,7 +212,7 @@ describe('Auswahl und Wiedergabe der Notationslektionen', () => {
     });
     await renderRouter('./src/app', { initialUrl: '/' });
     const unit = within(screen.getByTestId('lesson-group-notation.l1.staff'));
-    expect(unit.getAllByText('Bestanden')).toHaveLength(1);
+    expect(unit.getAllByText(/ · Bestanden$/)).toHaveLength(1);
     expect(unit.getAllByText('1 von 3 Lektionen bestanden').length).toBeGreaterThan(0);
     expect(screen.getByRole('button', { name: 'Linien und Zwischenräume öffnen' })).toBeEnabled();
     expect(mockLatest).not.toHaveBeenCalled();

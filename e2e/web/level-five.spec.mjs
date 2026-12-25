@@ -147,7 +147,11 @@ for (const locale of ['de-DE', 'en-US', 'en-GB']) {
         await saved();
       }
       await expect(page.getByTestId('context-question')).toBeVisible();
-      await expect(page.getByTestId('context-score-scroll')).toHaveAttribute('tabindex', '0');
+      // Die Reihe wird verkleinert, bis sie passt; nur ein überstehendes Notenbild ist ein Tab-Halt.
+      const scroller = page.getByTestId('context-score-scroll');
+      if (await scroller.evaluate((node) => node.scrollWidth > node.clientWidth))
+        await expect(scroller).toHaveAttribute('tabindex', '0');
+      else await expect(scroller).not.toHaveAttribute('tabindex');
       await audit(page);
       await noOverflow(page);
       await page.screenshot({ path: info.outputPath('row-analysis-draft.png'), fullPage: true });
