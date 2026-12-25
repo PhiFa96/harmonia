@@ -4,7 +4,7 @@
 import type { ReactNode } from 'react';
 import { useId, useState } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { Confetti } from './confetti.tsx';
@@ -35,6 +35,8 @@ export function Stage({ ribbon = {}, celebrate = false, children, style, testID 
           current.width === width && current.height === height ? current : { width, height },
         );
       }}
+      // Im Web wird der Tastaturfokus auf der Bühne weiß (tools/brand/page.mjs).
+      {...(Platform.OS === 'web' ? { dataSet: { stage: 'true' } } : {})}
       style={[styles.stage, { backgroundColor: colors.hero }, style]}
     >
       <View aria-hidden pointerEvents="none" style={StyleSheet.absoluteFill}>

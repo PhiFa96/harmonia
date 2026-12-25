@@ -111,7 +111,7 @@ async function finish(state: LessonSession, wrong: readonly number[] = []) {
 describe('Vollständige Lektion', () => {
   it('öffnet aus Lernen die Einführung; Klang startet nur ausdrücklich und stoppt beim Kartenwechsel', async () => {
     const router = await renderRouter('./src/app', { initialUrl: '/' });
-    await fireEvent.press(screen.getByText('Lektion ansehen'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Lektion ansehen' }));
     expect(router.getPathname()).toBe('/lesson');
     expect(screen.getByText('Einführung 1 von 3')).toBeTruthy();
     expect(mockPlay).not.toHaveBeenCalled();

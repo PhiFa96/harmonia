@@ -7,6 +7,7 @@ import {
   releaseFeature,
   releaseManifest,
 } from '../../packages/content/src/release-scope.ts';
+import { COLORS } from '../../packages/ui/src/tokens.ts';
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 import { configuredAuth } from './src/auth/config.ts';
 import { configuredInviteOrigin } from './src/social/invite-link.ts';
@@ -149,8 +150,15 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     },
     orientation: 'default',
     userInterfaceStyle: 'automatic',
+    // Symbole und Startbild erzeugt `pnpm brand:build` (tools/brand).
+    icon: './assets/brand/icon.png',
     ios: {
       ...(ids.ios ? { bundleIdentifier: ids.ios } : {}),
+      icon: {
+        light: './assets/brand/icon.png',
+        dark: './assets/brand/icon-dark.png',
+        tinted: './assets/brand/icon-tinted.png',
+      },
       supportsTablet: true,
       infoPlist: { ...config.ios?.infoPlist, CFBundleAllowMixedLocalizations: true },
       ...(inviteHost
@@ -161,6 +169,11 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     },
     android: {
       ...(ids.android ? { package: ids.android } : {}),
+      adaptiveIcon: {
+        foregroundImage: './assets/brand/adaptive-foreground.png',
+        monochromeImage: './assets/brand/adaptive-monochrome.png',
+        backgroundImage: './assets/brand/adaptive-background.png',
+      },
       blockedPermissions: [
         ...(config.android?.blockedPermissions ?? []),
         ...(!microphone ? ['android.permission.RECORD_AUDIO'] : []),
@@ -181,16 +194,27 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         : {}),
     },
     ...(microphone ? { locales: { de: './locales/de.json', en: './locales/en.json' } } : {}),
-    web: { output: 'single', bundler: 'metro' },
+    web: { output: 'single', bundler: 'metro', favicon: './assets/brand/favicon.png' },
     plugins: [
       // Die automatische Routenübersicht /_sitemap gehört nicht in die ausgelieferte App.
       ['expo-router', { sitemap: false }],
+      [
+        'expo-splash-screen',
+        {
+          image: './assets/brand/splash.png',
+          imageWidth: 160,
+          backgroundColor: COLORS.light.hero,
+          dark: { image: './assets/brand/splash.png', backgroundColor: COLORS.dark.hero },
+        },
+      ],
       'expo-localization',
       'expo-sqlite',
       'expo-secure-store',
       [
         'expo-notifications',
         {
+          icon: './assets/brand/notification.png',
+          color: COLORS.light.hero,
           defaultChannel: 'learning',
           enableRemoteNotifications: remotePush,
           enableBackgroundRemoteNotifications: false,

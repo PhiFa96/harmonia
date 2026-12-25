@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>%WEB_TITLE%</title>
+    <meta name="theme-color" content="#5B3FD9" />
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Erzeugt mit pnpm brand:build aus tools/brand/page.mjs, nicht von Hand ändern. -->
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        overflow: hidden;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+    <style>
+      /* Tastaturfokus: deutlich, in der Farbe der App, auf violetten Bühnen weiß */
+      :where(:focus-visible) {
+        outline: 3px solid var(--focus, #5b3fd9);
+        outline-offset: 2px;
+      }
+      :where([data-stage] :focus-visible) {
+        outline-color: #ffffff;
+      }
+      /* Überschriften bekommen den Fokus nur vom Programm, damit Vorlesehilfen dort weiterlesen. */
+      [tabindex='-1']:focus-visible {
+        outline: none;
+      }
+      /* Fremde Zahlungsformulare sind hell; ohne diese Angabe bekämen sie im Dunkelmodus eine weiße Fläche. */
+      iframe {
+        color-scheme: light;
+      }
+      #start {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font:
+          600 15px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        color: #e3dcff;
+        background: linear-gradient(135deg, #5b3fd9, #3f27a8);
+        transition: opacity 280ms ease-out;
+      }
+      #start.done {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .start-text {
+        position: absolute;
+        top: calc(50% + 92px);
+        inset-inline: 24px;
+      }
+      .start-text p {
+        margin: 0 auto 4px;
+        max-width: 30em;
+      }
+      .start-lines {
+        position: absolute;
+        left: 0;
+        top: calc(50% - 160px);
+        width: 100%;
+        height: 320px;
+        overflow: visible;
+      }
+      .start-mark {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        overflow: visible;
+      }
+      .start-slow {
+        visibility: hidden;
+        animation: start-slow 0s 10s forwards;
+      }
+      @keyframes start-slow {
+        to {
+          visibility: visible;
+        }
+      }
+      @keyframes start-glow {
+        from {
+          opacity: 0.15;
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        #start {
+          color: #d6ceff;
+          background: linear-gradient(135deg, #4330b0, #2a1d78);
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .start-glow {
+          animation: start-glow 900ms ease-in-out infinite alternate;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #start {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="start">
+      <svg
+        class="start-lines"
+        viewBox="0 0 1440 320"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-opacity="0.35"
+        stroke-width="1.5"
+      >
+        <path
+          id="start-line"
+          d="M-240 200c175 0 305 -80 480 -80s305 80 480 80 305-80 480-80 305 80 480 80"
+        />
+        <use href="#start-line" y="-48" />
+        <use href="#start-line" y="-24" />
+        <use href="#start-line" y="24" />
+        <use href="#start-line" y="48" />
+      </svg>
+      <svg class="start-mark" viewBox="10 8 78 78" aria-hidden="true" fill="#FFFFFF">
+        <radialGradient id="start-light">
+          <stop stop-color="#F5A524" stop-opacity="0.75" />
+          <stop offset="1" stop-color="#F5A524" stop-opacity="0" />
+        </radialGradient>
+        <circle class="start-glow" cx="61" cy="67" r="26" fill="url(#start-light)" />
+        <rect x="31" y="20" width="8" height="54" rx="1.5" />
+        <rect x="65" y="12" width="8" height="54" rx="1.5" />
+        <polygon points="31,47 73,38 73,49 31,58" />
+        <ellipse cx="27" cy="75" rx="12.5" ry="9" transform="rotate(-22 27 75)" />
+        <ellipse cx="61" cy="67" rx="12.5" ry="9" transform="rotate(-22 61 67)" fill="#F5A524" />
+      </svg>
+      <div class="start-text">
+        <noscript
+          ><p lang="de">
+            Diese App braucht JavaScript. Schalte es in den Einstellungen deines Browsers ein.
+          </p>
+          <p lang="en">This app needs JavaScript. Turn it on in your browser settings.</p></noscript
+        >
+        <div class="start-slow">
+          <p lang="de">
+            Das Laden dauert länger als üblich. Prüfe deine Internetverbindung und lade die Seite
+            neu.
+          </p>
+          <p lang="en">
+            Loading is taking longer than usual. Check your internet connection and reload the page.
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

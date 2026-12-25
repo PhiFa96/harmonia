@@ -4,6 +4,13 @@ jest.mock('expo-font', () => ({
   useFonts: () => [true, null],
 }));
 
+// Unter Jest gibt es kein natives Startbild; start-screen.test.tsx prüft, wann es ausgeblendet wird.
+jest.mock('expo-splash-screen', () => ({
+  setOptions: jest.fn(),
+  preventAutoHideAsync: jest.fn(() => Promise.resolve(true)),
+  hide: jest.fn(),
+}));
+
 // Klang: react-native-audio-api bringt eine Attrappe für Jest mit (keine native Audio-Ausgabe im Test).
 // Die SDK-Attrappe enthält setSystemOptions nicht. Tests prüfen damit die Session-Optionen.
 jest.mock('react-native-audio-api', () => {

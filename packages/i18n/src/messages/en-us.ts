@@ -2940,6 +2940,10 @@ export const enUS = {
     accountOnly:
       'Guests are not tracked. The optional choice becomes available after sign-in and legal approval.',
   },
+  startScreen: {
+    slow: 'Loading is taking longer than usual. Check your internet connection and reload the page.',
+    script: 'This app needs JavaScript. Turn it on in your browser settings.',
+  },
   quality: {
     failureTitle: 'Something went wrong.',
     failureBody: 'Try opening this view again. Your saved learning progress will be kept.',

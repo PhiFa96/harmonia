@@ -2999,6 +2999,10 @@ export const de = {
     accountOnly:
       'Gäste werden nicht erfasst. Die freiwillige Wahl ist nach der Anmeldung und rechtlichen Freigabe verfügbar.',
   },
+  startScreen: {
+    slow: 'Das Laden dauert länger als üblich. Prüfe deine Internetverbindung und lade die Seite neu.',
+    script: 'Diese App braucht JavaScript. Schalte es in den Einstellungen deines Browsers ein.',
+  },
   quality: {
     failureTitle: 'Hier ist etwas schiefgelaufen.',
     failureBody:
