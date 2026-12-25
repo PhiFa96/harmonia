@@ -7,6 +7,7 @@ import type { Evaluation } from '@harmonia/exercises';
 import {
   createRng,
   evaluateExercise,
+  generateExercise,
   generateNote,
   generateKnowledge,
   generateContext,
@@ -31,6 +32,7 @@ import {
   ListGroup,
   Logo,
   LogoMark,
+  MelodyProgress,
   MusicText,
   ListItem,
   ProgressBar,
@@ -39,6 +41,7 @@ import {
   StaffRibbon,
   StagePanel,
   StatTile,
+  TextField,
   Toggle,
   UiProvider,
   useUiTheme,
@@ -52,9 +55,16 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useLocale } from '@/i18n';
 import { useSettings } from '@/state/settings';
+import { BannerStage, BannerTitle } from '@/components/banner-stage';
 import { EntryCard } from '@/components/entry-card';
+import { InputKey } from '@/components/input-key';
+import { ListenStage } from '@/components/listen-stage';
 import { PlanCard } from '@/components/plan-card';
+import { RestStage } from '@/components/rest-stage';
 import { ResultStage } from '@/components/result-stage';
+import { RhythmPad } from '@/components/rhythm-pad';
+import { CheckDock } from '@/components/task-dock';
+import type { RhythmPhase } from '@/components/use-rhythm-recording';
 import { PianoKeyboard } from '@/components/piano-keyboard';
 import { KeyboardExample } from '@/components/keyboard-example';
 import { DurationQuestion } from '@/components/duration-question';
@@ -140,6 +150,8 @@ function GalleryScreen() {
             <Buttons />
             <Progress />
             <Tiles />
+            <Stages />
+            <Inputs />
             <Path />
             <Celebration />
             <Symbols />
@@ -331,6 +343,14 @@ function Progress() {
         label={t('gallery.progress')}
         valueText={t('gallery.progressValue', { done, total })}
       />
+      <MelodyProgress
+        steps={Array.from({ length: total }, (_, index) =>
+          index >= done ? 'open' : index === 2 ? 'missed' : 'solved',
+        )}
+        current={done}
+        label={t('gallery.progress')}
+        valueText={t('gallery.progressValue', { done, total })}
+      />
       <Button
         variant="secondary"
         size="medium"
@@ -393,6 +413,94 @@ function Tiles() {
       >
         <Icon name="flame" color={colors.accentText} size={28} />
       </ProgressRing>
+    </Section>
+  );
+}
+
+/** Violette Bühnen: Einstieg, Pause und Höraufgabe. Auf einer Seite steht höchstens eine. */
+function Stages() {
+  const { t } = useTranslation();
+  const [playing, setPlaying] = useState(false);
+  return (
+    <Section title={t('gallery.stages')}>
+      <BannerStage
+        wide={false}
+        notes={[{ position: 2 }, { position: 4 }, { position: 6, accent: true }]}
+        action={<Button variant="hero" label={t('gallery.success')} />}
+      >
+        <BannerTitle>{t('gallery.sampleTitle')}</BannerTitle>
+        <AppText tone="onHeroMuted">{t('gallery.sampleMuted')}</AppText>
+      </BannerStage>
+      <RestStage
+        title={t('flow.resumeTitle')}
+        text={t('gallery.progressValue', { done: 4, total: 10 })}
+        progress={0.4}
+        action={<Button variant="hero" label={t('gallery.success')} />}
+      />
+      <ListenStage
+        audio={{
+          playing,
+          heard: false,
+          play: () => {
+            setPlaying(true);
+            return Promise.resolve();
+          },
+          stop: () => {
+            setPlaying(false);
+          },
+        }}
+      />
+    </Section>
+  );
+}
+
+const PHASES: readonly RhythmPhase[] = ['idle', 'count-in', 'recording', 'complete'];
+
+/** Eingaben: Textfeld, Tasten in jedem Zustand, Rhythmustaste und die Leiste mit Hinweis */
+function Inputs() {
+  const { t } = useTranslation();
+  const [phase, setPhase] = useState(0);
+  const [rhythm] = useState(() =>
+    generateExercise(
+      { type: 'RHYTHM_TAP', params: { level: 'quarters', meters: ['4/4'], tempos: [90] } },
+      createRng('gallery-rhythm'),
+    ),
+  );
+  const next = () => {
+    setPhase((value) => (value + 1) % PHASES.length);
+  };
+  return (
+    <Section title={t('gallery.inputs')}>
+      <TextField label={t('gallery.sampleGoal')} hint={t('gallery.sampleMuted')} />
+      <View style={styles.row}>
+        {(['open', 'selected', 'correct', 'wrong'] as const).map((state, index, all) => (
+          <InputKey key={state} state={state} role="button" style={styles.grow}>
+            {(look) => (
+              <AppText variant="small" style={{ color: look.text }}>
+                {t('gallery.progressValue', { done: index + 1, total: all.length })}
+              </AppText>
+            )}
+          </InputKey>
+        ))}
+      </View>
+      {rhythm.type === 'RHYTHM_TAP' ? (
+        <RhythmPad
+          item={rhythm}
+          phase={PHASES[phase] ?? 'idle'}
+          beat={1}
+          taps={[]}
+          startLabel={t('gallery.primary')}
+          hint={t('gallery.sampleMuted')}
+          onStart={next}
+          onTap={next}
+        />
+      ) : null}
+      <CheckDock
+        hint={t('gallery.correctMessage')}
+        nextHint={{ label: t('gallery.ghost'), disabled: false, onPress: () => undefined }}
+        disabled={false}
+        onCheck={() => undefined}
+      />
     </Section>
   );
 }

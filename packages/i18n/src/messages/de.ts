@@ -3029,6 +3029,8 @@ export const de = {
     sheetText: 'Hier stehen Auswahl oder Details. Schließen per Knopf, Tippen daneben oder Zurück.',
     brand: 'Marke',
     symbols: 'Symbole',
+    stages: 'Violette Bühnen',
+    inputs: 'Eingaben',
     tiles: 'Kennzahlen und Chips',
     sampleStreak: 'Tage Serie',
     sampleGoal: 'Tagesziel',

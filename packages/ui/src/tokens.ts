@@ -310,14 +310,11 @@ export const KEY = { edge: 4, travel: 3, lift: 1 } as const;
 export const GLOSS = 'rgba(255, 255, 255, 0.28)';
 
 /** Weiche, violett getönte Schatten im Hellmodus (CSS-Syntax); im Dunkelmodus Tiefe durch hellere Flächen. */
-export const ELEVATION: Readonly<
-  Record<ColorScheme, { readonly card: string | undefined; readonly button: string | undefined }>
-> = {
+export const ELEVATION: Readonly<Record<ColorScheme, { readonly card: string | undefined }>> = {
   light: {
     card: '0px 1px 2px rgba(26, 24, 48, 0.06), 0px 6px 20px rgba(60, 40, 160, 0.08)',
-    button: '0px 4px 14px rgba(91, 63, 217, 0.3)',
   },
-  dark: { card: undefined, button: undefined },
+  dark: { card: undefined },
 };
 
 // ---------------------------------------------------------------------------

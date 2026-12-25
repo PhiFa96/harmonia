@@ -2967,6 +2967,8 @@ export const enUS = {
       'Choices or details go here. Close with the button, by tapping outside or with Back.',
     brand: 'Brand',
     symbols: 'Icons',
+    stages: 'Violet stages',
+    inputs: 'Inputs',
     tiles: 'Stats and chips',
     sampleStreak: 'day streak',
     sampleGoal: 'Daily goal',
