@@ -9,6 +9,7 @@ import { DailyPuzzleEntry } from '@/components/daily-puzzle-entry';
 import { FriendsEntry } from '@/components/friends-entry';
 import { TunerEntry } from '@/components/tuner-entry';
 import { authorizeStart, accessOwner } from '@/access/state';
+import { PiecesEntry } from '@/components/pieces-entry';
 import { ReviewEntry } from '@/components/review-entry';
 import { EnergyCard } from '@/components/energy-card';
 import { WeaknessEntry } from '@/components/weakness-entry';
@@ -141,6 +142,7 @@ export default function PracticeScreen() {
             {enabledInRelease('phaseFour') ? <PartWritingEntry /> : null}
             {enabledInRelease('phaseFour') ? <ChoirEntry /> : null}
             <ReviewEntry />
+            <PiecesEntry />
             {enabledInRelease('phaseFour') && historyStops.length ? (
               <Card>
                 <Button

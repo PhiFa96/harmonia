@@ -27,6 +27,8 @@ const internalFiles = new Set(
   [
     '../../packages/content/src/authoring.ts',
     '../../packages/content/src/history-journey-draft.ts',
+    '../../packages/content/src/pieces-draft.ts',
+    '../../packages/i18n/src/pieces-draft.ts',
     '../../packages/i18n/src/history-journey-draft.ts',
     '../../packages/i18n/src/history-journey-draft.json',
     '../../packages/i18n/src/history-journey-check.ts',
@@ -71,6 +73,8 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
     '@harmonia/i18n/content-messages': `../../packages/i18n/src/${published ? 'published-content-messages' : 'authoring-content-messages'}.ts`,
     '@harmonia/content/history-journey': `../../packages/content/src/history-journey-${published ? 'published' : 'draft'}.ts`,
     '@harmonia/i18n/history-journey': `../../packages/i18n/src/history-journey-${published ? 'published' : 'draft'}.ts`,
+    '@harmonia/content/pieces': `../../packages/content/src/pieces-${published ? 'published' : 'draft'}.ts`,
+    '@harmonia/i18n/pieces': `../../packages/i18n/src/pieces-${published ? 'published' : 'draft'}.ts`,
   };
   const file = files[moduleName];
   if (file) return publicResolution({ type: 'sourceFile', filePath: resolve(__dirname, file) });

@@ -1,0 +1,45 @@
+# ADR 0097: Gemeinfreie Musikstücke zum Mitlesen und Hören
+
+- **Status:** umgesetzt als Entwurf, Veröffentlichung offen
+- **Datum:** 24.12.2026
+
+## Ausgangslage
+
+Alle Beispiele der Lektionen sind eigene Lehrbilder. Lernende hören damit nie, wie ein Leitton, ein Auftakt oder ein Alberti-Bass in einem bekannten Werk klingt. Phillip wünscht sich die App musikalisch deutlich stärker, und sie soll verkauft werden.
+
+## Entscheidung
+
+1. Unter „Üben“ gibt es den Bereich **„Echte Stücke hören“** mit fünf kurzen Ausschnitten: „Ode an die Freude“ (Beethoven), „Der Lindenbaum“ (Schubert), „Lascia ch'io pianga“ (Händel), Sonate KV 545 (Mozart) und der Choral BWV 244/54 (Bach).
+2. Das Notenbild läuft beim Hören mit. Tempo und, bei Mozart und Bach, einzelne Stimmen sind wählbar. Zu jedem Stück gibt es zwei oder drei Hörhinweise, die ihre Stelle direkt abspielen.
+3. Die Stücke sind Angebote ohne Wertung: keine XP, kein Lernnachweis, keine Speicherung, keine Änderung an Katalog, Prüfwerten oder Freigaben.
+4. `followPlan` berechnet die Mitlesestellen aus Partitur und Layout. Die neue Layout-Option `alignStaves` setzt gleichzeitige Töne mehrerer Systeme genau untereinander, wählt den Systemabstand nach dem Inhalt und rückt bei einer Sekunde zwischen zwei Stimmen die untere zur Seite. Sie ist nur hier eingeschaltet; ohne sie bleibt jedes bestehende Notenbild gleich.
+
+## Rechte
+
+Alle genannten Komponisten und Textdichter sind seit mehr als 70 Jahren tot (zuletzt Beethoven und Müller 1827, Schubert 1828); ein Test prüft die Jahreszahlen. Notensatz und Texte sind eigene Fassungen, der Klang kommt aus dem Sampler der App (ADR 0096). Es sind keine fremden Ausgaben, Dateien oder Aufnahmen enthalten. Das ist eine eigene Einschätzung, keine Rechtsberatung.
+
+## Prüfung der Noten
+
+| Stück | Ausschnitt | Abgleich |
+| --- | --- | --- |
+| Lindenbaum | T. 8–24, Singstimme | Note für Note gleich mit dem Korpus von music21 10.5.3 |
+| Lascia ch'io pianga | T. 27–34, Singstimme, hier in F-Dur und 3/4 | nach Transposition gleich mit demselben Korpus |
+| KV 545, 1. Satz | T. 1–4, beide Hände, Triller ausgeschrieben | gleich mit demselben Korpus |
+| BWV 244/54 | Auftakt bis T. 4, alle vier Stimmen | gleich mit demselben Korpus |
+| Ode an die Freude | Thema, 16 Takte | **nur teilweise belegt:** T. 1–4 und T. 12 in einer C-Dur-Fassung gefunden, der Rest einschließlich der vorgezogenen Note vor T. 13 aus allgemeiner Kenntnis |
+
+Der Korpus diente nur zum Vergleich, es wurde nichts daraus übernommen. Dass Händels Arie im Original im 3/2-Takt steht, ist nicht an einer Ausgabe geprüft. Es ist eine Selbstprüfung durch Claude, ohne Codex und ohne Fachperson. Ein Menuett von Petzold wurde mangels prüfbarer Quelle weggelassen.
+
+## Entwurfsgrenze
+
+Alle fünf Stücke stehen auf `entwurf`. `@harmonia/content/pieces` und `@harmonia/i18n/pieces` liefern in Produktions-Builds die leeren Dateien `pieces-published.ts`; Metro lehnt einen Import der Entwürfe ab, und `check:content:bundle` sucht ihre Noten und Texte im Export. Der Eintrag unter „Üben“ erscheint dort nicht. Zur Freigabe kommen Stück und Texte nach Phillips Entscheidung in die veröffentlichten Dateien.
+
+## Alternativen
+
+- **Aufnahmen gemeinfreier Werke:** Aufnahmen haben eigene Leistungsschutzrechte, und Tempo und Stimmen wären nicht wählbar.
+- **Fremde Notendateien:** Lizenzen je Datei unterschiedlich, teils nur nicht kommerziell.
+- **Stücke in Lektionen einbauen:** ändert Prüfwerte und Freigaben; möglich, sobald der Bereich sich bewährt hat.
+
+## Offen
+
+Phillips Hörtest, Safari, iPhone und Android, Abgleich der „Ode an die Freude“ mit einer Ausgabe, Entscheidung über die Veröffentlichung.

@@ -8,6 +8,7 @@
     ".": "./src/index.ts",
     "./catalogue": "./src/published.ts",
     "./history-journey": "./src/history-journey-published.ts",
+    "./pieces": "./src/pieces-published.ts",
     "./authoring": "./src/authoring.ts",
     "./release-scope": "./src/release-scope.ts"
   },
