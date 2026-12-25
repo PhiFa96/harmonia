@@ -280,9 +280,7 @@ describe('Rhythmusaufnahme und Taktgliederung in der App', () => {
     await take(first(), 'empty');
     await fireEvent.press(screen.getByText('Prüfen'));
     expect(screen.getByText('Noch nicht ganz')).toBeTruthy();
-    expect(screen.getAllByText('nicht getroffen').length).toBe(
-      rhythmOnsets(first()).length,
-    );
+    expect(screen.getAllByText('nicht getroffen').length).toBe(rhythmOnsets(first()).length);
   });
   it('Hinweis 3 bietet ein Klangbeispiel; es enthält Pausen und korrekte Einsätze und wird als Hilfe gewertet', async () => {
     await start();

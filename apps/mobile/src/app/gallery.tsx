@@ -37,7 +37,7 @@ import {
   ProgressRing,
   Segments,
   StaffRibbon,
-  Stage,
+  StagePanel,
   StatTile,
   Toggle,
   UiProvider,
@@ -257,9 +257,9 @@ function Buttons() {
         <Button variant="danger" label={t('gallery.danger')} style={styles.grow} />
       </View>
       <Button disabled label={t('gallery.disabled')} />
-      <Stage ribbon={{ fade: [0.2, 0.7] }} style={styles.stageButton}>
+      <StagePanel ribbon={{ fade: [0.2, 0.7] }} style={styles.stageButton}>
         <Button variant="hero" label={t('gallery.primary')} />
-      </Stage>
+      </StagePanel>
     </Section>
   );
 }

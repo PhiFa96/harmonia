@@ -2894,7 +2894,7 @@ export const enUS = {
     areas: 'Learning area',
     allAreas: 'All areas',
     areaHint: 'You can switch areas at any time. Prerequisites may come from other areas.',
-    levels: 'Level',
+    levels: 'Choose a level',
     allLevels: 'All levels',
     level: 'Level {{level}}',
     status_locked: 'Locked',

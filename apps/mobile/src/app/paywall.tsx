@@ -1,6 +1,6 @@
 import type { Wave } from '@harmonia/ui';
 import { LAYOUT, RADIUS, SPACE } from '@harmonia/ui';
-import { AppText, Button, Card, Icon, Segments, Stage, useUiTheme } from '@harmonia/ui/native';
+import { AppText, Button, Card, Icon, Segments, StagePanel, useUiTheme } from '@harmonia/ui/native';
 import Constants from 'expo-constants';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -229,7 +229,7 @@ export default function PaywallScreen() {
 
   return (
     <Page title={t(ready ? 'paywall.readyTitle' : 'paywall.title')} spread>
-      <Stage ribbon={RIBBON} celebrate={ready} style={styles.stage}>
+      <StagePanel ribbon={RIBBON} celebrate={ready} style={styles.stage}>
         <View aria-hidden style={[styles.medal, { backgroundColor: colors.accent }]}>
           <Icon name={ready ? 'note' : 'crown'} size={44} color={colors.onAccent} filled />
         </View>
@@ -253,7 +253,7 @@ export default function PaywallScreen() {
           onPress={close}
           style={styles.close}
         />
-      </Stage>
+      </StagePanel>
       {selling ? (
         <>
           <Columns first={purchase} second={comparison} />

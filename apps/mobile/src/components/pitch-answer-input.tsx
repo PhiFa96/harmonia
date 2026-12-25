@@ -104,9 +104,7 @@ export function PitchAnswerInput({ item, answer, result, showSolution, onSelect 
   return (
     <View style={styles.container}>
       <StaffCard
-        {...(result
-          ? {}
-          : { status, hint: placed ? moveHint : t('exercise.staffInputHint') })}
+        {...(result ? {} : { status, hint: placed ? moveHint : t('exercise.staffInputHint') })}
       >
         <ScoreFit width={layoutScore(score).width + 2} min={11}>
           {(staffSpace) => (

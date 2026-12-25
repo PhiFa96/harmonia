@@ -2957,7 +2957,7 @@ export const de = {
     allAreas: 'Alle Bereiche',
     areaHint:
       'Du kannst den Bereich jederzeit wechseln. Voraussetzungen können auch aus anderen Bereichen stammen.',
-    levels: 'Stufe',
+    levels: 'Stufe wählen',
     allLevels: 'Alle Stufen',
     level: 'Stufe {{level}}',
     status_locked: 'Gesperrt',

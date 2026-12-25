@@ -101,7 +101,7 @@ export function PathFilter({ areas, selectedArea, levels, selectedLevel }: PathF
           value: level === null ? 'all' : (String(level) as `${Level}`),
           label: level === null ? t('path.allLevels') : t('path.level', { level }),
         }))}
-        selected={selectedLevel === null ? 'all' : (String(selectedLevel) as `${Level}`)}
+        selected={selectedLevel === null ? 'all' : String(selectedLevel)}
         onSelect={(value) => {
           selectLearningLevel(shown.find((level) => String(level) === value) ?? null);
         }}

@@ -2,6 +2,7 @@ import type { RhythmItem } from '@harmonia/exercises';
 import { createRng, generateExercise } from '@harmonia/exercises';
 import { UiProvider } from '@harmonia/ui/native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import type * as ReactModule from 'react';
 import type { ReactNode } from 'react';
 import { Dimensions, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -17,7 +18,7 @@ jest.mock('expo-localization', () => ({
 }));
 jest.mock('expo-router', () => ({
   useFocusEffect: (effect: () => undefined | (() => void)) => {
-    jest.requireActual<typeof import('react')>('react').useEffect(effect, [effect]);
+    jest.requireActual<typeof ReactModule>('react').useEffect(effect, [effect]);
   },
 }));
 

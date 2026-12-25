@@ -196,8 +196,9 @@ describe('Tonleitern und Vorzeichnungen in der App', () => {
     const second = scalePitches(item)[1];
     if (!second) throw new Error('Zweiter Ton fehlt');
     await tap(item, 1, second, item.score);
-    const placed = () => screen.getByLabelText(/^Viertelnote.*, ausgewählt$/).props['aria-label'];
-    const before: unknown = placed();
+    const placed = (): unknown =>
+      screen.getByLabelText(/^Viertelnote.*, ausgewählt$/).props['aria-label'];
+    const before = placed();
     const score = scaleAnswerScore(
       item,
       scaleAnswerId([item.tonic, { ...second, alter: 0 }, ...Array<null>(6).fill(null)]),

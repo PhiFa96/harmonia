@@ -38,9 +38,7 @@ export function previewNote(
   options: LayoutOptions = {},
 ): readonly SvgElement[] {
   const layout = layoutScore(setPitch(score, ref, pitch), options);
-  const own = layout.items.filter(
-    (item) => 'ref' in item && item.ref !== undefined && sameEvent(item.ref, ref),
-  );
+  const own = layout.items.filter((item) => 'ref' in item && sameEvent(item.ref, ref));
   // Hilfslinien tragen keinen Bezug auf die Note; sie gehören zu dem Kopf, den sie kreuzen.
   const heads = own.flatMap((item) =>
     item.kind === 'glyph' && item.role === 'notehead' ? [item.x] : [],

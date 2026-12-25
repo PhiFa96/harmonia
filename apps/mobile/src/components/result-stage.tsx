@@ -1,7 +1,7 @@
 import type { Wave } from '@harmonia/ui';
 import { RADIUS, SPACE } from '@harmonia/ui';
 import type { ChipProps } from '@harmonia/ui/native';
-import { AppText, Chip, ProgressRing, Stage, useUiTheme } from '@harmonia/ui/native';
+import { AppText, Chip, ProgressRing, StagePanel, useUiTheme } from '@harmonia/ui/native';
 import type { ReactNode, RefObject } from 'react';
 import type { ViewInstance } from 'react-native';
 import { Platform, StyleSheet, View } from 'react-native';
@@ -46,7 +46,7 @@ export function ResultStage({
 }: ResultStageProps) {
   const { colors } = useUiTheme();
   return (
-    <Stage ribbon={RIBBON} celebrate={celebrate} style={styles.stage}>
+    <StagePanel ribbon={RIBBON} celebrate={celebrate} style={styles.stage}>
       {score.total > 0 ? (
         <ProgressRing
           size={RING}
@@ -83,7 +83,7 @@ export function ResultStage({
           ))}
         </View>
       ) : null}
-    </Stage>
+    </StagePanel>
   );
 }
 

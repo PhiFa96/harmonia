@@ -16,7 +16,7 @@ import {
   staffPath,
   stringWave,
 } from '@harmonia/ui';
-import { AppText, Stage, moveTo, useUiTheme } from '@harmonia/ui/native';
+import { AppText, StagePanel, moveTo, useUiTheme } from '@harmonia/ui/native';
 import type { ReactNode } from 'react';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -148,7 +148,7 @@ export function ScaleStage({ width, height, current, children, style }: ScaleSta
   useWebToolbarInput(group, setFocusIndex);
 
   return (
-    <Stage ribbon={null} style={[{ width, height }, style]}>
+    <StagePanel ribbon={null} style={[{ width, height }, style]}>
       <View aria-hidden pointerEvents="none" style={StyleSheet.absoluteFill}>
         <Svg width={width} height={height}>
           <AnimatedPath
@@ -238,7 +238,7 @@ export function ScaleStage({ width, height, current, children, style }: ScaleSta
         onResponderTerminate={stop}
       />
       {children}
-    </Stage>
+    </StagePanel>
   );
 }
 

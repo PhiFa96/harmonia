@@ -117,7 +117,10 @@ export function ChordAnswerInput({ item, answer, result, showSolution, onSelect 
             >
               {(look) => (
                 <>
-                  <AppText variant="footnote" style={{ color: current ? look.text : colors.textMuted }}>
+                  <AppText
+                    variant="footnote"
+                    style={{ color: current ? look.text : colors.textMuted }}
+                  >
                     {label}
                   </AppText>
                   <MusicText
@@ -163,7 +166,9 @@ export function ChordAnswerInput({ item, answer, result, showSolution, onSelect 
                         onTap,
                         onDragNote,
                         onAdjustNote: (ref: EventRef, steps: 1 | -1) => {
-                          const base = pitchAt(score, ref) ? score : setPitch(score, ref, item.bass);
+                          const base = pitchAt(score, ref)
+                            ? score
+                            : setPitch(score, ref, item.bass);
                           change(moveByStep(base, ref, steps));
                         },
                       }

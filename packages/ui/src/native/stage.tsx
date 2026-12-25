@@ -12,7 +12,7 @@ import type { StaffRibbonProps } from './staff-ribbon.tsx';
 import { StaffRibbon } from './staff-ribbon.tsx';
 import { useUiTheme } from './theme.tsx';
 
-export interface StageProps {
+export interface StagePanelProps {
   /** Notenlinien im Hintergrund, siehe staff-ribbon.tsx. `null` lässt sie weg. */
   readonly ribbon?: Omit<StaffRibbonProps, 'width' | 'height' | 'color' | 'style'> | null;
   /** Lässt beim Erscheinen einmal Noten fliegen (confetti.tsx) */
@@ -22,7 +22,13 @@ export interface StageProps {
   readonly testID?: string;
 }
 
-export function Stage({ ribbon = {}, celebrate = false, children, style, testID }: StageProps) {
+export function StagePanel({
+  ribbon = {},
+  celebrate = false,
+  children,
+  style,
+  testID,
+}: StagePanelProps) {
   const { colors } = useUiTheme();
   const gradient = `stage${useId().replace(/\W/g, '')}`;
   const [size, setSize] = useState({ width: 0, height: 0 });

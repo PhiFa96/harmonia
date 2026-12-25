@@ -1,7 +1,7 @@
 import type { Wave } from '@harmonia/ui';
 import { LAYOUT, RADIUS, SPACE } from '@harmonia/ui';
 import type { RibbonNote } from '@harmonia/ui/native';
-import { AppText, Stage } from '@harmonia/ui/native';
+import { AppText, StagePanel } from '@harmonia/ui/native';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -55,7 +55,7 @@ export function BannerStage({ notes, children, action, wide }: BannerStageProps)
   const layout = (wide ?? roomy) ? 'wide' : 'narrow';
   const [from, to] = SPREAD[layout];
   return (
-    <Stage
+    <StagePanel
       ribbon={{
         ...RIBBONS[layout],
         notes: notes.map((note, index) => ({
@@ -69,7 +69,7 @@ export function BannerStage({ notes, children, action, wide }: BannerStageProps)
       {action === undefined ? null : (
         <View style={layout === 'wide' ? styles.actionWide : null}>{action}</View>
       )}
-    </Stage>
+    </StagePanel>
   );
 }
 

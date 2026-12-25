@@ -3,7 +3,7 @@ import { historyStops } from '@harmonia/content/history-journey';
 import type { Wave } from '@harmonia/ui';
 import { LAYOUT, RADIUS, SPACE } from '@harmonia/ui';
 import type { IconName } from '@harmonia/ui/native';
-import { AppText, Button, Chip, Icon, KeyCard, Stage, useUiTheme } from '@harmonia/ui/native';
+import { AppText, Button, Chip, Icon, KeyCard, StagePanel, useUiTheme } from '@harmonia/ui/native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -141,7 +141,10 @@ function ReadingStage({
   const { width } = useWindowDimensions();
   const ribbon = RIBBONS[wide ? 'wide' : 'narrow'];
   return (
-    <Stage ribbon={width < NOTES_FROM ? { ...ribbon, notes: [] } : ribbon} style={styles.stage}>
+    <StagePanel
+      ribbon={width < NOTES_FROM ? { ...ribbon, notes: [] } : ribbon}
+      style={styles.stage}
+    >
       <View style={styles.stageTexts}>
         <AppText variant="title2" style={{ color: colors.onHero }}>
           {t('exercise.title')}
@@ -161,7 +164,7 @@ function ReadingStage({
         onPress={onStart}
         style={styles.stageAction}
       />
-    </Stage>
+    </StagePanel>
   );
 }
 

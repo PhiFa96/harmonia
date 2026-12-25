@@ -1,5 +1,5 @@
 import { RADIUS, SPACE } from '@harmonia/ui';
-import { AppText, Button, Icon, SoundingStaff, Stage, useUiTheme } from '@harmonia/ui/native';
+import { AppText, Button, Icon, SoundingStaff, StagePanel, useUiTheme } from '@harmonia/ui/native';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -17,7 +17,7 @@ export function ListenStage({
   const { t } = useTranslation();
   const { colors } = useUiTheme();
   return (
-    <Stage ribbon={null} style={styles.stage}>
+    <StagePanel ribbon={null} style={styles.stage}>
       <View style={styles.staff}>
         <SoundingStaff playing={audio.playing} style={StyleSheet.absoluteFill} />
         <Button
@@ -41,7 +41,7 @@ export function ListenStage({
           {t('exercise.headphones')}
         </AppText>
       </View>
-    </Stage>
+    </StagePanel>
   );
 }
 

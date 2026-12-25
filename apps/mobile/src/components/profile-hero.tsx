@@ -1,6 +1,6 @@
 import type { Wave } from '@harmonia/ui';
 import { LAYOUT, RADIUS, SPACE } from '@harmonia/ui';
-import { AppText, Button, Icon, Stage, useUiTheme } from '@harmonia/ui/native';
+import { AppText, Button, Icon, StagePanel, useUiTheme } from '@harmonia/ui/native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -56,7 +56,7 @@ export function ProfileHero() {
   if (!data) return null;
   const initial = name ? Array.from(name)[0] : undefined;
   return (
-    <Stage
+    <StagePanel
       ribbon={RIBBONS[wide ? 'wide' : 'narrow']}
       style={[styles.stage, wide ? styles.stageWide : null]}
     >
@@ -98,7 +98,7 @@ export function ProfileHero() {
           />
         </View>
       ) : null}
-    </Stage>
+    </StagePanel>
   );
 }
 
