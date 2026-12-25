@@ -23,6 +23,13 @@
       }
     </style>
     <style>
+      /* Kein einzelnes Wort in der letzten Zeile, Überschriften gleichmäßig umbrochen */
+      body {
+        text-wrap-style: pretty;
+      }
+      h1 {
+        text-wrap-style: balance;
+      }
       /* Tastaturfokus: deutlich, in der Farbe der App, auf violetten Bühnen weiß */
       :where(:focus-visible) {
         outline: 3px solid var(--focus, #5b3fd9);
@@ -30,6 +37,11 @@
       }
       :where([data-stage] :focus-visible) {
         outline-color: #ffffff;
+      }
+      input:focus-visible,
+      textarea:focus-visible {
+        outline-width: 2px;
+        outline-offset: -2px;
       }
       /* Überschriften bekommen den Fokus nur vom Programm, damit Vorlesehilfen dort weiterlesen. */
       [tabindex='-1']:focus-visible {

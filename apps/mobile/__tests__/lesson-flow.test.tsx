@@ -150,6 +150,33 @@ describe('P2.12 mit echtem lokalem Lektionsspeicher', () => {
     await persisted();
     expect(mockSave).not.toHaveBeenCalled();
   }, 60_000);
+  it('macht nach „Weitermachen“ auf der Startseite ohne zweite Rückfrage weiter', async () => {
+    await open();
+    await start();
+    await persisted();
+    await fireEvent.press(screen.getByText('Pausieren oder abbrechen'));
+    await fireEvent.press(screen.getByText('Speichern und zurück zum Lernpfad'));
+    await settleAct(async () => {
+      await fireEvent.press(await screen.findByText('Weitermachen'));
+      await Promise.resolve();
+    });
+    expect(await screen.findByTestId('exercise-question')).toBeTruthy();
+    expect(screen.queryByText('Deine Lektion wartet')).toBeNull();
+    expect((await persisted())?.actions).toHaveLength(0);
+  }, 60_000);
+  it('fragt nach „Weitermachen“ nach, wenn sich die Aufgaben geändert haben', async () => {
+    const view = await open();
+    await start();
+    const draft = await persisted();
+    await view.unmount();
+    if (!draft) throw new Error('Durchgang fehlt');
+    useLearningState.setState({ drafts: { [id]: { ...draft, contentVersion: 1 } } });
+    await renderRouter('./src/app', { initialUrl: `/lesson?id=${id}&resume=now` });
+    expect(screen.getByText('Die Aufgaben wurden aktualisiert')).toBeTruthy();
+    expect(screen.queryByTestId('exercise-question')).toBeNull();
+    await fireEvent.press(screen.getByText('Neuen Durchgang beginnen'));
+    expect(screen.queryByText('Die Aufgaben wurden aktualisiert')).toBeNull();
+  }, 60_000);
   it('fängt Zurück-Navigation ab und lässt den Durchgang anschließend fortsetzen', async () => {
     await renderRouter('./src/app', { initialUrl: '/profile' });
     await act(() => {

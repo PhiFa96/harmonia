@@ -34,6 +34,7 @@ export const ICON_NAMES = [
   'bell',
   'crown',
   'arrowRight',
+  'arrowLeft',
   'note',
   'interval',
   'chord',
@@ -249,6 +250,8 @@ function shape(name: IconName, line: Line, color: ColorValue, filled: boolean) {
       );
     case 'arrowRight':
       return <Path d="M5 12h14M13 6l6 6-6 6" {...line} />;
+    case 'arrowLeft':
+      return <Path d="M19 12H5M11 6l-6 6 6 6" {...line} />;
     case 'note':
       return (
         <>

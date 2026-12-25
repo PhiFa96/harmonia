@@ -33,6 +33,7 @@ import { OnboardingChoices } from '@/components/onboarding-choices';
 import { OnboardingMini } from '@/components/onboarding-mini';
 import { ScaleProgress } from '@/components/scale-progress';
 import { ScaleStage } from '@/components/scale-stage';
+import { useSetupOptions } from '@/components/use-setup-options';
 import { useWide } from '@/components/use-wide';
 import {
   ONBOARDING_STEPS,
@@ -44,7 +45,6 @@ import { finishOnboarding, updateOnboarding, useDeviceState } from '@/state/devi
 import { useSettings } from '@/state/settings';
 import { trackAnalytics } from '@/analytics/track';
 
-const GOAL_ICONS = { hobby: 'note', school: 'school', exam: 'trophy', ensemble: 'people' } as const;
 const LANGUAGE_BODY = {
   device: 'onboarding.languageDeviceBody',
   de: 'onboarding.languageDeBody',
@@ -58,6 +58,7 @@ export default function OnboardingScreen() {
     state = useDeviceState(),
     settings = useSettings(),
     data = state.data,
+    options = useSetupOptions(),
     { width, height } = useWindowDimensions(),
     wide = useWide(),
     insets = useSafeAreaInsets();
@@ -254,12 +255,7 @@ export default function OnboardingScreen() {
                   label={title}
                   selected={data.goal}
                   disabled={disabled}
-                  options={(['hobby', 'school', 'exam', 'ensemble'] as const).map((value) => ({
-                    value,
-                    label: t(`onboarding.goal_${value}`),
-                    description: t(`onboarding.goal_${value}Body`),
-                    visual: { icon: GOAL_ICONS[value] },
-                  }))}
+                  options={options.goal}
                   onSelect={(goal) => {
                     updateOnboarding((d) => ({ ...d, goal }));
                   }}
@@ -270,18 +266,7 @@ export default function OnboardingScreen() {
                   label={title}
                   selected={data.experience}
                   disabled={disabled}
-                  options={(
-                    [
-                      ['new', 1],
-                      ['basics', 2],
-                      ['experienced', 3],
-                    ] as const
-                  ).map(([value, level]) => ({
-                    value,
-                    label: t(`onboarding.experience_${value}`),
-                    description: t(`onboarding.experience_${value}Body`),
-                    visual: { level },
-                  }))}
+                  options={options.experience}
                   onSelect={(experience) => {
                     updateOnboarding((d) => ({ ...d, experience }));
                   }}
@@ -293,16 +278,7 @@ export default function OnboardingScreen() {
                     label={title}
                     selected={data.placement}
                     disabled={disabled}
-                    options={(
-                      [
-                        ['later', 'path'],
-                        ['requested', 'target'],
-                      ] as const
-                    ).map(([value, icon]) => ({
-                      value,
-                      label: t(`onboarding.placement_${value}`),
-                      visual: { icon },
-                    }))}
+                    options={options.placement}
                     onSelect={(placement) => {
                       updateOnboarding((d) => ({ ...d, placement }));
                     }}
@@ -318,11 +294,7 @@ export default function OnboardingScreen() {
                     label={title}
                     selected={data.dailyGoal}
                     disabled={disabled}
-                    options={([10, 20, 30, 50] as const).map((value) => ({
-                      value,
-                      label: t('onboarding.dailyOption', { count: value }),
-                      visual: { share: value / 50 },
-                    }))}
+                    options={options.dailyGoal}
                     onSelect={(dailyGoal) => {
                       updateOnboarding((d) => ({ ...d, dailyGoal }));
                     }}
@@ -372,18 +344,18 @@ export default function OnboardingScreen() {
                     />
                   </ListGroup>
                   {data.account === 'email' ? (
-                    <EmailSignIn
-                      ageConfirmed={data.ageConfirmed}
-                      onVerified={(accountId) => {
-                        updateOnboarding((d) => ({ ...d, account: 'email', accountId }));
-                      }}
-                    />
+                    <Card>
+                      <EmailSignIn
+                        ageConfirmed={data.ageConfirmed}
+                        onVerified={(accountId) => {
+                          updateOnboarding((d) => ({ ...d, account: 'email', accountId }));
+                        }}
+                      />
+                    </Card>
                   ) : null}
-                  <Card>
-                    <AppText variant="footnote" tone="muted">
-                      {t('onboarding.localProgress')}
-                    </AppText>
-                  </Card>
+                  <AppText variant="footnote" tone="muted">
+                    {t('onboarding.localProgress')}
+                  </AppText>
                 </>
               ) : null}
             </Animated.View>

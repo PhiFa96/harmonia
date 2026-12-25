@@ -387,18 +387,26 @@ export const enUS = {
   review: {
     title: 'Review',
     intro: 'Refresh what you have learned. Your answers determine when it comes up again.',
+    emptyTitle: 'All caught up',
     empty: 'Nothing is due right now. Keep learning or check back later.',
+    newTitle: 'Nothing to review yet',
     new: 'After your first lessons, learned skills and knowledge cards will appear here.',
     due: '$t(review.dueSkills, {"count": {{skills}}}) and $t(review.dueCards, {"count": {{cards}}}) are due.',
     dueSkills_one: '{{count}} skill',
     dueSkills_other: '{{count}} skills',
     dueCards_one: '{{count}} knowledge card',
     dueCards_other: '{{count}} knowledge cards',
+    onlySkills_one: '{{count}} skill is due.',
+    onlySkills_other: '{{count}} skills are due.',
+    onlyCards_one: '{{count}} knowledge card is due.',
+    onlyCards_other: '{{count}} knowledge cards are due.',
     open: 'See reviews',
     skillsTitle: 'Due skills',
     skillsStart: 'Review skills',
     cardsTitle: 'Due knowledge cards',
+    cardsStart: 'Review knowledge cards',
     cardOpen: 'Open card: {{title}}',
+    nextCard: 'Next card',
     recall:
       'What do you remember about this? Try recalling it yourself first. Then reveal the explanation and example.',
     reveal: 'Reveal explanation',
@@ -487,6 +495,7 @@ export const enUS = {
     footer: 'Legal & imprint',
     preparation:
       'Harmonia is still in preparation. Reviewed legal documents and operator details must be ready before publication.',
+    pending: 'Not available yet',
     withdrawal: 'Withdrawal information',
     aiTitle: 'About the AI tutor',
     aiBody:
@@ -546,6 +555,7 @@ export const enUS = {
     email: 'Contract email address',
     contract: 'Contract identifier (optional)',
     product: 'Which web subscription?',
+    kind: 'Type of cancellation',
     ordinary: 'Ordinary cancellation',
     extraordinary: 'Extraordinary cancellation',
     withdrawal: 'Withdrawal',
@@ -2766,6 +2776,7 @@ export const enUS = {
   },
   common: {
     close: 'Close',
+    back: 'Back',
   },
   profile: {
     yours: 'Your profile',
@@ -2820,7 +2831,7 @@ export const enUS = {
     licenses: 'Licenses',
     audioTest: 'Audio test (measurements)',
     fsrsLicense:
-      'Review scheduling: ts-fsrs 5.4.2 © 2026 Open Spaced Repetition, MIT License. Full license text under Legal & information.',
+      'Review scheduling: ts-fsrs 6.0.1 © 2026 Open Spaced Repetition, MIT License. Full license text under Legal & information.',
     bravuraLicense:
       'Music font Bravura © Steinberg Media Technologies GmbH, SIL Open Font License 1.1',
     figtreeLicense:

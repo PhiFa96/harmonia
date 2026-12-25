@@ -73,10 +73,20 @@ export function BannerStage({ notes, children, action, wide }: BannerStageProps)
   );
 }
 
-/** Überschrift der Bühne; auf breiten Bildschirmen eine Stufe größer */
-export function BannerTitle({ children }: { readonly children: string }) {
+/** Überschrift der Bühne; auf breiten Bildschirmen eine Stufe größer. `live` liest Änderungen vor. */
+export function BannerTitle({
+  children,
+  live = false,
+}: {
+  readonly children: string;
+  readonly live?: boolean;
+}) {
   return (
-    <AppText variant={useWide() ? 'display' : 'title1'} tone="onHero">
+    <AppText
+      variant={useWide() ? 'display' : 'title1'}
+      tone="onHero"
+      {...(live ? { 'aria-live': 'polite' as const } : {})}
+    >
       {children}
     </AppText>
   );

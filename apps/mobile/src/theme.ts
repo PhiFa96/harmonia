@@ -40,3 +40,14 @@ export function navigationTheme(scheme: ColorScheme): Theme {
     },
   };
 }
+
+/** Kopfzeile eigener Seiten: ohne Fläche und Linie, damit Überschrift und Inhalt für sich wirken. */
+export function headerOptions(scheme: ColorScheme) {
+  const c = COLORS[scheme];
+  return {
+    headerStyle: { backgroundColor: c.background },
+    headerShadowVisible: false,
+    headerTintColor: c.text,
+    headerBackButtonDisplayMode: 'minimal',
+  } as const;
+}

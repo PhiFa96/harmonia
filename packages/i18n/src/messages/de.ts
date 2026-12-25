@@ -391,18 +391,26 @@ export const de = {
   review: {
     title: 'Wiederholen',
     intro: 'Frische Gelerntes auf. Deine Antworten bestimmen, wann es wieder dran ist.',
+    emptyTitle: 'Alles aufgefrischt',
     empty: 'Gerade ist nichts fällig. Lerne weiter oder schau später wieder vorbei.',
+    newTitle: 'Noch nichts zu wiederholen',
     new: 'Nach deinen ersten Lektionen findest du hier gelernte Fähigkeiten und Wissenskarten.',
     due: '$t(review.dueSkills, {"count": {{skills}}}) und $t(review.dueCards, {"count": {{cards}}}) sind fällig.',
     dueSkills_one: '{{count}} Fähigkeit',
     dueSkills_other: '{{count}} Fähigkeiten',
     dueCards_one: '{{count}} Wissenskarte',
     dueCards_other: '{{count}} Wissenskarten',
+    onlySkills_one: '{{count}} Fähigkeit ist fällig.',
+    onlySkills_other: '{{count}} Fähigkeiten sind fällig.',
+    onlyCards_one: '{{count}} Wissenskarte ist fällig.',
+    onlyCards_other: '{{count}} Wissenskarten sind fällig.',
     open: 'Wiederholungen ansehen',
     skillsTitle: 'Fällige Fähigkeiten',
     skillsStart: 'Fähigkeiten wiederholen',
     cardsTitle: 'Fällige Wissenskarten',
+    cardsStart: 'Wissenskarten wiederholen',
     cardOpen: 'Karte öffnen: {{title}}',
+    nextCard: 'Nächste Karte',
     recall:
       'Was weißt du noch darüber? Erinnere dich zuerst selbst. Decke dann die Erklärung und das Beispiel auf.',
     reveal: 'Erklärung aufdecken',
@@ -493,6 +501,7 @@ export const de = {
     footer: 'Impressum & Recht',
     preparation:
       'Harmonia ist noch in Vorbereitung. Geprüfte Rechtstexte und Betreiberangaben müssen vor Veröffentlichung bereitstehen.',
+    pending: 'Noch nicht verfügbar',
     withdrawal: 'Widerrufsinformationen',
     aiTitle: 'Über den KI-Tutor',
     aiBody:
@@ -553,6 +562,7 @@ export const de = {
     email: 'E-Mail-Adresse des Vertrags',
     contract: 'Vertragskennung (optional)',
     product: 'Welches Web-Abo?',
+    kind: 'Art der Kündigung',
     ordinary: 'Ordentliche Kündigung',
     extraordinary: 'Außerordentliche Kündigung',
     withdrawal: 'Widerruf',
@@ -2822,6 +2832,7 @@ export const de = {
   },
   common: {
     close: 'Schließen',
+    back: 'Zurück',
   },
   profile: {
     yours: 'Dein Profil',
@@ -2877,7 +2888,7 @@ export const de = {
     licenses: 'Lizenzen',
     audioTest: 'Audio-Test (Messungen)',
     fsrsLicense:
-      'Wiederholungsplanung: ts-fsrs 5.4.2 © 2026 Open Spaced Repetition, MIT-Lizenz. Vollständiger Lizenztext unter Recht & Informationen.',
+      'Wiederholungsplanung: ts-fsrs 6.0.1 © 2026 Open Spaced Repetition, MIT-Lizenz. Vollständiger Lizenztext unter Recht & Informationen.',
     bravuraLicense:
       'Notenfont Bravura © Steinberg Media Technologies GmbH, SIL Open Font License 1.1',
     figtreeLicense: 'Schrift Figtree © 2022 The Figtree Project Authors, SIL Open Font License 1.1',

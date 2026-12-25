@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { router } from 'expo-router';
 import { catalogue } from '@harmonia/content/catalogue';
@@ -37,6 +38,18 @@ export function useDueReviews() {
     learned: Object.keys(state.skills).length + Object.keys(state.cards).length > 0,
   };
 }
+/** Was fällig ist, als Satz; eine Sorte ohne fällige Einträge bleibt weg. */
+export function dueText(
+  t: TFunction,
+  due: { readonly skills: readonly unknown[]; readonly cards: readonly unknown[] },
+): string {
+  const skills = due.skills.length;
+  const cards = due.cards.length;
+  if (cards === 0) return t('review.onlySkills', { count: skills });
+  if (skills === 0) return t('review.onlyCards', { count: cards });
+  return t('review.due', { skills, cards });
+}
+
 export function ReviewEntry() {
   const { t } = useTranslation();
   const due = useDueReviews();
@@ -45,11 +58,7 @@ export function ReviewEntry() {
     <EntryCard
       icon="refresh"
       title={t('review.title')}
-      text={
-        count
-          ? t('review.due', { skills: due.skills.length, cards: due.cards.length })
-          : t(due.learned ? 'review.empty' : 'review.new')
-      }
+      text={count ? dueText(t, due) : t(due.learned ? 'review.empty' : 'review.new')}
       action={t('review.open')}
       inviting={count > 0}
       disabled={!due.ready}

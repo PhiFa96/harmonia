@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Stack, useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback } from 'react';
 import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
@@ -49,8 +49,7 @@ export default function PlacementScreen() {
     owner = useAuthState((s) => s.session?.user.id ?? 'guest');
   if (learning.phase !== 'ready' || learning.scope !== owner)
     return (
-      <Page standalone>
-        <Stack.Screen options={{ headerShown: true, title: t('placement.title') }} />
+      <Page title={t('placement.title')}>
         <Card>
           <AppText>{t(learning.phase === 'error' ? 'path.loadError' : 'path.loading')}</AppText>
         </Card>
@@ -114,11 +113,13 @@ function OwnedPlacementScreen() {
     current: (state?.index ?? 0) + 1,
     max: PLACEMENT_MAX,
   });
-  const taking = store.phase === 'ready' && !restored.error && !state?.ended && !!item;
+  const running = store.phase === 'ready' && !restored.error && !state?.ended;
+  const taking = running && !!item;
+  // Vor dem Start nennt die Bühne den Titel, die Kopfzeile braucht ihn dann nicht.
+  const starting = running && !item && bank.areas.length > 0;
   const results = store.phase === 'ready' && !restored.error && !!state?.ended;
   return (
-    <Page ref={scroll} standalone spread={results}>
-      <Stack.Screen options={{ headerShown: true, title: t('placement.title') }} />
+    <Page ref={scroll} title={t('placement.title')} titleHidden={starting} spread={results}>
       {store.phase !== 'ready' ? (
         <Card style={styles.card}>
           <AppText role={store.phase === 'error' ? 'alert' : undefined}>

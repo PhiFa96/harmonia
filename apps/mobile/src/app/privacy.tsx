@@ -1,10 +1,10 @@
 import { changeMotivationPreferences } from '@/state/motivation';
 import { refreshLeagues } from '@/state/leagues';
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { Stack, useRouter } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { LAYOUT, SPACE } from '@harmonia/ui';
+import { SPACE } from '@harmonia/ui';
 import { AppText, Button, Card, ListGroup, ListItem, BottomSheet } from '@harmonia/ui/native';
 import {
   usePrivacy,
@@ -15,10 +15,15 @@ import {
   privacyOwner,
 } from '@/privacy/state';
 import { useAuthState } from '@/auth';
+import { Columns } from '@/components/columns';
 import { ReminderControls } from '@/components/reminder-controls';
 import { EmailSignIn } from '@/components/email-sign-in';
+import { Section } from '@/components/section';
+import { SubPage } from '@/components/sub-page';
 import { useDeviceState, initializeDeviceState } from '@/state/device';
 import { downloadPrivateFile } from '@/privacy/download';
+
+/** Datenschutz: links die Einwilligungen, rechts die eigenen Daten samt Export und Löschung */
 export default function PrivacyScreen() {
   const { t } = useTranslation(),
     router = useRouter(),
@@ -41,177 +46,193 @@ export default function PrivacyScreen() {
     }
   }, [actor, confirmedActor]);
   const account = auth.session?.user && !auth.session.user.is_anonymous;
-  return (
+  const consents = (
     <>
-      <Stack.Screen options={{ headerShown: true, title: t('privacy.title') }} />
-      <ScrollView contentContainerStyle={styles.container}>
-        <View style={styles.content}>
-          <AppText variant="title1">{t('privacy.title')}</AppText>
-          <AppText>{t('privacy.body')}</AppText>
-          {devicePhase !== 'ready' ? (
-            <Card>
-              <AppText aria-live="polite">
-                {t(devicePhase === 'error' ? 'onboarding.loadError' : 'onboarding.loading')}
-              </AppText>
-              {devicePhase === 'error' ? (
-                <Button
-                  label={t('onboarding.retry')}
-                  onPress={() => {
-                    void initializeDeviceState();
-                  }}
-                />
-              ) : null}
-            </Card>
-          ) : null}
-          <Button
-            variant="ghost"
-            label={t('legal.title')}
-            onPress={() => {
-              router.push('/legal');
+      <Section title={t('privacy.choices')}>
+        <ListGroup>
+          <ListItem icon="mail" label={t('privacy.marketing')} value={t('privacy.inactive')} />
+          <ListItem
+            icon="bell"
+            label={t('leagues.globalPushTitle')}
+            last
+            toggle={{
+              value: state.choices.push,
+              onValueChange: (granted) => {
+                setError(null);
+                void setPrivacyConsent('push', granted)
+                  .then(async () => {
+                    if (!granted && state.owner === privacyOwner())
+                      await changeMotivationPreferences({ reminderConsent: false });
+                  })
+                  .then(() => syncPrivacy())
+                  .then(() => refreshLeagues())
+                  .catch(() => {
+                    setError('consent');
+                  });
+              },
             }}
           />
-          <Card>
-            <AppText variant="title3">{t('privacy.retentionTitle')}</AppText>
-            <AppText>{t('privacy.retention')}</AppText>
-          </Card>
-          <AppText variant="title2">{t('privacy.choices')}</AppText>
+        </ListGroup>
+        <AppText variant="footnote" tone="muted">
+          {t('leagues.globalPushBody')}
+        </AppText>
+        <AppText variant="footnote" tone="muted">
+          {t('privacy.optionalLater')}
+        </AppText>
+      </Section>
+      <Section title={t('analytics.choiceTitle')}>
+        <AppText tone="muted">{t('analytics.choiceBody')}</AppText>
+        {account &&
+        (state.choices.analytics ||
+          (state.phase === 'ready' &&
+            state.policy?.analyticsEnabled &&
+            state.policy.legalPublished)) ? (
           <ListGroup>
-            <ListItem label={t('privacy.marketing')} value={t('privacy.inactive')} />
             <ListItem
-              label={t('leagues.globalPushTitle')}
-              last
+              label={t('analytics.allow')}
               toggle={{
-                value: state.choices.push,
+                value: state.choices.analytics,
                 onValueChange: (granted) => {
                   setError(null);
-                  void setPrivacyConsent('push', granted)
-                    .then(async () => {
-                      if (!granted && state.owner === privacyOwner())
-                        await changeMotivationPreferences({ reminderConsent: false });
-                    })
-                    .then(() => syncPrivacy())
-                    .then(() => refreshLeagues())
-                    .catch(() => {
-                      setError('consent');
-                    });
+                  void setPrivacyConsent('analytics', granted).catch(() => {
+                    setError('consent');
+                  });
                 },
               }}
+              last
             />
           </ListGroup>
-          <AppText variant="footnote" tone="muted">
-            {t('leagues.globalPushBody')}
-          </AppText>
+        ) : (
           <Card>
-            <AppText variant="title3">{t('analytics.choiceTitle')}</AppText>
-            <AppText>{t('analytics.choiceBody')}</AppText>
-            {account &&
-            (state.choices.analytics ||
-              (state.phase === 'ready' &&
-                state.policy?.analyticsEnabled &&
-                state.policy.legalPublished)) ? (
-              <ListGroup>
-                <ListItem
-                  label={t('analytics.allow')}
-                  toggle={{
-                    value: state.choices.analytics,
-                    onValueChange: (granted) => {
-                      setError(null);
-                      void setPrivacyConsent('analytics', granted).catch(() => {
-                        setError('consent');
-                      });
-                    },
-                  }}
-                  last
-                />
-              </ListGroup>
-            ) : (
-              <AppText tone="muted">
-                {t(account ? 'analytics.unavailable' : 'analytics.accountOnly')}
-              </AppText>
-            )}
+            <AppText>{t(account ? 'analytics.unavailable' : 'analytics.accountOnly')}</AppText>
           </Card>
-          <AppText variant="footnote" tone="muted">
-            {t('privacy.optionalLater')}
-          </AppText>
-          <ReminderControls />
-          {state.pending ? (
-            <>
-              <AppText aria-live="polite">{t('privacy.pending')}</AppText>
-              <Button
-                variant="secondary"
-                label={t('privacy.retry')}
-                onPress={() => void syncPrivacy()}
-              />
-            </>
-          ) : null}
-          <AppText variant="title2">{t('privacy.exportTitle')}</AppText>
-          <AppText>{t(account ? 'privacy.exportBody' : 'privacy.guestBody')}</AppText>
+        )}
+      </Section>
+      {state.pending ? (
+        <Card style={styles.content}>
+          <AppText aria-live="polite">{t('privacy.pending')}</AppText>
           <Button
-            label={t('privacy.export')}
+            variant="secondary"
+            size="medium"
+            label={t('privacy.retry')}
+            onPress={() => void syncPrivacy()}
+          />
+        </Card>
+      ) : null}
+    </>
+  );
+  const data = (
+    <>
+      <ReminderControls />
+      <Section title={t('privacy.retentionTitle')}>
+        <AppText tone="muted">{t('privacy.retention')}</AppText>
+      </Section>
+      <Section title={t('privacy.exportTitle')}>
+        <AppText tone="muted">{t(account ? 'privacy.exportBody' : 'privacy.guestBody')}</AppText>
+        <Button
+          variant="secondary"
+          label={t('privacy.export')}
+          disabled={state.busy || devicePhase !== 'ready'}
+          onPress={() => {
+            setError(null);
+            void exportPrivacyData()
+              .then(() => {
+                setDone(true);
+              })
+              .catch(() => {
+                setError('export');
+              });
+          }}
+        />
+        {done ? <AppText aria-live="polite">{t('privacy.exported')}</AppText> : null}
+      </Section>
+      {account ? (
+        <Section title={t('privacy.deleteTitle')}>
+          <AppText tone="muted">{t('privacy.deleteBody')}</AppText>
+          <ListGroup>
+            <ListItem
+              icon="crown"
+              label={t('billing.title')}
+              onPress={() => {
+                router.push('/subscription');
+              }}
+              last
+            />
+          </ListGroup>
+          <Button
+            variant="danger"
+            label={t('privacy.delete')}
             disabled={state.busy || devicePhase !== 'ready'}
             onPress={() => {
+              setAck(false);
+              setConfirmedActor(actor);
+              setConfirm(true);
               setError(null);
-              void exportPrivacyData()
-                .then(() => {
-                  setDone(true);
-                })
-                .catch(() => {
-                  setError('export');
-                });
             }}
           />
-          {done ? <AppText aria-live="polite">{t('privacy.exported')}</AppText> : null}
-          {account ? (
-            <>
-              <AppText variant="title2">{t('privacy.deleteTitle')}</AppText>
-              <AppText>{t('privacy.deleteBody')}</AppText>
+        </Section>
+      ) : null}
+      {state.receipt ? (
+        <Card style={styles.content}>
+          <AppText variant="title3">{t('privacy.deleted')}</AppText>
+          <AppText>
+            {t(
+              state.receipt.externalPending
+                ? 'privacy.externalPending'
+                : 'privacy.externalCompleted',
+            )}
+          </AppText>
+          <Button
+            label={t('privacy.saveReceipt')}
+            onPress={() => {
+              void downloadPrivateFile(
+                JSON.stringify(state.receipt, null, 2),
+                'harmonia-erasure-' + (state.receipt?.id ?? 'receipt') + '.json',
+              ).catch(() => {
+                setError('export');
+              });
+            }}
+          />
+        </Card>
+      ) : null}
+      <ListGroup>
+        <ListItem
+          icon="document"
+          label={t('legal.title')}
+          onPress={() => {
+            router.push('/legal');
+          }}
+          last
+        />
+      </ListGroup>
+    </>
+  );
+  return (
+    <>
+      <SubPage title={t('privacy.title')} intro={t('privacy.body')} spread>
+        {devicePhase !== 'ready' ? (
+          <Card style={styles.content}>
+            <AppText aria-live="polite">
+              {t(devicePhase === 'error' ? 'onboarding.loadError' : 'onboarding.loading')}
+            </AppText>
+            {devicePhase === 'error' ? (
               <Button
-                variant="secondary"
-                label={t('billing.title')}
+                label={t('onboarding.retry')}
                 onPress={() => {
-                  router.push('/subscription');
+                  void initializeDeviceState();
                 }}
               />
-              <Button
-                variant="danger"
-                label={t('privacy.delete')}
-                disabled={state.busy || devicePhase !== 'ready'}
-                onPress={() => {
-                  setAck(false);
-                  setConfirmedActor(actor);
-                  setConfirm(true);
-                  setError(null);
-                }}
-              />
-            </>
-          ) : null}
-          {state.receipt ? (
-            <Card>
-              <AppText variant="title3">{t('privacy.deleted')}</AppText>
-              <AppText>
-                {t(
-                  state.receipt.externalPending
-                    ? 'privacy.externalPending'
-                    : 'privacy.externalCompleted',
-                )}
-              </AppText>
-              <Button
-                label={t('privacy.saveReceipt')}
-                onPress={() => {
-                  void downloadPrivateFile(
-                    JSON.stringify(state.receipt, null, 2),
-                    'harmonia-erasure-' + (state.receipt?.id ?? 'receipt') + '.json',
-                  ).catch(() => {
-                    setError('export');
-                  });
-                }}
-              />
-            </Card>
-          ) : null}
-          {state.busy ? <AppText aria-live="polite">{t('privacy.working')}</AppText> : null}
-          {error ? <AppText role="alert">{t(`privacy.error_${error}`)}</AppText> : null}
-        </View>
-      </ScrollView>
+            ) : null}
+          </Card>
+        ) : null}
+        <Columns first={consents} second={data} />
+        {state.busy ? <AppText aria-live="polite">{t('privacy.working')}</AppText> : null}
+        {error ? (
+          <AppText role="alert" tone="danger">
+            {t(`privacy.error_${error}`)}
+          </AppText>
+        ) : null}
+      </SubPage>
       <BottomSheet
         visible={confirm}
         closeLabel={t('privacy.cancel')}
@@ -238,7 +259,11 @@ export default function PrivacyScreen() {
               }}
             />
           ) : null}
-          {error ? <AppText role="alert">{t(`privacy.error_${error}`)}</AppText> : null}
+          {error ? (
+            <AppText role="alert" tone="danger">
+              {t(`privacy.error_${error}`)}
+            </AppText>
+          ) : null}
           <Button
             variant="danger"
             label={t('privacy.confirmDelete')}
@@ -267,7 +292,4 @@ export default function PrivacyScreen() {
     </>
   );
 }
-const styles = StyleSheet.create({
-  container: { flexGrow: 1, padding: LAYOUT.screenPadding },
-  content: { alignSelf: 'center', width: '100%', maxWidth: LAYOUT.maxContentWidth, gap: SPACE.m },
-});
+const styles = StyleSheet.create({ content: { gap: SPACE.m } });

@@ -15,8 +15,11 @@ import { lessonSelectionGroup, lessonSelectionExperiment } from '@/content/adapt
 import { isAdaptivePlanKey, isPracticeLesson } from '@harmonia/content';
 
 type Plan = NonNullable<ReturnType<typeof lessonPlan>>;
-/** Besitzer und Speicherart gehören zum Durchgang, auch wenn später das Konto wechselt. */
-export function useLessonFlow(plan: Plan) {
+/**
+ * Besitzer und Speicherart gehören zum Durchgang, auch wenn später das Konto wechselt.
+ * `direct` setzt einen gespeicherten Durchgang ohne Rückfrage fort.
+ */
+export function useLessonFlow(plan: Plan, direct = false) {
   const owner = useRef(useLearningState.getState().scope).current;
   const temporary = useRef(useLearningState.getState().memory).current;
   const stored = useRef(useLearningState.getState().drafts[plan.id]).current;
@@ -62,18 +65,19 @@ export function useLessonFlow(plan: Plan) {
   }, []);
   const [accessPending, setAccessPending] = useState(false);
   const [accessError, setAccessError] = useState(false);
-  const [changed, setChanged] = useState(false);
-  const [state, setState] = useState(() => {
-    if (saved) {
-      try {
-        return restoreLessonDraft(catalogue, saved);
-      } catch {
-        return fresh();
-      }
+  // null: Der gespeicherte Durchgang passt nicht mehr zu den aktuellen Aufgaben.
+  const [restored] = useState(() => {
+    if (!saved) return undefined;
+    try {
+      return restoreLessonDraft(catalogue, saved);
+    } catch {
+      return null;
     }
-    return fresh();
   });
+  const [changed, setChanged] = useState(restored === null);
+  const [state, setState] = useState(() => restored ?? fresh());
   const [resume, setResume] = useState(!!saved);
+  const [entering, setEntering] = useState(direct && !!restored);
   useEffect(() => {
     if (state.draft.started && !resume && !isPracticeLesson(plan.id))
       trackAnalytics(
@@ -98,16 +102,7 @@ export function useLessonFlow(plan: Plan) {
   const revision = useRef(0);
   const pending = useRef<Promise<void>>(Promise.resolve());
   useEffect(() => {
-    if (resume) {
-      if (saved) {
-        try {
-          restoreLessonDraft(catalogue, saved);
-        } catch {
-          setChanged(true);
-        }
-      }
-      return;
-    }
+    if (resume) return;
     const token = ++revision.current;
     const draft = state.draft;
     const current = useLearningState.getState();
@@ -131,7 +126,7 @@ export function useLessonFlow(plan: Plan) {
     return () => {
       revision.current++;
     };
-  }, [state.draft, resume, retry, owner, temporary, plan.id, saved]);
+  }, [state.draft, resume, retry, owner, temporary, plan.id]);
   const select = (answer: string | null) => {
     setState((current) => ({ ...current, draft: { ...current.draft, answer } }));
   };
@@ -181,6 +176,22 @@ export function useLessonFlow(plan: Plan) {
       if (mounted.current) setAccessPending(false);
     }
   };
+  const proceed = async () => {
+    if (changed) return;
+    if (state.draft.started && state.session?.phase !== 'complete')
+      await permit(state.draft, () => {
+        setResume(false);
+      });
+    else setResume(false);
+  };
+  const entered = useRef(false);
+  useEffect(() => {
+    if (!entering || entered.current) return;
+    entered.current = true;
+    void proceed().then(() => {
+      if (mounted.current) setEntering(false);
+    });
+  });
   const start = () => {
     void permit(state.draft, () => {
       setState((current) => ({
@@ -229,6 +240,7 @@ export function useLessonFlow(plan: Plan) {
     accessPending,
     accessError,
     resume,
+    entering,
     changed,
     select,
     act,
@@ -236,13 +248,7 @@ export function useLessonFlow(plan: Plan) {
     restart,
     clear,
     continue: () => {
-      if (!changed) {
-        if (state.draft.started && state.session?.phase !== 'complete')
-          void permit(state.draft, () => {
-            setResume(false);
-          });
-        else setResume(false);
-      }
+      void proceed();
     },
     card: (introCard: number) => {
       setState((current) => ({ ...current, draft: { ...current.draft, introCard } }));

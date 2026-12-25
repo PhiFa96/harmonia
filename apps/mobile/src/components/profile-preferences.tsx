@@ -1,8 +1,8 @@
 import { useEffect, useState, useRef } from 'react';
-import { TextInput, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { AppText, Button, ListGroup, ListItem, useUiTheme } from '@harmonia/ui/native';
-import { SPACE, RADIUS, TYPOGRAPHY } from '@harmonia/ui';
+import { AppText, Button, Card, ListGroup, ListItem, TextField } from '@harmonia/ui/native';
+import { SPACE } from '@harmonia/ui';
 import { previewInstrument } from '@/audio';
 import { EXERCISE_INSTRUMENTS, useSettings } from '@/state/settings';
 import { useProfile, changeProfile, initializeProfile, syncProfile } from '@/state/profile';
@@ -15,8 +15,7 @@ export function ProfilePreferences() {
     settings = useSettings(),
     profile = useProfile(),
     auth = useAuthState(),
-    storage = useDeviceState((s) => s.storage),
-    { colors } = useUiTheme();
+    storage = useDeviceState((s) => s.storage);
   const [sheet, setSheet] = useState<'names' | 'harmony' | 'pitch' | 'instrument' | null>(null),
     [name, setName] = useState(''),
     [busy, setBusy] = useState(false),
@@ -115,10 +114,9 @@ export function ProfilePreferences() {
         />
       ) : null}
       {auth.session && owns && profile.phase === 'ready' ? (
-        <>
-          <AppText>{t('profile.displayName')}</AppText>
-          <TextInput
-            accessibilityLabel={t('profile.displayName')}
+        <Card style={styles.name}>
+          <TextField
+            label={t('profile.displayName')}
             value={name}
             onChangeText={(value) => {
               editing.current = true;
@@ -126,17 +124,10 @@ export function ProfilePreferences() {
             }}
             maxLength={60}
             autoComplete="off"
-            style={[
-              styles.input,
-              {
-                color: colors.text,
-                borderColor: colors.borderStrong,
-                backgroundColor: colors.surface,
-              },
-            ]}
             editable={!busy}
           />
           <Button
+            size="medium"
             label={t('profile.saveName')}
             disabled={busy || name.trim() === (displayName ?? '')}
             onPress={() => {
@@ -160,7 +151,7 @@ export function ProfilePreferences() {
               {t('profile.syncError')}
             </AppText>
           ) : null}
-        </>
+        </Card>
       ) : null}
       <OptionSheet
         visible={sheet === 'names'}
@@ -226,12 +217,4 @@ export function ProfilePreferences() {
     </Section>
   );
 }
-const styles = StyleSheet.create({
-  input: {
-    ...TYPOGRAPHY.body,
-    minHeight: SPACE.xxxl,
-    borderWidth: 1,
-    borderRadius: RADIUS.input,
-    padding: SPACE.m,
-  },
-});
+const styles = StyleSheet.create({ name: { gap: SPACE.m } });

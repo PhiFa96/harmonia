@@ -26,7 +26,7 @@ import { useTranslation } from 'react-i18next';
 import '@/i18n';
 import { useSettings } from '@/state/settings';
 import { revealApp } from '@/start-screen';
-import { navigationTheme, useAppColorScheme } from '@/theme';
+import { headerOptions, navigationTheme, useAppColorScheme } from '@/theme';
 import { initializeDeviceState, startTemporarySession, useDeviceState } from '@/state/device';
 import { initializeAuth } from '@/auth';
 import { LeagueLifecycle } from '@/components/league-lifecycle';
@@ -35,6 +35,7 @@ import { ReportLifecycle } from '@/components/report-lifecycle';
 import { LearningLifecycle } from '@/components/learning-lifecycle';
 import { PrivacyLifecycle } from '@/components/privacy-lifecycle';
 import { AnalyticsLifecycle } from '@/components/analytics-lifecycle';
+import { HeaderBack } from '@/components/header-back';
 import { LegalFooter } from '@/components/legal-footer';
 import { AccessLifecycle } from '@/components/access-lifecycle';
 import { BillingLifecycle } from '@/components/billing-lifecycle';
@@ -61,6 +62,14 @@ export default function RootLayout() {
   const reduceMotion = useSettings((state) => state.reduceMotion);
   const haptics = useSettings((state) => state.haptics);
   const theme = useMemo(() => navigationTheme(scheme), [scheme]);
+  const header = useMemo(
+    () => ({
+      headerShown: false,
+      ...headerOptions(scheme),
+      ...(Platform.OS === 'web' ? { headerLeft: () => <HeaderBack /> } : {}),
+    }),
+    [scheme],
+  );
   // Notenfont Bravura, Textschrift Figtree und Vorzeichen für Fließtext (alle SIL OFL 1.1). Bis sie geladen sind, bleibt
   // das Startbild (sonst erscheinen Ersatzzeichen bzw. springt die Schrift); schlägt das Laden fehl, startet die App trotzdem.
   const [fontsLoaded, fontError] = useFonts({
@@ -125,7 +134,7 @@ export default function RootLayout() {
                 </Card>
               </View>
             ) : (
-              <Stack screenOptions={{ headerShown: false }}>
+              <Stack screenOptions={header}>
                 <Stack.Protected guard={!device.completed} redirectTo="/">
                   <Stack.Screen name="onboarding" />
                 </Stack.Protected>

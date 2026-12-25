@@ -25,9 +25,9 @@ import {
   lessonSummary,
   nextExercise,
 } from '@harmonia/exercises';
-import { RADIUS, SPACE } from '@harmonia/ui';
-import { AppText, Button, Card, Chip, Stage } from '@harmonia/ui/native';
-import { router, Stack, useFocusEffect, useLocalSearchParams, usePreventRemove } from 'expo-router';
+import { SPACE } from '@harmonia/ui';
+import { AppText, Button, Card, Chip } from '@harmonia/ui/native';
+import { router, useFocusEffect, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ViewInstance, ScrollViewInstance } from 'react-native';
@@ -38,6 +38,7 @@ import { playAnswerSound } from '@/audio/answer-sounds';
 import { LessonIntroduction } from '@/components/lesson-introduction';
 import { LessonResult } from '@/components/lesson-result';
 import { Page } from '@/components/page';
+import { RestStage } from '@/components/rest-stage';
 import { RoundRecap } from '@/components/task-progress';
 import { RuleLookup } from '@/components/rule-lookup';
 import { useLocale } from '@/i18n';
@@ -120,8 +121,7 @@ export default function LessonScreen() {
     .find((l) => l.id === content?.id)?.status;
   if (!content)
     return (
-      <Page standalone>
-        <Stack.Screen options={{ headerShown: true, title: t('tabs.learn') }} />
+      <Page title={t('tabs.learn')}>
         <Card>
           <AppText>{t('learn.unavailable')}</AppText>
         </Card>
@@ -145,8 +145,7 @@ export default function LessonScreen() {
     : status && status !== 'locked';
   if (learning.phase !== 'ready' || learning.scope !== owner || !accessible)
     return (
-      <Page standalone>
-        <Stack.Screen options={{ headerShown: true, title: t('tabs.learn') }} />
+      <Page title={t('tabs.learn')}>
         <Card>
           <AppText role="alert">
             {t(
@@ -184,7 +183,9 @@ function LessonPlayer({
   const { t } = useTranslation();
   const contentText = useContentText();
   const locale = useLocale();
-  const flow = useLessonFlow(initialContent);
+  const { resume } = useLocalSearchParams();
+  // „Weitermachen“ auf der Startseite ist schon die Zusage, hier wird nicht noch einmal gefragt.
+  const flow = useLessonFlow(initialContent, resume === 'now');
   const content = flow.plan;
   const practice = isPracticeLesson(content.id);
   const title = practice
@@ -330,7 +331,7 @@ function LessonPlayer({
   useFocusEffect(
     useCallback(() => {
       focusQuestion();
-    }, [focusQuestion, item, lesson?.phase]),
+    }, [focusQuestion, item, lesson?.phase, flow.resume]),
   );
   const start = flow.start;
   // Karten zur aktuellen Fähigkeit; die Karten dieser Lektion stehen vorn.
@@ -361,37 +362,41 @@ function LessonPlayer({
     if (flow.accessError) scroll.current?.scrollTo({ y: 0, animated: false });
   }, [flow.accessError]);
   const waiting = flow.resume && !paused;
+  // Anteil der ersten Runde; danach fehlen nur noch die Wiederholungen.
+  const progress = !lesson
+    ? 0
+    : lesson.phase === 'initial' && session
+      ? session.index / session.items.length
+      : 1;
   const complete = !waiting && !paused && lesson?.phase === 'complete';
   // Auf der ersten Karte steht der Titel groß auf der Seite, darüber wäre er doppelt.
   const cover = !waiting && !paused && !lesson && flow.draft.introCard === 0;
   return (
-    <Page ref={scroll} standalone spread={complete}>
-      <Stack.Screen options={{ headerShown: true, title, headerTitle: cover ? '' : title }} />
+    <Page ref={scroll} title={title} titleHidden={cover} spread={complete}>
       {flow.accessError ? (
         <AppText role="alert" tone="danger">
           {t('paywall.accessError')}
         </AppText>
       ) : null}
       {flow.accessPending ? <AppText aria-live="polite">{t('paywall.loading')}</AppText> : null}
-      {waiting ? (
+      {waiting && flow.entering ? null : waiting ? (
         <>
-          <Stage style={styles.stage}>
-            <AppText variant="title1" tone="onHero">
-              {t(flow.changed ? 'flow.changed' : 'flow.resumeTitle')}
-            </AppText>
-            <AppText tone="onHeroMuted">
-              {t(flow.changed ? 'flow.changedHint' : 'flow.resumeHint')}
-            </AppText>
-            <Button
-              variant="hero"
-              icon={flow.changed ? 'refresh' : 'play'}
-              label={t(flow.changed ? 'flow.newAttempt' : 'flow.resume')}
-              onPress={() => {
-                if (flow.changed) flow.restart();
-                else flow.continue();
-              }}
-            />
-          </Stage>
+          <RestStage
+            title={t(flow.changed ? 'flow.changed' : 'flow.resumeTitle')}
+            text={t(flow.changed ? 'flow.changedHint' : 'flow.resumeHint')}
+            progress={flow.changed ? 0 : progress}
+            action={
+              <Button
+                variant="hero"
+                icon={flow.changed ? 'refresh' : 'play'}
+                label={t(flow.changed ? 'flow.newAttempt' : 'flow.resume')}
+                onPress={() => {
+                  if (flow.changed) flow.restart();
+                  else flow.continue();
+                }}
+              />
+            }
+          />
           {flow.changed ? null : (
             <Button
               variant="ghost"
@@ -403,15 +408,21 @@ function LessonPlayer({
           )}
         </>
       ) : paused ? (
-        <Card style={styles.pause}>
-          <AppText variant="title2">{t('flow.pauseTitle')}</AppText>
-          <AppText>{t('flow.pauseHint')}</AppText>
-          <Button
-            label={t('flow.continueHere')}
-            onPress={() => {
-              setPaused(false);
-              repeatExit.current = null;
-            }}
+        <>
+          <RestStage
+            title={t('flow.pauseTitle')}
+            text={t('flow.pauseHint')}
+            progress={progress}
+            action={
+              <Button
+                variant="hero"
+                label={t('flow.continueHere')}
+                onPress={() => {
+                  setPaused(false);
+                  repeatExit.current = null;
+                }}
+              />
+            }
           />
           <Button
             variant="secondary"
@@ -436,7 +447,7 @@ function LessonPlayer({
           {flow.status === 'error' ? (
             <Button label={t('lesson.retrySave')} onPress={flow.retry} />
           ) : null}
-        </Card>
+        </>
       ) : !lesson ? (
         <>
           {cover ? (
@@ -564,7 +575,7 @@ function LessonPlayer({
           >
             <AppText variant="title1">{t('lesson.reviewTitle')}</AppText>
           </View>
-          <Card style={styles.pause}>
+          <Card style={styles.recap}>
             <RoundRecap
               session={lesson.initial}
               label={t('lesson.progressLabel')}
@@ -651,9 +662,8 @@ function LessonPlayer({
   );
 }
 const styles = StyleSheet.create({
-  stage: { borderRadius: RADIUS.sheet, padding: SPACE.xl, gap: SPACE.l },
-  pause: { gap: SPACE.m },
   cover: { gap: SPACE.m },
+  recap: { gap: SPACE.m },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.s },
   footer: { gap: SPACE.s },
   center: { textAlign: 'center' },

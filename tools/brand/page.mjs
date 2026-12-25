@@ -33,9 +33,13 @@ body { overflow: hidden; }
 #root { display: flex; height: 100%; flex: 1; }
 </style>
 <style>
+/* Kein einzelnes Wort in der letzten Zeile, Überschriften gleichmäßig umbrochen */
+body { text-wrap-style: pretty; }
+h1 { text-wrap-style: balance; }
 /* Tastaturfokus: deutlich, in der Farbe der App, auf violetten Bühnen weiß */
 :where(:focus-visible) { outline: 3px solid var(--focus, ${light.primary}); outline-offset: 2px; }
 :where([data-stage] :focus-visible) { outline-color: ${light.onHero}; }
+input:focus-visible, textarea:focus-visible { outline-width: 2px; outline-offset: -2px; }
 /* Überschriften bekommen den Fokus nur vom Programm, damit Vorlesehilfen dort weiterlesen. */
 [tabindex='-1']:focus-visible { outline: none; }
 /* Fremde Zahlungsformulare sind hell; ohne diese Angabe bekämen sie im Dunkelmodus eine weiße Fläche. */

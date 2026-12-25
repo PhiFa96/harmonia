@@ -1,11 +1,11 @@
 import { TUTOR_REPORT_CATEGORIES } from '@harmonia/content';
 import type { TutorReport } from '@harmonia/content';
-import { RADIUS, SPACE, TYPOGRAPHY } from '@harmonia/ui';
-import { AppText, BottomSheet, Button, useUiTheme } from '@harmonia/ui/native';
+import { SPACE } from '@harmonia/ui';
+import { AppText, BottomSheet, Button, TextField } from '@harmonia/ui/native';
 import { randomUUID } from 'expo-crypto';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { OnboardingChoices } from './onboarding-choices';
 import { reportTutorAnswer } from '@/tutor/state';
 
@@ -18,8 +18,7 @@ export function TutorReportSheet({
   readonly messageId: number;
   readonly onClose: () => void;
 }) {
-  const { t } = useTranslation(),
-    { colors } = useUiTheme();
+  const { t } = useTranslation();
   const [category, setCategory] = useState<TutorReport['category']>('incorrect'),
     [message, setMessage] = useState('');
   const [saving, setSaving] = useState(false),
@@ -53,22 +52,13 @@ export function TutorReportSheet({
                 }))}
                 onSelect={setCategory}
               />
-              <TextInput
-                accessibilityLabel={t('tutor.reportLabel')}
+              <TextField
+                label={t('tutor.reportLabel')}
                 value={message}
                 onChangeText={setMessage}
                 editable={!saving && submission.current === null}
                 maxLength={2000}
                 multiline
-                textAlignVertical="top"
-                style={[
-                  styles.input,
-                  {
-                    color: colors.text,
-                    borderColor: colors.borderStrong,
-                    backgroundColor: colors.background,
-                  },
-                ]}
               />
               {error ? (
                 <AppText role="alert" tone="danger">
@@ -111,13 +101,4 @@ export function TutorReportSheet({
     </BottomSheet>
   );
 }
-const styles = StyleSheet.create({
-  content: { gap: SPACE.m, paddingBottom: SPACE.l },
-  input: {
-    ...TYPOGRAPHY.body,
-    minHeight: SPACE.xxxl * 3,
-    padding: SPACE.m,
-    borderRadius: RADIUS.input,
-    borderWidth: 1,
-  },
-});
+const styles = StyleSheet.create({ content: { gap: SPACE.m, paddingBottom: SPACE.l } });

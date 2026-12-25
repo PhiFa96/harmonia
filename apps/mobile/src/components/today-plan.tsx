@@ -106,7 +106,7 @@ export function TodayPlan() {
           reason: lessonTitle(step.lessonId),
           action: t('today.resumeAction'),
           open: () => {
-            openLesson(step.lessonId);
+            router.push({ pathname: '/lesson', params: { id: step.lessonId, resume: 'now' } });
           },
         };
       case 'review':
