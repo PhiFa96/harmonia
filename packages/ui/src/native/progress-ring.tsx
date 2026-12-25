@@ -1,13 +1,14 @@
 // Ring: Anteil als Kreis, z. B. Tagesziel oder Kursfortschritt; in der Mitte steht Text oder ein Symbol.
 
 import type { ReactNode } from 'react';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import type { ColorValue, StyleProp, ViewStyle } from 'react-native';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedProps, useSharedValue } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 
-import { moveTo } from './motion.ts';
+import { DURATION } from '../tokens.ts';
+import { glideTo, moveTo } from './motion.ts';
 import { useUiTheme } from './theme.tsx';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
@@ -25,6 +26,8 @@ export interface ProgressRingProps {
   readonly thickness?: number;
   readonly color?: ColorValue;
   readonly trackColor?: ColorValue;
+  /** Füllt sich beim Erscheinen einmal von null an, z. B. im Ergebnis einer Lektion. */
+  readonly fill?: boolean;
   readonly children?: ReactNode;
   readonly style?: StyleProp<ViewStyle>;
 }
@@ -37,6 +40,7 @@ export function ProgressRing({
   thickness = 9,
   color,
   trackColor,
+  fill = false,
   children,
   style,
 }: ProgressRingProps) {
@@ -44,10 +48,13 @@ export function ProgressRing({
   const target = Math.min(1, Math.max(0, value));
   const radius = (size - thickness) / 2;
   const length = 2 * Math.PI * radius;
-  const progress = useSharedValue(target);
+  const [empty] = useState(fill && !reduceMotion);
+  const progress = useSharedValue(empty ? 0 : target);
   useEffect(() => {
-    progress.value = moveTo(target, 'gentle', reduceMotion);
-  }, [target, reduceMotion, progress]);
+    progress.value = empty
+      ? glideTo(target, reduceMotion, DURATION.celebrate)
+      : moveTo(target, 'gentle', reduceMotion);
+  }, [empty, target, reduceMotion, progress]);
   const arc = useAnimatedProps(() => ({
     strokeDashoffset: length * (1 - Math.min(1, Math.max(0, progress.value))),
   }));
@@ -83,7 +90,7 @@ export function ProgressRing({
               strokeWidth={thickness}
               strokeLinecap="round"
               strokeDasharray={`${String(length)} ${String(length)}`}
-              strokeDashoffset={length * (1 - target)}
+              strokeDashoffset={empty ? length : length * (1 - target)}
               transform={`rotate(-90 ${String(center)} ${String(center)})`}
               fill="none"
             />

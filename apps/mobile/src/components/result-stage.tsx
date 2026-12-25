@@ -49,6 +49,7 @@ export function ResultStage({
     <StagePanel ribbon={RIBBON} celebrate={celebrate} style={styles.stage}>
       {score.total > 0 ? (
         <ProgressRing
+          fill
           size={RING}
           thickness={14}
           value={score.correct / score.total}
