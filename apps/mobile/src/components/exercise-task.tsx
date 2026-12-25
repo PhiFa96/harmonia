@@ -397,6 +397,7 @@ export function ExerciseTask({
               answer={answer}
               {...(result ? { result } : {})}
               disabled={interactionDisabled}
+              scroll={scroll}
               onSelect={onSelect}
               {...(hintsAllowed
                 ? {

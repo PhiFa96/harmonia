@@ -137,8 +137,13 @@ export interface LayoutOptions {
   /**
    * Freie Tonfolge statt Takten: Jeder Takt ist eine gleich breite Spalte ohne Taktstrich, und eine Pause
    * ist ein freier Platz, der leer bleibt. Die Notenlinien füllen die Breite (in Notenlinienabständen).
+   * `barlines` setzt die Taktstriche doch, wenn die Spalten echte Takte sind.
    */
-  readonly columns?: { readonly count: number; readonly width: number };
+  readonly columns?: {
+    readonly count: number;
+    readonly width: number;
+    readonly barlines?: boolean;
+  };
 }
 
 /** Gemeinsame Spalten mehrerer Notensysteme (x-Werte). */
@@ -188,7 +193,7 @@ export function layoutScore(score: Score, options: LayoutOptions = {}): ScoreLay
 /** Freie Tonfolge: ein Ereignis je Spalte, mittig darin. Vorzeichen gelten deshalb nur für ihre Note. */
 function layoutColumns(
   score: Score,
-  { count, width }: NonNullable<LayoutOptions['columns']>,
+  { count, width, barlines = false }: NonNullable<LayoutOptions['columns']>,
 ): ScoreLayout {
   const staff = checkPhaseOne(score);
   const events = prepareEvents(score, staff);
@@ -206,6 +211,10 @@ function layoutColumns(
     }
     return { measure: e.measure, event: 0, x1: round(x1), x2: round(x1 + column) };
   });
+  if (barlines) {
+    for (let index = 1; index < count; index++) items.push(barline(start + index * column));
+    items.push(barline(width - ENGRAVING_DEFAULTS.thinBarlineThickness));
+  }
   return { ...finishLayout(items, width), slots };
 }
 

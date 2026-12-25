@@ -1,8 +1,9 @@
 import type { TextLocale } from '@harmonia/i18n';
 import { engineLanguage } from '@harmonia/i18n';
 import type { FollowStep, LayoutOptions, Score } from '@harmonia/notation';
+import type { ScoreViewProps } from '@harmonia/notation/native';
 import { ScoreView } from '@harmonia/notation/native';
-import { RADIUS, SPACE } from '@harmonia/ui';
+import { RADIUS, SPACE, highlightColors } from '@harmonia/ui';
 import { useUiTheme } from '@harmonia/ui/native';
 import { StyleSheet, View } from 'react-native';
 import { useLocale } from '@/i18n';
@@ -21,6 +22,8 @@ export function FollowedScore({
   staffSpace,
   layoutOptions,
   locale: sourceLocale,
+  marks,
+  onStage = false,
 }: {
   readonly score: Score;
   /** Der klingende Schritt aus `followPlan` oder `followSteps` mit denselben `layoutOptions` */
@@ -29,8 +32,12 @@ export function FollowedScore({
   readonly layoutOptions: LayoutOptions;
   /** Sprache und Tonnamen der Beschreibung; Standard ist die Sprache der App */
   readonly locale?: TextLocale;
+  /** Hervorgehobene Noten samt ihrer Bedeutung für den Screenreader */
+  readonly marks?: Pick<ScoreViewProps, 'highlights' | 'highlightLabels'>;
+  /** Auf der violetten Bühne statt auf einer Karte */
+  readonly onStage?: boolean;
 }) {
-  const { colors } = useUiTheme();
+  const { colors, scheme } = useUiTheme();
   const appLocale = useLocale();
   const locale = sourceLocale ?? appLocale;
   return (
@@ -42,7 +49,7 @@ export function FollowedScore({
           style={[
             styles.marker,
             {
-              backgroundColor: colors.accentSoft,
+              backgroundColor: onStage ? colors.heroDeep : colors.accentSoft,
               borderColor: colors.accent,
               left: markerLeft(step, staffSpace),
               width: (step.x2 - step.x1) * staffSpace + SPACE.s,
@@ -53,9 +60,10 @@ export function FollowedScore({
       <ScoreView
         score={score}
         staffSpace={staffSpace}
-        color={colors.text}
+        color={onStage ? colors.onHero : colors.text}
         describeOptions={engineLanguage(locale)}
         layoutOptions={layoutOptions}
+        {...(marks ? { ...marks, highlightColors: highlightColors(scheme) } : {})}
       />
     </View>
   );

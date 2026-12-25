@@ -59,6 +59,8 @@ export const ICON_NAMES = [
   'calendar',
   'clock',
   'refresh',
+  'undo',
+  'redo',
   'pencil',
   'eraser',
   'trash',
@@ -424,6 +426,10 @@ function shape(name: IconName, line: Line, color: ColorValue, filled: boolean) {
       );
     case 'refresh':
       return <Path d="M19.7 13a7.8 7.8 0 1 1-1.9-6.2L20 9M20 4.2V9h-4.8" {...line} />;
+    case 'undo':
+      return <Path d="M4.5 9h10a5.25 5.25 0 0 1 0 10.5H9M8.5 5l-4 4 4 4" {...line} />;
+    case 'redo':
+      return <Path d="M19.5 9h-10a5.25 5.25 0 0 0 0 10.5H15M15.5 5l4 4-4 4" {...line} />;
     case 'pencil':
       return (
         <Path

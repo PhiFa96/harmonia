@@ -5,6 +5,8 @@ import type { StyleProp, ViewStyle } from 'react-native';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { RADIUS, SPACE, TOUCH } from '../tokens.ts';
+import type { IconName } from './icons.tsx';
+import { Icon } from './icons.tsx';
 import { KeySurface } from './key-surface.tsx';
 import { AppText } from './text.tsx';
 import { useUiTheme } from './theme.tsx';
@@ -17,6 +19,8 @@ export interface SegmentsProps<T extends string> {
     readonly label: string;
     /** Vollständiger Name, wenn die Aufschrift gekürzt ist; enthält die Aufschrift. */
     readonly accessibilityLabel?: string;
+    /** Steht vor der Aufschrift, z. B. ein Schloss; die Bedeutung gehört in `accessibilityLabel`. */
+    readonly icon?: IconName;
     readonly testID?: string;
   }[];
   readonly selected: T;
@@ -60,6 +64,14 @@ export function Segments<T extends string>({
             radius={RADIUS.input}
             style={[styles.segment, options.length > EVEN_UP_TO ? styles.byText : null]}
           >
+            {option.icon ? (
+              <Icon
+                name={option.icon}
+                size={14}
+                strokeWidth={2.4}
+                color={chosen ? colors.primary : colors.textMuted}
+              />
+            ) : null}
             <AppText variant="small" tone={chosen ? 'primary' : 'muted'} style={styles.label}>
               {option.label}
             </AppText>
@@ -78,10 +90,12 @@ const styles = StyleSheet.create({
   segment: {
     flex: 1,
     minHeight: TOUCH.min,
+    flexDirection: 'row',
+    gap: SPACE.xs,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: SPACE.m,
   },
-  label: { textAlign: 'center' },
+  label: { textAlign: 'center', flexShrink: 1 },
   byText: { flexBasis: 'auto', paddingHorizontal: SPACE.xs },
 });

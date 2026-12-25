@@ -93,6 +93,21 @@ describe('Spalten der freien Tonfolge', () => {
     expect(eventBounds(layout)).toHaveLength(4);
   });
 
+  it('setzt auf Wunsch Taktstriche an die Spaltengrenzen, ohne die Noten zu verschieben', () => {
+    const { notes } = line('C4', 'E4', 'G4');
+    const plain = layoutOf(line('C4', 'E4', 'G4'));
+    const barred = layoutScore(freeLineScore(notes, 'treble'), {
+      columns: { ...columns, barlines: true },
+    });
+    expect(eventBounds(barred)).toEqual(eventBounds(plain));
+    const bars = barred.items.flatMap((item) =>
+      item.kind === 'line' && item.role === 'barline' ? [item.x1] : [],
+    );
+    expect(bars).toHaveLength(columns.count);
+    for (const [index, slot] of eventBounds(plain).slice(1).entries())
+      expect(Math.abs((bars[index] ?? 0) - slot.x1)).toBeLessThan(0.2);
+  });
+
   it('ein Antippen trifft genau die Spalte unter dem Finger, auch auf dem freien Platz', () => {
     const value = line('C4', 'E4', 'G4');
     const score = freeLineScore(value.notes, 'treble');
