@@ -1091,7 +1091,7 @@ export const de = {
     saveError:
       'Deine letzten Angaben sind noch nicht gespeichert. Versuche es erneut; sie bleiben hier sichtbar.',
     saving: 'Deine Angaben werden gespeichert …',
-    claim: 'Musiktheorie, die klingt.',
+    claim: 'Musiktheorie, die\u00a0klingt.',
     stageLabel: 'Tonleiter zum Ausprobieren',
     stageHint: 'Tippe eine Note an',
     stageNote: '{{note}} spielen',

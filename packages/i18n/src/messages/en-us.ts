@@ -1066,7 +1066,7 @@ export const enUS = {
     saveError:
       'Your latest preferences have not been saved yet. Try again; they remain visible here.',
     saving: 'Saving your preferences …',
-    claim: 'Music theory you can hear.',
+    claim: 'Music theory you\u00a0can\u00a0hear.',
     stageLabel: 'Scale to try out',
     stageHint: 'Tap a note',
     stageNote: 'Play {{note}}',

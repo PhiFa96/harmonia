@@ -1,24 +1,35 @@
 # Design-Richtung (P0.07)
 
-- **Stand:** 03.10.2026, Entwurf v0
-- **Entschieden von:** Claude. Phillip hat die Design-Richtung am 03.10.2026 vollständig übertragen („Du machst alles. Sehr schön modern und animiert.“). Einwände sind jederzeit möglich und werden dann hier nachgetragen.
-- **Interaktive Fassung:** [Design-Leinwand](https://claude.ai/artifact/EP3RA5PQr2hNtn9dPhwEk6) mit allen Screens und laufenden Animationen (privat, nur für Phillip freigegeben)
-- **Umsetzung:** Tokens und Bausteine in `packages/ui` (P1.06). Es gelten die Werte im Code (`packages/ui/src/tokens.ts`), dieses Dokument erklärt sie. Änderungen nach P0.07 sind unten vermerkt.
+- **Stand:** 25.12.2026, Fassung v1 ([ADR 0095](../decisions/0095-erscheinungsbild-notenband-und-tasten.md)). Die Fassung v0 vom 03.10.2026 legte Farben, Schrift und Bewegung fest; v1 ergänzt Notenband, Tasten, Bühne und breite Fenster.
+- **Entschieden von:** Claude. Phillip hat die Design-Richtung am 03.10.2026 vollständig übertragen („Du machst alles. Sehr schön modern und animiert.“) und am 24.12.2026 ein deutlich stärkeres Erscheinungsbild beauftragt. Einwände sind jederzeit möglich und werden dann hier nachgetragen.
+- **Umsetzung:** Tokens und Bausteine in `packages/ui`, Seitenbausteine in `apps/mobile/src/components`. Es gelten die Werte im Code (`packages/ui/src/tokens.ts`), dieses Dokument erklärt sie. Alle Bausteine zeigt die Galerie (`/gallery`, nur in der Entwicklung).
+- **Entwürfe von v0:** [Design-Leinwand](https://claude.ai/artifact/EP3RA5PQr2hNtn9dPhwEk6) (privat, nur für Phillip freigegeben)
 
-![Übersicht der Design-Richtung](bilder/design-uebersicht.png)
+![Die App auf dem Handy](bilder/design-app-handy.jpg)
+
+![Die App auf dem Laptop](bilder/design-app-laptop.jpg)
 
 ## Leitidee
 
 **Modern, freundlich, in Bewegung.** Harmonia soll sich leicht anfühlen wie eine Lern-App für jeden Tag und trotzdem ernsthaft mit Musik umgehen. Das Notenbild steht im Mittelpunkt. Farbe und Bewegung erklären, was passiert: richtig, falsch, geschafft, weiter.
 
+## Erkennungsmerkmale
+
+Drei Dinge kommen aus der Musik und bedeuten überall dasselbe:
+
+1. **Notenband.** Fünf Notenlinien fließen durch die App (`StaffRibbon`), Noten darauf sind Schritte. Der Lernpfad ist ein senkrechtes Notensystem, der Fortschritt einer Lektion eine Melodie mit einer Note je Aufgabe: gefüllt gelöst, hohl noch zu üben. Die **gelbe Note** heißt immer „hier geht es weiter“ oder „jetzt“.
+2. **Tasten.** Was sich antippen lässt, steht auf einer dunkleren Unterkante, sinkt beim Antippen ein und hebt sich unter dem Mauszeiger (`KeySurface`). Eine gewählte Antwort bleibt gedrückt. Antworten mit Notennamen sehen aus wie weiße Tasten und stehen in deren Reihenfolge.
+3. **Eine violette Bühne je Seite.** Sie trägt das Wichtigste der Seite, meist den nächsten Schritt (`StagePanel`). Der Knopf darauf ist eine weiße Taste. Eine zweite Bühne würde beide schwächen.
+
 ## Prinzipien
 
 1. **Noten zuerst.** Das Notenbild hat Vorrang: viel Raum, ruhiger Grund, nichts liegt über der Aufgabe. Farbe sparsam einsetzen, damit Hervorhebungen wirken.
-2. **Bewegung erklärt.** Jede Animation zeigt eine Änderung. Kurz und federnd, nie Selbstzweck. Mit „Bewegung reduzieren“ bleibt nur Überblenden.
+2. **Bewegung erklärt.** Jede Animation zeigt eine Änderung oder den nächsten Schritt. Kurz und federnd, nie Selbstzweck. Mit „Bewegung reduzieren“ bleibt nur Überblenden.
 3. **Ermutigend.** Fehler sind Lernmomente: erklären statt bestrafen, kein Zeitdruck, keine Schuldgefühle ([motivation-und-social.md](motivation-und-social.md)). Erfolge sichtbar feiern.
-4. **Für alle lesbar.** Text mindestens 4,5 : 1, Bedienelemente mindestens 3 : 1 (WCAG 2.2 AA). Farbe nie allein, immer mit Symbol und Text. Touch-Ziele ab 48 pt. Schrift wächst mit der Systemeinstellung.
+4. **Für alle lesbar.** Text mindestens 4,5 : 1, Bedienelemente mindestens 3 : 1 (WCAG 2.2 AA). Farbe nie allein, immer mit Symbol und Text. Touch-Ziele ab 48 pt, mit der Klaviatur als einziger Ausnahme. Schrift wächst mit der Systemeinstellung.
 5. **Hell und dunkel gleichwertig.** Beide Modi sind eigens abgestimmt, nicht invertiert. Im Dunkelmodus entsteht Tiefe durch hellere Flächen statt Schatten.
-6. **Klang ist Inhalt.** Ton und Bild laufen synchron (die klingende Note leuchtet). Keine Effektgeräusche, die man mit Übungstönen verwechseln könnte.
+6. **Klang ist Inhalt.** Ton und Bild laufen synchron (die klingende Note leuchtet). Kurze Töne bei Antworten regelt [ADR 0096](../decisions/0096-klang-instrumente-und-vortrag.md); sie sind abschaltbar und nie mit Übungstönen zu verwechseln.
+7. **Der nächste Schritt ist immer sichtbar.** „Prüfen“, Rückmeldung und „Weiter“ stehen in einer festen Leiste, die Hauptaktion einer Seite auf der Bühne.
 
 ## Farben
 
@@ -43,12 +54,16 @@ Ein violett-blaues Primär (Marke, Aktionen, „aktiv“), ein warmes Bernstein 
 | Richtig weich | `#E1F3EF` | `#0F2F29` | Hintergrund der Erfolgsleiste |
 | Falsch | `#C43A1E` | `#FF6B57` | Falsche Note, Fehlerleiste |
 | Falsch weich | `#FCEAE5` | `#3A1C16` | Hintergrund der Fehlerleiste |
+| Akzent weich | `#FFF1D6` | `#3A2B0F` | Hinterlegung für Serie und Belohnung |
+| Bühne | `#5B3FD9` → `#3F27A8` | `#4330B0` → `#2A1D78` | Verlauf der violetten Bühne |
+| Auf Bühne | `#FFFFFF` / `#E3DCFF` | `#FFFFFF` / `#D6CEFF` | Text und Nebentext auf der Bühne |
+| Unterkanten | je Farbe dunkler | je Farbe dunkler | `primaryEdge`, `accentEdge`, `successEdge`, `dangerEdge`, `surfaceEdge`: reiner Schmuck, nie das einzige Merkmal eines Zustands |
 
-Auf Richtig, Falsch und Akzent steht im Hellmodus Weiß (Akzent: dunkler Text), im Dunkelmodus der dunkle Grund.
+Auf Richtig, Falsch und Akzent steht im Hellmodus Weiß (Akzent: dunkler Text), im Dunkelmodus der dunkle Grund. Gelb bleibt der nächsten Note und Belohnungen vorbehalten.
 
 ### Prüfung
 
-- **Kontrast:** Alle 60 Farbpaare, die in den Screens vorkommen, mit zwei unabhängigen Mitteln berechnet: eigene Umsetzung der WCAG-Formel (relative Leuchtdichte) und `wcagContrast` aus [culori](https://culorijs.org/) 4.0.2. Beide Werte stimmen überein, alle Paare erfüllen die Grenze. Auswahl:
+- **Kontrast:** 42 Farbpaare aus `CONTRAST_PAIRS`, jeweils hell und dunkel, mit zwei unabhängigen Mitteln berechnet: eigene Umsetzung der WCAG-Formel (relative Leuchtdichte) und `wcagContrast` aus [culori](https://culorijs.org/) 4.0.2. Beide Werte stimmen überein, alle Paare erfüllen die Grenze. Auswahl:
 
 | Paar | Hell | Dunkel | Grenze |
 |---|---|---|---|
@@ -58,11 +73,14 @@ Auf Richtig, Falsch und Akzent steht im Hellmodus Weiß (Akzent: dunkler Text), 
 | Auf Primär / Primär | 6,7 : 1 | 5,9 : 1 | 4,5 |
 | Primär als Text auf Primär weich | 6,4 : 1 | 5,8 : 1 | 4,5 |
 | Richtig auf Fläche | 5,5 : 1 | 9,0 : 1 | 4,5 |
-| Richtig auf Richtig weich | 4,7 : 1 | 6,4 : 1 | 4,5 |
+| Richtig auf Richtig weich | 4,7 : 1 | 7,5 : 1 | 4,5 |
 | Falsch auf Fläche | 5,3 : 1 | 6,2 : 1 | 4,5 |
-| Falsch auf Falsch weich | 4,5 : 1 | 5,8 : 1 | 4,5 |
+| Falsch auf Falsch weich | 4,5 : 1 | 5,5 : 1 | 4,5 |
 | Akzent als Text auf Fläche | 6,2 : 1 | 11,4 : 1 | 4,5 |
 | Linie kräftig auf Fläche | 3,5 : 1 | 3,8 : 1 | 3 |
+| Nebentext auf Bühne (heller Rand) | 5,1 : 1 | 6,2 : 1 | 4,5 |
+| Gelbe Note auf Bühne (heller Rand) | 3,3 : 1 | 5,7 : 1 | 3 |
+| Umriss der gelben Note auf Grund | 3,1 : 1 | 6,7 : 1 | 3 |
 
 - **Farbfehlsichtigkeit:** Richtig und Falsch mit den Machado-Matrizen von culori simuliert (Protanopie, Deuteranopie, Tritanopie) und den Abstand in OKLab gemessen. Der erste Entwurf mit klassischem Grün und Rot lag bei Deuteranopie bei 0,04 (hell) bzw. 0,03 (dunkel), also kaum unterscheidbar. Mit Blaugrün und Rotorange sind es 0,12 bzw. 0,12, bei den anderen Formen 0,13 bis 0,37. Die Bedeutung hängt trotzdem nie an der Farbe allein (Symbol, Text, Haptik).
 - **Seit P1.06** prüft `packages/ui/src/tokens.test.ts` bei jedem Push alle Paare aus `CONTRAST_PAIRS` (eigene Formel, culori als Gegenprobe) und den Abstand Richtig/Falsch bei Farbfehlsichtigkeit. Die Hervorhebungsfarben im Notenbild sind Richtig, Falsch und Primär; ein Test der App prüft, dass `packages/notation` dieselben Werte nutzt.
@@ -91,16 +109,17 @@ Gründe für Figtree: freundlich-geometrisch und gut lesbar, korrektes großes �
 
 | Stufe | Größe | Stärke | Beispiel |
 |---|---|---|---|
-| Display | 34 (40) | 800 | „Lektion geschafft!“ |
-| Titel 1 | 28 (34) | 800 | Bildschirmtitel |
-| Titel 2 | 22 (28) | 700 | Aufgabenstellung, Feedback |
-| Titel 3 | 18 (24) | 700 | Abschnitte |
+| Aussage | 52 (60) | 800, −0,025 em | Satz neben der Einrichtung auf breiten Fenstern |
+| Display | 34 (40) | 800 | Titel auf breiten Fenstern, Ergebnis im Ring |
+| Titel 1 | 28 (34) | 800 | Seitentitel, „Lektion geschafft!“ |
+| Titel 2 | 22 (28) | 700 | Aufgabenstellung, Rückmeldung, Abschnitte |
+| Titel 3 | 18 (24) | 700 | Karten, kleinere Abschnitte |
 | Text | 17 (24) | 400 | Fließtext, Antworten |
 | Klein | 15 (20) | 600 | Zahlen, Hinweise |
 | Fußnote | 13 (18) | 400 | Nebeninfos |
 | Überzeile | 12 (16) | 700, Großbuchstaben, +0,08 em | „INTERVALLE BILDEN“ |
 
-Alle Texte skalieren mit der Systemschrift. Layouts müssen bei 200 % lesbar bleiben (umbrechen statt abschneiden).
+Alle Texte skalieren mit der Systemschrift. Layouts müssen bei 200 % lesbar bleiben (umbrechen statt abschneiden). Im Web verhindert `text-wrap-style`, dass ein einzelnes Wort in der letzten Zeile steht, und bricht Überschriften gleichmäßig um.
 
 **Musikzeichen:**
 
@@ -112,17 +131,17 @@ Alle Texte skalieren mit der Systemschrift. Layouts müssen bei 200 % lesbar ble
 
 ## Formen, Abstände, Ebenen
 
-- **Abstände:** Raster von 4 pt: 4, 8, 12, 16, 24, 32, 48. Bildschirmrand 20 pt. Auf Tablet und Web ist der Inhalt höchstens 560 pt breit und zentriert.
-- **Radien:** 8 Markierungen, 12 Eingaben, 16 Knöpfe und Antworten, 20 Karten, 28 Blätter von unten, rund für Chips und Lernpfad-Knoten.
-- **Ebenen:** Im Hellmodus weiche, leicht violett getönte Schatten. Im Dunkelmodus keine Schatten, höhere Ebenen sind heller.
-- **Touch-Ziele:** mindestens 48 × 48 pt, Hauptknöpfe 56 pt hoch und so breit wie der Inhalt.
-- **Symbole:** Linien-Symbole mit 2 pt Strich und runden Enden, gefüllt für den aktiven Tab. Eigener kleiner Satz in `packages/ui` (`Icon`), dieselben Zeichnungen wie in den Entwürfen. Bibliotheken in P1.06 geprüft und verworfen:
+- **Abstände:** Raster von 4 pt: 4, 8, 12, 16, 24, 32, 48. Bildschirmrand 20 pt.
+- **Breiten:** Bis 900 pt ist der Inhalt höchstens 560 pt breit und zentriert. Ab 900 pt steht die Navigation links, der Inhalt wird bis 920 pt breit und bekommt zwei Spalten oder eine Randspalte von 344 pt. Lektionen und Einrichtung behalten eine schmale Lesespalte, nur ihre Leiste nutzt die Breite.
+- **Radien:** 8 Markierungen, 12 Eingaben, 16 Knöpfe und Antworten, 20 Karten, 28 Bühnen und Blätter von unten, rund für Chips und Schalter.
+- **Tasten:** 4 pt Unterkante, 3 pt Weg beim Antippen, 1 pt Anheben unter dem Mauszeiger (`KEY`).
+- **Ebenen:** Im Hellmodus weiche, leicht violett getönte Schatten unter ruhigen Karten. Im Dunkelmodus keine Schatten, höhere Ebenen sind heller. Was sich antippen lässt, hat eine Unterkante statt eines Schattens.
+- **Touch-Ziele:** mindestens 48 × 48 pt, Hauptknöpfe 56 pt hoch. Einzige Ausnahme sind die Tasten der Klaviatur: Weiße Tasten sind mindestens 44 pt (Finger) bzw. 32 pt (Maus) breit, damit der ganze Ausschnitt ohne Schieben zu sehen ist. Größere Tasten stehen unter „Anpassen“.
+- **Symbole:** Linien-Symbole mit 2 pt Strich und runden Enden, gefüllt für den aktiven Tab. Eigener kleiner Satz in `packages/ui` (`Icon`). Bibliotheken in P1.06 geprüft und verworfen:
   - Phosphor (MIT) hat Musik-Symbole und Füllvarianten. Einzelimporte liefern aber TypeScript-Quelltext, der unsere strengen Typregeln verletzt (`exactOptionalPropertyTypes`). Der Gesamtimport zieht alle rund 1.500 Symbole ins Bundle, weil Metro hier nicht tree-shaked.
   - Lucide (ISC) hat nur Linien und dasselbe Problem mit dem Gesamtimport.
 
 ## Bewegung
-
-Die Leinwand zeigt alle Animationen in Schleife, mit Schalter für die reduzierte Fassung.
 
 **Werte** (Umsetzung mit Reanimated 4):
 
@@ -134,7 +153,7 @@ Die Leinwand zeigt alle Animationen in Schleife, mit Schalter für die reduziert
 | Feier | bis 900 ms, danach Ruhe |
 | Feder „sanft“ | Dämpfung 20, Steifigkeit 180 |
 | Feder „federnd“ (Feedback) | Dämpfung 12, Steifigkeit 220 |
-| Feder „straff“ (Ziehen von Noten) | Dämpfung 28, Steifigkeit 420 |
+| Feder „straff“ (Tasten) | Dämpfung 28, Steifigkeit 420 |
 | Kurve hinein | `cubic-bezier(0.22, 1, 0.36, 1)` |
 | Kurve hinaus | `cubic-bezier(0.55, 0, 1, 0.45)` |
 | Kurve durch | `cubic-bezier(0.65, 0, 0.35, 1)` |
@@ -143,60 +162,57 @@ Die Leinwand zeigt alle Animationen in Schleife, mit Schalter für die reduziert
 
 | Moment | Bewegung | Reduziert |
 |---|---|---|
-| Antippen | Knopf auf 96 %, Feder zurück | kurz abdunkeln |
-| Richtig | Note wird blaugrün, Haken springt auf, Ring breitet sich aus, Leiste gleitet von unten herein | Überblenden |
-| Falsch | sanftes Kopfschütteln der Antwort (400 ms, abklingend), Farbwechsel, Leiste gleitet herein. Nie rot blinkend | nur Farbwechsel |
-| Fortschritt | Balken wächst mit leichtem Überschwingen, Funke an der Spitze | springt auf den neuen Wert |
-| Nächste Lektion | Knoten „atmet“ (2,4 s). Einzige Dauerschleife | steht still |
-| Lektion geschafft | Pokal springt auf, Noten fliegen als Konfetti, XP zählen hoch | Überblenden |
-| Wiedergabe | Die klingende Note leuchtet, ein Abspielstrich läuft mit. Geplant auf der Audio-Uhr, nicht per Timer ([ADR 0006](../decisions/0006-audio-grundlage.md)) | nur die Farbe |
-| Nächste Aufgabe | Alte Aufgabe gleitet 28 pt hinaus, neue herein | Überblenden in 150 ms |
+| Antippen | Taste sinkt 3 pt auf ihre Kante und federt zurück; Flächen ohne Kante gehen auf 96 % | kurz abdunkeln |
+| Richtig | Antwort wird blaugrün, Leiste gleitet 28 pt herein, Haken springt auf, die Note im Fortschritt hüpft | Farbwechsel |
+| Falsch | dasselbe in Rotorange, die richtige Taste springt hoch. Kein Wackeln, nie rot blinkend | Farbwechsel |
+| Nächste Aufgabe | gleitet 28 pt herein und ist dabei sofort bedienbar | steht sofort da |
+| Fortschritt | die Notenlinien färben sich bis zur nächsten Note | springt auf den neuen Wert |
+| Lektion geschafft | der Ring füllt sich, Noten fliegen einmal 900 ms als Konfetti | Ring gefüllt, kein Konfetti |
+| Höraufgabe | die Notenlinien hinter dem Knopf schwingen wie Saiten, solange es klingt | Linien werden heller |
+| Mittippen | die gelbe Taste sinkt bei jedem Schlag ein und leuchtet kurz auf | nur das Leuchten |
+| Echte Stücke | eine gelbe Marke folgt der klingenden Stelle, geplant auf der Audio-Uhr ([ADR 0006](../decisions/0006-audio-grundlage.md)) | gleich, die Marke wechselt ohnehin ohne Gleiten |
+| Einrichtung | die Noten der Tonleiter lassen sich anspielen, die Linien schwingen 900 ms nach | nur Farbwechsel |
 
-**Bewegung reduzieren:** folgt der Systemeinstellung (`AccessibilityInfo` von React Native, reagiert auf Änderungen während die App läuft; im Web `prefers-reduced-motion`) und lässt sich in der App zusätzlich einschalten. Dann gibt es keine Bewegung über größere Strecken, kein Wackeln, keine Schleifen und kein Konfetti, nur Überblenden bis 150 ms und Farbwechsel.
+**Dauerschleifen** gibt es vier: die gelbe Note auf dem Lernpfad und auf dem ersten Bildschirm (2,4 s), die Notenlinien einer Höraufgabe, solange sie klingt, und das gelbe Licht auf dem Startbildschirm im Web, solange die App lädt. Weitere sind nicht vorgesehen.
 
-**Haptik** (`expo-haptics`, in den Einstellungen abschaltbar). Im Web vibriert expo-haptics 57 über den Browser, wo das Gerät es kann (Android-Browser, auf iOS Safari über einen Umweg), am Desktop gar nicht:
+**Text nicht einblenden:** Halb durchsichtiger Text verfehlt während der Blende den Kontrast. Blöcke gleiten deshalb höchstens herein.
+
+**Bewegung reduzieren:** folgt der Systemeinstellung (`AccessibilityInfo` von React Native, reagiert auf Änderungen während die App läuft; im Web `prefers-reduced-motion`) und lässt sich in der App zusätzlich einschalten. Dann gibt es keine Bewegung über Strecken, keine Schleifen und kein Konfetti, nur Überblenden bis 150 ms und Farbwechsel.
+
+**Haptik** (`expo-haptics`, in den Einstellungen abschaltbar). Im Web vibriert sie über den Browser, wo das Gerät es kann, am Desktop gar nicht:
 
 - Antippen von Antworten und Tasten: leichter Impuls
 - Richtig: Erfolgs-Rückmeldung
 - Falsch: Warn-Rückmeldung. Sie ist kürzer als die Fehler-Rückmeldung (im Web zwei statt drei Impulse) und passt zum Prinzip „ermutigend“.
 
-**Klang:** keine Effektgeräusche. Ob eine Lektion mit einer kurzen Kadenz auf dem Klavier endet, prüfen wir mit der ersten Lektion (P1.20). Sie wäre Inhalt, kein Effekt.
+**Klang:** Die Gestaltung fügt keine Geräusche hinzu. Töne bei Antworten und ihre Abschaltung regelt [ADR 0096](../decisions/0096-klang-instrumente-und-vortrag.md).
 
-## Logo-Entwurf
+## Marke
 
-![App-Symbol](bilder/logo-app-symbol.svg)
+![App-Symbol](../../apps/mobile/public/icon-192.png)
 
-- **Idee:** Zwei verbundene Noten bilden ein H. Der Balken ist der Querstrich und steigt an. Die zweite Note in Akzentfarbe steht für die zweite Stimme: zwei Stimmen, ein Klang.
-- **Dateien:** [App-Symbol](bilder/logo-app-symbol.svg), [Zeichen ohne Fläche](bilder/logo-zeichen.svg). Wortmarke: Zeichen links, „Harmonia“ in Figtree 800 mit −0,02 em Laufweite.
-- **Kleinste Größe:** 16 px (geprüft bei 16, 32, 64 und 160 px, auf hellem und dunklem Grund).
-- **Vor dem Store:** Die Store-Symbole brauchen eine quadratische Fläche ohne Rundung (iOS rundet selbst) und unter Android eine adaptive Variante mit Schutzzone. Das entsteht mit dem Namen in P0.03, zusammen mit der Markenrecherche für Wort und Zeichen.
+- **Idee:** Zwei verbundene Noten bilden ein H. Der Balken ist der Querstrich und steigt an. Die zweite Note in Akzentfarbe steht für die zweite Stimme: zwei Stimmen, ein Klang. Dahinter läuft das Notenband.
+- **Eine Quelle:** `tools/brand/art.mjs` zeichnet alles aus dem [Zeichen](bilder/logo-zeichen.svg) und den Farbtokens. `pnpm brand:build` erzeugt daraus die Symbole für iOS (hell, dunkel, eingefärbt), Android (adaptiv, einfarbig, Benachrichtigung) und Browser, das Startbild, das Web-Manifest und die Startseite im Web. Nach einer Änderung des App-Namens in `config/betreiber.json`, der Farben oder in `tools/brand` neu ausführen; `tools/brand/brand.test.mjs` meldet ein veraltetes Manifest, eine veraltete Startseite und fehlende oder falsch große Bilder.
+- **Wortmarke:** Zeichen links, App-Name in Figtree 800 mit −0,02 em Laufweite (`Logo` in `packages/ui`).
+- **Kleinste Größe:** 16 px (geprüft bei 16, 32, 64 und 160 px, auf hellem und dunklem Grund). Das Browser-Symbol verzichtet dafür auf das Notenband.
 
 ## Kern-Screens
 
-Alle Screens auf der [Design-Leinwand](https://claude.ai/artifact/EP3RA5PQr2hNtn9dPhwEk6), Größe 390 × 844 pt. Notenbilder darin zeichnet die eigene Engine. Preise sind Platzhalter, weil sie aus dem Store kommen.
-
-![Onboarding, Lernpfad, Übungen](bilder/design-screens-1.png)
-
-![Feedback, Ergebnis, Profil, Paywall](bilder/design-screens-2.png)
-
-![Dunkelmodus: Lernpfad, Feedback, Tutor](bilder/design-screens-dunkel.png)
-
 | Screen | Entscheidungen |
 |---|---|
-| **Onboarding** | Eine Frage pro Screen, Fortschritt in 7 Segmenten (Ablauf aus P2.09). Große Antwortkarten mit Symbol und Untertitel. |
-| **Lernpfad** | Knoten auf einer geschwungenen Linie, jeweils **mit Titel und Stand**. Das hilft bei der Orientierung und mit dem Screenreader. Der aktuelle Knoten ist größer, hat einen Ring für den Fortschritt und einen Knopf „Weiter“. Oben: Stufe, Serie, Tagesziel. Abschnittskarte mit Leitfaden. |
-| **Übung: Noten setzen** | Notensystem in einer Karte mit 14 pt je Zwischenraum. Die Antwortspalte ist hinterlegt, damit klar ist, wo die Note hingehört. Vorzeichenleiste mit allen fünf Zeichen, „Anhören“ in der Karte. „Prüfen“ unten. |
-| **Übung: Hören** | Großer Abspielknopf, Wiedergabe „Zusammen“ oder „Nacheinander“, Antworten 2 × 2. Darunter „Gerade nicht hören“ mit Kopfhörer-Symbol (F12, [ADR 0006](../decisions/0006-audio-grundlage.md)). |
-| **Übung: Klaviatur** | Klaviatur c¹ bis e² am unteren Rand (Daumen). Gewählte Tasten mit Tonnamen, darüber zeigt das Notenbild die Eingabe sofort. Schwarze Tasten tragen für den Screenreader beide Namen (cis¹ oder des¹). Die Schreibweise legt die Übung fest (P1.18). |
-| **Feedback** | Leiste von unten in Richtig- bzw. Falsch-Farbe: Symbol, Überschrift, ein Satz mit Begründung (Stammtöne und Halbtöne). „Warum?“ öffnet den Tutor mit dem Kontext der Aufgabe. Das Notenbild bleibt sichtbar. |
-| **Lektionsergebnis** | XP mit Aufschlüsselung (Werte aus [motivation-und-social.md](motivation-und-social.md): 10 + 5 ab 90 % + 3 ohne Hinweise), Genauigkeit, Zeit, Serie mit Wochenansicht. „Fehler ansehen“ als zweite Aktion. |
-| **Profil und Einstellungen** | Kennzahlen (Serie, XP, Liga als Dynamikzeichen, z. B. *mp*), Lernen (Tagesziel, Erinnerung, Sprache), Darstellung und Klang (Erscheinungsbild, Vibration, Bewegung reduzieren), Premium-Zeile. |
-| **Paywall** | Premium und Max umschaltbar, Leistungen aus [business-model.md](../business-model.md). Laufzeit, Preis und Verlängerung stehen klar da. „Käufe wiederherstellen“ oben. Kein Countdown, keine vorausgewählten Tricks ([monetarisierung.md](monetarisierung.md)). |
-| **Tutor-Chat** | Bezug zur Übung oben, Antworten mit Notenbeispiel und Abspielknopf, Quellenangabe, Vorschläge für die nächste Frage. Fachlich rechnet die Engine ([ADR 0002](../decisions/0002-ki-tutor-und-fachliche-korrektheit.md)). |
-
-Ein klickbarer Prototyp der Lektion entfällt. Das Übungs-Framework (P1.19) baut den echten Ablauf, das ist aussagekräftiger.
+| **Einrichtung** | Eine Frage pro Screen, große Antwortkarten. Auf der Bühne liegt eine Tonleiter, die man anspielen kann; ihre gelbe Note zeigt den Schritt. Auf breiten Fenstern steht links die Bühne mit einem Satz zur App, rechts die Frage. |
+| **Lernen** | Oben die Bühne „Heute lernen“ mit genau einem Knopf für die nächste Lektion, darunter der Lernpfad als Notensystem mit Titel und Stand je Einheit. Tagesziel, Einstufung und Filter stehen auf breiten Fenstern in der Randspalte. |
+| **Aufgabe** | Fortschritt als Melodie, Frage, Notenbild, Antworten. „Hinweis“ und „Prüfen“ stehen fest unten. Notennamen sind Klaviertasten, kurze Antworten stehen nebeneinander, lange untereinander. Auf dem Laptop zeigen Ziffern an den Antworten die passende Zifferntaste. |
+| **Höraufgabe** | Violette Bühne mit großem Abspielknopf, dahinter die schwingenden Notenlinien. „Gerade nicht hören“ bleibt sichtbar (F12, [ADR 0006](../decisions/0006-audio-grundlage.md)). |
+| **Eingabe** | Das Notenbild zeigt jede Eingabe sofort. Vorzeichen, Oktave und Löschen liegen als Tasten nebeneinander, die Klaviatur passt in die Breite. Schwarze Tasten tragen für den Screenreader beide Namen (cis¹ oder des¹). |
+| **Rückmeldung** | Leiste in Richtig- bzw. Falsch-Farbe mit Symbol, Überschrift, Begründung und „Weiter“ an derselben Stelle wie „Prüfen“. Notenbild, Antworten und der Unterschied zur eigenen Antwort bleiben auf dem Laptop zusammen sichtbar. |
+| **Ergebnis** | Bühne mit Ring, Satz und Belohnungen, darunter Können je Fähigkeit und Zahlen. Die nächste Lektion steht als Knopf in der Leiste. |
+| **Üben** | Eine Bühne für den gemischten Übungssatz, darunter die Themen als gleich große Karten. |
+| **Profil** | Bühne mit Name, Ziel und Anmeldung, darunter Kennzahlen als Kacheln und Einstellungen als Listen. |
+| **Kaufseite** | Leistungen, Laufzeit, Preis und Verlängerung stehen klar da, „Käufe wiederherstellen“ ist sichtbar. Kein Countdown, keine vorausgewählten Tricks ([monetarisierung.md](monetarisierung.md)). |
 
 ## Offen
 
-- Name und Marke (P0.03, F16): Das Logo ist ein Entwurf für den Arbeitstitel.
-- Prüfung auf echten Geräten: Lesbarkeit der Schrift, Haptik, Bewegung (mit den Gerätetests aus P1.06).
+- Name und Marke (P0.03, F16): Der Name ist ein Arbeitstitel. Nach der Entscheidung genügt `pnpm brand:build`.
+- Prüfung in Safari und auf echten Geräten: Lesbarkeit der Schrift, Haptik, Bewegung, Symbol und Startbild in nativen Builds.
+- Eindruck echter Lernender: Bisher hat nur Claude die Gestaltung bewertet.
