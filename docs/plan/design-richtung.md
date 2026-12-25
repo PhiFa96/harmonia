@@ -196,6 +196,7 @@ Alle Texte skalieren mit der Systemschrift. Layouts müssen bei 200 % lesbar ble
 
 - **Idee:** Zwei verbundene Noten bilden ein H. Der Balken ist der Querstrich und steigt an. Die zweite Note in Akzentfarbe steht für die zweite Stimme: zwei Stimmen, ein Klang. Dahinter läuft das Notenband.
 - **Eine Quelle:** `tools/brand/art.mjs` zeichnet alles aus dem [Zeichen](bilder/logo-zeichen.svg) und den Farbtokens. `pnpm brand:build` erzeugt daraus die Symbole für iOS (hell, dunkel, eingefärbt), Android (adaptiv, einfarbig, Benachrichtigung) und Browser, das Startbild, das Web-Manifest und die Startseite im Web. Nach einer Änderung des App-Namens in `config/betreiber.json`, der Farben oder in `tools/brand` neu ausführen; `tools/brand/brand.test.mjs` meldet ein veraltetes Manifest, eine veraltete Startseite und fehlende oder falsch große Bilder.
+- **E-Mail mit dem Anmeldecode:** `tools/brand/email.mjs` erzeugt `supabase/templates/email-code.html` aus App-Name, Farbtokens und Texten (`emailCode` in `packages/i18n`), ebenfalls mit `pnpm brand:build`. Der Code steht auf einer Taste vor dem Notenband, darunter dieselbe Anweisung auf Deutsch und Englisch. Mailprogramme laden Bilder und Schriften nicht von selbst, deshalb kommt die Vorlage ohne beides und ohne Links aus.
 - **Wortmarke:** Zeichen links, App-Name in Figtree 800 mit −0,02 em Laufweite (`Logo` in `packages/ui`).
 - **Kleinste Größe:** 16 px (geprüft bei 16, 32, 64 und 160 px, auf hellem und dunklem Grund). Das Browser-Symbol verzichtet dafür auf das Notenband.
 
@@ -212,7 +213,7 @@ Alle Texte skalieren mit der Systemschrift. Layouts müssen bei 200 % lesbar ble
 | **Ergebnis** | Bühne mit Ring, Satz und Belohnungen, darunter Können je Fähigkeit und Zahlen. Die nächste Lektion steht als Knopf in der Leiste. |
 | **Üben** | Eine Bühne für den gemischten Übungssatz, darunter die Themen als gleich große Karten. |
 | **Profil** | Bühne mit Name, Ziel und Anmeldung, darunter Kennzahlen als Kacheln und Einstellungen als Listen. |
-| **Kaufseite** | Leistungen, Laufzeit, Preis und Verlängerung stehen klar da, „Käufe wiederherstellen“ ist sichtbar. Kein Countdown, keine vorausgewählten Tricks ([monetarisierung.md](monetarisierung.md)). |
+| **Kaufseite** | Leistungen, Laufzeit, Preis und Verlängerung stehen klar da, „Käufe wiederherstellen“ ist sichtbar. Beide Laufzeiten liegen als Tasten nebeneinander, der volle Preis ist die größte Zahl. Umgerechneter Monatspreis und Ersparnis erscheinen nur, wenn der Anbieter Betrag und Währung liefert; der Monatspreis wird auf-, die Ersparnis abgerundet. Vorausgewählt ist das kürzere Abo. Gekauft wird nur in der festen Leiste, daneben steht immer ein ruhiger Rückweg. Kein Countdown, keine vorausgewählten Tricks ([monetarisierung.md](monetarisierung.md)). |
 
 ## Website
 

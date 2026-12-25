@@ -3055,6 +3055,12 @@ export const de = {
     accountOnly:
       'Gäste werden nicht erfasst. Die freiwillige Wahl ist nach der Anmeldung und rechtlichen Freigabe verfügbar.',
   },
+  /** Anmeldecode per E-Mail, siehe tools/brand/email.mjs */
+  emailCode: {
+    intro: 'Dein Code für die E-Mail-Anmeldung',
+    enter: 'Gib den sechsstelligen Code in {{app}} ein. Teile ihn mit niemandem.',
+    ignore: 'Falls du keine Anmeldung angefordert hast, kannst du diese E-Mail ignorieren.',
+  },
   startScreen: {
     slow: 'Das Laden dauert länger als üblich. Prüfe deine Internetverbindung und lade die Seite neu.',
     script: 'Diese App braucht JavaScript. Schalte es in den Einstellungen deines Browsers ein.',

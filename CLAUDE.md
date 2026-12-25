@@ -333,7 +333,7 @@ Technische Umsetzung auf `codex/p3-02-adaptive-selection`; Übergabe: `docs/plan
 
 - `pnpm website:build`, `pnpm store:prepare`, `pnpm store:capture`, `pnpm check:storefront` und `pnpm check:storefront:release`: statische DE/US/UK-Seiten neben dem Expo-Export, privates Store-Prüfpaket und tatsächliche lokale Web-Referenzaufnahmen. Freigaben bleiben getrennt; siehe P2.24/ADR 0024.
 
-- `pnpm brand:build`: Symbole für iOS, Android und Browser, Startbild, Web-Manifest und HTML-Rahmen aus `tools/brand`, Farbtokens und App-Name erzeugen. Nach Änderung an einem davon neu ausführen und die Dateien einchecken; in der Cloud mit `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/opt/pw-browsers/chromium`.
+- `pnpm brand:build`: Symbole für iOS, Android und Browser, Startbild, Web-Manifest, HTML-Rahmen und die E-Mail mit dem Anmeldecode (`supabase/templates/email-code.html`) aus `tools/brand`, Farbtokens, Texten und App-Name erzeugen. Nach Änderung an einem davon neu ausführen und die Dateien einchecken; in der Cloud mit `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/opt/pw-browsers/chromium`.
 
 - `pnpm check:beta` / `pnpm check:beta:start --platform ios|android|web`, `pnpm beta:build:web`, `pnpm beta:serve:web`, `pnpm beta:access`, `pnpm beta:report` und `pnpm beta:test:web`: getrennte Beta-Vorbereitung, tatsächlich gesperrter Start ohne Abnahmen, private Zugänge/Journal/Berichte und synthetische Browser-Fixtures. Keine externe Verteilung oder Einladungen automatisch. Siehe P2.25/ADR 0025.
 

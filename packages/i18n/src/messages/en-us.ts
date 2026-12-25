@@ -2993,6 +2993,11 @@ export const enUS = {
     accountOnly:
       'Guests are not tracked. The optional choice becomes available after sign-in and legal approval.',
   },
+  emailCode: {
+    intro: 'Your email sign-in code',
+    enter: 'Enter the six-digit code in {{app}}. Do not share it with anyone.',
+    ignore: 'If you did not request a sign-in, you can ignore this email.',
+  },
   startScreen: {
     slow: 'Loading is taking longer than usual. Check your internet connection and reload the page.',
     script: 'This app needs JavaScript. Turn it on in your browser settings.',

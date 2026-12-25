@@ -40,7 +40,7 @@ async function codeFor(email) {
     if (message) {
       messages.push(message.ID);
       const detail = await (await fetch(new URL('/api/v1/message/' + message.ID, mail))).json();
-      const token = /<h2>(\d{6})<\/h2>/.exec(detail.HTML)?.[1];
+      const token = /<h2[^>]*>\s*(\d{6})\s*<\/h2>/.exec(detail.HTML)?.[1];
       assert.ok(token, 'Die Vorlage enthält einen sechsstelligen Code.');
       return { token, html: detail.HTML };
     }
