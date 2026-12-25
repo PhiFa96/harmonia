@@ -1,4 +1,5 @@
 import { SPACE } from '@harmonia/ui';
+import type { IconName } from '@harmonia/ui/native';
 import { AppText, Button, Card, Icon, useUiTheme } from '@harmonia/ui/native';
 import { StyleSheet, View } from 'react-native';
 
@@ -6,6 +7,8 @@ export interface ProblemCardProps {
   readonly text: string;
   /** Was jetzt hilft, z. B. den bestätigten Stand neu laden */
   readonly action?: {
+    /** Standard: Neu laden */
+    readonly icon?: IconName;
     readonly label: string;
     readonly disabled: boolean;
     readonly onPress: () => void;
@@ -29,7 +32,7 @@ export function ProblemCard({ text, action }: ProblemCardProps) {
         <Button
           size="medium"
           variant="secondary"
-          icon="refresh"
+          icon={action.icon ?? 'refresh'}
           label={action.label}
           disabled={action.disabled}
           onPress={action.onPress}

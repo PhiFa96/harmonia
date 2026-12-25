@@ -1,8 +1,7 @@
 import { SPACE } from '@harmonia/ui';
 import type { IconName } from '@harmonia/ui/native';
-import { AppText, Chip, useUiTheme } from '@harmonia/ui/native';
+import { AppText, Chip } from '@harmonia/ui/native';
 import type { ReactNode, RefObject } from 'react';
-import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ViewInstance } from 'react-native';
 import { Platform, StyleSheet, View } from 'react-native';
@@ -12,6 +11,7 @@ import { BannerStage, BannerTitle } from './banner-stage';
 import type { DuelGame } from './duel-hud';
 import { VersusBar } from './duel-hud';
 import { useServerClock } from './use-server-clock';
+import { useWanderingNote } from './use-wandering-note';
 
 /** Die eigene Stimme steigt, … */
 const OWN: readonly BannerNote[] = [0, 2, 4, 5, 7].map((position, index, all) => ({
@@ -33,9 +33,6 @@ export const KIND_ICONS: Readonly<Record<DuelGame['kind'], IconName>> = {
   ghost: 'play',
 };
 
-/** So lange (ms) bleibt die gelbe Note beim Warten auf einem Ton. */
-const STEP = 600;
-
 /** Noch kein Gegenüber: Nur die eigene Stimme ist da, die gelbe Note wandert durch sie hindurch. */
 export function DuelWait({
   title,
@@ -46,17 +43,7 @@ export function DuelWait({
   readonly text: string;
   readonly action?: ReactNode;
 }) {
-  const { reduceMotion } = useUiTheme();
-  const [current, setCurrent] = useState(0);
-  useEffect(() => {
-    if (reduceMotion) return;
-    const timer = setInterval(() => {
-      setCurrent((index) => (index + 1) % OWN.length);
-    }, STEP);
-    return () => {
-      clearInterval(timer);
-    };
-  }, [reduceMotion]);
+  const current = useWanderingNote(OWN.length);
   return (
     <BannerStage
       notes={OWN.map((note, index) => ({ ...note, accent: index === current }))}

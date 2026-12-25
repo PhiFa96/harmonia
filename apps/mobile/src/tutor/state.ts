@@ -47,6 +47,8 @@ interface State {
   accountError: boolean;
   conversations: TutorConversation[];
   listNext: string | null;
+  listLoading: boolean;
+  listError: boolean;
   older: number | null;
   loading: boolean;
 }
@@ -65,11 +67,15 @@ const initial = (): State => ({
   accountError: false,
   conversations: [],
   listNext: null,
+  listLoading: false,
+  listError: false,
   older: null,
   loading: false,
 });
 export const useTutor = create<State>(() => initial());
 let generation = 0;
+/** Die Liste lädt unabhängig vom offenen Gespräch; nur ein Kontowechsel verwirft sie. */
+let listGeneration = 0;
 const controllers = new Set<AbortController>();
 let active: AbortController | null = null;
 const valid = (actor: string | null, token: number) =>
@@ -81,6 +87,7 @@ export function resetTutor() {
   controllers.clear();
   active = null;
   generation++;
+  listGeneration++;
   const preserve = old.actor === null && old.entry?.owner === null;
   useTutor.setState({
     ...initial(),
@@ -170,15 +177,16 @@ export async function loadTutorAccount() {
 export async function loadTutorConversations(more = false) {
   ensureTutorActor();
   const actor = tutorActor(),
-    token = generation,
     state = useTutor.getState();
-  if (!actor || state.loading || (more && !state.listNext)) return;
-  useTutor.setState({ loading: true, error: null });
+  if (!actor || state.listLoading || (more && !state.listNext)) return;
+  const token = ++listGeneration;
+  const current = () => actor === tutorActor() && token === listGeneration;
+  useTutor.setState({ listLoading: true, listError: false });
   try {
     const page = tutorConversationsSchema.parse(
       await tutorTransport.json(more ? '?before=' + String(state.listNext) : ''),
     );
-    if (valid(actor, token))
+    if (current())
       useTutor.setState({
         conversations: more
           ? [
@@ -189,10 +197,10 @@ export async function loadTutorConversations(more = false) {
             ]
           : page.conversations,
         listNext: page.next,
-        loading: false,
+        listLoading: false,
       });
-  } catch (error) {
-    if (valid(actor, token)) useTutor.setState({ loading: false, error: codeOf(error) });
+  } catch {
+    if (current()) useTutor.setState({ listLoading: false, listError: true });
   }
 }
 export async function openTutorConversation(id: string) {
@@ -404,10 +412,16 @@ export async function deleteTutorConversation(id: string) {
   if (!actor) return;
   if (useTutor.getState().conversationId === id) stopTutor();
   await tutorTransport.json('?conversationId=' + encodeURIComponent(id), 'DELETE');
+  if (actor !== tutorActor()) return;
+  // Eine Liste, die noch unterwegs ist, enthielte das gelöschte Gespräch womöglich wieder.
+  listGeneration++;
+  useTutor.setState((state) => ({
+    conversations: state.conversations.filter((c) => c.id !== id),
+    listLoading: false,
+  }));
   if (valid(actor, token)) {
     const state = useTutor.getState();
     useTutor.setState({
-      conversations: state.conversations.filter((c) => c.id !== id),
       loading: false,
       accountLoading: false,
       ...(state.conversationId === id

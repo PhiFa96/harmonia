@@ -61,6 +61,7 @@ export const ICON_NAMES = [
   'refresh',
   'pencil',
   'eraser',
+  'trash',
   'sliders',
   'mail',
   'document',
@@ -429,6 +430,14 @@ function shape(name: IconName, line: Line, color: ColorValue, filled: boolean) {
           d="M4 20l1-4.3L16.3 4.4a2 2 0 0 1 2.8 0l.5.5a2 2 0 0 1 0 2.8L8.3 19zM14 6.7l3.3 3.3"
           {...line}
         />
+      );
+    case 'trash':
+      return (
+        <>
+          <Path d="M4.5 7h15M9 7V5.2A1.2 1.2 0 0 1 10.2 4h3.6A1.2 1.2 0 0 1 15 5.2V7" {...line} />
+          <Path d="M6.5 7l.8 11.1A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.9L17.5 7" {...line} />
+          <Path d="M10.3 11v5M13.7 11v5" {...line} />
+        </>
       );
     case 'eraser':
       return (

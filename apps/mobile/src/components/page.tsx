@@ -26,6 +26,8 @@ export interface PageProps {
   readonly headerSpread?: boolean;
   /** Steht unter der Kopfzeile fest, z. B. Uhr und Punkte eines Spiels */
   readonly pinned?: ReactNode;
+  /** In der Leiste unten steht ein Eingabefeld; sie bleibt deshalb auch bei offener Tastatur stehen. */
+  readonly dockFixed?: boolean;
   /** Meldet, wie weit die Seite gescrollt ist (pt) */
   readonly onOffset?: (offset: number) => void;
   readonly children: ReactNode;
@@ -39,6 +41,7 @@ export function Page({
   spread = false,
   headerSpread = spread,
   pinned,
+  dockFixed = false,
   onOffset,
   children,
 }: PageProps) {
@@ -51,7 +54,7 @@ export function Page({
   return (
     <>
       {standalone ? <PageHeader title={title} hidden={titleHidden} spread={headerSpread} /> : null}
-      <DockFrame inset={inset}>
+      <DockFrame inset={inset} fixed={dockFixed}>
         {pinned === undefined ? null : (
           <View style={[styles.pinned, { borderBottomColor: colors.border }]}>
             <View style={[styles.content, wide && spread ? styles.contentWide : null]}>
@@ -75,8 +78,9 @@ export function Page({
             pinned === undefined ? null : styles.containerBelowPinned,
             inset ? { paddingBottom: SPACE.xxxl + inset } : null,
           ]}
-          // Eigene Seiten lassen sich im Web sofort mit den Pfeiltasten scrollen.
-          {...(Platform.OS === 'web' && standalone ? { tabIndex: 0 } : {})}
+          // Eigene Seiten und Gespräche lassen sich im Web mit den Pfeiltasten scrollen, auch wenn
+          // gerade kein Bedienelement darin steht.
+          {...(Platform.OS === 'web' && (standalone || dockFixed) ? { tabIndex: 0 } : {})}
         >
           <View style={[styles.content, wide && spread ? styles.contentWide : null]}>
             {children}
