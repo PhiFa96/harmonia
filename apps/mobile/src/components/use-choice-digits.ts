@@ -32,8 +32,8 @@ export function useChoiceDigits(
       event.preventDefault();
       current.current.select(value);
       const element = group.current as unknown as HTMLElement | null;
-      const keys = element?.querySelectorAll<HTMLElement>('[role="radio"]');
-      keys?.item(index).focus({ preventScroll: true });
+      const keys = element?.querySelectorAll<HTMLElement>('[role="radio"], [role="button"]') ?? [];
+      Array.from(keys)[index]?.focus({ preventScroll: true });
     };
     element.addEventListener('keydown', keydown);
     return () => {

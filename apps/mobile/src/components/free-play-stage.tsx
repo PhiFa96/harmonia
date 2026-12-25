@@ -35,6 +35,7 @@ import Svg, { Text as SvgText } from 'react-native-svg';
 
 import { useMusicLocale } from '@/i18n';
 import { LiveText } from './game-hud';
+import { NoteNames } from './note-names';
 import { NoteGlow } from './quarter-note';
 import { F_CLEF, F_CLEF_POSITION, G_CLEF, G_CLEF_POSITION } from './scale-staff';
 import { useFinePointer } from './use-fine-pointer';
@@ -324,19 +325,13 @@ function FreePlayStaff({ play }: { readonly play: FreePlay }) {
           onAdjustNote={play.adjust}
         />
       </View>
-      <View aria-hidden testID="free-play-names" style={styles.names}>
-        {notes.map((note, index) => (
-          <View key={index} style={[styles.name, { left: center(index) }]}>
-            <MusicText
-              variant="small"
-              tone={index === shown ? 'onHero' : 'onHeroMuted'}
-              style={[styles.nameText, index === shown ? styles.nameNow : null]}
-            >
-              {pitchInputLabel(note, locale)}
-            </MusicText>
-          </View>
-        ))}
-      </View>
+      <NoteNames
+        testID="free-play-names"
+        names={notes.map((note) => pitchInputLabel(note, locale))}
+        center={center}
+        current={shown}
+        onStage
+      />
     </View>
   );
 }
@@ -379,9 +374,5 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.control,
   },
   glow: { position: 'absolute', opacity: 0.85 },
-  names: { height: 24 },
-  name: { position: 'absolute', top: 0, width: 64, marginLeft: -32 },
-  nameText: { textAlign: 'center' },
-  nameNow: { fontFamily: FONT_FAMILIES.bold },
   error: { paddingHorizontal: SPACE.xl, paddingTop: SPACE.s },
 });

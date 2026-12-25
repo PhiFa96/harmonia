@@ -1,5 +1,6 @@
-import { note, singleStaffScore } from '@harmonia/notation';
-import { duration, formatPitch } from '@harmonia/theory';
+import type { Score } from '@harmonia/notation';
+import { note, rest, singleStaffScore } from '@harmonia/notation';
+import { duration, formatPitch, parsePitch } from '@harmonia/theory';
 import type { Duration, Pitch, Rng } from '@harmonia/theory';
 import type { DictationItem, DictationParams, ExerciseItem } from './types.ts';
 
@@ -63,6 +64,27 @@ export function dictationInputValues(
 }
 export function dictationAnswerId(values: readonly string[]): string {
   return `dictation:${values.join(',')}`;
+}
+/** Die Eingaben als Notenbild für `LayoutOptions.columns`: eine Spalte je Note, offene Plätze bleiben leer. */
+export function dictationInputScore(item: DictationItem, answer: string | null): Score {
+  const values = dictationInputValues(item, answer) ?? [];
+  return singleStaffScore(
+    item.pitches.map((pitch, index) => {
+      const value = values[index];
+      if (value === undefined) return [rest(Q)];
+      if (item.type === 'MELODY_DICTATION') return [note(parsePitch(value), Q)];
+      return [
+        note(pitch, item.inputDurations.find((entry) => dictationDurationId(entry) === value) ?? Q),
+      ];
+    }),
+    { clef: item.clef },
+  );
+}
+/** Ob die Note an jeder Stelle stimmt */
+export function dictationStatuses(item: DictationItem, answer: string): boolean[] {
+  const values = dictationInputValues(item, answer) ?? [];
+  const expected = dictationInputValues(item, dictationExpected(item)) ?? [];
+  return expected.map((value, index) => values[index] === value);
 }
 /** Lösung aus den hörbaren Score-Ereignissen, unabhängig von den Antwortfeldern. */
 export function dictationExpected(item: DictationItem): string {

@@ -2406,8 +2406,13 @@ export const enUS = {
       'Count a steady beat while you listen and notice how many onsets fall between the beats.',
     harmonyHint2_RHYTHM_DICTATION:
       'The note values together fill exactly one $t(glossary:measure_one); compare long and short notes.',
-    dictationProgress: '{{count}} of {{total}} entries placed',
-    dictationUndo: 'Remove last entry',
+    dictationProgress: '{{count}} of {{total}} notes placed',
+    dictationUndo: 'Remove last note',
+    dictationHint_MELODY_DICTATION: 'Play back what you heard. Every key places a note.',
+    dictationHint_RHYTHM_DICTATION: 'For each sound, tap how long it lasts.',
+    dictationDone: 'Check your answer or take the last note away again.',
+    dictationValues: 'Note values',
+    dictationScore: 'Your notes',
     chordIntro:
       'Nine questions: write major, minor, diminished and augmented triads with inversions, recognize them in notation and identify them by ear.',
     type_CHORD_BUILD: 'Write $t(glossary:chord_other)',

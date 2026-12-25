@@ -2456,8 +2456,13 @@ export const de = {
       'Zähle beim Hören einen gleichmäßigen Grundschlag mit und achte darauf, wie viele Anschläge zwischen den Schlägen liegen.',
     harmonyHint2_RHYTHM_DICTATION:
       'Die Notenwerte füllen zusammen genau einen $t(glossary:measure_one); vergleiche lange und kurze Töne.',
-    dictationProgress: '{{count}} von {{total}} Eingaben gesetzt',
-    dictationUndo: 'Letzte Eingabe entfernen',
+    dictationProgress: '{{count}} von {{total}} Noten gesetzt',
+    dictationUndo: 'Letzte Note entfernen',
+    dictationHint_MELODY_DICTATION: 'Spiele nach, was du gehört hast. Jede Taste setzt eine Note.',
+    dictationHint_RHYTHM_DICTATION: 'Tippe für jeden Ton an, wie lange er klingt.',
+    dictationDone: 'Prüfe deine Antwort oder nimm die letzte Note wieder weg.',
+    dictationValues: 'Notenwerte',
+    dictationScore: 'Deine Noten',
     chordIntro:
       'Neun Aufgaben: Dur-, Moll-, verminderte und übermäßige Dreiklänge mit Umkehrungen schreiben, im Notenbild erkennen und nach Gehör bestimmen.',
     type_CHORD_BUILD: '$t(glossary:chord_other) schreiben',
