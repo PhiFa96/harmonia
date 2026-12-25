@@ -17,7 +17,8 @@ import { OptionSheet } from './option-sheet';
 import { usePiecePlayback } from './use-piece-playback';
 import { useWide } from './use-wide';
 
-const STAFF_SPACE = 14;
+/** Notenlinienabstand: Auf dem Handy etwas kleiner, damit mehr als ein Takt zu sehen ist. */
+const STAFF_SPACE = { phone: 11, wide: 13 } as const;
 /** Innenrand des Notenbilds aus ScoreView (Notenlinienabstände). */
 const SCORE_PADDING = 1;
 const LAYOUT_OPTIONS = { endBarline: 'final', alignStaves: true } as const;
@@ -39,6 +40,7 @@ export function PiecePlayer({
   const { t } = useTranslation();
   const { colors } = useUiTheme();
   const wide = useWide();
+  const staffSpace = wide ? STAFF_SPACE.wide : STAFF_SPACE.phone;
   const [tempo, setTempo] = useState<Tempo>('full');
   const [part, setPart] = useState<PiecePart | 'all'>('all');
   const [sheet, setSheet] = useState<'tempo' | 'part' | null>(null);
@@ -62,13 +64,13 @@ export function PiecePlayer({
   // Mitlaufen: Erst scrollen, wenn die Markierung den gut lesbaren Bereich verlässt.
   useEffect(() => {
     if (!current || viewport <= 0) return;
-    const x = left(current);
+    const x = left(current, staffSpace);
     if (x > offset.current + viewport * 0.75 || x < offset.current + SPACE.m) {
       const target = Math.max(0, x - viewport * 0.2);
       offset.current = target;
       scroll.current?.scrollTo({ x: target, animated: false });
     }
-  }, [current, viewport]);
+  }, [current, viewport, staffSpace]);
 
   return (
     <View
@@ -114,15 +116,15 @@ export function PiecePlayer({
                     {
                       backgroundColor: colors.accentSoft,
                       borderColor: colors.accent,
-                      left: left(current),
-                      width: (current.x2 - current.x1) * STAFF_SPACE + SPACE.s,
+                      left: left(current, staffSpace),
+                      width: (current.x2 - current.x1) * staffSpace + SPACE.s,
                     },
                   ]}
                 />
               ) : null}
               <ScoreView
                 score={score}
-                staffSpace={STAFF_SPACE}
+                staffSpace={staffSpace}
                 color={colors.text}
                 describeOptions={engineLanguage(locale)}
                 layoutOptions={LAYOUT_OPTIONS}
@@ -143,7 +145,7 @@ export function PiecePlayer({
               }
               style={wide ? styles.playWide : null}
             />
-            <View style={styles.settings}>
+            <View style={[styles.settings, wide ? styles.settingsWide : null]}>
               <SettingKey
                 icon="metronome"
                 label={t('pieces.tempo')}
@@ -174,7 +176,7 @@ export function PiecePlayer({
       <AppText variant="title2" style={styles.heading}>
         {t('pieces.listenFor')}
       </AppText>
-      <Grid columns={wide ? 2 : 1}>
+      <Grid columns={wide ? Math.min(piece.spots.length, 3) : 1}>
         {piece.spots.map((range, index) => {
           const active = audio.playing && spot === index;
           return (
@@ -263,7 +265,8 @@ function SettingKey({
   );
 }
 
-const left = (step: FollowStep) => (step.x1 + SCORE_PADDING) * STAFF_SPACE - SPACE.xs;
+const left = (step: FollowStep, staffSpace: number) =>
+  (step.x1 + SCORE_PADDING) * staffSpace - SPACE.xs;
 
 const styles = StyleSheet.create({
   content: { gap: SPACE.l },
@@ -281,6 +284,7 @@ const styles = StyleSheet.create({
   transportWide: { flexDirection: 'row', alignItems: 'center' },
   playWide: { minWidth: 240 },
   settings: { flexGrow: 1, flexDirection: 'row', gap: SPACE.s },
+  settingsWide: { flexGrow: 0, minWidth: 180 },
   setting: {
     flexGrow: 1,
     flexShrink: 1,

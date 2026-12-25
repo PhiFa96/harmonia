@@ -176,6 +176,21 @@ describe('Treffer', () => {
     expect(far.event).toBeUndefined();
   });
 
+  it('zwischen zwei Viertelnoten zählt an jeder Stelle die nähere', () => {
+    const scale = parseScore('treble | 4/4 | C4/4 D4/4 E4/4 F4/4');
+    const scaleLayout = layoutScore(scale);
+    const bounds = eventBounds(scaleLayout);
+    for (const [index, current] of bounds.slice(0, -1).entries()) {
+      const next = bounds[index + 1];
+      if (!next) throw new Error('Nächste Note fehlt');
+      const gap = next.x1 - current.x2;
+      for (const share of [0.1, 0.3, 0.45, 0.55, 0.7, 0.9]) {
+        const hit = hitTest(scaleLayout, scale, current.x2 + gap * share, 2);
+        expect(hit.event).toEqual({ measure: 0, event: share < 0.5 ? index : index + 1 });
+      }
+    }
+  });
+
   it('Tonhöhe beim Tippen berücksichtigt Vorzeichen davor im Takt', () => {
     const s = parseScore('treble | 4/4 | F#4/2 r/2');
     const l = layoutScore(s);

@@ -108,7 +108,7 @@ export function PitchAnswerInput({ item, answer, result, showSolution, onSelect 
           ? {}
           : { status, hint: placed ? moveHint : t('exercise.staffInputHint') })}
       >
-        <ScoreFit width={layoutScore(score).width + 2} min={14}>
+        <ScoreFit width={layoutScore(score).width + 2} min={11}>
           {(staffSpace) => (
             <ScoreView
               score={score}

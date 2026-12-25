@@ -109,8 +109,11 @@ export function pitchAtStep(
   return { letter, alter: prevailingAlter(score, measure, beforeEvent, letter, octave), octave };
 }
 
-/** Wie weit (in Notenlinienabständen) ein Punkt waagerecht neben einem Ereignis noch dazu zählt. */
-const EVENT_TOLERANCE = 0.75;
+/**
+ * Wie weit (in Notenlinienabständen) ein Punkt waagerecht neben einem Ereignis noch dazu zählt.
+ * Überbrückt den Abstand zwischen Viertelnoten: Ein Tipp dazwischen meint die nähere Note.
+ */
+const EVENT_TOLERANCE = 1.5;
 
 /**
  * Treffer für einen Punkt im Layout (Koordinaten in Notenlinienabständen, Ursprung oberste Linie links).

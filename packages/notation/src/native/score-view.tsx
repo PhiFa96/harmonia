@@ -139,6 +139,7 @@ export function ScoreView({
   }, [score, layout, describeOptions, staffSpace, highlights, highlightLabels, editable]);
 
   const colors = { ...DEFAULT_HIGHLIGHT_COLORS, ...highlightColors };
+  const slotMargin = staffSpace * 0.4;
   const gesture = useRef<Gesture | null>(null);
   const slots = useRef(new Map<string, ViewInstance>());
   const [hover, setHover] = useState<Placement | null>(null);
@@ -208,7 +209,8 @@ export function ScoreView({
       onTap(hit);
     }
     // Danach stellen die Pfeiltasten die Note fein, ohne Umweg über die Tabulatortaste.
-    const slot = Platform.OS === 'web' ? (g.drag ?? editableSlot(hit, editable)) : undefined;
+    if (Platform.OS !== 'web') return;
+    const slot = g.moved ? g.drag : editableSlot(hit, editable);
     if (slot) focusQuietly(slots.current.get(regionKey(slot)));
   };
 
@@ -277,12 +279,21 @@ export function ScoreView({
                   // Web: mit Tab erreichbar, Pfeil hoch/runter wie bei einem Schieberegler (ARIA „slider“)
                   focusable: true,
                   ...webArrowKeys((steps) => {
+                    setHover(null);
                     onAdjustNote?.(adjustable, steps);
                   }),
                 }
               : { role: 'img' as const })}
             aria-label={region.text}
-            style={[styles.region, { left: region.left, width: region.width }]}
+            style={[
+              styles.region,
+              adjustable
+                ? [
+                    styles.slot,
+                    { left: region.left - slotMargin, width: region.width + 2 * slotMargin },
+                  ]
+                : { left: region.left, width: region.width },
+            ]}
           />
         );
       })}
@@ -384,8 +395,9 @@ function draggableAt(
     }
   }
   const inEvent = hit.event ? findEditable(editable, hit.event) : undefined;
-  if (inEvent && isNote(inEvent)) {
-    return inEvent;
+  if (inEvent) {
+    // Auf einem noch leeren Platz soll ein Zug nicht die Nachbarnote bewegen.
+    return isNote(inEvent) ? inEvent : undefined;
   }
   const inMeasure = (editable ?? []).filter((e) => e.measure === hit.measure && isNote(e));
   const [only] = inMeasure;
@@ -433,5 +445,7 @@ export function draw(element: SvgElement, index: number, color: ColorValue, font
 
 const styles = StyleSheet.create({
   region: { position: 'absolute', top: 0, bottom: 0 },
+  // Fokusrahmen nach innen: Außen schneidet ihn der schiebbare Ausschnitt ab.
+  slot: { borderRadius: 8, outlineOffset: -3 },
   input: { cursor: 'pointer' },
 });

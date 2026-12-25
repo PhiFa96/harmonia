@@ -69,7 +69,7 @@ async function start() {
   });
   return router;
 }
-async function tap(item: ScaleItem, index: number, pitch: Pitch, score: Score) {
+function pointFor(item: ScaleItem, index: number, pitch: Pitch, score: Score) {
   const layout = layoutScore(score),
     scene = svgScene(layout, { scale: 14, padding: 1, highlights: [], extent: INPUT_EXTENT });
   const ref = scaleSlot(index),
@@ -77,7 +77,10 @@ async function tap(item: ScaleItem, index: number, pitch: Pitch, score: Score) {
       (bounds) => bounds.measure === ref.measure && bounds.event === ref.event,
     );
   if (!bounds) throw new Error('Notenplatz fehlt');
-  const { x, y } = scene.toPixels((bounds.x1 + bounds.x2) / 2, staffY(pitch, item.clef));
+  return scene.toPixels((bounds.x1 + bounds.x2) / 2, staffY(pitch, item.clef));
+}
+async function tap(item: ScaleItem, index: number, pitch: Pitch, score: Score) {
+  const { x, y } = pointFor(item, index, pitch, score);
   const input = screen.getByTestId('score-input');
   await fireEvent(input, 'responderGrant', {
     nativeEvent: { locationX: x, locationY: y, pageY: y },
@@ -184,6 +187,36 @@ describe('Tonleitern und Vorzeichnungen in der App', () => {
     expect(screen.queryByTestId('score-input')).toBeNull();
     expect(screen.getByText('So sieht die Lösung aus')).toBeTruthy();
     expect(pitches.filter(Boolean)).toHaveLength(8);
+  });
+
+  it('ein Zug auf einem leeren Platz bewegt nicht die gesetzte Nachbarnote, ein Zug an der Note schon', async () => {
+    await start();
+    const item = currentItem(createTonalitySession(SEED));
+    if (item?.type !== 'SCALE_BUILD') throw new Error('Tonleiter fehlt');
+    const second = scalePitches(item)[1];
+    if (!second) throw new Error('Zweiter Ton fehlt');
+    await tap(item, 1, second, item.score);
+    const placed = () => screen.getByLabelText(/^Viertelnote.*, ausgewählt$/).props['aria-label'];
+    const before: unknown = placed();
+    const score = scaleAnswerScore(
+      item,
+      scaleAnswerId([item.tonic, { ...second, alter: 0 }, ...Array<null>(6).fill(null)]),
+    );
+    const input = screen.getByTestId('score-input');
+    const drag = async (index: number) => {
+      const { x, y } = pointFor(item, index, second, score);
+      await fireEvent(input, 'responderGrant', {
+        nativeEvent: { locationX: x, locationY: y, pageY: 500 },
+      });
+      await fireEvent(input, 'responderMove', { nativeEvent: { pageY: 514 } });
+      await fireEvent(input, 'responderRelease', { nativeEvent: { pageY: 514 } });
+    };
+    await drag(2);
+    expect(placed()).toBe(before);
+    expect(screen.getByText('1 von 7 Antworttönen gesetzt.')).toBeTruthy();
+    await drag(1);
+    expect(placed()).not.toBe(before);
+    expect(screen.getByText('1 von 7 Antworttönen gesetzt.')).toBeTruthy();
   });
 
   it('Vorzeichenfolge bleibt in eingegebener Reihenfolge erhalten, kann rückwärts gelöscht werden und sperrt nach dem Prüfen', async () => {

@@ -148,7 +148,7 @@ export function ChordAnswerInput({ item, answer, result, showSolution, onSelect 
             )}
             hint={pitches[selected] ? moveHint : t('exercise.chordInputHint')}
           >
-            <ScoreFit width={layoutScore(score).width + 2} min={14}>
+            <ScoreFit width={layoutScore(score).width + 2} min={11}>
               {(staffSpace) => (
                 <ScoreView
                   score={score}

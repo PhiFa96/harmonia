@@ -18,7 +18,7 @@ interface Props {
 }
 
 /** Zeigt ein Notenbild möglichst ganz: Es wird so weit verkleinert, dass es in seine Karte passt. */
-export function ScoreFit({ width, min = 9, max = 14, hint, testID, children }: Props) {
+export function ScoreFit({ width, min = 7, max = 14, hint, testID, children }: Props) {
   const window = useWindowDimensions();
   const [measured, setMeasured] = useState(0);
   // Bis zur ersten Messung zählt die Breite einer Karte auf dieser Seite, damit nichts springt.
