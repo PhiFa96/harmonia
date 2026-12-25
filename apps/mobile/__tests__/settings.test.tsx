@@ -40,6 +40,20 @@ describe('Einstellungen im Profil', () => {
     expect(screen.queryByRole('radio', { name: 'Dunkel' })).toBeNull();
   });
 
+  it('Instrument der Hörübungen und Töne bei Antworten lassen sich wählen', async () => {
+    useSettings.setState({ sound: false, exerciseInstrument: 'piano', answerSounds: true });
+    await renderRouter('./src/app', { initialUrl: '/profile' });
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Instrument der Hörübungen, Klavier' }),
+    );
+    await fireEvent.press(screen.getByRole('radio', { name: 'Streicher' }));
+    expect(useSettings.getState().exerciseInstrument).toBe('strings');
+    await fireEvent.press(
+      screen.getByRole('switch', { name: 'Töne bei Antworten', checked: true }),
+    );
+    expect(useSettings.getState().answerSounds).toBe(false);
+  });
+
   it('nennt die Lizenz der Textschrift', async () => {
     await renderRouter('./src/app', { initialUrl: '/profile' });
     expect(screen.getByText(/Figtree.*SIL Open Font License 1\.1/)).toBeTruthy();

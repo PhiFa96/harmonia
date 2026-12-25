@@ -34,7 +34,7 @@ import {
   useUiTheme,
 } from '@harmonia/ui/native';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ViewInstance, ScrollViewInstance } from 'react-native';
@@ -54,6 +54,7 @@ import { PulseExample } from './pulse-example';
 import { DurationQuestion } from './duration-question';
 import { KeyboardExample } from './keyboard-example';
 import { MatchAnswerInput, OrderAnswerInput } from './knowledge-answer-input';
+import { playAnswerSound } from '@/audio/answer-sounds';
 import { ScoreScroll } from './score-scroll';
 import { feedbackCanPlay, questionMedium } from '@/exercises/exercise-media';
 import { useExercisePlayback } from './use-exercise-playback';
@@ -114,8 +115,21 @@ export function ExerciseTask({
   const music = useSettings();
   const { colors, reduceMotion } = useUiTheme();
   const media = useMemo(() => feedbackMedia(item), [item]);
-  const audio = useExercisePlayback(media.audio ?? item);
   const result = session.result;
+  // Die Kadenzfrage braucht den Tonika-Dreiklang vorab; danach genügt die Akkordfolge selbst.
+  const cadenceQuestion = item.type === 'CADENCE_IDENTIFY' && !result;
+  const audio = useExercisePlayback(
+    cadenceQuestion ? item : (media.audio ?? item),
+    undefined,
+    true,
+  );
+  const answered = useRef(result);
+  useEffect(() => {
+    // Nach Hörfragen bleibt es still, damit der gehörte Klang im Ohr bleibt.
+    if (result && !answered.current && !isAuralExercise(item))
+      playAnswerSound(result.correct ? 'correct' : 'incorrect');
+    answered.current = result;
+  }, [item, result]);
   const questionView = questionMedium(item, !!result || session.hintLevel === 3);
   const feedback = result ? exerciseFeedback(item, result, locale) : undefined;
   const prompt = exercisePrompt(item, locale);

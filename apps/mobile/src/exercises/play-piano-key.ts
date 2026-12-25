@@ -14,7 +14,7 @@ export function playPianoKey(
   engine: AudioEngine,
   pitch: Parameters<AudioEngine['playPitch']>[0],
 ): Playback {
-  return engine.playPitch(pitch, { duration: 4, velocity: PIANO_KEY_VELOCITY });
+  return engine.playPitch(pitch, { duration: 4, velocity: PIANO_KEY_VELOCITY, keys: true });
 }
 
 export interface PianoKeyVoice {

@@ -198,7 +198,10 @@ describe('Aufgaben-Screen', () => {
     });
     const item = itemAt(state);
     if (item.type !== 'INTERVAL_IDENTIFY_AURAL') throw new Error('Hörfrage fehlt');
-    expect(mockPlay).toHaveBeenLastCalledWith(item.from, item.to, 'melodic', { duration: 0.8 });
+    expect(mockPlay).toHaveBeenLastCalledWith(item.from, item.to, 'melodic', {
+      duration: 0.8,
+      keys: false,
+    });
     await fireEvent.press(screen.getByText('Prüfen'));
     expect(mockStops[0]).toHaveBeenCalledTimes(1);
     expect(screen.getByText('Richtig!')).toBeTruthy();

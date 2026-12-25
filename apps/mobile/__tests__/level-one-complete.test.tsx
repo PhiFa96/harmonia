@@ -58,6 +58,15 @@ jest.mock('@/audio', () => ({
       mockStops.push(stop);
       return { startTime: options.when, endTime: options.when + options.duration, stop };
     },
+    playClick: (accent: boolean, options: { when: number; velocity: number }) => {
+      mockPlay(
+        { letter: accent ? 'C' : 'G', alter: 0, octave: accent ? 6 : 5 },
+        { ...options, duration: 0.05 },
+      );
+      const stop = jest.fn();
+      mockStops.push(stop);
+      return { startTime: options.when, endTime: options.when + 0.05, stop };
+    },
   }),
 }));
 const SEED = 207100;
@@ -227,7 +236,7 @@ describe('Restliche Stufe 1 im App-Spieler', () => {
     for (const [i, tone] of plan.tones.entries())
       expect(mockPlay.mock.calls[i]).toEqual([
         tone.pitch,
-        { when: 10.05 + tone.onsetSeconds, duration: tone.durationSeconds },
+        { when: 10.05 + tone.onsetSeconds, duration: tone.durationSeconds, keys: true },
       ]);
     await fireEvent.press(screen.getByRole('button', { name: 'Wiedergabe stoppen' }));
     expect(mockStops.every((s) => s.mock.calls.length === 1)).toBe(true);

@@ -19,7 +19,7 @@ import { playPianoKey } from '../../apps/mobile/src/exercises/play-piano-key.ts'
 import { playRhythm } from '../../apps/mobile/src/exercises/play-rhythm.ts';
 
 export type SoundCue =
-  | { role: string; type: 'play'; source: Score | ExerciseItem }
+  | { role: string; type: 'play'; source: Score | ExerciseItem; task?: boolean }
   | { role: string; type: 'key'; pitch: Pitch }
   | { role: string; type: 'record'; source: RhythmItem; metronome: 'through' | 'count-in' };
 
@@ -46,7 +46,9 @@ export function taskCues(item: ExerciseItem): SoundCue[] {
     cues.push({
       role: question && feedback ? 'Frage und Erklärung' : question ? 'Frage' : 'Erklärung',
       type: 'play',
-      source,
+      // Die Kadenzfrage beginnt in der App mit dem Tonika-Dreiklang.
+      source: item.type === 'CADENCE_IDENTIFY' ? item : source,
+      task: true,
     });
   // VoiceLeadingAnswerInput spielt nach der Lösung die Beispielaussetzung (eigene Eingaben sind frei).
   if (item.type === 'VOICE_LEADING')
@@ -77,7 +79,7 @@ export function taskCues(item: ExerciseItem): SoundCue[] {
 export function playCue(engine: AudioEngine, cue: SoundCue) {
   switch (cue.type) {
     case 'play':
-      return playExercise(engine, cue.source);
+      return playExercise(engine, cue.source, undefined, undefined, cue.task);
     case 'key':
       return playPianoKey(engine, cue.pitch);
     case 'record':

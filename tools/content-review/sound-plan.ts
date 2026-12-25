@@ -49,6 +49,14 @@ export function expectedSound(cue: SoundCue): ExpectedSound {
   const context = new FakeContext();
   const engine = createAudioEngine(context, {
     timers: new FakeTimers(),
+    click: {
+      play(ctx, _output, hz, start, duration) {
+        // Ein Holzblock hat keine messbare Tonhöhe; das Fenster der Analyse passt nicht in 50 ms.
+        const end = start + duration;
+        tones.push({ start, end, midi: hz > 1200 ? 84 : 79 });
+        return { source: ctx.createOscillator(), envelope: ctx.createGain(), end };
+      },
+    },
     instrument: {
       play(ctx, _output, hz, start, duration) {
         const end = start + duration;

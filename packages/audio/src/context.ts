@@ -45,6 +45,18 @@ export interface BufferSourceLike extends AudioNodeLike {
   stop(when?: number): unknown;
 }
 
+/** Klangfarbe nach Anschlagstärke. */
+export interface FilterLike extends AudioNodeLike {
+  type: string;
+  readonly frequency: AudioParamLike;
+}
+
+/** Faltung mit einer Raumantwort. */
+export interface ConvolverLike extends AudioNodeLike {
+  buffer: AudioBufferLike | null;
+  normalize: boolean;
+}
+
 export interface AudioContextLike {
   /** Audio-Uhr in Sekunden; läuft hardwaregenau, unabhängig von JavaScript-Timern. */
   readonly currentTime: number;
@@ -54,6 +66,10 @@ export interface AudioContextLike {
   createOscillator(): OscillatorLike;
   createGain(): GainLike;
   createBufferSource(): BufferSourceLike;
+  /** Klangfarbe und Raum sind Zugaben: Ohne diese Bausteine klingt alles trocken, aber richtig. */
+  createBiquadFilter?(): FilterLike;
+  createConvolver?(): ConvolverLike;
+  createBuffer?(channels: number, length: number, sampleRate: number): AudioBufferLike;
   resume(): Promise<unknown>;
   /** Nur Browser: Verarbeitungs- und Ausgabelatenz in Sekunden, wie sie das System meldet. */
   readonly baseLatency?: number;

@@ -25,8 +25,9 @@ export function AnswerDiagnosisCard({
   const sound = useSettings((state) => state.sound);
   const diagnosis = useMemo(() => diagnoseAnswer(item, result, locale), [item, result, locale]);
   const comparison = diagnosis?.comparison;
-  const chosen = useExercisePlayback(comparison?.chosen);
-  const correct = useExercisePlayback(comparison?.correct);
+  // Wie die Aufgabe selbst: gewähltes Instrument, alle Töne gleich laut (ADR 0096).
+  const chosen = useExercisePlayback(comparison?.chosen, undefined, true);
+  const correct = useExercisePlayback(comparison?.correct, undefined, true);
   if (!diagnosis) return null;
   const listen = (audio: typeof chosen, label: string) => (
     <Button

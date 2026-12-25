@@ -2813,6 +2813,12 @@ export const de = {
     harmony_roman: 'Stufen',
     harmony_both: 'Funktionen und Stufen',
     sound: 'Klang',
+    answerSounds: 'Töne bei Antworten',
+    exerciseInstrument: 'Instrument der Hörübungen',
+    exerciseInstrumentHint:
+      'Hörübungen klingen auf dem gewählten Instrument. Rhythmen, die Klaviatur und die Beispiele in den Lerntexten bleiben beim Klavier.',
+    instrument_piano: 'Klavier',
+    instrument_strings: 'Streicher',
     referencePitch: 'Kammerton a¹',
     hz: '{{value}} Hz',
     musicSettingsHint:
@@ -2851,7 +2857,9 @@ export const de = {
     accidentalsLicense:
       'Vorzeichen im Text: Teilmenge von Bravura Text © Steinberg Media Technologies GmbH, SIL Open Font License 1.1, umbenannt in Harmonia Accidentals',
     pianoLicense:
-      'Klavierklang: Salamander Grand Piano von Alexander Holm, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Bearbeitet: Auswahl, gekürzt, Mono, Stimmung ausgeglichen.',
+      'Klavierklang: Salamander Grand Piano von Alexander Holm, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Bearbeitet: Auswahl, gekürzt, Lautheit und Stimmung ausgeglichen.',
+    stringsLicense:
+      'Streicher und Holzblock: VSCO 2 Community Edition und VCSL von Versilian Studios, CC0 1.0. Bearbeitet.',
   },
   path: {
     title: 'Dein Lernpfad',

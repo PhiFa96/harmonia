@@ -2756,6 +2756,12 @@ export const enUS = {
     harmony_roman: 'Scale degrees',
     harmony_both: 'Functions and scale degrees',
     sound: 'Sound',
+    answerSounds: 'Answer sounds',
+    exerciseInstrument: 'Ear training instrument',
+    exerciseInstrumentHint:
+      'Ear training uses the instrument you choose. Rhythms, the keyboard, and the examples in the lesson texts stay on the piano.',
+    instrument_piano: 'Piano',
+    instrument_strings: 'Strings',
     referencePitch: 'Reference pitch A4',
     hz: '{{value}} Hz',
     musicSettingsHint:
@@ -2794,7 +2800,9 @@ export const enUS = {
     accidentalsLicense:
       'Accidentals in text: subset of Bravura Text © Steinberg Media Technologies GmbH, SIL Open Font License 1.1, renamed Harmonia Accidentals',
     pianoLicense:
-      'Piano sound: Salamander Grand Piano by Alexander Holm, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Modified: selection, shortened, mono, tuning corrected.',
+      'Piano sound: Salamander Grand Piano by Alexander Holm, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Modified: selection, shortened, loudness and tuning evened out.',
+    stringsLicense:
+      'Strings and woodblock: VSCO 2 Community Edition and VCSL by Versilian Studios, CC0 1.0. Modified.',
   },
   path: {
     title: 'Your learning path',
