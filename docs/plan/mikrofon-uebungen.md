@@ -1,5 +1,7 @@
 # P3.10 – Mikrofonübungen (technischer Stand)
 
+**Stand 25.12.2026:** Keine Lektion und kein Übungssatz verwendet diese drei Aufgabentypen mehr ([ADR 0088](../decisions/0088-stufen-1-2-ohne-mikrofonaufgaben.md), [ADR 0089](../decisions/0089-stufen-3-4-ohne-mikrofonaufgaben.md)). Die Eingabe ist trotzdem an das Erscheinungsbild angepasst ([ADR 0098](../decisions/0098-erscheinungsbild-in-allen-bereichen.md)): ein Feld je Ton auf der Bühne, der nächste Ton gelb, nach der Wertung ein Ergebnis je Ton. Aufnahme und Stopp-Regeln liegen in `apps/mobile/src/microphone/use-voice-capture.ts`. In der App ist sie derzeit nicht zu sehen, geprüft ist sie nur mit Tests. Der folgende Text beschreibt den ursprünglichen Stand.
+
 `SING_INTERVAL` spielt den Ausgangston und zeigt ihn in Notenschrift. Die Aufgabe nennt das aufwärts zu singende Intervall; nur der Zielton wird bewertet. `SIGHT_SING` zeigt eine einzelne Note. Der Hilfeton ist verfügbar und zählt als Hinweis. `PLAY_BACK` spielt eine kurze Folge aus drei Tönen; die Noten erscheinen erst nach der Antwort.
 
 Die App übernimmt jeden stabil erkannten Ton erst nach einer eigenen Bestätigung. Damit steuert die lernende Person die Reihenfolge der drei Töne. Der lokale Detektor aus P3.09 verarbeitet nur den laufenden PCM-Stream. Die bestätigten Tonhöhenwerte in Cent werden als Antworten im Lektionsnachweis gespeichert. Es wird keine Audiodatei gespeichert oder übertragen. Ein Verlassen der Ansicht, Hintergrundwechsel oder Stop beendet den Mikrofonzugriff.

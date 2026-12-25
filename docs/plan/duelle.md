@@ -4,6 +4,8 @@ Technische Umsetzung auf `codex/p3-06-duels`, aufbauend auf `codex/p3-05-theory-
 
 ## Ablauf
 
+Oberfläche vom 25.12.2026 ([ADR 0098](../decisions/0098-erscheinungsbild-in-allen-bereichen.md)): eigene Ansichten für Suche, Einladung, Einzähler, Spiel und Ergebnis. Nach drei eigenen Fehlern nimmt der Server keine Antwort mehr an; die App sagt jetzt, dass die Punkte bleiben und wann das Ergebnis kommt, statt einen Fehler zu melden. Eine abgelaufene oder vergebene Einladung nennt den Grund am Eingabefeld.
+
 - Im Übungsbereich öffnet „Duelle“ eine eigene Ansicht. Ein bestätigtes Konto ist erforderlich.
 - Live-Suche legt eine private Warteschlange an. Ein zweiter passender Suchender startet dasselbe drei Minuten lange Spiel; das Ratingfenster weitet sich mit der Wartezeit. Nach etwa zehn Sekunden kann ein bestätigter dreiminütiger Rush-Lauf als klar markierter Ghost dienen. Ohne geeigneten Lauf wird kein Ghost erfunden.
 - Einladungsduelle starten über einen zehn Minuten gültigen Link oder einen manuell eingegebenen UUID-Code. Link und Code enthalten keine Profilnamen oder E-Mail-Adressen.

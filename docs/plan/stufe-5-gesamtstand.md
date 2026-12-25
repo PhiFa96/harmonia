@@ -1,5 +1,7 @@
 # P4.19 – Stufe 5 als zusammenhängender interner Gesamtentwurf
 
+**Oberfläche vom 25.12.2026** ([ADR 0098](../decisions/0098-erscheinungsbild-in-allen-bereichen.md)): Die Übersicht ordnet die 24 Lektionen nach Einheiten, ein angefangener Durchgang steht oben auf der Bühne. Einführung, Aufgaben und Ergebnis verwenden dieselben Bausteine wie der Lernpfad. Speicherung, Wiederaufnahme, Verwerfen und die Sieben-Tage-Grenze sind unverändert.
+
 **Technischer Nachtrag vom 14.11.2026 (noch nicht integriert):** [Cantus-Schlussvarianten](kontrapunkt-schlussvarianten.md), ADR 0082, ergänzt einen neutralen Konventionshinweis und konkrete Schluss-Erklärungen aus dem zweiten System in DE/en-US/en-GB. Aktuell 11 aufsteigende und 13 absteigende Cantus-Schlüsse; der Rohbericht nennt zwölf Varianten. Generator/Musik/Wertung bleiben identisch, Katalog 31 und Vorschau-Engine 2 erhalten. Der folgende Abschnitt beschreibt den Vorgängerstand. Technische P4-Vorarbeit vor formaler Freigabe, alles Entwurf; keine neue Fach-/Primärquellenfreigabe, Veröffentlichung oder Main-Integration. P4.01 bis F14/Recht zurückgestellt.
 
 Stand: 03.11.2026 · Branch `codex/level-five-complete-draft` · eigenständige Basis `main` bei `f7bc15d`.

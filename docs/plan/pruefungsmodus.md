@@ -1,5 +1,7 @@
 # P3.17 – Prüfungsmodus als interne Übungssimulation
 
+**Oberfläche vom 25.12.2026** ([ADR 0098](../decisions/0098-erscheinungsbild-in-allen-bereichen.md)): Die Startseite zeigt beide Vorlagen als Tasten mit ihrer Zeit, das Programm und die Regeln. Während der Prüfung stehen Uhr und Zeitbalken fest oben, bei fünf Minuten und einer Minute erscheint 20 Sekunden lang ein Hinweis. Der Fortschritt zeigt nur, wie viele Aufgaben bearbeitet sind; bis dahin verriet er schon, welche richtig waren. „Hörfragen überspringen“ fragt jetzt nach, weil danach alle Hörfragen null Punkte zählen; „Prüfung vorzeitig abgeben“ fragt wie bisher nach. Die Auswertung zeigt Punkte, jede Aufgabe als Note, beide Bereiche und passende Lektionen. Vorlagen, Punkte, Fristen und Empfehlungen sind unverändert.
+
 Stand 19.10.2026 auf `codex/p3-17-exam-mode`, aufbauend auf P3.16. Zwei eigenständige Vorlagen kombinieren vorhandene, versionierte Harmonia-Aufgabentypen. Sie übernehmen keine fremden Prüfungsfragen und bilden keine konkrete Hochschulprüfung oder Bestehensgrenze nach.
 
 ## Öffentliche Formatquellen

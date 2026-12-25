@@ -1,5 +1,7 @@
 # P4.10 – Tonsatz-Korrektor als interner Entwurf
 
+**Oberfläche vom 25.12.2026** ([ADR 0098](../decisions/0098-erscheinungsbild-in-allen-bereichen.md)): Die Startseite zeigt je Lektion, was vorgegeben ist. Im Satz steht die Partitur mit Funktionen oben, die Tasten für Takt und Ton gehören zur gewählten Stimme. Gleiche Befunde in denselben Stimmen stehen zusammen und nennen alle Takte, ein Tipp führt zur Stelle. Regeln und Stimmumfänge liegen in einem Blatt. Für fehlende Töne zeichnet das Notenbild keine Pausen mehr (`LayoutOptions.hideRests`), sie lagen über den Noten der anderen Stimme. Ein Zug mit der Maus ist ein Schritt für „Rückgängig“. Regelprofil, Wertung, Antwortformat und Tutor-Werkzeug sind unverändert.
+
 Stand: 21.10.2026. Arbeitsbranch: `codex/p4-10-part-writing-draft`.
 
 ## Auftrag und Freigabegrenze
