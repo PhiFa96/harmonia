@@ -52,6 +52,16 @@ for (const locale of ['de-DE', 'en-US', 'en-GB']) {
       await page.getByTestId('exercise-next').click();
       await expect(page.getByTestId('exercise-next')).toHaveCount(0);
       const resumedPrompt = await page.getByTestId('exercise-question').getAttribute('aria-label');
+      const saved = () =>
+        expect(
+          page.getByText(
+            locale.startsWith('de')
+              ? 'Entwurf auf diesem Gerät gespeichert.'
+              : 'Draft saved on this device.',
+            { exact: true },
+          ),
+        ).toBeVisible();
+      await saved();
       await page.reload();
       await expect(page.getByTestId('level-five-resume')).toBeVisible();
       await page
@@ -64,15 +74,6 @@ for (const locale of ['de-DE', 'en-US', 'en-GB']) {
         'aria-label',
         resumedPrompt,
       );
-      const saved = () =>
-        expect(
-          page.getByText(
-            locale.startsWith('de')
-              ? 'Entwurf auf diesem Gerät gespeichert.'
-              : 'Draft saved on this device.',
-            { exact: true },
-          ),
-        ).toBeVisible();
       let reviewed = false,
         inspected = false;
       for (let n = 0; n < 30; n++) {

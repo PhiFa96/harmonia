@@ -2865,7 +2865,7 @@ export const de = {
   },
   common: {
     close: 'Schließen',
-    back: 'Zurück',
+    back: 'Zurück zur vorigen Seite',
   },
   profile: {
     yours: 'Dein Profil',

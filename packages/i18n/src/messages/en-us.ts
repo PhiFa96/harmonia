@@ -2806,7 +2806,7 @@ export const enUS = {
   },
   common: {
     close: 'Close',
-    back: 'Back',
+    back: 'Back to the previous page',
   },
   profile: {
     yours: 'Your profile',
