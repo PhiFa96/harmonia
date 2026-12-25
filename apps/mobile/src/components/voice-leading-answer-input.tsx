@@ -12,7 +12,8 @@ import { engineLanguage } from '@harmonia/i18n';
 import type { EventRef, Highlight, Pitch, Score } from '@harmonia/notation';
 import { MAX_STEP, MIN_STEP, moveByStep, pitchAt, setPitch, stepOf } from '@harmonia/notation';
 import { SPACE } from '@harmonia/ui';
-import { AppText, Button, Card, MusicText, Segments } from '@harmonia/ui/native';
+import type { IconName } from '@harmonia/ui/native';
+import { AppText, Button, Card, IconButton, MusicText, Segments } from '@harmonia/ui/native';
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ViewInstance } from 'react-native';
@@ -31,6 +32,7 @@ import { useExercisePlayback } from './use-exercise-playback';
 import { useMoveHint } from './use-move-hint';
 import { useScreenFocused } from './use-screen-focused';
 import { useWebChoiceInput } from './use-web-choice-input';
+import { useWide } from './use-wide';
 
 interface Props {
   readonly item: VoiceLeadingItem;
@@ -282,9 +284,7 @@ export function VoiceLeadingAnswerInput({
             }}
           />
           <View style={styles.steps}>
-            <Button
-              size="medium"
-              variant="ghost"
+            <EditKey
               icon="undo"
               label={t('exercise.satbUndo')}
               disabled={!enabled || !undo.length}
@@ -296,9 +296,7 @@ export function VoiceLeadingAnswerInput({
                 show(value);
               }}
             />
-            <Button
-              size="medium"
-              variant="ghost"
+            <EditKey
               icon="redo"
               label={t('exercise.satbRedo')}
               disabled={!enabled || !redo.length}
@@ -310,9 +308,7 @@ export function VoiceLeadingAnswerInput({
                 show(value);
               }}
             />
-            <Button
-              size="medium"
-              variant="ghost"
+            <EditKey
               icon="trash"
               label={t('exercise.satbClear')}
               disabled={!enabled || current === empty}
@@ -484,6 +480,20 @@ function BarKeys({
   );
 }
 
+/** Ein Schritt am ganzen Satz: am Rechner mit Text, sonst nur das Symbol */
+function EditKey(props: {
+  readonly icon: IconName;
+  readonly label: string;
+  readonly disabled: boolean;
+  readonly onPress: () => void;
+}) {
+  return useWide() ? (
+    <Button size="medium" variant="ghost" {...props} />
+  ) : (
+    <IconButton {...props} />
+  );
+}
+
 const styles = StyleSheet.create({
   editor: { gap: SPACE.m },
   listen: {
@@ -495,7 +505,7 @@ const styles = StyleSheet.create({
   },
   error: { textAlign: 'center' },
   title: { padding: SPACE.s },
-  steps: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: SPACE.xs },
+  steps: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: SPACE.m },
   bars: { height: 68 },
   bar: { position: 'absolute', top: 0, paddingVertical: SPACE.xs },
 });

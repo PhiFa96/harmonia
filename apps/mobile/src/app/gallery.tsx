@@ -58,6 +58,7 @@ import { BannerStage, BannerTitle } from '@/components/banner-stage';
 import { EntryCard } from '@/components/entry-card';
 import { ExampleMedia } from '@/components/example-media';
 import { FreePlayStage } from '@/components/free-play-stage';
+import { GalleryBlocks } from '@/components/gallery-blocks';
 import { InputKey } from '@/components/input-key';
 import { LeagueLevels } from '@/components/league-levels';
 import { LeagueStage } from '@/components/league-stage';
@@ -236,6 +237,7 @@ function GalleryScreen() {
               )}
             </Section>
             <Answers />
+            <GalleryBlocks />
           </View>
         </ScrollView>
       </UiProvider>
@@ -660,6 +662,12 @@ function Feedback() {
       >
         <Button variant="danger" label={t('gallery.danger')} style={styles.grow} />
       </FeedbackBanner>
+      <FeedbackBanner
+        kind="shown"
+        title={t('gallery.sampleTitle')}
+        message={t('gallery.correctMessage')}
+        style={styles.banner}
+      />
     </Section>
   );
 }
