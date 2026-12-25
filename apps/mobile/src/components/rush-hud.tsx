@@ -1,13 +1,13 @@
 import type { RushView } from '@harmonia/content';
 import { formatNumber } from '@harmonia/i18n';
 import { SPACE } from '@harmonia/ui';
-import { Icon, ProgressBar, useUiTheme } from '@harmonia/ui/native';
+import { Icon, useUiTheme } from '@harmonia/ui/native';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useLocale } from '@/i18n';
-import { GameClock, HudRow, LiveText, Lives, ScoreCount, URGENT, clockText } from './game-hud';
+import { GameClock, HudRow, LiveText, Lives, ScoreCount, TimeBar, clockText } from './game-hud';
 import { useServerClock } from './use-server-clock';
 
 export interface RushHudProps {
@@ -48,20 +48,14 @@ export function RushHud({ run, onExpire }: RushHudProps) {
       />
       <LiveText>{t('rush.score', { score, mistakes })}</LiveText>
       {seconds === null || deadline === null ? null : (
-        <View aria-hidden>
-          <ProgressBar
-            value={(seconds * 1000) / (deadline - startedAt)}
-            tone={seconds <= URGENT ? 'danger' : 'primary'}
-            label={t('rush.time', { time: clockText(seconds) })}
-            style={styles.time}
-          />
-        </View>
+        <TimeBar
+          seconds={seconds}
+          total={(deadline - startedAt) / 1000}
+          label={t('rush.time', { time: clockText(seconds) })}
+        />
       )}
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  hud: { gap: SPACE.m },
-  time: { height: 8 },
-});
+const styles = StyleSheet.create({ hud: { gap: SPACE.m } });

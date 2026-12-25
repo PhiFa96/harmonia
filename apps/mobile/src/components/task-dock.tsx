@@ -28,6 +28,8 @@ export interface CheckDockProps {
     readonly disabled: boolean;
     readonly onPress: () => void;
   };
+  /** Aufschrift der Taste. Standard: „Prüfen“ */
+  readonly label?: string | undefined;
   readonly disabled: boolean;
   readonly onCheck: () => void;
 }
@@ -44,7 +46,7 @@ export function CheckDock(props: CheckDockProps) {
 /** Darunter (pt bei normaler Schriftgröße) stehen die beiden Tasten untereinander. */
 const SIDE_BY_SIDE = 260;
 
-function CheckPanel({ hint, hintTitle, nextHint, disabled, onCheck }: CheckDockProps) {
+function CheckPanel({ hint, hintTitle, nextHint, label, disabled, onCheck }: CheckDockProps) {
   const { t } = useTranslation();
   const across = useDockAcross();
   const { width, fontScale } = useWindowDimensions();
@@ -61,7 +63,7 @@ function CheckPanel({ hint, hintTitle, nextHint, disabled, onCheck }: CheckDockP
   ) : null;
   const check = (
     <Button
-      label={t('practice.check')}
+      label={label ?? t('practice.check')}
       disabled={disabled}
       onPress={onCheck}
       style={across ? dockAction : styles.check}

@@ -60,6 +60,7 @@ export const enGB = {
     unavailable: 'New lessons are being prepared. You can already practise freely.',
   },
   exam: {
+    programTitle: 'Programme',
     leaveHint: 'The clock keeps running. A cancelled attempt is not saved and cannot be resumed.',
   },
   path: {

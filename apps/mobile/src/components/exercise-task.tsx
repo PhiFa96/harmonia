@@ -83,6 +83,8 @@ interface Props {
   readonly progressNote?: string;
   readonly hearingPausedText: string;
   readonly continueLabel: string;
+  /** Aufschrift der Taste, mit der die Antwort abgegeben wird. Standard: „Prüfen“ */
+  readonly checkLabel?: string;
   /** Hilfe nach einer falschen Antwort, z. B. die passende Wissenskarte. */
   readonly afterMistake?: ReactNode;
   /** Die Hilfe ist aufgeschlagen und braucht den Platz; die Rückmeldung zeigt nur „Weiter“. */
@@ -112,6 +114,7 @@ export function ExerciseTask({
   progressNote,
   hearingPausedText,
   continueLabel,
+  checkLabel,
   afterMistake,
   helpOpen = false,
   onSelect,
@@ -623,6 +626,7 @@ export function ExerciseTask({
         />
       ) : (
         <CheckDock
+          label={checkLabel}
           hint={
             session.hintLevel === 0
               ? undefined

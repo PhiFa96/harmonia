@@ -1,7 +1,7 @@
 // Bausteine für den Spielstand von Theorie-Rush und Duell: Uhr, Punkte und die drei erlaubten Fehler.
 
 import { DURATION, SPACE } from '@harmonia/ui';
-import { AppText, Chip, Icon, fadeTo, moveTo, useUiTheme } from '@harmonia/ui/native';
+import { AppText, Chip, Icon, ProgressBar, fadeTo, moveTo, useUiTheme } from '@harmonia/ui/native';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -26,7 +26,7 @@ export function HudRow({
   right,
 }: {
   readonly left: ReactNode;
-  readonly center: ReactNode;
+  readonly center?: ReactNode;
   readonly right: ReactNode;
 }) {
   return (
@@ -71,6 +71,29 @@ export function GameClock({
           {clockText(seconds)}
         </AppText>
       </Animated.View>
+    </View>
+  );
+}
+
+/** Restzeit als Balken; die Uhr darüber nennt sie schon dem Screenreader. */
+export function TimeBar({
+  seconds,
+  total,
+  label,
+}: {
+  readonly seconds: number;
+  /** Dauer des ganzen Durchgangs in Sekunden */
+  readonly total: number;
+  readonly label: string;
+}) {
+  return (
+    <View aria-hidden>
+      <ProgressBar
+        value={seconds / total}
+        tone={seconds <= URGENT ? 'danger' : 'primary'}
+        label={label}
+        style={styles.time}
+      />
     </View>
   );
 }
@@ -172,6 +195,7 @@ const styles = StyleSheet.create({
   clock: { flexDirection: 'row', alignItems: 'center', gap: SPACE.s },
   // Gleich breite Ziffern, damit nichts springt, während Zeit und Punkte laufen
   figures: { fontVariant: ['tabular-nums'] },
+  time: { height: 8 },
   countStart: { alignSelf: 'flex-start' },
   countEnd: { alignSelf: 'flex-end' },
   gain: { position: 'absolute', top: 0 },

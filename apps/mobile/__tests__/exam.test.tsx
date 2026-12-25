@@ -123,13 +123,29 @@ describe('Prüfungsmodus in der App', () => {
     const total = 20 * 60_000;
     await tick(total - 5 * 60_000 + 500);
     expect(screen.getByText('Noch fünf Minuten.')).toBeTruthy();
-    await tick(4 * 60_000);
+    // Danach gilt wieder nur die Uhr, sonst widersprächen sich beide.
+    await tick(30_000);
+    expect(screen.queryByText('Noch fünf Minuten.')).toBeNull();
+    await tick(3.5 * 60_000);
     expect(screen.getByText('Noch eine Minute.')).toBeTruthy();
     await tick(2 * 60_000);
     expect(screen.getByText('Prüfungsauswertung')).toBeTruthy();
     expect(screen.getByText(/Die Zeit ist abgelaufen\./)).toBeTruthy();
     expect(announce).toHaveBeenCalledWith(expect.stringMatching(/Zeit ist abgelaufen/));
   });
+
+  it('fragt nach, bevor alle Hörfragen übersprungen werden und null Punkte zählen', async () => {
+    mockStartAtHearing = true;
+    await open();
+    await startFirst();
+    await fireEvent.press(screen.getByText('Gerade nicht hören'));
+    expect(screen.getByText(/Alle Hörfragen dieser Prüfung zählen dann null Punkte/)).toBeTruthy();
+    expect(screen.queryByText('Prüfungsauswertung')).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Hörfragen überspringen' }));
+    expect(screen.getByText('Prüfungsauswertung')).toBeTruthy();
+    expect(screen.getByText(/Übersprungene Hörfragen zählen null Punkte/)).toBeTruthy();
+  });
+
   it('beendet eine aktive Hörfrage bei Zeitablauf und sagt das Ergebnis einmal an', async () => {
     mockStartAtHearing = true;
     await open();
