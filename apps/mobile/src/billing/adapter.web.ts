@@ -53,7 +53,14 @@ export function createBillingSdk(
           const id = tier + ':' + pkg.identifier;
           if (packages.has(id)) throw new Error('Duplicate package');
           packages.set(id, pkg);
-          offers.push({ id, tier, period, price: pkg.product.price.formattedPrice });
+          const { amountMicros, currency, formattedPrice } = pkg.product.price;
+          offers.push({
+            id,
+            tier,
+            period,
+            price: formattedPrice,
+            amount: { value: amountMicros / 1e6, currency },
+          });
         }
       }
       return {

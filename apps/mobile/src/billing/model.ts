@@ -3,7 +3,10 @@ export interface BillingOffer {
   id: string;
   tier: BillingTier;
   period: 'monthly' | 'annual';
+  /** Preis, wie ihn der Store anzeigt. Nur dieser Text steht als Preis auf der Seite. */
   price: string;
+  /** Betrag und Währung (ISO 4217) für den Vergleich der Zahlungsweisen, siehe plans.ts */
+  amount?: { value: number; currency: string };
 }
 export interface BillingCustomer {
   active: boolean;

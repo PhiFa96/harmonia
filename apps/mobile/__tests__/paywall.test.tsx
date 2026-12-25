@@ -89,10 +89,92 @@ it('uses store prices per period and only buys after an explicit choice', async 
   expect(screen.getByText('9,99 € pro Monat')).toBeTruthy();
   expect(screen.queryByText('99,00 € pro Jahr')).toBeNull();
   expect(mockBuy).not.toHaveBeenCalled();
-  await fireEvent.press(screen.getByRole('button', { name: 'Jährlich' }));
+  await fireEvent.press(screen.getByRole('radio', { name: /^Jährlich/ }));
   expect(screen.getByText('99,00 € pro Jahr')).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', { name: 'Premium jährlich abonnieren' }));
   expect(mockBuy).toHaveBeenCalledWith('p:y', 'de');
+});
+it('puts the charged price first and explains the annual saving next to it', async () => {
+  mockState.offers = [
+    {
+      id: 'p:m',
+      tier: 'premium',
+      period: 'monthly',
+      price: '3,99 €',
+      amount: { value: 3.99, currency: 'EUR' },
+    },
+    {
+      id: 'p:y',
+      tier: 'premium',
+      period: 'annual',
+      price: '29,99 €',
+      amount: { value: 29.99, currency: 'EUR' },
+    },
+  ];
+  await view();
+  expect(screen.getAllByRole('radio')).toHaveLength(2);
+  expect(screen.getByRole('radio', { name: 'Monatlich, 3,99 € pro Monat' })).toBeChecked();
+  expect(
+    screen.getByRole('radio', {
+      name: 'Jährlich, 29,99 € pro Jahr, umgerechnet 2,50 € pro Monat, 37 % günstiger',
+    }),
+  ).not.toBeChecked();
+  expect(screen.getByText(i18n.t('billing.renewal'))).toBeTruthy();
+});
+it('confirms the purchase and leads back to learning', async () => {
+  mockBuy.mockImplementationOnce(() => {
+    mockState = { ...mockState, notice: 'purchased' };
+    const { status } = useAccess.getState();
+    if (status) useAccess.setState({ status: { ...status, tier: 'premium', remaining: null } });
+    return Promise.resolve();
+  });
+  const app = await view();
+  await fireEvent.press(screen.getByRole('button', { name: 'Premium monatlich abonnieren' }));
+  expect(screen.getByText('Premium ist freigeschaltet')).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Premium monatlich abonnieren' })).toBeNull();
+  await fireEvent.press(screen.getByRole('button', { name: 'Zurück zum Lernen' }));
+  expect(app.getPathname()).toBe('/');
+});
+it('leads subscribers to their subscription instead of a second purchase', async () => {
+  const { status } = useAccess.getState();
+  if (!status) throw new Error('Missing fixture');
+  useAccess.setState({ status: { ...status, tier: 'premium', remaining: null } });
+  const app = await view();
+  expect(screen.getByText('Dein Zugang: Premium')).toBeTruthy();
+  expect(screen.queryAllByRole('radio')).toHaveLength(0);
+  expect(screen.queryByRole('button', { name: 'Premium monatlich abonnieren' })).toBeNull();
+  await fireEvent.press(screen.getByRole('button', { name: 'Abo verwalten oder kündigen' }));
+  expect(app.getPathname()).toBe('/subscription');
+});
+it.each([
+  ['a pending confirmation', { notice: 'pending' }, 'billing.pending'],
+  ['a pending store payment', { notice: 'storePending' }, 'billing.storePending'],
+  [
+    'a store subscription without server confirmation',
+    { customer: { active: true, managementUrl: null } },
+    'billing.pending',
+  ],
+] as const)('blocks a second purchase during %s', async (_, change, text) => {
+  mockState = { ...mockState, ...change };
+  await view();
+  expect(screen.getByText(i18n.t(text))).toBeTruthy();
+  expect(screen.queryAllByRole('radio')).toHaveLength(0);
+  expect(screen.queryByRole('button', { name: 'Premium monatlich abonnieren' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Status aktualisieren' })).toBeEnabled();
+});
+it('explains why the purchase button is locked', async () => {
+  mockState = { ...mockState, busy: true };
+  await view();
+  expect(screen.getByRole('button', { name: 'Premium monatlich abonnieren' })).toBeDisabled();
+  expect(screen.getByText(i18n.t('billing.loading'))).toBeTruthy();
+  expect(screen.queryByText(i18n.t('paywall.unavailable'))).toBeNull();
+});
+it('offers another try after a failed store request', async () => {
+  mockState = { ...mockState, phase: 'error', offers: [], status: null, customer: null };
+  await view();
+  expect(screen.getByText(i18n.t('billing.error'))).toBeTruthy();
+  expect(screen.queryByText(i18n.t('paywall.unavailable'))).toBeNull();
+  expect(screen.getAllByRole('button', { name: 'Status aktualisieren' }).length).toBeGreaterThan(0);
 });
 it('disables checkout with missing legal bindings or closed policy', async () => {
   Reflect.deleteProperty(process.env, 'EXPO_PUBLIC_LEGAL_TERMS_EN');

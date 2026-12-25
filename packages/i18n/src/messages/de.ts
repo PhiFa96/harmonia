@@ -556,7 +556,7 @@ export const de = {
       'Der Zugang konnte nicht geprüft werden. Prüfe deine Verbindung und versuche den Start erneut.',
     compare: 'Gratis, Premium und Max',
     compare_core: 'Gratis und Premium',
-    reason_settings: 'Wähle das Angebot, das zu deinem Lernen passt.',
+    reason_settings: 'Mit Premium wartest du nie auf neue Lernenergie.',
     reason_onboarding: 'Du kannst gratis beginnen und diese Auswahl überspringen.',
     reason_limit:
       'Für diesen neuen Durchgang reicht deine Energie noch nicht. Warte auf die Auffüllung oder sieh dir Premium an.',
@@ -577,6 +577,13 @@ export const de = {
       'Voraussetzungen und die Bestehensschwelle bleiben für alle gleich. Ein Abo überspringt keine Lernschritte.',
     monthly: 'Monatlich',
     annual: 'Jährlich',
+    per_monthly: 'pro Monat',
+    per_annual: 'pro Jahr',
+    perMonth: 'umgerechnet {{price}} pro Monat',
+    saving: '{{percent}}\u00A0% günstiger',
+    done: '{{tier}} ist freigeschaltet',
+    doneBody: 'Ab jetzt lernst du ohne Energiegrenze.',
+    waiting: 'Bestätigung steht noch aus',
     unavailable: 'Abos sind derzeit nicht zum Kauf freigegeben. Du kannst gratis weiterlernen.',
     purchaseTerms:
       'Die angezeigten Preise kommen aus dem Store. Vor dem Kauf gelten dessen Bestätigung und die verlinkten Vertragsbedingungen. Keine kostenlose Probezeit wird zugesagt.',

@@ -548,7 +548,7 @@ export const enUS = {
     accessError: 'Access could not be checked. Check your connection and try starting again.',
     compare: 'Free, Premium and Max',
     compare_core: 'Free and Premium',
-    reason_settings: 'Choose the option that fits your learning.',
+    reason_settings: 'With Premium, you never have to wait for learning energy.',
     reason_onboarding: 'You can start for free and skip this choice.',
     reason_limit:
       'You need more energy for this new session. Wait for it to refill or explore Premium.',
@@ -568,6 +568,13 @@ export const enUS = {
       'Prerequisites and the passing threshold are the same for everyone. A subscription does not skip learning steps.',
     monthly: 'Monthly',
     annual: 'Annual',
+    per_monthly: 'per month',
+    per_annual: 'per year',
+    perMonth: 'about {{price}} per month',
+    saving: 'Save {{percent}}%',
+    done: '{{tier}} is unlocked',
+    doneBody: 'From now on, you can learn without an energy limit.',
+    waiting: 'Waiting for confirmation',
     unavailable:
       'Subscriptions are currently unavailable for purchase. You can continue learning for free.',
     purchaseTerms:

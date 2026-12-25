@@ -5,6 +5,7 @@ import Svg, { Circle, Path } from 'react-native-svg';
 import { FONT_FAMILIES, RADIUS, roundedRect, SPACE, TOUCH } from '@harmonia/ui';
 import type { IconName } from '@harmonia/ui/native';
 import { AppText, Icon, KeySurface, useUiTheme } from '@harmonia/ui/native';
+import { ChoiceMark } from './choice-mark';
 import { useWebChoiceInput } from './use-web-choice-input';
 
 /** Bild vor der Beschriftung: Symbol, Stufe (1–3 Balken) oder Anteil (Ring, 0–1). */
@@ -84,18 +85,7 @@ export function OnboardingChoices<T extends string | number>({
                 </AppText>
               ) : null}
             </View>
-            <View
-              style={[
-                styles.mark,
-                checked
-                  ? { borderColor: colors.primary, backgroundColor: colors.primary }
-                  : { borderColor: colors.borderStrong },
-              ]}
-            >
-              {checked ? (
-                <Icon name="check" color={colors.onPrimary} size={16} strokeWidth={3.4} />
-              ) : null}
-            </View>
+            <ChoiceMark checked={checked} />
           </KeySurface>
         );
       })}
@@ -179,12 +169,4 @@ const styles = StyleSheet.create({
   },
   text: { flex: 1, gap: 2 },
   label: { fontFamily: FONT_FAMILIES.bold, lineHeight: 22 },
-  mark: {
-    width: 24,
-    height: 24,
-    borderRadius: RADIUS.full,
-    borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
 });

@@ -55,11 +55,14 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useLocale } from '@/i18n';
 import { useSettings } from '@/state/settings';
+import type { BillingOffer } from '@/billing/model';
 import { BannerStage, BannerTitle } from '@/components/banner-stage';
 import { EntryCard } from '@/components/entry-card';
 import { InputKey } from '@/components/input-key';
 import { ListenStage } from '@/components/listen-stage';
 import { PlanCard } from '@/components/plan-card';
+import { PlanDock } from '@/components/plan-dock';
+import { PlanKeys } from '@/components/plan-keys';
 import { RestStage } from '@/components/rest-stage';
 import { ResultStage } from '@/components/result-stage';
 import { RhythmPad } from '@/components/rhythm-pad';
@@ -107,6 +110,23 @@ const PATH_EXAMPLE = (() => {
     ['rhythm.l1.pulse'],
   ).slice(0, 5);
 })();
+
+/** Erdachte Preise, nur für die Darstellung */
+const PLAN_MONTHLY = {
+  id: 'monthly',
+  tier: 'premium',
+  period: 'monthly',
+  price: '4,00 €',
+  amount: { value: 4, currency: 'EUR' },
+} as const;
+const PLAN_ANNUAL = {
+  id: 'annual',
+  tier: 'premium',
+  period: 'annual',
+  price: '30,00 €',
+  amount: { value: 30, currency: 'EUR' },
+} as const;
+const PLAN_EXAMPLES: readonly BillingOffer[] = [PLAN_MONTHLY, PLAN_ANNUAL];
 
 function GalleryScreen() {
   const { t } = useTranslation();
@@ -300,6 +320,7 @@ function Scale() {
 function Entries() {
   const { t } = useTranslation();
   const [period, setPeriod] = useState<'monthly' | 'annual'>('monthly');
+  const plan = period === 'monthly' ? PLAN_MONTHLY : PLAN_ANNUAL;
   return (
     <Section title={t('gallery.card')}>
       <EntryCard
@@ -327,6 +348,24 @@ function Entries() {
           { text: t('paywall.course_premium'), included: true },
           { text: t('paywall.tutor_free'), included: false },
         ]}
+      />
+      <PlanKeys
+        offers={PLAN_EXAMPLES}
+        selected={plan.id}
+        onSelect={(id) => {
+          setPeriod(id === PLAN_ANNUAL.id ? 'annual' : 'monthly');
+        }}
+      />
+      <PlanDock
+        price={t(`billing.${period}`, { price: plan.price })}
+        action={{
+          label: t(period === 'monthly' ? 'billing.buyMonthly' : 'billing.buyAnnual', {
+            tier: t('billing.tier_premium'),
+          }),
+          disabled: false,
+          onPress: () => undefined,
+        }}
+        back={{ label: t('paywall.close'), onPress: () => undefined }}
       />
     </Section>
   );

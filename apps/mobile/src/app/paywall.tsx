@@ -1,6 +1,6 @@
-import type { Wave } from '@harmonia/ui';
-import { LAYOUT, RADIUS, SPACE } from '@harmonia/ui';
-import { AppText, Button, Card, Icon, Segments, StagePanel, useUiTheme } from '@harmonia/ui/native';
+import { LAYOUT, SPACE } from '@harmonia/ui';
+import type { RibbonNote } from '@harmonia/ui/native';
+import { AppText, Button, ListGroup, ListItem } from '@harmonia/ui/native';
 import Constants from 'expo-constants';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -11,45 +11,42 @@ import { refreshAccess, useAccess } from '@/access/state';
 import { trackAnalytics } from '@/analytics/track';
 import { purchaseBilling, refreshBilling, restoreBilling, useBilling } from '@/billing/state';
 import { premiumCheckoutAvailable } from '@/billing/store';
+import { BannerStage, BannerTitle } from '@/components/banner-stage';
 import { Columns } from '@/components/columns';
 import { EnergyCard } from '@/components/energy-card';
-import { EntryCard } from '@/components/entry-card';
 import { Page } from '@/components/page';
 import { PlanCard } from '@/components/plan-card';
-import { useWide } from '@/components/use-wide';
+import type { PlanDockProps } from '@/components/plan-dock';
+import { PlanDock } from '@/components/plan-dock';
+import { PlanKeys } from '@/components/plan-keys';
+import { Section } from '@/components/section';
 import { useLocale } from '@/i18n';
 import { legalConfig, legalReady } from '@/legal/config';
 
-const RIBBON = {
-  gap: 12,
-  opacity: 0.2,
-  wave: (width: number, height: number): Wave => ({
-    axis: 'x',
-    center: height * 0.24,
-    amplitude: height * 0.09,
-    length: width,
-    phase: 2.4,
-  }),
-  notes: [
-    { at: 0.1, position: 1 },
-    { at: 0.24, position: 3 },
-    { at: 0.77, position: 3 },
-    { at: 0.91, position: 2, accent: true },
-  ],
-} as const;
+/** Das Band läuft auf die Krone zu. */
+const NOTES: readonly Omit<RibbonNote, 'at'>[] = [
+  { position: 1 },
+  { position: 3 },
+  { position: 5 },
+  { position: 6 },
+];
 
 const TIER_ICONS = { free: 'note', premium: 'crown', max: 'sparkle' } as const;
 
+/**
+ * Kaufseite. Oben steht, worum es geht, darunter Preise und Vergleich, der Kauf in der festen Leiste.
+ * Ohne freigegebenen Kauf gibt es nichts zu vergleichen: Dann bleibt es bei einem Satz und dem Weg zurück.
+ */
 export default function PaywallScreen() {
   const { t } = useTranslation();
-  const { colors } = useUiTheme();
   const locale = useLocale();
   const router = useRouter();
-  const wide = useWide();
   const params = useLocalSearchParams<{ reason?: string }>();
   const billing = useBilling();
   const access = useAccess();
-  const [period, setPeriod] = useState<'monthly' | 'annual'>('monthly');
+  const [choice, setChoice] = useState<string | null>(null);
+  // Gefeiert wird nur der Kauf auf dieser Seite, nicht jeder spätere Besuch.
+  const [acted, setActed] = useState(false);
   const [linkError, setLinkError] = useState(false);
   const core = Constants.expoConfig?.extra?.['releaseScope'] === 'kern-v1';
   const tiers = core ? (['free', 'premium'] as const) : (['free', 'premium', 'max'] as const);
@@ -66,27 +63,59 @@ export default function PaywallScreen() {
   useEffect(() => {
     trackAnalytics({ name: 'paywall_viewed', reason });
   }, [reason]);
-  const active = access.status?.tier !== 'free' && !!access.status;
+
+  const { notice } = billing;
+  const tier = access.status?.tier ?? 'free';
+  const active = tier !== 'free';
   const checkout = access.status?.policy.checkoutEnabled === true;
   const guestCheckout = billing.phase === 'guest' && checkout;
   const availableCheckout = checkout && (!core || premiumCheckoutAvailable(billing, access.owner));
   const offers = billing.offers.filter((offer) => !core || offer.tier === 'premium');
+  // Bezahlt, aber vom Server noch nicht bestätigt: Bis dahin darf niemand ein zweites Mal kaufen.
+  const waiting =
+    notice === 'pending' ||
+    notice === 'storePending' ||
+    billing.customer?.active === true ||
+    billing.status?.entitlements.some((entitlement) => entitlement.active) === true;
   const canBuy =
     legalReady() &&
     availableCheckout &&
     billing.phase === 'ready' &&
-    billing.status?.configured &&
+    billing.status?.configured === true &&
     !billing.busy &&
-    !billing.customer?.active &&
     !active &&
-    !['pending', 'storePending'].includes(billing.notice ?? '');
-  const limited = guestCheckout || availableCheckout;
-  // Ohne freigegebenen Kauf gibt es nichts zu vergleichen: Dann bleibt es bei einem Satz und dem Weg zurück.
+    !waiting;
   const selling = checkout || offers.length > 0 || active;
-  const ready = !selling && reason === 'onboarding';
+  const stage =
+    acted && (notice === 'purchased' || notice === 'restored')
+      ? 'done'
+      : active
+        ? 'active'
+        : waiting
+          ? 'waiting'
+          : selling
+            ? 'offer'
+            : reason === 'onboarding'
+              ? 'ready'
+              : 'closed';
+  const plan =
+    offers.find(({ id }) => id === choice) ??
+    offers.find(({ period }) => period === 'monthly') ??
+    offers[0];
+
   const close = () => {
     if (router.canGoBack()) router.back();
     else router.replace('/');
+  };
+  const refresh = () => {
+    void refreshBilling();
+    void refreshAccess();
+  };
+  const signIn = () => {
+    router.replace({
+      pathname: '/account',
+      params: { paywall: reason === 'onboarding' ? 'onboarding' : 'settings' },
+    });
   };
   const open = (url: string) => {
     void Linking.openURL(url).catch(() => {
@@ -99,122 +128,130 @@ export default function PaywallScreen() {
     { key: 'imprint', url: legal.imprint },
   ] as const;
 
+  const back = {
+    label: t(reason === 'onboarding' ? 'paywall.skip' : 'paywall.close'),
+    onPress: close,
+  };
+  const { title, text, action } = {
+    done: {
+      title: t('paywall.done', { tier: t(`billing.tier_${active ? tier : 'premium'}`) }),
+      text: t('paywall.doneBody'),
+      action: { label: t('paywall.close'), onPress: close },
+    },
+    active: {
+      title: t('billing.status', { tier: t(`billing.tier_${tier}`) }),
+      text: t('billing.manageExisting'),
+      action: {
+        label: t('billing.manage'),
+        onPress: () => {
+          router.push('/subscription');
+        },
+      },
+    },
+    waiting: {
+      title: t('paywall.waiting'),
+      text: t(notice === 'storePending' ? 'billing.storePending' : 'billing.pending'),
+      action: { label: t('billing.refresh'), onPress: refresh },
+    },
+    offer: { title: t('paywall.headline'), text: t(`paywall.reason_${reason}`), action: null },
+    ready: { title: t('paywall.ready'), text: t('paywall.readyBody'), action: back },
+    closed: { title: t('paywall.headline'), text: t('paywall.unavailable'), action: back },
+  }[stage];
+
+  const dock = ((): Omit<PlanDockProps, 'back'> => {
+    if (guestCheckout)
+      return {
+        notice: t('billing.signInBody'),
+        action: { label: t('billing.signIn'), disabled: false, onPress: signIn },
+      };
+    if (billing.phase === 'error')
+      return {
+        notice: t('billing.error'),
+        action: { label: t('billing.refresh'), disabled: billing.busy, onPress: refresh },
+      };
+    if (!plan)
+      return {
+        notice: t(
+          billing.phase === 'loading'
+            ? 'billing.loading'
+            : canBuy
+              ? 'billing.noOffers'
+              : 'paywall.unavailable',
+        ),
+      };
+    return {
+      price: t(`billing.${plan.period}`, { price: plan.price }),
+      notice: billing.busy
+        ? t('billing.loading')
+        : notice
+          ? t(`billing.${notice}`)
+          : canBuy
+            ? undefined
+            : t('paywall.unavailable'),
+      action: {
+        label: t(plan.period === 'monthly' ? 'billing.buyMonthly' : 'billing.buyAnnual', {
+          tier: t(`billing.tier_${plan.tier}`),
+        }),
+        disabled: !canBuy,
+        onPress: () => {
+          setActed(true);
+          void purchaseBilling(plan.id, locale);
+        },
+      },
+    };
+  })();
+
   const purchase = (
-    <View style={styles.group}>
-      {offers.length ? (
-        <Segments
-          label={t('paywall.period')}
-          options={(['monthly', 'annual'] as const).map((value) => ({
-            value,
-            label: t(`paywall.${value}`),
-          }))}
-          selected={period}
-          onSelect={setPeriod}
-        />
-      ) : null}
-      {offers
-        .filter((offer) => offer.period === period)
-        .map((offer) => (
-          <Card key={offer.id} style={[styles.offer, { borderColor: colors.primary }]}>
-            <AppText variant="small" tone="muted">
-              {t(`billing.tier_${offer.tier}`)}
-            </AppText>
-            <AppText variant="title1" role="none">
-              {t(offer.period === 'monthly' ? 'billing.monthly' : 'billing.annual', {
-                price: offer.price,
-              })}
-            </AppText>
-            <Button
-              label={t(offer.period === 'monthly' ? 'billing.buyMonthly' : 'billing.buyAnnual', {
-                tier: t(`billing.tier_${offer.tier}`),
-              })}
-              disabled={!canBuy}
-              onPress={() => void purchaseBilling(offer.id, locale)}
-            />
-            <AppText variant="footnote" tone="muted">
-              {t('billing.renewal')}
-            </AppText>
-          </Card>
-        ))}
-      {billing.phase === 'guest' ? (
-        <EntryCard
-          icon="person"
-          title={t('onboarding.profileAccount')}
-          text={t('billing.signInBody')}
-          action={t('billing.signIn')}
-          inviting={guestCheckout}
-          onPress={() => {
-            if (guestCheckout) {
-              router.replace({
-                pathname: '/account',
-                params: { paywall: reason === 'onboarding' ? 'onboarding' : 'settings' },
-              });
-            } else {
-              router.push('/account');
-            }
-          }}
-        />
-      ) : null}
-      {!canBuy && !guestCheckout ? (
-        <AppText aria-live="polite">
-          {t(
-            active
-              ? 'billing.manageExisting'
-              : billing.phase === 'loading'
-                ? 'billing.loading'
-                : 'paywall.unavailable',
-          )}
-        </AppText>
-      ) : null}
-      {canBuy && !offers.length ? <AppText>{t('billing.noOffers')}</AppText> : null}
-      {billing.notice ? (
-        <AppText aria-live="polite">{t(`billing.${billing.notice}`)}</AppText>
+    <>
+      {offers.length && stage === 'offer' ? (
+        <Section title={t('paywall.period')}>
+          <PlanKeys offers={offers} selected={plan?.id ?? null} onSelect={setChoice} />
+          <AppText variant="footnote" tone="muted">
+            {t('billing.renewal')}
+          </AppText>
+        </Section>
       ) : null}
       <EnergyCard offer={false} />
-      {billing.actor ? (
-        <View>
-          <Button
-            variant="ghost"
-            size="medium"
+      {billing.actor && stage === 'offer' ? (
+        <ListGroup>
+          <ListItem
+            icon="crown"
             label={t('billing.restore')}
+            description={t('billing.restoreBody')}
             disabled={billing.busy || billing.phase === 'loading'}
-            onPress={() => void restoreBilling()}
-          />
-          <AppText variant="footnote" tone="muted">
-            {t('billing.restoreBody')}
-          </AppText>
-          <Button
-            variant="ghost"
-            size="medium"
-            label={t('billing.refresh')}
-            disabled={billing.busy}
             onPress={() => {
-              void refreshBilling();
-              void refreshAccess();
+              setActed(true);
+              void restoreBilling();
             }}
           />
-        </View>
+          <ListItem
+            icon="refresh"
+            label={t('billing.refresh')}
+            disabled={billing.busy}
+            onPress={refresh}
+            last
+          />
+        </ListGroup>
       ) : null}
-    </View>
+    </>
   );
   const comparison = (
-    <View style={styles.group}>
-      <AppText variant="title2">{t(core ? 'paywall.compare_core' : 'paywall.compare')}</AppText>
-      {tiers.map((tier) => (
+    <Section title={t(core ? 'paywall.compare_core' : 'paywall.compare')}>
+      {tiers.map((name) => (
         <PlanCard
-          key={tier}
-          icon={TIER_ICONS[tier]}
-          title={t(`billing.tier_${tier}`)}
-          highlighted={tier === 'premium'}
+          key={name}
+          icon={TIER_ICONS[name]}
+          title={t(`billing.tier_${name}`)}
+          highlighted={name === 'premium'}
           features={[
-            { text: t(core ? 'paywall.course_free' : `paywall.course_${tier}`), included: true },
-            tier === 'free' && limited
+            { text: t(core ? 'paywall.course_free' : `paywall.course_${name}`), included: true },
+            name === 'free' && (guestCheckout || availableCheckout)
               ? { text: t('paywall.energyLimited'), included: false }
               : { text: t('paywall.unlimited'), included: true },
-            ...(core ? [] : [{ text: t(`paywall.tutor_${tier}`), included: tier !== 'free' }]),
+            ...(core ? [] : [{ text: t(`paywall.tutor_${name}`), included: name !== 'free' }]),
           ]}
         >
-          {tier === 'max' ? (
+          {name === 'max' ? (
             <AppText variant="footnote" tone="muted">
               {t('paywall.maxPreparing')}
             </AppText>
@@ -224,45 +261,35 @@ export default function PaywallScreen() {
       <AppText variant="footnote" tone="muted">
         {t('paywall.learningRule')}
       </AppText>
-    </View>
+    </Section>
   );
 
   return (
-    <Page title={t(ready ? 'paywall.readyTitle' : 'paywall.title')} spread>
-      <StagePanel ribbon={RIBBON} celebrate={ready} style={styles.stage}>
-        <View aria-hidden style={[styles.medal, { backgroundColor: colors.accent }]}>
-          <Icon name={ready ? 'note' : 'crown'} size={44} color={colors.onAccent} filled />
-        </View>
-        <View style={styles.pitch}>
-          <AppText variant={wide ? 'display' : 'title1'} tone="onHero" style={styles.center}>
-            {t(ready ? 'paywall.ready' : 'paywall.headline')}
-          </AppText>
-          <AppText tone="onHeroMuted" style={styles.center}>
-            {t(
-              ready
-                ? 'paywall.readyBody'
-                : selling
-                  ? `paywall.reason_${reason}`
-                  : 'paywall.unavailable',
-            )}
-          </AppText>
-        </View>
-        <Button
-          variant="hero"
-          label={t(reason === 'onboarding' ? 'paywall.skip' : 'paywall.close')}
-          onPress={close}
-          style={styles.close}
-        />
-      </StagePanel>
-      {selling ? (
+    <Page title={t(stage === 'ready' ? 'paywall.readyTitle' : 'paywall.title')} spread>
+      <BannerStage
+        notes={NOTES}
+        medal={stage === 'ready' ? 'note' : 'crown'}
+        celebrate={stage === 'ready' || stage === 'done'}
+        {...(action
+          ? {
+              action: <Button variant="hero" label={action.label} onPress={action.onPress} />,
+            }
+          : {})}
+      >
+        <BannerTitle live>{title}</BannerTitle>
+        <AppText tone="onHeroMuted" aria-live="polite">
+          {text}
+        </AppText>
+      </BannerStage>
+      {stage === 'offer' || stage === 'active' ? (
         <>
           <Columns first={purchase} second={comparison} />
-          <AppText variant="footnote" tone="muted">
+          <AppText variant="footnote" tone="muted" style={styles.terms}>
             {t('paywall.purchaseTerms')}
           </AppText>
         </>
       ) : null}
-      {ready ? null : (
+      {stage === 'ready' ? null : (
         <View style={styles.links}>
           <Button
             variant="ghost"
@@ -288,23 +315,12 @@ export default function PaywallScreen() {
         </View>
       )}
       {linkError ? <AppText role="alert">{t('billing.linkError')}</AppText> : null}
+      {stage === 'offer' ? <PlanDock {...dock} back={back} /> : null}
     </Page>
   );
 }
 
 const styles = StyleSheet.create({
-  stage: { borderRadius: RADIUS.sheet, padding: SPACE.xl, gap: SPACE.l, alignItems: 'center' },
-  medal: {
-    width: 88,
-    height: 88,
-    borderRadius: RADIUS.full,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  pitch: { gap: SPACE.s, maxWidth: LAYOUT.maxContentWidth },
-  center: { textAlign: 'center' },
-  close: { width: '100%', maxWidth: LAYOUT.maxContentWidth / 2 },
-  group: { gap: SPACE.l },
-  offer: { borderWidth: 2, padding: SPACE.xl, gap: SPACE.m },
-  links: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
+  terms: { maxWidth: LAYOUT.maxContentWidth },
+  links: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: SPACE.xs },
 });
