@@ -48,7 +48,7 @@ Lerninhalte, Katalog, Prüfwerte, Freigaben, Wertung, XP, Lernlogik und alle Spe
 | Regel | Ausnahme | Grund |
 | --- | --- | --- |
 | Berührungsflächen ab 48 pt | Tasten der Klaviatur, siehe oben | Der ganze Ausschnitt bleibt sichtbar. Mit 48 pt musste man auf dem Handy bei jeder Aufgabe schieben. |
-| Nur eine Dauerschleife | vier: die gelbe Note auf dem Lernpfad und auf dem ersten Bildschirm, die Notenlinien einer Höraufgabe, solange sie klingt, das gelbe Licht auf dem Startbildschirm im Web, solange die App lädt | Sie zeigen den nächsten Schritt, den laufenden Ton oder dass noch geladen wird. Mit „Bewegung reduzieren“ stehen alle still. |
+| Nur eine Dauerschleife: die gelbe Note | keine mehr ohne Anlass: die gelbe Note atmet zweimal und ruht dann. Zwei Schleifen laufen, solange etwas geschieht: die Notenlinien, während eine Höraufgabe klingt, und das gelbe Licht auf dem Startbildschirm im Web, während die App lädt | Unter fünf Sekunden Bewegung verlangt keine Pausentaste (WCAG 2.2.2), und die Lernseite belastet das Gerät nicht dauerhaft. Mit „Bewegung reduzieren“ steht alles still. |
 | Weiße Tasten folgen dem Farbschema | Die Klaviatur bleibt auch im Dunkelmodus weiß und schwarz | Sie bildet ein Instrument ab. |
 
 ## Regeln für neue Oberflächen

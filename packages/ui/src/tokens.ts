@@ -330,19 +330,25 @@ export const DURATION = {
   reduced: 150,
 } as const;
 
+/**
+ * Anteil der Startenergie, bei dem eine Feder stehen bleibt: 1 % des Wegs. Die Voreinstellung schwingt
+ * unsichtbar mehr als doppelt so lange nach und hält Knöpfe so lange in Bewegung.
+ */
+const energyThreshold = 1e-4;
+
 /** Federn (Masse 1) */
 export const SPRING = {
   /** allgemein */
-  gentle: { damping: 20, stiffness: 180, mass: 1 },
+  gentle: { damping: 20, stiffness: 180, mass: 1, energyThreshold },
   /** Feedback, Fortschritt */
-  bouncy: { damping: 12, stiffness: 220, mass: 1 },
+  bouncy: { damping: 12, stiffness: 220, mass: 1, energyThreshold },
   /** Antippen, Ziehen */
-  firm: { damping: 28, stiffness: 420, mass: 1 },
+  firm: { damping: 38, stiffness: 700, mass: 1, energyThreshold },
 } as const;
 
 /** Bézier-Kurven (x1, y1, x2, y2) */
 export const EASING = {
-  enter: [0.22, 1, 0.36, 1],
+  enter: [0.33, 1, 0.68, 1],
   exit: [0.55, 0, 1, 0.45],
   inOut: [0.65, 0, 0.35, 1],
 } as const;
@@ -352,8 +358,10 @@ export const MOTION = {
   pressScale: 0.96,
   /** Strecke beim Wechsel zur nächsten Aufgabe (pt) */
   slideDistance: 28,
-  /** Atmen des aktuellen Lernpfad-Knotens (ms, ganzer Zyklus) */
+  /** Atmen der gelben Note (ms, ganzer Zyklus) */
   breathePeriod: 2400,
+  /** So oft atmet sie, dann ruht sie: unter fünf Sekunden (WCAG 2.2.2) und ohne Dauerlast */
+  breaths: 2,
   /** Nachschwingen der Notenlinien nach einem Anschlag (ms) */
   stringDecay: 900,
   /** Ein Durchlauf der schwingenden Notenlinien, solange eine Höraufgabe klingt (ms) */

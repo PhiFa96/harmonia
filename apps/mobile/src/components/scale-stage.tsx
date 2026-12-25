@@ -300,7 +300,7 @@ function StageNote({
               withTiming(1, { duration: MOTION.breathePeriod / 2 }),
               withTiming(0, { duration: MOTION.breathePeriod / 2 }),
             ),
-            -1,
+            MOTION.breaths,
           )
         : withTiming(0, { duration: DURATION.fade });
   }, [breath, breathe, reduceMotion]);

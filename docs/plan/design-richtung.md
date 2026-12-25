@@ -148,13 +148,14 @@ Alle Texte skalieren mit der Systemschrift. Layouts müssen bei 200 % lesbar ble
 | Was | Wert |
 |---|---|
 | Antippen | 100 ms |
-| Zustandswechsel | 200 ms |
+| Zustandswechsel, Hereingleiten | 200 ms |
 | Ein- und Ausblenden | 280 ms |
 | Feier | bis 900 ms, danach Ruhe |
 | Feder „sanft“ | Dämpfung 20, Steifigkeit 180 |
 | Feder „federnd“ (Feedback) | Dämpfung 12, Steifigkeit 220 |
-| Feder „straff“ (Tasten) | Dämpfung 28, Steifigkeit 420 |
-| Kurve hinein | `cubic-bezier(0.22, 1, 0.36, 1)` |
+| Feder „straff“ (Tasten) | Dämpfung 38, Steifigkeit 700 |
+| Ende einer Feder | bei 1 % des Wegs |
+| Kurve hinein | `cubic-bezier(0.33, 1, 0.68, 1)` |
 | Kurve hinaus | `cubic-bezier(0.55, 0, 1, 0.45)` |
 | Kurve durch | `cubic-bezier(0.65, 0, 0.35, 1)` |
 
@@ -173,7 +174,9 @@ Alle Texte skalieren mit der Systemschrift. Layouts müssen bei 200 % lesbar ble
 | Echte Stücke | eine gelbe Marke folgt der klingenden Stelle, geplant auf der Audio-Uhr ([ADR 0006](../decisions/0006-audio-grundlage.md)) | gleich, die Marke wechselt ohnehin ohne Gleiten |
 | Einrichtung | die Noten der Tonleiter lassen sich anspielen, die Linien schwingen 900 ms nach | nur Farbwechsel |
 
-**Dauerschleifen** gibt es vier: die gelbe Note auf dem Lernpfad und auf dem ersten Bildschirm (2,4 s), die Notenlinien einer Höraufgabe, solange sie klingt, und das gelbe Licht auf dem Startbildschirm im Web, solange die App lädt. Weitere sind nicht vorgesehen.
+**Zur Ruhe kommen:** Eine Feder schwingt mathematisch lange unsichtbar nach. Sie endet deshalb bei 1 % ihres Wegs; „Weiter“ und die Antworten stehen so nach rund 0,3 Sekunden still statt nach 0,7.
+
+**Schleifen** gibt es zwei, beide an einen Vorgang gebunden: die Notenlinien einer Höraufgabe, solange sie klingt, und das gelbe Licht auf dem Startbildschirm im Web, solange die App lädt. Die gelbe Note auf dem Lernpfad und auf dem ersten Bildschirm atmet zweimal (je 2,4 s) und ruht dann: So bleibt die Bewegung unter den fünf Sekunden aus WCAG 2.2.2 und belastet das Gerät nicht dauerhaft.
 
 **Text nicht einblenden:** Halb durchsichtiger Text verfehlt während der Blende den Kontrast. Blöcke gleiten deshalb höchstens herein.
 

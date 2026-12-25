@@ -13,7 +13,9 @@ import type { ColorScheme } from './tokens.ts';
 import {
   COLORS,
   CONTRAST_PAIRS,
+  DURATION,
   FONT_FAMILIES,
+  MOTION,
   RADIUS,
   SPACE,
   SPRING,
@@ -131,5 +133,30 @@ describe('Formen und Bewegung', () => {
       expect(ratio).toBeGreaterThan(0.3);
       expect(ratio).toBeLessThan(1);
     }
+  });
+
+  it('Federn stehen spätestens nach einer Feier still, Tasten nach 0,3 Sekunden', () => {
+    /** Schrittweise berechnet, bis die Restenergie unter dem Schwellenwert liegt (ms) */
+    const rest = (spring: (typeof SPRING)[keyof typeof SPRING]) => {
+      const { damping, stiffness, mass, energyThreshold } = spring;
+      const step = 1e-4;
+      const energy = (way: number, speed: number) => (stiffness * way ** 2 + mass * speed ** 2) / 2;
+      let way = 1;
+      let speed = 0;
+      let time = 0;
+      while (energy(way, speed) > energyThreshold * energy(1, 0)) {
+        speed -= ((stiffness * way + damping * speed) / mass) * step;
+        way += speed * step;
+        time += step;
+      }
+      return time * 1000;
+    };
+    for (const spring of Object.values(SPRING))
+      expect(rest(spring)).toBeLessThan(DURATION.celebrate);
+    expect(rest(SPRING.firm)).toBeLessThan(300);
+  });
+
+  it('die gelbe Note atmet weniger als fünf Sekunden (WCAG 2.2.2)', () => {
+    expect(MOTION.breaths * MOTION.breathePeriod).toBeLessThan(5000);
   });
 });

@@ -135,7 +135,7 @@ export interface PathNoteProps {
   readonly press: SharedValue<number>;
 }
 
-/** Notenkopf einer Lektion im Scheitel der Welle. Der nächste Schritt ist größer und atmet. */
+/** Notenkopf einer Lektion im Scheitel der Welle. Der nächste Schritt ist größer und atmet anfangs. */
 export function PathNote({ height, side, state, icon, press }: PathNoteProps) {
   const { colors, reduceMotion } = useUiTheme();
   const current = state === 'current';
@@ -144,7 +144,7 @@ export function PathNote({ height, side, state, icon, press }: PathNoteProps) {
     const half = { duration: MOTION.breathePeriod / 2 };
     breath.value =
       current && !reduceMotion
-        ? withRepeat(withSequence(withTiming(1, half), withTiming(0, half)), -1)
+        ? withRepeat(withSequence(withTiming(1, half), withTiming(0, half)), MOTION.breaths)
         : 0;
   }, [breath, current, reduceMotion]);
   const halo = useAnimatedStyle(() => ({

@@ -31,7 +31,7 @@ export function fadeTo(target: number, reduced: boolean): number {
 export function glideTo(
   target: number,
   reduced: boolean,
-  duration: number = DURATION.fade,
+  duration: number = DURATION.state,
 ): number {
   const [x1, y1, x2, y2] = EASING.enter;
   return withTiming(target, {
