@@ -1,5 +1,13 @@
 import { test, expect } from '@playwright/test';
-import { audit, noOverflow, onboard, expandFirstLesson, startLesson, copy } from './helpers.mjs';
+import {
+  audit,
+  copy,
+  deliveredFonts,
+  expandFirstLesson,
+  noOverflow,
+  onboard,
+  startLesson,
+} from './helpers.mjs';
 for (const scenario of [
   { name: 'DE phone', locale: 'de-DE', width: 375, colorScheme: 'light' },
   { name: 'US keyboard', locale: 'en-US', width: 1280, colorScheme: 'light' },
@@ -54,6 +62,7 @@ for (const scenario of [
         // Keep this page: reloading here can precede the asynchronous SQLite preference save.
         await onboard(page, scenario.locale, { navigate: false });
         await audit(page);
+        await deliveredFonts(page);
         await page.screenshot({ path: testInfo.outputPath('learning-path.png'), fullPage: true });
         await noOverflow(page);
         await page.reload();
@@ -70,6 +79,7 @@ for (const scenario of [
         await expandFirstLesson(page, scenario.locale);
         await startLesson(page, scenario.locale);
         await audit(page);
+        await deliveredFonts(page);
         await context.setOffline(true);
         await page
           .getByRole('button', {

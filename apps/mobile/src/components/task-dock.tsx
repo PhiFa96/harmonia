@@ -119,6 +119,8 @@ export interface FeedbackDockProps {
   readonly kind: FeedbackKind;
   readonly title: string;
   readonly message: string;
+  /** Nur Überschrift und „Weiter“, siehe FeedbackBanner */
+  readonly brief?: boolean;
   readonly replay?: { readonly label: string; readonly onPress: () => void } | undefined;
   /** Zusatz unter der Begründung, z. B. „Mit Hinweis beantwortet“ */
   readonly note?: string | undefined;
@@ -141,6 +143,7 @@ function FeedbackPanel({
   kind,
   title,
   message,
+  brief = false,
   replay,
   note,
   continueLabel,
@@ -161,6 +164,7 @@ function FeedbackPanel({
       kind={kind}
       title={title}
       message={message}
+      brief={brief}
       {...(replay ? { onReplay: replay.onPress, replayLabel: replay.label } : {})}
       {...(place
         ? {
@@ -172,7 +176,7 @@ function FeedbackPanel({
         : {})}
     >
       <View style={[styles.next, across ? dockAction : null]}>
-        {note === undefined ? null : (
+        {note === undefined || brief ? null : (
           <AppText variant="footnote" style={across ? styles.center : null}>
             {note}
           </AppText>

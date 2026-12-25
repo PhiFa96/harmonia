@@ -7,6 +7,7 @@ import {
   answerLesson,
   createLessonSession,
   currentItem,
+  exerciseFeedback,
   expectedAnswer,
   nextLessonExercise,
   skipLessonAural,
@@ -228,10 +229,16 @@ describe('Vollständige Lektion', () => {
     // Der zweite Klang hält den ersten an.
     expect(mockStop).toHaveBeenCalled();
     expect(item).toMatchObject({ from: correct?.[0], to: correct?.[1] });
+    // Zum Lesen der Regel macht die Begründung in der Leiste Platz.
+    const result = required(activeLessonSession(state)?.result);
+    const reason = exerciseFeedback(item, result, { locale: 'de', noteNaming: 'de' }).message;
+    expect(screen.getByText(reason)).toBeTruthy();
     await fireEvent.press(screen.getByText('Regel dazu nachlesen'));
     expect(screen.getByText('Klangbeispiel')).toBeTruthy();
+    expect(screen.queryByText(reason)).toBeNull();
     await fireEvent.press(screen.getByText('Regel schließen'));
     expect(screen.queryByText('Klangbeispiel')).toBeNull();
+    expect(screen.getByText(reason)).toBeTruthy();
     await next(state);
     expect(screen.queryByTestId('answer-diagnosis')).toBeNull();
   });

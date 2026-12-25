@@ -9,17 +9,18 @@ import { Platform } from 'react-native';
 const MARGIN = SPACE.m;
 
 /**
- * Rückt einen Abschnitt ins Bild, sobald `active` gilt: gerade so weit, dass sein Ende zu sehen ist, aber
- * nie über seinen Anfang hinaus. Ist er schon ganz sichtbar, bleibt die Seite stehen.
+ * Rückt einen Abschnitt ins Bild, sobald `moment` gilt, und mit jedem weiteren Wert erneut: gerade so weit,
+ * dass sein Ende zu sehen ist, aber nie über seinen Anfang hinaus. Ist er schon ganz sichtbar, bleibt die
+ * Seite stehen.
  */
 export function useReveal(
   scroll: RefObject<ScrollViewInstance | null>,
   target: RefObject<ViewInstance | null>,
-  active: boolean,
+  moment: boolean | number | string,
 ) {
   const { reduceMotion } = useUiTheme();
   useEffect(() => {
-    if (!active) return;
+    if (!moment) return;
     // Erst im nächsten Bild stehen die neuen Höhen von Leiste und Abschnitt fest.
     const frame = requestAnimationFrame(() => {
       const view = target.current;
@@ -56,5 +57,5 @@ export function useReveal(
     return () => {
       cancelAnimationFrame(frame);
     };
-  }, [active, reduceMotion, scroll, target]);
+  }, [moment, reduceMotion, scroll, target]);
 }

@@ -82,6 +82,8 @@ interface Props {
   readonly continueLabel: string;
   /** Hilfe nach einer falschen Antwort, z. B. die passende Wissenskarte. */
   readonly afterMistake?: ReactNode;
+  /** Die Hilfe ist aufgeschlagen und braucht den Platz; die Rückmeldung zeigt nur „Weiter“. */
+  readonly helpOpen?: boolean;
   readonly onSelect: (answer: string | null) => void;
   readonly onCheck: (answer: string) => void;
   readonly onHint: () => void;
@@ -107,6 +109,7 @@ export function ExerciseTask({
   hearingPausedText,
   continueLabel,
   afterMistake,
+  helpOpen = false,
   onSelect,
   onCheck,
   onHint,
@@ -155,9 +158,15 @@ export function ExerciseTask({
     );
     router.push('/tutor-task');
   };
-  // Nach dem Prüfen wird die Leiste unten höher: Antworten und Erklärung rücken wieder ins Bild.
+  const rhythm = item.type === 'RHYTHM_TAP';
+  // Mit jedem Hinweis und nach dem Prüfen wird die Leiste unten höher: Antworten und Erklärung rücken
+  // wieder ins Bild. Beim Mittippen und Singen führt die Eingabe selbst, dort beginnt Üben als Hinweis.
   const review = useRef<ViewInstance>(null);
-  useReveal(scroll, review, scrollAfterCheck && result !== undefined);
+  useReveal(
+    scroll,
+    review,
+    result ? scrollAfterCheck && 'result' : !rhythm && !isVoiceItem(item) && session.hintLevel,
+  );
   const semitoneRange = useMemo(
     () =>
       isIntervalReadingItem(item) && item.question === 'semitones'
@@ -166,7 +175,6 @@ export function ExerciseTask({
     [item],
   );
   const outline = item.type === 'LISTENING_CHOICE' ? item.promptScore : undefined;
-  const rhythm = item.type === 'RHYTHM_TAP';
   // Eine Schreibaufgabe zeigt nach einer richtigen Antwort schon die Lösung.
   const showSolution = result ? !result.correct : session.hintLevel === 3;
   const checkDisabled =
@@ -584,6 +592,7 @@ export function ExerciseTask({
           kind={result.correct ? 'correct' : 'wrong'}
           title={feedback.title}
           message={feedback.message}
+          brief={helpOpen}
           replay={
             feedbackCanPlay(item, media)
               ? {

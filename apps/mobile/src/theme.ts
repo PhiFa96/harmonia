@@ -4,7 +4,7 @@ import type { ColorScheme } from '@harmonia/ui';
 import { COLORS, FONT_FAMILIES } from '@harmonia/ui';
 import type { Theme } from 'expo-router';
 import { DarkTheme, DefaultTheme } from 'expo-router';
-import { useColorScheme } from 'react-native';
+import { Platform, useColorScheme } from 'react-native';
 
 import { useSettings } from '@/state/settings';
 
@@ -17,6 +17,14 @@ export function useAppColorScheme(): ColorScheme {
   }
   return system === 'dark' ? 'dark' : 'light';
 }
+
+type FontWeight = Theme['fonts']['regular']['fontWeight'];
+
+/**
+ * Nativ wählt das Gewicht die passende Datei der Schriftfamilie. Im Web ist jede Datei eine eigene Familie
+ * mit ihrer Stärke; ein zusätzliches Gewicht würde Safari künstlich verfetten.
+ */
+const fontWeight = (native: FontWeight): FontWeight => (Platform.OS === 'web' ? 'normal' : native);
 
 /** Navigation (Kopfzeilen, Tab-Leiste) in den Farben und Schriften des Design-Systems. */
 export function navigationTheme(scheme: ColorScheme): Theme {
@@ -33,10 +41,10 @@ export function navigationTheme(scheme: ColorScheme): Theme {
       notification: c.danger,
     },
     fonts: {
-      regular: { fontFamily: FONT_FAMILIES.regular, fontWeight: '400' },
-      medium: { fontFamily: FONT_FAMILIES.semibold, fontWeight: '600' },
-      bold: { fontFamily: FONT_FAMILIES.bold, fontWeight: '700' },
-      heavy: { fontFamily: FONT_FAMILIES.extrabold, fontWeight: '800' },
+      regular: { fontFamily: FONT_FAMILIES.regular, fontWeight: fontWeight('400') },
+      medium: { fontFamily: FONT_FAMILIES.semibold, fontWeight: fontWeight('600') },
+      bold: { fontFamily: FONT_FAMILIES.bold, fontWeight: fontWeight('700') },
+      heavy: { fontFamily: FONT_FAMILIES.extrabold, fontWeight: fontWeight('800') },
     },
   };
 }

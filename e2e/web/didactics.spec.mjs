@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { audit, copy, noOverflow, onboard, startLesson } from './helpers.mjs';
+import { audit, copy, noOverflow, onboard, startLesson, uncovered } from './helpers.mjs';
 
 for (const locale of ['de-DE', 'en-GB'])
   test(
@@ -65,6 +65,40 @@ for (const locale of ['de-DE', 'en-GB'])
       }
     },
   );
+
+test('die feste Leiste verdeckt weder Antworten noch die geöffnete Regel', async ({ browser }) => {
+  const context = await browser.newContext({
+    locale: 'de-DE',
+    viewport: { width: 375, height: 667 },
+  });
+  try {
+    const page = await context.newPage();
+    await onboard(page, 'de-DE');
+    await page.getByTestId('today-lesson').click();
+    await startLesson(page, 'de-DE');
+    const answers = page.locator('[data-testid^="answer-"]');
+    for (const label of ['Hinweis 1', 'Hinweis 2', 'Lösung erklären']) {
+      await page.getByRole('button', { name: label, exact: true }).click();
+      await uncovered(answers.last());
+    }
+    const rule = page.getByRole('button', { name: 'Regel dazu nachlesen', exact: true });
+    // Always the first answer: the correct one changes its place, so one of the tasks goes wrong.
+    for (let task = 0; task < 10; task++) {
+      const listen = page.getByRole('button', { name: 'Töne anhören', exact: true });
+      if (await listen.count()) await listen.click();
+      await expect(answers.first()).toBeEnabled();
+      await answers.first().click();
+      await page.getByRole('button', { name: 'Prüfen', exact: true }).click();
+      await page.getByTestId('exercise-next').waitFor();
+      if (await rule.count()) break;
+      await page.getByTestId('exercise-next').click();
+    }
+    await rule.click();
+    await uncovered(page.getByTestId('rule-lookup').getByRole('heading').first());
+  } finally {
+    await context.close();
+  }
+});
 
 test('breite Notenbilder sind per Tastatur erreichbar, passende sind kein eigener Halt', async ({
   browser,

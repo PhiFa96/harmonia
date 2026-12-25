@@ -57,6 +57,8 @@ Lerninhalte, Katalog, Prüfwerte, Freigaben, Wertung, XP, Lernlogik und alle Spe
 - Textblöcke nicht einblenden. Halb durchsichtiger Text verfehlt den Kontrast, die Prüfung meldete das zeitweise bei „0/20“.
 - Zwei Schaltflächen auf einer Seite nie gleich benennen. Der Pfeil im Kopf heißt deshalb „Zurück zur vorigen Seite“.
 - Kein Lookbehind in regulären Ausdrücken. Safari vor 16.4 lädt sonst die ganze App nicht.
+- Im Web kein `fontWeight` zu einer unserer Schriftdateien setzen. Jede Datei bringt ihre Stärke mit; WebKit zeichnet sie sonst zusätzlich künstlich fetter. Chromium zeigt den Fehler nicht, `deliveredFonts` in den Browser-Tests meldet ihn.
+- Was sich unterhalb einer Taste öffnet oder die Leiste höher macht, rückt mit `useReveal` ins Bild. Sonst liegt es hinter der festen Leiste. Braucht es viel Platz wie eine aufgeschlagene Regel, zeigt die Rückmeldung so lange nur Überschrift und „Weiter“ (`helpOpen`).
 - Exportierte Bausteine nicht wie ein kurzer Text aus einem Entwurf nennen. Die Entwurfsprüfung vergleicht jede Zeichenkette des Bundles; aus `Stage` wurde deshalb `StagePanel`.
 
 ## Prüfung
@@ -65,8 +67,9 @@ Selbstprüfung durch Claude, ohne Codex (nicht angemeldet) und ohne Testpersonen
 
 - **Farben:** 42 Paare in Hell und Dunkel, mit eigener Formel und culori berechnet, alle über der Grenze.
 - **Browser (Chromium):** alle Abläufe der Vorschau-Fassung einschließlich Axe, Tastatur, Hell und Dunkel, reduzierter Bewegung, Deutsch und Englisch, bei Breiten von 200 bis 1280 pt; dazu die Fassung `kern-v1`.
+- **WebKit:** WebKitGTK 2.52.6 unter Linux, der Browserkern von Safari. Neben Chromium gelegt: Einrichtung, 20 Seiten und die Noteneingabe bei 1280 pt hell, eine ganze Lektion bei 1280 pt hell und 390 pt dunkel. Elf Seiten zusätzlich bei 390 pt dunkel, ohne Gegenbild. Darstellung und Maße stimmen überein; die zu fette Schrift in Navigation und Kopfzeile fiel dabei auf und ist behoben. Dem Linux-Port fehlt der synchrone Dateizugriff für SQLite, dafür lief in einer Testkopie ein Ersatz. Ton und Speichern sind damit nicht geprüft.
 - **Tests:** App, Pakete, Werkzeuge und Inhaltsprüfungen bestanden. Die Zahlen stehen im Pull Request.
-- **Offen:** Safari, iPhone, Android, native Builds von Symbol und Startbild, Eindruck echter Lernender. Safari und Geräte lassen sich in der Cloud nicht prüfen.
+- **Offen:** Safari selbst, iPhone, Android, native Builds von Symbol und Startbild, Eindruck echter Lernender. Safari und Geräte lassen sich in der Cloud nicht prüfen.
 
 ## Alternativen
 

@@ -24,6 +24,8 @@ export interface FeedbackBannerProps {
   readonly title: string;
   /** Ein Satz mit Begründung */
   readonly message: string;
+  /** Blendet die Begründung aus, solange der Platz für etwas anderes gebraucht wird. */
+  readonly brief?: boolean;
   /** Längere Begründungen scrollen ab dieser Höhe für sich, damit die Aktionen sichtbar bleiben (pt). */
   readonly maxMessageHeight?: number;
   /** Noch einmal anhören (Symbolknopf); braucht replayLabel */
@@ -42,6 +44,7 @@ export function FeedbackBanner({
   kind,
   title,
   message,
+  brief = false,
   maxMessageHeight,
   onReplay,
   replayLabel,
@@ -106,20 +109,19 @@ export function FeedbackBanner({
         <Icon name="speaker" color={tone.color} />
       </KeySurface>
     ) : null;
-  const reason =
-    maxMessageHeight === undefined ? (
+  const reason = brief ? null : maxMessageHeight === undefined ? (
+    <AppText>{message}</AppText>
+  ) : (
+    <ScrollView
+      style={[styles.scroll, { maxHeight: maxMessageHeight }]}
+      onContentSizeChange={(_, height) => {
+        setMessageHeight(height);
+      }}
+      {...(Platform.OS === 'web' && overflows ? { tabIndex: 0 } : {})}
+    >
       <AppText>{message}</AppText>
-    ) : (
-      <ScrollView
-        style={[styles.scroll, { maxHeight: maxMessageHeight }]}
-        onContentSizeChange={(_, height) => {
-          setMessageHeight(height);
-        }}
-        {...(Platform.OS === 'web' && overflows ? { tabIndex: 0 } : {})}
-      >
-        <AppText>{message}</AppText>
-      </ScrollView>
-    );
+    </ScrollView>
+  );
   return (
     <Animated.View
       aria-live="polite"

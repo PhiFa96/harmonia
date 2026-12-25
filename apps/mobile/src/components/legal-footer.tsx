@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'center',
     columnGap: SPACE.m,
-    paddingHorizontal: SPACE.s,
+    paddingHorizontal: SPACE.xs,
   },
   inline: { justifyContent: 'flex-start', columnGap: SPACE.l, paddingHorizontal: 0 },
   link: { minHeight: TOUCH.min / 2 + 4, justifyContent: 'center', paddingVertical: SPACE.xs },

@@ -87,7 +87,7 @@ Auf Richtig, Falsch und Akzent steht im Hellmodus Weiß (Akzent: dunkler Text), 
 
 ## Schrift
 
-**Figtree** (SIL Open Font License 1.1, über `@expo-google-fonts/figtree`) für alle Texte, in den Stärken 400, 600, 700 und 800.
+**Figtree** (SIL Open Font License 1.1, über `@expo-google-fonts/figtree`) für alle Texte, in den Stärken 400, 600, 700 und 800. Jede Stärke ist eine eigene Schriftdatei. Im Web kommt deshalb kein `fontWeight` dazu, Safari würde die Schrift sonst künstlich verfetten.
 
 Verglichen wurden neun freie Schriften. Gemessen mit fontTools an den TTF-Dateien der Expo-Pakete, verglichen im Browser:
 
@@ -205,10 +205,10 @@ Alle Texte skalieren mit der Systemschrift. Layouts müssen bei 200 % lesbar ble
 |---|---|
 | **Einrichtung** | Eine Frage pro Screen, große Antwortkarten. Auf der Bühne liegt eine Tonleiter, die man anspielen kann; ihre gelbe Note zeigt den Schritt. Auf breiten Fenstern steht links die Bühne mit einem Satz zur App, rechts die Frage. |
 | **Lernen** | Oben die Bühne „Heute lernen“ mit genau einem Knopf für die nächste Lektion, darunter der Lernpfad als Notensystem mit Titel und Stand je Einheit. Tagesziel, Einstufung und Filter stehen auf breiten Fenstern in der Randspalte. |
-| **Aufgabe** | Fortschritt als Melodie, Frage, Notenbild, Antworten. „Hinweis“ und „Prüfen“ stehen fest unten. Notennamen sind Klaviertasten, kurze Antworten stehen nebeneinander, lange untereinander. Auf dem Laptop zeigen Ziffern an den Antworten die passende Zifferntaste. |
+| **Aufgabe** | Fortschritt als Melodie, Frage, Notenbild, Antworten. „Hinweis“ und „Prüfen“ stehen fest unten; ein Hinweis erscheint in dieser Leiste, und die Antworten bleiben darüber sichtbar. Notennamen sind Klaviertasten, kurze Antworten stehen nebeneinander, lange untereinander. Auf dem Laptop zeigen Ziffern an den Antworten die passende Zifferntaste. |
 | **Höraufgabe** | Violette Bühne mit großem Abspielknopf, dahinter die schwingenden Notenlinien. „Gerade nicht hören“ bleibt sichtbar (F12, [ADR 0006](../decisions/0006-audio-grundlage.md)). |
 | **Eingabe** | Das Notenbild zeigt jede Eingabe sofort. Vorzeichen, Oktave und Löschen liegen als Tasten nebeneinander, die Klaviatur passt in die Breite. Schwarze Tasten tragen für den Screenreader beide Namen (cis¹ oder des¹). |
-| **Rückmeldung** | Leiste in Richtig- bzw. Falsch-Farbe mit Symbol, Überschrift, Begründung und „Weiter“ an derselben Stelle wie „Prüfen“. Notenbild, Antworten und der Unterschied zur eigenen Antwort bleiben auf dem Laptop zusammen sichtbar. |
+| **Rückmeldung** | Leiste in Richtig- bzw. Falsch-Farbe mit Symbol, Überschrift, Begründung und „Weiter“ an derselben Stelle wie „Prüfen“. Notenbild, Antworten und der Unterschied zur eigenen Antwort bleiben auf dem Laptop zusammen sichtbar. Wer die Regel nachliest, sieht sie sofort: Die Seite rückt sie über die Leiste, und die Begründung macht ihr so lange Platz. |
 | **Ergebnis** | Bühne mit Ring, Satz und Belohnungen, darunter Können je Fähigkeit und Zahlen. Die nächste Lektion steht als Knopf in der Leiste. |
 | **Üben** | Eine Bühne für den gemischten Übungssatz, darunter die Themen als gleich große Karten. |
 | **Profil** | Bühne mit Name, Ziel und Anmeldung, darunter Kennzahlen als Kacheln und Einstellungen als Listen. |
@@ -217,5 +217,5 @@ Alle Texte skalieren mit der Systemschrift. Layouts müssen bei 200 % lesbar ble
 ## Offen
 
 - Name und Marke (P0.03, F16): Der Name ist ein Arbeitstitel. Nach der Entscheidung genügt `pnpm brand:build`.
-- Prüfung in Safari und auf echten Geräten: Lesbarkeit der Schrift, Haptik, Bewegung, Symbol und Startbild in nativen Builds.
+- Prüfung in Safari und auf echten Geräten: Lesbarkeit der Schrift, Haptik, Bewegung, Ton, Symbol und Startbild in nativen Builds. Bisher lief die App nur in Chromium und in WebKit unter Linux.
 - Eindruck echter Lernender: Bisher hat nur Claude die Gestaltung bewertet.

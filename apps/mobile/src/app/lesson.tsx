@@ -196,12 +196,15 @@ function LessonPlayer({
   const [paused, setPaused] = useState(false);
   const [exitError, setExitError] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  /** Aufgabe, zu der gerade die Regel aufgeschlagen ist */
+  const [ruleTask, setRuleTask] = useState<string | null>(null);
   const repeatExit = useRef<(() => void) | null>(null);
   const learning = useLearningState();
   const scroll = useRef<ScrollViewInstance>(null);
   const question = useRef<ViewInstance>(null);
   const session = lesson ? activeLessonSession(lesson) : undefined;
   const item = session ? currentItem(session) : undefined;
+  const task = lesson && session ? `${lesson.phase}:${String(session.index)}` : '';
   const summary = lesson ? lessonSummary(lesson) : undefined;
   const storage = useLessonResult(
     flow.resume ? null : lesson,
@@ -544,11 +547,17 @@ function LessonPlayer({
           hearingPausedText={t('lesson.hearingPaused')}
           afterMistake={
             <RuleLookup
-              key={`${lesson.phase}:${String(session.index)}`}
+              key={task}
               cards={ruleCards}
+              open={ruleTask === task}
+              onOpenChange={(open) => {
+                setRuleTask(open ? task : null);
+              }}
+              scroll={scroll}
               repeated={mistakes + (lesson.phase === 'review' ? 1 : 0) > 1}
             />
           }
+          helpOpen={ruleTask === task}
           continueLabel={t(
             currentItem(nextExercise(session)) ? 'exercise.next' : 'lesson.roundEnd',
           )}
