@@ -116,7 +116,7 @@ it('accepts a first answer during a refresh and then disables controls until con
 it.each(['en-US', 'en-GB'] as const)('uses natural English labels in %s', async (locale) => {
   await i18n.changeLanguage(locale);
   await renderRouter({ index: Fixture });
-  expect(screen.getByRole('button', { name: 'Survival' })).toBeTruthy();
+  expect(screen.getByRole('radio', { name: 'Survival' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'All time' })).toBeTruthy();
   expect(screen.getByText('Theory Rush')).toBeTruthy();
 });

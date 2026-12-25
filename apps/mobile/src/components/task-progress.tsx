@@ -28,8 +28,11 @@ export function TaskProgress({
   note,
 }: {
   readonly session: ExerciseSession;
-  /** Eigener Fortschritt (0 bis 1), wenn die Zahl der Aufgaben nicht feststeht */
-  readonly value?: number | undefined;
+  /**
+   * Eigener Fortschritt (0 bis 1), wenn die Zahl der Aufgaben nicht feststeht. `null` zeigt nur den
+   * Zähler, z. B. wenn der Spielstand schon über der Aufgabe steht.
+   */
+  readonly value?: number | null | undefined;
   /** In einer Prüfung sieht jede beantwortete Note gleich aus und verrät nicht, ob sie stimmt. */
   readonly resultsHidden?: boolean | undefined;
   readonly label: string;
@@ -42,7 +45,7 @@ export function TaskProgress({
   const melody = value === undefined && count >= MELODY.min && count <= MELODY.max;
   return (
     <View style={styles.progress}>
-      {melody ? (
+      {value === null ? null : melody ? (
         <MelodyProgress
           steps={melodySteps(session, resultsHidden)}
           current={session.index}

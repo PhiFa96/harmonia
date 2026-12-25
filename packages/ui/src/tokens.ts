@@ -164,6 +164,7 @@ export const CONTRAST_PAIRS: readonly {
   { fg: 'primary', bg: 'surface', min: 3 },
   // Fortschritt: Füllung auf der Spur
   { fg: 'primary', bg: 'sunken', min: 3 },
+  { fg: 'danger', bg: 'sunken', min: 3 },
   { fg: 'onAccent', bg: 'accent', min: 4.5 },
   { fg: 'accentText', bg: 'background', min: 4.5 },
   { fg: 'accentText', bg: 'surface', min: 4.5 },

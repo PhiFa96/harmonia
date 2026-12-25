@@ -290,10 +290,15 @@ export const de = {
     scope_week: 'Diese Woche',
     scope_all: 'Allzeit',
     scope_friends: 'Freunde',
-    rules:
-      'Drei Fehler beenden jeden Lauf. Im Überlebensmodus gibt es kein Zeitlimit. Die Aufgaben werden schrittweise schwieriger und können auch Stoff aus späteren Kurseinheiten enthalten. Hinweise sind während des Laufs ausgeschaltet.',
-    scoring:
-      'Eine richtige Antwort gibt je nach Schwierigkeitsstufe 10 bis 50 Punkte. Ein abgeschlossener Lauf bringt 1 XP pro richtiger Antwort, höchstens 30 XP. Abgebrochene Läufe bringen keine XP. Rush schaltet keine Lektionen frei und vergibt keine Münzen oder Lerntage für die Serie.',
+    stageTitle: 'Wie weit kommst du?',
+    modeTitle: 'Spielmodus',
+    howTitle: 'So läuft es',
+    lives: 'Drei Fehler beenden jeden Lauf. Im Überlebensmodus gibt es kein Zeitlimit.',
+    levels:
+      'Die Aufgaben werden schrittweise schwieriger und können auch Stoff aus späteren Kurseinheiten enthalten. Hinweise sind während des Laufs ausgeschaltet.',
+    scoring: 'Eine richtige Antwort gibt je nach Schwierigkeitsstufe 10 bis 50 Punkte.',
+    rewards:
+      'Ein abgeschlossener Lauf bringt 1 XP pro richtiger Antwort, höchstens 30 XP. Abgebrochene Läufe bringen keine XP. Rush schaltet keine Lektionen frei und vergibt keine Münzen oder Lerntage für die Serie.',
     running:
       'Du brauchst eine Internetverbindung. Die Zeit läuft beim Verlassen der Ansicht und bei Verbindungsabbrüchen weiter. Antworten zählen erst nach der Serverbestätigung.',
     loading: 'Laufdaten werden geladen …',
@@ -304,24 +309,24 @@ export const de = {
       'Die Verbindung ist unterbrochen oder der Lauf wurde auf einem anderen Gerät fortgesetzt. Lade den bestätigten Stand neu.',
     reload: 'Bestätigten Stand laden',
     time: 'Verbleibende Zeit: {{time}}',
-    noTimer: 'Ohne Zeitlimit · Ende nach drei Fehlern',
+    points: '{{score}} Punkte',
     score: '{{score}} Punkte · Fehler: {{mistakes}} von 3',
     question_one: 'Aufgabe {{count}} · Schwierigkeitsstufe {{difficulty}}',
     question_other: 'Aufgabe {{count}} · Schwierigkeitsstufe {{difficulty}}',
-    progress: 'Fehler bis zum Laufende',
     showResult: 'Ergebnis ansehen',
     stop: 'Lauf beenden',
     abandon: 'Lauf abbrechen',
     abandonConfirm:
       'Diesen Lauf abbrechen? Er erscheint dann nicht in der Bestenliste, bringt keine XP und verbraucht weiterhin einen Start aus deinem Tageskontingent.',
     keepPlaying: 'Weiterspielen',
-    result: 'Lauf bestätigt',
+    lastResult: 'Dein letzter Lauf',
     abandoned: 'Lauf abgebrochen',
-    resultScore: '{{score}} Punkte · {{correct}} richtig · {{mistakes}} Fehler',
+    resultScore: '{{correct}} richtig · {{mistakes}} Fehler',
     reward: '{{xp}} XP wurden gutgeschrieben.',
     noReward: 'Keine XP und kein Bestenlisteneintrag für diesen Abbruch.',
-    allowance:
-      'Starts heute: {{remaining}} von {{limit}} übrig. Neues Kontingent ab {{date}} (Tageswechsel um 00:00 UTC). Jeder gestartete Lauf zählt, auch bei Abbruch.',
+    allowance: 'Starts heute: {{remaining}} von {{limit}} übrig.',
+    reset:
+      'Neue Starts gibt es ab {{date}} (Tageswechsel um 00:00 UTC). Jeder gestartete Lauf zählt, auch bei Abbruch.',
     start: 'Lauf starten',
     upgrade: 'Abos ansehen',
     leaderboard: 'Bestenlisten',
@@ -333,7 +338,7 @@ export const de = {
     empty: 'Für diese Auswahl gibt es noch keine bestätigten Läufe.',
     ownRank: 'Platz {{rank}} · Du · {{score}} Punkte',
     rank: 'Platz {{rank}} · Lernperson · {{score}} Punkte',
-    back: 'Zurück zu den Übungen',
+    learner: 'Lernperson',
   },
   leagues: {
     globalPushTitle: 'Systemmitteilungen erlauben',

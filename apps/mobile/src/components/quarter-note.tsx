@@ -21,11 +21,13 @@ export interface QuarterNoteProps {
   /** Hals nach oben (unterhalb der Mittellinie) oder nach unten */
   readonly up: boolean;
   readonly color: ColorValue;
+  /** Nur der Umriss des Kopfs, z. B. für einen verbrauchten Versuch */
+  readonly hollow?: boolean;
   /** Hilfslinie durch den Kopf, z. B. beim c¹ */
   readonly ledger?: ColorValue;
 }
 
-export function QuarterNote({ gap, up, color, ledger }: QuarterNoteProps) {
+export function QuarterNote({ gap, up, color, hollow = false, ledger }: QuarterNoteProps) {
   const { width, height } = quarterNoteSize(gap);
   const x = width / 2;
   const y = height / 2;
@@ -53,7 +55,9 @@ export function QuarterNote({ gap, up, color, ledger }: QuarterNoteProps) {
           rx={HEAD.rx * gap}
           ry={HEAD.ry * gap}
           transform={`rotate(-20 ${String(x)} ${String(y)})`}
-          fill={color}
+          fill={hollow ? 'none' : color}
+          stroke={color}
+          strokeWidth={hollow ? stem : 0}
         />
       </Svg>
     </View>

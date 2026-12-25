@@ -38,6 +38,17 @@ export function clearRush() {
   });
 }
 const currentOwner = () => useAuthState.getState().session?.user.id ?? null;
+/** Wartet eine laufende Abfrage ab, z. B. die Bestenliste. Sonst ginge ein Start in dieser Zeit verloren. */
+export function rushSettled(): Promise<void> {
+  if (!useRush.getState().loading) return Promise.resolve();
+  return new Promise((resolve) => {
+    const stop = useRush.subscribe((next) => {
+      if (next.loading) return;
+      stop();
+      resolve();
+    });
+  });
+}
 export function rushTransport() {
   const session = useAuthState.getState().session,
     config = configuredAuth();

@@ -77,7 +77,8 @@ interface Props {
   readonly scroll: RefObject<ScrollViewInstance | null>;
   readonly progressText: string;
   readonly progressLabel: string;
-  readonly progressValue?: number;
+  /** Eigener Fortschritt (0 bis 1); `null` lässt nur den Zähler stehen. */
+  readonly progressValue?: number | null;
   /** Woher die Aufgabe stammt, z. B. „Bekanntes festigen“; steht neben dem Zähler. */
   readonly progressNote?: string;
   readonly hearingPausedText: string;

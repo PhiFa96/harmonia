@@ -24,6 +24,8 @@ export interface PageProps {
   readonly spread?: boolean;
   /** Der Zurück-Pfeil steht so weit außen wie die breite Leiste unten, der Inhalt bleibt schmal. */
   readonly headerSpread?: boolean;
+  /** Steht unter der Kopfzeile fest, z. B. Uhr und Punkte eines Spiels */
+  readonly pinned?: ReactNode;
   /** Meldet, wie weit die Seite gescrollt ist (pt) */
   readonly onOffset?: (offset: number) => void;
   readonly children: ReactNode;
@@ -36,6 +38,7 @@ export function Page({
   titleHidden = false,
   spread = false,
   headerSpread = spread,
+  pinned,
   onOffset,
   children,
 }: PageProps) {
@@ -49,6 +52,13 @@ export function Page({
     <>
       {standalone ? <PageHeader title={title} hidden={titleHidden} spread={headerSpread} /> : null}
       <DockFrame inset={inset}>
+        {pinned === undefined ? null : (
+          <View style={[styles.pinned, { borderBottomColor: colors.border }]}>
+            <View style={[styles.content, wide && spread ? styles.contentWide : null]}>
+              {pinned}
+            </View>
+          </View>
+        )}
         <ScrollView
           {...(ref === undefined ? {} : { ref })}
           keyboardShouldPersistTaps="handled"
@@ -72,7 +82,7 @@ export function Page({
           </View>
         </ScrollView>
         {/* Erst beim Scrollen trennt eine Linie den Inhalt von der Leiste darüber. */}
-        {scrolled && (standalone || !wide) ? (
+        {scrolled && pinned === undefined && (standalone || !wide) ? (
           <View aria-hidden style={[styles.line, { backgroundColor: colors.border }]} />
         ) : null}
       </DockFrame>
@@ -107,5 +117,10 @@ const styles = StyleSheet.create({
   containerBelowHeader: { paddingTop: SPACE.s },
   content: { width: '100%', maxWidth: LAYOUT.maxContentWidth, alignSelf: 'center', gap: SPACE.l },
   contentWide: { maxWidth: LAYOUT.maxWideWidth },
+  pinned: {
+    paddingHorizontal: LAYOUT.screenPadding,
+    paddingBottom: SPACE.m,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
   line: { position: 'absolute', top: 0, left: 0, right: 0, height: StyleSheet.hairlineWidth },
 });
