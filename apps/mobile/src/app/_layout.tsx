@@ -126,6 +126,7 @@ export default function RootLayout() {
                   <Stack.Screen name="daily-puzzle" />
                   <Stack.Screen name="friends" />
                   <Stack.Screen name="tuner" />
+                  <Stack.Screen name="pieces" />
                   <Stack.Screen name="article" />
                   <Stack.Screen name="history-journey" />
                   <Stack.Screen name="tutor-task" />

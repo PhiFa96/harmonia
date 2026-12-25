@@ -12,6 +12,8 @@ const root = resolve(mobile, '../..');
 const source = readFileSync(join(mobile, 'metro.config.js'), 'utf8');
 const require = createRequire(new URL('../apps/mobile/metro.config.js', import.meta.url));
 const internal = [
+  'packages/content/src/pieces-draft.ts',
+  'packages/i18n/src/pieces-draft.ts',
   'packages/content/src/history-journey-draft.ts',
   'packages/i18n/src/history-journey-draft.ts',
   'packages/i18n/src/history-journey-draft.json',
@@ -40,6 +42,10 @@ for (const platform of ['web', 'ios', 'android']) {
     for (const pkg of ['content', 'i18n']) {
       const result = request({}, `@harmonia/${pkg}/history-journey`, platform);
       assert.equal(result.filePath, join(root, `packages/${pkg}/src/history-journey-published.ts`));
+      assert.equal(
+        request({}, `@harmonia/${pkg}/pieces`, platform).filePath,
+        join(root, `packages/${pkg}/src/pieces-published.ts`),
+      );
     }
   });
   test(`production ${platform}: relative paths and delegated aliases cannot resolve internal history files`, () => {

@@ -126,6 +126,20 @@ export interface LayoutOptions {
   readonly quarterSpace?: number;
   /** Abschluss: einfacher Taktstrich (Standard), Schlussstrich oder keiner. */
   readonly endBarline?: 'single' | 'final' | 'none';
+  /**
+   * Gleichzeitige Töne mehrerer Notensysteme genau untereinander setzen und den Abstand der Systeme
+   * nach ihrem Inhalt wählen. Standard false: bestehende Lernbilder behalten ihr Aussehen.
+   */
+  readonly alignStaves?: boolean;
+}
+
+/** Gemeinsame Spalten mehrerer Notensysteme (x-Werte). */
+interface ColumnGrid {
+  readonly start: number;
+  readonly measures: readonly {
+    readonly columns: ReadonlyMap<number, number>;
+    readonly end: number;
+  }[];
 }
 
 // ---------------------------------------------------------------------------
@@ -144,6 +158,12 @@ const HEADER_GAP = 1.5;
 const BEAM_SLOPE_MAX = 1;
 const BEAM_STEM_MIN = 3;
 const STUB_LENGTH = 1.1;
+const WHOLE_MEASURE_REST_WIDTH = 5;
+/** Mindestabstand gemeinsamer Spalten, etwas mehr als ein Notenkopf (alignStaves). */
+const COLUMN_DISTANCE = 1.5;
+const STAFF_GAP = 10;
+/** Luft zwischen dem tiefsten Zeichen eines Systems und dem höchsten des nächsten (alignStaves). */
+const STAFF_CLEARANCE = 1;
 
 const { stemThickness, beamThickness, beamSpacing, legerLineExtension } = ENGRAVING_DEFAULTS;
 
@@ -153,16 +173,16 @@ const { stemThickness, beamThickness, beamSpacing, legerLineExtension } = ENGRAV
 export function layoutScore(score: Score, options: LayoutOptions = {}): ScoreLayout {
   repeatSection(score);
   if (score.staves.length > 1) return layoutMultipleStaves(score, options);
+  return layoutSingleStaff(score, options);
+}
+
+function layoutSingleStaff(score: Score, options: LayoutOptions, grid?: ColumnGrid): ScoreLayout {
   const staff = checkPhaseOne(score);
   const items: LayoutItem[] = [];
   const quarterSpace = options.quarterSpace ?? 3.5;
 
-  let x = 0.5;
-  x = layoutClef(staff.clef, x, items) + 1;
-  x = layoutKeySignature(staff, x, items);
-  x =
-    (options.showTimeSignature === false ? x : layoutTimeSignature(staff.timeSignature, x, items)) +
-    HEADER_GAP;
+  const header = layoutHeader(staff, options, items);
+  let x = grid?.start ?? header;
 
   const events = prepareEvents(score, staff);
   const placed = new Map<string, PlacedEvent>();
@@ -174,8 +194,9 @@ export function layoutScore(score: Score, options: LayoutOptions = {}): ScoreLay
     }
     const measureEvents = events.filter((e) => e.measure === measureIndex);
     const wholeMeasureRest = isWholeMeasureRest(measureEvents, staff.timeSignature);
+    const shared = grid?.measures[measureIndex];
     if (wholeMeasureRest) {
-      const width = 5;
+      const width = shared ? shared.end - x : WHOLE_MEASURE_REST_WIDTH;
       const rest = measureEvents[0];
       if (rest) {
         const glyphX = x + (width - glyphWidth('restWhole')) / 2;
@@ -188,9 +209,9 @@ export function layoutScore(score: Score, options: LayoutOptions = {}): ScoreLay
         if (!first) break;
         const group = measureEvents.filter((e) => fractionEquals(e.onset, first.onset));
         const left = Math.max(...group.map(leftExtent));
-        const column = x + left;
+        const column = shared?.columns.get(fractionToNumber(first.onset)) ?? x + left;
         for (const e of group) {
-          e.x = column;
+          e.x = column + (grid ? secondShift(e, group) : 0);
           placed.set(key(e.measure, e.index, e.voice), e);
           emitEvent(e, items);
         }
@@ -200,6 +221,7 @@ export function layoutScore(score: Score, options: LayoutOptions = {}): ScoreLay
         index += group.length;
       }
     }
+    if (shared) x = shared.end;
     const last = measureIndex === staff.measures.length - 1;
     if (measure.repeatEnd) {
       items.push(glyph('repeatRight', x, 4, 'barline'));
@@ -236,6 +258,67 @@ export function layoutScore(score: Score, options: LayoutOptions = {}): ScoreLay
   };
 }
 
+/** Zeichnet Schlüssel, Vorzeichnung und Taktangabe und liefert den Beginn des ersten Takts. */
+function layoutHeader(staff: Staff, options: LayoutOptions, items: LayoutItem[]): number {
+  const signature = layoutKeySignature(staff, layoutClef(staff.clef, 0.5, items) + 1, items);
+  return (
+    (options.showTimeSignature === false
+      ? signature
+      : layoutTimeSignature(staff.timeSignature, signature, items)) + HEADER_GAP
+  );
+}
+
+/** Engste gemeinsame Spalten, in denen jedes System seinen vollen Platz behält. */
+function columnGrid(score: Score, options: LayoutOptions): ColumnGrid {
+  const quarterSpace = options.quarterSpace ?? 3.5;
+  const staves = score.staves.map((staff) => {
+    const single = { staves: [staff] };
+    return { staff: checkPhaseOne(single), events: prepareEvents(single, staff) };
+  });
+  if (score.staves.some((s) => s.measures.some((m) => m.repeatStart ?? m.repeatEnd)))
+    throw new RangeError('Gemeinsame Spalten unterstützen noch keine Wiederholungszeichen');
+  const start = Math.max(...staves.map(({ staff }) => layoutHeader(staff, options, [])));
+  let x = start;
+  const count = score.staves[0]?.measures.length ?? 0;
+  const measures = Array.from({ length: count }, (_, measure) => {
+    const inMeasure = staves.map(({ staff, events }) => {
+      const own = events.filter((e) => e.measure === measure);
+      return isWholeMeasureRest(own, staff.timeSignature) ? [] : own;
+    });
+    const onsets = [...new Set(inMeasure.flat().map((e) => fractionToNumber(e.onset)))].sort(
+      (a, b) => a - b,
+    );
+    const columns = new Map<number, number>();
+    // Frühestes x je System, an dem dessen nächste Spalte beginnen darf.
+    const free = inMeasure.map(() => x);
+    for (const onset of onsets) {
+      const groups = inMeasure.map((own) => own.filter((e) => fractionToNumber(e.onset) === onset));
+      const previous = Math.max(x, ...[...columns.values()].map((c) => c + COLUMN_DISTANCE));
+      const column = Math.max(
+        previous,
+        ...groups.map((group, i) =>
+          group.length === 0 ? 0 : (free[i] ?? x) + Math.max(...group.map(leftExtent)),
+        ),
+      );
+      columns.set(onset, column);
+      groups.forEach((group, i) => {
+        if (group.length > 0)
+          free[i] =
+            column +
+            Math.max(
+              ...group.map((e) =>
+                Math.max(spacing(e, quarterSpace), secondShift(e, group) + rightExtent(e) + 0.6),
+              ),
+            );
+      });
+    }
+    const end = Math.max(...free, x + (onsets.length === 0 ? WHOLE_MEASURE_REST_WIDTH : 0));
+    x = end + MEASURE_PADDING;
+    return { columns, end };
+  });
+  return { start, measures };
+}
+
 /** Systeme werden nach ihren Taktstrichen auf gemeinsame Spalten gestreckt. */
 function layoutMultipleStaves(score: Score, options: LayoutOptions): ScoreLayout {
   const at = <T>(values: readonly T[], index: number): T => {
@@ -246,7 +329,10 @@ function layoutMultipleStaves(score: Score, options: LayoutOptions): ScoreLayout
   const count = score.staves[0]?.measures.length;
   if (!count || score.staves.some((staff) => staff.measures.length !== count))
     throw new RangeError('Alle Systeme brauchen dieselbe Taktzahl');
-  const layouts = score.staves.map((staff) => layoutScore({ staves: [staff] }, options));
+  const grid = options.alignStaves ? columnGrid(score, options) : undefined;
+  const layouts = score.staves.map((staff) =>
+    layoutSingleStaff({ staves: [staff] }, options, grid),
+  );
   const cuts = layouts.map((layout) => [
     0,
     ...layout.items
@@ -272,7 +358,14 @@ function layoutMultipleStaves(score: Score, options: LayoutOptions): ScoreLayout
       ((value - left) * (at(shared, segment + 1) - at(shared, segment))) / (right - left)
     );
   };
-  const gap = 10;
+  const gap = options.alignStaves
+    ? Math.max(
+        STAFF_GAP,
+        ...layouts
+          .slice(1)
+          .map((layout, i) => at(layouts, i).bottom - layout.top + STAFF_CLEARANCE),
+      )
+    : STAFF_GAP;
   const items = layouts.flatMap((layout, staff) =>
     layout.items.map((item): LayoutItem => {
       const x = (value: number) => mapX(value, at(cuts, staff));
@@ -863,6 +956,20 @@ function rightExtent(e: PlacedEvent): number {
     );
   }
   return right;
+}
+
+/**
+ * Bilden zwei Stimmen auf derselben Zählzeit eine Sekunde, rückt die untere um einen Notenkopf
+ * nach rechts, damit beide Köpfe lesbar bleiben.
+ */
+function secondShift(e: PlacedEvent, group: readonly PlacedEvent[]): number {
+  if (e.voice !== 1) return 0;
+  const touches = group.some(
+    (other) =>
+      other.voice === 0 &&
+      other.heads.some((upper) => e.heads.some((lower) => Math.abs(upper.y - lower.y) === 0.5)),
+  );
+  return touches ? displacement(e) : 0;
 }
 
 /** Abstand nach Notenwert: jede Verdopplung des Werts ×√2. */

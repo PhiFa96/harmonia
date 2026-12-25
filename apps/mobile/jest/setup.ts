@@ -1,3 +1,12 @@
+// React Native ersetzt performance.now durch jest.fn(Date.now). Die Attrappe merkt sich jeden Aufruf,
+// React ruft sie sehr oft auf: Lange Testdateien wuchsen dadurch über die Speichergrenze von 4 GB.
+const systemNow = Date.now;
+Object.defineProperty(globalThis.performance, 'now', {
+  configurable: true,
+  writable: true,
+  value: () => systemNow(),
+});
+
 // Tests laufen ohne echte Schriftdateien: Fonts gelten als geladen.
 jest.mock('expo-font', () => ({
   ...jest.requireActual<object>('expo-font'),
