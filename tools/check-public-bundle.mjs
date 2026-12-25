@@ -13,6 +13,9 @@ import { RESOURCES } from '../packages/i18n/src/index.ts';
 import historyDraft from '../packages/i18n/src/history-journey-draft.json' with { type: 'json' };
 import { historyJourneyMessages } from '../packages/i18n/src/history-journey-draft.ts';
 import { createHistoryJourneyText } from '../packages/i18n/src/history-journey-text.ts';
+import { pieceMessages } from '../packages/i18n/src/pieces-draft.ts';
+import { pieces } from '../packages/content/src/pieces-draft.ts';
+import { pieces as publishedPieces } from '../packages/content/src/pieces-published.ts';
 import { historyStops } from '../packages/content/src/history-journey-draft.ts';
 import { SCHOOL_DRAFT_MESSAGES } from '../packages/i18n/src/school-draft.ts';
 import { ASSIGNMENT_MESSAGES } from '../packages/i18n/src/school-assignments.ts';
@@ -104,6 +107,13 @@ const publicScores = new Set([
 for (const stop of historyStops)
   for (const field of ['sceneScore', 'listeningScore'])
     if (!publicScores.has(stop[field])) forbidden.set(stop[field], `P4.12 ${stop.id}.${field}`);
+// Musikstücke (ADR 0097): Texte und Noten bleiben bis zur Freigabe außerhalb des Exports.
+for (const piece of pieces.filter(({ id }) => !publishedPieces.some((entry) => entry.id === id))) {
+  if (!publicScores.has(piece.score)) forbidden.set(piece.score, `Stück ${piece.id}`);
+  for (const [locale, messages] of Object.entries(pieceMessages))
+    for (const [field, text] of Object.entries(messages.pieces?.[piece.id] ?? {}))
+      if (!allowedTexts.has(text)) forbidden.set(text, `Stück ${locale}.${piece.id}.${field}`);
+}
 const files = [];
 // P4.19 teaching prompts are draft content too, even though Node's authoring
 // tools load them as exercise messages. Metro removes them from production.

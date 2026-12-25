@@ -218,11 +218,11 @@ jobs:
       - name: Tatsächlichen Export auf Entwurfsdaten, Texte und Größenbudgets prüfen
         run: pnpm check:content:bundle && pnpm qa:bundle
 
-      - name: Öffentliche Zeitreise und Chor-Route verweigern Entwürfe in DE und EN
+      - name: Öffentliche Zeitreise, Chor-Route und Musikstücke verweigern Entwürfe in DE und EN
         env:
           HARMONIA_QA_VARIANT: production
           HARMONIA_QA_OUTPUT: artifacts/quality/drafts-production
-        run: pnpm qa:web e2e/web/history-journey.spec.mjs e2e/web/choir-production.spec.mjs
+        run: pnpm qa:web e2e/web/history-journey.spec.mjs e2e/web/choir-production.spec.mjs e2e/web/pieces.spec.mjs
 
       - name: Kern-Export und gesperrte Deep Links in drei Sprachen prüfen
         env:

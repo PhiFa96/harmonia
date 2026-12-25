@@ -18,6 +18,7 @@ import { FriendsEntry } from './friends-entry';
 import { Grid } from './grid';
 import { LevelFiveEntry } from './level-five-entry';
 import { PartWritingEntry } from './part-writing-entry';
+import { PiecesEntry } from './pieces-entry';
 import { ReviewEntry, useDueReviews } from './review-entry';
 import { RushEntry } from './rush-entry';
 import { TunerEntry } from './tuner-entry';
@@ -247,6 +248,7 @@ export function PracticeMenu({
           {own}
         </>
       )}
+      <PiecesEntry />
       <MoreEntries />
     </>
   );
