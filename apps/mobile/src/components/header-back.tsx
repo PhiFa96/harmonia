@@ -2,21 +2,25 @@ import { LAYOUT } from '@harmonia/ui';
 import { IconButton } from '@harmonia/ui/native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { useWindowDimensions } from 'react-native';
 
 /** Der Pfeil sitzt im Knopf etwas eingerückt; so steht er genau über der Kante des Inhalts. */
 const INDENT = 14;
 
+/** Rechnet der Browser selbst, stimmt die Lage beim Ändern der Fenstergröße sofort. */
+const edge = (content: number): object => ({
+  marginLeft: `calc(max(${String(LAYOUT.screenPadding)}px, (100vw - ${String(content)}px) / 2) - ${String(INDENT)}px)`,
+});
+const NARROW = edge(LAYOUT.maxContentWidth);
+const WIDE = edge(LAYOUT.maxWideWidth);
+
 /**
- * Zurück-Pfeil in der Kopfzeile im Browser. Er steht über der linken Kante des Inhalts und führt auch
- * dann weiter, wenn die Seite über einen Link geöffnet wurde und es noch keinen Verlauf gibt.
+ * Zurück-Pfeil in der Kopfzeile im Browser. Er steht über der linken Kante des Inhalts oder der breiten
+ * Leiste und führt auch dann weiter, wenn die Seite über einen Link geöffnet wurde und es noch keinen
+ * Verlauf gibt.
  */
 export function HeaderBack({ spread = false }: { readonly spread?: boolean }) {
   const { t } = useTranslation();
   const router = useRouter();
-  const { width } = useWindowDimensions();
-  const content = spread ? LAYOUT.maxWideWidth : LAYOUT.maxContentWidth;
-  const edge = Math.max(LAYOUT.screenPadding, (width - content) / 2);
   return (
     <IconButton
       icon="arrowLeft"
@@ -25,7 +29,7 @@ export function HeaderBack({ spread = false }: { readonly spread?: boolean }) {
         if (router.canGoBack()) router.back();
         else router.replace('/');
       }}
-      style={{ marginLeft: edge - INDENT }}
+      style={spread ? WIDE : NARROW}
     />
   );
 }

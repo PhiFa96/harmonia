@@ -77,7 +77,12 @@ test('breite Notenbilder sind per Tastatur erreichbar, passende sind kein eigene
     const page = await context.newPage();
     await onboard(page, 'de-DE');
     await page.getByTestId('today-lesson').click();
-    await startLesson(page, 'de-DE');
+    // Die dritte Karte zeigt vier Noten. Auf dem Handy passen sie ins Bild, bei sehr starker
+    // Vergrößerung bleiben sie lesbar und lassen sich stattdessen schieben.
+    const next = page.getByRole('button', { name: 'Nächste Einführungskarte', exact: true });
+    await next.click();
+    await next.click();
+    await expect(page.getByText('Einführung 3 von 3', { exact: true })).toBeVisible();
     const scores = () =>
       page.locator('[role="img"]').evaluateAll((images) =>
         images.flatMap((image) => {

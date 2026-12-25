@@ -1,10 +1,9 @@
-import { DURATION, FONT_FAMILIES, RADIUS, SPACE, TOUCH } from '@harmonia/ui';
+import { FONT_FAMILIES, RADIUS, SPACE, TOUCH } from '@harmonia/ui';
 import { AppText, Icon, ProgressRing, useUiTheme } from '@harmonia/ui/native';
 import { Link } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 
 import { useAuthState } from '@/auth';
 import { useLearningState } from '@/state/learning';
@@ -34,43 +33,41 @@ export function LearningStatus({ detailed = false }: { readonly detailed?: boole
   const daily = t('motivation.dailyProgress', { xp: summary.todayXP, goal: preferences.dailyGoal });
   const share = Math.min(1, summary.todayXP / preferences.dailyGoal);
   return (
-    <Animated.View entering={FadeIn.duration(DURATION.reduced).reduceMotion(ReduceMotion.Never)}>
-      <Link href="/profile" asChild>
-        <Pressable
-          role="link"
-          aria-label={`${series}, ${daily}`}
-          style={StyleSheet.flatten([styles.status, detailed ? styles.detailed : null])}
-        >
-          <View style={styles.part}>
-            <Icon
-              name="flame"
+    <Link href="/profile" asChild>
+      <Pressable
+        role="link"
+        aria-label={`${series}, ${daily}`}
+        style={StyleSheet.flatten([styles.status, detailed ? styles.detailed : null])}
+      >
+        <View style={styles.part}>
+          <Icon
+            name="flame"
+            size={24}
+            color={summary.streak.current > 0 ? colors.accent : colors.borderStrong}
+            filled={summary.streak.current > 0}
+          />
+          <AppText variant="small" style={styles.value}>
+            {detailed ? series : String(summary.streak.current)}
+          </AppText>
+        </View>
+        <View style={styles.part}>
+          <View aria-hidden>
+            <ProgressRing
               size={24}
-              color={summary.streak.current > 0 ? colors.accent : colors.borderStrong}
-              filled={summary.streak.current > 0}
+              thickness={5}
+              value={share}
+              label={t('motivation.dailyTitle')}
+              valueText={daily}
+              color={share >= 1 ? colors.success : colors.primary}
+              trackColor={colors.surfaceEdge}
             />
-            <AppText variant="small" style={styles.value}>
-              {detailed ? series : String(summary.streak.current)}
-            </AppText>
           </View>
-          <View style={styles.part}>
-            <View aria-hidden>
-              <ProgressRing
-                size={24}
-                thickness={5}
-                value={share}
-                label={t('motivation.dailyTitle')}
-                valueText={daily}
-                color={share >= 1 ? colors.success : colors.primary}
-                trackColor={colors.surfaceEdge}
-              />
-            </View>
-            <AppText variant="small" style={styles.value}>
-              {detailed ? daily : `${String(summary.todayXP)}/${String(preferences.dailyGoal)}`}
-            </AppText>
-          </View>
-        </Pressable>
-      </Link>
-    </Animated.View>
+          <AppText variant="small" style={styles.value}>
+            {detailed ? daily : `${String(summary.todayXP)}/${String(preferences.dailyGoal)}`}
+          </AppText>
+        </View>
+      </Pressable>
+    </Link>
   );
 }
 

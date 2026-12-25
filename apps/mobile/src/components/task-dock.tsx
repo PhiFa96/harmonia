@@ -39,9 +39,13 @@ export function CheckDock(props: CheckDockProps) {
   );
 }
 
+/** Darunter (pt bei normaler Schriftgröße) stehen die beiden Tasten untereinander. */
+const SIDE_BY_SIDE = 260;
+
 function CheckPanel({ hint, nextHint, disabled, onCheck }: CheckDockProps) {
   const { t } = useTranslation();
   const across = useDockAcross();
+  const { width, fontScale } = useWindowDimensions();
   const note = hint === undefined ? null : <HintNote text={hint} />;
   const help = nextHint ? (
     <Button
@@ -72,7 +76,7 @@ function CheckPanel({ hint, nextHint, disabled, onCheck }: CheckDockProps) {
       ) : (
         <>
           {note}
-          <View style={styles.row}>
+          <View style={width / fontScale < SIDE_BY_SIDE ? styles.stack : styles.row}>
             {help}
             {check}
           </View>
@@ -187,6 +191,7 @@ function FeedbackPanel({
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: SPACE.m },
+  stack: { gap: SPACE.m },
   // Bei wenig Platz bricht die Beschriftung des Hinweises um, „Prüfen“ bleibt breit genug.
   hintButton: { flexShrink: 1, paddingHorizontal: SPACE.m },
   check: { flexGrow: 1, flexShrink: 0, minWidth: 2.5 * TOUCH.min },
