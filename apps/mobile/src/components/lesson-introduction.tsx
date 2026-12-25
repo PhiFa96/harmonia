@@ -4,30 +4,21 @@ import { engineLanguage } from '@harmonia/i18n';
 import { layoutGrandStaff, layoutScore, parseScore, usesGrandStaffImage } from '@harmonia/notation';
 import { pulseExample } from '@harmonia/exercises';
 import { ScoreView, GrandStaffView } from '@harmonia/notation/native';
-import { RADIUS, SPACE, TOUCH } from '@harmonia/ui';
-import {
-  AppText,
-  Button,
-  Card,
-  Icon,
-  KeySurface,
-  MusicText,
-  useUiTheme,
-} from '@harmonia/ui/native';
-import type { RefObject } from 'react';
+import { RADIUS, SPACE } from '@harmonia/ui';
+import { AppText, Button, Card, MusicText, useUiTheme } from '@harmonia/ui/native';
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
 import type { ViewInstance } from 'react-native';
 import { useMusicLocale } from '@/i18n';
 import { useContentText } from '@/content/use-content-text';
-import { DockBar, Docked, dockAction, useDockAcross } from './action-dock';
 import { Arrive } from './arrive';
 import { useExercisePlayback } from './use-exercise-playback';
 import { EXAMPLE_BPM } from '@/exercises/play-example';
 import { KeyboardExample } from './keyboard-example';
 import { PulseExample } from './pulse-example';
 import { ScoreFit } from './score-fit';
+import { StepDock } from './step-dock';
 
 const SCORE_LAYOUT = { endBarline: 'final' } as const;
 
@@ -206,76 +197,29 @@ export function LessonIntroduction({
         </Card>
         {text}
       </Arrive>
-      <Docked>
-        <IntroDock
-          forward={forward}
-          label={
-            last ? t('lesson.start', { count: lesson.exercises.length }) : t('lesson.introNext')
-          }
-          disabled={disabled}
-          onNext={() => {
-            if (last) {
-              audio.stop();
-              onStart();
-            } else turnTo(index + 1);
-          }}
-          {...(index > 0
-            ? {
-                onBack: () => {
+      <StepDock
+        ref={forward}
+        label={last ? t('lesson.start', { count: lesson.exercises.length }) : t('lesson.introNext')}
+        disabled={disabled}
+        onNext={() => {
+          if (last) {
+            audio.stop();
+            onStart();
+          } else turnTo(index + 1);
+        }}
+        {...(index > 0
+          ? {
+              back: {
+                label: t('lesson.introBack'),
+                disabled,
+                onPress: () => {
                   turnTo(index - 1);
                 },
-              }
-            : {})}
-        />
-      </Docked>
+              },
+            }
+          : {})}
+      />
     </>
-  );
-}
-
-function IntroDock({
-  forward,
-  label,
-  disabled,
-  onNext,
-  onBack,
-}: {
-  readonly forward: RefObject<ViewInstance | null>;
-  readonly label: string;
-  readonly disabled: boolean;
-  readonly onNext: () => void;
-  /** Fehlt auf der ersten Karte. */
-  readonly onBack?: () => void;
-}) {
-  const { t } = useTranslation();
-  const { colors } = useUiTheme();
-  const across = useDockAcross();
-  return (
-    <DockBar across={across}>
-      <View style={styles.actions}>
-        {onBack ? (
-          <KeySurface
-            role="button"
-            aria-label={t('lesson.introBack')}
-            aria-disabled={disabled}
-            disabled={disabled}
-            onPress={onBack}
-            face={colors.surface}
-            border={colors.surfaceEdge}
-            edge={colors.surfaceEdge}
-            style={styles.back}
-          >
-            <Icon name="chevronLeft" color={colors.primaryText} strokeWidth={2.6} />
-          </KeySurface>
-        ) : null}
-        <Button
-          ref={forward}
-          disabled={disabled}
-          label={label}
-          onPress={onNext}
-          style={across ? [styles.forward, dockAction] : styles.next}
-        />
-      </View>
-    </DockBar>
   );
 }
 
@@ -312,13 +256,4 @@ const styles = StyleSheet.create({
   progress: { gap: SPACE.s },
   parts: { flexDirection: 'row', gap: SPACE.xs },
   part: { flex: 1, height: 6, borderRadius: RADIUS.full },
-  actions: { flexDirection: 'row', flexGrow: 1, gap: SPACE.m },
-  back: {
-    width: TOUCH.buttonLarge,
-    minHeight: TOUCH.buttonLarge,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  next: { flex: 1 },
-  forward: { marginLeft: 'auto' },
 });

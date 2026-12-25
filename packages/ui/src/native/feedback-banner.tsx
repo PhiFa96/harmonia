@@ -1,7 +1,8 @@
-// Rückmeldung nach dem Prüfen in Richtig- bzw. Falsch-Farbe mit Symbol, Überschrift und Begründung.
+// Rückmeldung nach dem Prüfen in Richtig- bzw. Falsch-Farbe mit Symbol, Überschrift und Begründung;
+// eine nur angesehene Lösung erscheint gelb wie ein Hinweis.
 // Steht unten als Leiste über die ganze Breite oder als Karte im Text. Gleitet herein, das Symbol springt
 // auf (reduziert: ohne Bewegung). Meldet sich beim Screenreader (Live-Region; iOS per Ansage) und gibt
-// Haptik (Erfolg bzw. Warnung).
+// Haptik (Erfolg bzw. Warnung, bei einer angesehenen Lösung keine).
 
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
@@ -17,7 +18,10 @@ import { glideTo, moveTo } from './motion.ts';
 import { AppText } from './text.tsx';
 import { useUiTheme } from './theme.tsx';
 
-export type FeedbackKind = 'correct' | 'wrong';
+/** `shown`: Die Lösung wurde angesehen; das zählt weder als richtig noch als falsch. */
+export type FeedbackKind = 'correct' | 'wrong' | 'shown';
+
+const ICONS = { correct: 'check', wrong: 'close', shown: 'bulb' } as const;
 
 export interface FeedbackBannerProps {
   readonly kind: FeedbackKind;
@@ -55,22 +59,35 @@ export function FeedbackBanner({
 }: FeedbackBannerProps) {
   const { colors, reduceMotion } = useUiTheme();
   const haptics = useHaptics();
-  const correct = kind === 'correct';
-  const tone = correct
-    ? { background: colors.successSoft, color: colors.success, on: colors.onSuccess }
-    : { background: colors.dangerSoft, color: colors.danger, on: colors.onDanger };
+  const tone = {
+    correct: {
+      background: colors.successSoft,
+      color: colors.success,
+      badge: colors.success,
+      on: colors.onSuccess,
+    },
+    wrong: {
+      background: colors.dangerSoft,
+      color: colors.danger,
+      badge: colors.danger,
+      on: colors.onDanger,
+    },
+    shown: {
+      background: colors.accentSoft,
+      color: colors.accentText,
+      badge: colors.accent,
+      on: colors.onAccent,
+    },
+  }[kind];
 
   useEffect(() => {
-    if (correct) {
-      haptics.success();
-    } else {
-      haptics.warning();
-    }
+    if (kind === 'correct') haptics.success();
+    else if (kind === 'wrong') haptics.warning();
     // iOS kennt keine Live-Regionen; dort wird die Rückmeldung angesagt
     if (Platform.OS === 'ios') {
       AccessibilityInfo.announceForAccessibility(`${title}. ${message}`);
     }
-  }, [correct, title, message, haptics]);
+  }, [kind, title, message, haptics]);
 
   // Eigene Werte statt „entering“: Im Web bleiben Elemente damit bis zum Start der Animation unsichtbar
   // und könnten den Fokus nicht annehmen.
@@ -86,8 +103,8 @@ export function FeedbackBanner({
   const [messageHeight, setMessageHeight] = useState(0);
   const overflows = maxMessageHeight !== undefined && messageHeight > maxMessageHeight + 1;
   const badge = (
-    <Animated.View style={[styles.badge, { backgroundColor: tone.color }, popping]}>
-      <Icon name={correct ? 'check' : 'close'} color={tone.on} size={26} strokeWidth={3.2} />
+    <Animated.View style={[styles.badge, { backgroundColor: tone.badge }, popping]}>
+      <Icon name={ICONS[kind]} color={tone.on} size={26} strokeWidth={3.2} />
     </Animated.View>
   );
   const heading = (

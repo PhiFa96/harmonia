@@ -1,11 +1,10 @@
-import { RADIUS, SPACE } from '@harmonia/ui';
-import { MusicText, useUiTheme } from '@harmonia/ui/native';
+import { SPACE } from '@harmonia/ui';
 import type { ReactNode, Ref } from 'react';
-import { useTranslation } from 'react-i18next';
 import type { ViewInstance } from 'react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { Arrive } from './arrive';
+import { QuestionBubble } from './speech-bubble';
 import type { TutorAnswerCardProps } from './tutor-answer';
 import { TutorAnswerCard } from './tutor-answer';
 
@@ -30,21 +29,9 @@ export function TutorExchange({
   children,
   ...card
 }: TutorExchangeProps) {
-  const { t } = useTranslation();
-  const { colors } = useUiTheme();
   return (
     <View {...(ref === undefined ? {} : { ref })} style={styles.exchange}>
-      {question === null ? null : (
-        <Arrive from={arriving ? 'right' : null} style={styles.question}>
-          <View
-            role="group"
-            aria-label={t('tutor.you')}
-            style={[styles.bubble, { backgroundColor: colors.primarySoft }]}
-          >
-            <MusicText selectable>{question}</MusicText>
-          </View>
-        </Arrive>
-      )}
+      {question === null ? null : <QuestionBubble arriving={arriving}>{question}</QuestionBubble>}
       {answer === null ? null : (
         <Arrive from={arriving ? 'left' : null}>
           <TutorAnswerCard {...card} answer={answer} />
@@ -57,12 +44,4 @@ export function TutorExchange({
 
 const styles = StyleSheet.create({
   exchange: { gap: SPACE.m },
-  question: { flexDirection: 'row', justifyContent: 'flex-end' },
-  bubble: {
-    maxWidth: '88%',
-    paddingHorizontal: SPACE.l,
-    paddingVertical: SPACE.m,
-    borderRadius: RADIUS.card,
-    borderTopRightRadius: RADIUS.mark,
-  },
 });

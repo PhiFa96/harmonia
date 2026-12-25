@@ -59,16 +59,29 @@ export function TaskProgress({
           valueText={text}
         />
       )}
-      <View style={styles.row}>
-        {note === undefined ? null : (
-          <AppText variant="small" tone="muted" style={styles.note}>
-            {note}
-          </AppText>
-        )}
-        <AppText variant="small" tone="muted">
-          {text}
+      <ProgressLine text={text} note={note} />
+    </View>
+  );
+}
+
+/** Zeile unter den Noten: links die Einordnung, rechts der Zähler */
+export function ProgressLine({
+  text,
+  note,
+}: {
+  readonly text: string;
+  readonly note?: string | undefined;
+}) {
+  return (
+    <View style={styles.row}>
+      {note === undefined ? null : (
+        <AppText variant="small" tone="muted" style={styles.note}>
+          {note}
         </AppText>
-      </View>
+      )}
+      <AppText variant="small" tone="muted">
+        {text}
+      </AppText>
     </View>
   );
 }

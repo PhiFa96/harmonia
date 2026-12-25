@@ -1,0 +1,67 @@
+import { engineLanguage } from '@harmonia/i18n';
+import type { FollowStep, LayoutOptions, Score } from '@harmonia/notation';
+import { ScoreView } from '@harmonia/notation/native';
+import { RADIUS, SPACE } from '@harmonia/ui';
+import { useUiTheme } from '@harmonia/ui/native';
+import { StyleSheet, View } from 'react-native';
+import { useLocale } from '@/i18n';
+
+/** Innenrand des Notenbilds aus ScoreView (Notenlinienabstände) */
+const SCORE_PADDING = 1;
+
+/** Linke Kante der Markierung an einem Schritt (pt), z. B. zum Mitscrollen */
+export const markerLeft = (step: FollowStep, staffSpace: number) =>
+  (step.x1 + SCORE_PADDING) * staffSpace - SPACE.xs;
+
+/** Notenbild zum Mitlesen: Die gelbe Markierung steht unter dem, was gerade klingt. */
+export function FollowedScore({
+  score,
+  step,
+  staffSpace,
+  layoutOptions,
+}: {
+  readonly score: Score;
+  /** Der klingende Schritt aus `followPlan` mit denselben `layoutOptions` */
+  readonly step: FollowStep | undefined;
+  readonly staffSpace: number;
+  readonly layoutOptions: LayoutOptions;
+}) {
+  const { colors } = useUiTheme();
+  const locale = useLocale();
+  return (
+    <View>
+      {step ? (
+        <View
+          testID="piece-marker"
+          aria-hidden
+          style={[
+            styles.marker,
+            {
+              backgroundColor: colors.accentSoft,
+              borderColor: colors.accent,
+              left: markerLeft(step, staffSpace),
+              width: (step.x2 - step.x1) * staffSpace + SPACE.s,
+            },
+          ]}
+        />
+      ) : null}
+      <ScoreView
+        score={score}
+        staffSpace={staffSpace}
+        color={colors.text}
+        describeOptions={engineLanguage(locale)}
+        layoutOptions={layoutOptions}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  marker: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    borderRadius: RADIUS.mark,
+    borderBottomWidth: 4,
+  },
+});

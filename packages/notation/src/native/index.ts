@@ -1,7 +1,7 @@
 // React-Native-Renderer (iOS, Android, Web). Eigener Einstiegspunkt, damit der Rest des Pakets ohne React läuft.
 
 export type { ScoreViewProps } from './score-view.tsx';
-export { INPUT_EXTENT, ScoreView } from './score-view.tsx';
+export { INPUT_EXTENT, ScoreView, draw as drawElement } from './score-view.tsx';
 
 export { DurationSymbol, BarlineSymbol } from './duration-symbol.tsx';
 export { GrandStaffView } from './grand-staff-view.tsx';

@@ -26,11 +26,15 @@ export function askHistoryInterview(
 export interface HistoryStop {
   readonly id: HistoryEraId;
   readonly status: 'entwurf';
+  /** Approximate European overview, same ranges as the linked source article. */
+  readonly years: { readonly from: number; readonly to: number };
   /** Exact section of the versioned P2.08 article; linked through P3.19. */
   readonly source: { readonly articleId: string; readonly section: number };
   /** Original teaching models, never presented as period recordings or transcriptions. */
   readonly sceneScore: string;
   readonly listeningScore: string;
+  /** The knowledge question asks about the scene model, so its notation has to be visible there. */
+  readonly knowledgeShowsScene?: true;
   readonly knowledgeAnswer: HistoryChoice;
   readonly listeningAnswer: HistoryChoice;
 }

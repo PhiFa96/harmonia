@@ -20,6 +20,8 @@ import {
 export interface CheckDockProps {
   /** Der zuletzt geholte Hinweis; steht über den Knöpfen, damit er beim Lösen sichtbar bleibt. */
   readonly hint?: string | undefined;
+  /** Überschrift über dem Hinweis. Standard: „Hinweis“ */
+  readonly hintTitle?: string | undefined;
   /** Fehlt, wenn Hinweise nicht erlaubt sind, z. B. in einer Prüfung */
   readonly nextHint?: {
     readonly label: string;
@@ -42,11 +44,11 @@ export function CheckDock(props: CheckDockProps) {
 /** Darunter (pt bei normaler Schriftgröße) stehen die beiden Tasten untereinander. */
 const SIDE_BY_SIDE = 260;
 
-function CheckPanel({ hint, nextHint, disabled, onCheck }: CheckDockProps) {
+function CheckPanel({ hint, hintTitle, nextHint, disabled, onCheck }: CheckDockProps) {
   const { t } = useTranslation();
   const across = useDockAcross();
   const { width, fontScale } = useWindowDimensions();
-  const note = hint === undefined ? null : <HintNote text={hint} />;
+  const note = hint === undefined ? null : <HintNote title={hintTitle} text={hint} />;
   const help = nextHint ? (
     <Button
       variant="secondary"
@@ -89,7 +91,7 @@ function CheckPanel({ hint, nextHint, disabled, onCheck }: CheckDockProps) {
 /** Höchstens dieser Anteil des Fensters; ein längerer Hinweis scrollt für sich. */
 const HINT_SHARE = 0.22;
 
-function HintNote({ text }: { readonly text: string }) {
+function HintNote({ title, text }: { readonly title: string | undefined; readonly text: string }) {
   const { t } = useTranslation();
   const { colors } = useUiTheme();
   const place = useDockPlace();
@@ -100,7 +102,7 @@ function HintNote({ text }: { readonly text: string }) {
     <View style={[styles.hint, { backgroundColor: colors.accentSoft }]}>
       <Icon name="bulb" color={colors.accentText} />
       <View style={styles.hintText}>
-        <AppText variant="title3">{t('exercise.hintHeading')}</AppText>
+        <AppText variant="title3">{title ?? t('exercise.hintHeading')}</AppText>
         <ScrollView
           style={[styles.hintScroll, place ? { maxHeight: limit } : null]}
           onContentSizeChange={(_, contentHeight) => {
@@ -138,6 +140,7 @@ export function FeedbackDock(props: FeedbackDockProps) {
 }
 
 const MESSAGE_SHARE = 0.3;
+const NEXT = { correct: 'success', wrong: 'danger', shown: 'primary' } as const;
 
 function FeedbackPanel({
   kind,
@@ -184,7 +187,7 @@ function FeedbackPanel({
         <Button
           ref={next}
           testID="exercise-next"
-          variant={kind === 'correct' ? 'success' : 'danger'}
+          variant={NEXT[kind]}
           label={continueLabel}
           onPress={onContinue}
         />
