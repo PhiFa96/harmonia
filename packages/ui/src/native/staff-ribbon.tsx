@@ -19,6 +19,8 @@ export interface RibbonNote {
   readonly accent?: boolean;
   /** Tritt zurück, z. B. für das, was noch kommt */
   readonly faint?: boolean;
+  /** Richtung des Halses, z. B. bei zwei Stimmen. Standard: nach der Lage der Note */
+  readonly stem?: 'up' | 'down';
 }
 
 export interface StaffRibbonProps {
@@ -109,7 +111,7 @@ export function StaffRibbon({
           );
           const tone = note.accent ? colors.accent : lines;
           // Hals nach Notenregel: unterhalb der Mittellinie rechts nach oben, sonst links nach unten
-          const up = note.position < 4;
+          const up = note.stem === undefined ? note.position < 4 : note.stem === 'up';
           const side = up ? 1 : -1;
           return (
             <G
