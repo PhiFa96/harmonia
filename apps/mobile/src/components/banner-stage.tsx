@@ -11,7 +11,7 @@ import { useWide } from './use-wide';
 /** Höhe des Notenbands über dem Text auf schmalen Bühnen (pt) */
 export const BAND = 76;
 /** Zusätzliche Höhe für Zeichen unter den Noten (pt) */
-const MARKS = 32;
+const MARKS = 36;
 
 /** Notenband der Bühne: schmal über dem Text, breit rechts daneben */
 export interface BannerRibbons {

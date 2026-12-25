@@ -1,4 +1,4 @@
-// Aufgabe in einem Spiel, das der Server führt (Theorie-Rush, Duell): Er stellt sie und prüft die Antwort.
+// Aufgabe, die der Server stellt und prüft: Theorie-Rush, Duell und tägliches Rätsel.
 
 import type { ExerciseSession, ExerciseSpec } from '@harmonia/exercises';
 import { answerSession, createRng, createSession, generateExercise } from '@harmonia/exercises';
@@ -104,18 +104,28 @@ export interface GameTaskProps {
   readonly state: GameTaskState;
   readonly scroll: RefObject<ScrollViewInstance | null>;
   readonly question: RefObject<ViewInstance | null>;
+  /** Zeile über der Aufgabe. Standard: Zähler und Schwierigkeitsstufe */
+  readonly progress?: string;
   /** Keine Eingabe, z. B. weil die Zeit um ist oder die Verbindung fehlt */
   readonly locked: boolean;
   readonly continueLabel: string;
 }
 
-/** Aufgabe ohne Hinweise; Uhr und Punkte stehen fest über ihr, deshalb zeigt sie nur den Zähler. */
-export function GameTask({ state, scroll, question, locked, continueLabel }: GameTaskProps) {
+/** Aufgabe ohne Hinweise; Uhr und Punkte stehen fest über ihr, deshalb zeigt sie nur eine Zeile. */
+export function GameTask({
+  state,
+  scroll,
+  question,
+  progress,
+  locked,
+  continueLabel,
+}: GameTaskProps) {
   const { t } = useTranslation();
   const { task } = state;
   const item = task?.session.items[0];
   if (!task || !item) return null;
-  const progress = t('rush.question', { count: task.index + 1, difficulty: task.difficulty });
+  const line =
+    progress ?? t('rush.question', { count: task.index + 1, difficulty: task.difficulty });
   return (
     <ExerciseTask
       key={taskKey(task)}
@@ -126,8 +136,8 @@ export function GameTask({ state, scroll, question, locked, continueLabel }: Gam
       scroll={scroll}
       hintsAllowed={false}
       interactionDisabled={locked || state.sending}
-      progressText={progress}
-      progressLabel={progress}
+      progressText={line}
+      progressLabel={line}
       progressValue={null}
       hearingPausedText=""
       continueLabel={continueLabel}
