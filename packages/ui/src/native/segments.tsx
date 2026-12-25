@@ -56,9 +56,9 @@ export function Segments<T extends string>({
             face={chosen ? colors.surface : 'transparent'}
             border={chosen ? colors.primary : 'transparent'}
             radius={RADIUS.input}
-            style={styles.segment}
+            style={[styles.segment, options.length > EVEN_UP_TO ? styles.byText : null]}
           >
-            <AppText variant="small" tone={chosen ? 'primary' : 'muted'}>
+            <AppText variant="small" tone={chosen ? 'primary' : 'muted'} style={styles.label}>
               {option.label}
             </AppText>
           </KeySurface>
@@ -67,6 +67,9 @@ export function Segments<T extends string>({
     </View>
   );
 }
+
+/** Bis zu dieser Zahl sind alle gleich breit; darüber richtet sich die Breite nach dem Text. */
+const EVEN_UP_TO = 3;
 
 const styles = StyleSheet.create({
   track: { flexDirection: 'row', borderRadius: RADIUS.control, padding: SPACE.xs },
@@ -77,4 +80,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: SPACE.m,
   },
+  label: { textAlign: 'center' },
+  byText: { flexBasis: 'auto', paddingHorizontal: SPACE.xs },
 });

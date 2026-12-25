@@ -1,7 +1,7 @@
 import type { ContentCatalogue } from '@harmonia/content';
 import { LAYOUT, RADIUS, SPACE, TOUCH } from '@harmonia/ui';
 import type { IconName } from '@harmonia/ui/native';
-import { AppText, Card, Icon, useUiTheme } from '@harmonia/ui/native';
+import { AppText, Card, Icon, Segments, useUiTheme } from '@harmonia/ui/native';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ViewInstance } from 'react-native';
@@ -42,7 +42,7 @@ export interface PathFilterProps {
 export function PathFilter({ areas, selectedArea, levels, selectedLevel }: PathFilterProps) {
   const { t } = useTranslation();
   const text = useContentText();
-  const { colors, cardShadow } = useUiTheme();
+  const { colors } = useUiTheme();
   const wide = useWide();
   const group = useRef<ViewInstance>(null);
   const choices = ['all', ...areas.map((area) => area.id)];
@@ -95,41 +95,17 @@ export function PathFilter({ areas, selectedArea, levels, selectedLevel }: PathF
   );
   const levelSwitch =
     shown.length > 1 ? (
-      <View style={[styles.levels, { backgroundColor: colors.sunken }]}>
-        {([null, ...shown] as const).map((level) => {
-          const checked = selectedLevel === level;
-          return (
-            <Pressable
-              key={level ?? 'all'}
-              role="button"
-              {...(Platform.OS === 'web'
-                ? { 'aria-pressed': checked }
-                : { accessibilityState: { selected: checked } })}
-              aria-label={level === null ? t('path.allLevels') : t('path.level', { level })}
-              onPress={() => {
-                selectLearningLevel(level);
-              }}
-              style={styles.level}
-            >
-              <View
-                style={[
-                  styles.levelFace,
-                  checked
-                    ? {
-                        backgroundColor: colors.surface,
-                        ...(cardShadow ? { boxShadow: cardShadow } : {}),
-                      }
-                    : null,
-                ]}
-              >
-                <AppText variant="small" tone={checked ? 'primary' : 'muted'}>
-                  {level === null ? t('path.allLevels') : t('path.level', { level })}
-                </AppText>
-              </View>
-            </Pressable>
-          );
-        })}
-      </View>
+      <Segments
+        label={t('path.levels')}
+        options={([null, ...shown] as const).map((level) => ({
+          value: level === null ? 'all' : (String(level) as `${Level}`),
+          label: level === null ? t('path.allLevels') : t('path.level', { level }),
+        }))}
+        selected={selectedLevel === null ? 'all' : (String(selectedLevel) as `${Level}`)}
+        onSelect={(value) => {
+          selectLearningLevel(shown.find((level) => String(level) === value) ?? null);
+        }}
+      />
     ) : null;
   return wide ? (
     <Card style={styles.filter}>
@@ -169,14 +145,5 @@ const styles = StyleSheet.create({
     paddingLeft: SPACE.m,
     paddingRight: SPACE.l,
     paddingVertical: SPACE.xs,
-  },
-  levels: { flexDirection: 'row', flexWrap: 'wrap', borderRadius: RADIUS.control },
-  level: { flexGrow: 1, minHeight: TOUCH.min, padding: SPACE.xs },
-  levelFace: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: RADIUS.input,
-    paddingHorizontal: SPACE.m,
   },
 });

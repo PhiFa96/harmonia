@@ -69,19 +69,21 @@ export function ListItem({
           <Icon name={icon} color={disabled ? colors.textMuted : colors.primary} size={20} />
         </View>
       ) : null}
-      <View style={styles.texts}>
-        <AppText tone={disabled ? 'muted' : 'default'}>{label}</AppText>
-        {description === undefined ? null : (
-          <AppText id={descriptionId} variant="footnote" tone="muted">
-            {description}
+      <View style={[styles.main, description === undefined ? styles.wrapping : null]}>
+        <View style={styles.texts}>
+          <AppText tone={disabled ? 'muted' : 'default'}>{label}</AppText>
+          {description === undefined ? null : (
+            <AppText id={descriptionId} variant="footnote" tone="muted">
+              {description}
+            </AppText>
+          )}
+        </View>
+        {value === undefined ? null : (
+          <AppText variant="small" tone="muted" style={styles.value}>
+            {value}
           </AppText>
         )}
       </View>
-      {value === undefined ? null : (
-        <AppText variant="small" tone="muted" style={styles.value}>
-          {value}
-        </AppText>
-      )}
       {toggle ? <SwitchTrack value={toggle.value} /> : null}
       {!toggle && onPress && !disabled ? (
         <Icon name="chevronRight" color={colors.borderStrong} size={18} strokeWidth={2.4} />
@@ -192,7 +194,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  // Lange Werte (E-Mail-Adresse) und Beschriftungen teilen sich die Zeile und brechen um.
+  main: { flex: 1, flexDirection: 'row', alignItems: 'center', columnGap: SPACE.m },
+  // Passt der Wert (E-Mail-Adresse) nicht mehr daneben, rutscht er ganz unter die Beschriftung.
+  wrapping: { flexWrap: 'wrap' },
   texts: { flexGrow: 1, flexShrink: 1, gap: 2 },
   value: { flexShrink: 1, textAlign: 'right' },
   group: { overflow: 'hidden' },

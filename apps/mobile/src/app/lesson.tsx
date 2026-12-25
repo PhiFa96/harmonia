@@ -322,12 +322,15 @@ function LessonPlayer({
       : lesson?.phase === 'complete'
         ? t(practice ? 'exercise.complete' : 'lesson.complete')
         : title;
-  const focusQuestion = useCallback(() => {
+  const showTop = useCallback(() => {
     scroll.current?.scrollTo({ y: 0, animated: false });
+  }, []);
+  const focusQuestion = useCallback(() => {
+    showTop();
     if (Platform.OS === 'web')
       (question.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
     else if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(heading);
-  }, [heading]);
+  }, [heading, showTop]);
   useFocusEffect(
     useCallback(() => {
       focusQuestion();
@@ -485,7 +488,7 @@ function LessonPlayer({
               initialCard={flow.draft.introCard}
               onCardSave={flow.card}
               onStart={start}
-              onCardChange={focusQuestion}
+              onCardChange={showTop}
             />
           ) : (
             <Docked>

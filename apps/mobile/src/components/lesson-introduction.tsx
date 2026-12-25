@@ -14,9 +14,10 @@ import {
   MusicText,
   useUiTheme,
 } from '@harmonia/ui/native';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import type { ViewInstance } from 'react-native';
 import { useMusicLocale } from '@/i18n';
 import { useContentText } from '@/content/use-content-text';
 import { DockBar, Docked } from './action-dock';
@@ -54,6 +55,7 @@ export function LessonIntroduction({
   const [exampleIndex, setExampleIndex] = useState(0);
   const [scoreWidth, setScoreWidth] = useState(0);
   const [viewportWidth, setViewportWidth] = useState(0);
+  const forward = useRef<ViewInstance>(null);
   const card = lesson.introduction[index];
   if (!card) throw new Error('Einführungskarte fehlt');
   const example = card.examples[exampleIndex];
@@ -72,6 +74,14 @@ export function LessonIntroduction({
     onCardSave?.(next);
     setExampleIndex(0);
     onCardChange();
+    // Der Fokus bleibt auf der Taste, damit Enter weiterblättert. Zurück auf der ersten Karte
+    // verschwindet die Pfeiltaste, dann übernimmt die Taste daneben.
+    if (Platform.OS === 'web' && next === 0)
+      (forward.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+    const title = lesson.introduction[next]?.titleKey;
+    // iOS kennt keine Live-Bereiche; Web und Android lesen die Überschrift von selbst vor.
+    if (Platform.OS === 'ios' && title)
+      AccessibilityInfo.announceForAccessibility(contentText(title));
   };
   const media = (
     <>
@@ -226,6 +236,7 @@ export function LessonIntroduction({
               </KeySurface>
             ) : null}
             <Button
+              ref={forward}
               disabled={disabled}
               label={
                 last ? t('lesson.start', { count: lesson.exercises.length }) : t('lesson.introNext')

@@ -899,7 +899,7 @@ export const de = {
     stat_series_one: 'Lerntag in Folge',
     stat_series_other: 'Lerntage in Folge',
     stat_longest: 'Längste Serie',
-    stat_xp: 'XP insgesamt',
+    stat_xp: 'XP gesamt',
     stat_coins_one: 'Münze',
     stat_coins_other: 'Münzen',
     buyFreeze: 'Streak-Schutz für {{cost}} Münzen kaufen',
@@ -1160,7 +1160,8 @@ export const de = {
     ageConfirmed: 'Ich bin mindestens 16 Jahre alt',
     localProgress:
       'Als Gast bleibt dein Lernfortschritt auf diesem Gerät. Mit einem Konto findest du ihn auch auf deinen anderen Geräten.',
-    profileSummary: '{{goal}} · {{experience}}',
+    // Geschütztes Leerzeichen: Der Punkt bleibt am Zeilenende stehen.
+    profileSummary: '{{goal}}\u00a0· {{experience}}',
     profileEdit: 'Lernziele anpassen',
     profileRestart: 'Einrichtung erneut ansehen',
     profileDaily: 'Tagesziel',
@@ -2956,6 +2957,7 @@ export const de = {
     allAreas: 'Alle Bereiche',
     areaHint:
       'Du kannst den Bereich jederzeit wechseln. Voraussetzungen können auch aus anderen Bereichen stammen.',
+    levels: 'Stufe',
     allLevels: 'Alle Stufen',
     level: 'Stufe {{level}}',
     status_locked: 'Gesperrt',

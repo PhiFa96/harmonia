@@ -1134,7 +1134,7 @@ export const enUS = {
     ageConfirmed: 'I am at least 16 years old',
     localProgress:
       'As a guest, your learning progress stays on this device. With an account, you will find it on your other devices too.',
-    profileSummary: '{{goal}} · {{experience}}',
+    profileSummary: '{{goal}}\u00a0· {{experience}}',
     profileEdit: 'Adjust learning goals',
     profileRestart: 'Review setup again',
     profileDaily: 'Daily goal',
@@ -2894,6 +2894,7 @@ export const enUS = {
     areas: 'Learning area',
     allAreas: 'All areas',
     areaHint: 'You can switch areas at any time. Prerequisites may come from other areas.',
+    levels: 'Level',
     allLevels: 'All levels',
     level: 'Level {{level}}',
     status_locked: 'Locked',

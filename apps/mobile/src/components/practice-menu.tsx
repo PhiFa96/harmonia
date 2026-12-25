@@ -6,7 +6,7 @@ import type { IconName } from '@harmonia/ui/native';
 import { AppText, Button, Chip, Icon, KeyCard, Stage, useUiTheme } from '@harmonia/ui/native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { enabledInRelease } from '@/content/release-scope';
 import { ChoirEntry } from './choir-entry';
@@ -124,6 +124,9 @@ const RIBBONS = {
   },
 } as const;
 
+/** Auf schmaleren Fenstern reicht der Knopf bis an die Noten heran. */
+const NOTES_FROM = 375;
+
 /** Der gemischte Satz zum schnellen Einstieg */
 function ReadingStage({
   disabled,
@@ -135,8 +138,10 @@ function ReadingStage({
   const { t } = useTranslation();
   const { colors } = useUiTheme();
   const wide = useWide();
+  const { width } = useWindowDimensions();
+  const ribbon = RIBBONS[wide ? 'wide' : 'narrow'];
   return (
-    <Stage ribbon={RIBBONS[wide ? 'wide' : 'narrow']} style={styles.stage}>
+    <Stage ribbon={width < NOTES_FROM ? { ...ribbon, notes: [] } : ribbon} style={styles.stage}>
       <View style={styles.stageTexts}>
         <AppText variant="title2" style={{ color: colors.onHero }}>
           {t('exercise.title')}

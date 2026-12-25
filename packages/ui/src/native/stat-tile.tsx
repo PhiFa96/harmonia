@@ -59,7 +59,7 @@ export function StatTile({ icon, value, label, tone = 'primary', style, testID }
 }
 
 const styles = StyleSheet.create({
-  tile: { flexDirection: 'row', alignItems: 'center', gap: SPACE.m },
+  tile: { flexDirection: 'row', alignItems: 'center', gap: SPACE.s },
   icon: {
     width: 40,
     height: 40,
