@@ -13,8 +13,6 @@ import { QuarterNote } from './quarter-note';
 export const LIVES = 3;
 /** Ab hier (Sekunden) wird die Uhr rot und schlägt jede Sekunde kurz aus. */
 export const URGENT = 10;
-/** Linienabstand, zu dem die Noten der Fehleranzeige passen (pt) */
-const GAP = 7;
 
 /** Restzeit als „2:05“ */
 export function clockText(seconds: number): string {
@@ -78,20 +76,30 @@ export function GameClock({
 }
 
 /** Punktestand; kommen Punkte dazu, springt der Zuwachs kurz daneben auf. */
-export function ScoreCount({ score, text }: { readonly score: number; readonly text: string }) {
+export function ScoreCount({
+  score,
+  text,
+  gainBefore = false,
+}: {
+  readonly score: number;
+  readonly text: string;
+  /** Zuwachs links statt rechts, wenn der Stand am rechten Rand steht */
+  readonly gainBefore?: boolean;
+}) {
   const [gain, setGain] = useState({ total: score, points: 0 });
   if (gain.total !== score) setGain({ total: score, points: score - gain.total });
   return (
-    <View aria-hidden>
+    // Nur so breit wie die Zahl, damit der Zuwachs direkt daneben steht
+    <View aria-hidden style={gainBefore ? styles.countEnd : styles.countStart}>
       <AppText variant="title2" role="none" style={styles.figures}>
         {text}
       </AppText>
-      {gain.points > 0 ? <Gain key={gain.total} points={gain.points} /> : null}
+      {gain.points > 0 ? <Gain key={gain.total} points={gain.points} before={gainBefore} /> : null}
     </View>
   );
 }
 
-function Gain({ points }: { readonly points: number }) {
+function Gain({ points, before }: { readonly points: number; readonly before: boolean }) {
   const { reduceMotion } = useUiTheme();
   const drop = useSharedValue(reduceMotion ? 0 : SPACE.m);
   const opacity = useSharedValue(1);
@@ -104,24 +112,35 @@ function Gain({ points }: { readonly points: number }) {
     transform: [{ translateY: drop.value }],
   }));
   return (
-    <Animated.View pointerEvents="none" style={[styles.gain, rising]}>
+    <Animated.View
+      pointerEvents="none"
+      style={[styles.gain, before ? styles.gainBefore : styles.gainAfter, rising]}
+    >
       <Chip tone="success" label={`+${String(points)}`} />
     </Animated.View>
   );
 }
 
 /** Eine Note je erlaubtem Fehler: Nach einem Fehler kippt sie um und ist nur noch ein Umriss. */
-export function Lives({ used }: { readonly used: number }) {
+export function Lives({
+  used,
+  gap = 7,
+}: {
+  readonly used: number;
+  /** Linienabstand, zu dem die Noten passen (pt) */
+  readonly gap?: number;
+}) {
   return (
-    <View aria-hidden style={styles.lives}>
+    // Der Kopf sitzt in der Mitte der Zeichenfläche; darunter ist sie leer.
+    <View aria-hidden style={[styles.lives, { height: 4 * gap }]}>
       {Array.from({ length: LIVES }, (_, index) => (
-        <Life key={index} lost={index >= LIVES - used} />
+        <Life key={index} gap={gap} lost={index >= LIVES - used} />
       ))}
     </View>
   );
 }
 
-function Life({ lost }: { readonly lost: boolean }) {
+function Life({ gap, lost }: { readonly gap: number; readonly lost: boolean }) {
   const { colors, reduceMotion } = useUiTheme();
   const tilt = useSharedValue(lost ? 1 : 0);
   useEffect(() => {
@@ -132,7 +151,7 @@ function Life({ lost }: { readonly lost: boolean }) {
   }));
   return (
     <Animated.View style={tilting}>
-      <QuarterNote gap={GAP} up hollow={lost} color={lost ? colors.borderStrong : colors.primary} />
+      <QuarterNote gap={gap} up hollow={lost} color={lost ? colors.borderStrong : colors.primary} />
     </Animated.View>
   );
 }
@@ -153,8 +172,11 @@ const styles = StyleSheet.create({
   clock: { flexDirection: 'row', alignItems: 'center', gap: SPACE.s },
   // Gleich breite Ziffern, damit nichts springt, während Zeit und Punkte laufen
   figures: { fontVariant: ['tabular-nums'] },
-  gain: { position: 'absolute', left: '100%', top: 0, marginLeft: SPACE.xs },
-  // Der Kopf sitzt in der Mitte der Zeichenfläche; darunter ist sie leer.
-  lives: { flexDirection: 'row', gap: SPACE.s, height: 4 * GAP, marginRight: SPACE.xs },
+  countStart: { alignSelf: 'flex-start' },
+  countEnd: { alignSelf: 'flex-end' },
+  gain: { position: 'absolute', top: 0 },
+  gainAfter: { left: '100%', marginLeft: SPACE.xs },
+  gainBefore: { right: '100%', marginRight: SPACE.xs },
+  lives: { flexDirection: 'row', gap: SPACE.s, marginRight: SPACE.xs },
   spoken: { position: 'absolute', width: 1, height: 1, overflow: 'hidden' },
 });

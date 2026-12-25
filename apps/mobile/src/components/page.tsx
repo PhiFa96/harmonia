@@ -72,6 +72,7 @@ export function Page({
             styles.container,
             wide ? styles.containerWide : null,
             standalone ? styles.containerBelowHeader : null,
+            pinned === undefined ? null : styles.containerBelowPinned,
             inset ? { paddingBottom: SPACE.xxxl + inset } : null,
           ]}
           // Eigene Seiten lassen sich im Web sofort mit den Pfeiltasten scrollen.
@@ -115,6 +116,7 @@ const styles = StyleSheet.create({
   container: { flexGrow: 1, padding: LAYOUT.screenPadding, paddingBottom: SPACE.xxxl },
   containerWide: { paddingTop: SPACE.xxl },
   containerBelowHeader: { paddingTop: SPACE.s },
+  containerBelowPinned: { paddingTop: SPACE.l },
   content: { width: '100%', maxWidth: LAYOUT.maxContentWidth, alignSelf: 'center', gap: SPACE.l },
   contentWide: { maxWidth: LAYOUT.maxWideWidth },
   pinned: {
