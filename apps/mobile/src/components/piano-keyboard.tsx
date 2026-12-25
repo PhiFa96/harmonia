@@ -21,6 +21,7 @@ import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { usePianoStatus } from '@/audio';
 import { useLocale } from '@/i18n';
 import { useMidiInput } from '@/midi/use-midi-input';
+import { usePageRoot } from './action-dock';
 import { OptionSheet } from './option-sheet';
 import type { KeyStatus } from './piano-key';
 import { KeyboardKey, PIANO_COLORS, PianoFrame } from './piano-key';
@@ -39,6 +40,8 @@ export interface PianoKeyboardProps {
   readonly initialRange?: KeyboardRange;
   /** Fester Lern-Ausschnitt, ohne Wechsel auf weitere Oktaven. */
   readonly fixedRange?: KeyboardRange;
+  /** Am Rechner spielen die Buchstaben auf der ganzen Seite mit, ab der tiefsten Taste des Ausschnitts. */
+  readonly pageKeys?: boolean;
 }
 
 type RangeName = 'practice' | 'middle' | 'full';
@@ -50,6 +53,8 @@ const RANGES: Readonly<Record<RangeName, KeyboardRange>> = {
 /** Schmalste weiße Taste beim Einpassen (pt): mit dem Finger wie eine kleine Klavier-App, mit der Maus schmaler. */
 const FINGER_KEY = 44;
 const MOUSE_KEY = 32;
+/** Schmalste schwarze Taste (pt), Mindestgröße für Ziele nach WCAG 2.5.8 */
+const BLACK_KEY = 24;
 /** Feste Größen unter „Anpassen“; ab 80 pt ist auch die schwarze Taste mindestens 48 pt breit. */
 const LARGE_KEYS = [80, 96, 112] as const;
 
@@ -65,6 +70,7 @@ export function PianoKeyboard({
   enabled = true,
   initialRange = PRACTICE_RANGE,
   fixedRange,
+  pageKeys = false,
 }: PianoKeyboardProps) {
   const { t } = useTranslation();
   const locale = useLocale();
@@ -101,7 +107,7 @@ export function PianoKeyboard({
     ? [Math.min(fitting, LARGE_KEYS[0]), ...LARGE_KEYS.filter((width) => width > fitting)]
     : LARGE_KEYS;
   const whiteWidth = widths[Math.min(zoom, widths.length - 1)] ?? LARGE_KEYS[0];
-  const layout = useMemo(() => keyboardLayout(range, whiteWidth), [range, whiteWidth]);
+  const layout = useMemo(() => keyboardLayout(range, whiteWidth, BLACK_KEY), [range, whiteWidth]);
   const fits = viewport > 0 && layout.width <= viewport + 1;
   const scrollMode = moving && !fits;
   const selectedMidi = selected ? keyboardMidi(selected) : undefined;
@@ -129,7 +135,15 @@ export function PianoKeyboard({
     enabled,
     midiEnabled,
   );
-  useWebPianoInput(canvas, { changeSource, stop, enabled, scrollMode, layout });
+  const root = usePageRoot();
+  useWebPianoInput(canvas, {
+    changeSource,
+    stop,
+    enabled,
+    scrollMode,
+    layout,
+    ...(pageKeys ? { page: root, transpose: range.first - PRACTICE_RANGE.first } : {}),
+  });
   const press = useRef(pulse);
   press.current = pulse;
   const onKeyPress = useCallback((number: number) => {
@@ -159,9 +173,11 @@ export function PianoKeyboard({
     // Ein neuer Ausschnitt oder Zoom beendet gehaltene Töne; Auswahl einer Note scrollt nicht ständig.
   }, [show, stop]);
   useEffect(() => {
-    // Die Lösung oder die Ausgangstaste rückt von selbst ins Bild.
-    if (markMidi !== undefined) show(markMidi, !reduceMotion);
-  }, [markMidi, reduceMotion, show]);
+    // Die Lösung oder die Ausgangstaste rückt von selbst ins Bild. Eine gedrückte Taste bleibt stehen:
+    // Unter dem Finger läge sonst plötzlich ihre Nachbarin.
+    if (markMidi !== undefined && ![...sources.current.values()].includes(markMidi))
+      show(markMidi, !reduceMotion);
+  }, [markMidi, reduceMotion, show, sources]);
   const nativeTouches = (event: GestureResponderEvent) => {
     if (scrollMode || !enabled) return;
     const ids = new Set<string>();
@@ -409,7 +425,13 @@ export function PianoKeyboard({
           </AppText>
           {Platform.OS === 'web' ? (
             <AppText variant="footnote" tone="muted">
-              {t(fixedRange ? 'piano.shortcutFixedHint' : 'piano.shortcutHint')}
+              {t(
+                pageKeys
+                  ? 'piano.shortcutPageHint'
+                  : fixedRange
+                    ? 'piano.shortcutFixedHint'
+                    : 'piano.shortcutHint',
+              )}
             </AppText>
           ) : null}
         </View>

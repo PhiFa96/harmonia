@@ -12,7 +12,6 @@ import {
   generateKnowledge,
   generateContext,
 } from '@harmonia/exercises';
-import type { Pitch } from '@harmonia/notation';
 import { GrandStaffView, ScoreView } from '@harmonia/notation/native';
 import { grandStaffExample } from '@harmonia/notation';
 import { parseScore } from '@harmonia/notation';
@@ -58,6 +57,7 @@ import type { BillingOffer } from '@/billing/model';
 import { BannerStage, BannerTitle } from '@/components/banner-stage';
 import { EntryCard } from '@/components/entry-card';
 import { ExampleMedia } from '@/components/example-media';
+import { FreePlayStage } from '@/components/free-play-stage';
 import { InputKey } from '@/components/input-key';
 import { LeagueLevels } from '@/components/league-levels';
 import { LeagueStage } from '@/components/league-stage';
@@ -72,6 +72,7 @@ import { CheckDock } from '@/components/task-dock';
 import { TopicTile } from '@/components/topic-tile';
 import type { ExampleSource } from '@/components/use-example';
 import { useExample } from '@/components/use-example';
+import { useFreePlay } from '@/components/use-free-play';
 import type { RhythmPhase } from '@/components/use-rhythm-recording';
 import { PianoKeyboard } from '@/components/piano-keyboard';
 import { KeyboardExample } from '@/components/keyboard-example';
@@ -696,10 +697,12 @@ function Lists() {
 
 function Piano() {
   const { t } = useTranslation();
-  const [selected, setSelected] = useState<Pitch>();
+  const play = useFreePlay();
+  const pitch = play.notes[play.shown];
   return (
     <Section title={t('piano.title')}>
-      <PianoKeyboard onPitch={setSelected} {...(selected ? { selected } : {})} />
+      <FreePlayStage play={play} />
+      <PianoKeyboard onPitch={play.press} highlights={pitch ? [{ pitch, kind: 'now' }] : []} />
     </Section>
   );
 }

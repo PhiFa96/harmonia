@@ -156,15 +156,16 @@ async function capture(browser, base, locale, encode) {
 
   await page.setViewportSize(PHONE);
   await page.goto('/note-input');
-  await page.getByRole('radio', { name: t('practice.input_piano'), exact: true }).click();
-  const key = page.getByTestId('piano-key-64');
-  await key.click({ force: true });
-  // Der Text zur gesetzten Note verschiebt die Klaviatur.
+  const stage = page.getByTestId('free-play-stage');
+  await stage.waitFor();
+  const key = (number) => page.getByTestId(`piano-key-${number}`);
+  for (const number of [60, 64, 67]) {
+    await key(number).click({ force: true });
+    await page.waitForTimeout(200);
+  }
   await page.waitForTimeout(700);
-  const score = page.locator('svg:visible', { hasText: '\uE050' }).first();
-  const { top: staff } = await cardAround(score);
-  // Knapper, weil direkt darüber und darunter Bedienelemente stehen
-  await shoot('keys', { top: staff, bottom: (await cardAround(key)).bottom }, MARGIN / 3);
+  const { y: stageTop } = await stage.boundingBox();
+  await shoot('keys', { top: stageTop, bottom: (await cardAround(key(67))).bottom });
   await context.close();
   return sizes;
 }

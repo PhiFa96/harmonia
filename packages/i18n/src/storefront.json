@@ -27,8 +27,8 @@
         "icon": "notes"
       },
       {
-        "title": "Antworten statt nur weiterlesen",
-        "body": "Erkenne Intervalle, setze Töne auf der Klaviatur und beschäftige dich mit Tonleitern und Akkorden.",
+        "title": "Spiel, und die Noten erscheinen",
+        "body": "Jede Taste wird sofort zur Note, mit Namen und Abstand zum vorigen Ton. In den Aufgaben erkennst du Intervalle, Tonleitern und Akkorde.",
         "icon": "keys"
       },
       {
@@ -82,7 +82,7 @@
     "shots": {
       "answer": "Aufgabe in der App: Eine Note im Violinschlüssel ist richtig als F benannt, darunter steht die Erklärung.",
       "sound": "Einführungskarte mit der Note g¹ im Violinschlüssel und einer Taste zum Anhören.",
-      "keys": "Klaviatur in der App: Die Taste e¹ ist gewählt, dieselbe Note steht im Notenbild.",
+      "keys": "Frei spielen in der App: c¹, e¹ und g¹ sind auf der Klaviatur gespielt und stehen darüber als Noten.",
       "path": "Lernpfad mit zwei bestandenen Lektionen und der gelb markierten nächsten Lektion.",
       "mistake": "Rückmeldung nach einer falschen Antwort: C ist gewählt, H ist richtig, der Unterschied ist erklärt."
     },
@@ -167,8 +167,8 @@
         "icon": "notes"
       },
       {
-        "title": "Do more than keep reading",
-        "body": "Recognize intervals, enter notes on a keyboard and explore scales and chords.",
+        "title": "Play, and watch the notes appear",
+        "body": "Every key turns into a note right away, with its name and its distance from the note before. Exercises cover intervals, scales and chords.",
         "icon": "keys"
       },
       {
@@ -222,7 +222,7 @@
     "shots": {
       "answer": "An exercise in the app: a note in the treble clef is correctly named F, with the explanation below.",
       "sound": "Introduction card with the note G4 in the treble clef and a button to hear it.",
-      "keys": "The keyboard in the app: the E4 key is selected and the same note appears on the staff.",
+      "keys": "Free play in the app: C4, E4 and G4 were played on the keyboard and appear as notes on the staff above.",
       "path": "Learning path with two lessons passed and the next lesson marked in yellow.",
       "mistake": "Feedback after a wrong answer: C is selected, B is correct, and the difference is explained."
     },
@@ -307,8 +307,8 @@
         "icon": "notes"
       },
       {
-        "title": "Do more than keep reading",
-        "body": "Recognise intervals, enter notes on a keyboard and explore scales and chords.",
+        "title": "Play, and watch the notes appear",
+        "body": "Every key turns into a note right away, with its name and its distance from the note before. Exercises cover intervals, scales and chords.",
         "icon": "keys"
       },
       {
@@ -362,7 +362,7 @@
     "shots": {
       "answer": "An exercise in the app: a note in the treble clef is correctly named F, with the explanation below.",
       "sound": "Introduction card with the note G4 in the treble clef and a button to hear it.",
-      "keys": "The keyboard in the app: the E4 key is selected and the same note appears on the stave.",
+      "keys": "Free play in the app: C4, E4 and G4 were played on the keyboard and appear as notes on the stave above.",
       "path": "Learning path with two lessons passed and the next lesson marked in yellow.",
       "mistake": "Feedback after a wrong answer: C is selected, B is correct, and the difference is explained."
     },

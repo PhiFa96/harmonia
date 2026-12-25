@@ -14,6 +14,7 @@ export * from './input.ts';
 export * from './preview.ts';
 export * from './highlight.ts';
 export * from './keyboard.ts';
+export * from './free-line.ts';
 export * from './grand-staff.ts';
 export { ENGRAVING_DEFAULTS, FONT } from './smufl-data.ts';
 

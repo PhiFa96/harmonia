@@ -302,8 +302,8 @@ export function PracticeMenu({
         ))}
         <TopicTile
           icon="keyboard"
-          title={t('exercise.noteInput')}
-          text={t('exercise.noteInputIntro')}
+          title={t('freePlay.title')}
+          text={t('freePlay.entry')}
           onPress={() => {
             router.push('/note-input');
           }}

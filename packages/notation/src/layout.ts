@@ -117,6 +117,8 @@ export interface ScoreLayout {
   readonly top: number;
   readonly bottom: number;
   readonly items: readonly LayoutItem[];
+  /** Feste Bereiche statt der Breite der Zeichen: die belegten Spalten einer freien Tonfolge */
+  readonly slots?: readonly EventBounds[];
 }
 
 export interface LayoutOptions {
@@ -132,6 +134,11 @@ export interface LayoutOptions {
    * behalten ihr Aussehen.
    */
   readonly alignStaves?: boolean;
+  /**
+   * Freie Tonfolge statt Takten: Jeder Takt ist eine gleich breite Spalte ohne Taktstrich, und eine Pause
+   * ist ein freier Platz, der leer bleibt. Die Notenlinien füllen die Breite (in Notenlinienabständen).
+   */
+  readonly columns?: { readonly count: number; readonly width: number };
 }
 
 /** Gemeinsame Spalten mehrerer Notensysteme (x-Werte). */
@@ -173,8 +180,33 @@ const { stemThickness, beamThickness, beamSpacing, legerLineExtension } = ENGRAV
 /** Berechnet das Layout einer Partitur. Wirft einen RangeError bei Elementen, die Layout v1 noch nicht kann. */
 export function layoutScore(score: Score, options: LayoutOptions = {}): ScoreLayout {
   repeatSection(score);
+  if (options.columns) return layoutColumns(score, options.columns);
   if (score.staves.length > 1) return layoutMultipleStaves(score, options);
   return layoutSingleStaff(score, options);
+}
+
+/** Freie Tonfolge: ein Ereignis je Spalte, mittig darin. Vorzeichen gelten deshalb nur für ihre Note. */
+function layoutColumns(
+  score: Score,
+  { count, width }: NonNullable<LayoutOptions['columns']>,
+): ScoreLayout {
+  const staff = checkPhaseOne(score);
+  const events = prepareEvents(score, staff);
+  if (events.length !== staff.measures.length || events.length > count)
+    throw new RangeError('Eine freie Tonfolge braucht genau ein Ereignis je Spalte');
+  const items: LayoutItem[] = [];
+  const clefEnd = layoutClef(staff.clef, MEASURE_PADDING, items);
+  const start = layoutKeySignature(staff, clefEnd + 1, items);
+  const column = (width - start - MEASURE_PADDING) / count;
+  const slots = events.map((e) => {
+    const x1 = start + e.measure * column;
+    if (e.event.kind !== 'rest') {
+      e.x = x1 + (column - glyphRight(headGlyph(e))) / 2;
+      emitEvent(e, items);
+    }
+    return { measure: e.measure, event: 0, x1: round(x1), x2: round(x1 + column) };
+  });
+  return { ...finishLayout(items, width), slots };
 }
 
 function layoutSingleStaff(score: Score, options: LayoutOptions, grid?: ColumnGrid): ScoreLayout {
@@ -1489,6 +1521,7 @@ export interface EventBounds {
 
 /** Bereiche aller Ereignisse, z. B. für Screenreader-Flächen und später für Antippen. */
 export function eventBounds(layout: ScoreLayout): EventBounds[] {
+  if (layout.slots) return [...layout.slots];
   const bounds = new Map<string, EventBounds>();
   for (const item of layout.items) {
     if (!('ref' in item)) {

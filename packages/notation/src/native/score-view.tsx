@@ -33,14 +33,22 @@ import { svgScene } from '../svg.ts';
 const PADDING = 1;
 /** Ab dieser Bewegung (Pixel) ist es Ziehen statt Tippen. */
 const DRAG_THRESHOLD = 6;
+/** Höchste und tiefste Stelle, an die sich eine Note setzen lässt */
+export interface InputSteps {
+  readonly highest: StaffStep;
+  readonly lowest: StaffStep;
+}
+
 /**
- * Fester Ausschnitt bei der Eingabe: vier Hilfslinien über und unter dem System, Platz für Notenköpfe
- * und darüber für die Symbole der Hervorhebung. So springt das Bild nicht, während man eine Note zieht.
+ * Fester Ausschnitt bei der Eingabe: alle erlaubten Stellen, Platz für Notenköpfe und darüber für die
+ * Symbole der Hervorhebung. So springt das Bild nicht, während man eine Note zieht.
  */
-export const INPUT_EXTENT = {
-  top: stepY(MIN_STEP) - 1 - MARK_BAND,
-  bottom: stepY(MAX_STEP) + 1,
-} as const;
+export function inputExtent({ highest, lowest }: InputSteps) {
+  return { top: stepY(highest) - 1 - MARK_BAND, bottom: stepY(lowest) + 1 };
+}
+
+/** Ohne eigene Grenzen: vier Hilfslinien über und unter dem System */
+export const INPUT_EXTENT = inputExtent({ highest: MIN_STEP, lowest: MAX_STEP });
 
 export interface ScoreViewProps {
   readonly score: Score;
@@ -71,6 +79,12 @@ export interface ScoreViewProps {
   readonly onDragNote?: (ref: EventRef, steps: number, done: boolean) => void;
   /** Screenreader oder Pfeiltasten (Web): Note einen Schritt höher (+1) oder tiefer (−1). */
   readonly onAdjustNote?: (ref: EventRef, steps: 1 | -1) => void;
+  /** Engere Grenzen beim Antippen; das Bild wird entsprechend niedriger. */
+  readonly inputSteps?: InputSteps;
+  /** Screenreader-Text für freie Plätze (Pausen, die eine Note aufnehmen) */
+  readonly freeLabel?: string;
+  /** Farbe der blassen Note unter dem Mauszeiger. Standard: wie eine gewählte */
+  readonly previewColor?: ColorValue;
 }
 
 /** Wohin ein Klick eine Note setzen würde */
@@ -103,8 +117,12 @@ export function ScoreView({
   editable,
   onDragNote,
   onAdjustNote,
+  inputSteps,
+  freeLabel,
+  previewColor,
 }: ScoreViewProps) {
   const interactive = onTap !== undefined || onDragNote !== undefined;
+  const extent = useMemo(() => (inputSteps ? inputExtent(inputSteps) : INPUT_EXTENT), [inputSteps]);
   const layout = useMemo(() => layoutScore(score, layoutOptions), [score, layoutOptions]);
   const scene = useMemo(
     () =>
@@ -112,9 +130,9 @@ export function ScoreView({
         scale: staffSpace,
         padding: PADDING,
         ...(highlights ? { highlights } : {}),
-        ...(interactive ? { extent: INPUT_EXTENT } : {}),
+        ...(interactive ? { extent } : {}),
       }),
-    [layout, staffSpace, highlights, interactive],
+    [extent, layout, staffSpace, highlights, interactive],
   );
   const regions = useMemo(() => {
     const texts = new Map(describeScore(score, describeOptions).map((d) => [regionKey(d), d.text]));
@@ -127,16 +145,27 @@ export function ScoreView({
       };
       const kind = highlights ? highlightFor(highlights, ref) : undefined;
       const status = kind ? highlightLabels?.[kind] : undefined;
-      const text = texts.get(regionKey(b)) ?? '';
+      const slot = findEditable(editable, ref);
+      const free = slot !== undefined && eventAt(score, slot)?.kind === 'rest';
+      const text = (free ? freeLabel : undefined) ?? texts.get(regionKey(b)) ?? '';
       return {
         key: regionKey(b),
         text: status ? `${text}, ${status}` : text,
-        editable: findEditable(editable, ref),
+        editable: slot,
         left: (b.x1 + PADDING) * staffSpace,
         width: (b.x2 - b.x1) * staffSpace,
       };
     });
-  }, [score, layout, describeOptions, staffSpace, highlights, highlightLabels, editable]);
+  }, [
+    score,
+    layout,
+    describeOptions,
+    staffSpace,
+    highlights,
+    highlightLabels,
+    editable,
+    freeLabel,
+  ]);
 
   const colors = { ...DEFAULT_HIGHLIGHT_COLORS, ...highlightColors };
   const slotMargin = staffSpace * 0.4;
@@ -150,16 +179,21 @@ export function ScoreView({
             score,
             hover.ref,
             hover.pitch,
-            { scale: staffSpace, padding: PADDING, extent: INPUT_EXTENT },
+            { scale: staffSpace, padding: PADDING, extent },
             layoutOptions,
           )
         : [],
-    [hover, score, staffSpace, layoutOptions],
+    [extent, hover, score, staffSpace, layoutOptions],
   );
 
   const hitAt = (px: number, py: number): StaffHit => {
-    const point = scene.toLayout(px, py);
-    return hitTest(layout, score, point.x, point.y);
+    const { x, y } = scene.toLayout(px, py);
+    return hitTest(
+      layout,
+      score,
+      x,
+      inputSteps ? Math.min(stepY(inputSteps.lowest), Math.max(stepY(inputSteps.highest), y)) : y,
+    );
   };
 
   const onGrant = (e: GestureResponderEvent) => {
@@ -250,7 +284,9 @@ export function ScoreView({
           )}
           {ghost.length ? (
             <G opacity={0.5}>
-              {ghost.map((element, index) => draw(element, index, colors.active, fontFamily))}
+              {ghost.map((element, index) =>
+                draw(element, index, previewColor ?? colors.active, fontFamily),
+              )}
             </G>
           ) : null}
         </Svg>
