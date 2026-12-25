@@ -28,6 +28,16 @@ for (const locale of locales)
         'noindex,nofollow',
       );
       expect(await page.locator('script').count()).toBe(0);
+      const pictures = await page.locator('main img').evaluateAll(async (images) => {
+        for (const image of images) {
+          image.loading = 'eager';
+          await image.decode();
+        }
+        return images.map((image) => new URL(image.currentSrc).pathname);
+      });
+      expect(pictures).toHaveLength(5);
+      for (const picture of pictures)
+        expect(picture.endsWith('-dark.webp')).toBe(locale === 'en-GB');
       await audit(page);
       await noOverflow(page);
       const question = page.locator('summary').first();
@@ -96,4 +106,21 @@ test('320px layout and 200 percent text keep content and navigation available', 
   await noOverflow(page);
   await audit(page);
   await page.screenshot({ path: testInfo.outputPath('website-large-text.png'), fullPage: true });
+});
+test('movement stays short and stops when reduced motion is requested', async ({ page }) => {
+  const lengths = () =>
+    page.evaluate(() =>
+      document
+        .getAnimations()
+        .filter((animation) => animation.timeline === document.timeline)
+        .map((animation) => Number(animation.effect.getComputedTiming().endTime)),
+    );
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto(pagePath('de-DE'));
+  const moving = await lengths();
+  expect(moving.length).toBeGreaterThan(0);
+  expect(Math.max(...moving)).toBeLessThanOrEqual(900);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });

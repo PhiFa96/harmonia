@@ -18,8 +18,6 @@
     "apple": "Im App Store ansehen",
     "google": "Bei Google Play ansehen",
     "visualTitle": "Sehen. Hören. Verstehen.",
-    "visualBody": "Verbinde das Notenbild mit dem Klang und deiner eigenen Antwort.",
-    "visualTags": ["Noten lesen", "Genau hinhören", "Selbst ausprobieren"],
     "featuresTitle": "Wissen, das du selbst ausprobierst.",
     "featuresIntro": "Lesen allein reicht nicht. Harmonia verbindet Erklärungen mit Aufgaben, in denen du Musik erkennst, hörst und eingibst.",
     "features": [
@@ -59,6 +57,7 @@
         "body": "Nimm deinen Stand wieder auf, plane lokale Erinnerungen und wiederhole fällige Aufgaben."
       }
     ],
+    "triad": "Nebenbei gelesen: c¹, e¹ und g¹ bilden zusammen einen C-Dur-Dreiklang.",
     "faqTitle": "Noch eine Frage?",
     "faq": [
       {
@@ -72,14 +71,21 @@
       {
         "question": "Welche Sprachen gibt es?",
         "answer": "Deutsch sowie amerikanisches und britisches Englisch. Die musikalischen Begriffe passen zur gewählten Sprache."
-      },
-      {
-        "question": "Ist Harmonia schon veröffentlicht?",
-        "answer": "Harmonia wird noch für die Veröffentlichung vorbereitet. Store-Links folgen nach Freigabe. Inhalte und Plattformen werden vor dem Start weiter geprüft."
       }
     ],
+    "faqStatus": {
+      "question": "Ist Harmonia schon veröffentlicht?",
+      "answer": "Harmonia wird noch für die Veröffentlichung vorbereitet. Store-Links folgen nach Freigabe. Inhalte und Plattformen werden vor dem Start weiter geprüft."
+    },
     "closingTitle": "Eine Note ist ein Anfang.",
     "closingBody": "Schau dir an, wie aus kleinen Schritten musikalisches Verständnis wachsen kann.",
+    "shots": {
+      "answer": "Aufgabe in der App: Eine Note im Violinschlüssel ist richtig als F benannt, darunter steht die Erklärung.",
+      "sound": "Einführungskarte mit der Note g¹ im Violinschlüssel und einer Taste zum Anhören.",
+      "keys": "Klaviatur in der App: Die Taste e¹ ist gewählt, dieselbe Note steht im Notenbild.",
+      "path": "Lernpfad mit zwei bestandenen Lektionen und der gelb markierten nächsten Lektion.",
+      "mistake": "Rückmeldung nach einer falschen Antwort: C ist gewählt, H ist richtig, der Unterschied ist erklärt."
+    },
     "legal": "Rechtliches und Impressum",
     "terms": "AGB",
     "privacy": "Datenschutz",
@@ -152,8 +158,6 @@
     "apple": "View on the App Store",
     "google": "View on Google Play",
     "visualTitle": "See. Hear. Understand.",
-    "visualBody": "Connect the music on the staff with its sound and your own answer.",
-    "visualTags": ["Read music", "Listen closely", "Try it yourself"],
     "featuresTitle": "Knowledge you put into practice.",
     "featuresIntro": "Reading is only the beginning. Harmonia combines explanations with exercises in recognizing, hearing and entering music.",
     "features": [
@@ -193,6 +197,7 @@
         "body": "Pick up where you left off, set reminders on your device and review material when it is due."
       }
     ],
+    "triad": "You just read a chord: C4, E4 and G4 together form a C major triad.",
     "faqTitle": "One more question?",
     "faq": [
       {
@@ -206,14 +211,21 @@
       {
         "question": "Which languages are available?",
         "answer": "German, American English and British English. Musical terms match your selected language."
-      },
-      {
-        "question": "Has Harmonia launched yet?",
-        "answer": "Harmonia is still being prepared for release. Store links will follow approval. Content and platforms are being checked before launch."
       }
     ],
+    "faqStatus": {
+      "question": "Has Harmonia launched yet?",
+      "answer": "Harmonia is still being prepared for release. Store links will follow approval. Content and platforms are being checked before launch."
+    },
     "closingTitle": "One note is a beginning.",
     "closingBody": "Discover how small steps can build your understanding of music.",
+    "shots": {
+      "answer": "An exercise in the app: a note in the treble clef is correctly named F, with the explanation below.",
+      "sound": "Introduction card with the note G4 in the treble clef and a button to hear it.",
+      "keys": "The keyboard in the app: the E4 key is selected and the same note appears on the staff.",
+      "path": "Learning path with two lessons passed and the next lesson marked in yellow.",
+      "mistake": "Feedback after a wrong answer: C is selected, B is correct, and the difference is explained."
+    },
     "legal": "Legal information and imprint",
     "terms": "Terms",
     "privacy": "Privacy",
@@ -286,8 +298,6 @@
     "apple": "View on the App Store",
     "google": "View on Google Play",
     "visualTitle": "See. Hear. Understand.",
-    "visualBody": "Connect the music on the staff with its sound and your own answer.",
-    "visualTags": ["Read music", "Listen closely", "Try it yourself"],
     "featuresTitle": "Knowledge you put into practice.",
     "featuresIntro": "Reading is only the beginning. Harmonia combines explanations with exercises in recognising, hearing and entering music.",
     "features": [
@@ -327,6 +337,7 @@
         "body": "Pick up where you left off, set reminders on your device and review material when it is due."
       }
     ],
+    "triad": "You just read a chord: C4, E4 and G4 together form a C major triad.",
     "faqTitle": "One more question?",
     "faq": [
       {
@@ -340,14 +351,21 @@
       {
         "question": "Which languages are available?",
         "answer": "German, American English and British English. Musical terms match your selected language."
-      },
-      {
-        "question": "Has Harmonia launched yet?",
-        "answer": "Harmonia is still being prepared for release. Store links will follow approval. Content and platforms are being checked before launch."
       }
     ],
+    "faqStatus": {
+      "question": "Has Harmonia launched yet?",
+      "answer": "Harmonia is still being prepared for release. Store links will follow approval. Content and platforms are being checked before launch."
+    },
     "closingTitle": "One note is a beginning.",
     "closingBody": "Discover how small steps can build your understanding of music.",
+    "shots": {
+      "answer": "An exercise in the app: a note in the treble clef is correctly named F, with the explanation below.",
+      "sound": "Introduction card with the note G4 in the treble clef and a button to hear it.",
+      "keys": "The keyboard in the app: the E4 key is selected and the same note appears on the stave.",
+      "path": "Learning path with two lessons passed and the next lesson marked in yellow.",
+      "mistake": "Feedback after a wrong answer: C is selected, B is correct, and the difference is explained."
+    },
     "legal": "Legal information and imprint",
     "terms": "Terms",
     "privacy": "Privacy",

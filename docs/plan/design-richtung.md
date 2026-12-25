@@ -214,6 +214,10 @@ Alle Texte skalieren mit der Systemschrift. Layouts müssen bei 200 % lesbar ble
 | **Profil** | Bühne mit Name, Ziel und Anmeldung, darunter Kennzahlen als Kacheln und Einstellungen als Listen. |
 | **Kaufseite** | Leistungen, Laufzeit, Preis und Verlängerung stehen klar da, „Käufe wiederherstellen“ ist sichtbar. Kein Countdown, keine vorausgewählten Tricks ([monetarisierung.md](monetarisierung.md)). |
 
+## Website
+
+Die Startseite unter `/about/` verwendet dieselben Regeln: eine Bühne, Tasten, Notenband, Gelb für „hier geht es weiter“. Farben, Maße und Dauer kommen als CSS-Variablen aus den Tokens, die Zeichnungen aus `packages/ui/src/ribbon.ts`. Aufbau, Bilder und Befehle stehen in [store-auftritt-und-website.md](store-auftritt-und-website.md).
+
 ## Offen
 
 - Name und Marke (P0.03, F16): Der Name ist ein Arbeitstitel. Nach der Entscheidung genügt `pnpm brand:build`.

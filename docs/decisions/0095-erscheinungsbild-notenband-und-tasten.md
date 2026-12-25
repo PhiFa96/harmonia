@@ -77,3 +77,13 @@ Selbstprüfung durch Claude, ohne Codex (nicht angemeldet) und ohne Testpersonen
 - **Maskottchen und Illustrationen:** verworfen. Das Notenband erklärt zugleich, wo man steht, und wächst ohne Zeichenaufwand mit den Inhalten.
 - **Fertige UI-Bibliothek:** verworfen. Die Tasten, das Notenband und die Leiste gibt es dort nicht, und die App bleibt klein genug für die Größenwache.
 - **Bewegte Hintergründe:** verworfen. Sie lenken beim Notenlesen ab und kosten Akku.
+
+## Ergänzung: Website (25.12.2026)
+
+Die Website unter `/about/` trägt dasselbe Erscheinungsbild. Sie zeigte vorher ein gezeichnetes Beispiel statt der App und wirkte wie ein anderes Produkt.
+
+- **Echte Ansichten statt Zeichnungen:** `pnpm website:shots` nimmt sie aus der Fassung auf, die verkauft wird. Sie zeigen, was Käufer bekommen, und veralten nur, bis das Skript wieder läuft. Die Bilder werden eingecheckt, damit der Bau der Website keinen Browser braucht.
+- **Weiter ohne JavaScript:** Die strenge Inhaltsrichtlinie aus [ADR 0024](0024-statischer-storeauftritt.md) bleibt. Alle Bewegungen kommen aus CSS; ohne Unterstützung steht die Seite sofort im Endzustand.
+- **Ein Stylesheet für alle Seiten:** Support, Rechtstexte und Beta-Anleitung übernehmen Kopf, Tasten und Farben.
+
+Verworfen: ein Video auf der Startseite. Es lädt ein Vielfaches der Bilder, braucht eine Pausentaste und zeigt nicht mehr als das Handy mit der Aufgabe.
