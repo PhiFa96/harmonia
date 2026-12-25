@@ -15,15 +15,18 @@ import { useWide } from './use-wide';
 
 /**
  * Anordnung nach der Länge der Antworten: Tonnamen wie Klaviertasten nebeneinander, andere kurze Antworten
- * in einer Reihe, mittlere paarweise, lange untereinander, damit sie sich in Ruhe lesen lassen.
+ * in einer Reihe, mittlere paarweise, lange untereinander, damit sie sich in Ruhe lesen lassen. Auf breiten
+ * Fenstern stehen auch vier mittlere in einer Reihe; so bleiben Aufgabe und Erklärung zusammen sichtbar.
  */
-type Arrangement = 'keys' | 'row' | 'pairs' | 'list';
+type Arrangement = 'keys' | 'row' | 'strip' | 'pairs' | 'list';
 const KEY_LABEL = 4;
+const STRIP_LABEL = 14;
 const PAIR_LABEL = 22;
 
 function arrange(
   choices: readonly string[],
   label: (choice: string) => string,
+  wide: boolean,
 ): { readonly arrangement: Arrangement; readonly ordered: readonly string[] } {
   const longest = Math.max(...choices.map((choice) => Array.from(label(choice)).length));
   if (choices.length >= 3 && choices.length <= 5 && longest <= KEY_LABEL) {
@@ -31,6 +34,8 @@ function arrange(
     const keys = keyboardOrder(choices);
     return keys ? { arrangement: 'keys', ordered: keys } : { arrangement: 'row', ordered: choices };
   }
+  if (wide && choices.length === 4 && longest <= STRIP_LABEL)
+    return { arrangement: 'strip', ordered: choices };
   return {
     arrangement: choices.length % 2 === 0 && longest <= PAIR_LABEL ? 'pairs' : 'list',
     ordered: choices,
@@ -63,8 +68,10 @@ export function ExerciseChoices({
   const group = useRef<ViewInstance>(null);
   const page = usePageRoot();
   const enabled = !result && !disabled;
-  const { arrangement, ordered } = arrange(item.choices, (value) =>
-    choiceLabel(item, value, locale),
+  const { arrangement, ordered } = arrange(
+    item.choices,
+    (value) => choiceLabel(item, value, locale),
+    wide,
   );
   useWebChoiceInput(group, {
     choices: ordered,
@@ -178,6 +185,7 @@ const styles = StyleSheet.create({
   choices: { gap: SPACE.s },
   keys: { flexDirection: 'row', justifyContent: 'center', gap: SPACE.xs + 2 },
   row: { flexDirection: 'row' },
+  strip: { flexDirection: 'row' },
   pairs: { flexDirection: 'row', flexWrap: 'wrap' },
   list: {},
   choice: { alignItems: 'center', justifyContent: 'center' },
@@ -207,6 +215,15 @@ const KEY_STYLES = StyleSheet.create({
     borderTopRightRadius: RADIUS.mark,
   },
   row: { flex: 1, minHeight: 72, paddingHorizontal: SPACE.xs, paddingVertical: SPACE.m },
+  // Die Aufschrift steht unter Ziffer und Haken, damit lange Namen sie nicht berühren.
+  strip: {
+    flex: 1,
+    minHeight: 76,
+    justifyContent: 'flex-end',
+    paddingHorizontal: SPACE.xs,
+    paddingTop: SPACE.xl,
+    paddingBottom: SPACE.m,
+  },
   pairs: {
     width: '48%',
     flexGrow: 1,
@@ -227,6 +244,7 @@ const KEY_STYLES = StyleSheet.create({
 const LABEL_STYLES = StyleSheet.create({
   keys: { textAlign: 'center' },
   row: { textAlign: 'center' },
+  strip: { fontFamily: FONT_FAMILIES.semibold, textAlign: 'center' },
   pairs: { fontFamily: FONT_FAMILIES.semibold, textAlign: 'center' },
   list: { fontFamily: FONT_FAMILIES.semibold, flex: 1 },
 });

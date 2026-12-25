@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { useContentText } from '@/content/use-content-text';
 import { LessonIntroduction } from './lesson-introduction';
+import { useWide } from './use-wide';
 
 /**
  * Die Wissenskarten zur gerade verfehlten Fähigkeit. Erst nach der Wertung sichtbar, damit das
@@ -21,21 +22,26 @@ export function RuleLookup({
 }) {
   const { t } = useTranslation();
   const text = useContentText();
+  const wide = useWide();
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState(0);
   const card = cards[selected];
   if (!card) return null;
   return (
     <View style={styles.content} testID="rule-lookup">
-      {repeated && !open ? <AppText>{t('rule.repeated')}</AppText> : null}
-      <Button
-        variant={repeated && !open ? 'secondary' : 'ghost'}
-        size="medium"
-        label={t(open ? 'rule.close' : 'rule.open')}
-        onPress={() => {
-          setOpen(!open);
-        }}
-      />
+      <View style={wide && repeated && !open ? styles.beside : styles.content}>
+        {repeated && !open ? (
+          <AppText style={wide ? styles.reason : null}>{t('rule.repeated')}</AppText>
+        ) : null}
+        <Button
+          variant={repeated && !open ? 'secondary' : 'ghost'}
+          size="medium"
+          label={t(open ? 'rule.close' : 'rule.open')}
+          onPress={() => {
+            setOpen(!open);
+          }}
+        />
+      </View>
       {open ? (
         <>
           {cards.length > 1 ? (
@@ -74,4 +80,8 @@ export function RuleLookup({
     </View>
   );
 }
-const styles = StyleSheet.create({ content: { gap: SPACE.s } });
+const styles = StyleSheet.create({
+  content: { gap: SPACE.s },
+  beside: { flexDirection: 'row', alignItems: 'center', gap: SPACE.l },
+  reason: { flex: 1 },
+});

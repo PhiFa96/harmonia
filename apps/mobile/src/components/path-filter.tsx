@@ -99,7 +99,9 @@ export function PathFilter({ areas, selectedArea, levels, selectedLevel }: PathF
         label={t('path.levels')}
         options={([null, ...shown] as const).map((level) => ({
           value: level === null ? 'all' : (String(level) as `${Level}`),
-          label: level === null ? t('path.allLevels') : t('path.level', { level }),
+          ...(level === null
+            ? { label: t('path.allLevelsShort'), accessibilityLabel: t('path.allLevels') }
+            : { label: t('path.level', { level }) }),
         }))}
         selected={selectedLevel === null ? 'all' : String(selectedLevel)}
         onSelect={(value) => {

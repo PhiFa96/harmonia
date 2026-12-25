@@ -2897,6 +2897,7 @@ export const enUS = {
     areaHint: 'You can switch areas at any time. Prerequisites may come from other areas.',
     levels: 'Choose a level',
     allLevels: 'All levels',
+    allLevelsShort: 'All',
     level: 'Level {{level}}',
     status_locked: 'Locked',
     status_open: 'Open',

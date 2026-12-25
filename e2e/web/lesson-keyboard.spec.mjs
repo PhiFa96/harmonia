@@ -41,32 +41,49 @@ for (const { name, ...options } of [
         name: german ? 'Noch nicht ganz' : 'Not quite',
         exact: true,
       });
-      let missed = false;
-      for (let task = 0; task < 8 && !missed; task++) {
+      // Höraufgaben brauchen Klang und werden ausgelassen; es bleiben Notennamen und Intervalle.
+      const listening = page.getByRole('button', {
+        name: german ? 'Gerade nicht hören' : 'Cannot listen right now',
+        exact: true,
+      });
+      const review = page.getByRole('button', {
+        name: german ? 'Wiederholung starten' : 'Start review',
+        exact: true,
+      });
+      let missed = 0;
+      while (!(await review.count())) {
+        if (await listening.count()) {
+          await listening.click();
+          await expect(listening).toHaveCount(0);
+          continue;
+        }
+        await expect(question).toBeFocused();
         await page.keyboard.press('2');
         await expect(answers.nth(1)).toBeFocused();
         await expect(answers.nth(1)).toHaveAttribute('aria-checked', 'true');
         await page.keyboard.press('Enter');
         await expect(next).toBeFocused();
-        missed = (await wrong.count()) > 0;
-        if (!missed) {
-          await page.keyboard.press('Enter');
-          await expect(question).toBeFocused();
+        if (await wrong.count()) {
+          missed++;
+          for (const part of [
+            page.getByRole('img').first(),
+            answers.first(),
+            answers.last(),
+            page.getByTestId('answer-diagnosis'),
+            wrong,
+            next,
+          ])
+            await expect(part).toBeInViewport({ ratio: 0.95 });
+          if (missed === 1) {
+            await audit(page);
+            await noOverflow(page);
+          }
+          await page.screenshot({ path: info.outputPath(`rueckmeldung-${missed}.png`) });
         }
+        await page.keyboard.press('Enter');
+        await expect(next).toHaveCount(0);
       }
-      expect(missed).toBe(true);
-      await audit(page);
-      await noOverflow(page);
-      await page.screenshot({ path: info.outputPath('rueckmeldung.png') });
-      for (const part of [
-        page.getByRole('img').first(),
-        answers.first(),
-        answers.last(),
-        page.getByTestId('answer-diagnosis'),
-        wrong,
-        next,
-      ])
-        await expect(part).toBeInViewport({ ratio: 0.95 });
+      expect(missed).toBeGreaterThan(0);
       expect(errors).toEqual([]);
     } finally {
       await context.close();

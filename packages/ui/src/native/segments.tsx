@@ -15,6 +15,8 @@ export interface SegmentsProps<T extends string> {
   readonly options: readonly {
     readonly value: T;
     readonly label: string;
+    /** Vollständiger Name, wenn die Aufschrift gekürzt ist; enthält die Aufschrift. */
+    readonly accessibilityLabel?: string;
     readonly testID?: string;
   }[];
   readonly selected: T;
@@ -46,7 +48,7 @@ export function Segments<T extends string>({
             key={option.value}
             {...(option.testID === undefined ? {} : { testID: option.testID })}
             role="button"
-            aria-label={option.label}
+            aria-label={option.accessibilityLabel ?? option.label}
             {...(Platform.OS === 'web'
               ? { 'aria-pressed': chosen }
               : { accessibilityState: { selected: chosen } })}

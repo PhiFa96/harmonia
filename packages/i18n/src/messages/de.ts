@@ -2960,6 +2960,7 @@ export const de = {
       'Du kannst den Bereich jederzeit wechseln. Voraussetzungen können auch aus anderen Bereichen stammen.',
     levels: 'Stufe wählen',
     allLevels: 'Alle Stufen',
+    allLevelsShort: 'Alle',
     level: 'Stufe {{level}}',
     status_locked: 'Gesperrt',
     status_open: 'Offen',
