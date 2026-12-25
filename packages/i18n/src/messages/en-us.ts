@@ -945,17 +945,22 @@ export const enUS = {
     error_attempt_expired: 'Your answer confirmation has expired. Send your question again.',
   },
   article: {
-    title: 'Library source',
-    loading: 'Checking source …',
+    title: 'Article',
+    loading: 'Opening the article …',
     unavailable:
       'This source is unavailable in this app version. The article has changed, been withdrawn or has not yet been published.',
     retry: 'Check source again',
-    back: 'Back',
     draft: 'Internal preview · This article is still awaiting subject review.',
     version: 'Article version {{version}}',
     sourceLanguage: 'Language of the cited source: {{language}}',
     citedSection: 'Cited section',
-    sections: 'Sections in this article',
+    extent: '{{sections}} sections, {{examples}} sound examples',
+    position: 'Section {{current}} of {{total}}',
+    sections: 'In this article',
+    openSection: '{{heading}}, currently open',
+    next: 'Next section',
+    previous: 'Previous section',
+    done: 'Done',
   },
   motivation: {
     writeError:

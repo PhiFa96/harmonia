@@ -960,17 +960,22 @@ export const de = {
       'Die Bestätigung deiner Antwort ist abgelaufen. Sende deine Frage erneut.',
   },
   article: {
-    title: 'Bibliotheksquelle',
-    loading: 'Quelle wird geprüft …',
+    title: 'Wissensartikel',
+    loading: 'Artikel wird geöffnet …',
     unavailable:
       'Diese Quelle ist in dieser App-Version nicht verfügbar. Der Artikel wurde geändert, zurückgezogen oder noch nicht veröffentlicht.',
     retry: 'Quelle erneut prüfen',
-    back: 'Zurück',
     draft: 'Interne Vorschau · Dieser Artikel wartet noch auf die fachliche Freigabe.',
     version: 'Artikelversion {{version}}',
     sourceLanguage: 'Sprache der zitierten Quelle: {{language}}',
     citedSection: 'Zitierter Abschnitt',
-    sections: 'Abschnitte dieses Artikels',
+    extent: '{{sections}} Abschnitte, {{examples}} Klangbeispiele',
+    position: 'Abschnitt {{current}} von {{total}}',
+    sections: 'In diesem Artikel',
+    openSection: '{{heading}}, gerade geöffnet',
+    next: 'Nächster Abschnitt',
+    previous: 'Voriger Abschnitt',
+    done: 'Fertig',
   },
   motivation: {
     writeError:

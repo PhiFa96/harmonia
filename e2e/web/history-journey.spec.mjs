@@ -17,6 +17,7 @@ for (const locale of ['de-DE', 'en-US', 'en-GB']) {
   const fallback = RESOURCES['en-US'].translation;
   const ui = resources.historyJourney ?? fallback.historyJourney;
   const articleUi = resources.article ?? fallback.article;
+  const headerBack = resources.common?.back ?? fallback.common.back;
   const check = resources.practice?.check ?? fallback.practice.check;
   const listen = resources.exercise?.play ?? fallback.exercise.play;
   const text = createHistoryJourneyText(language, historyJourneyMessages);
@@ -175,7 +176,7 @@ for (const locale of ['de-DE', 'en-US', 'en-GB']) {
           expect(source.get('locale')).toBe(language);
           expect(source.get('section')).toBe(String(stop.source.section));
           expect(source.get('digest')).toMatch(/^[a-f0-9]{64}$/);
-          await button(articleUi.back).click();
+          await button(headerBack).click();
           await expect(shown(story.scene)).toBeVisible();
           await button(ui.next).click();
           await expect(shown(ui.fictional)).toBeVisible();
