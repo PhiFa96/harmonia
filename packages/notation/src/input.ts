@@ -195,6 +195,14 @@ export function setPitch(score: Score, ref: EventRef, pitch: Pitch): Score {
   });
 }
 
+/** Setzen durch Antippen: Dieselbe Linie bzw. derselbe Zwischenraum behält das gewählte Vorzeichen. */
+export function placePitch(score: Score, ref: EventRef, pitch: Pitch): Score {
+  const current = pitchAt(score, ref);
+  return current && diatonicIndex(current) === diatonicIndex(pitch)
+    ? score
+    : setPitch(score, ref, pitch);
+}
+
 /** Fügt einen Ton hinzu (harmonisches Intervall, Akkord). Pause → Note; schon vorhandene Tonhöhe → unverändert. */
 export function addPitch(score: Score, ref: EventRef, pitch: Pitch): Score {
   return updateEvent(score, ref, (event) => {

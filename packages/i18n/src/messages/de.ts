@@ -1997,9 +1997,6 @@ export const de = {
     type_KNOWLEDGE_MC: 'Wissensfrage',
     type_MATCH: 'Begriffe zuordnen',
     type_ORDER: 'Reihenfolge bilden',
-    orderMoveUp: 'Nach oben',
-    orderMoveDown: 'Nach unten',
-    orderRemoveItem: 'Entfernen',
     question_KNOWLEDGE_MC: 'Welcher Begriff passt zu dieser Erklärung? {{definition}}',
     question_MATCH:
       'Ordne jedem Begriff die passende Erklärung zu. Jede Erklärung gehört genau zu einem Begriff.',
@@ -2076,11 +2073,11 @@ export const de = {
     pulseSolution:
       '{{pattern}} Tippe jeden Klick einmal. Die betonte 1 ist nicht länger als die anderen Schläge.',
     pulsePattern: 'Schläge nach Aufnahmebeginn: {{times}} ms.',
-    pulseTapHint:
-      'Tippe auf jeden Klick. Mit der Tastatur: Leertaste oder Enter auf diesem Knopf. Gedrückthalten zählt einmal.',
-    pulseWindow:
-      'Toleranz: ±{{tolerance}} ms. Bewertet wird der Anschlagbeginn, nicht die Dauer des Gedrückthaltens.',
-    pulseTarget: 'Schlag {{index}}: {{time}} ms',
+    pulseTapHint: 'Tippe bei jedem Klick auf die Taste. Gedrückthalten zählt einmal.',
+    pulseTapKeysHint:
+      'Tippe bei jedem Klick auf die Taste oder drücke die Leertaste. Gedrückthalten zählt einmal.',
+    pulseWindow: 'Getroffen ist, was höchstens {{tolerance}} ms neben dem Klick liegt.',
+    pulseTarget: 'Schlag {{index}}',
     knowledgeRaises: 'Erhöht einen Stammton um {{distance}}.',
     knowledgeLowers: 'Erniedrigt einen Stammton um {{distance}}.',
     knowledgeNatural:
@@ -2129,18 +2126,19 @@ export const de = {
     matchUnset: 'noch nicht zugeordnet',
     matchFilled: '{{count}} von {{total}} Begriffen zugeordnet.',
     matchClear: 'Zuordnung löschen',
-    matchInstruction:
-      'Wähle einen Begriff und danach eine Erklärung. Wird eine bereits verwendete Erklärung neu zugeordnet, wird ihre bisherige Zuordnung gelöst.',
+    orderEnd_noteValues_low: 'kürzeste Dauer',
+    orderEnd_noteValues_high: 'längste Dauer',
+    orderEnd_pitches_low: 'tiefster Ton',
+    orderEnd_pitches_high: 'höchster Ton',
+    orderEnd_periods_low: 'früheste Epoche',
+    orderEnd_periods_high: 'späteste Epoche',
     orderChoices: 'Verfügbare Angaben',
     orderAnswer: 'Deine Reihenfolge',
-    orderEmpty: 'Wähle die erste Angabe aus der Auswahl.',
     orderFilled: '{{count}} von {{total}} Angaben eingeordnet.',
     orderPosition: 'Position {{index}}: {{value}}',
     orderUp: '{{value}} nach oben',
     orderDown: '{{value}} nach unten',
     orderRemove: '{{value}} entfernen',
-    orderInputHint:
-      'Wähle die Angaben in der gewünschten Reihenfolge. Mit den Knöpfen kannst du sie verschieben oder entfernen.',
     title: 'Musik lesen und hören',
     intro:
       'Übe Notennamen und Intervalle. Wähle eine Antwort und prüfe sie. Hinweise helfen dir Schritt für Schritt.',
@@ -2204,7 +2202,7 @@ export const de = {
     rhythmMode_practice: 'Üben',
     rhythmMode_test: 'Prüfungsdurchlauf',
     rhythmPracticeIntro:
-      'Übe denselben $t(glossary:measure_one) ohne Wertung. Danach beginnt die Prüfung im Originaltempo. Üben zählt als Hilfe für diese Aufgabe. Bei langsamerem Tempo kann das Zeitfenster größer sein als in der Prüfung.',
+      'Übe den $t(glossary:measure_one) ohne Wertung, gern langsamer. Üben zählt als Hilfe für diese Aufgabe.',
     rhythmPracticeTempo: '{{bpm}} BPM ({{percent}} %)',
     rhythmSlower: 'Langsamer −5',
     rhythmFaster: 'Schneller +5',
@@ -2230,17 +2228,24 @@ export const de = {
     rhythmRetry: 'Neu aufnehmen',
     rhythmCancel: 'Aufnahme abbrechen',
     rhythmTap: 'Jetzt tippen',
-    rhythmTapHint:
-      'Tippe beim Notenanfang. Mit der Tastatur: Leertaste oder Enter auf diesem Knopf. Gedrückthalten zählt einmal.',
+    rhythmTapHint: 'Tippe bei jedem Notenanfang auf die Taste. Gedrückthalten zählt einmal.',
+    rhythmTapKeysHint:
+      'Tippe bei jedem Notenanfang auf die Taste oder drücke die Leertaste. Gedrückthalten zählt einmal.',
     rhythmTapCount_one: '{{count}} Anschlag aufgenommen.',
     rhythmTapCount_other: '{{count}} Anschläge aufgenommen.',
-    rhythmWindow:
-      'Toleranz: ±{{tolerance}} ms. Gemessen werden Notenanfänge, nicht die Dauer des Gedrückthaltens.',
+    rhythmTaps_one: '{{count}} Anschlag',
+    rhythmTaps_other: '{{count}} Anschläge',
+    rhythmWindow: 'Getroffen ist, was höchstens {{tolerance}} ms neben dem Notenanfang liegt.',
     rhythmPreview: 'Rhythmus als Beispiel anhören',
-    rhythmTarget: 'Notenanfang {{index}}: {{time}} ms',
-    rhythmHit: 'getroffen, Abweichung {{offset}} ms',
-    rhythmMiss: 'fehlt oder außerhalb der Toleranz',
+    rhythmTarget: 'Notenanfang {{index}}',
+    rhythmExact: 'genau getroffen',
+    rhythmEarly: 'getroffen, {{offset}} ms früher',
+    rhythmLate: 'getroffen, {{offset}} ms später',
+    rhythmMiss: 'nicht getroffen',
     rhythmExtras: 'Zusätzliche Anschläge: {{times}} ms.',
+    rhythmLaneNotes: 'Noten',
+    rhythmLaneClicks: 'Klicks',
+    rhythmLaneTaps: 'Du',
     rhythmLatency:
       'Gemeldete Audio-Verzögerung: {{latency}} ms; beim Messen deiner Anschläge berücksichtigt.',
     chordStart: 'Akkorde erkennen und schreiben',
@@ -2329,10 +2334,7 @@ export const de = {
     chordToneEmpty: 'noch nicht gesetzt',
     chordFilled: '{{count}} von 2 Antworttönen gesetzt.',
     chordFilledSeventh: '{{count}} von 3 Antworttönen gesetzt.',
-    chordInputHint:
-      'Wähle Ton 2 oder 3 und setze ihn im rechten $t(glossary:measure_one). Links bleibt der $t(glossary:bassNote_one) fest. Das gemeinsame Notenbild zeigt deinen $t(glossary:chord_one). Die oberen Töne kannst du in beliebiger Reihenfolge eingeben.',
-    chordInputHintSeventh:
-      'Wähle Ton 2, 3 oder 4 und setze ihn im rechten $t(glossary:measure_one). Der $t(glossary:bassNote_one) bleibt fest. Die übrigen Töne kannst du in beliebiger Reihenfolge eingeben.',
+    chordInputHint: 'Setze den gewählten Ton in den rechten $t(glossary:measure_one).',
     tonalityStart: 'Tonleitern und Tonarten üben',
     tonalityIntro:
       'Zwölf Aufgaben: Dur- und Molltonleitern erkennen und schreiben, Tonartvorzeichnungen bestimmen und selbst aufbauen.',
@@ -2374,8 +2376,7 @@ export const de = {
       'Die gesuchte Vorzeichnung hat {{signature}}. Lies beziehungsweise schreibe diese Töne am Anfang der passenden Vorzeichenreihe.',
     scaleDegree: 'Ton {{index}}',
     scaleSelectDegree: 'Ton zum Bearbeiten auswählen',
-    scaleInputHint:
-      'Wähle Ton 2 bis 8. Tippen und Ziehen im Notensystem oder die Pfeiltasten setzen die Tonhöhe. Die Vorzeichenleiste ändert den ausgewählten Ton.',
+    scaleInputHint: 'Setze die Töne 2 bis 8 ins $t(glossary:staff_one).',
     scaleFilled: '{{count}} von 7 Antworttönen gesetzt.',
     signatureInput: 'Vorzeichen wählen',
     signatureSharp: '$t(glossary:sharp_one)',
@@ -2422,8 +2423,10 @@ export const de = {
     buildHint2:
       'Der Klangabstand ist {{distance}}. Zähle zuerst die Stammtöne in der gefragten Richtung, einschließlich des Anfangstons. Passe dann, falls nötig, das Vorzeichen des Zieltons an.',
     inputSolution: 'So sieht die Lösung aus',
-    staffInputHint:
-      'Tippe in den leeren Takt oder verstelle die Pause mit dem Screenreader. Ziehen verschiebt deine Note. Wähle das Vorzeichen mit der Leiste darunter.',
+    staffInputHint: 'Setze die Note in den leeren $t(glossary:measure_one).',
+    staffMoveHint: 'Zum Verschieben ziehen.',
+    staffMoveKeysHint: 'Zum Verschieben ziehen oder die Pfeiltasten benutzen.',
+    notePlaced: 'Note gesetzt.',
     back: 'Zurück zu den Übungen',
     question_NOTE_NAME: 'Wie heißt diese Note? Wähle den Namen ohne Oktavlage.',
     question_NOTE_NAME_octave:

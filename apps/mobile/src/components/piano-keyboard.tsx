@@ -1,5 +1,5 @@
 import { enabledInRelease } from '@/content/release-scope';
-import type { KeyboardLabels, KeyboardRange, PianoKey, Pitch } from '@harmonia/notation';
+import type { KeyboardLabels, KeyboardRange, Pitch } from '@harmonia/notation';
 import {
   MIDDLE_PIANO_RANGE,
   PIANO_RANGE,
@@ -11,30 +11,23 @@ import {
   keyboardPitch,
   keyboardSpokenNames,
 } from '@harmonia/notation';
-import { RADIUS, SPACE, TOUCH } from '@harmonia/ui';
-import {
-  AppText,
-  BottomSheet,
-  Button,
-  Icon,
-  MusicText,
-  moveTo,
-  useUiTheme,
-} from '@harmonia/ui/native';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { SPACE, TOUCH } from '@harmonia/ui';
+import { AppText, BottomSheet, Button, Card, IconButton, useUiTheme } from '@harmonia/ui/native';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { GestureResponderEvent, ViewInstance, ScrollViewInstance } from 'react-native';
-import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 
 import { usePianoStatus } from '@/audio';
 import { useLocale } from '@/i18n';
 import { useMidiInput } from '@/midi/use-midi-input';
 import { OptionSheet } from './option-sheet';
+import type { KeyStatus } from './piano-key';
+import { KeyboardKey, PIANO_COLORS, PianoFrame } from './piano-key';
+import { useFinePointer } from './use-fine-pointer';
 import { usePianoInput } from './use-piano-input';
 import { useWebPianoInput } from './use-web-piano-input';
 
-type KeyStatus = 'active' | 'correct' | 'wrong';
 export interface PianoKeyboardProps {
   /** Tonhöhe an die Übung weitergeben; Mehrfachberührung klingt gleichzeitig. */
   readonly onPitch: (pitch: Pitch) => void;
@@ -54,9 +47,16 @@ const RANGES: Readonly<Record<RangeName, KeyboardRange>> = {
   middle: MIDDLE_PIANO_RANGE,
   full: PIANO_RANGE,
 };
-const KEY_WIDTHS = [80, 96, 112] as const;
+/** Schmalste weiße Taste beim Einpassen (pt): mit dem Finger wie eine kleine Klavier-App, mit der Maus schmaler. */
+const FINGER_KEY = 44;
+const MOUSE_KEY = 32;
+/** Feste Größen unter „Anpassen“; ab 80 pt ist auch die schwarze Taste mindestens 48 pt breit. */
+const LARGE_KEYS = [80, 96, 112] as const;
 
-/** Spielbare Klaviatur: getrennte Quellen für Finger und Web-Tastatur, damit nichts hängen bleibt. */
+/**
+ * Spielbare Klaviatur: getrennte Quellen für Finger und Web-Tastatur, damit nichts hängen bleibt. Sie passt
+ * sich der Breite an; nur wenn der Ausschnitt trotzdem nicht passt, lässt er sich verschieben.
+ */
 export function PianoKeyboard({
   onPitch,
   selected,
@@ -69,6 +69,7 @@ export function PianoKeyboard({
   const { t } = useTranslation();
   const locale = useLocale();
   const { colors, reduceMotion } = useUiTheme();
+  const finePointer = useFinePointer();
   const pianoStatus = usePianoStatus((state) => state.status);
   const [labels, setLabels] = useState<KeyboardLabels>(locale === 'de' ? 'de' : 'intl');
   const [rangeName, setRangeName] = useState<RangeName>(
@@ -79,14 +80,30 @@ export function PianoKeyboard({
       ) ?? 'practice',
   );
   const [zoom, setZoom] = useState(0);
-  const [scrollMode, setScrollMode] = useState(false);
+  const [moving, setMoving] = useState(false);
   const [sheet, setSheet] = useState<'settings' | 'labels' | 'range' | 'midi' | null>(null);
   const canvas = useRef<ViewInstance>(null);
   const scroller = useRef<ScrollViewInstance>(null);
   const scrollX = useRef(0);
-  const viewportWidth = useRef(0);
+  const [viewport, setViewport] = useState(0);
+  useLayoutEffect(() => {
+    // Im Web steht die Breite schon vor dem ersten Bild fest; nativ meldet sie onLayout.
+    if (Platform.OS === 'web')
+      setViewport((scroller.current as unknown as HTMLElement | null)?.clientWidth ?? 0);
+  }, []);
   const range = fixedRange ?? RANGES[rangeName];
-  const layout = useMemo(() => keyboardLayout(range, KEY_WIDTHS[zoom]), [range, zoom]);
+  const whites = useMemo(
+    () => keyboardLayout(range).keys.filter((key) => !key.black).length,
+    [range],
+  );
+  const fitting = Math.max(finePointer ? MOUSE_KEY : FINGER_KEY, viewport / whites);
+  const widths = viewport
+    ? [Math.min(fitting, LARGE_KEYS[0]), ...LARGE_KEYS.filter((width) => width > fitting)]
+    : LARGE_KEYS;
+  const whiteWidth = widths[Math.min(zoom, widths.length - 1)] ?? LARGE_KEYS[0];
+  const layout = useMemo(() => keyboardLayout(range, whiteWidth), [range, whiteWidth]);
+  const fits = viewport > 0 && layout.width <= viewport + 1;
+  const scrollMode = moving && !fits;
   const selectedMidi = selected ? keyboardMidi(selected) : undefined;
   // react-native-web unterstützt touchAction; die nativen ViewStyle-Typen kennen es nicht.
   const webTouchStyle: object =
@@ -113,17 +130,38 @@ export function PianoKeyboard({
     midiEnabled,
   );
   useWebPianoInput(canvas, { changeSource, stop, enabled, scrollMode, layout });
-  const selectedNote = useRef(selectedMidi);
-  selectedNote.current = selectedMidi;
+  const press = useRef(pulse);
+  press.current = pulse;
+  const onKeyPress = useCallback((number: number) => {
+    press.current(number);
+  }, []);
 
+  /** Rückt den Ausschnitt so weit, dass eine Taste ganz zu sehen ist; steht sie schon da, bleibt er. */
+  const show = useCallback(
+    (number: number | undefined, animated: boolean) => {
+      const key = layout.keys.find((item) => item.midi === number) ?? layout.keys[0];
+      if (!key || !viewport) return;
+      const left = Math.min(key.left, Math.max(scrollX.current, key.left + key.width - viewport));
+      const next = Math.max(0, Math.min(left, layout.width - viewport));
+      if (next === scrollX.current) return;
+      scrollX.current = next;
+      scroller.current?.scrollTo({ x: next, animated });
+    },
+    [layout, viewport],
+  );
+  const mark = highlights.find((item) => item.kind === 'correct') ?? highlights[0];
+  const markMidi = mark && keyboardMidi(mark.pitch);
+  const anchor = useRef(60);
+  anchor.current = markMidi ?? selectedMidi ?? 60;
   useEffect(() => {
     stop();
-    const anchor = selectedNote.current ?? 60;
-    const key = layout.keys.find((item) => item.midi === anchor) ?? layout.keys[0];
-    scrollX.current = Math.max(0, Math.min(key?.left ?? 0, layout.width - viewportWidth.current));
-    scroller.current?.scrollTo({ x: scrollX.current, animated: false });
+    show(anchor.current, false);
     // Ein neuer Ausschnitt oder Zoom beendet gehaltene Töne; Auswahl einer Note scrollt nicht ständig.
-  }, [layout, stop]);
+  }, [show, stop]);
+  useEffect(() => {
+    // Die Lösung oder die Ausgangstaste rückt von selbst ins Bild.
+    if (markMidi !== undefined) show(markMidi, !reduceMotion);
+  }, [markMidi, reduceMotion, show]);
   const nativeTouches = (event: GestureResponderEvent) => {
     if (scrollMode || !enabled) return;
     const ids = new Set<string>();
@@ -138,124 +176,125 @@ export function PianoKeyboard({
   };
   const page = (direction: 1 | -1) => {
     stop();
-    const octaveWidth = (KEY_WIDTHS[zoom] ?? 80) * 7;
+    const octave = whiteWidth * 7;
     // Schmale Ansichten dürfen beim Blättern keine dazwischenliegenden Tasten überspringen.
-    const step = Math.min(octaveWidth, viewportWidth.current || octaveWidth);
+    const step = Math.min(octave, viewport || octave);
     scrollX.current = Math.max(
       0,
-      Math.min(layout.width - viewportWidth.current, scrollX.current + direction * step),
+      Math.min(layout.width - viewport, scrollX.current + direction * step),
     );
     scroller.current?.scrollTo({ x: scrollX.current, animated: !reduceMotion });
   };
 
   return (
-    <View style={[styles.panel, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <View style={styles.heading}>
-        <AppText variant="title3">{t('piano.title')}</AppText>
+    <Card padding={SPACE.s} style={styles.panel}>
+      <PianoFrame>
+        <ScrollView
+          ref={scroller}
+          horizontal
+          scrollEnabled={scrollMode}
+          showsHorizontalScrollIndicator={!fits}
+          onLayout={(event) => {
+            setViewport(event.nativeEvent.layout.width);
+          }}
+          onScroll={(event) => {
+            scrollX.current = event.nativeEvent.contentOffset.x;
+          }}
+          scrollEventThrottle={16}
+          // Vor der ersten Messung wäre die Klaviatur einen Augenblick lang zu groß.
+          style={viewport || Platform.OS === 'web' ? null : styles.unmeasured}
+          contentContainerStyle={fits ? styles.centered : null}
+        >
+          <View
+            ref={canvas}
+            testID="piano-canvas"
+            aria-label={t('piano.title')}
+            {...(Platform.OS === 'web' ? { tabIndex: 0 } : {})}
+            style={[styles.canvas, { width: layout.width, height: layout.height }, webTouchStyle]}
+          >
+            {layout.keys.map((key) => {
+              const status = highlights.find((item) => keyboardMidi(item.pitch) === key.midi)?.kind;
+              const pitch = keyboardPitch(key.midi, spellPitch?.(key.midi));
+              const names = keyboardSpokenNames(key.midi, locale === 'de' ? 'de' : 'en', pitch);
+              const name = names.reduce(
+                (combined, name, index) =>
+                  index === 0 ? name : t('piano.eitherName', { sharp: combined, flat: name }),
+                '',
+              );
+              return (
+                <KeyboardKey
+                  key={key.midi}
+                  pianoKey={key}
+                  height={key.black ? layout.blackHeight : layout.height}
+                  held={held.has(key.midi) || midi.held.has(key.midi)}
+                  selected={selectedMidi === key.midi}
+                  status={status}
+                  label={keyboardLabel(pitch, labels)}
+                  spoken={status ? `${name}, ${t(`highlight.${status}`)}` : name}
+                  disabled={!enabled || scrollMode}
+                  onPress={onKeyPress}
+                />
+              );
+            })}
+            {Platform.OS !== 'web' ? (
+              <View
+                testID="piano-touch-surface"
+                accessible={false}
+                style={StyleSheet.absoluteFill}
+                pointerEvents={scrollMode || !enabled ? 'none' : 'auto'}
+                onStartShouldSetResponder={() => !scrollMode && enabled}
+                onMoveShouldSetResponder={() => !scrollMode && enabled}
+                onResponderGrant={nativeTouches}
+                onResponderStart={nativeTouches}
+                onResponderMove={nativeTouches}
+                onResponderEnd={nativeTouches}
+                onResponderRelease={nativeTouches}
+                onResponderTerminate={stop}
+                onResponderTerminationRequest={() => false}
+              />
+            ) : null}
+          </View>
+        </ScrollView>
+      </PianoFrame>
+      <View style={styles.controls}>
+        {fits ? null : (
+          <>
+            <IconButton
+              icon="chevronLeft"
+              color={colors.primaryText}
+              label={t('piano.lower')}
+              onPress={() => {
+                page(-1);
+              }}
+            />
+            <Button
+              style={styles.compactButton}
+              size="medium"
+              variant={scrollMode ? 'primary' : 'secondary'}
+              label={scrollMode ? t('piano.playMode') : t('piano.moveMode')}
+              onPress={() => {
+                stop();
+                setMoving(!scrollMode);
+              }}
+            />
+            <IconButton
+              icon="chevronRight"
+              color={colors.primaryText}
+              label={t('piano.higher')}
+              onPress={() => {
+                page(1);
+              }}
+            />
+          </>
+        )}
         <Button
-          style={styles.compactButton}
+          style={[styles.compactButton, styles.settingsButton]}
           size="medium"
           variant="ghost"
           label={t('piano.settings')}
           onPress={() => {
             stop();
             setSheet('settings');
-          }}
-        />
-      </View>
-      <ScrollView
-        ref={scroller}
-        horizontal
-        scrollEnabled={scrollMode}
-        showsHorizontalScrollIndicator
-        onLayout={(event) => {
-          viewportWidth.current = event.nativeEvent.layout.width;
-        }}
-        onScroll={(event) => {
-          scrollX.current = event.nativeEvent.contentOffset.x;
-        }}
-        scrollEventThrottle={16}
-        style={styles.viewport}
-      >
-        <View
-          ref={canvas}
-          testID="piano-canvas"
-          aria-label={t('piano.title')}
-          {...(Platform.OS === 'web' ? { tabIndex: 0 } : {})}
-          style={[{ width: layout.width, height: layout.height }, webTouchStyle]}
-        >
-          {layout.keys.map((key) => {
-            const status = highlights.find((item) => keyboardMidi(item.pitch) === key.midi)?.kind;
-            const pitch = keyboardPitch(key.midi, spellPitch?.(key.midi));
-            const names = keyboardSpokenNames(key.midi, locale === 'de' ? 'de' : 'en', pitch);
-            const name = names.reduce(
-              (combined, name, index) =>
-                index === 0 ? name : t('piano.eitherName', { sharp: combined, flat: name }),
-              '',
-            );
-            return (
-              <KeyboardKey
-                key={key.midi}
-                pianoKey={key}
-                height={key.black ? layout.blackHeight : layout.height}
-                held={held.has(key.midi) || midi.held.has(key.midi)}
-                selected={selectedMidi === key.midi}
-                status={status}
-                label={keyboardLabel(pitch, labels)}
-                spoken={status ? `${name}, ${t(`highlight.${status}`)}` : name}
-                disabled={!enabled || scrollMode}
-                onPress={() => {
-                  pulse(key.midi);
-                }}
-              />
-            );
-          })}
-          {Platform.OS !== 'web' ? (
-            <View
-              testID="piano-touch-surface"
-              accessible={false}
-              style={StyleSheet.absoluteFill}
-              pointerEvents={scrollMode || !enabled ? 'none' : 'auto'}
-              onStartShouldSetResponder={() => !scrollMode && enabled}
-              onMoveShouldSetResponder={() => !scrollMode && enabled}
-              onResponderGrant={nativeTouches}
-              onResponderStart={nativeTouches}
-              onResponderMove={nativeTouches}
-              onResponderEnd={nativeTouches}
-              onResponderRelease={nativeTouches}
-              onResponderTerminate={stop}
-              onResponderTerminationRequest={() => false}
-            />
-          ) : null}
-        </View>
-      </ScrollView>
-      <View style={styles.controls}>
-        <Button
-          style={styles.compactButton}
-          size="medium"
-          variant="ghost"
-          label={t('piano.lower')}
-          onPress={() => {
-            page(-1);
-          }}
-        />
-        <Button
-          style={styles.compactButton}
-          size="medium"
-          variant={scrollMode ? 'primary' : 'secondary'}
-          label={scrollMode ? t('piano.playMode') : t('piano.moveMode')}
-          onPress={() => {
-            stop();
-            setScrollMode(!scrollMode);
-          }}
-        />
-        <Button
-          style={styles.compactButton}
-          size="medium"
-          variant="ghost"
-          label={t('piano.higher')}
-          onPress={() => {
-            page(1);
           }}
         />
       </View>
@@ -359,7 +398,7 @@ export function PianoKeyboard({
               variant="ghost"
               label={t('piano.larger')}
               accessibilityHint={t('piano.largerHint')}
-              disabled={zoom === KEY_WIDTHS.length - 1}
+              disabled={zoom >= widths.length - 1}
               onPress={() => {
                 setZoom(zoom + 1);
               }}
@@ -437,126 +476,18 @@ export function PianoKeyboard({
         }))}
         onSelect={setRangeName}
       />
-    </View>
-  );
-}
-
-function KeyboardKey({
-  pianoKey,
-  height,
-  held,
-  selected,
-  status,
-  label,
-  spoken,
-  disabled,
-  onPress,
-}: {
-  readonly pianoKey: PianoKey;
-  readonly height: number;
-  readonly held: boolean;
-  readonly selected: boolean;
-  readonly status: KeyStatus | undefined;
-  readonly label: string;
-  readonly spoken: string;
-  readonly disabled: boolean;
-  readonly onPress: () => void;
-}) {
-  const { colors, scheme, reduceMotion } = useUiTheme();
-  const pressed = useSharedValue(0);
-  useEffect(() => {
-    pressed.value = moveTo(held ? 1 : 0, 'firm', reduceMotion);
-  }, [held, pressed, reduceMotion]);
-  const animation = useAnimatedStyle(() => ({
-    transform: [{ translateY: reduceMotion ? 0 : pressed.value * 2 }],
-  }));
-  const strong = held || status === 'correct' || status === 'wrong';
-  const background = held
-    ? colors.primary
-    : status === 'correct'
-      ? colors.success
-      : status === 'wrong'
-        ? colors.danger
-        : selected
-          ? colors.primarySoft
-          : pianoKey.black
-            ? scheme === 'dark'
-              ? colors.background
-              : colors.text
-            : colors.surface;
-  const foreground = held
-    ? colors.onPrimary
-    : status === 'correct'
-      ? colors.onSuccess
-      : status === 'wrong'
-        ? colors.onDanger
-        : pianoKey.black && scheme === 'light' && !selected
-          ? colors.surface
-          : colors.text;
-  const mark = status === 'correct' ? 'check' : status === 'wrong' ? 'close' : 'target';
-  return (
-    <Animated.View
-      style={[
-        styles.key,
-        { left: pianoKey.left, width: pianoKey.width, height, zIndex: pianoKey.black ? 2 : 1 },
-        animation,
-      ]}
-    >
-      <Pressable
-        testID={`piano-key-${String(pianoKey.midi)}`}
-        role="button"
-        aria-label={spoken}
-        aria-pressed={held || selected}
-        aria-disabled={disabled}
-        disabled={disabled}
-        onPress={onPress}
-        style={[
-          styles.keyFace,
-          {
-            backgroundColor: background,
-            borderColor: strong || selected ? colors.primary : colors.borderStrong,
-          },
-        ]}
-      >
-        <View pointerEvents="none" aria-hidden style={styles.keyLabel}>
-          {held || selected || status ? <Icon name={mark} color={foreground} size={20} /> : null}
-          {label ? (
-            <MusicText variant="footnote" style={{ color: foreground, textAlign: 'center' }}>
-              {label}
-            </MusicText>
-          ) : null}
-        </View>
-      </Pressable>
-    </Animated.View>
+    </Card>
   );
 }
 
 const styles = StyleSheet.create({
   settings: { gap: SPACE.l },
-  panel: { gap: SPACE.m, padding: SPACE.m, borderRadius: RADIUS.card, borderWidth: 1 },
-  heading: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    gap: SPACE.s,
-  },
+  panel: { gap: SPACE.s },
+  // Zwischen den runden Tastenkanten ist es dunkel.
+  canvas: { backgroundColor: PIANO_COLORS.borderStrong },
+  centered: { flexGrow: 1, justifyContent: 'center' },
+  unmeasured: { opacity: 0 },
   compactButton: { minWidth: TOUCH.min, paddingHorizontal: SPACE.s },
+  settingsButton: { marginLeft: 'auto' },
   controls: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: SPACE.s },
-  viewport: { borderRadius: RADIUS.input },
-  key: { position: 'absolute', top: 0, paddingBottom: 3 },
-  keyFace: {
-    flex: 1,
-    borderWidth: 1,
-    borderBottomWidth: 4,
-    borderBottomLeftRadius: RADIUS.mark,
-    borderBottomRightRadius: RADIUS.mark,
-    justifyContent: 'flex-end',
-  },
-  keyLabel: {
-    gap: SPACE.xs,
-    alignItems: 'center',
-    paddingHorizontal: SPACE.xs,
-    paddingBottom: SPACE.s,
-  },
 });

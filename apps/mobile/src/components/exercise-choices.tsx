@@ -1,8 +1,6 @@
 import type { Evaluation, ExerciseItem } from '@harmonia/exercises';
 import { choiceLabel, keyboardOrder } from '@harmonia/exercises';
-import type { ColorTokens } from '@harmonia/ui';
 import { FONT_FAMILIES, RADIUS, SPACE, TOUCH } from '@harmonia/ui';
-import type { IconName } from '@harmonia/ui/native';
 import { AppText, Icon, KeySurface, MusicText, useUiTheme } from '@harmonia/ui/native';
 import { useTranslation } from 'react-i18next';
 import { useRef } from 'react';
@@ -10,6 +8,7 @@ import type { ViewInstance } from 'react-native';
 import { Platform, StyleSheet, View } from 'react-native';
 import { useLocale } from '@/i18n';
 import { usePageRoot } from './action-dock';
+import { answerLook } from './answer-look';
 import { useChoiceDigits } from './use-choice-digits';
 import { useWebChoiceInput } from './use-web-choice-input';
 import { useWide } from './use-wide';
@@ -38,49 +37,12 @@ function arrange(
   };
 }
 
-/** `rest` sind die übrigen Antworten nach der Wertung. */
-type ChoiceState = 'open' | 'selected' | 'correct' | 'wrong' | 'rest';
-
-interface Look {
-  readonly face: string;
-  readonly line: string;
-  readonly edge: string;
-  readonly text: string;
-  readonly icon?: IconName;
-}
-
-function look(state: ChoiceState, c: ColorTokens): Look {
-  switch (state) {
-    case 'open':
-      return { face: c.surface, line: c.surfaceEdge, edge: c.surfaceEdge, text: c.text };
-    case 'selected':
-      return {
-        face: c.primarySoft,
-        line: c.primary,
-        edge: c.primary,
-        text: c.primaryText,
-        icon: 'target',
-      };
-    case 'correct':
-      return {
-        face: c.successSoft,
-        line: c.success,
-        edge: c.success,
-        text: c.text,
-        icon: 'check',
-      };
-    case 'wrong':
-      return { face: c.dangerSoft, line: c.danger, edge: c.danger, text: c.text, icon: 'close' };
-    case 'rest':
-      return { face: c.background, line: c.border, edge: 'transparent', text: c.textMuted };
-  }
-}
-
 export function ExerciseChoices({
   item,
   answer,
   result,
   disabled = false,
+  owner,
   onSelect,
   onSubmit,
 }: {
@@ -88,6 +50,8 @@ export function ExerciseChoices({
   readonly answer: string | null;
   readonly result?: Evaluation;
   readonly disabled?: boolean;
+  /** Zuordnen: der Begriff, dem diese Erklärung schon gehört, sonst null */
+  readonly owner?: (value: string) => string | null;
   readonly onSelect: (value: string) => void;
   /** Enter auf der schon gewählten Antwort prüft sie (Web). */
   readonly onSubmit?: () => void;
@@ -123,10 +87,11 @@ export function ExerciseChoices({
         const correct = result?.expected === value;
         const wrong = result !== undefined && selected && !correct;
         const label = choiceLabel(item, value, locale);
-        const { face, line, edge, text, icon } = look(
+        const { face, line, edge, text, icon } = answerLook(
           correct ? 'correct' : wrong ? 'wrong' : result ? 'rest' : selected ? 'selected' : 'open',
           colors,
         );
+        const term = owner?.(value) ?? null;
         const digit = digits ? (
           <AppText
             variant="footnote"
@@ -144,7 +109,7 @@ export function ExerciseChoices({
             role="radio"
             aria-checked={selected}
             aria-disabled={!enabled}
-            aria-label={`${label}${correct ? `, ${t('highlight.correct')}` : wrong ? `, ${t('highlight.wrong')}` : ''}`}
+            aria-label={`${term === null ? '' : `${term}: `}${label}${correct ? `, ${t('highlight.correct')}` : wrong ? `, ${t('highlight.wrong')}` : ''}`}
             disabled={!enabled}
             {...(Platform.OS === 'web'
               ? { tabIndex: enabled && (selected || (answer === null && index === 0)) ? 0 : -1 }
@@ -160,13 +125,22 @@ export function ExerciseChoices({
             style={[styles.choice, KEY_STYLES[arrangement]]}
           >
             {digit}
-            <MusicText
-              variant={arrangement === 'keys' || arrangement === 'row' ? 'title2' : 'body'}
-              role="none"
-              style={[LABEL_STYLES[arrangement], { color: text }]}
-            >
-              {label}
-            </MusicText>
+            {owner ? (
+              <View style={styles.matched}>
+                <TermSlot term={term} />
+                <MusicText role="none" style={{ color: text }}>
+                  {label}
+                </MusicText>
+              </View>
+            ) : (
+              <MusicText
+                variant={arrangement === 'keys' || arrangement === 'row' ? 'title2' : 'body'}
+                role="none"
+                style={[LABEL_STYLES[arrangement], { color: text }]}
+              >
+                {label}
+              </MusicText>
+            )}
             {icon ? (
               <View aria-hidden style={arrangement === 'list' ? null : styles.icon}>
                 <Icon name={icon} color={line} size={20} strokeWidth={2.8} />
@@ -175,6 +149,27 @@ export function ExerciseChoices({
           </KeySurface>
         );
       })}
+    </View>
+  );
+}
+
+/** Leere Stelle vor einer Erklärung; hier erscheint der Begriff, dem sie zugeordnet ist. */
+function TermSlot({ term }: { readonly term: string | null }) {
+  const { colors } = useUiTheme();
+  return (
+    <View
+      style={[
+        styles.slot,
+        term === null
+          ? { borderColor: colors.borderStrong, borderStyle: 'dashed' }
+          : { borderColor: colors.primary, backgroundColor: colors.primary },
+      ]}
+    >
+      {term === null ? null : (
+        <MusicText variant="small" role="none" tone="onPrimary">
+          {term}
+        </MusicText>
+      )}
     </View>
   );
 }
@@ -189,6 +184,15 @@ const styles = StyleSheet.create({
   digit: { position: 'absolute', top: SPACE.s, left: SPACE.m - 2 },
   listDigit: { minWidth: SPACE.m, textAlign: 'center' },
   icon: { position: 'absolute', top: SPACE.s, right: SPACE.s },
+  matched: { flex: 1, alignItems: 'flex-start', gap: SPACE.s },
+  slot: {
+    minWidth: 88,
+    minHeight: 28,
+    justifyContent: 'center',
+    borderWidth: 1.5,
+    borderRadius: RADIUS.mark,
+    paddingHorizontal: SPACE.s + 2,
+  },
 });
 
 const KEY_STYLES = StyleSheet.create({

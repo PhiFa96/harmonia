@@ -9,6 +9,7 @@ import { FONT_FAMILIES, SPACE, TOUCH } from '../tokens.ts';
 import type { IconName } from './icons.tsx';
 import { Icon } from './icons.tsx';
 import { KeySurface } from './key-surface.tsx';
+import { accidentalText } from './music-text.tsx';
 import { useUiTheme } from './theme.tsx';
 
 /** `hero` ist die weiße Taste auf einer violetten Bühne (stage.tsx). */
@@ -112,13 +113,19 @@ export function Button({
       ]}
     >
       {icon ? <Icon name={icon} color={foreground} size={22} /> : null}
-      <Text style={[styles.label, { color: foreground }]}>{label}</Text>
+      <Text style={[styles.label, { color: foreground }]}>
+        {accidentalText(label, LABEL.fontSize, LABEL.lineHeight)}
+      </Text>
     </KeySurface>
   );
 }
 
+const LABEL = { fontSize: 17, lineHeight: 22 } as const;
+
 const styles = StyleSheet.create({
   base: {
+    // In einer umbrechenden Reihe bricht eine lange Beschriftung um, statt über den Rand zu laufen.
+    maxWidth: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -127,9 +134,8 @@ const styles = StyleSheet.create({
     paddingVertical: SPACE.s,
   },
   label: {
+    ...LABEL,
     fontFamily: FONT_FAMILIES.bold,
-    fontSize: 17,
-    lineHeight: 22,
     textAlign: 'center',
     flexShrink: 1,
   },

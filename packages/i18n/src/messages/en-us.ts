@@ -1957,9 +1957,6 @@ export const enUS = {
     type_KNOWLEDGE_MC: 'Knowledge question',
     type_MATCH: 'Match concepts',
     type_ORDER: 'Build a sequence',
-    orderMoveUp: 'Move up',
-    orderMoveDown: 'Move down',
-    orderRemoveItem: 'Remove',
     question_KNOWLEDGE_MC: 'Which concept matches this explanation? {{definition}}',
     question_MATCH:
       'Match each concept with its explanation. Each explanation belongs to exactly one concept.',
@@ -2036,11 +2033,10 @@ export const enUS = {
     pulseSolution:
       '{{pattern}} Tap every click once. The accented 1 is no longer than other beats.',
     pulsePattern: 'Beats after recording starts: {{times}} ms.',
-    pulseTapHint:
-      'Tap every click. With a keyboard, press Space or Enter on this button. Holding a key counts once.',
-    pulseWindow:
-      'Timing window: ±{{tolerance}} ms. Tap onsets are measured, not how long you hold the button.',
-    pulseTarget: 'Beat {{index}}: {{time}} ms',
+    pulseTapHint: 'Tap the key on every click. Holding it counts once.',
+    pulseTapKeysHint: 'Tap the key on every click, or press the space bar. Holding it counts once.',
+    pulseWindow: 'A tap within {{tolerance}} ms of the click is a match.',
+    pulseTarget: 'Beat {{index}}',
     knowledgeRaises: 'Raises a natural note by {{distance}}.',
     knowledgeLowers: 'Lowers a natural note by {{distance}}.',
     knowledgeNatural: 'Cancels an existing alteration and restores the natural pitch of the note.',
@@ -2087,18 +2083,19 @@ export const enUS = {
     matchUnset: 'not matched yet',
     matchFilled: '{{count}} of {{total}} concepts matched.',
     matchClear: 'Clear match',
-    matchInstruction:
-      'Choose a concept, then an explanation. Choosing an explanation that is already used clears its previous match.',
+    orderEnd_noteValues_low: 'shortest value',
+    orderEnd_noteValues_high: 'longest value',
+    orderEnd_pitches_low: 'lowest note',
+    orderEnd_pitches_high: 'highest note',
+    orderEnd_periods_low: 'earliest period',
+    orderEnd_periods_high: 'latest period',
     orderChoices: 'Available items',
     orderAnswer: 'Your sequence',
-    orderEmpty: 'Choose the first item from the options.',
     orderFilled: '{{count}} of {{total}} items ordered.',
     orderPosition: 'Position {{index}}: {{value}}',
     orderUp: 'Move {{value}} up',
     orderDown: 'Move {{value}} down',
     orderRemove: 'Remove {{value}}',
-    orderInputHint:
-      'Choose the items in your preferred order. Use the buttons to move or remove them.',
     title: 'Read and hear music',
     intro:
       'Practice note names and intervals. Choose an answer and check it. Hints guide you step by step.',
@@ -2161,7 +2158,7 @@ export const enUS = {
     rhythmMode_practice: 'Practice',
     rhythmMode_test: 'Test run',
     rhythmPracticeIntro:
-      'Practice the same $t(glossary:measure_one) without being graded. The test run then starts at the original tempo. Practice counts as help for this question. At a slower tempo the timing window can be wider than in the test run.',
+      'Practice the $t(glossary:measure_one) without scoring, slower if you like. Practicing counts as help for this question.',
     rhythmPracticeTempo: '{{bpm}} BPM ({{percent}}%)',
     rhythmSlower: 'Slower −5',
     rhythmFaster: 'Faster +5',
@@ -2187,17 +2184,24 @@ export const enUS = {
     rhythmRetry: 'Record again',
     rhythmCancel: 'Cancel recording',
     rhythmTap: 'Tap now',
-    rhythmTapHint:
-      'Tap at each note onset. With a keyboard, press Space or Enter on this button. Holding a key counts once.',
+    rhythmTapHint: 'Tap the key at the start of every note. Holding it counts once.',
+    rhythmTapKeysHint:
+      'Tap the key at the start of every note, or press the space bar. Holding it counts once.',
     rhythmTapCount_one: '{{count}} tap recorded.',
     rhythmTapCount_other: '{{count}} taps recorded.',
-    rhythmWindow:
-      'Timing window: ±{{tolerance}} ms. Note onsets are measured, not how long you hold the button.',
+    rhythmTaps_one: '{{count}} tap',
+    rhythmTaps_other: '{{count}} taps',
+    rhythmWindow: 'A tap within {{tolerance}} ms of the note onset is a match.',
     rhythmPreview: 'Listen to the rhythm example',
-    rhythmTarget: 'Note onset {{index}}: {{time}} ms',
-    rhythmHit: 'matched, offset {{offset}} ms',
-    rhythmMiss: 'missing or outside the timing window',
+    rhythmTarget: 'Note onset {{index}}',
+    rhythmExact: 'exactly on time',
+    rhythmEarly: 'matched, {{offset}} ms early',
+    rhythmLate: 'matched, {{offset}} ms late',
+    rhythmMiss: 'missed',
     rhythmExtras: 'Extra taps: {{times}} ms.',
+    rhythmLaneNotes: 'Notes',
+    rhythmLaneClicks: 'Clicks',
+    rhythmLaneTaps: 'You',
     rhythmLatency:
       'Reported audio delay: {{latency}} ms; taken into account when measuring your taps.',
     chordStart: 'Recognize and write chords',
@@ -2286,10 +2290,7 @@ export const enUS = {
     chordToneEmpty: 'not placed yet',
     chordFilled: '{{count}} of 2 answer notes placed.',
     chordFilledSeventh: '{{count}} of 3 answer notes placed.',
-    chordInputHint:
-      'Choose note 2 or 3 and place it in the right $t(glossary:measure_one). The $t(glossary:bassNote_one) stays fixed on the left. The combined notation shows your $t(glossary:chord_one). You may enter the upper notes in either order.',
-    chordInputHintSeventh:
-      'Choose note 2, 3 or 4 and place it in the right $t(glossary:measure_one). The $t(glossary:bassNote_one) stays fixed. You may enter the remaining notes in any order.',
+    chordInputHint: 'Place the selected note in the right $t(glossary:measure_one).',
     tonalityStart: 'Practice scales and key signatures',
     tonalityIntro:
       'Twelve questions: identify and write major and minor scales, recognize key signatures and build them yourself.',
@@ -2331,8 +2332,7 @@ export const enUS = {
       'The required signature has {{signature}}. Read or write these notes at the beginning of the appropriate accidental sequence.',
     scaleDegree: 'Note {{index}}',
     scaleSelectDegree: 'Choose the note to edit',
-    scaleInputHint:
-      'Choose note 2 to 8. Tap and drag on the staff or use the arrow keys to set its pitch. The accidental controls change the selected note.',
+    scaleInputHint: 'Place notes 2 to 8 on the $t(glossary:staff_one).',
     scaleFilled: '{{count}} of 7 answer notes placed.',
     signatureInput: 'Choose accidentals',
     signatureSharp: '$t(glossary:sharp_one)',
@@ -2378,8 +2378,10 @@ export const enUS = {
     buildHint2:
       'The pitch distance is {{distance}}. First count the letter names in the requested direction, including the starting note. Then adjust the target note’s accidental if needed.',
     inputSolution: 'This is the solution',
-    staffInputHint:
-      'Tap the empty measure or adjust the rest with your screen reader. Drag to move your note. Choose its accidental with the controls below.',
+    staffInputHint: 'Place the note in the empty $t(glossary:measure_one).',
+    staffMoveHint: 'Drag it to move it.',
+    staffMoveKeysHint: 'Drag it or use the arrow keys to move it.',
+    notePlaced: 'Note placed.',
     back: 'Back to exercises',
     question_NOTE_NAME: 'What is this note called? Choose the name without its octave.',
     question_NOTE_NAME_octave:

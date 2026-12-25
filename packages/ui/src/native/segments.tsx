@@ -12,10 +12,15 @@ import { useUiTheme } from './theme.tsx';
 export interface SegmentsProps<T extends string> {
   /** Name der Gruppe für den Screenreader */
   readonly label: string;
-  readonly options: readonly { readonly value: T; readonly label: string }[];
+  readonly options: readonly {
+    readonly value: T;
+    readonly label: string;
+    readonly testID?: string;
+  }[];
   readonly selected: T;
   readonly onSelect: (value: T) => void;
   readonly style?: StyleProp<ViewStyle>;
+  readonly testID?: string;
 }
 
 export function Segments<T extends string>({
@@ -24,6 +29,7 @@ export function Segments<T extends string>({
   selected,
   onSelect,
   style,
+  testID,
 }: SegmentsProps<T>) {
   const { colors } = useUiTheme();
   return (
@@ -31,12 +37,14 @@ export function Segments<T extends string>({
       role="group"
       aria-label={label}
       style={[styles.track, { backgroundColor: colors.sunken }, style]}
+      {...(testID === undefined ? {} : { testID })}
     >
       {options.map((option) => {
         const chosen = option.value === selected;
         return (
           <KeySurface
             key={option.value}
+            {...(option.testID === undefined ? {} : { testID: option.testID })}
             role="button"
             aria-label={option.label}
             {...(Platform.OS === 'web'

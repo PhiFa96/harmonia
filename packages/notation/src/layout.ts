@@ -2,7 +2,7 @@
 // Koordinaten in Notenlinienabständen. Ursprung: oberste Notenlinie am linken Rand, y nach unten
 // (SMuFL-Maße haben y nach oben und werden hier umgerechnet).
 
-import type { Fraction, NoteValue, Pitch, TimeSignature } from '@harmonia/theory';
+import type { Fraction, NoteName, NoteValue, Pitch, TimeSignature } from '@harmonia/theory';
 import {
   addFractions,
   beats,
@@ -217,6 +217,11 @@ export function layoutScore(score: Score, options: LayoutOptions = {}): ScoreLay
 
   const end = options.endBarline ?? 'single';
   const width = staff.measures.at(-1)?.repeatEnd ? x : layoutEndBarline(end, x, items);
+  return finishLayout(items, width);
+}
+
+/** Notenlinien unter alle Zeichen legen und die Ausdehnung bestimmen. */
+function finishLayout(items: LayoutItem[], width: number): ScoreLayout {
   const staffLines: LayoutItem[] = [0, 1, 2, 3, 4].map((line) => ({
     kind: 'line',
     x1: 0,
@@ -457,6 +462,8 @@ function layoutClef(clef: Clef, x: number, items: LayoutItem[]): number {
   return x + glyphRight(name);
 }
 
+/** Abstand zwischen zwei Zeichen der Vorzeichnung */
+const SIGNATURE_GAP = 0.12;
 /** Notenposition der Vorzeichen im Violinschlüssel; im Bassschlüssel zwei Oktaven tiefer. */
 const SIGNATURE_PITCHES = {
   sharps: ['F5', 'C5', 'G5', 'D5', 'A4', 'E5', 'B4'],
@@ -481,6 +488,28 @@ export function keySignatureYs(fifths: number, clef: Clef): number[] {
   });
 }
 
+/**
+ * Schlüssel und einzeln eingegebene Vorzeichen, auch unvollständig oder falsch geordnet: Jedes steht auf
+ * seinem Platz in der Vorzeichnung. Die Breite reicht immer für sieben, damit das Bild nicht springt.
+ */
+export function layoutSignatureEntry(clef: Clef, notes: readonly NoteName[]): ScoreLayout {
+  const items: LayoutItem[] = [];
+  const start = layoutClef(clef, 0.5, items) + 1;
+  let x = start;
+  for (const { letter, alter } of notes) {
+    const name: GlyphName = alter < 0 ? 'accidentalFlat' : 'accidentalSharp';
+    const order = alter < 0 ? SIGNATURE_PITCHES.flats : SIGNATURE_PITCHES.sharps;
+    const y = keySignatureYs(alter < 0 ? -7 : 7, clef)[
+      order.findIndex((text) => text.startsWith(letter))
+    ];
+    if (y === undefined) throw new RangeError('Unbekannter Stammton');
+    items.push(glyph(name, x, y, 'keySignature'));
+    x += glyphRight(name) + SIGNATURE_GAP;
+  }
+  const width = start + 7 * (glyphRight('accidentalSharp') + SIGNATURE_GAP) + 0.8;
+  return finishLayout(items, width);
+}
+
 function layoutKeySignature(staff: Staff, x: number, items: LayoutItem[]): number {
   const { fifths } = staff.keySignature;
   if (fifths === 0) {
@@ -490,7 +519,7 @@ function layoutKeySignature(staff: Staff, x: number, items: LayoutItem[]): numbe
   let cursor = x;
   for (const y of keySignatureYs(fifths, staff.clef)) {
     items.push(glyph(name, cursor, y, 'keySignature'));
-    cursor += glyphRight(name) + 0.12;
+    cursor += glyphRight(name) + SIGNATURE_GAP;
   }
   return cursor + 0.8;
 }

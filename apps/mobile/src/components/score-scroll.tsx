@@ -6,10 +6,11 @@ import { Platform, ScrollView } from 'react-native';
 interface Props {
   readonly children: ReactNode;
   readonly contentContainerStyle?: StyleProp<ViewStyle>;
+  readonly testID?: string;
 }
 
 /** Waagerecht scrollbares Notenbild. Nur wenn es nicht ganz passt, ist es im Web per Tastatur erreichbar. */
-export function ScoreScroll({ children, contentContainerStyle }: Props) {
+export function ScoreScroll({ children, contentContainerStyle, testID }: Props) {
   const [width, setWidth] = useState(0),
     [contentWidth, setContentWidth] = useState(0);
   // Browser runden Breiten; axe zählt schon einen Überstand von wenigen Pixeln als scrollbar.
@@ -18,6 +19,7 @@ export function ScoreScroll({ children, contentContainerStyle }: Props) {
     <ScrollView
       horizontal
       contentContainerStyle={contentContainerStyle}
+      {...(testID ? { testID } : {})}
       onLayout={(event) => {
         setWidth(event.nativeEvent.layout.width);
       }}

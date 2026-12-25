@@ -106,10 +106,10 @@ describe('i18next-Instanz', () => {
     }
   });
 
-  it('Septakkord-Eingabehinweis verwendet Glossarbegriffe (measure/bar)', () => {
-    expect(createI18n('en-US').t('exercise.chordInputHintSeventh')).toContain('right measure');
-    expect(createI18n('en-GB').t('exercise.chordInputHintSeventh')).toContain('right bar');
-    expect(createI18n('de').t('exercise.chordInputHintSeventh')).toContain('rechten Takt');
+  it('Akkord-Eingabehinweis verwendet Glossarbegriffe (measure/bar)', () => {
+    expect(createI18n('en-US').t('exercise.chordInputHint')).toContain('right measure');
+    expect(createI18n('en-GB').t('exercise.chordInputHint')).toContain('right bar');
+    expect(createI18n('de').t('exercise.chordInputHint')).toContain('rechten Takt');
   });
 
   it('en-US verwendet amerikanische, en-GB britische Schreibung (practice/practise)', () => {
