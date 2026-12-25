@@ -32,7 +32,11 @@ export function ScoreFit({ width, min = 7, max = 14, hint, testID, children }: P
         setMeasured(event.nativeEvent.layout.width);
       }}
     >
-      <ScoreScroll contentContainerStyle={styles.score} {...(testID ? { testID } : {})}>
+      <ScoreScroll
+        contentContainerStyle={styles.score}
+        {...(testID ? { testID } : {})}
+        {...(hint === undefined ? {} : { label: hint })}
+      >
         {children(staffSpace)}
       </ScoreScroll>
       {hint !== undefined && width * staffSpace > available ? (

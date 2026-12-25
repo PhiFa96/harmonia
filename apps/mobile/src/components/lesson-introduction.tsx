@@ -1,7 +1,7 @@
 import { PASS_PERCENT } from '@harmonia/content';
 import type { LessonContent } from '@harmonia/content';
 import { engineLanguage } from '@harmonia/i18n';
-import { parseScore, usesGrandStaffImage } from '@harmonia/notation';
+import { layoutGrandStaff, layoutScore, parseScore, usesGrandStaffImage } from '@harmonia/notation';
 import { pulseExample } from '@harmonia/exercises';
 import { ScoreView, GrandStaffView } from '@harmonia/notation/native';
 import { RADIUS, SPACE, TOUCH } from '@harmonia/ui';
@@ -17,7 +17,7 @@ import {
 import type { RefObject } from 'react';
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
 import type { ViewInstance } from 'react-native';
 import { useMusicLocale } from '@/i18n';
 import { useContentText } from '@/content/use-content-text';
@@ -27,6 +27,10 @@ import { useExercisePlayback } from './use-exercise-playback';
 import { EXAMPLE_BPM } from '@/exercises/play-example';
 import { KeyboardExample } from './keyboard-example';
 import { PulseExample } from './pulse-example';
+import { ScoreFit } from './score-fit';
+
+const SCORE_LAYOUT = { endBarline: 'final' } as const;
+
 export function LessonIntroduction({
   lesson,
   onStart,
@@ -54,8 +58,6 @@ export function LessonIntroduction({
   const { colors } = useUiTheme();
   const [index, setIndex] = useState(initialCard);
   const [exampleIndex, setExampleIndex] = useState(0);
-  const [scoreWidth, setScoreWidth] = useState(0);
-  const [viewportWidth, setViewportWidth] = useState(0);
   const forward = useRef<ViewInstance>(null);
   const card = lesson.introduction[index];
   if (!card) throw new Error('Einführungskarte fehlt');
@@ -67,7 +69,7 @@ export function LessonIntroduction({
     [score, example.pulse],
   );
   const audio = useExercisePlayback(pulse ?? score);
-  const scrollable = viewportWidth > 0 && scoreWidth > viewportWidth + 1;
+  const grand = usesGrandStaffImage(score, example.staffPresentation, Boolean(example.keyboard));
   const last = index === lesson.introduction.length - 1;
   const turnTo = (next: number) => {
     audio.stop();
@@ -97,42 +99,30 @@ export function LessonIntroduction({
       {pulse ? (
         <PulseExample item={pulse} />
       ) : (
-        <ScrollView
+        <ScoreFit
           key={`score:${example.score}`}
           testID="lesson-example-scroll"
-          horizontal
-          contentContainerStyle={styles.score}
-          onLayout={(event) => {
-            setViewportWidth(event.nativeEvent.layout.width);
-          }}
-          onContentSizeChange={(width) => {
-            setScoreWidth(width);
-          }}
-          // Nur ein tatsächlich scrollbares Beispiel ist ein eigener Tab-Halt.
-          {...(Platform.OS === 'web' && scrollable
-            ? { tabIndex: 0, 'aria-label': t('lesson.scrollExample') }
-            : {})}
+          width={(grand ? layoutGrandStaff(score) : layoutScore(score, SCORE_LAYOUT)).width + 2}
+          min={9}
+          hint={t('lesson.scrollExample')}
         >
-          {usesGrandStaffImage(score, example.staffPresentation, Boolean(example.keyboard)) ? (
-            <View accessible role="img" aria-label={contentText(example.captionKey)}>
-              <GrandStaffView score={score} staffSpace={14} color={colors.text} />
-            </View>
-          ) : (
-            <ScoreView
-              score={score}
-              staffSpace={14}
-              color={colors.text}
-              describeOptions={engineLanguage(locale)}
-              layoutOptions={{ endBarline: 'final' }}
-            />
-          )}
-        </ScrollView>
+          {(staffSpace) =>
+            grand ? (
+              <View accessible role="img" aria-label={contentText(example.captionKey)}>
+                <GrandStaffView score={score} staffSpace={staffSpace} color={colors.text} />
+              </View>
+            ) : (
+              <ScoreView
+                score={score}
+                staffSpace={staffSpace}
+                color={colors.text}
+                describeOptions={engineLanguage(locale)}
+                layoutOptions={SCORE_LAYOUT}
+              />
+            )
+          }
+        </ScoreFit>
       )}
-      {!pulse && scrollable ? (
-        <AppText variant="footnote" tone="muted">
-          {t('lesson.scrollExample')}
-        </AppText>
-      ) : null}
       <View style={styles.listen}>
         <Button
           variant="secondary"
@@ -317,7 +307,6 @@ const styles = StyleSheet.create({
   page: { gap: SPACE.l },
   card: { gap: SPACE.m },
   examples: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.s },
-  score: { flexGrow: 0, justifyContent: 'center', minWidth: '100%' },
   listen: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: SPACE.m },
   tempo: { flexShrink: 1 },
   progress: { gap: SPACE.s },
