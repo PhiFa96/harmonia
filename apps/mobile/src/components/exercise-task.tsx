@@ -64,6 +64,8 @@ import { taskTutorScore } from '@/tutor/context';
 
 interface Props {
   readonly hintsAllowed?: boolean;
+  /** Während einer Prüfung: Der Fortschritt verrät nicht, welche Antworten stimmen. */
+  readonly resultsHidden?: boolean;
   readonly scrollAfterCheck?: boolean;
   readonly interactionDisabled?: boolean;
   readonly session: ExerciseSession;
@@ -93,6 +95,7 @@ interface Props {
 }
 export function ExerciseTask({
   hintsAllowed = true,
+  resultsHidden,
   scrollAfterCheck = true,
   interactionDisabled = false,
   session,
@@ -204,6 +207,7 @@ export function ExerciseTask({
       <TaskProgress
         session={session}
         value={progressValue}
+        resultsHidden={resultsHidden}
         label={progressLabel}
         text={progressText}
         note={progressNote}

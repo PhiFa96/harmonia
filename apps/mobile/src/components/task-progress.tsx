@@ -7,13 +7,13 @@ import { StyleSheet, View } from 'react-native';
 /** Mit so vielen Aufgaben bleiben die Noten auf einem schmalen Handy noch unterscheidbar. */
 const MELODY = { min: 3, max: 16 } as const;
 
-function melodySteps(session: ExerciseSession): MelodyStep[] {
+function melodySteps(session: ExerciseSession, resultsHidden = false): MelodyStep[] {
   const results = new Map(
     session.records.map((record) => [record.index, record.result.correct] as const),
   );
   return session.items.map((_, index) => {
     const correct = results.get(index);
-    if (correct !== undefined) return correct ? 'solved' : 'missed';
+    if (correct !== undefined) return correct || resultsHidden ? 'solved' : 'missed';
     return session.skipped.includes(index) ? 'skipped' : 'open';
   });
 }
@@ -22,6 +22,7 @@ function melodySteps(session: ExerciseSession): MelodyStep[] {
 export function TaskProgress({
   session,
   value,
+  resultsHidden,
   label,
   text,
   note,
@@ -29,6 +30,8 @@ export function TaskProgress({
   readonly session: ExerciseSession;
   /** Eigener Fortschritt (0 bis 1), wenn die Zahl der Aufgaben nicht feststeht */
   readonly value?: number | undefined;
+  /** In einer Prüfung sieht jede beantwortete Note gleich aus und verrät nicht, ob sie stimmt. */
+  readonly resultsHidden?: boolean | undefined;
   readonly label: string;
   /** Zähler, z. B. „Aufgabe 3 von 10“ */
   readonly text: string;
@@ -41,7 +44,7 @@ export function TaskProgress({
     <View style={styles.progress}>
       {melody ? (
         <MelodyProgress
-          steps={melodySteps(session)}
+          steps={melodySteps(session, resultsHidden)}
           current={session.index}
           label={label}
           valueText={text}
