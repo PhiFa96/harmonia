@@ -1,3 +1,4 @@
+import type { TextLocale } from '@harmonia/i18n';
 import { engineLanguage } from '@harmonia/i18n';
 import type { FollowStep, LayoutOptions, Score } from '@harmonia/notation';
 import { ScoreView } from '@harmonia/notation/native';
@@ -19,15 +20,19 @@ export function FollowedScore({
   step,
   staffSpace,
   layoutOptions,
+  locale: sourceLocale,
 }: {
   readonly score: Score;
-  /** Der klingende Schritt aus `followPlan` mit denselben `layoutOptions` */
+  /** Der klingende Schritt aus `followPlan` oder `followSteps` mit denselben `layoutOptions` */
   readonly step: FollowStep | undefined;
   readonly staffSpace: number;
   readonly layoutOptions: LayoutOptions;
+  /** Sprache und Tonnamen der Beschreibung; Standard ist die Sprache der App */
+  readonly locale?: TextLocale;
 }) {
   const { colors } = useUiTheme();
-  const locale = useLocale();
+  const appLocale = useLocale();
+  const locale = sourceLocale ?? appLocale;
   return (
     <View>
       {step ? (

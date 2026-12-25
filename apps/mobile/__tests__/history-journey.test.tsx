@@ -38,6 +38,7 @@ beforeEach(async () => {
   await i18n.changeLanguage('de');
   jest.mocked(useExercisePlayback).mockReturnValue({
     playing: false,
+    startedAt: null,
     heard: true,
     error: false,
     play: jest.fn(() => Promise.resolve()),
@@ -400,6 +401,7 @@ it.each(historyStops)(
 it('keeps an unheard answer uncheckable after audio failure and allows an explicit skip', async () => {
   jest.mocked(useExercisePlayback).mockReturnValue({
     playing: false,
+    startedAt: null,
     heard: false,
     error: true,
     play: jest.fn(() => Promise.resolve()),

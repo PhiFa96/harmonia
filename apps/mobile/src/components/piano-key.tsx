@@ -12,7 +12,7 @@ export type KeyStatus = 'active' | 'correct' | 'wrong';
 export const PIANO_COLORS = COLORS.light;
 
 /** So tief sinkt eine gedrückte Taste (pt); ihre dunkle Kante verschwindet dabei fast ganz. */
-const TRAVEL = 4;
+export const KEY_TRAVEL = 4;
 /** Schmaler passt kein Tonname mehr auf eine schwarze Taste (pt). */
 const LABEL_WIDTH = 26;
 
@@ -46,6 +46,13 @@ export const MARKED_KEY: KeyLook = {
   face: PIANO_COLORS.primary,
   edge: PIANO_COLORS.primaryEdge,
   text: PIANO_COLORS.onPrimary,
+};
+
+/** Klingt gerade beim Abspielen eines Beispiels: gelb wie die Note auf dem Band */
+export const SOUNDING_KEY: KeyLook = {
+  face: PIANO_COLORS.accent,
+  edge: PIANO_COLORS.accentEdge,
+  text: PIANO_COLORS.onAccent,
 };
 
 function keyLook({ held, selected, status, pianoKey }: Props): KeyLook {
@@ -87,7 +94,7 @@ export const KeyboardKey = memo(function KeyboardKey(props: Props) {
     pressed.value = moveTo(held ? 1 : 0, 'firm', reduceMotion);
   }, [held, pressed, reduceMotion]);
   const animation = useAnimatedStyle(() => ({
-    transform: [{ translateY: reduceMotion ? 0 : pressed.value * TRAVEL }],
+    transform: [{ translateY: reduceMotion ? 0 : pressed.value * KEY_TRAVEL }],
   }));
   const look = keyLook(props);
   const mark = status === 'correct' ? 'check' : status === 'wrong' ? 'close' : 'target';
@@ -133,7 +140,7 @@ const styles = StyleSheet.create({
     flex: 1,
     borderWidth: 1,
     borderTopWidth: 0,
-    borderBottomWidth: TRAVEL + 1,
+    borderBottomWidth: KEY_TRAVEL + 1,
     borderBottomLeftRadius: RADIUS.mark,
     borderBottomRightRadius: RADIUS.mark,
     justifyContent: 'flex-end',

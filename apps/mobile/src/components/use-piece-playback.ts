@@ -6,6 +6,7 @@ import { AppState } from 'react-native';
 import { getAudioEngine } from '@/audio';
 import { playPiece } from '@/exercises/play-piece';
 import { useSettings } from '@/state/settings';
+import { stepAt } from './use-sounding-step';
 
 const TICK_MS = 40;
 
@@ -61,6 +62,7 @@ export function usePiecePlayback(score: Score, plan: FollowPlan, bpm: number) {
       await engine.resume();
       if (token !== request.current || !usable.current) return;
       const started = playPiece(engine, score, plan, bpm, range);
+      const onsets = plan.steps.map((entry) => entry.atSeconds);
       playback.current = started;
       setPlaying(true);
       timer.current = setInterval(() => {
@@ -71,9 +73,7 @@ export function usePiecePlayback(score: Score, plan: FollowPlan, bpm: number) {
         }
         const at = now - started.startTime + started.offset;
         if (now < started.startTime) return;
-        let index = plan.steps.findIndex((entry) => entry.atSeconds > at + 1e-6);
-        index = (index < 0 ? plan.steps.length : index) - 1;
-        setStep(Math.max(0, index));
+        setStep(stepAt(onsets, at) ?? 0);
       }, TICK_MS);
     } catch {
       if (token === request.current) {

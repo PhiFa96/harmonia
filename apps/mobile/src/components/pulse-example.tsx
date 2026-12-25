@@ -1,15 +1,26 @@
 import { rhythmBeatCount } from '@harmonia/exercises';
 import type { RhythmItem } from '@harmonia/exercises';
 import { RADIUS, SPACE, TOUCH } from '@harmonia/ui';
-import { AppText, useUiTheme } from '@harmonia/ui/native';
+import { AppText, moveTo, useUiTheme } from '@harmonia/ui/native';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 
-/** Gleichmäßige Zählpositionen; statisch, damit kein UI-Timer als Audio-Uhr erscheint. */
-export function PulseExample({ item }: { readonly item: RhythmItem }) {
-  const { t } = useTranslation(),
-    { colors } = useUiTheme(),
-    count = rhythmBeatCount(item);
+/** So weit springt die Zählzeit hoch, die gerade klingt (pt). */
+const HOP = 6;
+
+/** Gleichmäßige Zählzeiten; die Eins ist kräftiger. Beim Abspielen springt die klingende hoch und wird gelb. */
+export function PulseExample({
+  item,
+  beat = null,
+}: {
+  readonly item: RhythmItem;
+  /** Gerade klingende Zählzeit ab 0 */
+  readonly beat?: number | null;
+}) {
+  const { t } = useTranslation();
+  const count = rhythmBeatCount(item);
   return (
     <View style={styles.container}>
       <View
@@ -20,19 +31,7 @@ export function PulseExample({ item }: { readonly item: RhythmItem }) {
       >
         <View aria-hidden importantForAccessibility="no-hide-descendants" style={styles.row}>
           {Array.from({ length: count }, (_, index) => (
-            <View
-              key={index}
-              style={[
-                styles.beat,
-                {
-                  backgroundColor: index === 0 ? colors.primarySoft : colors.surface,
-                  borderColor: index === 0 ? colors.primary : colors.border,
-                  borderWidth: index === 0 ? 2 : 1,
-                },
-              ]}
-            >
-              <AppText variant="title2">{String(index + 1)}</AppText>
-            </View>
+            <Beat key={index} number={index + 1} sounding={beat === index} />
           ))}
         </View>
       </View>
@@ -42,15 +41,46 @@ export function PulseExample({ item }: { readonly item: RhythmItem }) {
     </View>
   );
 }
+
+function Beat({ number, sounding }: { readonly number: number; readonly sounding: boolean }) {
+  const { colors, reduceMotion } = useUiTheme();
+  const hop = useSharedValue(0);
+  useEffect(() => {
+    hop.value = moveTo(sounding ? 1 : 0, 'firm', reduceMotion);
+  }, [hop, reduceMotion, sounding]);
+  const movement = useAnimatedStyle(() => ({
+    transform: [{ translateY: reduceMotion ? 0 : -HOP * hop.value }],
+  }));
+  const first = number === 1;
+  const look = sounding
+    ? { backgroundColor: colors.accent, borderColor: colors.accentEdge }
+    : first
+      ? { backgroundColor: colors.primarySoft, borderColor: colors.primary }
+      : { backgroundColor: colors.surface, borderColor: colors.surfaceEdge };
+  return (
+    <Animated.View style={[styles.beat, look, movement]}>
+      <AppText
+        variant="title2"
+        role="none"
+        style={{ color: sounding ? colors.onAccent : first ? colors.primaryText : colors.text }}
+      >
+        {String(number)}
+      </AppText>
+    </Animated.View>
+  );
+}
+
 const styles = StyleSheet.create({
-  container: { gap: SPACE.s },
-  row: { flexDirection: 'row', gap: SPACE.s, justifyContent: 'center', flexWrap: 'wrap' },
+  container: { gap: SPACE.m, paddingTop: HOP },
+  row: { flexDirection: 'row', gap: SPACE.s, justifyContent: 'center' },
   beat: {
-    minWidth: TOUCH.buttonLarge,
-    minHeight: TOUCH.buttonLarge,
-    borderRadius: RADIUS.card,
+    flex: 1,
+    maxWidth: 96,
+    minHeight: TOUCH.buttonLarge + SPACE.s,
+    borderWidth: 2,
+    borderBottomWidth: 5,
+    borderRadius: RADIUS.control,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: SPACE.s,
   },
 });

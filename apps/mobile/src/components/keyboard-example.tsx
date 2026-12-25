@@ -1,4 +1,4 @@
-import type { KeyboardRange, Score } from '@harmonia/notation';
+import type { KeyboardRange, PianoKey, Score } from '@harmonia/notation';
 import { signatureNoteLabel } from '@harmonia/exercises';
 import type { TextLocale } from '@harmonia/i18n';
 import { notationSystem } from '@harmonia/i18n';
@@ -10,24 +10,40 @@ import {
   keyboardPitch,
 } from '@harmonia/notation';
 import { FONT_FAMILIES, LAYOUT, SPACE } from '@harmonia/ui';
-import { AppText, MusicText } from '@harmonia/ui/native';
-import { useMemo, useState } from 'react';
+import { AppText, MusicText, moveTo, useUiTheme } from '@harmonia/ui/native';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { useMusicLocale } from '@/i18n';
-import { MARKED_KEY, PIANO_COLORS, PianoFrame, keyFace, plainKey } from './piano-key';
+import {
+  KEY_TRAVEL,
+  MARKED_KEY,
+  PIANO_COLORS,
+  PianoFrame,
+  SOUNDING_KEY,
+  keyFace,
+  plainKey,
+} from './piano-key';
 
 /** Breiteste Taste und erlaubte Höhen im Bild (pt); es soll neben den Noten nicht zu wuchtig werden. */
 const MAX_KEY = 72;
 const HEIGHTS = { min: 96, max: 168 } as const;
 
-/** Statische Lernabbildung: dieselben Tonhöhen wie im Notenbild, keine Eingabe oder Wiedergabe. */
+/** Klingt gerade nichts */
+const SILENT: ReadonlySet<number> = new Set();
+
+/**
+ * Lernabbildung mit denselben Tonhöhen wie im Notenbild, ohne Eingabe. Beim Abspielen drückt sich die
+ * klingende Taste von selbst, wie bei einem selbstspielenden Klavier.
+ */
 export function KeyboardExample({
   score,
   range,
   showOctaves = false,
   locale: sourceLocale,
   caption,
+  sounding = SILENT,
 }: {
   readonly score: Score;
   readonly range: KeyboardRange;
@@ -35,6 +51,8 @@ export function KeyboardExample({
   readonly locale?: TextLocale;
   /** Satz unter dem Bild. Standard: Die Punkte gehören zum Notenbeispiel; `null` lässt ihn weg. */
   readonly caption?: string | null;
+  /** MIDI-Nummern der gerade klingenden Tasten */
+  readonly sounding?: ReadonlySet<number>;
 }) {
   const { t } = useTranslation(),
     currentLocale = useMusicLocale();
@@ -82,43 +100,22 @@ export function KeyboardExample({
               importantForAccessibility="no-hide-descendants"
               style={[styles.canvas, { width: layout.width, height }]}
             >
-              {layout.keys.map((key) => {
-                const marked = active.has(key.midi);
-                const look = marked ? MARKED_KEY : plainKey(key.black);
-                return (
-                  <View
-                    key={key.midi}
-                    style={[
-                      styles.key,
-                      {
-                        left: key.left,
-                        width: key.width,
-                        height: key.black ? height * 0.62 : height,
-                        zIndex: key.black ? 2 : 1,
-                      },
-                    ]}
-                  >
-                    <View style={keyFace(key.black, look)}>
-                      <View style={styles.mark}>
-                        {marked ? (
-                          <View style={[styles.dot, { backgroundColor: look.text }]} />
-                        ) : null}
-                        {key.black ? null : (
-                          <MusicText
-                            variant={whiteWidth < 40 ? 'small' : 'body'}
-                            maxFontSizeMultiplier={1.2}
-                            style={[styles.name, { color: marked ? look.text : PIANO_COLORS.text }]}
-                          >
-                            {showOctaves
-                              ? keyboardLabel(keyboardPitch(key.midi), notationSystem(locale))
-                              : signatureNoteLabel(keyboardPitch(key.midi), locale)}
-                          </MusicText>
-                        )}
-                      </View>
-                    </View>
-                  </View>
-                );
-              })}
+              {layout.keys.map((key) => (
+                <ExampleKey
+                  key={key.midi}
+                  pianoKey={key}
+                  height={key.black ? height * 0.62 : height}
+                  marked={active.has(key.midi)}
+                  sounding={sounding.has(key.midi)}
+                  name={
+                    key.black
+                      ? null
+                      : showOctaves
+                        ? keyboardLabel(keyboardPitch(key.midi), notationSystem(locale))
+                        : signatureNoteLabel(keyboardPitch(key.midi), locale)
+                  }
+                />
+              ))}
             </View>
           </ScrollView>
         </PianoFrame>
@@ -134,6 +131,49 @@ export function KeyboardExample({
         </AppText>
       )}
     </View>
+  );
+}
+
+function ExampleKey({
+  pianoKey,
+  height,
+  marked,
+  sounding,
+  name,
+}: {
+  readonly pianoKey: PianoKey;
+  readonly height: number;
+  readonly marked: boolean;
+  readonly sounding: boolean;
+  readonly name: string | null;
+}) {
+  const { reduceMotion } = useUiTheme();
+  const { black, left, width } = pianoKey;
+  const pressed = useSharedValue(0);
+  useEffect(() => {
+    pressed.value = moveTo(sounding ? 1 : 0, 'firm', reduceMotion);
+  }, [pressed, reduceMotion, sounding]);
+  const movement = useAnimatedStyle(() => ({
+    transform: [{ translateY: reduceMotion ? 0 : pressed.value * KEY_TRAVEL }],
+  }));
+  const look = sounding ? SOUNDING_KEY : marked ? MARKED_KEY : plainKey(black);
+  return (
+    <Animated.View style={[styles.key, { left, width, height, zIndex: black ? 2 : 1 }, movement]}>
+      <View style={keyFace(black, look)}>
+        <View style={styles.mark}>
+          {marked ? <View style={[styles.dot, { backgroundColor: look.text }]} /> : null}
+          {name === null ? null : (
+            <MusicText
+              variant={width < 40 ? 'small' : 'body'}
+              maxFontSizeMultiplier={1.2}
+              style={[styles.name, { color: marked || sounding ? look.text : PIANO_COLORS.text }]}
+            >
+              {name}
+            </MusicText>
+          )}
+        </View>
+      </View>
+    </Animated.View>
   );
 }
 

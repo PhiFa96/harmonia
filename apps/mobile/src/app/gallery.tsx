@@ -11,7 +11,6 @@ import {
   generateNote,
   generateKnowledge,
   generateContext,
-  pulseExample,
 } from '@harmonia/exercises';
 import type { Pitch } from '@harmonia/notation';
 import { GrandStaffView, ScoreView } from '@harmonia/notation/native';
@@ -58,6 +57,7 @@ import { useSettings } from '@/state/settings';
 import type { BillingOffer } from '@/billing/model';
 import { BannerStage, BannerTitle } from '@/components/banner-stage';
 import { EntryCard } from '@/components/entry-card';
+import { ExampleMedia } from '@/components/example-media';
 import { InputKey } from '@/components/input-key';
 import { LeagueLevels } from '@/components/league-levels';
 import { LeagueStage } from '@/components/league-stage';
@@ -70,11 +70,12 @@ import { ResultStage } from '@/components/result-stage';
 import { RhythmPad } from '@/components/rhythm-pad';
 import { CheckDock } from '@/components/task-dock';
 import { TopicTile } from '@/components/topic-tile';
+import type { ExampleSource } from '@/components/use-example';
+import { useExample } from '@/components/use-example';
 import type { RhythmPhase } from '@/components/use-rhythm-recording';
 import { PianoKeyboard } from '@/components/piano-keyboard';
 import { KeyboardExample } from '@/components/keyboard-example';
 import { DurationQuestion } from '@/components/duration-question';
-import { PulseExample } from '@/components/pulse-example';
 import { ExerciseChoices } from '@/components/exercise-choices';
 import { PathUnits } from '@/components/path-units';
 import { currentStep } from '@/state/current-step';
@@ -92,7 +93,10 @@ const VARIANTS: readonly TextVariant[] = [
   'footnote',
   'overline',
 ];
-const KEYBOARD_EXAMPLE = parseScore('treble | 4/4 | C4/2 E4/2');
+const KEYBOARD_EXAMPLE: ExampleSource = {
+  score: 'treble | 4/4 | C4/4 C#4/4 (E4 G4)/2',
+  keyboard: { first: 60, last: 72 },
+};
 const SCALE_EXAMPLE = parseScore('treble | 4/4 | C4/4 D4/4 E4/4 F4/4 | G4/4 A4/4 B4/4 C5/4');
 const GRAND_EXAMPLE = grandStaffExample({ letter: 'C', alter: 0, octave: 4 }, 'bass');
 const REGISTER_EXAMPLE = parseScore('treble | 4/4 | C4/2 C5/2');
@@ -196,9 +200,7 @@ function GalleryScreen() {
               <GrandStaffView score={GRAND_EXAMPLE} color={COLORS[scheme].text} />
             </Section>
             <Section title={t('gallery.keyboardExample')}>
-              <Card>
-                <KeyboardExample score={KEYBOARD_EXAMPLE} range={{ first: 60, last: 72 }} />
-              </Card>
+              <PlayingExample source={KEYBOARD_EXAMPLE} />
               <Card>
                 <KeyboardExample
                   score={REGISTER_EXAMPLE}
@@ -209,16 +211,13 @@ function GalleryScreen() {
             </Section>
             <Section title={t('gallery.pulseExample')}>
               {[2, 3, 4].map((count) => (
-                <Card key={count}>
-                  <PulseExample
-                    item={pulseExample(
-                      parseScore(
-                        `treble | ${String(count)}/4 | ${Array.from({ length: count }, () => 'G4/4').join(' ')}`,
-                      ),
-                      84,
-                    )}
-                  />
-                </Card>
+                <PlayingExample
+                  key={count}
+                  source={{
+                    score: `treble | ${String(count)}/4 | ${Array.from({ length: count }, () => 'G4/4').join(' ')}`,
+                    pulse: { bpm: 84 },
+                  }}
+                />
               ))}
             </Section>
             <Section title={t('gallery.durationSymbols')}>
@@ -762,6 +761,14 @@ function Sheet() {
         />
       </BottomSheet>
     </Section>
+  );
+}
+
+function PlayingExample({ source }: { readonly source: ExampleSource }) {
+  return (
+    <Card style={styles.section}>
+      <ExampleMedia example={useExample(source)} caption="" />
+    </Card>
   );
 }
 

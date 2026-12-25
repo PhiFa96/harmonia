@@ -3,7 +3,7 @@ import { followPlan, parseScore, singleVoice } from '@harmonia/notation';
 import { FONT_FAMILIES, LAYOUT, SPACE, TOUCH } from '@harmonia/ui';
 import type { IconName } from '@harmonia/ui/native';
 import { AppText, Button, Card, Icon, MusicText, useUiTheme } from '@harmonia/ui/native';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ScrollViewInstance } from 'react-native';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
@@ -12,6 +12,7 @@ import { Grid } from './grid';
 import { InputKey } from './input-key';
 import { OptionSheet } from './option-sheet';
 import { usePiecePlayback } from './use-piece-playback';
+import { useSideFollow } from './use-side-follow';
 import { useWide } from './use-wide';
 
 /** Notenlinienabstand: Auf dem Handy etwas kleiner, damit mehr als ein Takt zu sehen ist. */
@@ -41,7 +42,6 @@ export function PiecePlayer({
   const [viewport, setViewport] = useState(0);
   const [content, setContent] = useState(0);
   const scroll = useRef<ScrollViewInstance>(null);
-  const offset = useRef(0);
   const top = useRef({ player: 0, notes: 0 });
   const bpm = piece.bpm * TEMPOS[tempo];
   const score = useMemo(() => parseScore(piece.score), [piece.score]);
@@ -53,17 +53,11 @@ export function PiecePlayer({
   const audio = usePiecePlayback(heard, plan, bpm);
   const current = audio.step === null ? undefined : plan.steps[audio.step];
   const last = plan.measureSeconds.length - 2;
-
-  // Mitlaufen: Erst scrollen, wenn die Markierung den gut lesbaren Bereich verlässt.
-  useEffect(() => {
-    if (!current || viewport <= 0) return;
-    const x = markerLeft(current, staffSpace);
-    if (x > offset.current + viewport * 0.75 || x < offset.current + SPACE.m) {
-      const target = Math.max(0, x - viewport * 0.2);
-      offset.current = target;
-      scroll.current?.scrollTo({ x: target, animated: false });
-    }
-  }, [current, viewport, staffSpace]);
+  const onScroll = useSideFollow(
+    scroll,
+    current ? markerLeft(current, staffSpace) : undefined,
+    viewport,
+  );
 
   return (
     <View
@@ -89,9 +83,7 @@ export function PiecePlayer({
             horizontal
             aria-label={t('pieces.score', { title: text('title') })}
             scrollEventThrottle={32}
-            onScroll={(event) => {
-              offset.current = event.nativeEvent.contentOffset.x;
-            }}
+            onScroll={onScroll}
             onLayout={(event) => {
               setViewport(event.nativeEvent.layout.width);
             }}

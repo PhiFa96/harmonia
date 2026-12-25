@@ -128,7 +128,8 @@ export interface LayoutOptions {
   readonly endBarline?: 'single' | 'final' | 'none';
   /**
    * Gleichzeitige Töne mehrerer Notensysteme genau untereinander setzen und den Abstand der Systeme
-   * nach ihrem Inhalt wählen. Standard false: bestehende Lernbilder behalten ihr Aussehen.
+   * nach ihrem Inhalt wählen. Nötig, wo eine Markierung mitläuft. Standard false: Bilder in Aufgaben
+   * behalten ihr Aussehen.
    */
   readonly alignStaves?: boolean;
 }

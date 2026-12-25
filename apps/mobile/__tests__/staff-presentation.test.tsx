@@ -11,6 +11,7 @@ import type { ReactNode } from 'react';
 jest.mock('@/components/use-exercise-playback', () => ({
   useExercisePlayback: () => ({
     playing: false,
+    startedAt: null,
     heard: false,
     error: false,
     play: () => Promise.resolve(),
