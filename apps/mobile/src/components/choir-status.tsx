@@ -1,8 +1,8 @@
-import { SPACE } from '@harmonia/ui';
-import { AppText, Icon, useUiTheme } from '@harmonia/ui/native';
+import { AppText } from '@harmonia/ui/native';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import type { useChoirTrainer } from '@/choir/use-choir-trainer';
+import { ProblemLine } from './problem-line';
 
 const PHASES = {
   idle: null,
@@ -34,10 +34,8 @@ export function ChoirStatus({
   readonly onStage?: boolean;
 }) {
   const { t } = useTranslation();
-  const { colors } = useUiTheme();
   const { state, error } = trainer;
   const key = PHASES[state.phase];
-  const color = onStage ? colors.onHero : colors.danger;
   return (
     <>
       <AppText
@@ -51,12 +49,7 @@ export function ChoirStatus({
         {key ? t(key, { beat: state.beat || 1, note: state.note + 1 }) : ''}
       </AppText>
       {error ? (
-        <View style={styles.error}>
-          <Icon name="alert" color={color} size={22} />
-          <AppText variant="small" aria-live="polite" style={[styles.errorText, { color }]}>
-            {t(errorKeys[error] ?? 'tuner.unavailable')}
-          </AppText>
-        </View>
+        <ProblemLine text={t(errorKeys[error] ?? 'tuner.unavailable')} onStage={onStage} />
       ) : null}
     </>
   );
@@ -66,6 +59,4 @@ const styles = StyleSheet.create({
   status: { textAlign: 'center' },
   // Bleibt für den Screenreader stehen, nimmt ohne Text aber keinen Platz ein
   none: { height: 0 },
-  error: { flexDirection: 'row', gap: SPACE.s },
-  errorText: { flex: 1 },
 });
