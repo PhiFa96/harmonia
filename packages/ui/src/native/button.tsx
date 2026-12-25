@@ -45,7 +45,10 @@ interface Look {
 
 function look(variant: ButtonVariant, c: ColorTokens, disabled: boolean, chosen: boolean): Look {
   if (disabled) {
-    return { face: variant === 'ghost' ? 'transparent' : c.sunken, foreground: c.textMuted };
+    // Die Kante bleibt unsichtbar stehen: Sonst rückt der Knopf beim Umschalten um ihre Höhe.
+    return variant === 'ghost'
+      ? { face: 'transparent', foreground: c.textMuted }
+      : { face: c.sunken, foreground: c.textMuted, edge: 'transparent' };
   }
   if (chosen) {
     return { face: c.primarySoft, foreground: c.primaryText, border: c.primary, edge: c.primary };

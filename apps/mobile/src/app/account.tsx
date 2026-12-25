@@ -24,7 +24,7 @@ export default function AccountScreen() {
   return (
     <SubPage
       title={t(signedIn ? 'onboarding.profileAccount' : 'auth.title')}
-      intro={t('onboarding.localProgress')}
+      {...(signedIn ? {} : { intro: t('onboarding.localProgress') })}
     >
       <Card padding={SPACE.xl}>
         <EmailSignIn
@@ -36,11 +36,14 @@ export default function AccountScreen() {
         />
       </Card>
       <DeviceStatus />
-      <Button
-        variant="ghost"
-        label={t(fromPaywall ? 'paywall.title' : 'auth.back')}
-        onPress={leaveAccount}
-      />
+      {/* Angemeldet führt schon „Weiter“ auf der Karte dorthin zurück. */}
+      {signedIn ? null : (
+        <Button
+          variant="ghost"
+          label={t(fromPaywall ? 'paywall.title' : 'auth.back')}
+          onPress={leaveAccount}
+        />
+      )}
     </SubPage>
   );
 }

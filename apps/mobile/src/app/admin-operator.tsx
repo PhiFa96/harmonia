@@ -11,7 +11,7 @@ import type { OperatorState } from '@/admin/operator';
 import { DockBar, Docked } from '@/components/action-dock';
 import { Section } from '@/components/section';
 import { SubPage } from '@/components/sub-page';
-import { OPERATOR_FIELDS, validateOperatorConfig } from '@/legal/operator';
+import { OPERATOR_FIELDS, operatorReleaseMissing, validateOperatorConfig } from '@/legal/operator';
 import type { OperatorConfig, OperatorField } from '@/legal/operator';
 
 type Phase = 'loading' | 'ready' | 'noAccess' | 'signIn' | 'unavailable';
@@ -81,21 +81,26 @@ export default function AdminOperatorScreen() {
   useEffect(() => {
     void load();
   }, [load]);
+  const label = (id: string) => text(`operatorAdmin.field_${id.replace('.', '_')}`);
   const missingText = (missing: readonly string[]) =>
     missing.length
-      ? t('operatorAdmin.missing', {
-          fields: missing
-            .map((id) => text(`operatorAdmin.field_${id.replace('.', '_')}`))
-            .join(', '),
-        })
+      ? t('operatorAdmin.missing', { fields: missing.map(label).join(', ') })
       : t('operatorAdmin.complete');
+  /** Die Prüfung nennt das Feld als `section.key`; hier steht seine Beschriftung. */
+  const invalidText = (message: string) =>
+    t('operatorAdmin.invalid', {
+      message: OPERATOR_FIELDS.map(fieldId).reduce(
+        (result, id) => result.replace(id, label(id)),
+        message,
+      ),
+    });
   const save = async () => {
     if (!state || busy) return;
     let config: OperatorConfig;
     try {
       config = validateOperatorConfig(toConfig(values));
     } catch (error) {
-      setNotice(t('operatorAdmin.invalid', { message: (error as Error).message }));
+      setNotice(invalidText((error as Error).message));
       return;
     }
     setBusy(true);
@@ -106,8 +111,7 @@ export default function AdminOperatorScreen() {
         setState({ ...state, config, revision: result.revision, missing: result.missing });
         setNotice(t('operatorAdmin.saved', { revision: result.revision }));
       } else if (result.kind === 'conflict') setNotice(t('operatorAdmin.conflict'));
-      else if (result.kind === 'invalid')
-        setNotice(t('operatorAdmin.invalid', { message: result.message }));
+      else if (result.kind === 'invalid') setNotice(invalidText(result.message));
       else setPhase('noAccess');
     } catch {
       setNotice(t('operatorAdmin.unavailable'));
@@ -151,7 +155,10 @@ export default function AdminOperatorScreen() {
       {phase === 'ready' && state ? (
         <>
           <Card style={styles.missing}>
-            <AppText>{missingText(state.missing ?? [])}</AppText>
+            {/* Vor dem ersten Speichern kennt der Server keinen Stand, dann fehlt noch alles. */}
+            <AppText>
+              {missingText(state.missing ?? operatorReleaseMissing(state.config ?? emptyConfig()))}
+            </AppText>
             <AppText variant="footnote" tone="muted">
               {t('operatorAdmin.buildHint')}
             </AppText>

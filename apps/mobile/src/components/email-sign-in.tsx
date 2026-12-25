@@ -147,6 +147,12 @@ export function EmailSignIn({
       if (mounted.current) setBusy(false);
     }
   };
+  // Steht direkt unter dem Feld, um das es geht.
+  const problem = error ? (
+    <AppText role="alert" tone="danger">
+      {t(`auth.${error}`)}
+    </AppText>
+  ) : null;
   return (
     <View style={styles.form}>
       {reauthenticate ? null : <OAuthSignIn ageConfirmed={ageConfirmed} onVerified={onVerified} />}
@@ -172,6 +178,7 @@ export function EmailSignIn({
               void verify();
             }}
           />
+          {problem}
           <Button
             label={t(busy ? 'auth.verifying' : 'auth.verify')}
             disabled={busy || !ageConfirmed}
@@ -220,6 +227,7 @@ export function EmailSignIn({
               void send();
             }}
           />
+          {problem}
           <AppText variant="footnote" tone="muted">
             {t('auth.privacy')}
           </AppText>
@@ -235,11 +243,6 @@ export function EmailSignIn({
       {!ageConfirmed ? (
         <AppText variant="footnote" tone="muted">
           {t('auth.ageHint')}
-        </AppText>
-      ) : null}
-      {error ? (
-        <AppText role="alert" tone="danger">
-          {t(`auth.${error}`)}
         </AppText>
       ) : null}
     </View>
