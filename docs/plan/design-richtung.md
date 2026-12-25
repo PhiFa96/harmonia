@@ -165,7 +165,7 @@ Alle Texte skalieren mit der Systemschrift. Layouts müssen bei 200 % lesbar ble
 | Antippen | Taste sinkt 3 pt auf ihre Kante und federt zurück; Flächen ohne Kante gehen auf 96 % | kurz abdunkeln |
 | Richtig | Antwort wird blaugrün, Leiste gleitet 28 pt herein, Haken springt auf, die Note im Fortschritt hüpft | Farbwechsel |
 | Falsch | dasselbe in Rotorange, die richtige Taste springt hoch. Kein Wackeln, nie rot blinkend | Farbwechsel |
-| Nächste Aufgabe | gleitet 28 pt herein und ist dabei sofort bedienbar | steht sofort da |
+| Nächste Aufgabe, nächste Frage der Einrichtung | gleitet 28 pt herein, beim Zurückgehen von links, und ist dabei sofort bedienbar | steht sofort da |
 | Fortschritt | die Notenlinien färben sich bis zur nächsten Note | springt auf den neuen Wert |
 | Lektion geschafft | der Ring füllt sich, Noten fliegen einmal 900 ms als Konfetti | Ring gefüllt, kein Konfetti |
 | Höraufgabe | die Notenlinien hinter dem Knopf schwingen wie Saiten, solange es klingt | Linien werden heller |

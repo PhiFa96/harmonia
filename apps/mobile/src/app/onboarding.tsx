@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { ReminderControls } from '@/components/reminder-controls';
 import { APP_LOCALES, LOCALE_NAMES } from '@harmonia/i18n';
-import { DURATION, LAYOUT, RADIUS, SPACE, TOUCH } from '@harmonia/ui';
+import { LAYOUT, RADIUS, SPACE, TOUCH } from '@harmonia/ui';
 import {
   AppText,
   Button,
@@ -23,9 +23,9 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
-import Animated, { FadeIn, FadeInLeft, FadeInRight, ReduceMotion } from 'react-native-reanimated';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
+import { Arrive } from '@/components/arrive';
 import { DeviceStatus } from '@/components/device-status';
 import { EmailSignIn } from '@/components/email-sign-in';
 import { LegalFooter } from '@/components/legal-footer';
@@ -54,7 +54,7 @@ const LANGUAGE_BODY = {
 
 export default function OnboardingScreen() {
   const { t } = useTranslation(),
-    { colors, reduceMotion } = useUiTheme(),
+    { colors } = useUiTheme(),
     state = useDeviceState(),
     settings = useSettings(),
     data = state.data,
@@ -162,9 +162,6 @@ export default function OnboardingScreen() {
         }}
       />
     );
-  const entering = reduceMotion
-    ? FadeIn.duration(DURATION.reduced).reduceMotion(ReduceMotion.Never)
-    : (forward ? FadeInRight : FadeInLeft).duration(DURATION.fade);
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
@@ -210,10 +207,10 @@ export default function OnboardingScreen() {
                 )}
               </View>
             )}
-            <Animated.View
+            <Arrive
               key={step}
               // Der erste Schritt steht beim Start schon da; danach gleiten die Fragen herein.
-              {...(shown.current === index && first ? {} : { entering })}
+              from={shown.current === index && first ? null : forward ? 'right' : 'left'}
               style={styles.step}
             >
               <View
@@ -358,7 +355,7 @@ export default function OnboardingScreen() {
                   </AppText>
                 </>
               ) : null}
-            </Animated.View>
+            </Arrive>
             <DeviceStatus />
             {finishError ? (
               <AppText role="alert" tone="danger">

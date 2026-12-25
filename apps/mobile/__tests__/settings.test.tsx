@@ -66,9 +66,12 @@ describe('Galerie der Bausteine (Entwicklung)', () => {
     const router = await renderRouter('./src/app', { initialUrl: '/profile' });
     await fireEvent.press(screen.getByRole('button', { name: 'Bausteine (nur Entwicklung)' }));
     expect(router.getPathname()).toBe('/gallery');
-    expect(screen.getByRole('progressbar', { value: { now: 40, text: '4 von 10' } })).toBeTruthy();
+    // Balken und Melodie zeigen denselben Stand.
+    const progress = (value: { now: number; text?: string }) =>
+      screen.getAllByRole('progressbar', { value });
+    expect(progress({ now: 40, text: '4 von 10' })).toHaveLength(2);
     await fireEvent.press(screen.getByRole('button', { name: 'Eine Runde weiter' }));
-    expect(screen.getByRole('progressbar', { value: { now: 50 } })).toBeTruthy();
+    expect(progress({ now: 50 })).toHaveLength(2);
     expect(screen.getByRole('heading', { name: 'Richtig!' })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Noch nicht ganz' })).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Blatt öffnen' }));
