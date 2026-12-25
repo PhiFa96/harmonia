@@ -10,7 +10,7 @@ import { LAYOUT, SPACE } from '@harmonia/ui';
 import { AppText, Button, Card } from '@harmonia/ui/native';
 import { ExerciseTask } from '@/components/exercise-task';
 import { LessonIntroduction } from '@/components/lesson-introduction';
-import { levelFiveDraftLessons } from '@/components/level-five-entry';
+import { levelFiveDraftLessons } from '@/content/draft-lessons';
 import { useContentText } from '@/content/use-content-text';
 import { useLevelFivePreview } from '@/preview/use-level-five-preview';
 import { useAuthState } from '@/auth';

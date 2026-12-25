@@ -70,6 +70,15 @@ export function staffPath(
   return path;
 }
 
+/** Crescendo: Faktor für den Linienabstand am Anfang und am Ende des Bands. */
+export type Swell = readonly [from: number, to: number];
+
+/** Linienabstand an einer Stelle zwischen 0 (Anfang) und 1 (Ende), wenn sich das Band auffächert (pt) */
+export function swellGap(gap: number, [from, to]: Swell, share: number): number {
+  'worklet';
+  return gap * (from + (to - from) * Math.min(1, Math.max(0, share)));
+}
+
 /**
  * Abstand eines Tons von der Mittellinie im Violinschlüssel (pt): ein diatonischer Schritt ist ein halber
  * Linienabstand. `position` zählt Schritte über der untersten Linie (e¹ = 0, h¹ = 4, c¹ = −2).

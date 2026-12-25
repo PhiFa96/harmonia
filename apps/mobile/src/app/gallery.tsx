@@ -59,6 +59,8 @@ import type { BillingOffer } from '@/billing/model';
 import { BannerStage, BannerTitle } from '@/components/banner-stage';
 import { EntryCard } from '@/components/entry-card';
 import { InputKey } from '@/components/input-key';
+import { LeagueLevels } from '@/components/league-levels';
+import { LeagueStage } from '@/components/league-stage';
 import { ListenStage } from '@/components/listen-stage';
 import { PlanCard } from '@/components/plan-card';
 import { PlanDock } from '@/components/plan-dock';
@@ -67,6 +69,7 @@ import { RestStage } from '@/components/rest-stage';
 import { ResultStage } from '@/components/result-stage';
 import { RhythmPad } from '@/components/rhythm-pad';
 import { CheckDock } from '@/components/task-dock';
+import { TopicTile } from '@/components/topic-tile';
 import type { RhythmPhase } from '@/components/use-rhythm-recording';
 import { PianoKeyboard } from '@/components/piano-keyboard';
 import { KeyboardExample } from '@/components/keyboard-example';
@@ -331,6 +334,12 @@ function Entries() {
         action={t('gallery.primary')}
         onPress={() => undefined}
       />
+      <TopicTile
+        icon="keyboard"
+        title={t('gallery.tiles')}
+        text={t('gallery.cardText')}
+        onPress={() => undefined}
+      />
       <Segments
         label={t('paywall.period')}
         options={(['monthly', 'annual'] as const).map((value) => ({
@@ -470,6 +479,11 @@ function Stages() {
         <BannerTitle>{t('gallery.sampleTitle')}</BannerTitle>
         <AppText tone="onHeroMuted">{t('gallery.sampleMuted')}</AppText>
       </BannerStage>
+      <LeagueStage wide={false} tier={3}>
+        <BannerTitle>{t('leagues.level_mf')}</BannerTitle>
+        <AppText tone="onHeroMuted">{t('leagues.place', { rank: 3, size: 21, xp: 240 })}</AppText>
+      </LeagueStage>
+      <LeagueLevels tier={3} />
       <RestStage
         title={t('flow.resumeTitle')}
         text={t('gallery.progressValue', { done: 4, total: 10 })}

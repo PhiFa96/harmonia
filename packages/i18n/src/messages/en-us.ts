@@ -11,6 +11,7 @@ import type { Messages } from './types.ts';
 export const enUS = {
   historyJourney: {
     title: 'Journey through music history',
+    entry: 'Four stops with sources, sound models and questions. Internal draft.',
     intro:
       'Four stops with sources, original sound models, and questions. This is an internal preview.',
     draft: 'Content draft: independent subject review is still pending.',
@@ -58,7 +59,6 @@ export const enUS = {
   pieces: {
     title: 'Listen to real music',
     entry: 'Read along with well-known melodies as they play and listen closely to selected spots.',
-    open: 'See the pieces',
     intro: 'While a piece is playing, a marker in the notation shows where you are.',
     draft: 'Draft content: not approved yet.',
     unavailable: 'No pieces are available at the moment.',
@@ -86,7 +86,6 @@ export const enUS = {
   tuner: {
     title: 'Tuner',
     entry: 'Check your pitch while singing or playing.',
-    open: 'Open tuner',
     intro: 'Play or sing one sustained note in a quiet place.',
     privacyTitle: 'Microphone access',
     privacy:
@@ -114,7 +113,6 @@ export const enUS = {
     revoke: 'Revoke invitation',
     title: 'Friends and friend quests',
     entry: 'Learn with invited friends and reach a weekly goal together.',
-    open: 'Open friends',
     guest: 'You need an account and an internet connection for friendships.',
     rules:
       'Friends join only through an invitation link or code. There is no contact or name search. Friends can see your current learning streak and league tier. A quest counts only newly confirmed XP after it starts; the week ends Monday at 00:00 UTC.',
@@ -171,7 +169,6 @@ export const enUS = {
     rate: 'Too many requests. Try again later.',
     title: 'Daily puzzle',
     entry: 'One shared question every day. Difficulty rises through Sunday.',
-    open: "Open today's puzzle",
     guest: 'You need an account and an internet connection for your puzzle streak.',
     loading: 'Loading puzzle…',
     error: 'The puzzle could not be loaded or confirmed. Try again.',
@@ -193,7 +190,6 @@ export const enUS = {
   duel: {
     title: 'Duels',
     entry: 'Play for three minutes against another person or a real recorded Rush run.',
-    open: 'Open duels',
     guest: 'You need an account and an internet connection for duels.',
     loading: 'Loading duel progress…',
     error: 'Confirmed duel progress could not be loaded. Try again.',
@@ -239,7 +235,6 @@ export const enUS = {
   exam: {
     title: 'Exam practice',
     entry: 'Simulate an entrance exam in music theory and ear training.',
-    open: 'Open exam templates',
     intro:
       'Original practice simulation for college preparation. Questions come from Harmonia; requirements and passing thresholds vary by institution. There are no hints or solutions during the attempt. Skipped and unanswered questions earn zero points.',
     unavailable: 'Exam practice becomes available when course content is approved.',
@@ -282,7 +277,6 @@ export const enUS = {
     title: 'Theory Rush',
     entry:
       'How many questions can you answer? Race the clock or keep going until your third mistake.',
-    open: 'Open Theory Rush',
     guest:
       'Sign in to start a verified run and join the leaderboards. You can use the free practice exercises without an account.',
     account: 'Go to account',
@@ -360,16 +354,18 @@ export const enUS = {
       'The week changes on Monday at 00:00 UTC. In your local time, this week ends on {{date}}.',
     xpRule:
       'Only XP confirmed by the server this week count. XP earned offline count in the week they are uploaded. Earlier XP are not added retrospectively.',
-    group_one: '{{count}} person in your group',
-    group_other: '{{count}} people in your group',
-    capacity: 'Up to {{count}} people per group.',
+    learn: 'Continue learning',
+    table: 'Leaderboard',
+    place: 'Rank {{rank}} of {{size}} with {{xp}} XP this week.',
+    points: '{{xp}} XP',
     you: 'You',
     alias: 'Learner {{number}}',
     row: 'Rank {{rank}} · {{name}} · {{xp}} XP',
-    row_promoted: 'Provisional promotion place',
-    row_relegated: 'Provisional relegation place',
-    row_stayed: 'Provisionally staying in this league',
-    forecast: 'The highlighted places are provisional. Results become final after the week ends.',
+    zone_promoted: 'Provisional promotion',
+    zone_relegated: 'Provisional relegation',
+    zone_stayed: 'Provisionally staying in this league',
+    forecast: 'All places are provisional. Results become final after the week ends.',
+    howTitle: 'How leagues work',
     rules:
       'In a full group, the top {{count}} move up and the bottom {{count}} move down. In smaller groups, at most half move in each direction. Ties are decided by who joined the group first. You cannot move down from pp or up from fff.',
     privacy:
@@ -382,6 +378,7 @@ export const enUS = {
     ack: 'Mark as read',
     actionError: 'Your change could not be saved. Please try again.',
     levelsTitle: 'The seven leagues',
+    yours: 'Your league',
     levelsBody:
       'The names come from musical dynamic markings. Here they name your league, not how loudly you should play or sing.',
     pushTitle: 'League result notifications',
@@ -2141,6 +2138,11 @@ export const enUS = {
     menuIntro: 'Refresh what you have learned or pick a topic.',
     topics: 'Choose a topic',
     later: 'After your first lessons',
+    together: 'Together and in competition',
+    deepen: 'Go deeper and explore',
+    choirEntry: 'Sing one voice within a four-part setting. Internal draft.',
+    satbEntry: 'Write your own setting for four voices. Internal draft.',
+    levelFiveEntry: 'New lessons for advanced learners. Internal draft.',
     constructionStart: 'Enter notes and build intervals',
     chooseSet: 'Choose practice set',
     rhythmStart: 'Practice rhythm and meter',

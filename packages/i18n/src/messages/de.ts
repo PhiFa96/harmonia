@@ -10,6 +10,7 @@ import levelFourExercise from './level-four-exercise.json' with { type: 'json' }
 export const de = {
   historyJourney: {
     title: 'Zeitreise durch die Musikgeschichte',
+    entry: 'Vier Stationen mit Quellen, Klangmodellen und Fragen. Interner Entwurf.',
     intro:
       'Vier Stationen mit Quellen, eigenen Klangmodellen und Fragen. Dies ist eine interne Vorschau.',
     draft: 'Inhaltlicher Entwurf: noch nicht fachlich freigegeben.',
@@ -59,7 +60,6 @@ export const de = {
     title: 'Echte Stücke hören',
     entry:
       'Lies bekannte Melodien mit, während sie erklingen, und höre gezielt auf einzelne Stellen.',
-    open: 'Stücke ansehen',
     intro: 'Während ein Stück klingt, zeigt eine Markierung in den Noten, wo du gerade bist.',
     draft: 'Inhaltlicher Entwurf: noch nicht freigegeben.',
     unavailable: 'Zurzeit sind keine Stücke verfügbar.',
@@ -87,7 +87,6 @@ export const de = {
   tuner: {
     title: 'Stimmgerät',
     entry: 'Prüfe die Tonhöhe beim Singen oder Spielen.',
-    open: 'Stimmgerät öffnen',
     intro: 'Spiele oder singe einen einzelnen, gehaltenen Ton in einer ruhigen Umgebung.',
     privacyTitle: 'Mikrofonzugriff',
     privacy:
@@ -116,7 +115,6 @@ export const de = {
     revoke: 'Einladung zurückziehen',
     title: 'Freunde und Freundes-Quests',
     entry: 'Lerne mit eingeladenen Freunden und erreicht gemeinsam ein Wochenziel.',
-    open: 'Freunde öffnen',
     guest: 'Für Freundschaften brauchst du ein Konto und eine Internetverbindung.',
     rules:
       'Freunde kommen nur per Einladungslink oder Code hinzu. Keine Kontakt- oder Namenssuche. Freunde sehen deine aktuelle Lernserie und Liga-Stufe. Eine Quest zählt nur neue bestätigte XP ab ihrem Start; die Woche endet Montag um 00:00 UTC.',
@@ -173,7 +171,6 @@ export const de = {
     rate: 'Zu viele Anfragen. Versuche es später erneut.',
     title: 'Tägliches Rätsel',
     entry: 'Jeden Tag eine gemeinsame Aufgabe. Die Schwierigkeit steigt bis Sonntag.',
-    open: 'Heutiges Rätsel öffnen',
     guest: 'Für deine Rätselserie brauchst du ein Konto und eine Internetverbindung.',
     loading: 'Rätsel wird geladen …',
     error: 'Das Rätsel konnte nicht geladen oder bestätigt werden. Versuche es erneut.',
@@ -196,7 +193,6 @@ export const de = {
     title: 'Duelle',
     entry:
       'Spiele drei Minuten gegen eine andere Person oder einen echten aufgezeichneten Rush-Lauf.',
-    open: 'Duelle öffnen',
     guest: 'Für Duelle brauchst du ein Konto und eine Internetverbindung.',
     loading: 'Duellstand wird geladen …',
     error: 'Der bestätigte Duellstand konnte nicht geladen werden. Versuche es erneut.',
@@ -242,7 +238,6 @@ export const de = {
   exam: {
     title: 'Prüfungsmodus',
     entry: 'Simuliere eine Aufnahmeprüfung mit Musiktheorie und Gehörbildung.',
-    open: 'Prüfungsvorlagen öffnen',
     intro:
       'Eigenständige Übungssimulation für die Studienvorbereitung. Die Aufgaben stammen aus Harmonia; Anforderungen und Bestehensgrenzen einzelner Hochschulen können abweichen. Während des Durchgangs gibt es keine Hinweise oder Lösungen. Übersprungene und unbeantwortete Aufgaben zählen null Punkte.',
     unavailable: 'Der Prüfungsmodus wird mit freigegebenen Lerninhalten verfügbar.',
@@ -285,7 +280,6 @@ export const de = {
   rush: {
     title: 'Theorie-Rush',
     entry: 'Wie viele Aufgaben schaffst du? Spiele gegen die Zeit oder bis zum dritten Fehler.',
-    open: 'Theorie-Rush öffnen',
     guest:
       'Melde dich an, um einen geprüften Lauf zu starten und in den Bestenlisten mitzuspielen. Ohne Konto kannst du die freien Übungen nutzen.',
     account: 'Zum Konto',
@@ -364,17 +358,18 @@ export const de = {
     boundary: 'Wochenwechsel: Montag, 00:00 UTC. Bei dir endet diese Woche am {{date}}.',
     xpRule:
       'Es zählen nur XP, die der Server in dieser Woche bestätigt. Offline erspielte XP zählen in der Woche ihrer Übertragung. Frühere XP werden nicht nachgetragen.',
-    group_one: '{{count}} Person in deiner Gruppe',
-    group_other: '{{count}} Personen in deiner Gruppe',
-    capacity: 'Bis zu {{count}} Personen pro Gruppe.',
+    learn: 'Weiterlernen',
+    table: 'Rangliste',
+    place: 'Platz {{rank}} von {{size}} mit {{xp}} XP in dieser Woche.',
+    points: '{{xp}} XP',
     you: 'Du',
     alias: 'Lernperson {{number}}',
     row: 'Platz {{rank}} · {{name}} · {{xp}} XP',
-    row_promoted: 'Voraussichtlicher Aufstiegsplatz',
-    row_relegated: 'Voraussichtlicher Abstiegsplatz',
-    row_stayed: 'Voraussichtlicher Ligaerhalt',
-    forecast:
-      'Die markierten Plätze sind vorläufig. Das Ergebnis steht erst nach dem Wochenwechsel fest.',
+    zone_promoted: 'Voraussichtlicher Aufstieg',
+    zone_relegated: 'Voraussichtlicher Abstieg',
+    zone_stayed: 'Voraussichtlicher Ligaerhalt',
+    forecast: 'Die Plätze sind vorläufig. Das Ergebnis steht erst nach dem Wochenwechsel fest.',
+    howTitle: 'So funktionieren die Ligen',
     rules:
       'Bei voller Gruppe steigen die besten {{count}} auf und die letzten {{count}} ab. In kleinen Gruppen betrifft das höchstens die Hälfte je Richtung. Bei gleicher XP-Zahl zählt die frühere Aufnahme in die Gruppe. In pp ist kein Abstieg, in fff kein Aufstieg möglich.',
     privacy:
@@ -387,6 +382,7 @@ export const de = {
     ack: 'Als gelesen markieren',
     actionError: 'Die Änderung konnte nicht gespeichert werden. Versuche es erneut.',
     levelsTitle: 'Die sieben Ligen',
+    yours: 'Deine Liga',
     levelsBody:
       'Die Namen stammen von musikalischen Dynamikangaben. Sie bezeichnen hier die Liga, nicht die Lautstärke beim Üben.',
     pushTitle: 'Liga-Ergebnisse als Mitteilung',
@@ -2186,6 +2182,11 @@ export const de = {
     menuIntro: 'Frische Gelerntes auf oder wähle ein Thema.',
     topics: 'Thema frei wählen',
     later: 'Nach deinen ersten Lektionen',
+    together: 'Gemeinsam und im Wettbewerb',
+    deepen: 'Vertiefen und ausprobieren',
+    choirEntry: 'Singe eine einzelne Stimme zu einem vierstimmigen Satz. Interner Entwurf.',
+    satbEntry: 'Schreibe selbst einen Satz für vier Stimmen. Interner Entwurf.',
+    levelFiveEntry: 'Neue Lektionen für Fortgeschrittene. Interner Entwurf.',
     constructionStart: 'Noten und Intervalle selbst eingeben',
     chooseSet: 'Übungssatz auswählen',
     rhythmStart: 'Rhythmus und Taktgliederung üben',

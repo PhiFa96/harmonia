@@ -323,4 +323,60 @@ export const GLYPHS = {
     bBoxNE: [1.996, 1],
     bBoxSW: [-0.004, -1],
   },
+  dynamicPP: {
+    codepoint: 58667,
+    bBoxNE: [2.912, 1.096],
+    bBoxSW: [-0.328, -0.568],
+    anchors: {
+      opticalCenter: [1.708, 0],
+    },
+  },
+  dynamicPiano: {
+    codepoint: 58656,
+    bBoxNE: [1.464, 1.096],
+    bBoxSW: [-0.356, -0.568],
+    anchors: {
+      opticalCenter: [1.22, 0],
+    },
+  },
+  dynamicMP: {
+    codepoint: 58668,
+    bBoxNE: [3.3, 1.096],
+    bBoxSW: [-0.08, -0.568],
+    anchors: {
+      opticalCenter: [1.848, 0],
+    },
+  },
+  dynamicMF: {
+    codepoint: 58669,
+    bBoxNE: [3.272, 1.724],
+    bBoxSW: [-0.08, -0.66],
+    anchors: {
+      opticalCenter: [1.796, 0],
+    },
+  },
+  dynamicForte: {
+    codepoint: 58658,
+    bBoxNE: [1.456, 1.776],
+    bBoxSW: [-0.564, -0.608],
+    anchors: {
+      opticalCenter: [1.256, 0],
+    },
+  },
+  dynamicFF: {
+    codepoint: 58671,
+    bBoxNE: [2.44, 1.776],
+    bBoxSW: [-0.54, -0.608],
+    anchors: {
+      opticalCenter: [1.852, 0],
+    },
+  },
+  dynamicFFF: {
+    codepoint: 58672,
+    bBoxNE: [3.32, 1.776],
+    bBoxSW: [-0.62, -0.608],
+    anchors: {
+      opticalCenter: [2.472, 0],
+    },
+  },
 } as const;

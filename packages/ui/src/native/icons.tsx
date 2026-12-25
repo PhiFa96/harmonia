@@ -12,6 +12,7 @@ import { roundedRect } from '../shape.ts';
 export const ICON_NAMES = [
   'check',
   'close',
+  'alert',
   'minus',
   'plus',
   'chevronRight',
@@ -22,6 +23,7 @@ export const ICON_NAMES = [
   'play',
   'stop',
   'headphones',
+  'microphone',
   'sparkle',
   'lock',
   'flame',
@@ -110,6 +112,13 @@ function shape(name: IconName, line: Line, color: ColorValue, filled: boolean) {
       return <Path d="M5 12.5l4.5 4.5L19 7.5" {...line} />;
     case 'close':
       return <Path d="M6 6l12 12M18 6L6 18" {...line} />;
+    case 'alert':
+      return (
+        <>
+          <Path d="M12 4.2l8.6 15.1H3.4z" {...line} />
+          <Path d="M12 10v4.2M12 16.7v.1" {...line} />
+        </>
+      );
     case 'minus':
       return <Path d="M6 12h12" {...line} />;
     case 'plus':
@@ -156,6 +165,13 @@ function shape(name: IconName, line: Line, color: ColorValue, filled: boolean) {
             d="M4 15h3v6H5.5A1.5 1.5 0 0 1 4 19.5zM20 15h-3v6h1.5a1.5 1.5 0 0 0 1.5-1.5z"
             {...line}
           />
+        </>
+      );
+    case 'microphone':
+      return (
+        <>
+          <Path d={roundedRect(8.5, 3, 7, 11.5, 3.5)} {...line} />
+          <Path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V21M9 21h6" {...line} />
         </>
       );
     case 'sparkle':

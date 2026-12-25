@@ -37,7 +37,7 @@ Die drei Lektionen jeder Einheit haben eigene, konkrete Titel und Zielfähigkeit
 
 Die Musikkulturen-Einführung verwendet weiterhin ausschließlich quellenkritische Aussagen und ausdrücklich westliche Vergleichsmodelle. Die späteren Lektionen beziehen zusätzlich die bereits vorhandenen Grundlagen zu Ort/Zeit/Anlass/Urheberschaft sowie Beobachtung/Metadaten/Deutung/Unsicherheit ein. Es werden keine neuen traditionellen Skalen oder vermeintlichen Originalaufnahmen eingeführt.
 
-Lokal in einer Preview: **Üben → Stufe-5-Entwurf öffnen** oder `/level-five`. Alle 24 Lektionen sind für die interne Vorschau wählbar. Einführung, Beispiele, Aufgaben, Hinweise, veränderte Fehlerwiederholung, Abschluss, bestätigte Speicherung, Reload und gezieltes Verwerfen bleiben verbunden. Teilweise ausgefüllte Zuordnungen werden ebenfalls wiederaufgenommen und sind im eigenen Datenschutzexport enthalten. Der Vorschauablauf erzeugt keine Lernnachweise, Ratings, XP oder Synchronisierung. Der reguläre Lernpfad behält seine eigenen Freischaltregeln.
+Lokal in einer Preview: **Üben → Stufe 5: Kontrapunkt und Analyse** oder `/level-five`. Alle 24 Lektionen sind für die interne Vorschau wählbar. Einführung, Beispiele, Aufgaben, Hinweise, veränderte Fehlerwiederholung, Abschluss, bestätigte Speicherung, Reload und gezieltes Verwerfen bleiben verbunden. Teilweise ausgefüllte Zuordnungen werden ebenfalls wiederaufgenommen und sind im eigenen Datenschutzexport enthalten. Der Vorschauablauf erzeugt keine Lernnachweise, Ratings, XP oder Synchronisierung. Der reguläre Lernpfad behält seine eigenen Freischaltregeln.
 
 ### Versionswechsel
 
