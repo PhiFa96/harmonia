@@ -320,7 +320,7 @@ function LessonPlayer({
     : lesson?.phase === 'review-intro'
       ? t('lesson.reviewTitle')
       : lesson?.phase === 'complete'
-        ? t(practice ? 'exercise.complete' : 'lesson.complete')
+        ? t(practice ? 'exercise.complete' : passedNow ? 'lesson.passed' : 'lesson.complete')
         : title;
   const showTop = useCallback(() => {
     scroll.current?.scrollTo({ y: 0, animated: false });

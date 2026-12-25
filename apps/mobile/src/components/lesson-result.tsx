@@ -98,7 +98,9 @@ export function LessonResult({
         first={
           <>
             <ResultStage
-              title={t(practice ? 'exercise.complete' : 'lesson.complete')}
+              title={t(
+                practice ? 'exercise.complete' : passed ? 'lesson.passed' : 'lesson.complete',
+              )}
               titleRef={titleRef}
               score={{ correct: summary.correct, total: summary.answered }}
               summary={t('lesson.initialResult', summary)}

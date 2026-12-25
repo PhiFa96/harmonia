@@ -2716,6 +2716,7 @@ export const enUS = {
     reviewProgressLabel: 'Review progress',
     roundEnd: 'Finish round',
     complete: 'Lesson finished',
+    passed: 'Lesson complete!',
     initialResult: 'First attempt: {{correct}} of {{answered}} correct.',
     accuracy: 'First-attempt accuracy: {{value}}%.',
     reviewResult_one: 'Review: {{correct}} of {{count}} question correct.',

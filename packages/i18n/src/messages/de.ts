@@ -2771,6 +2771,7 @@ export const de = {
     reviewProgressLabel: 'Fortschritt der Wiederholung',
     roundEnd: 'Runde abschließen',
     complete: 'Lektion beendet',
+    passed: 'Lektion geschafft!',
     initialResult: 'Im Erstversuch: {{correct}} von {{answered}} richtig.',
     accuracy: 'Genauigkeit im Erstversuch: {{value}} %.',
     reviewResult_one: 'In der Wiederholung: {{correct}} von {{count}} Aufgabe richtig.',
