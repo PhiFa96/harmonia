@@ -22,6 +22,8 @@ export interface PageProps {
   readonly titleHidden?: boolean;
   /** Nutzt auf breiten Bildschirmen den Platz für zwei Spalten */
   readonly spread?: boolean;
+  /** Der Zurück-Pfeil steht so weit außen wie die breite Leiste unten, der Inhalt bleibt schmal. */
+  readonly headerSpread?: boolean;
   /** Meldet, wie weit die Seite gescrollt ist (pt) */
   readonly onOffset?: (offset: number) => void;
   readonly children: ReactNode;
@@ -33,6 +35,7 @@ export function Page({
   title,
   titleHidden = false,
   spread = false,
+  headerSpread = spread,
   onOffset,
   children,
 }: PageProps) {
@@ -44,7 +47,7 @@ export function Page({
   const [scrolled, setScrolled] = useState(false);
   return (
     <>
-      {standalone ? <PageHeader title={title} hidden={titleHidden} spread={spread} /> : null}
+      {standalone ? <PageHeader title={title} hidden={titleHidden} spread={headerSpread} /> : null}
       <DockFrame inset={inset}>
         <ScrollView
           {...(ref === undefined ? {} : { ref })}

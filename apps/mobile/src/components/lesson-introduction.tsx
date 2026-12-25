@@ -14,13 +14,14 @@ import {
   MusicText,
   useUiTheme,
 } from '@harmonia/ui/native';
+import type { RefObject } from 'react';
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import type { ViewInstance } from 'react-native';
 import { useMusicLocale } from '@/i18n';
 import { useContentText } from '@/content/use-content-text';
-import { DockBar, Docked } from './action-dock';
+import { DockBar, Docked, dockAction, useDockAcross } from './action-dock';
 import { Arrive } from './arrive';
 import { useExercisePlayback } from './use-exercise-playback';
 import { EXAMPLE_BPM } from '@/exercises/play-example';
@@ -216,43 +217,75 @@ export function LessonIntroduction({
         {text}
       </Arrive>
       <Docked>
-        <DockBar>
-          <View style={styles.actions}>
-            {index > 0 ? (
-              <KeySurface
-                role="button"
-                aria-label={t('lesson.introBack')}
-                aria-disabled={disabled}
-                disabled={disabled}
-                onPress={() => {
+        <IntroDock
+          forward={forward}
+          label={
+            last ? t('lesson.start', { count: lesson.exercises.length }) : t('lesson.introNext')
+          }
+          disabled={disabled}
+          onNext={() => {
+            if (last) {
+              audio.stop();
+              onStart();
+            } else turnTo(index + 1);
+          }}
+          {...(index > 0
+            ? {
+                onBack: () => {
                   turnTo(index - 1);
-                }}
-                face={colors.surface}
-                border={colors.surfaceEdge}
-                edge={colors.surfaceEdge}
-                style={styles.back}
-              >
-                <Icon name="chevronLeft" color={colors.primaryText} strokeWidth={2.6} />
-              </KeySurface>
-            ) : null}
-            <Button
-              ref={forward}
-              disabled={disabled}
-              label={
-                last ? t('lesson.start', { count: lesson.exercises.length }) : t('lesson.introNext')
+                },
               }
-              onPress={() => {
-                if (last) {
-                  audio.stop();
-                  onStart();
-                } else turnTo(index + 1);
-              }}
-              style={styles.next}
-            />
-          </View>
-        </DockBar>
+            : {})}
+        />
       </Docked>
     </>
+  );
+}
+
+function IntroDock({
+  forward,
+  label,
+  disabled,
+  onNext,
+  onBack,
+}: {
+  readonly forward: RefObject<ViewInstance | null>;
+  readonly label: string;
+  readonly disabled: boolean;
+  readonly onNext: () => void;
+  /** Fehlt auf der ersten Karte. */
+  readonly onBack?: () => void;
+}) {
+  const { t } = useTranslation();
+  const { colors } = useUiTheme();
+  const across = useDockAcross();
+  return (
+    <DockBar across={across}>
+      <View style={styles.actions}>
+        {onBack ? (
+          <KeySurface
+            role="button"
+            aria-label={t('lesson.introBack')}
+            aria-disabled={disabled}
+            disabled={disabled}
+            onPress={onBack}
+            face={colors.surface}
+            border={colors.surfaceEdge}
+            edge={colors.surfaceEdge}
+            style={styles.back}
+          >
+            <Icon name="chevronLeft" color={colors.primaryText} strokeWidth={2.6} />
+          </KeySurface>
+        ) : null}
+        <Button
+          ref={forward}
+          disabled={disabled}
+          label={label}
+          onPress={onNext}
+          style={across ? [styles.forward, dockAction] : styles.next}
+        />
+      </View>
+    </DockBar>
   );
 }
 
@@ -290,7 +323,7 @@ const styles = StyleSheet.create({
   progress: { gap: SPACE.s },
   parts: { flexDirection: 'row', gap: SPACE.xs },
   part: { flex: 1, height: 6, borderRadius: RADIUS.full },
-  actions: { flexDirection: 'row', gap: SPACE.m },
+  actions: { flexDirection: 'row', flexGrow: 1, gap: SPACE.m },
   back: {
     width: TOUCH.buttonLarge,
     minHeight: TOUCH.buttonLarge,
@@ -298,4 +331,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   next: { flex: 1 },
+  forward: { marginLeft: 'auto' },
 });

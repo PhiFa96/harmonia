@@ -7,7 +7,15 @@ import { useTranslation } from 'react-i18next';
 import type { ViewInstance } from 'react-native';
 import { Platform, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 
-import { DockBar, Docked, dockInner, useDockPlace } from './action-dock';
+import {
+  DockBar,
+  Docked,
+  dockAcross,
+  dockAction,
+  dockInner,
+  useDockAcross,
+  useDockPlace,
+} from './action-dock';
 
 export interface CheckDockProps {
   /** Der zuletzt geholte Hinweis; steht über den Knöpfen, damit er beim Lösen sichtbar bleibt. */
@@ -23,32 +31,54 @@ export interface CheckDockProps {
 }
 
 /** Leiste vor dem Prüfen: Hinweis und „Prüfen“. */
-export function CheckDock({ hint, nextHint, disabled, onCheck }: CheckDockProps) {
-  const { t } = useTranslation();
+export function CheckDock(props: CheckDockProps) {
   return (
     <Docked>
-      <DockBar>
-        {hint === undefined ? null : <HintNote text={hint} />}
-        <View style={styles.row}>
-          {nextHint ? (
-            <Button
-              variant="secondary"
-              icon="bulb"
-              label={nextHint.label}
-              disabled={nextHint.disabled}
-              onPress={nextHint.onPress}
-              style={styles.hintButton}
-            />
-          ) : null}
-          <Button
-            label={t('practice.check')}
-            disabled={disabled}
-            onPress={onCheck}
-            style={styles.check}
-          />
-        </View>
-      </DockBar>
+      <CheckPanel {...props} />
     </Docked>
+  );
+}
+
+function CheckPanel({ hint, nextHint, disabled, onCheck }: CheckDockProps) {
+  const { t } = useTranslation();
+  const across = useDockAcross();
+  const note = hint === undefined ? null : <HintNote text={hint} />;
+  const help = nextHint ? (
+    <Button
+      variant="secondary"
+      icon="bulb"
+      label={nextHint.label}
+      disabled={nextHint.disabled}
+      onPress={nextHint.onPress}
+      style={styles.hintButton}
+    />
+  ) : null;
+  const check = (
+    <Button
+      label={t('practice.check')}
+      disabled={disabled}
+      onPress={onCheck}
+      style={across ? dockAction : styles.check}
+    />
+  );
+  return (
+    <DockBar across={across}>
+      {across ? (
+        <>
+          {help}
+          <View style={styles.beside}>{note}</View>
+          {check}
+        </>
+      ) : (
+        <>
+          {note}
+          <View style={styles.row}>
+            {help}
+            {check}
+          </View>
+        </>
+      )}
+    </DockBar>
   );
 }
 
@@ -113,6 +143,7 @@ function FeedbackPanel({
   onContinue,
 }: FeedbackDockProps) {
   const place = useDockPlace();
+  const across = useDockAcross();
   const { height } = useWindowDimensions();
   const next = useRef<ViewInstance>(null);
   useFocusEffect(
@@ -131,18 +162,25 @@ function FeedbackPanel({
         ? {
             maxMessageHeight: Math.round(height * MESSAGE_SHARE),
             style: [styles.band, { paddingBottom: SPACE.m + place.inset }],
-            contentStyle: dockInner,
+            contentStyle: across ? dockAcross : dockInner,
+            across,
           }
         : {})}
     >
-      {note === undefined ? null : <AppText variant="footnote">{note}</AppText>}
-      <Button
-        ref={next}
-        testID="exercise-next"
-        variant={kind === 'correct' ? 'success' : 'danger'}
-        label={continueLabel}
-        onPress={onContinue}
-      />
+      <View style={[styles.next, across ? dockAction : null]}>
+        {note === undefined ? null : (
+          <AppText variant="footnote" style={across ? styles.center : null}>
+            {note}
+          </AppText>
+        )}
+        <Button
+          ref={next}
+          testID="exercise-next"
+          variant={kind === 'correct' ? 'success' : 'danger'}
+          label={continueLabel}
+          onPress={onContinue}
+        />
+      </View>
     </FeedbackBanner>
   );
 }
@@ -152,6 +190,9 @@ const styles = StyleSheet.create({
   // Bei wenig Platz bricht die Beschriftung des Hinweises um, „Prüfen“ bleibt breit genug.
   hintButton: { flexShrink: 1, paddingHorizontal: SPACE.m },
   check: { flexGrow: 1, flexShrink: 0, minWidth: 2.5 * TOUCH.min },
+  beside: { flex: 1 },
+  next: { gap: SPACE.s },
+  center: { textAlign: 'center' },
   hint: {
     flexDirection: 'row',
     gap: SPACE.m,

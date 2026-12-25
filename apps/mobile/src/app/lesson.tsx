@@ -375,7 +375,7 @@ function LessonPlayer({
   // Auf der ersten Karte steht der Titel groß auf der Seite, darüber wäre er doppelt.
   const cover = !waiting && !paused && !lesson && flow.draft.introCard === 0;
   return (
-    <Page ref={scroll} title={title} titleHidden={cover} spread={complete}>
+    <Page ref={scroll} title={title} titleHidden={cover} spread={complete} headerSpread>
       {flow.accessError ? (
         <AppText role="alert" tone="danger">
           {t('paywall.accessError')}

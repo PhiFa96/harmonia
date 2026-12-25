@@ -51,8 +51,19 @@ interface Frame {
 }
 
 const FrameContext = createContext<Frame | null>(null);
+interface Place {
+  /** Abstand zum unteren Bildschirmrand */
+  readonly inset: number;
+  /**
+   * Genug Breite für eine Zeile: Die Taste, die einen Schritt weiterführt, liegt rechts und alles andere
+   * links daneben. Das hält die Leiste niedrig, und die Taste bleibt beim Blättern, Prüfen und Weitergehen
+   * an derselben Stelle.
+   */
+  readonly across: boolean;
+}
+
 /** Gesetzt, wenn der Inhalt gerade in der Leiste steht. */
-const PlaceContext = createContext<{ readonly inset: number } | null>(null);
+const PlaceContext = createContext<Place | null>(null);
 
 /** Legt Inhalt in die Leiste der umgebenden Seite; ohne Leiste steht er an Ort und Stelle. */
 export function Docked({ children }: { readonly children: ReactNode }) {
@@ -69,9 +80,14 @@ export function Docked({ children }: { readonly children: ReactNode }) {
   return dock ? null : children;
 }
 
-/** Abstand zum unteren Bildschirmrand, wenn der Inhalt in der Leiste steht, sonst `null`. */
-export function useDockPlace(): { readonly inset: number } | null {
+/** Abmessungen der Leiste, wenn der Inhalt darin steht, sonst `null`. */
+export function useDockPlace(): Place | null {
   return useContext(PlaceContext);
+}
+
+/** Ob der Inhalt in einer breiten Leiste in einer Zeile steht */
+export function useDockAcross(): boolean {
+  return useDockPlace()?.across ?? false;
 }
 
 /** Fläche der Seite samt Leiste, z. B. für Tastenkürzel, die nur hier gelten sollen */
@@ -87,15 +103,24 @@ export interface DockFrameProps {
 
 /** Rahmen einer Seite: oben der Scrollbereich, darunter die Leiste. */
 export function DockFrame({ inset, children }: DockFrameProps) {
-  const { height, fontScale } = useWindowDimensions();
-  const roomy = height / fontScale >= MIN_HEIGHT;
+  const window = useWindowDimensions();
+  // Neben der Navigation am Rand ist die Seite schmaler als das Fenster.
+  const [width, setWidth] = useState<number>();
+  const roomy = window.height / window.fontScale >= MIN_HEIGHT;
+  const across = (width ?? window.width) / window.fontScale >= LAYOUT.wide;
   const [dock] = useState(createDock);
   const root = useRef<ViewInstance>(null);
   const frame = useMemo(() => ({ dock: roomy ? dock : null, root }), [dock, roomy]);
-  const place = useMemo(() => ({ inset }), [inset]);
+  const place = useMemo(() => ({ inset, across }), [across, inset]);
   return (
     <FrameContext.Provider value={frame}>
-      <View ref={root} style={styles.frame}>
+      <View
+        ref={root}
+        onLayout={({ nativeEvent }) => {
+          setWidth(nativeEvent.layout.width);
+        }}
+        style={styles.frame}
+      >
         {children}
         {roomy ? (
           <PlaceContext.Provider value={place}>
@@ -111,8 +136,14 @@ function Outlet({ dock }: { readonly dock: Dock }) {
   return useSyncExternalStore(dock.subscribe, dock.read, dock.read);
 }
 
+export interface DockBarProps {
+  /** Breite Leiste mit einer Zeile, siehe `useDockAcross` */
+  readonly across?: boolean;
+  readonly children: ReactNode;
+}
+
 /** Helle Fläche der Leiste mit Trennlinie; im Text nur ein Abschnitt ohne eigenen Grund. */
-export function DockBar({ children }: { readonly children: ReactNode }) {
+export function DockBar({ across = false, children }: DockBarProps) {
   const place = useDockPlace();
   const { colors } = useUiTheme();
   if (!place) return <View style={styles.inner}>{children}</View>;
@@ -127,7 +158,9 @@ export function DockBar({ children }: { readonly children: ReactNode }) {
         },
       ]}
     >
-      <View style={[styles.inner, dockInner]}>{children}</View>
+      <View style={across ? [styles.across, dockAcross] : [styles.inner, dockInner]}>
+        {children}
+      </View>
     </View>
   );
 }
@@ -139,6 +172,12 @@ export const dockInner = {
   alignSelf: 'center',
 } as const;
 
+/** Breite Leiste auf breiten Fenstern */
+export const dockAcross = { ...dockInner, maxWidth: LAYOUT.maxWideWidth } as const;
+
+/** Taste rechts in der breiten Leiste: gleich breit bei „Prüfen“ und „Weiter“ */
+export const dockAction = { minWidth: 220 } as const;
+
 const styles = StyleSheet.create({
   frame: { flex: 1 },
   bar: {
@@ -147,4 +186,10 @@ const styles = StyleSheet.create({
     paddingTop: SPACE.m,
   },
   inner: { gap: SPACE.m },
+  across: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: SPACE.l,
+  },
 });

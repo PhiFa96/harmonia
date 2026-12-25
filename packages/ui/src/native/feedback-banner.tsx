@@ -34,6 +34,8 @@ export interface FeedbackBannerProps {
   readonly style?: StyleProp<ViewStyle>;
   /** Innenfläche, z. B. für eine Höchstbreite in einer Leiste über das ganze Fenster */
   readonly contentStyle?: StyleProp<ViewStyle>;
+  /** Breite Leiste: Die Aktionen stehen rechts neben der Begründung statt darunter, das spart Höhe. */
+  readonly across?: boolean;
 }
 
 export function FeedbackBanner({
@@ -46,6 +48,7 @@ export function FeedbackBanner({
   children,
   style,
   contentStyle,
+  across = false,
 }: FeedbackBannerProps) {
   const { colors, reduceMotion } = useUiTheme();
   const haptics = useHaptics();
@@ -79,48 +82,70 @@ export function FeedbackBanner({
 
   const [messageHeight, setMessageHeight] = useState(0);
   const overflows = maxMessageHeight !== undefined && messageHeight > maxMessageHeight + 1;
+  const badge = (
+    <Animated.View style={[styles.badge, { backgroundColor: tone.color }, popping]}>
+      <Icon name={correct ? 'check' : 'close'} color={tone.on} size={26} strokeWidth={3.2} />
+    </Animated.View>
+  );
+  const heading = (
+    <AppText variant="title2" style={[across ? null : styles.title, { color: tone.color }]}>
+      {title}
+    </AppText>
+  );
+  const again =
+    onReplay && replayLabel ? (
+      <KeySurface
+        role="button"
+        aria-label={replayLabel}
+        onPress={onReplay}
+        face={colors.surface}
+        edge={colors.surfaceEdge}
+        radius={RADIUS.full}
+        style={styles.replay}
+      >
+        <Icon name="speaker" color={tone.color} />
+      </KeySurface>
+    ) : null;
+  const reason =
+    maxMessageHeight === undefined ? (
+      <AppText>{message}</AppText>
+    ) : (
+      <ScrollView
+        style={[styles.scroll, { maxHeight: maxMessageHeight }]}
+        onContentSizeChange={(_, height) => {
+          setMessageHeight(height);
+        }}
+        {...(Platform.OS === 'web' && overflows ? { tabIndex: 0 } : {})}
+      >
+        <AppText>{message}</AppText>
+      </ScrollView>
+    );
   return (
     <Animated.View
       aria-live="polite"
       style={[styles.banner, { backgroundColor: tone.background }, style, sliding]}
     >
-      <View style={[styles.content, contentStyle]}>
-        <View style={styles.row}>
-          <Animated.View style={[styles.badge, { backgroundColor: tone.color }, popping]}>
-            <Icon name={correct ? 'check' : 'close'} color={tone.on} size={26} strokeWidth={3.2} />
-          </Animated.View>
-          <AppText variant="title2" style={[styles.title, { color: tone.color }]}>
-            {title}
-          </AppText>
-          {onReplay && replayLabel ? (
-            <KeySurface
-              role="button"
-              aria-label={replayLabel}
-              onPress={onReplay}
-              face={colors.surface}
-              edge={colors.surfaceEdge}
-              radius={RADIUS.full}
-              style={styles.replay}
-            >
-              <Icon name="speaker" color={tone.color} />
-            </KeySurface>
-          ) : null}
+      {across ? (
+        <View style={[styles.across, contentStyle]}>
+          {badge}
+          <View style={styles.reason}>
+            {heading}
+            {reason}
+          </View>
+          {again}
+          {children}
         </View>
-        {maxMessageHeight === undefined ? (
-          <AppText>{message}</AppText>
-        ) : (
-          <ScrollView
-            style={[styles.scroll, { maxHeight: maxMessageHeight }]}
-            onContentSizeChange={(_, height) => {
-              setMessageHeight(height);
-            }}
-            {...(Platform.OS === 'web' && overflows ? { tabIndex: 0 } : {})}
-          >
-            <AppText>{message}</AppText>
-          </ScrollView>
-        )}
-        {children}
-      </View>
+      ) : (
+        <View style={[styles.content, contentStyle]}>
+          <View style={styles.row}>
+            {badge}
+            {heading}
+            {again}
+          </View>
+          {reason}
+          {children}
+        </View>
+      )}
     </Animated.View>
   );
 }
@@ -129,6 +154,8 @@ const styles = StyleSheet.create({
   banner: { borderRadius: RADIUS.card, padding: SPACE.l + SPACE.xs },
   content: { gap: SPACE.m },
   row: { flexDirection: 'row', alignItems: 'center', gap: SPACE.m },
+  across: { flexDirection: 'row', alignItems: 'center', gap: SPACE.l },
+  reason: { flex: 1, gap: SPACE.xs },
   badge: {
     width: 40,
     height: 40,

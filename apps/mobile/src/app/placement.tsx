@@ -119,7 +119,13 @@ function OwnedPlacementScreen() {
   const starting = running && !item && bank.areas.length > 0;
   const results = store.phase === 'ready' && !restored.error && !!state?.ended;
   return (
-    <Page ref={scroll} title={t('placement.title')} titleHidden={starting} spread={results}>
+    <Page
+      ref={scroll}
+      title={t('placement.title')}
+      titleHidden={starting}
+      spread={results}
+      headerSpread
+    >
       {store.phase !== 'ready' ? (
         <Card style={styles.card}>
           <AppText role={store.phase === 'error' ? 'alert' : undefined}>
