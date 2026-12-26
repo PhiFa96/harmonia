@@ -27,7 +27,7 @@ catalog:
   fast-check: ^4.11.0
   # Übersetzungen (P1.05)
   i18next: ^26.5.11
-  react-i18next: ^17.1.9
+  react-i18next: ^18.0.3
   globals: ^17.14.0
   # Kontrast-Orakel im Test des Design-Systems (P1.06)
   culori: ^4.0.2
