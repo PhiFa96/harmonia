@@ -73,6 +73,8 @@ async function capture(browser, base, locale, encode) {
     locale,
     timezoneId: 'Europe/Berlin',
     viewport: PHONE,
+    // Die Bilder zeigen die App auf dem Handy, also mit den Hinweisen für den Finger.
+    hasTouch: true,
     deviceScaleFactor: 2,
     reducedMotion: 'reduce',
   });

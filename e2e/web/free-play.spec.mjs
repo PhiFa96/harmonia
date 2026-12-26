@@ -101,3 +101,39 @@ test('opened directly: the letter keys play at once and only the keyboard focus 
   await page.keyboard.press('Shift+Tab');
   expect(await focus()).toEqual({ frame: 'inside', outlineStyle: 'solid', outlineOffset: '-3px' });
 });
+
+test('first note in a narrow window: nothing moves under the pointer', async ({ page }) => {
+  const { t } = createI18n('de');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await onboard(page, 'de-DE');
+  await page.goto('/note-input');
+  await expect(page.getByText(t('freePlay.start'), { exact: true })).toBeVisible();
+  const canvas = page.getByTestId('piano-canvas');
+  const place = await canvas.boundingBox();
+  // Der Schein steht vom ersten Bild an bei seiner Note.
+  const shine = page.evaluate(
+    () =>
+      new Promise((done) => {
+        const seen = [];
+        const look = () => {
+          const spot = document.querySelector('[data-testid="free-play-shine"]');
+          if (spot) seen.push(Math.round(spot.getBoundingClientRect().left));
+          if (seen.length < 12) requestAnimationFrame(look);
+          else done([...new Set(seen)]);
+        };
+        look();
+      }),
+  );
+  await page.mouse.click(place.x + place.width / 2, place.y + place.height - 12);
+  await expect(page.getByTestId('free-play-names').locator('> *')).toHaveCount(1);
+  expect(await shine).toHaveLength(1);
+  expect(await canvas.boundingBox()).toEqual(place);
+  // Die Maus braucht keinen Rahmen, die Tastatur schon.
+  const frame = () => canvas.evaluate((node) => getComputedStyle(node, '::after').content);
+  await expect(canvas).toBeFocused();
+  expect(await frame()).toBe('none');
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(canvas).toBeFocused();
+  expect(await frame()).not.toBe('none');
+});

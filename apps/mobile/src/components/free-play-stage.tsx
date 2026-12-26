@@ -49,12 +49,16 @@ const SCORE_PADDING = 1;
 /** Notenlinienabstand (pt); dazwischen bestimmt ihn die Breite. */
 const GAP = { min: 9.5, max: 16, perWidth: 36 } as const;
 const GLOW = 5.4;
+/** Platz für den Abstand und den zweiten Namen; ein längerer Hinweis am Anfang bestimmt ihn mit,
+ * damit Notenlinien und Tasten beim ersten Ton stehen bleiben. */
+const FACTS_HEIGHT = 48;
 
 export function FreePlayStage({ play }: { readonly play: FreePlay }) {
   const { t } = useTranslation();
   const locale = useMusicLocale();
   const wide = useWide();
   const finePointer = useFinePointer();
+  const [hintHeight, setHintHeight] = useState(0);
   const { notes, at, shown } = play;
   const pitch = notes[shown];
   const chosen = notes[at];
@@ -83,7 +87,7 @@ export function FreePlayStage({ play }: { readonly play: FreePlay }) {
           )}
           {wide ? null : <Actions play={play} compact />}
         </View>
-        <View style={styles.facts}>
+        <View style={[styles.facts, { minHeight: Math.max(FACTS_HEIGHT, hintHeight) }]}>
           {pitch ? (
             <>
               <AppText tone="onHero" style={styles.move}>
@@ -102,7 +106,12 @@ export function FreePlayStage({ play }: { readonly play: FreePlay }) {
               )}
             </>
           ) : (
-            <AppText tone="onHeroMuted">
+            <AppText
+              tone="onHeroMuted"
+              onLayout={({ nativeEvent }) => {
+                setHintHeight(nativeEvent.layout.height);
+              }}
+            >
               {t(finePointer ? 'freePlay.startPointer' : 'freePlay.startTouch')}
             </AppText>
           )}
@@ -263,23 +272,11 @@ function FreePlayStaff({ play }: { readonly play: FreePlay }) {
   };
   const pitch = notes[shown];
   const free = center(notes.length);
-  const x = center(shown);
-  const y = pitch ? toY(staffY(pitch, clef)) : 0;
   const stripeX = useSharedValue(free);
-  const glowX = useSharedValue(x);
-  const glowY = useSharedValue(y);
   useEffect(() => {
     stripeX.value = moveTo(free, 'gentle', reduceMotion);
   }, [free, reduceMotion, stripeX]);
-  useEffect(() => {
-    glowX.value = moveTo(x, 'firm', reduceMotion);
-    glowY.value = moveTo(y, 'firm', reduceMotion);
-  }, [glowX, glowY, reduceMotion, x, y]);
   const stripe = useAnimatedStyle(() => ({ transform: [{ translateX: stripeX.value }] }));
-  const glow = useAnimatedStyle(() => ({
-    transform: [{ translateX: glowX.value }, { translateY: glowY.value }],
-  }));
-  const glowSize = GLOW * gap;
   return (
     <View
       onLayout={({ nativeEvent }) => {
@@ -294,18 +291,7 @@ function FreePlayStaff({ play }: { readonly play: FreePlay }) {
           stripe,
         ]}
       />
-      {pitch ? (
-        <Animated.View
-          aria-hidden
-          style={[
-            styles.glow,
-            { left: -glowSize / 2, top: -glowSize / 2, width: glowSize, height: glowSize },
-            glow,
-          ]}
-        >
-          <NoteGlow color={colors.accent} />
-        </Animated.View>
-      ) : null}
+      {pitch ? <Shine x={center(shown)} y={toY(staffY(pitch, clef))} size={GLOW * gap} /> : null}
       <View style={{ marginHorizontal: -SCORE_PADDING * gap }}>
         <ScoreView
           score={score}
@@ -336,6 +322,29 @@ function FreePlayStaff({ play }: { readonly play: FreePlay }) {
   );
 }
 
+/** Schein der Note, um die es geht: erscheint gleich an ihr und wandert erst danach mit */
+function Shine({ x, y, size }: { readonly x: number; readonly y: number; readonly size: number }) {
+  const { colors, reduceMotion } = useUiTheme();
+  const left = useSharedValue(x);
+  const top = useSharedValue(y);
+  useEffect(() => {
+    left.value = moveTo(x, 'firm', reduceMotion);
+    top.value = moveTo(y, 'firm', reduceMotion);
+  }, [left, reduceMotion, top, x, y]);
+  const place = useAnimatedStyle(() => ({
+    transform: [{ translateX: left.value }, { translateY: top.value }],
+  }));
+  return (
+    <Animated.View
+      testID="free-play-shine"
+      aria-hidden
+      style={[styles.shine, { left: -size / 2, top: -size / 2, width: size, height: size }, place]}
+    >
+      <NoteGlow color={colors.accent} />
+    </Animated.View>
+  );
+}
+
 const styles = StyleSheet.create({
   stage: { borderRadius: RADIUS.sheet, paddingVertical: SPACE.l },
   stageWide: { flexDirection: 'row', alignItems: 'stretch', paddingVertical: SPACE.xl },
@@ -348,8 +357,7 @@ const styles = StyleSheet.create({
     gap: SPACE.s,
   },
   grow: { flex: 1 },
-  // Gleiche Höhe mit und ohne zweite Zeile, damit die Notenlinien stehen bleiben
-  facts: { minHeight: 48, gap: SPACE.xs },
+  facts: { gap: SPACE.xs },
   move: { fontFamily: FONT_FAMILIES.bold },
   actions: { flexDirection: 'row', alignItems: 'center', gap: SPACE.xs },
   actionsWide: { marginTop: 'auto', minHeight: TOUCH.min + KEY.edge },
@@ -373,6 +381,6 @@ const styles = StyleSheet.create({
     opacity: 0.14,
     borderRadius: RADIUS.control,
   },
-  glow: { position: 'absolute', opacity: 0.85 },
+  shine: { position: 'absolute', opacity: 0.85 },
   error: { paddingHorizontal: SPACE.xl, paddingTop: SPACE.s },
 });

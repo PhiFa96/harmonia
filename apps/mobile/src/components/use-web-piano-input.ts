@@ -39,7 +39,8 @@ export function useWebPianoInput(canvas: RefObject<ViewInstance | null>, state: 
     const down = (event: PointerEvent) => {
       if (input.current.scrollMode || !input.current.enabled || event.button !== 0) return;
       event.preventDefault();
-      element.focus({ preventScroll: true });
+      // Der Fokusrahmen ist nur für die Tastatur da.
+      element.focus({ preventScroll: true, focusVisible: false });
       element.setPointerCapture(event.pointerId);
       input.current.changeSource(`pointer:${String(event.pointerId)}`, hit(event));
     };
