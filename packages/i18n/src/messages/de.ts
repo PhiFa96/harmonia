@@ -2882,6 +2882,7 @@ export const de = {
     open: 'Lektion ansehen',
     openNamed: '{{title}} öffnen',
     openAnother: 'Lektion öffnen',
+    missing: 'Diese Lektion gibt es noch nicht.',
     taskCount_one: '{{count}} Aufgabe',
     taskCount_other: '{{count}} Aufgaben',
     exampleTempo: 'Klangbeispiel: {{bpm}} $t(glossary:notes.quarter_other) pro Minute.',

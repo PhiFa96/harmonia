@@ -25,6 +25,7 @@ import { BannerStage, BannerTitle } from '@/components/banner-stage';
 import { DetailRow } from '@/components/detail-row';
 import { ExerciseTask } from '@/components/exercise-task';
 import { Page } from '@/components/page';
+import { ProblemCard } from '@/components/problem-card';
 import { PlacementResults } from '@/components/placement-results';
 import { PlacementStatus } from '@/components/placement-status';
 import { useAuthState } from '@/auth';
@@ -50,15 +51,16 @@ export default function PlacementScreen() {
   if (learning.phase !== 'ready' || learning.scope !== owner)
     return (
       <Page title={t('placement.title')}>
-        <Card>
-          <AppText>{t(learning.phase === 'error' ? 'path.loadError' : 'path.loading')}</AppText>
-        </Card>
         {learning.phase === 'error' ? (
           <>
-            <Button
-              label={t('onboarding.retry')}
-              onPress={() => {
-                void initializeLearning();
+            <ProblemCard
+              text={t('path.loadError')}
+              action={{
+                label: t('onboarding.retry'),
+                disabled: false,
+                onPress: () => {
+                  void initializeLearning();
+                },
               }}
             />
             <Button
@@ -67,7 +69,11 @@ export default function PlacementScreen() {
               onPress={startTemporaryLearning}
             />
           </>
-        ) : null}
+        ) : (
+          <AppText tone="muted" aria-live="polite">
+            {t('path.loading')}
+          </AppText>
+        )}
       </Page>
     );
   return <OwnedPlacementScreen key={owner} />;
@@ -126,29 +132,28 @@ function OwnedPlacementScreen() {
       spread={results}
       headerSpread
     >
-      {store.phase !== 'ready' ? (
-        <Card style={styles.card}>
-          <AppText role={store.phase === 'error' ? 'alert' : undefined}>
-            {t(store.phase === 'error' ? 'placement.loadError' : 'onboarding.loading')}
-          </AppText>
-          {store.phase === 'error' ? (
-            <Button
-              label={t('onboarding.retry')}
-              onPress={() => {
-                void initializePlacement();
-              }}
-            />
-          ) : null}
-        </Card>
+      {store.phase === 'error' ? (
+        <ProblemCard
+          text={t('placement.loadError')}
+          action={{
+            label: t('onboarding.retry'),
+            disabled: false,
+            onPress: () => {
+              void initializePlacement();
+            },
+          }}
+        />
+      ) : store.phase !== 'ready' ? (
+        <AppText tone="muted" aria-live="polite">
+          {t('onboarding.loading')}
+        </AppText>
       ) : !bank.areas.length ? (
         <Card>
           <AppText>{t('placement.unavailable')}</AppText>
         </Card>
       ) : restored.error ? (
         <>
-          <Card>
-            <AppText role="alert">{t('placement.changed')}</AppText>
-          </Card>
+          <ProblemCard text={t('placement.changed')} />
           <Button
             label={t('placement.restart')}
             onPress={() => {

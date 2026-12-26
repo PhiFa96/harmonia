@@ -20,6 +20,7 @@ import {
 } from '@/state/learning';
 import { PathFilter } from './path-filter';
 import { PathUnits } from './path-units';
+import { ProblemCard } from './problem-card';
 import { useWide } from './use-wide';
 
 const areasOf = (path: readonly PathUnit[]) =>
@@ -50,28 +51,31 @@ export function LearningPath() {
     () => currentStep(state.path, lastLessonId(state.rows)),
     [state.path, state.rows],
   );
+  if (state.phase === 'error')
+    return (
+      <>
+        <ProblemCard
+          text={t('path.loadError')}
+          action={{
+            label: t('onboarding.retry'),
+            disabled: false,
+            onPress: () => {
+              void initializeLearning();
+            },
+          }}
+        />
+        <Button
+          variant="ghost"
+          label={t('onboarding.temporary')}
+          onPress={startTemporaryLearning}
+        />
+      </>
+    );
   if (state.phase !== 'ready')
     return (
-      <Card style={styles.stack}>
-        <AppText role={state.phase === 'error' ? 'alert' : undefined}>
-          {t(state.phase === 'error' ? 'path.loadError' : 'path.loading')}
-        </AppText>
-        {state.phase === 'error' ? (
-          <>
-            <Button
-              label={t('onboarding.retry')}
-              onPress={() => {
-                void initializeLearning();
-              }}
-            />
-            <Button
-              variant="ghost"
-              label={t('onboarding.temporary')}
-              onPress={startTemporaryLearning}
-            />
-          </>
-        ) : null}
-      </Card>
+      <AppText tone="muted" aria-live="polite">
+        {t('path.loading')}
+      </AppText>
     );
 
   const areas = areasOf(state.path);

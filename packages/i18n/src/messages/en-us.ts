@@ -2823,6 +2823,7 @@ export const enUS = {
     open: 'View lesson',
     openNamed: 'Open {{title}}',
     openAnother: 'Open lesson',
+    missing: 'This lesson isn’t available yet.',
     taskCount_one: '{{count}} question',
     taskCount_other: '{{count}} questions',
     exampleTempo: 'Sound example: {{bpm}} $t(glossary:notes.quarter_other) per minute.',
