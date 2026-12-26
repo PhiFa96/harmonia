@@ -36,7 +36,8 @@ export function LearningStatus({ detailed = false }: { readonly detailed?: boole
     <Link href="/profile" asChild>
       <Pressable
         role="link"
-        aria-label={`${series}, ${daily}`}
+        // In der Seitenleiste stehen dieselben Worte schon ausgeschrieben da.
+        {...(detailed ? {} : { 'aria-label': `${series}, ${daily}` })}
         style={StyleSheet.flatten([styles.status, detailed ? styles.detailed : null])}
       >
         <View style={styles.part}>

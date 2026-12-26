@@ -48,18 +48,19 @@ export function ribbonPoint(wave: Wave, along: number, offset = 0): RibbonPoint 
 /** Auslenkung einer Linie an einer Stelle (pt), z. B. eine schwingende Saite. */
 export type Displacement = (along: number, line: number) => number;
 
-/** Alle fünf Linien zwischen zwei Stellen als ein SVG-Pfad. */
+/** Linien des Bands zwischen zwei Stellen als ein SVG-Pfad. Standard: alle fünf */
 export function staffPath(
   wave: Wave,
   from: number,
   to: number,
   gap: number,
   displace?: Displacement,
+  lines: readonly number[] = STAFF_LINES,
 ): string {
   'worklet';
   const steps = Math.max(1, Math.ceil((to - from) / STEP));
   let path = '';
-  for (const line of STAFF_LINES) {
+  for (const line of lines) {
     for (let i = 0; i <= steps; i++) {
       const along = from + ((to - from) * i) / steps;
       const shift = displace ? displace(along, line) : 0;
@@ -68,6 +69,15 @@ export function staffPath(
     }
   }
   return path;
+}
+
+/** Crescendo: Faktor für den Linienabstand am Anfang und am Ende des Bands. */
+export type Swell = readonly [from: number, to: number];
+
+/** Linienabstand an einer Stelle zwischen 0 (Anfang) und 1 (Ende), wenn sich das Band auffächert (pt) */
+export function swellGap(gap: number, [from, to]: Swell, share: number): number {
+  'worklet';
+  return gap * (from + (to - from) * Math.min(1, Math.max(0, share)));
 }
 
 /**

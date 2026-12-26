@@ -13,7 +13,7 @@ for (const locale of ['de-DE', 'en-US', 'en-GB'])
       await page.goto('/practice');
       await page
         .getByRole('button', {
-          name: locale === 'de-DE' ? 'Theorie-Rush öffnen' : 'Open Theory Rush',
+          name: locale === 'de-DE' ? 'Theorie-Rush' : 'Theory Rush',
           exact: true,
         })
         .click();

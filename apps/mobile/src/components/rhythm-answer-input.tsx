@@ -7,7 +7,6 @@ import {
 } from '@harmonia/exercises';
 import { FONT_FAMILIES, SPACE, TOUCH } from '@harmonia/ui';
 import { AppText, Button, Icon, Segments } from '@harmonia/ui/native';
-import type { IconName } from '@harmonia/ui/native';
 import type { RefObject } from 'react';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -18,6 +17,7 @@ import { InputKey } from './input-key';
 import { OptionSheet } from './option-sheet';
 import { RhythmPad } from './rhythm-pad';
 import { RhythmResult } from './rhythm-result';
+import { SettingKey } from './setting-key';
 import { useReveal } from './use-reveal';
 import { useRhythmRecording } from './use-rhythm-recording';
 import { useWide } from './use-wide';
@@ -319,38 +319,10 @@ export function RhythmAnswerInput({
   );
 }
 
-/** Quadratische Taste mit Symbol, z. B. langsamer oder schneller */
-function SettingKey({
-  icon,
-  label,
-  disabled,
-  onPress,
-}: {
-  readonly icon: IconName;
-  readonly label: string;
-  readonly disabled: boolean;
-  readonly onPress: () => void;
-}) {
-  return (
-    <InputKey
-      state={disabled ? 'rest' : 'open'}
-      role="button"
-      aria-label={label}
-      aria-disabled={disabled}
-      disabled={disabled}
-      onPress={onPress}
-      style={styles.square}
-    >
-      {(look) => <Icon name={icon} size={22} color={look.text} strokeWidth={2.6} />}
-    </InputKey>
-  );
-}
-
 const styles = StyleSheet.create({
   container: { gap: SPACE.m },
   tempo: { flexDirection: 'row', alignItems: 'center', gap: SPACE.m },
   bpm: { flex: 1, textAlign: 'center', fontFamily: FONT_FAMILIES.bold },
-  square: { width: 56, minHeight: TOUCH.buttonMedium },
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.s },
   option: {
     flexGrow: 1,

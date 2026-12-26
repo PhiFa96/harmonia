@@ -98,16 +98,23 @@ export function usePageRoot(): RefObject<ViewInstance | null> | null {
 export interface DockFrameProps {
   /** Rand unten, z. B. für den Home-Balken; 0, wenn darunter schon die Tab-Leiste liegt */
   readonly inset: number;
+  /**
+   * Die Leiste bleibt auch auf niedrigen Fenstern stehen. Nötig für ein Eingabefeld darin: Die
+   * Bildschirmtastatur macht das Fenster niedrig, und beim Umzug in den Text verlöre es den Fokus.
+   */
+  readonly fixed?: boolean;
+  /** Der Inhalt steht auch auf breiten Fenstern in einer schmalen Spalte, die Leiste richtet sich danach. */
+  readonly column?: boolean;
   readonly children: ReactNode;
 }
 
 /** Rahmen einer Seite: oben der Scrollbereich, darunter die Leiste. */
-export function DockFrame({ inset, children }: DockFrameProps) {
+export function DockFrame({ inset, fixed = false, column = false, children }: DockFrameProps) {
   const window = useWindowDimensions();
   // Neben der Navigation am Rand ist die Seite schmaler als das Fenster.
   const [width, setWidth] = useState<number>();
-  const roomy = window.height / window.fontScale >= MIN_HEIGHT;
-  const across = (width ?? window.width) / window.fontScale >= LAYOUT.wide;
+  const roomy = fixed || window.height / window.fontScale >= MIN_HEIGHT;
+  const across = !column && (width ?? window.width) / window.fontScale >= LAYOUT.wide;
   const [dock] = useState(createDock);
   const root = useRef<ViewInstance>(null);
   const frame = useMemo(() => ({ dock: roomy ? dock : null, root }), [dock, roomy]);

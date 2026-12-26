@@ -2,6 +2,8 @@
 
 ## Stand und Verhalten
 
+**Artikelansicht vom 25.12.2026** ([ADR 0098](../decisions/0098-erscheinungsbild-in-allen-bereichen.md)): Ein Artikel zeigt einen Abschnitt auf einmal, mit Inhaltsverzeichnis und fester Leiste zum Weiterblättern. Er öffnet sich am zitierten Abschnitt, der gekennzeichnet bleibt. Die Sprache der Quelle steht nur da, wenn sie von der App-Sprache abweicht. Links, Prüfsummen und Suche sind unverändert.
+
 Technisch umgesetzt: Artikelabschnitte in DE/US/UK, Postgres-Volltextsuche, vorab eingebundene native Dokumente, geprüfte Zitate im SSE und Verlauf sowie eine verlinkbare Artikelansicht mit ursprünglichen Noten-/Klaviatur-/Pulsbeispielen und Klang. Entscheidung und Spike: [ADR 0016](../decisions/0016-wissensbasis-vorab-und-native-zitate.md).
 
 Der Kurs bleibt Version 13. Die interne Vorschau enthält 29 Artikel mit 238 Abschnitten je Sprache, insgesamt 714 indexierte Abschnitte. Texte werden mit einem eigenen i18next-Kontext aufgelöst; Glossar und US-/UK-Begriffe bleiben richtig, globale öffentliche Ressourcen werden nicht mit Entwürfen ergänzt. Lange künftige Abschnitte werden an Wortgrenzen in höchstens 1800 Unicode-Codepunkte geteilt.

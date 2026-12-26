@@ -1,4 +1,5 @@
 import { SPACE } from '@harmonia/ui';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { DeviceStatus } from '@/components/device-status';
@@ -10,10 +11,22 @@ import { PlacementEntry } from '@/components/placement-entry';
 import { SideColumn } from '@/components/side-column';
 import { TodayPlan } from '@/components/today-plan';
 import { useWide } from '@/components/use-wide';
+import { WaitNote } from '@/components/wait-note';
+import { useLearningState } from '@/state/learning';
 
 /** Startseite: der nächste Schritt groß oben, darunter Tagesziel und Lernpfad. */
 export default function LearnScreen() {
+  const { t } = useTranslation();
   const wide = useWide();
+  const loading = useLearningState((state) => state.phase === 'loading');
+  // Alles auf einmal: Einzelne Karten würden nachrutschen, sobald der Lernpfad da ist.
+  if (loading)
+    return (
+      <Page spread>
+        <DeviceStatus />
+        <WaitNote text={t('path.loading')} />
+      </Page>
+    );
   const status = (
     <>
       <MotivationCard />

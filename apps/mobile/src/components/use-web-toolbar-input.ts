@@ -2,6 +2,7 @@ import type { RefObject } from 'react';
 import { useEffect, useRef } from 'react';
 import type { ViewInstance } from 'react-native';
 import { Platform } from 'react-native';
+import { focusOn } from './focus-on';
 
 /**
  * Eine Gruppe von Knöpfen als ein Halt der Tabulatortaste (WAI-ARIA `toolbar`): Pfeile, Pos1 und Ende
@@ -44,7 +45,7 @@ export function useWebToolbarInput(
       event.preventDefault();
       event.stopPropagation();
       current.current(next);
-      buttons[next]?.focus({ preventScroll: true });
+      focusOn(buttons[next]);
     };
     element.addEventListener('keydown', keydown);
     return () => {

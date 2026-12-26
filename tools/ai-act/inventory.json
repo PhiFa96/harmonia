@@ -277,7 +277,10 @@
       "scopes": ["general", "school"],
       "files": [
         "packages/content/src/history-journey-draft.ts",
-        "packages/i18n/src/history-journey-draft.json"
+        "packages/i18n/src/history-journey-draft.json",
+        "apps/mobile/src/app/history-journey.tsx",
+        "apps/mobile/src/components/journey-interview.tsx",
+        "apps/mobile/src/components/journey-question.tsx"
       ],
       "purpose": {
         "de": "Statische eigene Interviews und Klangmodelle; kein Laufzeit-Chatmodell.",

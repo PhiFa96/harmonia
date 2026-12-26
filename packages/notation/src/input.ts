@@ -146,6 +146,9 @@ export function hitTest(layout: ScoreLayout, score: Score, x: number, y: number)
 
 /** Takt unter x: gezählt werden die Taktstriche links davon (Schlussstriche liegen hinter allen Noten). */
 export function measureAt(layout: ScoreLayout, x: number): number {
+  if (layout.slots) {
+    return (layout.slots.find((slot) => x < slot.x2) ?? layout.slots.at(-1))?.measure ?? 0;
+  }
   const barlines = [
     ...new Set(
       layout.items

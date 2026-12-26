@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { Linking, Platform, Share, StyleSheet } from 'react-native';
+import Constants from 'expo-constants';
 import { randomUUID } from 'expo-crypto';
 import { useTranslation } from 'react-i18next';
 import { SPACE } from '@harmonia/ui';
@@ -14,13 +15,14 @@ import { SummaryRows } from '@/components/summary-rows';
 import { legalConfig } from '@/legal/config';
 import { useLocale } from '@/i18n';
 
-const TIERS = ['premium', 'max'] as const;
 const KINDS = ['ordinary', 'extraordinary'] as const;
 
 /** Kündigung nach § 312k BGB ohne Anmeldung: Angaben, Übersicht, „Jetzt kündigen“, Eingangsbeleg */
 export default function CancellationScreen() {
   const { t } = useTranslation(),
     locale = useLocale();
+  const core = Constants.expoConfig?.extra?.['releaseScope'] === 'kern-v1';
+  const tiers = core ? (['premium'] as const) : (['premium', 'max'] as const);
   const [form, setForm] = useState<CancellationBody>({
     name: '',
     email: '',
@@ -186,16 +188,18 @@ export default function CancellationScreen() {
             {input('name')}
             {input('email')}
             {input('contract')}
-            <Section title={t('cancellation.product')}>
-              <Segments
-                label={t('cancellation.product')}
-                options={TIERS.map((tier) => ({ value: tier, label: t(`billing.tier_${tier}`) }))}
-                selected={form.tier}
-                onSelect={(tier) => {
-                  change('tier', tier);
-                }}
-              />
-            </Section>
+            {tiers.length > 1 ? (
+              <Section title={t('cancellation.product')}>
+                <Segments
+                  label={t('cancellation.product')}
+                  options={tiers.map((tier) => ({ value: tier, label: t(`billing.tier_${tier}`) }))}
+                  selected={form.tier}
+                  onSelect={(tier) => {
+                    change('tier', tier);
+                  }}
+                />
+              </Section>
+            ) : null}
             <Section title={t('cancellation.kind')}>
               <OnboardingChoices
                 label={t('cancellation.kind')}

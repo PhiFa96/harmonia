@@ -1,38 +1,40 @@
 import type { Piece, PiecePart } from '@harmonia/content';
-import { engineLanguage } from '@harmonia/i18n';
-import type { AppLocale } from '@harmonia/i18n';
-import type { FollowStep } from '@harmonia/notation';
 import { followPlan, parseScore, singleVoice } from '@harmonia/notation';
-import { ScoreView } from '@harmonia/notation/native';
-import { FONT_FAMILIES, LAYOUT, RADIUS, SPACE, TOUCH } from '@harmonia/ui';
+import { FONT_FAMILIES, LAYOUT, SPACE, TOUCH } from '@harmonia/ui';
 import type { IconName } from '@harmonia/ui/native';
-import { AppText, Button, Card, Icon, MusicText, useUiTheme } from '@harmonia/ui/native';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  AppText,
+  Button,
+  Card,
+  Icon,
+  MusicText,
+  scrollStop,
+  useUiTheme,
+} from '@harmonia/ui/native';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ScrollViewInstance } from 'react-native';
-import { Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { FollowedScore, markerLeft } from './followed-score';
 import { Grid } from './grid';
 import { InputKey } from './input-key';
 import { OptionSheet } from './option-sheet';
 import { usePiecePlayback } from './use-piece-playback';
+import { useSideFollow } from './use-side-follow';
 import { useWide } from './use-wide';
 
 /** Notenlinienabstand: Auf dem Handy etwas kleiner, damit mehr als ein Takt zu sehen ist. */
 const STAFF_SPACE = { phone: 11, wide: 13 } as const;
-/** Innenrand des Notenbilds aus ScoreView (Notenlinienabstände). */
-const SCORE_PADDING = 1;
 const LAYOUT_OPTIONS = { endBarline: 'final', alignStaves: true } as const;
 const TEMPOS = { full: 1, medium: 0.75, slow: 0.5 } as const;
 type Tempo = keyof typeof TEMPOS;
 
 export function PiecePlayer({
   piece,
-  locale,
   text,
   reveal,
 }: {
   readonly piece: Piece;
-  readonly locale: AppLocale;
   readonly text: (field: string) => string;
   /** Holt die Noten ins Bild, wenn weiter unten eine Hörstelle startet (y auf der Seite). */
   readonly reveal: (y: number) => void;
@@ -48,7 +50,6 @@ export function PiecePlayer({
   const [viewport, setViewport] = useState(0);
   const [content, setContent] = useState(0);
   const scroll = useRef<ScrollViewInstance>(null);
-  const offset = useRef(0);
   const top = useRef({ player: 0, notes: 0 });
   const bpm = piece.bpm * TEMPOS[tempo];
   const score = useMemo(() => parseScore(piece.score), [piece.score]);
@@ -60,17 +61,11 @@ export function PiecePlayer({
   const audio = usePiecePlayback(heard, plan, bpm);
   const current = audio.step === null ? undefined : plan.steps[audio.step];
   const last = plan.measureSeconds.length - 2;
-
-  // Mitlaufen: Erst scrollen, wenn die Markierung den gut lesbaren Bereich verlässt.
-  useEffect(() => {
-    if (!current || viewport <= 0) return;
-    const x = left(current, staffSpace);
-    if (x > offset.current + viewport * 0.75 || x < offset.current + SPACE.m) {
-      const target = Math.max(0, x - viewport * 0.2);
-      offset.current = target;
-      scroll.current?.scrollTo({ x: target, animated: false });
-    }
-  }, [current, viewport, staffSpace]);
+  const onScroll = useSideFollow(
+    scroll,
+    current ? markerLeft(current, staffSpace) : undefined,
+    viewport,
+  );
 
   return (
     <View
@@ -96,40 +91,20 @@ export function PiecePlayer({
             horizontal
             aria-label={t('pieces.score', { title: text('title') })}
             scrollEventThrottle={32}
-            onScroll={(event) => {
-              offset.current = event.nativeEvent.contentOffset.x;
-            }}
+            onScroll={onScroll}
             onLayout={(event) => {
               setViewport(event.nativeEvent.layout.width);
             }}
             onContentSizeChange={setContent}
             contentContainerStyle={styles.notes}
-            {...(Platform.OS === 'web' && content > viewport + 1 ? { tabIndex: 0 as const } : {})}
+            {...scrollStop(content > viewport + 1)}
           >
-            <View>
-              {current ? (
-                <View
-                  testID="piece-marker"
-                  aria-hidden
-                  style={[
-                    styles.marker,
-                    {
-                      backgroundColor: colors.accentSoft,
-                      borderColor: colors.accent,
-                      left: left(current, staffSpace),
-                      width: (current.x2 - current.x1) * staffSpace + SPACE.s,
-                    },
-                  ]}
-                />
-              ) : null}
-              <ScoreView
-                score={score}
-                staffSpace={staffSpace}
-                color={colors.text}
-                describeOptions={engineLanguage(locale)}
-                layoutOptions={LAYOUT_OPTIONS}
-              />
-            </View>
+            <FollowedScore
+              score={score}
+              step={current}
+              staffSpace={staffSpace}
+              layoutOptions={LAYOUT_OPTIONS}
+            />
           </ScrollView>
           <View style={[styles.transport, wide ? styles.transportWide : null]}>
             <Button
@@ -265,21 +240,11 @@ function SettingKey({
   );
 }
 
-const left = (step: FollowStep, staffSpace: number) =>
-  (step.x1 + SCORE_PADDING) * staffSpace - SPACE.xs;
-
 const styles = StyleSheet.create({
   content: { gap: SPACE.l },
   about: { gap: SPACE.xs, maxWidth: LAYOUT.maxContentWidth },
   stage: { overflow: 'hidden' },
   notes: { flexGrow: 1, padding: SPACE.s },
-  marker: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    borderRadius: RADIUS.mark,
-    borderBottomWidth: 4,
-  },
   transport: { gap: SPACE.m, padding: SPACE.l, paddingTop: SPACE.s },
   transportWide: { flexDirection: 'row', alignItems: 'center' },
   playWide: { minWidth: 240 },

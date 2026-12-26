@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { refreshAccess, useAccess } from '@/access/state';
 import { useLocale } from '@/i18n';
+import { legalReady } from '@/legal/config';
 import { IconTile } from './entry-card';
 
 /** Lernenergie; erscheint nur, wenn es etwas zu kaufen gibt und der Vorrat deshalb begrenzt ist. */
@@ -13,8 +14,11 @@ export function EnergyCard({ offer = true }: { offer?: boolean }) {
   const { t } = useTranslation();
   const router = useRouter();
   const locale = useLocale();
-  const { status, loading, error } = useAccess();
-  if (status && !status.policy.checkoutEnabled) return null;
+  const { status: checked, last, loading, error } = useAccess();
+  // Während der Prüfung steht der letzte Stand da. Sonst wächst die Karte danach und schiebt die Seite nach unten.
+  const status = checked ?? (loading ? last : null);
+  // Ohne freigegebene Rechtstexte gibt es nichts zu kaufen; das steht schon vor der Prüfung fest.
+  if (!legalReady() || (status && !status.policy.checkoutEnabled)) return null;
   const total = status?.policy.energyCapacity ?? 0;
   const remaining = status?.remaining ?? null;
   const level = !status

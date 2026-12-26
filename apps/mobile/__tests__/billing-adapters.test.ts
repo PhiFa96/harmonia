@@ -49,19 +49,29 @@ jest.mock('@revenuecat/purchases-js', () => ({
 const monthly = {
   identifier: '$rc_monthly',
   packageType: 'MONTHLY',
-  product: { subscriptionPeriod: 'P1M', price: 9.99, priceString: '9,99 €' },
+  product: {
+    subscriptionPeriod: 'P1M',
+    price: 9.99,
+    priceString: '9,99 €',
+    currencyCode: 'EUR',
+  },
 };
 const annual = {
   identifier: '$rc_annual',
   packageType: 'ANNUAL',
-  product: { subscriptionPeriod: 'P1Y', price: 99, priceString: '99,00 €' },
+  product: {
+    subscriptionPeriod: 'P1Y',
+    price: 99,
+    priceString: '99,00 €',
+    currencyCode: 'EUR',
+  },
 };
 const webMonthly = {
   identifier: '$rc_monthly',
   packageType: '$rc_monthly',
   product: {
     normalPeriodDuration: 'P1M',
-    price: { amountMicros: 9990000, formattedPrice: '€9.99' },
+    price: { amountMicros: 9990000, currency: 'EUR', formattedPrice: '€9.99' },
   },
 };
 const info = {
@@ -114,6 +124,10 @@ it('native configures with Supabase identity, uses platform price and actual cac
   expect(loaded.offers.map((p) => [p.period, p.price])).toEqual([
     ['monthly', '9,99 €'],
     ['annual', '99,00 €'],
+  ]);
+  expect(loaded.offers.map((p) => p.amount)).toEqual([
+    { value: 9.99, currency: 'EUR' },
+    { value: 99, currency: 'EUR' },
   ]);
   expect(loaded.offers.every((p) => p.tier === 'premium')).toBe(true);
   await sdk.purchase('premium:$rc_monthly', 'de');
@@ -171,6 +185,7 @@ it('web uses its own SDK, localized checkout and account-based restore', async (
   });
   const loaded = await sdk.load();
   expect(loaded.offers[0]?.price).toBe('€9.99');
+  expect(loaded.offers[0]?.amount).toEqual({ value: 9.99, currency: 'EUR' });
   await sdk.purchase('premium:$rc_monthly', 'en-GB');
   expect(mockW.purchase).toHaveBeenCalledWith({
     rcPackage: webMonthly,

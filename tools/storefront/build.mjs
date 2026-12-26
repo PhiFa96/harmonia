@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -11,13 +11,18 @@ import {
   TOUCH,
   TYPOGRAPHY,
   DURATION,
+  EASING,
   ELEVATION,
+  KEY,
+  SCRIM,
 } from '../../packages/ui/src/tokens.ts';
+import { webIcon } from '../brand/art.mjs';
 import {
   catalog,
   readiness,
   locales,
   pagePath,
+  slug,
   validateCatalog,
   validateConfig,
 } from './model.mjs';
@@ -53,10 +58,13 @@ export function buildSite(appRoot, { config = readiness, release = false } = {})
     appRequire.resolve('@expo-google-fonts/figtree/LICENSE_FONT'),
     join(assets, 'Figtree-OFL.txt'),
   );
-  copyFileSync(
-    new URL('../../docs/plan/bilder/logo-zeichen.svg', import.meta.url),
-    join(assets, 'mark.svg'),
-  );
+  writeFileSync(join(assets, 'icon.svg'), webIcon);
+  for (const locale of locales)
+    cpSync(
+      new URL(`../../website/shots/${slug(locale)}`, import.meta.url),
+      join(output, 'shots', slug(locale)),
+      { recursive: true },
+    );
   const colors = (scheme) =>
     Object.entries(COLORS[scheme])
       .map(([key, value]) => `--${key}:${value}`)
@@ -71,8 +79,10 @@ export function buildSite(appRoot, { config = readiness, release = false } = {})
     `--page-padding:${LAYOUT.screenPadding}px`,
     `--content-width:${LAYOUT.maxContentWidth}px`,
     `--site-width:${LAYOUT.maxContentWidth * 2 + LAYOUT.screenPadding * 2}px`,
+    ...Object.entries(KEY).map(([key, value]) => `--key-${key}:${value}px`),
+    `--tap:${DURATION.tap}ms`,
     `--duration:${DURATION.state}ms`,
-    `--fade:${DURATION.fade}ms`,
+    `--enter:cubic-bezier(${EASING.enter.join(',')})`,
   ].join(';');
   const fonts = [400, 600, 800]
     .map(
@@ -81,7 +91,7 @@ export function buildSite(appRoot, { config = readiness, release = false } = {})
     )
     .join('\n');
   const css =
-    `${fonts}\n:root{${shared};${colors('light')};--card-shadow:${ELEVATION.light.card}}\n@media(prefers-color-scheme:dark){:root{${colors('dark')};--card-shadow:none}}\n` +
+    `${fonts}\n:root{${shared};${colors('light')};--card-shadow:${ELEVATION.light.card};--scrim:${SCRIM.light}}\n@media(prefers-color-scheme:dark){:root{${colors('dark')};--card-shadow:none;--scrim:${SCRIM.dark}}}\n` +
     readFileSync(new URL('../../website/styles.css', import.meta.url), 'utf8');
   writeFileSync(join(output, 'styles.css'), css);
   // Rechtstexte aus den Entwürfen und config/betreiber.json; eigene URLs aus der Umgebung haben Vorrang.

@@ -22,7 +22,7 @@ for (const locale of ['de-DE', 'en-US', 'en-GB']) {
     try {
       await onboard(page, locale);
       await page.goto('/practice');
-      await button(ui.open).click();
+      await button(ui.title).click();
       for (const { id } of pieces) await expect(button(title(id))).toBeVisible();
       await expect(page.getByText(ui.draft, { exact: true })).toHaveCount(0);
       await audit(page);

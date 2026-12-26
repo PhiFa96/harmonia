@@ -6,6 +6,7 @@ import {
   tutorPolicySchema,
   tutorRequestSchema,
   TUTOR_PROMPT_VERSION,
+  TUTOR_QUESTION_PREVIEW,
   TUTOR_TOOL_VERSION,
   tutorReportSchema,
   tutorReportResponseSchema,
@@ -263,13 +264,17 @@ async function read(client: SupabaseClient, actor: string, url: URL) {
   }
   if (['after', 'tail', 'beforeMessage'].some((key) => url.searchParams.has(key)))
     return json(400, { error: 'schema' });
+  // Die erste Frage gehört dazu, damit sich ein Gespräch in der Liste wiederfinden lässt.
   let query = client
     .from('tutor_conversations')
-    .select('id,context,created_at,updated_at')
+    .select('id,context,created_at,updated_at,tutor_messages(content)')
     .eq('user_id', actor)
     .order('created_at', { ascending: false })
     .order('id', { ascending: false })
-    .limit(21);
+    .limit(21)
+    .eq('tutor_messages.role', 'user')
+    .order('id', { referencedTable: 'tutor_messages' })
+    .limit(1, { referencedTable: 'tutor_messages' });
   const before = url.searchParams.get('before');
   if (before) {
     if (!uuid.test(before)) return json(400, { error: 'schema' });
@@ -286,11 +291,26 @@ async function read(client: SupabaseClient, actor: string, url: URL) {
     );
   }
   const page = await query.overrideTypes<
-    { id: string; context: unknown; created_at: string; updated_at: string }[],
+    {
+      id: string;
+      context: unknown;
+      created_at: string;
+      updated_at: string;
+      tutor_messages: { content: { text: string } }[];
+    }[],
     { merge: false }
   >();
   if (page.error) return json(503, { error: 'storage' });
-  const conversations = page.data.slice(0, 20);
+  const conversations = page.data
+    .slice(0, 20)
+    .map(({ tutor_messages: [first], ...conversation }) =>
+      first
+        ? {
+            ...conversation,
+            question: Array.from(first.content.text).slice(0, TUTOR_QUESTION_PREVIEW).join(''),
+          }
+        : conversation,
+    );
   return json(200, {
     conversations,
     next: page.data.length > 20 ? conversations.at(-1)?.id : null,

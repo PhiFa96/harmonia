@@ -1,5 +1,7 @@
 import { UiProvider } from '@harmonia/ui/native';
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { DEFAULT_ACCESS_POLICY, guestAccessStatus } from '@harmonia/content';
+import { useAccess } from '@/access/state';
 import Subscription from '@/app/subscription';
 import type { BillingState } from '@/billing/controller';
 import { i18n } from '@/i18n';
@@ -41,6 +43,7 @@ function view() {
 }
 beforeEach(async () => {
   mockState = initial();
+  useAccess.setState({ owner: 'guest', status: null });
   jest.clearAllMocks();
   useSettings.setState({ locale: 'de' });
   await i18n.changeLanguage('de');
@@ -71,6 +74,19 @@ it('does not offer purchases before setup', async () => {
   await view();
   expect(screen.getByText('Abonnements sind hier noch nicht für Käufe eingerichtet.')).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Premium monatlich abonnieren' })).toBeNull();
+});
+it('names the server access even where this device cannot sell', async () => {
+  mockState = { ...initial(), phase: 'unconfigured', offers: [], status: null };
+  useAccess.setState({
+    owner: 'a',
+    status: {
+      ...guestAccessStatus(DEFAULT_ACCESS_POLICY, null, Date.now()),
+      tier: 'premium',
+      remaining: null,
+    },
+  });
+  await view();
+  expect(screen.getByText('Dein Zugang: Premium')).toBeTruthy();
 });
 it('shows cancellation expiry and links management instead of another purchase', async () => {
   mockState.customer = {

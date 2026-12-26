@@ -6,6 +6,8 @@ import {
   expandFirstLesson,
   noOverflow,
   onboard,
+  openFirstTask,
+  settled,
   startLesson,
 } from './helpers.mjs';
 for (const scenario of [
@@ -217,3 +219,105 @@ test('Interne Routenübersicht /_sitemap wird nicht ausgeliefert', async ({ page
     .waitFor();
   await expect(page.getByText('_sitemap', { exact: false })).toHaveCount(0);
 });
+test('Die erste Aufgabe passt in ein Laptopfenster und leuchtet beim Anhören', async ({ page }) => {
+  // So niedrig ist das Fenster auf einem kleinen MacBook mit Leisten und Dock.
+  await page.setViewportSize({ width: 1440, height: 720 });
+  await page.goto('/');
+  await openFirstTask(page);
+  await audit(page);
+  const listen = page.getByRole('button', { name: 'Töne anhören', exact: true });
+  for (const part of [
+    page.getByRole('heading', { name: 'Deine erste kleine Aufgabe' }),
+    listen,
+    ...['up', 'same', 'down'].map((way) => page.getByTestId('answer-interval-direction:' + way)),
+    page.getByRole('button', { name: 'Prüfen', exact: true }),
+  ])
+    await expect(part).toBeInViewport({ ratio: 1 });
+  await expect(page.getByTestId('piece-marker')).toHaveCount(0);
+  await listen.click();
+  await expect(page.getByTestId('piece-marker')).toBeVisible();
+  // Eine Antwort unterbricht den Klang nicht, erst „Prüfen“ hält ihn an.
+  await page.getByTestId('answer-interval-direction:up').click();
+  await expect(page.getByRole('button', { name: 'Stopp', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Prüfen', exact: true }).click();
+  await expect(listen).toBeVisible();
+  await expect(page.getByTestId('piece-marker')).toHaveCount(0);
+});
+// Karten, die nach dem Startbild noch dazukommen, schöben alles darunter weg.
+test('Lernen, Üben und Profil erscheinen in einem Stück', async ({ page }) => {
+  await page.addInitScript(() => {
+    globalThis.moved = 0;
+    let shown = Infinity;
+    new MutationObserver((_, observer) => {
+      if (document.getElementById('start')?.className !== 'done') return;
+      // Das erste Bild danach liegt noch unter dem deckenden Startbild.
+      shown = performance.now() + 50;
+      observer.disconnect();
+    }).observe(document, { subtree: true, attributeFilter: ['class'] });
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries())
+        if (entry.startTime > shown) globalThis.moved += entry.value;
+    }).observe({ type: 'layout-shift' });
+  });
+  await onboard(page, 'de-DE');
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const path of ['/', '/practice', '/profile']) {
+      await page.goto(path);
+      await expect(page.locator('#start')).toHaveCount(0);
+      await page.waitForTimeout(700);
+      expect
+        .soft(await page.evaluate(() => globalThis.moved), `${path}, ${width} px`)
+        .toBeLessThan(0.01);
+    }
+  }
+  // Der Code aller Seiten ist schon da. Einzeln nachgeladen bliebe jede beim ersten Öffnen kurz leer.
+  const loaded = [];
+  page.on('request', (request) => {
+    if (request.resourceType() === 'script') loaded.push(request.url());
+  });
+  await page.getByRole('button', { name: 'Lernziele anpassen' }).click();
+  await page.waitForURL('/preferences');
+  await page.getByRole('heading').last().waitFor();
+  expect(loaded).toEqual([]);
+});
+// axe prüft nicht, ob der Fokus zu sehen ist: Karten schneiden einen äußeren Rahmen ab, Nachbarn verdecken ihn.
+for (const [path, stops] of [
+  ['/profile', 12],
+  ['/note-input', 6],
+])
+  test('Der Tastaturfokus ist an jedem Halt zu sehen ' + path, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await onboard(page, 'de-DE');
+    await page.goto(path);
+    await page.getByRole('heading').last().waitFor();
+    await settled(page);
+    /** Streifen an der oberen und unteren Kante des Elements, das gerade den Fokus hat */
+    const edges = async () => {
+      const { x, y, width, height } = await page.evaluate(() =>
+        document.activeElement.getBoundingClientRect().toJSON(),
+      );
+      const strip = (top) =>
+        page.screenshot({ clip: { x, y: Math.max(0, top - 6), width, height: 12 } });
+      return [await strip(y), await strip(y + height)];
+    };
+    for (let stop = 1; stop <= stops; stop++) {
+      await page.keyboard.press('Tab');
+      const name = await page.evaluate(
+        () => document.activeElement.ariaLabel ?? document.activeElement.textContent.slice(0, 40),
+      );
+      const shown = await edges();
+      const hide = await page.addStyleTag({
+        content:
+          '*:focus { outline: none !important; box-shadow: none !important; } *:focus::after { display: none; }',
+      });
+      const hidden = await edges();
+      await hide.evaluate((node) => {
+        node.remove();
+      });
+      for (const [index, edge] of ['oben', 'unten'].entries())
+        expect
+          .soft(shown[index].equals(hidden[index]), `Halt ${stop}, „${name}“, ${edge}`)
+          .toBe(false);
+    }
+  });

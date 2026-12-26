@@ -1,4 +1,4 @@
-import { fromMidi, midi } from '@harmonia/theory';
+import { formatPitch, fromMidi, midi, parsePitch } from '@harmonia/theory';
 import { describe, expect, it } from 'vitest';
 import {
   KEYBOARD_SHORTCUTS,
@@ -9,6 +9,7 @@ import {
   keyboardLabel,
   keyboardLayout,
   keyboardPitch,
+  keyboardSpelling,
   keyboardSpokenNames,
 } from './keyboard.ts';
 
@@ -35,6 +36,27 @@ describe('Klaviatur', () => {
         expect(midi(keyboardPitch(key.midi))).toBe(key.midi);
       }
     }
+  });
+
+  it('hält schwarze Tasten auf Wunsch breit genug, mittig über der Fuge und einzeln zu treffen', () => {
+    for (const range of [{ first: 57, last: 84 }, PRACTICE_RANGE, { first: 61, last: 63 }]) {
+      const { keys, ...layout } = keyboardLayout(range, 32, 24);
+      for (const [index, key] of keys.entries()) {
+        const next = keys[index + 1];
+        if (key.black) {
+          expect(key.width).toBeCloseTo(24);
+          if (next) expect(key.left + key.width / 2).toBeCloseTo(next.left);
+        } else expect(key.width).toBe(32);
+        const y = key.black ? 30 : 170;
+        expect(keyboardHit({ keys, ...layout }, key.left + key.width / 2, y)).toBe(key);
+      }
+      // Auch oben bleibt zwischen zwei schwarzen Tasten die weiße sichtbar.
+      const blacks = keys.filter(({ black }) => black);
+      for (const [index, key] of blacks.entries())
+        if (index) expect(key.left).toBeGreaterThan((blacks[index - 1]?.left ?? 0) + 24);
+    }
+    // Breite Tasten behalten ihre Maße.
+    expect(keyboardLayout(PRACTICE_RANGE, 80, 24)).toEqual(keyboardLayout(PRACTICE_RANGE, 80));
   });
 
   it('schwarze Tasten haben Vorrang vor ihren weißen Nachbarn; keine Taste außerhalb', () => {
@@ -98,5 +120,48 @@ describe('Klaviatur', () => {
     expect(Object.values(KEYBOARD_SHORTCUTS)).toEqual(
       Array.from({ length: 17 }, (_, index) => index + 60),
     );
+  });
+});
+
+describe('Schreibweise nach dem vorigen Ton', () => {
+  const after = (previous: string, number: number) =>
+    formatPitch(keyboardSpelling(number, parsePitch(previous)));
+
+  it.each([
+    // Halbtöne: aufwärts Kreuz, abwärts b
+    ['C4', 61, 'C#4'],
+    ['D4', 61, 'Db4'],
+    ['G4', 68, 'G#4'],
+    ['A4', 68, 'Ab4'],
+    // Kleine Terz, kleine Septime, kleine Sexte statt übermäßiger Intervalle
+    ['C4', 63, 'Eb4'],
+    ['C4', 70, 'Bb4'],
+    ['C4', 68, 'Ab4'],
+    // Große Terz und große Sexte mit Kreuz
+    ['D4', 66, 'F#4'],
+    ['E4', 73, 'C#5'],
+    ['A4', 61, 'C#4'],
+    // Schwarze Tasten untereinander bleiben in ihrer Familie.
+    ['F#4', 70, 'A#4'],
+    ['Eb4', 68, 'Ab4'],
+    // Tritonus: Richtung entscheidet
+    ['C4', 66, 'F#4'],
+    ['C5', 66, 'Gb4'],
+  ] as const)('%s → Taste %i: %s', (previous, number, expected) => {
+    expect(after(previous, number)).toBe(expected);
+  });
+
+  it('behält die Schreibweise bei derselben Taste und nimmt am Anfang das Kreuz', () => {
+    expect(after('Gb4', 66)).toBe('Gb4');
+    expect(formatPitch(keyboardSpelling(66))).toBe('F#4');
+    expect(formatPitch(keyboardSpelling(64, parsePitch('Eb4')))).toBe('E4');
+  });
+
+  it('trifft von jeder Taste aus jede andere, auch nach doppelten Vorzeichen', () => {
+    for (const previous of ['C##4', 'Cbb4', 'B##4', 'Fbb5', 'F#4', 'Db5']) {
+      for (let number = 60; number <= 84; number++) {
+        expect(midi(keyboardSpelling(number, parsePitch(previous)))).toBe(number);
+      }
+    }
   });
 });

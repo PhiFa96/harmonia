@@ -1,7 +1,5 @@
 import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
 import { router } from 'expo-router';
-import type * as ReactTypes from 'react';
-import type * as RN from 'react-native';
 import { createRng, generateExercise } from '@harmonia/exercises';
 import type { VoiceItem } from '@harmonia/exercises';
 import { UiProvider } from '@harmonia/ui/native';
@@ -19,31 +17,6 @@ jest.mock('@harmonia/audio/pitch-detection', () => ({
     }
   },
 }));
-jest.mock('@harmonia/ui/native', () => {
-  const React = jest.requireActual<typeof ReactTypes>('react');
-  const { Pressable, Text, View } = jest.requireActual<typeof RN>('react-native');
-  return {
-    UiProvider: ({ children }: { children: React.ReactNode }) => children,
-    Card: ({ children }: { children: React.ReactNode }) =>
-      React.createElement(View, null, children),
-    AppText: ({ children, ...rest }: RN.TextProps) => React.createElement(Text, rest, children),
-    Button: ({
-      label,
-      onPress,
-      disabled,
-    }: {
-      label: string;
-      onPress: () => void;
-      disabled?: boolean;
-    }) =>
-      React.createElement(
-        Pressable,
-        { onPress, disabled, accessibilityRole: 'button' },
-        React.createElement(Text, null, label),
-      ),
-  };
-});
-
 const generated = generateExercise(
   { type: 'SIGHT_SING', params: { level: 1 } },
   createRng(1),
@@ -155,7 +128,12 @@ it('erfasst drei neue Töne nach Neuaufnahme und stoppt beim Verlassen ohne weit
   await waitFor(() => {
     expect(stop).toHaveBeenCalledTimes(1);
   });
+  // Sind alle Töne da, gibt es nichts mehr aufzunehmen; erst „neu aufnehmen“ bietet den Start wieder an.
+  expect(screen.queryByRole('button', { name: 'Mikrofon starten' })).toBeNull();
+  await fireEvent.press(screen.getByRole('button', { name: 'Töne neu aufnehmen' }));
+  expect(onSelect).toHaveBeenLastCalledWith(null);
   await start();
+  const answers = onSelect.mock.calls.length;
   await act(() => {
     router.push('/away');
   });
@@ -163,5 +141,5 @@ it('erfasst drei neue Töne nach Neuaufnahme und stoppt beim Verlassen ohne weit
     expect(stop).toHaveBeenCalledTimes(2);
   });
   await act(() => sample?.(new Float32Array(2048), 48000, 500));
-  expect(onSelect).toHaveBeenLastCalledWith('voice:6212,6512,6912');
+  expect(onSelect).toHaveBeenCalledTimes(answers);
 });

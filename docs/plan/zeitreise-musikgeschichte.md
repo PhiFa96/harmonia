@@ -1,5 +1,18 @@
 # P4.12 – Zeitreise durch die Musikgeschichte (interner Entwurf)
 
+## Oberfläche und alte Notenschrift vom 25.12.2026
+
+Die Zeitreise hat das Erscheinungsbild der App bekommen ([ADR 0098](../decisions/0098-erscheinungsbild-in-allen-bereichen.md)). Inhalte, Fragen, Lösungen, Hinweise, Klangmodelle und Freigabestand sind unverändert, neu sind nur die Bildunterschriften zur Notenschrift. Alles bleibt `entwurf`, im veröffentlichten Build fehlen die Stationen.
+
+- **Alte Schreibweise neben der heutigen:** Jede Station zeichnet die Töne ihres Klangmodells so, wie ihre Zeit sie notiert hätte (`apps/mobile/src/history/era-notation.ts`): Quadratnoten auf vier Linien, hohle Rauten in getrennten Stimmen, Bass mit Ziffern, heutige Notenschrift. Beim Abspielen läuft die gelbe Note in beiden Bildern mit. Quellen und offene Belege stehen im ADR.
+- **Vier Schritte und ein Schluss:** Szene, Gespräch, Wissensfrage, Hörfrage, danach eine Seite mit der nächsten Station. Jede Station hat eine Adresse (`/history-journey?station=baroque`), Zurück führt zur Übersicht.
+- **Gespräch:** Gestellte Fragen und ihre Antworten bleiben stehen, jede Frage lässt sich einmal stellen. Eine genügt zum Weitergehen. Der Hinweis auf die erfundene Person steht unter ihrem Namen.
+- **Fragen:** Eine schon versuchte falsche Antwort bleibt markiert und gesperrt. Es steht nur der neueste Hinweis da. „Weiter“ erscheint, sobald die Frage gelöst oder die Auflösung angesehen ist; eine Hörfrage lässt sich weiter ausdrücklich überspringen.
+- **Besuchte Stationen** merkt sich die App nur bis zum Schließen (`apps/mobile/src/state/journey.ts`). Es gibt weiter keinen Lernnachweis und keine XP.
+- **Jahreszahlen** der Epochen (`years`) folgen dem Quellenartikel `history.l2.period-contexts.article`.
+
+Offen: Belege für Stimmbücher und Tenorschlüssel, unabhängige Fach-, Quellen- und Sprachprüfung der neuen Bildunterschriften, Screenreader und echte Geräte.
+
 ## Weiterbau: Hinweise und ausdrückliche Auflösung vom 14.11.2026
 
 `codex/history-hints-solution-draft` bearbeitet die didaktische Nacharbeit aus der integrierten Fachprüfung v3 eigenständig auf `main@ab157e81`, ohne die übrigen offenen Entwurfs-PRs zu übernehmen. Dies ist ausdrücklich **technische P4-Vorarbeit vor der formalen Phase-4-Freigabe**. Keine Veröffentlichung oder Main-Integration; P4.01 bleibt bis F14 und Klärung der rechtlichen Voraussetzungen zurückgestellt. [ADR 0083](../decisions/0083-zeitreise-aufloesung-getrennt-von-hinweisen.md).

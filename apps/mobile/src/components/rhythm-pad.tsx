@@ -14,6 +14,7 @@ import Animated, {
   withSequence,
   withTiming,
 } from 'react-native-reanimated';
+import { focusOn } from './focus-on';
 import { RhythmTrack } from './rhythm-track';
 import type { RhythmPhase } from './use-rhythm-recording';
 
@@ -133,8 +134,7 @@ export function RhythmPad({ item, phase, beat, taps, startLabel, hint, onStart, 
   const label = idle ? startLabel : t('exercise.rhythmTap');
   const start = () => {
     // Safari gibt einer angeklickten Taste keinen Fokus; ohne ihn würde die Leertaste die Seite scrollen.
-    if (Platform.OS === 'web')
-      (pad.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+    focusOn(pad.current);
     onStart();
   };
   const activate = () => {

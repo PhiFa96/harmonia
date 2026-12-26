@@ -1,3 +1,5 @@
+// `app.config.ts` lädt diese Datei beim Bauen, deshalb hier nichts aus der App importieren.
+
 export function configuredInviteOrigin(): string | undefined {
   const configured = process.env.EXPO_PUBLIC_INVITE_LINK_ORIGIN;
   if (!configured) return undefined;

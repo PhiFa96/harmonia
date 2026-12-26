@@ -4,6 +4,8 @@ Technische Übergabe auf `codex/p3-05-theory-rush`, aufbauend auf P3.04. Entsche
 
 ## Funktionsstand
 
+Oberfläche vom 25.12.2026 ([ADR 0098](../decisions/0098-erscheinungsbild-in-allen-bereichen.md)): Startseite mit Spielmodus, Regeln und Bestenliste, Lauf mit festem Spielstand, Ergebnis auf der Bühne. Serverablauf und Punkte unverändert.
+
 - Einstieg unter Übungen; Konto nötig, Gast erhält einen verständlichen Kontoeinstieg.
 - 3 Minuten, 5 Minuten, Überleben ohne Spieltimer; dritter Fehler beendet den Lauf.
 - Eingefrorene Serveraufgaben, schrittweise steigende didaktische Schwierigkeit, gemeinsame Wettbewerbsbank statt persönlicher leichterer Aufgaben. Schnelle visuelle Auswahlaufgaben, Hinweise aus; nach jeder bestätigten Antwort normale Engine-Erklärung. Keine neue fachliche Behauptung aus einem Sprachmodell.

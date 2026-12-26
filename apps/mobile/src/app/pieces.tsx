@@ -63,7 +63,6 @@ function PieceList() {
 
 function PiecePage({ piece }: { readonly piece: Piece }) {
   const { t } = useTranslation();
-  const locale = useLocale();
   const text = usePieceText()(piece);
   const { reduceMotion } = useUiTheme();
   const scroll = useRef<ScrollViewInstance>(null);
@@ -71,7 +70,6 @@ function PiecePage({ piece }: { readonly piece: Piece }) {
     <SubPage ref={scroll} title={text('title')} intro={text('work')} spread>
       <PiecePlayer
         piece={piece}
-        locale={locale}
         text={text}
         reveal={(y) => {
           scroll.current?.scrollTo({ y, animated: !reduceMotion });

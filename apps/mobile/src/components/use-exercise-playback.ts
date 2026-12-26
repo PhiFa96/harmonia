@@ -27,7 +27,7 @@ export function useExercisePlayback(
   const request = useRef(0);
   const playback = useRef<Playback | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [playing, setPlaying] = useState(false);
+  const [startedAt, setStartedAt] = useState<number | null>(null);
   const [heard, setHeard] = useState(false);
   const [error, setError] = useState(false);
   const sound = useSettings((s) => s.sound),
@@ -38,7 +38,7 @@ export function useExercisePlayback(
     playback.current = null;
     if (timer.current) clearTimeout(timer.current);
     timer.current = null;
-    setPlaying(false);
+    setStartedAt(null);
   }, []);
   useEffect(() => {
     stop();
@@ -81,13 +81,13 @@ export function useExercisePlayback(
       await engine.resume();
       if (token !== request.current || current.current !== item || !canPlay()) return;
       playback.current = playExercise(engine, item, bpm, rhythmBpm, task);
-      setPlaying(true);
+      setStartedAt(playback.current.startTime);
       setHeard(true);
       timer.current = setTimeout(
         () => {
           playback.current = null;
           timer.current = null;
-          setPlaying(false);
+          setStartedAt(null);
         },
         exercisePlaybackMs(engine, item, playback.current),
       );
@@ -95,5 +95,13 @@ export function useExercisePlayback(
       if (token === request.current && current.current === item) setError(true);
     }
   };
-  return { play, stop, playing, heard, error };
+  return {
+    play,
+    stop,
+    playing: startedAt !== null,
+    /** Zeit der Audio-Uhr beim ersten Ton, solange etwas klingt */
+    startedAt,
+    heard,
+    error,
+  };
 }

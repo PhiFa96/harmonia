@@ -94,5 +94,5 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.input,
     borderWidth: 2,
   },
-  multiline: { minHeight: SPACE.xxxl * 3, textAlignVertical: 'top' },
+  multiline: { minHeight: SPACE.xxxl * 2, textAlignVertical: 'top' },
 });

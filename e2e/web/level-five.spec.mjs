@@ -23,7 +23,9 @@ for (const locale of ['de-DE', 'en-US', 'en-GB']) {
       await page.goto('/practice');
       await page
         .getByRole('button', {
-          name: locale.startsWith('de') ? 'Stufe-5-Entwurf öffnen' : 'Open the Stage 5 draft',
+          name: locale.startsWith('de')
+            ? 'Stufe 5: Kontrapunkt und Analyse'
+            : 'Stage 5: counterpoint and analysis',
           exact: true,
         })
         .click();

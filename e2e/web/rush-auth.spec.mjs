@@ -35,7 +35,7 @@ test.describe('authenticated Theory Rush', () => {
         try {
           await backend.restoreSession(page, scenario.locale, session);
           await page.goto('/rush');
-          await page.getByRole('button', { name: scenario.label, exact: true }).click();
+          await page.getByRole('radio', { name: scenario.label, exact: true }).click();
           const started = postRun(page, 'start');
           await page
             .getByRole('button', { name: de ? 'Lauf starten' : 'Start run', exact: true })

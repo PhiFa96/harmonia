@@ -40,6 +40,15 @@ h1 { text-wrap-style: balance; }
 :where(:focus-visible) { outline: 3px solid var(--focus, ${light.primary}); outline-offset: 2px; }
 :where([data-stage] :focus-visible) { outline-color: ${light.onHero}; }
 input:focus-visible, textarea:focus-visible { outline-width: 2px; outline-offset: -2px; }
+/* Innen liegt der Rahmen, wo ihn außen eine Kante abschneidet oder der Nachbar verdeckt: bei den Hauptseiten,
+   Listenzeilen und scrollbaren Bereichen (focusInside, scrollStop) und auf den Klaviertasten. */
+a[role='tab']:focus-visible, [data-focus]:focus-visible { outline-offset: -3px; }
+/* Klaviertasten sind weiß, schwarz, violett oder gelb, der doppelte Rahmen ist auf allen zu sehen. */
+[data-focus='key']:focus-visible { outline-color: ${light.primary}; box-shadow: inset 0 0 0 5px ${light.surface}; }
+[data-focus='piano']:focus-visible::after {
+  content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  border: 3px solid ${light.primary}; box-shadow: inset 0 0 0 2px ${light.surface};
+}
 /* Überschriften bekommen den Fokus nur vom Programm, damit Vorlesehilfen dort weiterlesen. */
 [tabindex='-1']:focus-visible { outline: none; }
 /* Fremde Zahlungsformulare sind hell; ohne diese Angabe bekämen sie im Dunkelmodus eine weiße Fläche. */

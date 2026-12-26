@@ -11,12 +11,13 @@ const MARGIN = SPACE.m;
 /**
  * Rückt einen Abschnitt ins Bild, sobald `moment` gilt, und mit jedem weiteren Wert erneut: gerade so weit,
  * dass sein Ende zu sehen ist, aber nie über seinen Anfang hinaus. Ist er schon ganz sichtbar, bleibt die
- * Seite stehen.
+ * Seite stehen. Mit `toStart` geht es auch zurück nach oben, wenn der Anfang über dem Bildrand liegt.
  */
 export function useReveal(
   scroll: RefObject<ScrollViewInstance | null>,
   target: RefObject<ViewInstance | null>,
   moment: boolean | number | string,
+  toStart = false,
 ) {
   const { reduceMotion } = useUiTheme();
   useEffect(() => {
@@ -27,8 +28,10 @@ export function useReveal(
       const port = scroll.current;
       if (!view || !port) return;
       const reveal = (top: number, bottom: number, height: number, offset: number) => {
-        const distance = Math.min(bottom + MARGIN - height, top - MARGIN);
-        if (distance > 0) port.scrollTo({ y: offset + distance, animated: !reduceMotion });
+        const start = top - MARGIN;
+        const distance = toStart && start < 0 ? start : Math.min(bottom + MARGIN - height, start);
+        if (distance > 0 || (toStart && start < 0))
+          port.scrollTo({ y: Math.max(0, offset + distance), animated: !reduceMotion });
       };
       if (Platform.OS === 'web') {
         const element = view as unknown as HTMLElement;
@@ -57,5 +60,5 @@ export function useReveal(
     return () => {
       cancelAnimationFrame(frame);
     };
-  }, [moment, reduceMotion, scroll, target]);
+  }, [moment, reduceMotion, scroll, target, toStart]);
 }

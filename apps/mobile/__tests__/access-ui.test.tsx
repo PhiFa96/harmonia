@@ -50,7 +50,8 @@ it('deduplicates double taps while access is pending, then starts canonical task
   await fireEvent.press(screen.getByText('Übungssatz starten'));
   await fireEvent.press(screen.getByText('Übungssatz starten'));
   expect(authorize).toHaveBeenCalledTimes(1);
-  expect(screen.getAllByText('Zugang wird geprüft …')).toBeTruthy();
+  expect(screen.queryByText('Zugang wird geprüft …')).toBeNull();
+  expect(await screen.findByText('Zugang wird geprüft …')).toBeTruthy();
   expect(screen.queryByText('Aufgabe 1 von 9')).toBeNull();
   await act(async () => {
     resolve(grant());

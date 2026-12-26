@@ -1,9 +1,11 @@
-// Erzeugt App-Symbol, Startbild, Browser-Symbole, Web-App-Manifest und HTML-Rahmen: pnpm brand:build
+// Erzeugt App-Symbol, Startbild, Browser-Symbole, Web-App-Manifest, HTML-Rahmen und die E-Mail mit dem
+// Anmeldecode: pnpm brand:build
 // Der App-Name kommt aus config/betreiber.json. Nach einer Änderung dort oder an art.mjs neu ausführen.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readOperatorConfig } from '../operator/load.mjs';
 import * as art from './art.mjs';
+import { emailPage } from './email.mjs';
 import { startPage } from './page.mjs';
 
 const mobile = new URL('../../apps/mobile/', import.meta.url);
@@ -66,6 +68,9 @@ export async function page() {
   return prettier.format(startPage(), { ...(await prettier.resolveConfig(filepath)), filepath });
 }
 
+/** Steht in .prettierignore: Umbrüche in den Stilangaben verträgt nicht jedes Mailprogramm. */
+export const EMAIL = new URL('../../supabase/templates/email-code.html', import.meta.url);
+
 async function build() {
   const { chromium } = await import('@playwright/test');
   const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
@@ -86,6 +91,7 @@ async function build() {
   }
   writeFileSync(file('public/manifest.webmanifest'), manifest());
   writeFileSync(file('public/index.html'), await page());
+  writeFileSync(EMAIL, emailPage());
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await build();

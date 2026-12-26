@@ -1,11 +1,19 @@
 import { RADIUS, SPACE, TOUCH } from '@harmonia/ui';
 import type { FeedbackKind } from '@harmonia/ui/native';
-import { AppText, Button, FeedbackBanner, Icon, MusicText, useUiTheme } from '@harmonia/ui/native';
+import {
+  AppText,
+  Button,
+  FeedbackBanner,
+  Icon,
+  MusicText,
+  scrollStop,
+  useUiTheme,
+} from '@harmonia/ui/native';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ViewInstance } from 'react-native';
-import { Platform, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import {
   DockBar,
@@ -16,16 +24,21 @@ import {
   useDockAcross,
   useDockPlace,
 } from './action-dock';
+import { focusOn } from './focus-on';
 
 export interface CheckDockProps {
   /** Der zuletzt geholte Hinweis; steht über den Knöpfen, damit er beim Lösen sichtbar bleibt. */
   readonly hint?: string | undefined;
+  /** Überschrift über dem Hinweis. Standard: „Hinweis“ */
+  readonly hintTitle?: string | undefined;
   /** Fehlt, wenn Hinweise nicht erlaubt sind, z. B. in einer Prüfung */
   readonly nextHint?: {
     readonly label: string;
     readonly disabled: boolean;
     readonly onPress: () => void;
   };
+  /** Aufschrift der Taste. Standard: „Prüfen“ */
+  readonly label?: string | undefined;
   readonly disabled: boolean;
   readonly onCheck: () => void;
 }
@@ -42,11 +55,11 @@ export function CheckDock(props: CheckDockProps) {
 /** Darunter (pt bei normaler Schriftgröße) stehen die beiden Tasten untereinander. */
 const SIDE_BY_SIDE = 260;
 
-function CheckPanel({ hint, nextHint, disabled, onCheck }: CheckDockProps) {
+function CheckPanel({ hint, hintTitle, nextHint, label, disabled, onCheck }: CheckDockProps) {
   const { t } = useTranslation();
   const across = useDockAcross();
   const { width, fontScale } = useWindowDimensions();
-  const note = hint === undefined ? null : <HintNote text={hint} />;
+  const note = hint === undefined ? null : <HintNote title={hintTitle} text={hint} />;
   const help = nextHint ? (
     <Button
       variant="secondary"
@@ -59,7 +72,7 @@ function CheckPanel({ hint, nextHint, disabled, onCheck }: CheckDockProps) {
   ) : null;
   const check = (
     <Button
-      label={t('practice.check')}
+      label={label ?? t('practice.check')}
       disabled={disabled}
       onPress={onCheck}
       style={across ? dockAction : styles.check}
@@ -89,7 +102,7 @@ function CheckPanel({ hint, nextHint, disabled, onCheck }: CheckDockProps) {
 /** Höchstens dieser Anteil des Fensters; ein längerer Hinweis scrollt für sich. */
 const HINT_SHARE = 0.22;
 
-function HintNote({ text }: { readonly text: string }) {
+function HintNote({ title, text }: { readonly title: string | undefined; readonly text: string }) {
   const { t } = useTranslation();
   const { colors } = useUiTheme();
   const place = useDockPlace();
@@ -100,13 +113,13 @@ function HintNote({ text }: { readonly text: string }) {
     <View style={[styles.hint, { backgroundColor: colors.accentSoft }]}>
       <Icon name="bulb" color={colors.accentText} />
       <View style={styles.hintText}>
-        <AppText variant="title3">{t('exercise.hintHeading')}</AppText>
+        <AppText variant="title3">{title ?? t('exercise.hintHeading')}</AppText>
         <ScrollView
           style={[styles.hintScroll, place ? { maxHeight: limit } : null]}
           onContentSizeChange={(_, contentHeight) => {
             setTextHeight(contentHeight);
           }}
-          {...(Platform.OS === 'web' && place && textHeight > limit + 1 ? { tabIndex: 0 } : {})}
+          {...scrollStop(place !== null && textHeight > limit + 1)}
         >
           <MusicText aria-live="polite">{text}</MusicText>
         </ScrollView>
@@ -138,6 +151,7 @@ export function FeedbackDock(props: FeedbackDockProps) {
 }
 
 const MESSAGE_SHARE = 0.3;
+const NEXT = { correct: 'success', wrong: 'danger', shown: 'primary' } as const;
 
 function FeedbackPanel({
   kind,
@@ -155,8 +169,7 @@ function FeedbackPanel({
   const next = useRef<ViewInstance>(null);
   useFocusEffect(
     useCallback(() => {
-      if (Platform.OS === 'web')
-        (next.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+      focusOn(next.current);
     }, []),
   );
   return (
@@ -184,7 +197,7 @@ function FeedbackPanel({
         <Button
           ref={next}
           testID="exercise-next"
-          variant={kind === 'correct' ? 'success' : 'danger'}
+          variant={NEXT[kind]}
           label={continueLabel}
           onPress={onContinue}
         />

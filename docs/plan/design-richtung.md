@@ -1,6 +1,6 @@
 # Design-Richtung (P0.07)
 
-- **Stand:** 25.12.2026, Fassung v1 ([ADR 0095](../decisions/0095-erscheinungsbild-notenband-und-tasten.md)). Die Fassung v0 vom 03.10.2026 legte Farben, Schrift und Bewegung fest; v1 ergänzt Notenband, Tasten, Bühne und breite Fenster.
+- **Stand:** 25.12.2026, Fassung v1 ([ADR 0095](../decisions/0095-erscheinungsbild-notenband-und-tasten.md)), auf alle Bereiche ausgeweitet mit [ADR 0098](../decisions/0098-erscheinungsbild-in-allen-bereichen.md). Die Fassung v0 vom 03.10.2026 legte Farben, Schrift und Bewegung fest; v1 ergänzt Notenband, Tasten, Bühne und breite Fenster.
 - **Entschieden von:** Claude. Phillip hat die Design-Richtung am 03.10.2026 vollständig übertragen („Du machst alles. Sehr schön modern und animiert.“) und am 24.12.2026 ein deutlich stärkeres Erscheinungsbild beauftragt. Einwände sind jederzeit möglich und werden dann hier nachgetragen.
 - **Umsetzung:** Tokens und Bausteine in `packages/ui`, Seitenbausteine in `apps/mobile/src/components`. Es gelten die Werte im Code (`packages/ui/src/tokens.ts`), dieses Dokument erklärt sie. Alle Bausteine zeigt die Galerie (`/gallery`, nur in der Entwicklung).
 - **Entwürfe von v0:** [Design-Leinwand](https://claude.ai/artifact/EP3RA5PQr2hNtn9dPhwEk6) (privat, nur für Phillip freigegeben)
@@ -20,6 +20,11 @@ Drei Dinge kommen aus der Musik und bedeuten überall dasselbe:
 1. **Notenband.** Fünf Notenlinien fließen durch die App (`StaffRibbon`), Noten darauf sind Schritte. Der Lernpfad ist ein senkrechtes Notensystem, der Fortschritt einer Lektion eine Melodie mit einer Note je Aufgabe: gefüllt gelöst, hohl noch zu üben. Die **gelbe Note** heißt immer „hier geht es weiter“ oder „jetzt“.
 2. **Tasten.** Was sich antippen lässt, steht auf einer dunkleren Unterkante, sinkt beim Antippen ein und hebt sich unter dem Mauszeiger (`KeySurface`). Eine gewählte Antwort bleibt gedrückt. Antworten mit Notennamen sehen aus wie weiße Tasten und stehen in deren Reihenfolge.
 3. **Eine violette Bühne je Seite.** Sie trägt das Wichtigste der Seite, meist den nächsten Schritt (`StagePanel`). Der Knopf darauf ist eine weiße Taste. Eine zweite Bühne würde beide schwächen.
+
+Daraus folgen zwei Regeln für alles, was klingt:
+
+- **Was klingt, leuchtet gelb:** die Note im Notenbild, die Taste auf der Klaviatur, der Schlag im Pulsbild. Die Stelle kommt aus der Audio-Uhr.
+- **Was du spielst, steht sofort als Note da.** Der Name steht darunter, nie an ihrer Stelle.
 
 ## Prinzipien
 
@@ -132,7 +137,7 @@ Alle Texte skalieren mit der Systemschrift. Layouts müssen bei 200 % lesbar ble
 ## Formen, Abstände, Ebenen
 
 - **Abstände:** Raster von 4 pt: 4, 8, 12, 16, 24, 32, 48. Bildschirmrand 20 pt.
-- **Breiten:** Bis 900 pt ist der Inhalt höchstens 560 pt breit und zentriert. Ab 900 pt steht die Navigation links, der Inhalt wird bis 920 pt breit und bekommt zwei Spalten oder eine Randspalte von 344 pt. Lektionen und Einrichtung behalten eine schmale Lesespalte, nur ihre Leiste nutzt die Breite.
+- **Breiten:** Bis 900 pt ist der Inhalt höchstens 560 pt breit und zentriert. Ab 900 pt steht die Navigation links, der Inhalt wird bis 920 pt breit und bekommt zwei Spalten oder eine Randspalte von 344 pt. Lektionen und Einrichtung behalten eine schmale Lesespalte. Die Leiste einer Lektion nutzt die Breite, die der Einrichtung bleibt so schmal wie die Spalte.
 - **Radien:** 8 Markierungen, 12 Eingaben, 16 Knöpfe und Antworten, 20 Karten, 28 Bühnen und Blätter von unten, rund für Chips und Schalter.
 - **Tasten:** 4 pt Unterkante, 3 pt Weg beim Antippen, 1 pt Anheben unter dem Mauszeiger (`KEY`).
 - **Ebenen:** Im Hellmodus weiche, leicht violett getönte Schatten unter ruhigen Karten. Im Dunkelmodus keine Schatten, höhere Ebenen sind heller. Was sich antippen lässt, hat eine Unterkante statt eines Schattens.
@@ -171,12 +176,16 @@ Alle Texte skalieren mit der Systemschrift. Layouts müssen bei 200 % lesbar ble
 | Lektion geschafft | der Ring füllt sich, Noten fliegen einmal 900 ms als Konfetti | Ring gefüllt, kein Konfetti |
 | Höraufgabe | die Notenlinien hinter dem Knopf schwingen wie Saiten, solange es klingt | Linien werden heller |
 | Mittippen | die gelbe Taste sinkt bei jedem Schlag ein und leuchtet kurz auf | nur das Leuchten |
-| Echte Stücke | eine gelbe Marke folgt der klingenden Stelle, geplant auf der Audio-Uhr ([ADR 0006](../decisions/0006-audio-grundlage.md)) | gleich, die Marke wechselt ohnehin ohne Gleiten |
+| Beispiele, Stücke, Satz und Chor | eine gelbe Marke folgt der klingenden Stelle, geplant auf der Audio-Uhr ([ADR 0006](../decisions/0006-audio-grundlage.md)); ein zu breites Notenbild schiebt sich mit | gleich, die Marke wechselt ohnehin ohne Gleiten |
+| Tutor schreibt | die gelbe Note wandert über ein kleines Notenband, solange die Antwort kommt | die Note bleibt stehen |
+| Uhr einer Prüfung oder eines Spiels | der Zeitbalken wird jede Sekunde kürzer; in den letzten zehn Sekunden wechseln Uhr und Balken in die Falsch-Farbe | springt auf den neuen Wert |
 | Einrichtung | die Noten der Tonleiter lassen sich anspielen, die Linien schwingen 900 ms nach | nur Farbwechsel |
 
 **Zur Ruhe kommen:** Eine Feder schwingt mathematisch lange unsichtbar nach. Sie endet deshalb bei 1 % ihres Wegs; „Weiter“ und die Antworten stehen so nach rund 0,3 Sekunden still statt nach 0,7.
 
-**Schleifen** gibt es zwei, beide an einen Vorgang gebunden: die Notenlinien einer Höraufgabe, solange sie klingt, und das gelbe Licht auf dem Startbildschirm im Web, solange die App lädt. Die gelbe Note auf dem Lernpfad und auf dem ersten Bildschirm atmet zweimal (je 2,4 s) und ruht dann: So bleibt die Bewegung unter den fünf Sekunden aus WCAG 2.2.2 und belastet das Gerät nicht dauerhaft.
+**Schleifen** gibt es drei, alle an einen Vorgang gebunden: die Notenlinien einer Höraufgabe, solange sie klingt, die wandernde Note, solange der Tutor schreibt, und das gelbe Licht auf dem Startbildschirm im Web, solange die App lädt. Die gelbe Note auf dem Lernpfad und auf dem ersten Bildschirm atmet zweimal (je 2,4 s) und ruht dann: So bleibt die Bewegung unter den fünf Sekunden aus WCAG 2.2.2 und belastet das Gerät nicht dauerhaft.
+
+**Nichts rutscht nach:** Eine Seite erscheint in einem Stück. Das Startbild bleibt, bis Lernstand und Tagesziel da sind, höchstens zwei Sekunden (`useStartData`). Karten, deren Inhalt vom Server kommt, zeigen bis dahin den letzten Stand. Ein Hinweis auf eine Wartezeit erscheint erst nach 0,4 Sekunden (`WaitNote`), sonst blitzt er nur auf.
 
 **Text nicht einblenden:** Halb durchsichtiger Text verfehlt während der Blende den Kontrast. Blöcke gleiten deshalb höchstens herein.
 
@@ -196,6 +205,7 @@ Alle Texte skalieren mit der Systemschrift. Layouts müssen bei 200 % lesbar ble
 
 - **Idee:** Zwei verbundene Noten bilden ein H. Der Balken ist der Querstrich und steigt an. Die zweite Note in Akzentfarbe steht für die zweite Stimme: zwei Stimmen, ein Klang. Dahinter läuft das Notenband.
 - **Eine Quelle:** `tools/brand/art.mjs` zeichnet alles aus dem [Zeichen](bilder/logo-zeichen.svg) und den Farbtokens. `pnpm brand:build` erzeugt daraus die Symbole für iOS (hell, dunkel, eingefärbt), Android (adaptiv, einfarbig, Benachrichtigung) und Browser, das Startbild, das Web-Manifest und die Startseite im Web. Nach einer Änderung des App-Namens in `config/betreiber.json`, der Farben oder in `tools/brand` neu ausführen; `tools/brand/brand.test.mjs` meldet ein veraltetes Manifest, eine veraltete Startseite und fehlende oder falsch große Bilder.
+- **E-Mail mit dem Anmeldecode:** `tools/brand/email.mjs` erzeugt `supabase/templates/email-code.html` aus App-Name, Farbtokens und Texten (`emailCode` in `packages/i18n`), ebenfalls mit `pnpm brand:build`. Der Code steht auf einer Taste vor dem Notenband, darunter dieselbe Anweisung auf Deutsch und Englisch. Mailprogramme laden Bilder und Schriften nicht von selbst, deshalb kommt die Vorlage ohne beides und ohne Links aus.
 - **Wortmarke:** Zeichen links, App-Name in Figtree 800 mit −0,02 em Laufweite (`Logo` in `packages/ui`).
 - **Kleinste Größe:** 16 px (geprüft bei 16, 32, 64 und 160 px, auf hellem und dunklem Grund). Das Browser-Symbol verzichtet dafür auf das Notenband.
 
@@ -203,16 +213,61 @@ Alle Texte skalieren mit der Systemschrift. Layouts müssen bei 200 % lesbar ble
 
 | Screen | Entscheidungen |
 |---|---|
-| **Einrichtung** | Eine Frage pro Screen, große Antwortkarten. Auf der Bühne liegt eine Tonleiter, die man anspielen kann; ihre gelbe Note zeigt den Schritt. Auf breiten Fenstern steht links die Bühne mit einem Satz zur App, rechts die Frage. |
+| **Einrichtung** | Eine Frage pro Screen, große Antwortkarten. Auf der Bühne liegt eine Tonleiter, die man anspielen kann; ihre gelbe Note zeigt den Schritt. Auf breiten Fenstern steht links die Bühne mit einem Satz zur App, rechts die Frage. Die erste Aufgabe hat dieselbe feste Leiste wie jede andere; Frage, Notenbild, Hörtaste, Antworten und „Prüfen“ passen zusammen in ein Fenster von 1440 × 720. |
 | **Lernen** | Oben die Bühne „Heute lernen“ mit genau einem Knopf für die nächste Lektion, darunter der Lernpfad als Notensystem mit Titel und Stand je Einheit. Tagesziel, Einstufung und Filter stehen auf breiten Fenstern in der Randspalte. |
-| **Aufgabe** | Fortschritt als Melodie, Frage, Notenbild, Antworten. „Hinweis“ und „Prüfen“ stehen fest unten; ein Hinweis erscheint in dieser Leiste, und die Antworten bleiben darüber sichtbar. Notennamen sind Klaviertasten, kurze Antworten stehen nebeneinander, lange untereinander. Auf dem Laptop zeigen Ziffern an den Antworten die passende Zifferntaste. |
+| **Aufgabe** | Fortschritt als Melodie, Frage, Notenbild, Antworten. „Hinweis“ und „Prüfen“ stehen fest unten; ein Hinweis erscheint in dieser Leiste, und die Antworten bleiben darüber sichtbar. Notennamen sind Klaviertasten, kurze Antworten stehen nebeneinander, auf breiten Fenstern drei oder vier in einer Zeile, lange untereinander. Auf dem Laptop zeigen Ziffern an den Antworten die passende Zifferntaste. |
 | **Höraufgabe** | Violette Bühne mit großem Abspielknopf, dahinter die schwingenden Notenlinien. „Gerade nicht hören“ bleibt sichtbar (F12, [ADR 0006](../decisions/0006-audio-grundlage.md)). |
 | **Eingabe** | Das Notenbild zeigt jede Eingabe sofort. Vorzeichen, Oktave und Löschen liegen als Tasten nebeneinander, die Klaviatur passt in die Breite. Schwarze Tasten tragen für den Screenreader beide Namen (cis¹ oder des¹). |
 | **Rückmeldung** | Leiste in Richtig- bzw. Falsch-Farbe mit Symbol, Überschrift, Begründung und „Weiter“ an derselben Stelle wie „Prüfen“. Notenbild, Antworten und der Unterschied zur eigenen Antwort bleiben auf dem Laptop zusammen sichtbar. Wer die Regel nachliest, sieht sie sofort: Die Seite rückt sie über die Leiste, und die Begründung macht ihr so lange Platz. |
-| **Ergebnis** | Bühne mit Ring, Satz und Belohnungen, darunter Können je Fähigkeit und Zahlen. Die nächste Lektion steht als Knopf in der Leiste. |
-| **Üben** | Eine Bühne für den gemischten Übungssatz, darunter die Themen als gleich große Karten. |
+| **Ergebnis** | Bühne mit Ring, Satz und Belohnungen, darunter Können je Fähigkeit und Zahlen. Sätze zur Wiederholung stehen nur da, wenn es eine gab. Die nächste Lektion steht als Knopf in der Leiste. |
+| **Üben** | Eine Bühne für den gemischten Übungssatz, darunter die Themen als gleich große Karten, dann „Gemeinsam und im Wettbewerb“ und „Vertiefen und ausprobieren“. Es erscheinen nur Bereiche, die im Build enthalten sind. |
 | **Profil** | Bühne mit Name, Ziel und Anmeldung, darunter Kennzahlen als Kacheln und Einstellungen als Listen. |
-| **Kaufseite** | Leistungen, Laufzeit, Preis und Verlängerung stehen klar da, „Käufe wiederherstellen“ ist sichtbar. Kein Countdown, keine vorausgewählten Tricks ([monetarisierung.md](monetarisierung.md)). |
+| **Kaufseite** | Leistungen, Laufzeit, Preis und Verlängerung stehen klar da, „Käufe wiederherstellen“ ist sichtbar. Beide Laufzeiten liegen als Tasten nebeneinander, der volle Preis ist die größte Zahl. Umgerechneter Monatspreis und Ersparnis erscheinen nur, wenn der Anbieter Betrag und Währung liefert; der Monatspreis wird auf-, die Ersparnis abgerundet. Vorausgewählt ist das kürzere Abo. Gekauft wird nur in der festen Leiste, daneben steht immer ein ruhiger Rückweg. Kein Countdown, keine vorausgewählten Tricks ([monetarisierung.md](monetarisierung.md)). |
+
+### Bereiche außerhalb des Lernpfads
+
+Alle folgen demselben Aufbau: Startseite mit Bühne, Lauf ohne Ablenkung, Ergebnis mit dem nächsten Schritt.
+
+| Bereich | Entscheidungen |
+|---|---|
+| **Theorie-Rush, Duelle** | Spielmodus als Tasten, darunter Regeln und Bestenliste. Im Lauf stehen Uhr, Punkte und drei Noten für die erlaubten Fehler fest oben; jeder Fehler leert eine Note. Im Duell zeigt ein Balken, wer vorn liegt. |
+| **Ligen** | Sieben Noten von pp bis fff auf einem Band, das wie ein Crescendo wächst; die eigene Liga ist gelb. Die Rangliste nennt Aufstieg, Ligaerhalt und Abstieg mit Pfeil und Text. |
+| **Tägliches Rätsel** | Die Woche ist ein Notenbild: eine Note je Tag, je schwerer, desto höher. Gelb ist heute, Haken zeigen die laufende Serie. |
+| **Freunde** | Statt eines Namens hat jede Person ein Motiv aus vier Tönen. Die Wochenquest steigt als Tonleiter. Entfernen und Blockieren liegen in einem Blatt mit Nachfrage. |
+| **Tutor** | Ein Gespräch: Frage rechts, Antwort links, das Feld unten in der Leiste mit der Zahl der Fragen für heute. Ohne Abo steht dort ein vorbereitetes Beispiel, das auch so heißt. |
+| **Stimmgerät** | Der gehörte Ton steht als gelbe Note auf den Linien: seine Höhe sagt, welcher Ton es ist, seine Seite, wie genau er sitzt. Der letzte Ton bleibt blass stehen. |
+| **Frei spielen** | Jede Taste wird sofort zur Note, mit Namen und Abstand zum vorigen Ton. Acht Töne bleiben stehen. Am Laptop spielen auch die Buchstabentasten. |
+| **Wissensartikel** | Ein Abschnitt je Ansicht, Inhaltsverzeichnis und Weiterblättern in der Leiste. Die gelbe Note steht beim offenen Abschnitt, der zitierte ist gekennzeichnet. |
+| **Prüfung** | Uhr und Zeitbalken fest oben, Hinweise bei fünf Minuten und einer Minute. Der Fortschritt zeigt nur, wie weit man ist, nicht was richtig war. |
+| **Diktat** | Eine Klaviatur oder Notenwerte als Tasten; jede Eingabe steht sofort auf den Linien, ein Pfeil zeigt den nächsten Platz. |
+| **Vierstimmiger Satz** | Partitur mit Funktionen darunter, Taktasten für die gewählte Stimme. Befunde führen zu ihrer Stelle, gleiche stehen zusammen. Fehlende Töne bleiben leer, ohne Pausenzeichen. |
+| **Chor** | Vier Stimmen untereinander wie in einer Partitur. Beim Singen bleiben nur die eigenen Noten und vier Vorzähler auf der Bühne, danach zeigt jede Note ihren Verlauf. |
+| **Zeitreise** | Ein Band durch die Epochen, jede in der Notenschrift ihrer Zeit; die fünfte Linie kommt nach dem Mittelalter dazu. Beim Hören läuft die gelbe Note in der alten und der heutigen Schreibweise mit. |
+| **Stufe 5** | Übersicht nach Einheiten, ein angefangener Durchgang steht oben auf der Bühne. |
+
+## Bausteine
+
+Neue Seiten setzen sich aus diesen Teilen zusammen. Alles aus `packages/ui` und die wichtigsten Teile der App zeigt die Galerie.
+
+| Aufgabe | Bausteine |
+|---|---|
+| Seite | `Page` (mit `pinned` für alles, was oben stehen bleibt), `SubPage`, `Section`, `Grid`, `Columns`, `SideColumn` |
+| Bühne | `StagePanel`, `BannerStage` (Notenband mit eigenen Noten), `RestStage` (unterbrochen), `ResultStage` (Ergebnis), `ListenStage` (Höraufgabe), `AccountStage` (braucht ein Konto) |
+| Tasten | `Button`, `KeyCard`, `ChoiceKeys` (Antworten), `TimeKeys` (Dauer), `TopicTile` (Bereich öffnen), `StageKey` (ruhige Taste auf der Bühne), `SettingKey` (Symbol), `Segments` |
+| Feste Leiste | `Docked`, `StartDock` (Start), `StepDock` (Blättern), `CheckDock` und `FeedbackDock` (Aufgabe) |
+| Noten | `ScoreFit` (passt sich ein), `ExampleMedia` (Lernbeispiel mit Klang), `ListenScore` (Notenbild mit Hörtaste daneben), `FollowedScore` (mitlaufende Markierung), `ColumnStaff` (eine Eingabe je Spalte), `GrandScore` (vier Stimmen), `NoteNames`, `StaffRibbon` |
+| Lauf | `HudRow`, `GameClock`, `TimeBar`, `ScoreCount`, `Lives`, `TaskProgress` |
+| Meldungen | `FeedbackBanner` (richtig, falsch, gezeigt), `ProblemCard`, `ProblemLine`, `WaitNote` (es dauert noch), `BottomSheet` für Rückfragen |
+
+- **Texte nennen nur, was die Fassung enthält.** Was zu Tutor, Ligen und anderen abschaltbaren Bereichen gehört, steht hinter `enabledInRelease`.
+- **Rückfragen** stehen in einem Blatt. Weitermachen ist die große Taste, der Schritt mit Folgen die flache.
+- **Kürzere Ansicht am Handy:** Nebentasten wie „Rückgängig“ werden zu Symbolen mit demselben Namen für den Screenreader.
+- **Schwarze Tasten** sind beim Spielen mindestens 24 pt breit, auch zwischen schmalen weißen (WCAG 2.5.8).
+- **Tastaturfokus:** Der Rahmen steht im Web außen (`tools/brand/page.mjs`). Er liegt innen, wo ihn eine Kante abschneidet oder der Nachbar verdeckt: bei Zeilen in Karten (`focusInside`), scrollbaren Bereichen (`scrollStop`) und in der Navigation. Klaviertasten haben einen doppelten Rahmen, weil sie weiß, schwarz, violett oder gelb sein können. `quality.spec.mjs` vergleicht an jedem Halt das Bild mit und ohne Rahmen. Setzt das Programm den Fokus, dann nur über `focusOn`: Der Rahmen erscheint, wenn zuletzt die Tastatur benutzt wurde, nach einem Mausklick bleibt er weg. Safari gibt angeklickten Tasten keinen Fokus und würde ihn sonst zeichnen.
+
+## Website
+
+Die Startseite unter `/about/` verwendet dieselben Regeln: eine Bühne, Tasten, Notenband, Gelb für „hier geht es weiter“. Farben, Maße und Dauer kommen als CSS-Variablen aus den Tokens, die Zeichnungen aus `packages/ui/src/ribbon.ts`. Aufbau, Bilder und Befehle stehen in [store-auftritt-und-website.md](store-auftritt-und-website.md).
 
 ## Offen
 

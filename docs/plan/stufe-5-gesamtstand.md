@@ -1,5 +1,7 @@
 # P4.19 – Stufe 5 als zusammenhängender interner Gesamtentwurf
 
+**Oberfläche vom 25.12.2026** ([ADR 0098](../decisions/0098-erscheinungsbild-in-allen-bereichen.md)): Die Übersicht ordnet die 24 Lektionen nach Einheiten, ein angefangener Durchgang steht oben auf der Bühne. Einführung, Aufgaben und Ergebnis verwenden dieselben Bausteine wie der Lernpfad. Speicherung, Wiederaufnahme, Verwerfen und die Sieben-Tage-Grenze sind unverändert.
+
 **Technischer Nachtrag vom 14.11.2026 (noch nicht integriert):** [Cantus-Schlussvarianten](kontrapunkt-schlussvarianten.md), ADR 0082, ergänzt einen neutralen Konventionshinweis und konkrete Schluss-Erklärungen aus dem zweiten System in DE/en-US/en-GB. Aktuell 11 aufsteigende und 13 absteigende Cantus-Schlüsse; der Rohbericht nennt zwölf Varianten. Generator/Musik/Wertung bleiben identisch, Katalog 31 und Vorschau-Engine 2 erhalten. Der folgende Abschnitt beschreibt den Vorgängerstand. Technische P4-Vorarbeit vor formaler Freigabe, alles Entwurf; keine neue Fach-/Primärquellenfreigabe, Veröffentlichung oder Main-Integration. P4.01 bis F14/Recht zurückgestellt.
 
 Stand: 03.11.2026 · Branch `codex/level-five-complete-draft` · eigenständige Basis `main` bei `f7bc15d`.
@@ -37,7 +39,7 @@ Die drei Lektionen jeder Einheit haben eigene, konkrete Titel und Zielfähigkeit
 
 Die Musikkulturen-Einführung verwendet weiterhin ausschließlich quellenkritische Aussagen und ausdrücklich westliche Vergleichsmodelle. Die späteren Lektionen beziehen zusätzlich die bereits vorhandenen Grundlagen zu Ort/Zeit/Anlass/Urheberschaft sowie Beobachtung/Metadaten/Deutung/Unsicherheit ein. Es werden keine neuen traditionellen Skalen oder vermeintlichen Originalaufnahmen eingeführt.
 
-Lokal in einer Preview: **Üben → Stufe-5-Entwurf öffnen** oder `/level-five`. Alle 24 Lektionen sind für die interne Vorschau wählbar. Einführung, Beispiele, Aufgaben, Hinweise, veränderte Fehlerwiederholung, Abschluss, bestätigte Speicherung, Reload und gezieltes Verwerfen bleiben verbunden. Teilweise ausgefüllte Zuordnungen werden ebenfalls wiederaufgenommen und sind im eigenen Datenschutzexport enthalten. Der Vorschauablauf erzeugt keine Lernnachweise, Ratings, XP oder Synchronisierung. Der reguläre Lernpfad behält seine eigenen Freischaltregeln.
+Lokal in einer Preview: **Üben → Stufe 5: Kontrapunkt und Analyse** oder `/level-five`. Alle 24 Lektionen sind für die interne Vorschau wählbar. Einführung, Beispiele, Aufgaben, Hinweise, veränderte Fehlerwiederholung, Abschluss, bestätigte Speicherung, Reload und gezieltes Verwerfen bleiben verbunden. Teilweise ausgefüllte Zuordnungen werden ebenfalls wiederaufgenommen und sind im eigenen Datenschutzexport enthalten. Der Vorschauablauf erzeugt keine Lernnachweise, Ratings, XP oder Synchronisierung. Der reguläre Lernpfad behält seine eigenen Freischaltregeln.
 
 ### Versionswechsel
 

@@ -27,3 +27,8 @@ export function stemUp(index: number): boolean {
 /** G-Schlüssel (SMuFL U+E050); sein Ursprung liegt auf der g¹-Linie, zwei Schritte über e¹. */
 export const G_CLEF = '\uE050';
 export const G_CLEF_POSITION = 2;
+/** F-Schlüssel (SMuFL U+E062); sein Ursprung liegt auf der f-Linie, sechs Schritte über G. */
+export const F_CLEF = '\uE062';
+export const F_CLEF_POSITION = 6;
+/** Kreuz (SMuFL U+E262) */
+export const SHARP = '\uE262';

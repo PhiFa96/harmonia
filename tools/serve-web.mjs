@@ -19,6 +19,7 @@ const mime = {
   '.mp4': 'video/mp4',
   '.png': 'image/png',
   '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.ico': 'image/x-icon',
   '.svg': 'image/svg+xml',
   '.webmanifest': 'application/manifest+json',

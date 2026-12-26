@@ -12,7 +12,7 @@ Alle Beispiele der Lektionen sind eigene Lehrbilder. Lernende hören damit nie, 
 1. Unter „Üben“ gibt es den Bereich **„Echte Stücke hören“** mit fünf kurzen Ausschnitten: „Ode an die Freude“ (Beethoven), „Der Lindenbaum“ (Schubert), „Lascia ch'io pianga“ (Händel), Sonate KV 545 (Mozart) und der Choral BWV 244/54 (Bach).
 2. Das Notenbild läuft beim Hören mit. Tempo und, bei Mozart und Bach, einzelne Stimmen sind wählbar. Zu jedem Stück gibt es zwei oder drei Hörhinweise, die ihre Stelle direkt abspielen.
 3. Die Stücke sind Angebote ohne Wertung: keine XP, kein Lernnachweis, keine Speicherung, keine Änderung an Katalog, Prüfwerten oder Freigaben.
-4. `followPlan` berechnet die Mitlesestellen aus Partitur und Layout. Die neue Layout-Option `alignStaves` setzt gleichzeitige Töne mehrerer Systeme genau untereinander, wählt den Systemabstand nach dem Inhalt und rückt bei einer Sekunde zwischen zwei Stimmen die untere zur Seite. Sie ist nur hier eingeschaltet; ohne sie bleibt jedes bestehende Notenbild gleich.
+4. `followPlan` berechnet die Mitlesestellen aus Partitur und Layout. Die neue Layout-Option `alignStaves` setzt gleichzeitige Töne mehrerer Systeme genau untereinander, wählt den Systemabstand nach dem Inhalt und rückt bei einer Sekunde zwischen zwei Stimmen die untere zur Seite. Sie ist nur hier eingeschaltet; ohne sie bleibt jedes bestehende Notenbild gleich. Nachtrag vom 25.12.2026: Einführungskarten und Artikel schalten sie ebenfalls ein, weil dort beim Abspielen dieselbe gelbe Markierung mitläuft. Das ändert nur Beispiele mit mehreren Systemen, alle in den nicht veröffentlichten Stufen 3 bis 5; Bilder in Aufgaben bleiben gleich.
 
 ## Rechte
 

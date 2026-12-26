@@ -13,6 +13,7 @@ const mockTask = jest.fn<null, [TaskProps]>(() => null);
 jest.mock('@/components/use-exercise-playback', () => ({
   useExercisePlayback: () => ({
     playing: false,
+    startedAt: null,
     heard: false,
     error: false,
     play: mockPlay,

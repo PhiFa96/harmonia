@@ -55,6 +55,8 @@ export function ProfileHero() {
   const name = useProfile((s) => (s.scope === owner ? s.data?.settings.displayName : null));
   if (!data) return null;
   const initial = name ? Array.from(name)[0] : undefined;
+  const goal = data.goal ? t(`onboarding.goal_${data.goal}`) : '';
+  const experience = data.experience ? t(`onboarding.experience_${data.experience}`) : '';
   return (
     <StagePanel
       ribbon={RIBBONS[wide ? 'wide' : 'narrow']}
@@ -75,10 +77,10 @@ export function ProfileHero() {
             {name ?? t('profile.yours')}
           </AppText>
           <AppText tone="onHeroMuted">
-            {t('onboarding.profileSummary', {
-              goal: data.goal ? t(`onboarding.goal_${data.goal}`) : '',
-              experience: data.experience ? t(`onboarding.experience_${data.experience}`) : '',
-            })}
+            {wide
+              ? t('onboarding.profileSummary', { goal, experience })
+              : // Auf dem Handy bricht die Zeile immer um, der Trennpunkt hinge dann am Ende.
+                `${goal}\n${experience}`}
           </AppText>
         </View>
       </View>

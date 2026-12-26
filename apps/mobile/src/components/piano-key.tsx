@@ -3,18 +3,21 @@ import { COLORS, RADIUS, SPACE } from '@harmonia/ui';
 import { Icon, MusicText, moveTo, useUiTheme } from '@harmonia/ui/native';
 import type { ReactNode } from 'react';
 import { memo, useEffect } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 
-export type KeyStatus = 'active' | 'correct' | 'wrong';
+/** `now`: der Ton, um den es gerade geht; gelb wie seine Note */
+export type KeyStatus = 'active' | 'correct' | 'wrong' | 'now';
 
 /** Weiße Tasten bleiben auch im Dunkelmodus weiß: Ein Klavier hat nur ein Erscheinungsbild. */
 export const PIANO_COLORS = COLORS.light;
 
 /** So tief sinkt eine gedrückte Taste (pt); ihre dunkle Kante verschwindet dabei fast ganz. */
-const TRAVEL = 4;
+export const KEY_TRAVEL = 4;
 /** Schmaler passt kein Tonname mehr auf eine schwarze Taste (pt). */
 const LABEL_WIDTH = 26;
+
+const STATUS_ICONS = { active: 'target', correct: 'check', wrong: 'close', now: 'note' } as const;
 
 interface Props {
   readonly pianoKey: PianoKey;
@@ -48,8 +51,16 @@ export const MARKED_KEY: KeyLook = {
   text: PIANO_COLORS.onPrimary,
 };
 
+/** Klingt gerade beim Abspielen eines Beispiels: gelb wie die Note auf dem Band */
+export const SOUNDING_KEY: KeyLook = {
+  face: PIANO_COLORS.accent,
+  edge: PIANO_COLORS.accentEdge,
+  text: PIANO_COLORS.onAccent,
+};
+
 function keyLook({ held, selected, status, pianoKey }: Props): KeyLook {
   const c = PIANO_COLORS;
+  if (status === 'now') return SOUNDING_KEY;
   if (held) return MARKED_KEY;
   if (status === 'correct') return { face: c.success, edge: c.successEdge, text: c.onSuccess };
   if (status === 'wrong') return { face: c.danger, edge: c.dangerEdge, text: c.onDanger };
@@ -87,14 +98,15 @@ export const KeyboardKey = memo(function KeyboardKey(props: Props) {
     pressed.value = moveTo(held ? 1 : 0, 'firm', reduceMotion);
   }, [held, pressed, reduceMotion]);
   const animation = useAnimatedStyle(() => ({
-    transform: [{ translateY: reduceMotion ? 0 : pressed.value * TRAVEL }],
+    transform: [{ translateY: reduceMotion ? 0 : pressed.value * KEY_TRAVEL }],
   }));
   const look = keyLook(props);
-  const mark = status === 'correct' ? 'check' : status === 'wrong' ? 'close' : 'target';
+  const mark = status ? STATUS_ICONS[status] : 'target';
   return (
     <Animated.View style={[styles.key, { left, width, height, zIndex: black ? 2 : 1 }, animation]}>
       <Pressable
         testID={`piano-key-${String(midi)}`}
+        {...(Platform.OS === 'web' ? { dataSet: { focus: 'key' } } : {})}
         role="button"
         aria-label={spoken}
         aria-pressed={held || selected}
@@ -133,7 +145,7 @@ const styles = StyleSheet.create({
     flex: 1,
     borderWidth: 1,
     borderTopWidth: 0,
-    borderBottomWidth: TRAVEL + 1,
+    borderBottomWidth: KEY_TRAVEL + 1,
     borderBottomLeftRadius: RADIUS.mark,
     borderBottomRightRadius: RADIUS.mark,
     justifyContent: 'flex-end',

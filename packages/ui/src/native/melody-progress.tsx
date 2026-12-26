@@ -58,7 +58,9 @@ export function MelodyProgress({ steps, current, label, valueText, style }: Melo
   const spacing = steps.length > 1 ? (width - LEFT - RIGHT) / (steps.length - 1) : 0;
   const at = (index: number) => LEFT + index * spacing;
   // Bis zur aktuellen Note sind die Linien gespielt; erst nach der letzten bis zum Schlussstrich.
-  const played = done >= steps.length ? width : at(Math.min(current, steps.length - 1));
+  // Endet ein Durchgang vorzeitig, bleibt der Strich bei der letzten gespielten Note stehen.
+  const reached = current < steps.length ? current : done - 1;
+  const played = done >= steps.length ? width : Math.max(0, at(reached));
   const reach = useSharedValue(played);
   useEffect(() => {
     reach.value = moveTo(played, 'gentle', reduceMotion);

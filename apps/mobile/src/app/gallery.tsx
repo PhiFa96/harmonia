@@ -11,9 +11,7 @@ import {
   generateNote,
   generateKnowledge,
   generateContext,
-  pulseExample,
 } from '@harmonia/exercises';
-import type { Pitch } from '@harmonia/notation';
 import { GrandStaffView, ScoreView } from '@harmonia/notation/native';
 import { grandStaffExample } from '@harmonia/notation';
 import { parseScore } from '@harmonia/notation';
@@ -55,20 +53,31 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useLocale } from '@/i18n';
 import { useSettings } from '@/state/settings';
+import type { BillingOffer } from '@/billing/model';
 import { BannerStage, BannerTitle } from '@/components/banner-stage';
 import { EntryCard } from '@/components/entry-card';
+import { ExampleMedia } from '@/components/example-media';
+import { FreePlayStage } from '@/components/free-play-stage';
+import { GalleryBlocks } from '@/components/gallery-blocks';
 import { InputKey } from '@/components/input-key';
+import { LeagueLevels } from '@/components/league-levels';
+import { LeagueStage } from '@/components/league-stage';
 import { ListenStage } from '@/components/listen-stage';
 import { PlanCard } from '@/components/plan-card';
+import { PlanDock } from '@/components/plan-dock';
+import { PlanKeys } from '@/components/plan-keys';
 import { RestStage } from '@/components/rest-stage';
 import { ResultStage } from '@/components/result-stage';
 import { RhythmPad } from '@/components/rhythm-pad';
 import { CheckDock } from '@/components/task-dock';
+import { TopicTile } from '@/components/topic-tile';
+import type { ExampleSource } from '@/components/use-example';
+import { useExample } from '@/components/use-example';
+import { useFreePlay } from '@/components/use-free-play';
 import type { RhythmPhase } from '@/components/use-rhythm-recording';
 import { PianoKeyboard } from '@/components/piano-keyboard';
 import { KeyboardExample } from '@/components/keyboard-example';
 import { DurationQuestion } from '@/components/duration-question';
-import { PulseExample } from '@/components/pulse-example';
 import { ExerciseChoices } from '@/components/exercise-choices';
 import { PathUnits } from '@/components/path-units';
 import { currentStep } from '@/state/current-step';
@@ -86,7 +95,10 @@ const VARIANTS: readonly TextVariant[] = [
   'footnote',
   'overline',
 ];
-const KEYBOARD_EXAMPLE = parseScore('treble | 4/4 | C4/2 E4/2');
+const KEYBOARD_EXAMPLE: ExampleSource = {
+  score: 'treble | 4/4 | C4/4 C#4/4 (E4 G4)/2',
+  keyboard: { first: 60, last: 72 },
+};
 const SCALE_EXAMPLE = parseScore('treble | 4/4 | C4/4 D4/4 E4/4 F4/4 | G4/4 A4/4 B4/4 C5/4');
 const GRAND_EXAMPLE = grandStaffExample({ letter: 'C', alter: 0, octave: 4 }, 'bass');
 const REGISTER_EXAMPLE = parseScore('treble | 4/4 | C4/2 C5/2');
@@ -107,6 +119,23 @@ const PATH_EXAMPLE = (() => {
     ['rhythm.l1.pulse'],
   ).slice(0, 5);
 })();
+
+/** Erdachte Preise, nur für die Darstellung */
+const PLAN_MONTHLY = {
+  id: 'monthly',
+  tier: 'premium',
+  period: 'monthly',
+  price: '4,00 €',
+  amount: { value: 4, currency: 'EUR' },
+} as const;
+const PLAN_ANNUAL = {
+  id: 'annual',
+  tier: 'premium',
+  period: 'annual',
+  price: '30,00 €',
+  amount: { value: 30, currency: 'EUR' },
+} as const;
+const PLAN_EXAMPLES: readonly BillingOffer[] = [PLAN_MONTHLY, PLAN_ANNUAL];
 
 function GalleryScreen() {
   const { t } = useTranslation();
@@ -173,9 +202,7 @@ function GalleryScreen() {
               <GrandStaffView score={GRAND_EXAMPLE} color={COLORS[scheme].text} />
             </Section>
             <Section title={t('gallery.keyboardExample')}>
-              <Card>
-                <KeyboardExample score={KEYBOARD_EXAMPLE} range={{ first: 60, last: 72 }} />
-              </Card>
+              <PlayingExample source={KEYBOARD_EXAMPLE} />
               <Card>
                 <KeyboardExample
                   score={REGISTER_EXAMPLE}
@@ -186,16 +213,13 @@ function GalleryScreen() {
             </Section>
             <Section title={t('gallery.pulseExample')}>
               {[2, 3, 4].map((count) => (
-                <Card key={count}>
-                  <PulseExample
-                    item={pulseExample(
-                      parseScore(
-                        `treble | ${String(count)}/4 | ${Array.from({ length: count }, () => 'G4/4').join(' ')}`,
-                      ),
-                      84,
-                    )}
-                  />
-                </Card>
+                <PlayingExample
+                  key={count}
+                  source={{
+                    score: `treble | ${String(count)}/4 | ${Array.from({ length: count }, () => 'G4/4').join(' ')}`,
+                    pulse: { bpm: 84 },
+                  }}
+                />
               ))}
             </Section>
             <Section title={t('gallery.durationSymbols')}>
@@ -213,6 +237,7 @@ function GalleryScreen() {
               )}
             </Section>
             <Answers />
+            <GalleryBlocks />
           </View>
         </ScrollView>
       </UiProvider>
@@ -300,6 +325,7 @@ function Scale() {
 function Entries() {
   const { t } = useTranslation();
   const [period, setPeriod] = useState<'monthly' | 'annual'>('monthly');
+  const plan = period === 'monthly' ? PLAN_MONTHLY : PLAN_ANNUAL;
   return (
     <Section title={t('gallery.card')}>
       <EntryCard
@@ -308,6 +334,12 @@ function Entries() {
         title={t('gallery.card')}
         text={t('gallery.cardText')}
         action={t('gallery.primary')}
+        onPress={() => undefined}
+      />
+      <TopicTile
+        icon="keyboard"
+        title={t('gallery.tiles')}
+        text={t('gallery.cardText')}
         onPress={() => undefined}
       />
       <Segments
@@ -327,6 +359,24 @@ function Entries() {
           { text: t('paywall.course_premium'), included: true },
           { text: t('paywall.tutor_free'), included: false },
         ]}
+      />
+      <PlanKeys
+        offers={PLAN_EXAMPLES}
+        selected={plan.id}
+        onSelect={(id) => {
+          setPeriod(id === PLAN_ANNUAL.id ? 'annual' : 'monthly');
+        }}
+      />
+      <PlanDock
+        price={t(`billing.${period}`, { price: plan.price })}
+        action={{
+          label: t(period === 'monthly' ? 'billing.buyMonthly' : 'billing.buyAnnual', {
+            tier: t('billing.tier_premium'),
+          }),
+          disabled: false,
+          onPress: () => undefined,
+        }}
+        back={{ label: t('paywall.close'), onPress: () => undefined }}
       />
     </Section>
   );
@@ -431,6 +481,11 @@ function Stages() {
         <BannerTitle>{t('gallery.sampleTitle')}</BannerTitle>
         <AppText tone="onHeroMuted">{t('gallery.sampleMuted')}</AppText>
       </BannerStage>
+      <LeagueStage wide={false} tier={3}>
+        <BannerTitle>{t('leagues.level_mf')}</BannerTitle>
+        <AppText tone="onHeroMuted">{t('leagues.place', { rank: 3, size: 21, xp: 240 })}</AppText>
+      </LeagueStage>
+      <LeagueLevels tier={3} />
       <RestStage
         title={t('flow.resumeTitle')}
         text={t('gallery.progressValue', { done: 4, total: 10 })}
@@ -607,6 +662,12 @@ function Feedback() {
       >
         <Button variant="danger" label={t('gallery.danger')} style={styles.grow} />
       </FeedbackBanner>
+      <FeedbackBanner
+        kind="shown"
+        title={t('gallery.sampleTitle')}
+        message={t('gallery.correctMessage')}
+        style={styles.banner}
+      />
     </Section>
   );
 }
@@ -644,10 +705,12 @@ function Lists() {
 
 function Piano() {
   const { t } = useTranslation();
-  const [selected, setSelected] = useState<Pitch>();
+  const play = useFreePlay();
+  const pitch = play.notes[play.shown];
   return (
     <Section title={t('piano.title')}>
-      <PianoKeyboard onPitch={setSelected} {...(selected ? { selected } : {})} />
+      <FreePlayStage play={play} />
+      <PianoKeyboard onPitch={play.press} highlights={pitch ? [{ pitch, kind: 'now' }] : []} />
     </Section>
   );
 }
@@ -709,6 +772,14 @@ function Sheet() {
         />
       </BottomSheet>
     </Section>
+  );
+}
+
+function PlayingExample({ source }: { readonly source: ExampleSource }) {
+  return (
+    <Card style={styles.section}>
+      <ExampleMedia example={useExample(source)} caption="" />
+    </Card>
   );
 }
 

@@ -87,6 +87,7 @@
     "qa:release": "node tools/qa/release.mjs",
     "brand:build": "node tools/brand/build.mjs",
     "website:build": "node tools/storefront/build.mjs",
+    "website:shots": "node tools/storefront/shots.mjs",
     "store:prepare": "node tools/storefront/prepare.mjs",
     "store:capture": "node tools/storefront/capture.mjs",
     "check:storefront": "node tools/storefront/check.mjs",

@@ -49,7 +49,7 @@ export function renderGuide(locale, contact = null) {
   const t = messages[locale];
   if (!t) throw Error('Unknown beta guide locale');
   const e = escapeHtml;
-  return `<!doctype html><html lang="${locale}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><title>Harmonia · ${e(t.label)}</title><link rel="stylesheet" href="/about/styles.css"><link rel="stylesheet" href="/beta/styles.css"><body><header class="site-header"><a href="/" class="brand">Harmonia</a><nav aria-label="Language">${Object.keys(
+  return `<!doctype html><html lang="${locale}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><title>Harmonia · ${e(t.label)}</title><link rel="stylesheet" href="/about/styles.css"><link rel="stylesheet" href="/beta/styles.css"><body><header><a href="/" class="brand"><img src="/about/assets/icon.svg" width="40" height="40" alt=""><span>Harmonia</span></a><nav class="languages" aria-label="Language">${Object.keys(
     messages,
   )
     .map(
@@ -64,7 +64,7 @@ export function buildGuides(root, contact) {
   mkdirSync(join(root, 'beta'), { recursive: true });
   writeFileSync(
     join(root, 'beta', 'styles.css'),
-    '.beta-main{max-width:var(--content-width)}.beta-main>section{padding-block:var(--space-xxl)}.beta-main h1{font-size:clamp(var(--title1),6vw,var(--display))}.beta-main p,.beta-main li{max-width:65ch}.beta-main ol{padding-inline-start:var(--space-xl)}.beta-main .button{margin-block-start:var(--space-l)}',
+    'header{justify-content:space-between}.beta-main{max-width:var(--content-width)}.beta-main>section{padding-block:var(--space-xxl)}.beta-main h1{font-size:clamp(var(--title1),6vw,var(--display))}.beta-main h2{font-size:var(--title1)}.beta-main p,.beta-main li{max-width:65ch}.beta-main ol{padding-inline-start:var(--space-xl)}.beta-main .button{margin-block-start:var(--space-l)}',
   );
   for (const locale of Object.keys(messages)) {
     writeFileSync(join(root, 'beta', locale + '.html'), renderGuide(locale, contact));

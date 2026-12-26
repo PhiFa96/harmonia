@@ -17,9 +17,11 @@ import { getAccessRepository } from './storage.ts';
 export const useAccess = create<{
   owner: string;
   status: AccessStatus | null;
+  /** Letzter gespeicherter Stand. Er wird nur angezeigt, bis die Prüfung fertig ist, und entscheidet nichts. */
+  last: AccessStatus | null;
   loading: boolean;
   error: boolean;
-}>(() => ({ owner: 'guest', status: null, loading: true, error: false }));
+}>(() => ({ owner: 'guest', status: null, last: null, loading: true, error: false }));
 export const accessOwner = () => {
   const user = useAuthState.getState().session?.user;
   return user && !user.is_anonymous ? user.id : 'guest';
@@ -51,12 +53,29 @@ async function request(path: string, body?: unknown) {
   if (owner !== accessOwner()) throw new Error('Access identity');
   return data;
 }
+type AccessRepository = Awaited<ReturnType<typeof getAccessRepository>>;
+/** Zuletzt gespeicherter Stand. Bei Gästen lädt die Energie hier weiter auf, bei Konten rechnet der Server. */
+async function savedStatus(repo: AccessRepository, owner: string) {
+  try {
+    const saved = await repo.status(owner);
+    return saved && owner === 'guest'
+      ? await repo.guestStatus(saved.policy, Date.now(), saved.revision)
+      : saved;
+  } catch {
+    // Ein unlesbarer alter Stand darf die Prüfung nicht aufhalten, sie ersetzt ihn gleich.
+    return null;
+  }
+}
 export async function refreshAccess() {
   const owner = accessOwner(),
     token = ++generation;
   useAccess.setState({ owner, loading: true, error: false });
   try {
     const repo = await getAccessRepository();
+    if (!useAccess.getState().status) {
+      const last = await savedStatus(repo, owner);
+      if (token === generation && owner === accessOwner()) useAccess.setState({ last });
+    }
     let status: AccessStatus;
     if (owner === 'guest') {
       let policy = DEFAULT_ACCESS_POLICY,
@@ -97,7 +116,7 @@ export function initializeAccess() {
   if (previous !== key) {
     previous = key;
     generation++;
-    useAccess.setState({ owner, status: null, loading: true, error: false });
+    useAccess.setState({ owner, status: null, last: null, loading: true, error: false });
     void refreshAccess();
   }
 }

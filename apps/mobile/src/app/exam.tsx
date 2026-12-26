@@ -1,9 +1,4 @@
-import { releaseRoute } from '@/components/release-route';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import type { ViewInstance, ScrollViewInstance } from 'react-native';
-import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
-import { router, Stack, useFocusEffect, usePreventRemove } from 'expo-router';
-import { useTranslation } from 'react-i18next';
+import type { ExamRun, ExamTemplateId } from '@harmonia/content';
 import {
   answerExam,
   availableExamTemplates,
@@ -13,31 +8,37 @@ import {
   finishExam,
   skipExamAural,
 } from '@harmonia/content';
-import type { ExamRun, ExamTemplateId } from '@harmonia/content';
 import { catalogue, examTemplates } from '@harmonia/content/catalogue';
 import { currentItem, exercisePrompt } from '@harmonia/exercises';
-import { LAYOUT, SPACE } from '@harmonia/ui';
-import { AppText, Button, Card } from '@harmonia/ui/native';
-import { ExerciseTask } from '@/components/exercise-task';
-import { useContentText } from '@/content/use-content-text';
-import { useLocale } from '@/i18n';
-import { useLearningState } from '@/state/learning';
+import { AppText, BottomSheet, Button } from '@harmonia/ui/native';
+import { router, useFocusEffect, usePreventRemove } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { ScrollViewInstance, ViewInstance } from 'react-native';
+import { AccessibilityInfo, Platform } from 'react-native';
 
-function timeLabel(ms: number): string {
-  const seconds = Math.ceil(Math.max(0, ms) / 1000);
-  return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
-}
+import { ExamHud } from '@/components/exam-hud';
+import { ExamLobby } from '@/components/exam-lobby';
+import { ExamResult } from '@/components/exam-result';
+import { ExerciseTask } from '@/components/exercise-task';
+import { focusOn } from '@/components/focus-on';
+import { Page } from '@/components/page';
+import { releaseRoute } from '@/components/release-route';
+import { RestStage } from '@/components/rest-stage';
+import { useWide } from '@/components/use-wide';
+import { useLocale } from '@/i18n';
 
 function ExamScreen() {
   const { t } = useTranslation();
   const locale = useLocale();
-  const contentText = useContentText();
-  const path = useLearningState((state) => state.path);
+  const wide = useWide();
+  const [chosen, setChosen] = useState<ExamTemplateId | null>(null);
   const [run, setRun] = useState<ExamRun | null>(null);
   const [answer, setAnswer] = useState<string | null>(null);
   const [now, setNow] = useState(Date.now);
   const [error, setError] = useState(false);
-  const [confirmSubmit, setConfirmSubmit] = useState(false);
+  /** Welcher Schritt gerade noch einmal bestätigt wird, weil er Punkte kostet */
+  const [asking, setAsking] = useState<'submit' | 'skip' | null>(null);
   const [paused, setPaused] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const repeatExit = useRef<(() => void) | null>(null);
@@ -45,6 +46,7 @@ function ExamScreen() {
   const question = useRef<ViewInstance>(null);
   const resultHeading = useRef<ViewInstance>(null);
   const templates = availableExamTemplates(catalogue, examTemplates);
+  const template = templates.find((entry) => entry.id === chosen) ?? templates[0];
   const item = run ? currentItem(run.session) : undefined;
   const index = run?.session.index;
   const active = run && run.endedAt === undefined;
@@ -63,13 +65,12 @@ function ExamScreen() {
 
   useFocusEffect(
     useCallback(() => {
-      if (!active || !item) return;
+      if (!active || !item || paused) return;
       scroll.current?.scrollTo({ y: 0, animated: false });
       const prompt = exercisePrompt(item, locale);
-      if (Platform.OS === 'web')
-        (question.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+      if (Platform.OS === 'web') focusOn(question.current);
       else if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(prompt);
-    }, [active, index, item, locale]),
+    }, [active, index, item, locale, paused]),
   );
 
   // Zurück-Geste, Android-Zurücktaste, Tab- und Browserwechsel verwerfen einen laufenden Durchgang
@@ -103,16 +104,6 @@ function ExamScreen() {
     else router.replace('/');
   }, [leaving]);
 
-  const remaining = run && active ? run.deadlineAt - now : undefined;
-  const warning =
-    remaining === undefined || remaining <= 0
-      ? undefined
-      : remaining <= 60_000
-        ? 1
-        : remaining <= 300_000
-          ? 5
-          : undefined;
-
   function start(id: ExamTemplateId) {
     try {
       const instant = Date.now();
@@ -120,9 +111,8 @@ function ExamScreen() {
       setNow(instant);
       setAnswer(null);
       setError(false);
-      setConfirmSubmit(false);
+      setAsking(null);
       setPaused(false);
-      scroll.current?.scrollTo({ y: 0, animated: false });
     } catch {
       setError(true);
     }
@@ -135,8 +125,8 @@ function ExamScreen() {
   // damit besonders ein Fristablauf mitten in der Antwort nicht unbemerkt bleibt.
   useEffect(() => {
     if (!result || !endKey) return;
-    if (Platform.OS === 'web')
-      (resultHeading.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+    scroll.current?.scrollTo({ y: 0, animated: false });
+    if (Platform.OS === 'web') focusOn(resultHeading.current);
     else
       AccessibilityInfo.announceForAccessibility(
         t('exam.resultAnnouncement', {
@@ -147,223 +137,170 @@ function ExamScreen() {
       );
     // Nur beim Übergang in den Endzustand; Sprachwechsel ändert die Ansage nicht erneut.
   }, [ended]);
+
+  if (!run)
+    return (
+      <ExamLobby
+        templates={templates}
+        selected={template}
+        onSelect={setChosen}
+        failed={error}
+        onStart={() => {
+          if (template) start(template.id);
+        }}
+      />
+    );
+  if (ended)
+    return (
+      <Page ref={scroll} title={t('exam.title')} spread>
+        <ExamResult
+          run={run}
+          titleRef={resultHeading}
+          onAgain={() => {
+            setRun(null);
+          }}
+        />
+      </Page>
+    );
+  const count = run.session.items.length;
+  const name = t(`exam.template_${run.template.id}`);
   return (
-    <ScrollView ref={scroll} contentContainerStyle={styles.container}>
-      <Stack.Screen options={{ headerShown: true, title: t('exam.title') }} />
-      <View style={styles.content}>
-        {error ? <AppText role="alert">{t('exam.unavailable')}</AppText> : null}
-        {!run ? (
-          <>
-            <AppText variant="title1">{t('exam.title')}</AppText>
-            <AppText>{t('exam.intro')}</AppText>
-            {templates.length === 0 ? <AppText>{t('exam.unavailable')}</AppText> : null}
-            {templates.map((template) => (
-              <Card key={template.id}>
-                <View style={styles.card}>
-                  <AppText variant="title3">{t(`exam.template_${template.id}`)}</AppText>
-                  <AppText>
-                    {t('exam.templateDetails', {
-                      count: template.questions.length,
-                      minutes: template.minutes,
-                      points: template.questions.length * template.pointsPerQuestion,
-                    })}
-                  </AppText>
-                  <Button
-                    label={t('exam.start')}
-                    onPress={() => {
-                      start(template.id);
-                    }}
-                  />
-                </View>
-              </Card>
-            ))}
-          </>
-        ) : result ? (
-          <>
-            <View ref={resultHeading} tabIndex={-1} accessible>
-              <AppText variant="title1">{t('exam.result')}</AppText>
-            </View>
-            <AppText>{t(`exam.end_${endKey ?? 'submitted'}`)}</AppText>
-            {result.unanswered > 0 ? (
-              <AppText>{t('exam.unanswered', { count: result.unanswered })}</AppText>
-            ) : null}
-            <Card>
-              <View style={styles.card}>
-                <AppText variant="title2">
-                  {t('exam.points', { points: result.points, maximum: result.maxPoints })}
-                </AppText>
-                {result.areas.map((area) => (
-                  <AppText key={area.area}>
-                    {t(`exam.area_${area.area}`)}:{' '}
-                    {t('exam.areaPoints', {
-                      points: area.points,
-                      maximum: area.maxPoints,
-                      correct: area.correct,
-                      count: area.total,
-                    })}
-                  </AppText>
-                ))}
-              </View>
-            </Card>
-            <AppText variant="title3">{t('exam.recommendations')}</AppText>
-            {result.recommendations.length === 0 ? (
-              <AppText>{t('exam.noRecommendations')}</AppText>
-            ) : (
-              result.recommendations.map((id) => {
-                const lesson = catalogue.lessons.find((entry) => entry.id === id);
-                const status = path
-                  .flatMap((unit) => unit.lessons)
-                  .find((entry) => entry.id === id)?.status;
-                return (
-                  <Card key={id}>
-                    <View style={styles.card}>
-                      <AppText>{lesson ? contentText(lesson.titleKey) : id}</AppText>
-                      {status && status !== 'locked' ? (
-                        <Button
-                          variant="secondary"
-                          label={t('exam.openLesson')}
-                          onPress={() => {
-                            router.push({ pathname: '/lesson', params: { id } });
-                          }}
-                        />
-                      ) : (
-                        <>
-                          <AppText tone="muted">{t('exam.lockedLesson')}</AppText>
-                          <Button
-                            variant="secondary"
-                            label={t('exam.openPath')}
-                            onPress={() => {
-                              router.dismissTo('/');
-                            }}
-                          />
-                        </>
-                      )}
-                    </View>
-                  </Card>
-                );
-              })
-            )}
-            <Button
-              label={t('exam.newExam')}
-              onPress={() => {
-                setRun(null);
-                setConfirmSubmit(false);
-              }}
-            />
-          </>
-        ) : item && paused ? (
-          <Card>
-            <View style={styles.card}>
-              <AppText variant="title2" role="heading">
-                {t('exam.leaveTitle')}
-              </AppText>
-              <AppText>{t('exam.leaveHint')}</AppText>
-              <AppText>{t('exam.remaining', { time: timeLabel(run.deadlineAt - now) })}</AppText>
+    <Page
+      ref={scroll}
+      // Am Handy bleibt neben dem Pfeil nur Platz für den Namen der Prüfung.
+      title={wide ? `${t('exam.title')} · ${name}` : name}
+      headerSpread
+      pinned={<ExamHud remaining={run.deadlineAt - now} total={run.deadlineAt - run.startedAt} />}
+    >
+      {paused ? (
+        <>
+          <RestStage
+            title={t('exam.leaveTitle')}
+            text={t('exam.leaveHint')}
+            progress={run.session.index / count}
+            action={
               <Button
+                variant="hero"
                 label={t('exam.leaveContinue')}
                 onPress={() => {
                   setPaused(false);
                   repeatExit.current = null;
                 }}
               />
-              <Button
-                variant="secondary"
-                label={t('exam.leaveConfirm')}
-                onPress={() => {
-                  setLeaving(true);
-                }}
-              />
-            </View>
-          </Card>
-        ) : item ? (
-          <>
-            <AppText variant="title2">
-              {t('exam.remaining', { time: timeLabel(run.deadlineAt - now) })}
-            </AppText>
-            {warning ? (
-              <AppText role="status" aria-live="polite">
-                {t(`exam.timeWarning_${String(warning)}` as 'exam.timeWarning_1')}
-              </AppText>
-            ) : null}
-            <AppText tone="muted">{t('exam.noHints')}</AppText>
-            <AppText variant="title3">
-              {t(`exam.area_${run.template.questions[run.session.index]?.area ?? 'theory'}`)}
-            </AppText>
-            <ExerciseTask
-              key={run.session.index}
-              hintsAllowed={false}
-              resultsHidden
-              scrollAfterCheck={false}
-              session={run.session}
-              item={item}
-              answer={answer}
-              question={question}
-              scroll={scroll}
-              progressText={t('exercise.progress', {
-                current: run.session.index + 1,
-                total: run.session.items.length,
-              })}
-              progressLabel={t('exercise.progressLabel')}
-              hearingPausedText={t('exercise.hearingPaused')}
-              continueLabel={t('exercise.next')}
-              onSelect={setAnswer}
-              onCheck={(value) => {
-                const instant = Date.now();
-                setRun((current) => (current ? answerExam(current, value, instant) : current));
-                setAnswer(null);
-              }}
-              onHint={() => undefined}
-              onSkip={() => {
-                const instant = Date.now();
-                setRun((current) => (current ? skipExamAural(current, instant) : current));
-                setAnswer(null);
-              }}
-              onNext={() => undefined}
-            />
-            {confirmSubmit ? (
-              <Card>
-                <View style={styles.card}>
-                  <AppText>{t('exam.confirmSubmit')}</AppText>
-                  <Button
-                    label={t('exam.confirmYes')}
-                    onPress={() => {
-                      setRun((current) => (current ? finishExam(current, Date.now()) : current));
-                      setConfirmSubmit(false);
-                    }}
-                  />
-                  <Button
-                    variant="secondary"
-                    label={t('exam.continue')}
-                    onPress={() => {
-                      setConfirmSubmit(false);
-                    }}
-                  />
-                </View>
-              </Card>
-            ) : (
-              <Button
-                variant="ghost"
-                label={t('exam.submitEarly')}
-                onPress={() => {
-                  setConfirmSubmit(true);
-                }}
-              />
+            }
+          />
+          <Button
+            variant="ghost"
+            label={t('exam.leaveConfirm')}
+            onPress={() => {
+              setLeaving(true);
+            }}
+          />
+        </>
+      ) : item ? (
+        <>
+          <ExerciseTask
+            key={run.session.index}
+            hintsAllowed={false}
+            resultsHidden
+            scrollAfterCheck={false}
+            session={run.session}
+            item={item}
+            answer={answer}
+            question={question}
+            scroll={scroll}
+            progressText={t('exercise.progress', {
+              current: run.session.index + 1,
+              total: count,
+            })}
+            progressLabel={t('exercise.progressLabel')}
+            progressNote={t(
+              `exam.area_${run.template.questions[run.session.index]?.area ?? 'theory'}`,
             )}
-          </>
-        ) : null}
-      </View>
-    </ScrollView>
+            hearingPausedText={t('exercise.hearingPaused')}
+            continueLabel={t('exercise.next')}
+            checkLabel={t('exam.submitAnswer')}
+            onSelect={setAnswer}
+            onCheck={(value) => {
+              const instant = Date.now();
+              setRun((current) => (current ? answerExam(current, value, instant) : current));
+              setAnswer(null);
+            }}
+            onHint={() => undefined}
+            onSkip={() => {
+              setAsking('skip');
+            }}
+            onNext={() => undefined}
+          />
+          <Button
+            variant="ghost"
+            label={t('exam.submitEarly')}
+            onPress={() => {
+              setAsking('submit');
+            }}
+          />
+        </>
+      ) : null}
+      <Confirmation
+        visible={asking === 'submit'}
+        title={t('exam.submitEarly')}
+        text={t('exam.confirmSubmit')}
+        confirm={t('exam.confirmYes')}
+        onConfirm={() => {
+          setRun((current) => (current ? finishExam(current, Date.now()) : current));
+          setAsking(null);
+        }}
+        onClose={() => {
+          setAsking(null);
+        }}
+      />
+      <Confirmation
+        visible={asking === 'skip'}
+        title={t('exam.skipAural')}
+        text={t('exam.confirmSkip')}
+        confirm={t('exam.skipAural')}
+        onConfirm={() => {
+          const instant = Date.now();
+          setRun((current) => (current ? skipExamAural(current, instant) : current));
+          setAnswer(null);
+          setAsking(null);
+        }}
+        onClose={() => {
+          setAsking(null);
+        }}
+      />
+    </Page>
+  );
+}
+
+/** Rückfrage vor einem Schritt, der Punkte kostet; Weiterarbeiten ist die größere Taste. */
+function Confirmation({
+  visible,
+  title,
+  text,
+  confirm,
+  onConfirm,
+  onClose,
+}: {
+  readonly visible: boolean;
+  readonly title: string;
+  readonly text: string;
+  readonly confirm: string;
+  readonly onConfirm: () => void;
+  readonly onClose: () => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <BottomSheet visible={visible} title={title} closeLabel={t('common.close')} onClose={onClose}>
+      <AppText>{text}</AppText>
+      <Button label={t('exam.continue')} onPress={onClose} />
+      <Button variant="ghost" label={confirm} onPress={onConfirm} />
+    </BottomSheet>
   );
 }
 
 function finishExamIfExpired(run: ExamRun, now: number): ExamRun {
   return now >= run.deadlineAt ? finishExam(run, now) : run;
 }
-
-const styles = StyleSheet.create({
-  container: { padding: LAYOUT.screenPadding, paddingBottom: SPACE.xl },
-  content: { width: '100%', maxWidth: LAYOUT.maxContentWidth, alignSelf: 'center', gap: SPACE.m },
-  card: { gap: SPACE.s },
-});
 
 export default releaseRoute('exam', ExamScreen);

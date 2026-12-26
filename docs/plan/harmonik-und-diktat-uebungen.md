@@ -1,5 +1,7 @@
 # P3.14 – Harmonik- und Diktatübungen
 
+**Eingabe vom 25.12.2026** ([ADR 0098](../decisions/0098-erscheinungsbild-in-allen-bereichen.md)): Beim Diktat steht jede Eingabe sofort als Note auf den Notenlinien, ein Pfeil zeigt den nächsten Platz (`dictation-answer-input.tsx`, `dictationInputScore` in `packages/exercises/src/dictation.ts`). Melodien kommen von der Klaviatur, Rhythmen von Tasten mit Notenwerten. Nach der Wertung ist jede eigene Note als richtig oder falsch markiert, darunter steht das Notenbild der Lösung. Antwortformat und Wertung sind unverändert.
+
 Technischer Stand vom 19.10.2026 auf `codex/p3-14-harmony-dictation-exercises`. Die Übungstypen sind im gemeinsamen Generator, Inhaltsschema, Bewertungsablauf und in der mobilen App verbunden. Der freie Satz „Harmonik und Diktat“ enthält zwölf Aufgaben; veröffentlichte Kurslektionen der Stufen 3–4 folgen erst in P3.15–16.
 
 ## Aufgaben und Bewertung

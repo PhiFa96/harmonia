@@ -72,11 +72,15 @@ test.describe('local authenticated league integration', () => {
         try {
           await backend.restoreSession(page, scenario.locale, session);
           await page.goto('/leagues');
-          const ownRow = page.getByText(de ? /Platz \d+ · Du · \d+ XP/ : /Rank \d+ · You · \d+ XP/);
+          const ownRow = page.getByRole('listitem', {
+            name: de ? /Platz \d+ · Du · \d+ XP/ : /Rank \d+ · You · \d+ XP/,
+          });
           await expect(ownRow).toBeVisible();
           await expect(
             page
-              .getByText(de ? /Platz \d+ · Lernperson \d+ ·/ : /Rank \d+ · Learner \d+ ·/)
+              .getByRole('listitem', {
+                name: de ? /Platz \d+ · Lernperson \d+ ·/ : /Rank \d+ · Learner \d+ ·/,
+              })
               .first(),
           ).toBeVisible();
           await expect(page.getByText('PRIVATE PROFILE NAME', { exact: false })).toHaveCount(0);

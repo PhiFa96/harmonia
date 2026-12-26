@@ -1,27 +1,18 @@
-import type { RibbonNote } from '@harmonia/ui/native';
-import { AppText, Button } from '@harmonia/ui/native';
+import { Button } from '@harmonia/ui/native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import { BannerStage, BannerTitle } from '@/components/banner-stage';
 import { Page } from '@/components/page';
-
-/** Die Melodie bricht ab; die gelbe Note führt zurück. */
-const NOTES: readonly Omit<RibbonNote, 'at'>[] = [
-  { position: 2, accent: true },
-  { position: 4, faint: true },
-  { position: 3, faint: true },
-  { position: 5, faint: true },
-];
+import { StopStage } from '@/components/stop-stage';
 
 export default function NotFoundScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   return (
     <Page title={t('quality.notFound')} titleHidden>
-      <BannerStage
-        notes={NOTES}
-        wide={false}
+      <StopStage
+        title={t('quality.notFound')}
+        text={t('quality.notFoundBody')}
         action={
           <Button
             variant="hero"
@@ -31,10 +22,7 @@ export default function NotFoundScreen() {
             }}
           />
         }
-      >
-        <BannerTitle>{t('quality.notFound')}</BannerTitle>
-        <AppText tone="onHeroMuted">{t('quality.notFoundBody')}</AppText>
-      </BannerStage>
+      />
     </Page>
   );
 }

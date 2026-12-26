@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { audit, onboard } from './helpers.mjs';
+import { audit, onboard, settled } from './helpers.mjs';
 
 const disabled = [
   'tutor',
@@ -39,6 +39,21 @@ for (const locale of ['de-DE', 'en-US', 'en-GB']) {
         await expect(
           page.locator('a[href]').filter({ hasText: /Tutor|Ligen|Leagues/iu }),
         ).toHaveCount(0);
+        // Die Verkaufsfassung nennt nichts, was sie nicht enthält. Nur der Text der freiwilligen Statistik
+        // bleibt, wie er ist: Auf seinen Wortlaut bezieht sich die gespeicherte Einwilligung.
+        for (const [route, words] of [
+          ['profile', /Tutor|Liga|League|\bMax\b/u],
+          ['preferences', /Tutor|Liga|League|\bMax\b/u],
+          ['subscription', /Tutor|Liga|League|\bMax\b/u],
+          ['cancel-subscription', /Tutor|Liga|League|\bMax\b/u],
+          ['legal', /Tutor|Liga|League|\bMax\b/u],
+          ['privacy', /Liga|League|\bMax\b/u],
+        ]) {
+          await page.goto('/' + route);
+          await settled(page);
+          await expect(page.getByRole('heading').first()).toBeVisible();
+          await expect(page.getByText(words)).toHaveCount(0);
+        }
         const notFound =
           locale === 'de-DE' ? 'Diese Seite gibt es nicht.' : 'This page could not be found.';
         for (const route of disabled) {

@@ -5,6 +5,8 @@ import * as SplashScreen from 'expo-splash-screen';
 import { ErrorBoundary } from '@/app/_layout';
 import { i18n } from '@/i18n';
 import { useDeviceState } from '@/state/device';
+import { useLearningState } from '@/state/learning';
+import { useMotivation } from '@/state/motivation';
 import { revealApp as revealWebApp } from '@/start-screen.web';
 
 const hide = jest.mocked(SplashScreen.hide);
@@ -12,6 +14,9 @@ const hide = jest.mocked(SplashScreen.hide);
 beforeEach(async () => {
   hide.mockClear();
   await i18n.changeLanguage('de');
+});
+afterEach(() => {
+  jest.useRealTimers();
 });
 
 it('hält das Startbild, bis die Gerätedaten geladen sind', async () => {
@@ -21,6 +26,44 @@ it('hält das Startbild, bis die Gerätedaten geladen sind', async () => {
   await act(() => {
     useDeviceState.setState({ phase: 'ready' });
   });
+  expect(hide).toHaveBeenCalled();
+});
+
+it('gibt die Startseite erst frei, wenn Lernstand und Tagesziel da sind', async () => {
+  useLearningState.setState({ phase: 'loading', expanded: [] });
+  useMotivation.setState({ phase: 'loading' });
+  await renderRouter('./src/app', { initialUrl: '/' });
+  await act(() => {
+    useMotivation.setState({ phase: 'ready' });
+  });
+  expect(hide).not.toHaveBeenCalled();
+  expect(screen.queryByText(i18n.t('path.title'))).toBeNull();
+  await act(() => {
+    useLearningState.setState({ phase: 'ready' });
+  });
+  expect(hide).toHaveBeenCalled();
+  expect(screen.getByText(i18n.t('path.title'))).toBeTruthy();
+});
+
+it('wartet höchstens zwei Sekunden auf den Lernstand und sagt dann, dass er noch lädt', async () => {
+  jest.useFakeTimers();
+  useLearningState.setState({ phase: 'loading' });
+  await renderRouter('./src/app', { initialUrl: '/' });
+  await act(() => {
+    jest.advanceTimersByTime(1900);
+  });
+  expect(hide).not.toHaveBeenCalled();
+  await act(() => {
+    jest.advanceTimersByTime(100);
+  });
+  expect(hide).toHaveBeenCalled();
+  expect(screen.getByText(i18n.t('path.loading'))).toBeTruthy();
+});
+
+it('hält die Einrichtung nicht mit dem Lernstand auf', async () => {
+  useDeviceState.setState({ completed: false });
+  useLearningState.setState({ phase: 'loading' });
+  await renderRouter('./src/app', { initialUrl: '/' });
   expect(hide).toHaveBeenCalled();
 });
 
@@ -46,7 +89,6 @@ describe('im Web', () => {
   const original = globalThis.document;
   afterEach(() => {
     globalThis.document = original;
-    jest.useRealTimers();
   });
 
   it('blendet das Startbild einmal aus und folgt dem Farbschema', () => {

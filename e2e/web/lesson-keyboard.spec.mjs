@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { audit, copy, expandFirstLesson, noOverflow, onboard } from './helpers.mjs';
+import { audit, copy, expandFirstLesson, noOverflow, onboard, startLesson } from './helpers.mjs';
 
 // Eine Lektion am Laptop: Enter blättert, Ziffern wählen, Enter prüft und geht weiter. Nach einem
 // Fehler bleiben Note, Antworten, Erklärung und „Weiter“ zusammen im Fenster.
@@ -89,3 +89,33 @@ for (const { name, ...options } of [
       await context.close();
     }
   });
+
+// Safari gibt angeklickten Tasten keinen Fokus. „Weiter“ bekommt ihn trotzdem, einen Rahmen aber nur,
+// wenn zuletzt die Tastatur benutzt wurde.
+test('the next button shows a frame after the keyboard, not after a click', async ({ page }) => {
+  await page.addInitScript(() => {
+    addEventListener(
+      'mousedown',
+      (event) => {
+        if (event.target.closest('button')) event.preventDefault();
+      },
+      true,
+    );
+  });
+  await onboard(page, 'de-DE');
+  await expandFirstLesson(page, 'de-DE');
+  await startLesson(page, 'de-DE');
+  const next = page.getByTestId('exercise-next');
+  const framed = () => next.evaluate((node) => node.matches(':focus-visible'));
+  await page.keyboard.press('1');
+  await expect(page.getByRole('radio').first()).toBeFocused();
+  await page.getByRole('button', { name: 'Prüfen', exact: true }).click();
+  await expect(next).toBeFocused();
+  expect(await framed()).toBe(false);
+  await next.click();
+  await expect(next).toHaveCount(0);
+  await page.keyboard.press('1');
+  await page.keyboard.press('Enter');
+  await expect(next).toBeFocused();
+  expect(await framed()).toBe(true);
+});

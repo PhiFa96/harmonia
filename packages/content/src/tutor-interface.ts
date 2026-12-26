@@ -67,9 +67,16 @@ export const tutorAccountSchema = z.object({
   simulation: z.boolean().optional(),
 });
 export type TutorAccount = z.infer<typeof tutorAccountSchema>;
+/** Zeichen der ersten Frage, die in der Gesprächsliste stehen */
+export const TUTOR_QUESTION_PREVIEW = 160;
 export const tutorConversationSchema = z.object({
   id: z.uuid(),
   context: tutorScopeSchema,
+  /** Nur in der Liste: Anfang der ersten Frage. Fehlt, wenn deren Text schon gelöscht ist. */
+  question: z
+    .string()
+    .max(TUTOR_QUESTION_PREVIEW * 2)
+    .optional(),
   created_at: z.iso.datetime({ offset: true }),
   updated_at: z.iso.datetime({ offset: true }),
 });

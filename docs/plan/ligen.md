@@ -4,6 +4,8 @@ Technischer Stand: 16.10.2026 auf `codex/p3-04-leagues`, aufbauend auf `codex/p3
 
 ## Verhalten
 
+Oberfläche vom 25.12.2026 ([ADR 0098](../decisions/0098-erscheinungsbild-in-allen-bereichen.md)): sieben Noten von pp bis fff auf der Bühne, Rangliste nach Aufstieg, Ligaerhalt und Abstieg, Erklärung aller Ligen. Regeln unverändert.
+
 - Eigener Tab „Ligen“ / „Leagues“, Gast-Einstieg mit Kontoanmeldung, echte wöchentliche Rangliste, vorläufige Auf-/Abstiegsplätze, Wochenresultat mit gespeichertem Lesemarker, Fehler-/Ladezustand und erkennbar veralteter letzter Abruf.
 - pp bis fff, standardmäßig 30 Personen, je fünf Bewegungsplätze. Kleinere Gruppen haben höchstens halb so viele Plätze je Richtung. Einzelpersonen bleiben; in pp kein Abstieg, in fff kein Aufstieg. Gleichstand: frühere Aufnahme, dann Gruppenplatz.
 - Montag 00:00 UTC; zusätzlich lokales Ende. Erste serverbestätigte XP nehmen automatisch auf. Keine nachträgliche Verteilung alter XP. Offline-Uploads zählen bei Serverbestätigung. Keine XP für Kartenselbsteinschätzungen oder bestehende reine Wiederholungsmodi.

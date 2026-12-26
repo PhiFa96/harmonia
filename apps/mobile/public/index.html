@@ -43,6 +43,26 @@
         outline-width: 2px;
         outline-offset: -2px;
       }
+      /* Innen liegt der Rahmen, wo ihn außen eine Kante abschneidet oder der Nachbar verdeckt: bei den Hauptseiten,
+   Listenzeilen und scrollbaren Bereichen (focusInside, scrollStop) und auf den Klaviertasten. */
+      a[role='tab']:focus-visible,
+      [data-focus]:focus-visible {
+        outline-offset: -3px;
+      }
+      /* Klaviertasten sind weiß, schwarz, violett oder gelb, der doppelte Rahmen ist auf allen zu sehen. */
+      [data-focus='key']:focus-visible {
+        outline-color: #5b3fd9;
+        box-shadow: inset 0 0 0 5px #ffffff;
+      }
+      [data-focus='piano']:focus-visible::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        pointer-events: none;
+        border: 3px solid #5b3fd9;
+        box-shadow: inset 0 0 0 2px #ffffff;
+      }
       /* Überschriften bekommen den Fokus nur vom Programm, damit Vorlesehilfen dort weiterlesen. */
       [tabindex='-1']:focus-visible {
         outline: none;

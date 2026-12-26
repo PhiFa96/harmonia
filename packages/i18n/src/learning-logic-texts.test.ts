@@ -25,17 +25,17 @@ describe('Texte der Lernlogik', () => {
   });
 
   it('Freundesstand: „1 Tag“ statt „1 Tage“', () => {
-    expect(createI18n('de').t('friends.stats', { count: 1, tier: 0 })).toBe(
-      'Lernserie: 1 Tag · Liga-Stufe: 0',
+    expect(createI18n('de').t('friends.stats', { count: 1, league: 'pp' })).toBe(
+      'Lernserie: 1 Tag · Liga pp',
     );
-    expect(createI18n('de').t('friends.stats', { count: 5, tier: 2 })).toBe(
-      'Lernserie: 5 Tage · Liga-Stufe: 2',
+    expect(createI18n('de').t('friends.stats', { count: 5, league: 'mp' })).toBe(
+      'Lernserie: 5 Tage · Liga mp',
     );
-    expect(createI18n('en-US').t('friends.stats', { count: 1, tier: 0 })).toBe(
-      'Learning streak: 1 day · League tier: 0',
+    expect(createI18n('en-US').t('friends.stats', { count: 1, league: 'pp' })).toBe(
+      'Learning streak: 1 day · League pp',
     );
-    expect(createI18n('en-GB').t('friends.stats', { count: 7, tier: 1 })).toBe(
-      'Learning streak: 7 days · League tier: 1',
+    expect(createI18n('en-GB').t('friends.stats', { count: 7, league: 'p' })).toBe(
+      'Learning streak: 7 days · League p',
     );
   });
 

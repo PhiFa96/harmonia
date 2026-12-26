@@ -30,17 +30,22 @@ import { AppText, Button, Card, Chip } from '@harmonia/ui/native';
 import { router, useFocusEffect, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import type { ViewInstance, ScrollViewInstance } from 'react-native';
 import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
 import { DockBar, Docked } from '@/components/action-dock';
 import { ExerciseTask } from '@/components/exercise-task';
 import { playAnswerSound } from '@/audio/answer-sounds';
+import { focusOn } from '@/components/focus-on';
 import { LessonIntroduction } from '@/components/lesson-introduction';
 import { LessonResult } from '@/components/lesson-result';
 import { Page } from '@/components/page';
 import { RestStage } from '@/components/rest-stage';
 import { RoundRecap } from '@/components/task-progress';
 import { RuleLookup } from '@/components/rule-lookup';
+import type { StopStageProps } from '@/components/stop-stage';
+import { StopStage } from '@/components/stop-stage';
+import { WaitNote } from '@/components/wait-note';
 import { useLocale } from '@/i18n';
 import { useLessonFlow } from '@/storage/use-lesson-flow';
 import { useLessonResult } from '@/storage/use-lesson-result';
@@ -54,6 +59,7 @@ import { lessonSelectionGroup } from '@/content/adaptive-config';
 
 export default function LessonScreen() {
   const { t } = useTranslation();
+  const contentText = useContentText();
   const { id } = useLocalSearchParams();
   const learning = useLearningState();
   const owner = useAuthState((s) => s.session?.user.id ?? 'guest');
@@ -119,12 +125,12 @@ export default function LessonScreen() {
   const status = learning.path
     .flatMap((unit) => unit.lessons)
     .find((l) => l.id === content?.id)?.status;
-  if (!content)
+  if (learning.phase !== 'ready' || learning.scope !== owner)
     return (
       <Page title={t('tabs.learn')}>
-        <Card>
-          <AppText>{t('learn.unavailable')}</AppText>
-        </Card>
+        <AppText tone="muted" aria-live="polite">
+          {t('path.loading')}
+        </AppText>
         <Button
           variant="ghost"
           label={t('lesson.home')}
@@ -133,6 +139,29 @@ export default function LessonScreen() {
           }}
         />
       </Page>
+    );
+  if (!content)
+    return id === REVIEW_LESSON_ID ? (
+      <LessonStop
+        title={t('review.emptyTitle')}
+        text={t('review.empty')}
+        back={t('review.back')}
+        target="/review"
+      />
+    ) : id === WEAKNESS_LESSON_ID ? (
+      <LessonStop
+        title={t('adaptive.weaknessTitle')}
+        text={t('adaptive.weaknessEmpty')}
+        back={t('adaptive.returnPractice')}
+        target="/practice"
+      />
+    ) : (
+      <LessonStop
+        title={t('lesson.missing')}
+        text={t('learn.unavailable')}
+        back={t('lesson.home')}
+        target="/"
+      />
     );
   const reached = new Set(
     learning.path
@@ -143,35 +172,58 @@ export default function LessonScreen() {
   const accessible = practice
     ? practiceSourceLessons(content.planKey).every((id) => reached.has(id))
     : status && status !== 'locked';
-  if (learning.phase !== 'ready' || learning.scope !== owner || !accessible)
+  if (!accessible) {
+    const unit = learning.path.find((own) => own.lessons.some((l) => l.id === content.id));
     return (
-      <Page title={t('tabs.learn')}>
-        <Card>
-          <AppText role="alert">
-            {t(
-              learning.phase === 'ready' && learning.scope === owner
-                ? learning.path.find((unit) =>
-                    unit.lessons.some((lesson) => lesson.id === content.id),
-                  )?.lessonOrder === 'independent'
-                  ? 'path.independentLessonLocked'
-                  : 'path.lessonLocked'
-                : 'path.loading',
-            )}
-          </AppText>
-        </Card>
-        <Button
-          label={t('lesson.home')}
-          onPress={() => {
-            router.dismissTo('/');
-          }}
-        />
-      </Page>
+      <LessonStop
+        alert
+        title={practice ? practiceTitle(t, content.id) : contentText(content.titleKey)}
+        text={t(
+          unit?.lessonOrder === 'independent'
+            ? 'path.independentLessonLocked'
+            : 'path.lessonLocked',
+        )}
+        back={t('lesson.home')}
+        target="/"
+      />
     );
+  }
   return (
     <LessonPlayer
       key={`${owner}:${content.id}:${String(content.contentVersion)}`}
       content={content}
     />
+  );
+}
+
+function practiceTitle(t: TFunction, id: string) {
+  return t(id === REVIEW_LESSON_ID ? 'review.skillsTitle' : 'adaptive.weaknessTitle');
+}
+
+/** Hinweis statt Lektion, wenn es sie nicht gibt oder sie noch gesperrt ist */
+function LessonStop({
+  back,
+  target,
+  ...stage
+}: Omit<StopStageProps, 'action'> & {
+  readonly back: string;
+  readonly target: '/' | '/practice' | '/review';
+}) {
+  return (
+    <Page title={stage.title} titleHidden>
+      <StopStage
+        {...stage}
+        action={
+          <Button
+            variant="hero"
+            label={back}
+            onPress={() => {
+              router.dismissTo(target);
+            }}
+          />
+        }
+      />
+    </Page>
   );
 }
 
@@ -188,9 +240,7 @@ function LessonPlayer({
   const flow = useLessonFlow(initialContent, resume === 'now');
   const content = flow.plan;
   const practice = isPracticeLesson(content.id);
-  const title = practice
-    ? t(content.id === REVIEW_LESSON_ID ? 'review.skillsTitle' : 'adaptive.weaknessTitle')
-    : contentText(content.titleKey);
+  const title = practice ? practiceTitle(t, content.id) : contentText(content.titleKey);
   const lesson = flow.session;
   const answer = flow.draft.answer;
   const [paused, setPaused] = useState(false);
@@ -330,8 +380,7 @@ function LessonPlayer({
   }, []);
   const focusQuestion = useCallback(() => {
     showTop();
-    if (Platform.OS === 'web')
-      (question.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+    if (Platform.OS === 'web') focusOn(question.current);
     else if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(heading);
   }, [heading, showTop]);
   useFocusEffect(
@@ -384,7 +433,7 @@ function LessonPlayer({
           {t('paywall.accessError')}
         </AppText>
       ) : null}
-      {flow.accessPending ? <AppText aria-live="polite">{t('paywall.loading')}</AppText> : null}
+      {flow.accessPending ? <WaitNote text={t('paywall.loading')} /> : null}
       {waiting && flow.entering ? null : waiting ? (
         <>
           <RestStage

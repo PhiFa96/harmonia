@@ -1,5 +1,6 @@
 // Mitlesen: Welche Stelle im Notenbild klingt wann? Reine Daten für einen mitlaufenden Zeiger.
 
+import type { Pitch } from '@harmonia/theory';
 import {
   addFractions,
   compareFractions,
@@ -12,11 +13,15 @@ import type { LayoutOptions } from './layout.ts';
 import { eventBounds, layoutScore } from './layout.ts';
 import type { Score } from './score.ts';
 import { repeatSection } from './score.ts';
+import { scoreTimeline } from './timeline.ts';
 
 export interface FollowStep {
   readonly atSeconds: number;
   readonly measure: number;
-  /** Waagerechter Bereich aller gleichzeitig beginnenden Noten und Pausen (Notenlinienabstände). */
+  /**
+   * Waagerechter Bereich der gleichzeitig beginnenden Noten (Notenlinienabstände). Pausen zählen nur, wenn
+   * sonst nichts beginnt: Eine ganztaktige Pause steht in der Taktmitte und zöge den Zeiger dorthin.
+   */
   readonly x1: number;
   readonly x2: number;
 }
@@ -27,9 +32,34 @@ export interface FollowPlan {
   readonly measureSeconds: readonly number[];
 }
 
-/** Wirft einen RangeError bei Wiederholungen: Der Zeiger liefe dann zweimal durch dieselben Takte. */
+/** Wirft einen RangeError bei Wiederholungen: Der Beginn eines Takts wäre dort nicht eindeutig. */
 export function followPlan(score: Score, bpm: number, options?: LayoutOptions): FollowPlan {
   if (repeatSection(score)) throw new RangeError('Mitlesen kennt noch keine Wiederholungen');
+  return follow(score, bpm, options);
+}
+
+/** Nur die Schritte; eine Wiederholung führt zweimal durch dieselben Takte. */
+export function followSteps(
+  score: Score,
+  bpm: number,
+  options?: LayoutOptions,
+): readonly FollowStep[] {
+  return follow(score, bpm, options).steps;
+}
+
+/** Tonhöhen, die zu diesem Zeitpunkt klingen, auch wenn sie schon früher eingesetzt haben. */
+export function soundingPitches(score: Score, bpm: number, atSeconds: number): Pitch[] {
+  return scoreTimeline(score, { bpm })
+    .tones.filter(
+      ({ onsetSeconds, durationSeconds: length }) =>
+        onsetSeconds <= atSeconds + EPSILON && atSeconds < onsetSeconds + length - EPSILON,
+    )
+    .map((tone) => tone.pitch);
+}
+
+const EPSILON = 1e-6;
+
+function follow(score: Score, bpm: number, options?: LayoutOptions): FollowPlan {
   const id = (staff: number, measure: number, voice: number, event: number) =>
     [staff, measure, voice, event].join(':');
   const bounds = new Map(
@@ -38,11 +68,14 @@ export function followPlan(score: Score, bpm: number, options?: LayoutOptions): 
       b,
     ]),
   );
-  const steps = new Map<number, FollowStep>();
+  const steps = new Map<number, FollowStep & { readonly sounds: boolean }>();
   const measureSeconds: number[] = [];
   let start = fraction(0);
   const count = Math.max(0, ...score.staves.map((staff) => staff.measures.length));
-  for (let measure = 0; measure < count; measure++) {
+  const order = Array.from({ length: count }, (_, index) => index);
+  const repeat = repeatSection(score);
+  if (repeat) order.splice(repeat.end + 1, 0, ...order.slice(repeat.start, repeat.end + 1));
+  for (const measure of order) {
     measureSeconds.push(durationSeconds(start, { bpm }));
     let length = fraction(0);
     score.staves.forEach((staff, staffIndex) => {
@@ -51,13 +84,16 @@ export function followPlan(score: Score, bpm: number, options?: LayoutOptions): 
         voice.events.forEach((event, eventIndex) => {
           const box = bounds.get(id(staffIndex, measure, voiceIndex, eventIndex));
           const atSeconds = durationSeconds(addFractions(start, position), { bpm });
-          if (box) {
-            const known = steps.get(atSeconds);
+          const sounds = event.kind !== 'rest';
+          const known = steps.get(atSeconds);
+          if (box && (sounds || !known?.sounds)) {
+            const same = known?.sounds === sounds ? known : box;
             steps.set(atSeconds, {
               atSeconds,
               measure,
-              x1: Math.min(known?.x1 ?? box.x1, box.x1),
-              x2: Math.max(known?.x2 ?? box.x2, box.x2),
+              sounds,
+              x1: Math.min(same.x1, box.x1),
+              x2: Math.max(same.x2, box.x2),
             });
           }
           position = addFractions(position, durationValue(event.duration));
@@ -69,7 +105,9 @@ export function followPlan(score: Score, bpm: number, options?: LayoutOptions): 
   }
   measureSeconds.push(durationSeconds(start, { bpm }));
   return {
-    steps: [...steps.values()].sort((a, b) => a.atSeconds - b.atSeconds),
+    steps: [...steps.values()]
+      .sort((a, b) => a.atSeconds - b.atSeconds)
+      .map(({ atSeconds, measure, x1, x2 }) => ({ atSeconds, measure, x1, x2 })),
     measureSeconds,
   };
 }

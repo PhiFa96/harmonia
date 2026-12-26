@@ -82,7 +82,7 @@ for (const locale of ['de-DE', 'en-US', 'en-GB']) {
       );
       await page.getByTestId('satb-findings').getByRole('button').first().click();
       await page.getByTestId('satb-voice-bass').click();
-      await expect(page.getByTestId('satb-bar-1')).toHaveText(bass);
+      await expect(page.getByTestId('satb-bar-1')).toHaveText(bass, { useInnerText: true });
       await expect(
         page.getByRole('button', { name: copy(locale).check, exact: true }),
       ).toBeDisabled();

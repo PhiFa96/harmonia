@@ -1,7 +1,7 @@
 import { formatPitch } from '@harmonia/theory';
 import { describe, expect, it } from 'vitest';
 
-import { followPlan, singleVoice } from './follow.ts';
+import { followPlan, followSteps, singleVoice, soundingPitches } from './follow.ts';
 import { parseScore } from './shorthand.ts';
 import { scoreTimeline } from './timeline.ts';
 
@@ -24,8 +24,31 @@ describe('Mitlesen', () => {
     for (const tone of scoreTimeline(score, { bpm: 72 }).tones)
       expect(starts.some((at) => Math.abs(at - tone.onsetSeconds) < 1e-9)).toBe(true);
   });
-  it('lehnt Wiederholungen ab', () => {
+  it('lehnt Wiederholungen ab, wenn Takte eine feste Zeit brauchen', () => {
     expect(() => followPlan(parseScore('treble | 4/4 |: C4/1 :|'), 60)).toThrow(RangeError);
+  });
+  it('führt in einer Wiederholung zweimal durch dieselben Takte', () => {
+    const steps = followSteps(parseScore('treble | 4/4 | C4/2 E4/2 |: G4/4 r/4 E4/2 :|'), 60);
+    expect(steps.map((step) => step.atSeconds)).toEqual([0, 2, 4, 5, 6, 8, 9, 10]);
+    expect(steps.map((step) => step.measure)).toEqual([0, 0, 1, 1, 1, 1, 1, 1]);
+    expect(steps.slice(5).map((step) => step.x1)).toEqual(steps.slice(2, 5).map((step) => step.x1));
+  });
+  it('bleibt bei der Note, wenn daneben eine ganztaktige Pause beginnt', () => {
+    const score = parseScore('treble | 4/4 | E4/4 r/4 r/2\nbass | 4/4 | r/1');
+    const alone = followSteps(parseScore('treble | 4/4 | E4/4 r/4 r/2'), 60);
+    const [first] = followSteps(score, 60);
+    expect(first && first.x2 - first.x1).toBeCloseTo((alone[0]?.x2 ?? 0) - (alone[0]?.x1 ?? 0), 6);
+    // Beginnen nur Pausen, steht der Zeiger bei ihnen.
+    expect(followSteps(parseScore('treble | 4/4 | r/1'), 60)).toHaveLength(1);
+  });
+  it('kennt die klingenden Töne samt gehaltenen, nicht aber die schon verklungenen', () => {
+    const score = parseScore('treble | 4/4 | E5/4 D5/4 C5/4 r/4\nbass | 4/4 | C3/2 G3/2');
+    const names = (at: number) => soundingPitches(score, 60, at).map((pitch) => formatPitch(pitch));
+    expect(names(0)).toEqual(['E5', 'C3']);
+    expect(names(1)).toEqual(['D5', 'C3']);
+    expect(names(2)).toEqual(['C5', 'G3']);
+    expect(names(3)).toEqual(['G3']);
+    expect(names(4)).toEqual([]);
   });
 });
 

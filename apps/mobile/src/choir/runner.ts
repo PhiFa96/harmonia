@@ -115,15 +115,15 @@ export function createChoirRunner(item: ChoirItem, deps: Dependencies) {
         }
         return;
       }
-      if (mode !== 'backing') return;
-      if (now < playback.startTime)
+      const note = Math.min(7, Math.floor((now - playback.startTime) / (120 / item.bpm)));
+      if (mode !== 'backing') update('preview', Math.max(-1, note));
+      else if (now < playback.startTime)
         update(
           'countIn',
           -1,
           Math.max(1, 4 - Math.ceil((playback.startTime - now) / (60 / item.bpm)) + 1),
         );
-      else
-        update('singing', Math.min(7, Math.floor((now - playback.startTime) / (120 / item.bpm))));
+      else update('singing', note);
     };
     try {
       // Resume during the user gesture, before the asynchronous microphone permission dialog.

@@ -49,12 +49,20 @@ export function addPuzzleDays(day: string, count: number) {
   return date.toISOString().slice(0, 10);
 }
 
+/** Weekday of a puzzle date, Monday = 0. */
+export function puzzleWeekday(day: string) {
+  return (new Date(day + 'T12:00:00Z').getUTCDay() + 6) % 7;
+}
+/** Target difficulty rises from 1 on Monday to 5 on Sunday. */
+export function puzzleTarget(weekday: number) {
+  return 1 + Math.floor((weekday * 4) / 6);
+}
+
 /** Published catalogue entries are the curated source; every date freezes one deterministic task. */
 export function dailyPuzzleForDay(pool: RushPool, bank: string, day: string) {
   puzzleDaySchema.parse(day);
   if (!/^[a-f0-9]{64}$/.test(bank)) throw new RangeError('Invalid puzzle bank');
-  const weekday = (new Date(day + 'T12:00:00Z').getUTCDay() + 6) % 7;
-  const target = 1 + Math.floor((weekday * 4) / 6);
+  const target = puzzleTarget(puzzleWeekday(day));
   const eligible = pool.filter((entry) => entry.difficulty <= target);
   if (!eligible.length) return null;
   const difficulty = Math.max(...eligible.map((entry) => entry.difficulty));
