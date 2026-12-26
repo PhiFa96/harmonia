@@ -42,6 +42,7 @@ Diese Änderungen berühren den Ablauf:
 - **Zeitreise:** Eine schon versuchte falsche Antwort ist gesperrt, jede Interviewfrage lässt sich einmal stellen. Besuchte Stationen merkt sich die App nur bis zum Schließen.
 - **Tutor:** Ein verdeckter Browser-Tab bricht eine laufende Antwort nicht mehr ab.
 - **Chor:** Die Markierung läuft auch beim Vorhören mit.
+- **Lektionen:** Wer eine gesperrte Lektion direkt öffnet, sieht ihren Namen, den Grund und den Weg zurück. Ohne fällige Wiederholung oder erkannte Schwäche nennt die Seite das; bisher stand dort „Neue Lektionen werden vorbereitet“.
 - **Einführungen und Artikel:** Beispiele mit mehreren Systemen stehen genau untereinander (`alignStaves`), damit die Markierung passt. Das betrifft nur die nicht veröffentlichten Stufen 3 bis 5.
 
 ## Quellen zur alten Notenschrift
