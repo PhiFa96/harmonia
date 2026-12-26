@@ -3,12 +3,13 @@ import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ScrollViewInstance, ViewInstance } from 'react-native';
-import { AppState, Platform } from 'react-native';
+import { AppState } from 'react-native';
 
 import { useAuthState } from '@/auth';
 import { DuelHud, useDuelPhase } from '@/components/duel-hud';
 import { DuelGuest, DuelLobby } from '@/components/duel-lobby';
 import { DuelCountdown, DuelOut } from '@/components/duel-stages';
+import { focusOn } from '@/components/focus-on';
 import { LIVES } from '@/components/game-hud';
 import { GameTask, useGameTask } from '@/components/game-task';
 import { Page } from '@/components/page';
@@ -100,8 +101,7 @@ function DuelScreen() {
   const inSight = played !== null && played === game?.id;
   useEffect(() => {
     scroll.current?.scrollTo({ y: 0, animated: false });
-    if (Platform.OS === 'web' && inSight)
-      (title.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+    if (inSight) focusOn(title.current);
   }, [active, inSight, phase, shownIndex, stage]);
   if (!actor) return <DuelGuest />;
   const problem =

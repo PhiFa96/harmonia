@@ -12,6 +12,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 
 import { useContentText } from '@/content/use-content-text';
 import { ExerciseTask } from './exercise-task';
+import { focusOn } from './focus-on';
 import { LessonIntroduction } from './lesson-introduction';
 import type { LevelFiveFlow } from './level-five-overview';
 import { LevelFiveStatus } from './level-five-overview';
@@ -41,8 +42,7 @@ export function LevelFiveRun({
   const place = `${lesson?.phase ?? 'cards'}:${String(session?.index ?? 0)}`;
   useEffect(() => {
     toTop();
-    if (Platform.OS === 'web')
-      (question.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+    focusOn(question.current);
   }, [place]);
   const ended = lesson !== null && !item && lesson.phase !== 'review-intro';
   return (

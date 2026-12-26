@@ -23,6 +23,7 @@ import { AccessibilityInfo, Platform } from 'react-native';
 import { useContentText } from '@/content/use-content-text';
 import { useLocale } from '@/i18n';
 import { ExerciseTask } from './exercise-task';
+import { focusOn } from './focus-on';
 import { LessonIntroduction } from './lesson-introduction';
 import { Page } from './page';
 import { ResultStage } from './result-stage';
@@ -84,8 +85,7 @@ export function DraftRun({ lesson, seed, label, skippable = false, onClose, onRe
     useCallback(() => {
       if (!started || !item) return;
       toTop();
-      if (Platform.OS === 'web')
-        (question.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+      if (Platform.OS === 'web') focusOn(question.current);
       else if (Platform.OS === 'ios')
         AccessibilityInfo.announceForAccessibility(exercisePrompt(item, locale));
     }, [started, item, locale]),
@@ -94,8 +94,7 @@ export function DraftRun({ lesson, seed, label, skippable = false, onClose, onRe
   useEffect(() => {
     if (!ended) return;
     toTop();
-    if (Platform.OS === 'web')
-      (resultTitle.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+    focusOn(resultTitle.current);
   }, [ended]);
   return (
     <Page ref={scroll} title={text(lesson.titleKey)} headerSpread>

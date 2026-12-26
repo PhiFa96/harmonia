@@ -12,6 +12,7 @@ import { useLocale } from '@/i18n';
 import { Arrive } from './arrive';
 import { ArticleContents } from './article-contents';
 import { ArticleExample } from './article-example';
+import { focusOn } from './focus-on';
 import { SideColumn } from './side-column';
 import { StepDock } from './step-dock';
 import { SubPage } from './sub-page';
@@ -34,8 +35,7 @@ export function ArticleReader({ source }: { readonly source: ResolvedKnowledgeAr
     setIndex(next);
     scroll.current?.scrollTo({ y: 0, animated: false });
     // Vor dem ersten Abschnitt gibt es keine Pfeiltaste mehr; der Fokus geht zur Taste daneben.
-    if (Platform.OS === 'web' && next === 0)
-      (forward.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+    if (next === 0) focusOn(forward.current);
     const heading = sections[next]?.heading;
     // iOS kennt keine Live-Bereiche; Web und Android lesen die Überschrift von selbst vor.
     if (Platform.OS === 'ios' && heading) AccessibilityInfo.announceForAccessibility(heading);

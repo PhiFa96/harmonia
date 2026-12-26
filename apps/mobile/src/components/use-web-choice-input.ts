@@ -2,6 +2,7 @@ import type { RefObject } from 'react';
 import { useEffect, useRef } from 'react';
 import type { ViewInstance } from 'react-native';
 import { Platform } from 'react-native';
+import { focusOn } from './focus-on';
 
 /** RN Web aktiviert role=radio nicht mit Leertaste. Eine fokussierte Gruppe folgt daher der Radio-Bedienung. */
 export function useWebChoiceInput(
@@ -64,12 +65,12 @@ export function useWebChoiceInput(
         return;
       }
       if (current.current.focusOnly && event.key !== ' ' && event.key !== 'Enter') {
-        radio?.focus({ preventScroll: true });
+        focusOn(radio);
         return;
       }
       if (value !== undefined) {
         current.current.select(value);
-        radio?.focus({ preventScroll: true });
+        focusOn(radio);
       }
     };
     // Vor PressResponder abfangen, damit Enter nicht zusätzlich dessen onPress auslöst.

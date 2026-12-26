@@ -388,10 +388,11 @@ function isPlaced(score: Score, { ref, pitch }: Placement): boolean {
   return placePitch(score, ref, pitch) === score;
 }
 
-/** Fokus ohne Scrollen (Web); nach einem Mausklick zeichnet der Browser dafür keinen Rahmen. */
+/** Fokus nach Klick oder Ziehen (Web): ohne Scrollen und ohne Rahmen, der ist nur für die Tastatur da. */
 function focusQuietly(node: ViewInstance | undefined): void {
-  (node as unknown as { focus: (options: { preventScroll: boolean }) => void } | undefined)?.focus({
+  (node as unknown as { focus: (options: object) => void } | undefined)?.focus({
     preventScroll: true,
+    focusVisible: false,
   });
 }
 

@@ -5,6 +5,7 @@ import type { RefObject } from 'react';
 import { useEffect, useRef } from 'react';
 import type { ViewInstance } from 'react-native';
 import { Platform } from 'react-native';
+import { focusOn } from './focus-on';
 
 interface WebPianoInput {
   readonly changeSource: (id: string, midi: number | undefined) => void;
@@ -39,8 +40,7 @@ export function useWebPianoInput(canvas: RefObject<ViewInstance | null>, state: 
     const down = (event: PointerEvent) => {
       if (input.current.scrollMode || !input.current.enabled || event.button !== 0) return;
       event.preventDefault();
-      // Der Fokusrahmen ist nur für die Tastatur da.
-      element.focus({ preventScroll: true, focusVisible: false });
+      focusOn(element);
       element.setPointerCapture(event.pointerId);
       input.current.changeSource(`pointer:${String(event.pointerId)}`, hit(event));
     };

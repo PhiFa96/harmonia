@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { focusOn } from '@/components/focus-on';
 import { ReminderControls } from '@/components/reminder-controls';
 import { APP_LOCALES, LOCALE_NAMES } from '@harmonia/i18n';
 import { LAYOUT, RADIUS, SPACE, TOUCH } from '@harmonia/ui';
@@ -74,8 +75,7 @@ export default function OnboardingScreen() {
     if (shown.current === index) return;
     shown.current = index;
     scroll.current?.scrollTo({ y: 0, animated: false });
-    if (Platform.OS === 'web')
-      (heading.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+    if (Platform.OS === 'web') focusOn(heading.current);
     else AccessibilityInfo.announceForAccessibility(title);
   }, [index, title]);
   useEffect(() => {

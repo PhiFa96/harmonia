@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import type { ViewInstance } from 'react-native';
 import { Platform, StyleSheet, View } from 'react-native';
 
+import { focusOn } from '@/components/focus-on';
 import { FreePlayStage } from '@/components/free-play-stage';
 import { NoteTools } from '@/components/note-tools';
 import { Page } from '@/components/page';
@@ -24,7 +25,7 @@ export default function FreePlayScreen() {
   useEffect(() => {
     // Am Rechner spielen die Buchstaben sofort mit; sie gelten nur, solange der Fokus auf der Seite liegt.
     if (!finePointer) return;
-    (stage.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+    focusOn(stage.current);
   }, [finePointer]);
   const { keys } = FREE_LINE_RANGES[play.clef];
   const pitch = play.notes[play.shown];

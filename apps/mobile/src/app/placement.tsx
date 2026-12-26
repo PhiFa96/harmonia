@@ -24,6 +24,7 @@ import { DockBar, Docked } from '@/components/action-dock';
 import { BannerStage, BannerTitle } from '@/components/banner-stage';
 import { DetailRow } from '@/components/detail-row';
 import { ExerciseTask } from '@/components/exercise-task';
+import { focusOn } from '@/components/focus-on';
 import { Page } from '@/components/page';
 import { ProblemCard } from '@/components/problem-card';
 import { PlacementResults } from '@/components/placement-results';
@@ -106,8 +107,7 @@ function OwnedPlacementScreen() {
   useFocusEffect(
     useCallback(() => {
       scroll.current?.scrollTo({ y: 0, animated: false });
-      if (Platform.OS === 'web')
-        (question.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+      if (Platform.OS === 'web') focusOn(question.current);
       else AccessibilityInfo.announceForAccessibility(t('placement.title'));
     }, [state?.index, state?.ended, restored.error]),
   );

@@ -13,7 +13,7 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ViewInstance } from 'react-native';
-import { Platform, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import {
   DockBar,
@@ -24,6 +24,7 @@ import {
   useDockAcross,
   useDockPlace,
 } from './action-dock';
+import { focusOn } from './focus-on';
 
 export interface CheckDockProps {
   /** Der zuletzt geholte Hinweis; steht über den Knöpfen, damit er beim Lösen sichtbar bleibt. */
@@ -168,8 +169,7 @@ function FeedbackPanel({
   const next = useRef<ViewInstance>(null);
   useFocusEffect(
     useCallback(() => {
-      if (Platform.OS === 'web')
-        (next.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+      focusOn(next.current);
     }, []),
   );
   return (

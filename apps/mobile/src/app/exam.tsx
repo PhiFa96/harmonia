@@ -21,6 +21,7 @@ import { ExamHud } from '@/components/exam-hud';
 import { ExamLobby } from '@/components/exam-lobby';
 import { ExamResult } from '@/components/exam-result';
 import { ExerciseTask } from '@/components/exercise-task';
+import { focusOn } from '@/components/focus-on';
 import { Page } from '@/components/page';
 import { releaseRoute } from '@/components/release-route';
 import { RestStage } from '@/components/rest-stage';
@@ -67,8 +68,7 @@ function ExamScreen() {
       if (!active || !item || paused) return;
       scroll.current?.scrollTo({ y: 0, animated: false });
       const prompt = exercisePrompt(item, locale);
-      if (Platform.OS === 'web')
-        (question.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+      if (Platform.OS === 'web') focusOn(question.current);
       else if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(prompt);
     }, [active, index, item, locale, paused]),
   );
@@ -126,8 +126,7 @@ function ExamScreen() {
   useEffect(() => {
     if (!result || !endKey) return;
     scroll.current?.scrollTo({ y: 0, animated: false });
-    if (Platform.OS === 'web')
-      (resultHeading.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+    if (Platform.OS === 'web') focusOn(resultHeading.current);
     else
       AccessibilityInfo.announceForAccessibility(
         t('exam.resultAnnouncement', {

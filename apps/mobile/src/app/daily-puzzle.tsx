@@ -3,9 +3,10 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ScrollViewInstance, ViewInstance } from 'react-native';
-import { AppState, Platform } from 'react-native';
+import { AppState } from 'react-native';
 
 import { useAuthState } from '@/auth';
+import { focusOn } from '@/components/focus-on';
 import { GameTask, useGameTask } from '@/components/game-task';
 import { Page } from '@/components/page';
 import { ProblemCard } from '@/components/problem-card';
@@ -93,8 +94,7 @@ function DailyPuzzleScreen() {
   const done = opened === key && view?.completed === true;
   useEffect(() => {
     scroll.current?.scrollTo({ y: 0, animated: false });
-    if (Platform.OS === 'web' && (playing || done))
-      (title.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+    if (playing || done) focusOn(title.current);
   }, [done, playing]);
   if (!actor) return <PuzzleGuest day={day} timeZone={timeZone} />;
   const problem = state.error ? (

@@ -11,6 +11,7 @@ import { nextStation } from '@/history/stations';
 import { useHistoryText } from '@/history/use-history-text';
 import { useJourney } from '@/state/journey';
 import { BannerTitle } from './banner-stage';
+import { focusOn } from './focus-on';
 import { JourneyInterview } from './journey-interview';
 import { JourneyQuestion } from './journey-question';
 import { JourneyScene } from './journey-scene';
@@ -39,8 +40,7 @@ export function JourneyStation({ stop }: { readonly stop: HistoryStop }) {
     if (shown.current === index) return;
     shown.current = index;
     scroll.current?.scrollTo({ y: 0, animated: false });
-    if (Platform.OS === 'web')
-      (start.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+    if (Platform.OS === 'web') focusOn(start.current);
     else if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(heading);
   }, [heading, index]);
   const go = {

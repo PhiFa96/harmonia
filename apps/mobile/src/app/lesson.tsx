@@ -36,6 +36,7 @@ import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
 import { DockBar, Docked } from '@/components/action-dock';
 import { ExerciseTask } from '@/components/exercise-task';
 import { playAnswerSound } from '@/audio/answer-sounds';
+import { focusOn } from '@/components/focus-on';
 import { LessonIntroduction } from '@/components/lesson-introduction';
 import { LessonResult } from '@/components/lesson-result';
 import { Page } from '@/components/page';
@@ -378,8 +379,7 @@ function LessonPlayer({
   }, []);
   const focusQuestion = useCallback(() => {
     showTop();
-    if (Platform.OS === 'web')
-      (question.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+    if (Platform.OS === 'web') focusOn(question.current);
     else if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(heading);
   }, [heading, showTop]);
   useFocusEffect(

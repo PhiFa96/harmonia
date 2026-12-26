@@ -9,6 +9,7 @@ import type { ViewInstance } from 'react-native';
 import { useContentText } from '@/content/use-content-text';
 import { Arrive } from './arrive';
 import { ExampleMedia } from './example-media';
+import { focusOn } from './focus-on';
 import { StepDock } from './step-dock';
 import { useExample } from './use-example';
 
@@ -52,8 +53,7 @@ export function LessonIntroduction({
     onCardChange();
     // Der Fokus bleibt auf der Taste, damit Enter weiterblättert. Zurück auf der ersten Karte
     // verschwindet die Pfeiltaste, dann übernimmt die Taste daneben.
-    if (Platform.OS === 'web' && next === 0)
-      (forward.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+    if (next === 0) focusOn(forward.current);
     const title = lesson.introduction[next]?.titleKey;
     // iOS kennt keine Live-Bereiche; Web und Android lesen die Überschrift von selbst vor.
     if (Platform.OS === 'ios' && title)

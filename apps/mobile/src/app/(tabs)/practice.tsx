@@ -1,5 +1,6 @@
 import { authorizeStart, accessOwner } from '@/access/state';
 import { EnergyCard } from '@/components/energy-card';
+import { focusOn } from '@/components/focus-on';
 import { Page } from '@/components/page';
 import type { MenuSet } from '@/components/practice-menu';
 import { PracticeMenu } from '@/components/practice-menu';
@@ -109,8 +110,7 @@ export default function PracticeScreen() {
     useCallback(() => {
       if (!started) return;
       scroll.current?.scrollTo({ y: 0, animated: false });
-      if (Platform.OS === 'web')
-        (question.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+      if (Platform.OS === 'web') focusOn(question.current);
       else if (Platform.OS === 'ios')
         AccessibilityInfo.announceForAccessibility(prompt || t('exercise.complete'));
     }, [index, item, prompt, started, t]),

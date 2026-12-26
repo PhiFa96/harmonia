@@ -5,9 +5,10 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ScrollViewInstance, ViewInstance } from 'react-native';
-import { AppState, Platform } from 'react-native';
+import { AppState } from 'react-native';
 
 import { useAuthState } from '@/auth';
+import { focusOn } from '@/components/focus-on';
 import { GameTask, useGameTask } from '@/components/game-task';
 import { Page } from '@/components/page';
 import { ProblemCard } from '@/components/problem-card';
@@ -84,8 +85,7 @@ function RushScreen() {
   const shownIndex = game.task?.index;
   useEffect(() => {
     scroll.current?.scrollTo({ y: 0, animated: false });
-    if (Platform.OS === 'web' && inSight)
-      (question.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+    if (inSight) focusOn(question.current);
   }, [run?.id, shownIndex, playing, inSight]);
   const resumedMode = run?.mode;
   useEffect(() => {

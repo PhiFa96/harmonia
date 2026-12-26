@@ -2,6 +2,7 @@ import type { RefObject } from 'react';
 import { useEffect, useRef } from 'react';
 import type { ViewInstance } from 'react-native';
 import { Platform } from 'react-native';
+import { focusOn } from './focus-on';
 
 /**
  * Am Rechner wählen die Ziffern 1–9 eine Antwort. Das gilt nur, solange der Fokus auf der Seite der
@@ -33,7 +34,7 @@ export function useChoiceDigits(
       current.current.select(value);
       const element = group.current as unknown as HTMLElement | null;
       const keys = element?.querySelectorAll<HTMLElement>('[role="radio"], [role="button"]') ?? [];
-      Array.from(keys)[index]?.focus({ preventScroll: true });
+      focusOn(Array.from(keys)[index]);
     };
     element.addEventListener('keydown', keydown);
     return () => {

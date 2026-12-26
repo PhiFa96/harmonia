@@ -35,6 +35,7 @@ import { ReportLifecycle } from '@/components/report-lifecycle';
 import { LearningLifecycle } from '@/components/learning-lifecycle';
 import { PrivacyLifecycle } from '@/components/privacy-lifecycle';
 import { AnalyticsLifecycle } from '@/components/analytics-lifecycle';
+import { watchInput } from '@/components/focus-on';
 import { HeaderBack } from '@/components/header-back';
 import { LegalFooter } from '@/components/legal-footer';
 import { AccessLifecycle } from '@/components/access-lifecycle';
@@ -58,6 +59,7 @@ export default function RootLayout() {
     void initializeDeviceState();
     void initializeAuth();
   }, []);
+  useEffect(watchInput, []);
   const scheme = useAppColorScheme();
   const reduceMotion = useSettings((state) => state.reduceMotion);
   const haptics = useSettings((state) => state.haptics);

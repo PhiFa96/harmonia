@@ -136,4 +136,13 @@ test('first note in a narrow window: nothing moves under the pointer', async ({ 
   await page.keyboard.press('Tab');
   await expect(canvas).toBeFocused();
   expect(await frame()).not.toBe('none');
+  // Dasselbe gilt für eine Note, die ein Klick in die Notenlinien setzt.
+  await page.reload();
+  const slot = await page
+    .getByRole('slider', { name: t('freePlay.free'), exact: true })
+    .boundingBox();
+  await page.mouse.click(slot.x + slot.width / 2, slot.y + slot.height / 2);
+  const note = page.getByRole('slider', { name: new RegExp(`${t('highlight.now')}$`) });
+  await expect(note).toBeFocused();
+  expect(await note.evaluate((node) => node.matches(':focus-visible'))).toBe(false);
 });
