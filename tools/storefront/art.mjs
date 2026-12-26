@@ -101,12 +101,14 @@ export const singleNote = () =>
 
 const LANE = { width: 120, gap: 8, swing: 0.044 };
 const NOTE = { height: 60, rx: 25, ry: 17.5, tilt: -20, depth: 4 };
-/** Symbole der App: speaker, keyboard, steps und bulb aus packages/ui/src/native/icons.tsx (24er-Raster) */
+/** Symbole der App: speaker, keyboard, steps, bulb und headphones aus packages/ui/src/native/icons.tsx (24er-Raster) */
 const ICONS = {
   notes: '<path d="M4 10h3l5-4v12l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
   keys: '<path d="M4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11A1.5 1.5 0 0 1 4.5 5zM9 13.5V19M15 13.5V19"/><path class="solid" d="M7.4 5h3.2v8.5H7.4zM13.4 5h3.2v8.5h-3.2z"/>',
   path: '<path d="M3 19.5h4.5V15H12v-4.5h4.5V6H21"/>',
   hint: '<path d="M8.8 16.2c0-1.6-.7-2.4-1.5-3.3a6.3 6.3 0 1 1 9.4 0c-.8.9-1.5 1.7-1.5 3.3zM9.6 20h4.8"/>',
+  pieces:
+    '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15h3v6H5.5A1.5 1.5 0 0 1 4 19.5zM20 15h-3v6h1.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
 };
 
 /**

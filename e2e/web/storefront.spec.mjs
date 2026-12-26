@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { catalog, locales, pagePath } from '../../tools/storefront/model.mjs';
+import { SHOTS } from '../../tools/storefront/shots.mjs';
 import { audit, noOverflow } from './helpers.mjs';
 for (const locale of locales)
   test(locale + ' static website, support and app entry', async ({ browser }, testInfo) => {
@@ -35,7 +36,7 @@ for (const locale of locales)
         }
         return images.map((image) => new URL(image.currentSrc).pathname);
       });
-      expect(pictures).toHaveLength(5);
+      expect(pictures).toHaveLength(SHOTS.length);
       for (const picture of pictures)
         expect(picture.endsWith('-dark.webp')).toBe(locale === 'en-GB');
       await audit(page);

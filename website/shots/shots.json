@@ -18,7 +18,11 @@
     },
     "keys": {
       "width": 390,
-      "height": 494
+      "height": 618
+    },
+    "pieces": {
+      "width": 390,
+      "height": 523
     }
   },
   "en-US": {
@@ -40,7 +44,11 @@
     },
     "keys": {
       "width": 390,
-      "height": 494
+      "height": 618
+    },
+    "pieces": {
+      "width": 390,
+      "height": 523
     }
   },
   "en-GB": {
@@ -62,7 +70,11 @@
     },
     "keys": {
       "width": 390,
-      "height": 494
+      "height": 618
+    },
+    "pieces": {
+      "width": 390,
+      "height": 523
     }
   }
 }

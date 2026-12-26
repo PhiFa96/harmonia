@@ -7,7 +7,13 @@ import { locales, catalog, pagePath, slug, escapeHtml as h } from './model.mjs';
 export const shotSizes = () =>
   JSON.parse(readFileSync(new URL('../../website/shots/shots.json', import.meta.url), 'utf8'));
 /** Bild und Symbol je Abschnitt des Lernpfads, erkannt am `icon` der Texte */
-const SHOT_OF = { notes: 'sound', keys: 'keys', path: 'path', hint: 'mistake' };
+const SHOT_OF = {
+  notes: 'sound',
+  keys: 'keys',
+  path: 'path',
+  hint: 'mistake',
+  pieces: 'pieces',
+};
 /** Abstand über und unter dem Bild einer Station; zusammen mit dessen Höhe die Höhe der Zeile. */
 const STOP_PADDING = 48;
 

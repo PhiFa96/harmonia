@@ -15,7 +15,7 @@ import { SHARE_SIZE } from './render.mjs';
 
 export const SHOTS_DIR = fileURLToPath(new URL('../../website/shots/', import.meta.url));
 /** Bilder je Sprache; ihre Maße stehen in shots.json. */
-export const SHOTS = ['answer', 'sound', 'keys', 'path', 'mistake'];
+export const SHOTS = ['answer', 'sound', 'keys', 'path', 'mistake', 'pieces'];
 /** Feste Uhr: Aus ihr entstehen die Aufgaben, so zeigen alle Sprachen dieselben. */
 const CLOCK = new Date('2026-10-05T10:00:00+02:00');
 const PHONE = { width: 390, height: 844 };
@@ -80,14 +80,18 @@ async function capture(browser, base, locale, encode) {
   await page.clock.setFixedTime(CLOCK);
   const button = (name) => page.getByRole('button', { name, exact: true });
   const sizes = {};
-  /** Dieselbe Stelle hell und dunkel; die App folgt der Einstellung des Geräts sofort. */
-  const shoot = async (name, { top, bottom }, margin = MARGIN) => {
+  /**
+   * Dieselbe Stelle hell und dunkel; die App folgt der Einstellung des Geräts sofort. `ready` bringt
+   * die Seite vor jeder Aufnahme in den gewünschten Zustand.
+   */
+  const shoot = async (name, { top, bottom }, { margin = MARGIN, ready } = {}) => {
     const y = Math.round(top) - margin;
     const clip = { x: 0, y, width: PHONE.width, height: Math.round(bottom) + margin - y };
     await page.mouse.move(0, 0);
     for (const colorScheme of ['dark', 'light']) {
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
       await page.waitForTimeout(400);
+      await ready?.();
       const file = colorScheme === 'dark' ? `${name}-dark` : name;
       const image = await encode(await page.screenshot({ clip }));
       writeFileSync(join(SHOTS_DIR, slug(locale), `${file}.webp`), image);
@@ -134,7 +138,7 @@ async function capture(browser, base, locale, encode) {
   await answer();
   // Ohne die Rechtslinks, die nur das Web unter der App zeigt
   const legal = await page.getByRole('link', { name: t('legal.footer') }).boundingBox();
-  await shoot('answer', { top: 0, bottom: legal.y }, 0);
+  await shoot('answer', { top: 0, bottom: legal.y }, { margin: 0 });
   await next.click();
   await answer(wrong);
   const keys = await page.getByRole('radio').first().boundingBox();
@@ -166,6 +170,27 @@ async function capture(browser, base, locale, encode) {
   await page.waitForTimeout(700);
   const { y: stageTop } = await stage.boundingBox();
   await shoot('keys', { top: stageTop, bottom: (await cardAround(key(67))).bottom });
+
+  await page.goto('/pieces?id=ode');
+  const play = button(t('pieces.play'));
+  await play.waitFor();
+  const { y: titleTop } = await page.getByRole('heading').first().boundingBox();
+  await shoot(
+    'pieces',
+    { top: titleTop, bottom: (await cardAround(play)).bottom },
+    {
+      // Das Stück läuft während der Aufnahme weiter; je Bild neu starten, dann steht die Markierung gleich.
+      ready: async () => {
+        const stop = button(t('exercise.stop'));
+        if (await stop.count()) await stop.click();
+        await play.click();
+        await page.waitForFunction((middle) => {
+          const marker = document.querySelector('[data-testid="piece-marker"]');
+          return marker !== null && marker.getBoundingClientRect().left > middle;
+        }, PHONE.width / 2);
+      },
+    },
+  );
   await context.close();
   return sizes;
 }
