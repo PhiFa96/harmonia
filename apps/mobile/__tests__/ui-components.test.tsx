@@ -80,6 +80,22 @@ describe('Button', () => {
     expect(onPress).not.toHaveBeenCalled();
   });
 
+  it('gesperrt: ohne sichtbare Kante, aber gleich hoch', async () => {
+    await renderUi(<Button label="Prüfen" />);
+    const open = styleOf(screen.getByRole('button', { name: 'Prüfen' }));
+    await screen.rerender(
+      <SafeAreaProvider initialMetrics={METRICS}>
+        <UiProvider scheme="light">
+          <Button label="Prüfen" disabled />
+        </UiProvider>
+      </SafeAreaProvider>,
+    );
+    const locked = styleOf(screen.getByRole('button', { name: 'Prüfen' }));
+    expect(open['boxShadow']).toContain(COLORS.light.primaryEdge);
+    expect(locked['boxShadow']).toContain('transparent');
+    expect(locked['marginBottom']).toBe(open['marginBottom']);
+  });
+
   it('Farben aus den Tokens, hell und dunkel', async () => {
     await render(
       <SafeAreaProvider initialMetrics={METRICS}>

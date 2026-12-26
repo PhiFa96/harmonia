@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { buildReleaseScope, releaseManifest } from '../../packages/content/src/release-scope.ts';
 import { catalogue } from '../../packages/content/src/authoring.ts';
+import { COLORS } from '../../packages/ui/src/tokens.ts';
 import {
   publishedScopeProblems,
   releaseClosure,
@@ -29,6 +30,8 @@ test('production requires an explicit known scope and core keeps local notificat
       false,
     );
     assert.deepEqual(core.plugins.find((item) => item[0] === 'expo-notifications')[1], {
+      icon: './assets/brand/notification.png',
+      color: COLORS.light.hero,
       defaultChannel: 'learning',
       enableRemoteNotifications: false,
       enableBackgroundRemoteNotifications: false,

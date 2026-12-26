@@ -1,94 +1,96 @@
-import { ReminderControls } from '@/components/reminder-controls';
-import { changeMotivationPreferences, useMotivation } from '@/state/motivation';
-import { LAYOUT, SPACE } from '@harmonia/ui';
 import { AppText, Button } from '@harmonia/ui/native';
-import { Stack, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { OnboardingChoices } from '@/components/onboarding-choices';
-import { DeviceStatus } from '@/components/device-status';
-import { updateOnboarding, useDeviceState } from '@/state/device';
-import { PlacementEntry } from '@/components/placement-entry';
 
+import { Columns } from '@/components/columns';
+import { DeviceStatus } from '@/components/device-status';
+import { OnboardingChoices } from '@/components/onboarding-choices';
+import { PlacementEntry } from '@/components/placement-entry';
+import { ReminderControls } from '@/components/reminder-controls';
+import { Section } from '@/components/section';
+import { SubPage } from '@/components/sub-page';
+import { useSetupOptions } from '@/components/use-setup-options';
+import { updateOnboarding, useDeviceState } from '@/state/device';
+import { changeMotivationPreferences, useMotivation } from '@/state/motivation';
+
+/** Lernziele nachträglich ändern: dieselben Fragen wie in der Einrichtung, jede Antwort gilt sofort. */
 export default function PreferencesScreen() {
-  const { t } = useTranslation(),
-    router = useRouter(),
-    data = useDeviceState((s) => s.data),
-    motivation = useMotivation();
+  const { t } = useTranslation();
+  const router = useRouter();
+  const data = useDeviceState((s) => s.data);
+  const dailyGoal = useMotivation((s) => s.data?.preferences.dailyGoal);
+  const options = useSetupOptions();
   if (!data) return null;
   return (
-    <>
-      <Stack.Screen options={{ headerShown: true, title: t('onboarding.editTitle') }} />
-      <ScrollView contentContainerStyle={styles.container}>
-        <View style={styles.content}>
-          <AppText tone="muted">{t('onboarding.editBody')}</AppText>
-          <AppText variant="title2">{t('onboarding.goalTitle')}</AppText>
-          <OnboardingChoices
-            label={t('onboarding.goalTitle')}
-            selected={data.goal}
-            options={(['hobby', 'school', 'exam', 'ensemble'] as const).map((value) => ({
-              value,
-              label: t(`onboarding.goal_${value}`),
-            }))}
-            onSelect={(goal) => {
-              updateOnboarding((d) => ({ ...d, goal }));
-            }}
-          />
-          <AppText variant="title2">{t('onboarding.experienceTitle')}</AppText>
-          <OnboardingChoices
-            label={t('onboarding.experienceTitle')}
-            selected={data.experience}
-            options={(['new', 'basics', 'experienced'] as const).map((value) => ({
-              value,
-              label: t(`onboarding.experience_${value}`),
-            }))}
-            onSelect={(experience) => {
-              updateOnboarding((d) => ({ ...d, experience }));
-            }}
-          />
-          <AppText variant="title2">{t('onboarding.profileDaily')}</AppText>
-          <OnboardingChoices
-            label={t('onboarding.profileDaily')}
-            selected={motivation.data?.preferences.dailyGoal ?? data.dailyGoal}
-            options={([10, 20, 30, 50] as const).map((value) => ({
-              value,
-              label: t('onboarding.dailyOption', { count: value }),
-            }))}
-            onSelect={(dailyGoal) => {
-              updateOnboarding((d) => ({ ...d, dailyGoal }));
-              void changeMotivationPreferences({ dailyGoal }).catch(() => undefined);
-            }}
-          />
-          <AppText variant="title2">{t('onboarding.profilePlacement')}</AppText>
-          <OnboardingChoices
-            label={t('onboarding.profilePlacement')}
-            selected={data.placement}
-            options={(['later', 'requested'] as const).map((value) => ({
-              value,
-              label: t(`onboarding.placement_${value}`),
-            }))}
-            onSelect={(placement) => {
-              updateOnboarding((d) => ({ ...d, placement }));
-            }}
-          />
-          <AppText variant="footnote" tone="muted">
-            {t('onboarding.placementHint')}
-          </AppText>
-          <PlacementEntry />
-          <ReminderControls />
-          <DeviceStatus />
-          <Button
-            label={t('onboarding.done')}
-            onPress={() => {
-              router.replace('/profile');
-            }}
-          />
-        </View>
-      </ScrollView>
-    </>
+    <SubPage title={t('onboarding.editTitle')} intro={t('onboarding.editBody')} spread>
+      <Columns
+        first={
+          <>
+            <Section title={t('onboarding.goalTitle')}>
+              <OnboardingChoices
+                label={t('onboarding.goalTitle')}
+                selected={data.goal}
+                options={options.goal.map(({ value, label, visual }) => ({ value, label, visual }))}
+                onSelect={(goal) => {
+                  updateOnboarding((d) => ({ ...d, goal }));
+                }}
+              />
+            </Section>
+            <Section title={t('onboarding.experienceTitle')}>
+              <OnboardingChoices
+                label={t('onboarding.experienceTitle')}
+                selected={data.experience}
+                options={options.experience.map(({ value, label, visual }) => ({
+                  value,
+                  label,
+                  visual,
+                }))}
+                onSelect={(experience) => {
+                  updateOnboarding((d) => ({ ...d, experience }));
+                }}
+              />
+            </Section>
+            <Section title={t('onboarding.profilePlacement')}>
+              <OnboardingChoices
+                label={t('onboarding.profilePlacement')}
+                selected={data.placement}
+                options={options.placement}
+                onSelect={(placement) => {
+                  updateOnboarding((d) => ({ ...d, placement }));
+                }}
+              />
+              <AppText variant="footnote" tone="muted">
+                {t('onboarding.placementHint')}
+              </AppText>
+              <PlacementEntry />
+            </Section>
+          </>
+        }
+        second={
+          <>
+            <Section title={t('onboarding.profileDaily')}>
+              <OnboardingChoices
+                label={t('onboarding.profileDaily')}
+                selected={dailyGoal ?? data.dailyGoal}
+                options={options.dailyGoal}
+                onSelect={(next) => {
+                  updateOnboarding((d) => ({ ...d, dailyGoal: next }));
+                  void changeMotivationPreferences({ dailyGoal: next }).catch(() => undefined);
+                }}
+              />
+            </Section>
+            <ReminderControls />
+          </>
+        }
+      />
+      <DeviceStatus />
+      <Button
+        variant="ghost"
+        label={t('onboarding.done')}
+        onPress={() => {
+          router.replace('/profile');
+        }}
+      />
+    </SubPage>
   );
 }
-const styles = StyleSheet.create({
-  container: { padding: LAYOUT.screenPadding, paddingBottom: SPACE.xxxl },
-  content: { width: '100%', maxWidth: LAYOUT.maxContentWidth, alignSelf: 'center', gap: SPACE.m },
-});

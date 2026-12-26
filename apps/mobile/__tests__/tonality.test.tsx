@@ -69,7 +69,7 @@ async function start() {
   });
   return router;
 }
-async function tap(item: ScaleItem, index: number, pitch: Pitch, score: Score) {
+function pointFor(item: ScaleItem, index: number, pitch: Pitch, score: Score) {
   const layout = layoutScore(score),
     scene = svgScene(layout, { scale: 14, padding: 1, highlights: [], extent: INPUT_EXTENT });
   const ref = scaleSlot(index),
@@ -77,7 +77,10 @@ async function tap(item: ScaleItem, index: number, pitch: Pitch, score: Score) {
       (bounds) => bounds.measure === ref.measure && bounds.event === ref.event,
     );
   if (!bounds) throw new Error('Notenplatz fehlt');
-  const { x, y } = scene.toPixels((bounds.x1 + bounds.x2) / 2, staffY(pitch, item.clef));
+  return scene.toPixels((bounds.x1 + bounds.x2) / 2, staffY(pitch, item.clef));
+}
+async function tap(item: ScaleItem, index: number, pitch: Pitch, score: Score) {
+  const { x, y } = pointFor(item, index, pitch, score);
   const input = screen.getByTestId('score-input');
   await fireEvent(input, 'responderGrant', {
     nativeEvent: { locationX: x, locationY: y, pageY: y },
@@ -168,13 +171,14 @@ describe('Tonleitern und Vorzeichnungen in der App', () => {
     if (item?.type !== 'SCALE_BUILD') throw new Error('Tonleiter fehlt');
     await tap(item, 0, scalePitches(item)[1] ?? item.tonic, item.score);
     expect(screen.getByText('0 von 7 Antworttönen gesetzt.')).toBeTruthy();
-    const rests = screen.getAllByLabelText('Viertelpause');
+    // Der ausgewählte Platz sagt zusätzlich, dass er an der Reihe ist.
+    const rests = screen.getAllByLabelText(/^Viertelpause/);
     expect(rests).toHaveLength(7);
     const firstRest = rests[0];
     if (!firstRest) throw new Error('Erste Pause fehlt');
     await fireEvent(firstRest, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
     expect(screen.getByText('1 von 7 Antworttönen gesetzt.')).toBeTruthy();
-    await fireEvent.press(screen.getByText('Löschen'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Löschen' }));
     expect(screen.getByText('0 von 7 Antworttönen gesetzt.')).toBeTruthy();
     const pitches = await fill(item, 3);
     await fireEvent.press(screen.getByText('Prüfen'));
@@ -185,21 +189,53 @@ describe('Tonleitern und Vorzeichnungen in der App', () => {
     expect(pitches.filter(Boolean)).toHaveLength(8);
   });
 
+  it('ein Zug auf einem leeren Platz bewegt nicht die gesetzte Nachbarnote, ein Zug an der Note schon', async () => {
+    await start();
+    const item = currentItem(createTonalitySession(SEED));
+    if (item?.type !== 'SCALE_BUILD') throw new Error('Tonleiter fehlt');
+    const second = scalePitches(item)[1];
+    if (!second) throw new Error('Zweiter Ton fehlt');
+    await tap(item, 1, second, item.score);
+    const placed = (): unknown =>
+      screen.getByLabelText(/^Viertelnote.*, ausgewählt$/).props['aria-label'];
+    const before = placed();
+    const score = scaleAnswerScore(
+      item,
+      scaleAnswerId([item.tonic, { ...second, alter: 0 }, ...Array<null>(6).fill(null)]),
+    );
+    const input = screen.getByTestId('score-input');
+    const drag = async (index: number) => {
+      const { x, y } = pointFor(item, index, second, score);
+      await fireEvent(input, 'responderGrant', {
+        nativeEvent: { locationX: x, locationY: y, pageY: 500 },
+      });
+      await fireEvent(input, 'responderMove', { nativeEvent: { pageY: 514 } });
+      await fireEvent(input, 'responderRelease', { nativeEvent: { pageY: 514 } });
+    };
+    await drag(2);
+    expect(placed()).toBe(before);
+    expect(screen.getByText('1 von 7 Antworttönen gesetzt.')).toBeTruthy();
+    await drag(1);
+    expect(placed()).not.toBe(before);
+    expect(screen.getByText('1 von 7 Antworttönen gesetzt.')).toBeTruthy();
+  });
+
   it('Vorzeichenfolge bleibt in eingegebener Reihenfolge erhalten, kann rückwärts gelöscht werden und sperrt nach dem Prüfen', async () => {
     await start();
     await reachSignature();
     expect(screen.queryByRole('img')).toBeNull();
     expect(screen.getByText('Noch keine Vorzeichenfolge eingegeben.')).toBeTruthy();
-    await fireEvent.press(screen.getByText('Cis hinzufügen'));
-    await fireEvent.press(screen.getByText('Fis hinzufügen'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Cis hinzufügen' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Fis hinzufügen' }));
     expect(screen.getByText('Deine Vorzeichenfolge: Cis → Fis')).toBeTruthy();
-    await fireEvent.press(screen.getByText('Letztes Vorzeichen entfernen'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Letztes Vorzeichen entfernen' }));
     expect(screen.getByText('Deine Vorzeichenfolge: Cis')).toBeTruthy();
-    await fireEvent.press(screen.getByText('Fis hinzufügen'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Fis hinzufügen' }));
     await fireEvent.press(screen.getByText('Prüfen'));
     expect(screen.getByText('Noch nicht ganz')).toBeTruthy();
     expect(screen.getByText('Deine Vorzeichenfolge: Cis → Fis')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Fis hinzufügen' })).toBeDisabled();
+    expect(screen.queryByRole('button', { name: 'Fis hinzufügen' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Letztes Vorzeichen entfernen' })).toBeNull();
     expect(screen.getByText('So sieht die Lösung aus')).toBeTruthy();
   });
 

@@ -91,6 +91,15 @@ for (const scenario of [
         if (count > 1) {
           await page.getByTestId('exercise-question').waitFor();
           const staff = await visibleStaffSignature(page);
+          // Erst wenn die App den Stand als gespeichert meldet, darf die Seite verschwinden.
+          await expect(
+            page.getByText(
+              de
+                ? 'Dein aktueller Stand ist auf diesem Gerät gespeichert.'
+                : 'Your current progress is saved on this device.',
+              { exact: true },
+            ),
+          ).toBeVisible();
           await page.reload();
           await page
             .getByRole('button', { name: copy(scenario.locale).resume, exact: true })

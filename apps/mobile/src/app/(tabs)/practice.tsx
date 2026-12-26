@@ -1,18 +1,9 @@
-import { enabledInRelease } from '@/content/release-scope';
-import { ChoirEntry } from '@/components/choir-entry';
-import { LevelFiveEntry } from '@/components/level-five-entry';
-import { PartWritingEntry } from '@/components/part-writing-entry';
-import { RushEntry } from '@/components/rush-entry';
-import { ExamEntry } from '@/components/exam-entry';
-import { DuelEntry } from '@/components/duel-entry';
-import { DailyPuzzleEntry } from '@/components/daily-puzzle-entry';
-import { FriendsEntry } from '@/components/friends-entry';
-import { TunerEntry } from '@/components/tuner-entry';
 import { authorizeStart, accessOwner } from '@/access/state';
-import { PiecesEntry } from '@/components/pieces-entry';
-import { ReviewEntry } from '@/components/review-entry';
 import { EnergyCard } from '@/components/energy-card';
-import { WeaknessEntry } from '@/components/weakness-entry';
+import { Page } from '@/components/page';
+import type { MenuSet } from '@/components/practice-menu';
+import { PracticeMenu } from '@/components/practice-menu';
+import { ResultStage } from '@/components/result-stage';
 import { PRACTICE_CONTENT_VERSION } from '@harmonia/exercises';
 import { randomUUID } from 'expo-crypto';
 import { recordPractice } from '@/state/motivation';
@@ -27,15 +18,15 @@ import {
   skipAuralExercises,
   skipVoiceExercise,
 } from '@harmonia/exercises';
-import { LAYOUT, SPACE } from '@harmonia/ui';
-import { historyStops } from '@harmonia/content/history-journey';
+import { SPACE } from '@harmonia/ui';
 import { AppText, Button, Card } from '@harmonia/ui/native';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ViewInstance, ScrollViewInstance } from 'react-native';
-import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
 
+import { DetailRow } from '@/components/detail-row';
 import { ExerciseTask } from '@/components/exercise-task';
 import {
   createPitchInputSession,
@@ -48,15 +39,16 @@ import {
 } from '@/exercises/practice';
 import { useLocale } from '@/i18n';
 
+/** Ab diesem Anteil richtiger Antworten feiert der Abschluss mit. */
+const GOOD_ROUND = 0.8;
+
 export default function PracticeScreen() {
   const { t } = useTranslation();
   const locale = useLocale();
   const [session, setSession] = useState<ExerciseSession | null>(null);
   const [seed, setSeed] = useState(0);
   const [answer, setAnswer] = useState<string | null>(null);
-  const [mode, setMode] = useState<
-    'reading' | 'pitch' | 'tonality' | 'chords' | 'rhythm' | 'knowledge' | 'harmony'
-  >('reading');
+  const [mode, setMode] = useState<MenuSet>('reading');
   const run = useRef(0);
   const scroll = useRef<ScrollViewInstance>(null);
   const question = useRef<ViewInstance>(null);
@@ -106,6 +98,8 @@ export default function PracticeScreen() {
       scroll.current?.scrollTo({ y: 0, animated: false });
     } catch {
       setAccessError(true);
+      // Die Meldung steht oben; gestartet wird oft weiter unten auf der Seite.
+      scroll.current?.scrollTo({ y: 0, animated: false });
     } finally {
       pending.current = false;
       setAccessPending(false);
@@ -123,241 +117,125 @@ export default function PracticeScreen() {
   );
 
   return (
-    <ScrollView ref={scroll} contentContainerStyle={styles.container}>
-      <View style={styles.content}>
-        {accessError ? <AppText role="alert">{t('paywall.accessError')}</AppText> : null}
-        {accessPending ? <AppText aria-live="polite">{t('paywall.loading')}</AppText> : null}
-        {!session ? (
-          <>
-            <AppText variant="title1">{t('exercise.title')}</AppText>
-            <AppText tone="muted">{t('exercise.intro')}</AppText>
-            <EnergyCard />
-            {enabledInRelease('rush') ? <RushEntry /> : null}
-            {enabledInRelease('exam') ? <ExamEntry /> : null}
-            {enabledInRelease('duel') ? <DuelEntry /> : null}
-            {enabledInRelease('dailyPuzzle') ? <DailyPuzzleEntry /> : null}
-            {enabledInRelease('friends') ? <FriendsEntry /> : null}
-            {enabledInRelease('phaseFour') ? <LevelFiveEntry /> : null}
-            {enabledInRelease('microphone') ? <TunerEntry /> : null}
-            {enabledInRelease('phaseFour') ? <PartWritingEntry /> : null}
-            {enabledInRelease('phaseFour') ? <ChoirEntry /> : null}
-            <ReviewEntry />
-            <PiecesEntry />
-            {enabledInRelease('phaseFour') && historyStops.length ? (
-              <Card>
-                <Button
-                  variant="secondary"
-                  label={t('historyJourney.title')}
-                  onPress={() => {
-                    router.push('/history-journey');
-                  }}
-                />
-              </Card>
+    <Page ref={scroll} spread={!session}>
+      {accessError ? (
+        <AppText role="alert" tone="danger">
+          {t('paywall.accessError')}
+        </AppText>
+      ) : null}
+      {accessPending ? <AppText aria-live="polite">{t('paywall.loading')}</AppText> : null}
+      {!session ? (
+        <>
+          <View>
+            <AppText variant="title1">{t('tabs.practice')}</AppText>
+            <AppText tone="muted">{t('exercise.menuIntro')}</AppText>
+          </View>
+          <EnergyCard />
+          <PracticeMenu
+            pending={accessPending}
+            onStart={(selected) => {
+              void start(selected);
+            }}
+          />
+        </>
+      ) : item ? (
+        <>
+          <ExerciseTask
+            session={session}
+            reportSource={{
+              kind: 'practice',
+              set: mode,
+              contentVersion: 1,
+              seed,
+              index: session.index,
+            }}
+            item={item}
+            answer={answer}
+            question={question}
+            scroll={scroll}
+            progressText={t('exercise.progress', {
+              current: session.index + 1,
+              total: session.items.length,
+            })}
+            progressLabel={t('exercise.progressLabel')}
+            hearingPausedText={t('exercise.hearingPaused')}
+            continueLabel={t(
+              currentItem(nextExercise(session)) ? 'exercise.next' : 'exercise.finish',
+            )}
+            onSelect={setAnswer}
+            onCheck={(value) => {
+              setSession(answerSession(session, value));
+            }}
+            onHint={() => {
+              setSession(revealHint(session));
+            }}
+            onSkip={() => {
+              setAnswer(null);
+              setSession(skipAuralExercises(session));
+            }}
+            onSkipVoice={() => {
+              setAnswer(null);
+              setSession(skipVoiceExercise(session));
+            }}
+            onNext={() => {
+              setAnswer(null);
+              const next = nextExercise(session);
+              setSession(next);
+              if (!currentItem(next)) void recordPractice().catch(() => undefined);
+            }}
+          />
+        </>
+      ) : summary ? (
+        <>
+          <ResultStage
+            title={t('exercise.complete')}
+            titleRef={question}
+            score={{ correct: summary.correct, total: summary.answered }}
+            summary={
+              summary.answered === 0
+                ? t('exercise.noAnswers')
+                : t('exercise.summary', { correct: summary.correct, answered: summary.answered })
+            }
+            celebrate={summary.answered > 0 && summary.correct / summary.answered >= GOOD_ROUND}
+          />
+          <Card style={styles.details}>
+            <DetailRow
+              icon="check"
+              text={t('exercise.independent', { count: summary.independentCorrect })}
+            />
+            {summary.assisted > 0 ? (
+              <DetailRow
+                icon="book"
+                text={t('exercise.assistedSummary', { count: summary.assisted })}
+              />
             ) : null}
-            <WeaknessEntry />
-            <Card>
-              <View style={styles.types}>
-                {(
-                  ['NOTE_NAME', 'INTERVAL_IDENTIFY_VISUAL', 'INTERVAL_IDENTIFY_AURAL'] as const
-                ).map((type) => (
-                  <AppText key={type} variant="title3">
-                    {t(`exercise.type_${type}`)}
-                  </AppText>
-                ))}
-              </View>
-            </Card>
-            <Button
-              label={t('exercise.start')}
-              disabled={accessPending}
-              onPress={() => {
-                void start('reading');
-              }}
-            />
-            <Card>
-              <AppText variant="title3">{t('exercise.constructionStart')}</AppText>
-              <AppText tone="muted">{t('exercise.constructionIntro')}</AppText>
-            </Card>
-            <Button
-              variant="secondary"
-              label={t('exercise.constructionStart')}
-              disabled={accessPending}
-              onPress={() => {
-                void start('pitch');
-              }}
-            />
-            <Card>
-              <AppText variant="title3">{t('exercise.tonalityStart')}</AppText>
-              <AppText tone="muted">{t('exercise.tonalityIntro')}</AppText>
-            </Card>
-            <Button
-              variant="secondary"
-              label={t('exercise.tonalityStart')}
-              disabled={accessPending}
-              onPress={() => {
-                void start('tonality');
-              }}
-            />
-            <Card>
-              <AppText variant="title3">{t('exercise.chordStart')}</AppText>
-              <AppText tone="muted">{t('exercise.chordIntro')}</AppText>
-            </Card>
-            <Button
-              variant="secondary"
-              label={t('exercise.chordStart')}
-              disabled={accessPending}
-              onPress={() => {
-                void start('chords');
-              }}
-            />
-            <Card>
-              <AppText variant="title3">{t('exercise.rhythmStart')}</AppText>
-              <AppText tone="muted">{t('exercise.rhythmIntro')}</AppText>
-            </Card>
-            <Button
-              variant="secondary"
-              label={t('exercise.rhythmStart')}
-              disabled={accessPending}
-              onPress={() => {
-                void start('rhythm');
-              }}
-            />
-            <Card>
-              <AppText variant="title3">{t('exercise.harmonyStart')}</AppText>
-              <AppText tone="muted">{t('exercise.harmonyIntro')}</AppText>
-            </Card>
-            <Button
-              variant="secondary"
-              label={t('exercise.harmonyStart')}
-              disabled={accessPending}
-              onPress={() => {
-                void start('harmony');
-              }}
-            />
-            <Card>
-              <AppText variant="title3">{t('exercise.knowledgeStart')}</AppText>
-              <AppText tone="muted">{t('exercise.knowledgeIntro')}</AppText>
-            </Card>
-            <Button
-              variant="secondary"
-              label={t('exercise.knowledgeStart')}
-              disabled={accessPending}
-              onPress={() => {
-                void start('knowledge');
-              }}
-            />
-          </>
-        ) : item ? (
-          <>
-            <ExerciseTask
-              session={session}
-              reportSource={{
-                kind: 'practice',
-                set: mode,
-                contentVersion: 1,
-                seed,
-                index: session.index,
-              }}
-              item={item}
-              answer={answer}
-              question={question}
-              scroll={scroll}
-              progressText={t('exercise.progress', {
-                current: session.index + 1,
-                total: session.items.length,
-              })}
-              progressLabel={t('exercise.progressLabel')}
-              hearingPausedText={t('exercise.hearingPaused')}
-              continueLabel={t(
-                currentItem(nextExercise(session)) ? 'exercise.next' : 'exercise.finish',
-              )}
-              onSelect={setAnswer}
-              onCheck={(value) => {
-                setSession(answerSession(session, value));
-              }}
-              onHint={() => {
-                setSession(revealHint(session));
-              }}
-              onSkip={() => {
-                setAnswer(null);
-                setSession(skipAuralExercises(session));
-              }}
-              onSkipVoice={() => {
-                setAnswer(null);
-                setSession(skipVoiceExercise(session));
-              }}
-              onNext={() => {
-                setAnswer(null);
-                const next = nextExercise(session);
-                setSession(next);
-                if (!currentItem(next)) void recordPractice().catch(() => undefined);
-              }}
-            />
-          </>
-        ) : summary ? (
-          <>
-            <View
-              ref={question}
-              aria-label={t('exercise.complete')}
-              {...(Platform.OS === 'web' ? { tabIndex: -1 } : {})}
-            >
-              <AppText variant="title1">{t('exercise.complete')}</AppText>
-            </View>
-            <Card>
-              <View style={styles.types}>
-                <AppText variant="title2">
-                  {summary.answered === 0
-                    ? t('exercise.noAnswers')
-                    : t('exercise.summary', {
-                        correct: summary.correct,
-                        answered: summary.answered,
-                      })}
-                </AppText>
-                <AppText>
-                  {t('exercise.independent', { count: summary.independentCorrect })}
-                </AppText>
-                {summary.assisted > 0 ? (
-                  <AppText>{t('exercise.assistedSummary', { count: summary.assisted })}</AppText>
-                ) : null}
-                {summary.skipped > 0 ? (
-                  <AppText>{t('exercise.skippedSummary', { count: summary.skipped })}</AppText>
-                ) : null}
-              </View>
-            </Card>
-            <Button
-              label={t('exercise.restart')}
-              disabled={accessPending}
-              onPress={() => {
-                void start();
-              }}
-            />
-            <Button
-              size="medium"
-              variant="ghost"
-              label={t('exercise.chooseSet')}
-              onPress={() => {
-                setSession(null);
-                setAnswer(null);
-                setMode('reading');
-              }}
-            />
-          </>
-        ) : null}
-        {!item ? (
+            {summary.skipped > 0 ? (
+              <DetailRow
+                icon="headphones"
+                text={t('exercise.skippedSummary', { count: summary.skipped })}
+              />
+            ) : null}
+          </Card>
+          <Button
+            label={t('exercise.restart')}
+            disabled={accessPending}
+            onPress={() => {
+              void start();
+            }}
+          />
           <Button
             size="medium"
             variant="ghost"
-            label={t('exercise.noteInput')}
+            label={t('exercise.chooseSet')}
             onPress={() => {
-              router.push('/note-input');
+              setSession(null);
+              setAnswer(null);
+              setMode('reading');
             }}
           />
-        ) : null}
-      </View>
-    </ScrollView>
+        </>
+      ) : null}
+    </Page>
   );
 }
-const styles = StyleSheet.create({
-  container: { padding: LAYOUT.screenPadding, paddingBottom: SPACE.xxxl },
-  content: { width: '100%', maxWidth: LAYOUT.maxContentWidth, alignSelf: 'center', gap: SPACE.m },
-  types: { gap: SPACE.l },
-});
+const styles = StyleSheet.create({ details: { gap: SPACE.m } });

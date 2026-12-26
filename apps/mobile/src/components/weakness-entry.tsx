@@ -3,12 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { router } from 'expo-router';
 import { catalogue } from '@harmonia/content/catalogue';
 import { weaknessPlan, weakestSkills, WEAKNESS_LESSON_ID } from '@harmonia/content';
-import { AppText, Button, Card } from '@harmonia/ui/native';
-import { SPACE } from '@harmonia/ui';
-import { StyleSheet, View } from 'react-native';
+import { AppText } from '@harmonia/ui/native';
 import { useLearningState } from '@/state/learning';
 import { useLearningRatings } from '@/storage/use-learning-ratings';
 import { useContentText } from '@/content/use-content-text';
+import { EntryCard } from './entry-card';
 
 export function WeaknessEntry() {
   const { t } = useTranslation();
@@ -37,24 +36,21 @@ export function WeaknessEntry() {
     return skill ? [text(skill.titleKey)] : [];
   });
   return (
-    <Card>
-      <View style={styles.content}>
-        <AppText variant="title3">{t('adaptive.weaknessTitle')}</AppText>
-        <AppText tone="muted">
-          {t(plan ? 'adaptive.weaknessIntro' : 'adaptive.weaknessEmpty')}
+    <EntryCard
+      icon="target"
+      title={t('adaptive.weaknessTitle')}
+      text={t(plan ? 'adaptive.weaknessIntro' : 'adaptive.weaknessEmpty')}
+      action={t('adaptive.weaknessStart')}
+      disabled={!ready || !plan}
+      onPress={() => {
+        router.push({ pathname: '/lesson', params: { id: WEAKNESS_LESSON_ID } });
+      }}
+    >
+      {skills.length ? (
+        <AppText variant="small">
+          {t('adaptive.focusSkills', { skills: skills.join(', ') })}
         </AppText>
-        {skills.length ? (
-          <AppText>{t('adaptive.focusSkills', { skills: skills.join(', ') })}</AppText>
-        ) : null}
-        <Button
-          label={t('adaptive.weaknessStart')}
-          disabled={!ready || !plan}
-          onPress={() => {
-            router.push({ pathname: '/lesson', params: { id: WEAKNESS_LESSON_ID } });
-          }}
-        />
-      </View>
-    </Card>
+      ) : null}
+    </EntryCard>
   );
 }
-const styles = StyleSheet.create({ content: { gap: SPACE.m } });

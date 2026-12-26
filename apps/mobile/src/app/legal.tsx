@@ -1,18 +1,25 @@
-import { FSRS_LICENSE } from '@/legal/ts-fsrs-license';
+import { SPACE } from '@harmonia/ui';
+import { AppText, Card, ListGroup, ListItem } from '@harmonia/ui/native';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Linking, ScrollView, StyleSheet, View } from 'react-native';
-import { Stack, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { LAYOUT, SPACE } from '@harmonia/ui';
-import { AppText, Button, Card } from '@harmonia/ui/native';
-import { legalConfig, legalReady } from '@/legal/config';
+import { Linking, StyleSheet } from 'react-native';
+
+import { Columns } from '@/components/columns';
+import { LicenseTexts } from '@/components/licenses';
+import { Section } from '@/components/section';
+import { SubPage } from '@/components/sub-page';
 import { useLocale } from '@/i18n';
+import { legalConfig, legalReady } from '@/legal/config';
+import { FSRS_LICENSE } from '@/legal/ts-fsrs-license';
+
+/** Rechtliche Informationen: Rechtstexte, Kündigung und Widerruf ohne Anmeldung, Lizenzen */
 export default function LegalScreen() {
-  const { t } = useTranslation(),
-    locale = useLocale(),
-    router = useRouter(),
-    config = legalConfig(),
-    [error, setError] = useState(false);
+  const { t } = useTranslation();
+  const locale = useLocale();
+  const router = useRouter();
+  const config = legalConfig();
+  const [error, setError] = useState(false);
   const links = [
     ['terms', locale === 'de' ? config.termsDe : config.termsEn],
     ['privacy', locale === 'de' ? config.privacyDe : config.privacyEn],
@@ -20,75 +27,86 @@ export default function LegalScreen() {
     ['withdrawal', locale === 'de' ? config.withdrawalDe : config.withdrawalEn],
   ] as const;
   return (
-    <>
-      <Stack.Screen options={{ headerShown: true, title: t('legal.title') }} />
-      <ScrollView contentContainerStyle={styles.container}>
-        <View style={styles.content}>
-          <AppText variant="title1">{t('legal.title')}</AppText>
-          {!legalReady() ? (
-            <Card>
-              <AppText>{t('legal.preparation')}</AppText>
-            </Card>
-          ) : null}
-          {links.map(([key, url]) => (
-            <Button
-              key={key}
-              variant="secondary"
-              label={t(key === 'withdrawal' ? 'legal.withdrawal' : `paywall.${key}`)}
-              disabled={!url}
-              onPress={() => {
-                if (url)
-                  void Linking.openURL(url).catch(() => {
-                    setError(true);
-                  });
-              }}
-            />
-          ))}
-          <Button
-            variant="secondary"
-            label={t('privacy.title')}
-            onPress={() => {
-              router.push('/privacy');
-            }}
-          />
-          <Button
-            variant="secondary"
-            label={t('cancellation.title')}
-            onPress={() => {
-              router.push('/cancel-subscription');
-            }}
-          />
-          <Button
-            variant="secondary"
-            label={t('withdrawal.title')}
-            onPress={() => {
-              router.push('/withdraw');
-            }}
-          />
-          <AppText variant="title2">{t('profile.licenses')}</AppText>
-          {(
-            [
-              'bravuraLicense',
-              'figtreeLicense',
-              'accidentalsLicense',
-              'pianoLicense',
-              'fsrsLicense',
-            ] as const
-          ).map((key) => (
-            <AppText key={key} variant="footnote">
-              {t(`profile.${key}`)}
-            </AppText>
-          ))}
-          <AppText variant="footnote">{FSRS_LICENSE}</AppText>
-          <AppText variant="title2">{t('legal.aiTitle')}</AppText>
-          <AppText>{t('legal.aiBody')}</AppText>
-          {error ? <AppText role="alert">{t('billing.linkError')}</AppText> : null}
-        </View>
-      </ScrollView>
-    </>
+    <SubPage title={t('legal.title')} spread>
+      <Columns
+        first={
+          <>
+            {!legalReady() ? (
+              <Card>
+                <AppText>{t('legal.preparation')}</AppText>
+              </Card>
+            ) : null}
+            <ListGroup>
+              {links.map(([key, url], index) => (
+                <ListItem
+                  key={key}
+                  icon="document"
+                  label={t(key === 'withdrawal' ? 'legal.withdrawal' : `paywall.${key}`)}
+                  {...(url ? {} : { description: t('legal.pending') })}
+                  disabled={!url}
+                  onPress={() => {
+                    if (url)
+                      void Linking.openURL(url).catch(() => {
+                        setError(true);
+                      });
+                  }}
+                  last={index === links.length - 1}
+                />
+              ))}
+            </ListGroup>
+            {error ? (
+              <AppText role="alert" tone="danger">
+                {t('billing.linkError')}
+              </AppText>
+            ) : null}
+            {/* Kündigung und Widerruf tragen nur die gesetzlich üblichen Worte, ohne Zusatz (ADR 0093). */}
+            <ListGroup>
+              <ListItem
+                icon="lock"
+                label={t('privacy.title')}
+                onPress={() => {
+                  router.push('/privacy');
+                }}
+              />
+              <ListItem
+                icon="crown"
+                label={t('cancellation.title')}
+                onPress={() => {
+                  router.push('/cancel-subscription');
+                }}
+              />
+              <ListItem
+                icon="refresh"
+                label={t('withdrawal.title')}
+                onPress={() => {
+                  router.push('/withdraw');
+                }}
+                last
+              />
+            </ListGroup>
+          </>
+        }
+        second={
+          <>
+            <Section title={t('legal.aiTitle')}>
+              <AppText tone="muted">{t('legal.aiBody')}</AppText>
+            </Section>
+            <Section title={t('profile.licenses')}>
+              <Card style={styles.licenses}>
+                <LicenseTexts variant="footnote" tone="muted" />
+                {/* Die festen Zeilenumbrüche der Datei passen nicht zur Breite der Spalte. */}
+                {FSRS_LICENSE.split('\n\n').map((paragraph) => (
+                  <AppText key={paragraph} variant="footnote" tone="muted">
+                    {paragraph.replaceAll('\n', ' ')}
+                  </AppText>
+                ))}
+              </Card>
+            </Section>
+          </>
+        }
+      />
+    </SubPage>
   );
 }
-const styles = StyleSheet.create({
-  container: { flexGrow: 1, padding: LAYOUT.screenPadding },
-  content: { alignSelf: 'center', width: '100%', maxWidth: LAYOUT.maxContentWidth, gap: SPACE.m },
-});
+
+const styles = StyleSheet.create({ licenses: { gap: SPACE.m } });

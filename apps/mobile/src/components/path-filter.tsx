@@ -1,0 +1,151 @@
+import type { ContentCatalogue } from '@harmonia/content';
+import { LAYOUT, RADIUS, SPACE, TOUCH } from '@harmonia/ui';
+import type { IconName } from '@harmonia/ui/native';
+import { AppText, Card, Icon, Segments, useUiTheme } from '@harmonia/ui/native';
+import { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { ViewInstance } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+
+import { useContentText } from '@/content/use-content-text';
+import { selectLearningArea, selectLearningLevel } from '@/state/learning';
+import { useWebChoiceInput } from './use-web-choice-input';
+import { useWide } from './use-wide';
+
+const AREA_ICONS: Readonly<Record<string, IconName>> = {
+  'area.notation': 'note',
+  'area.rhythm': 'rhythm',
+  'area.intervals': 'interval',
+  'area.scales': 'steps',
+  'area.chords': 'chord',
+  'area.aural': 'ear',
+  'area.history': 'book',
+};
+/** Symbol eines Lernbereichs; neue Bereiche bekommen vorerst die Note. */
+export const areaIcon = (id: string): IconName => AREA_ICONS[id] ?? 'note';
+
+const LEVELS = [1, 2, 3, 4] as const;
+type Level = (typeof LEVELS)[number];
+
+export interface PathFilterProps {
+  readonly areas: ContentCatalogue['areas'];
+  readonly selectedArea: string | null;
+  /** Stufen, die im Pfad vorkommen */
+  readonly levels: readonly number[];
+  readonly selectedLevel: Level | null;
+}
+
+/**
+ * Auswahl für den Lernpfad: Bereich als Chips, Stufe als Umschalter. Auf dem Handy eine Reihe zum
+ * Wischen über dem Pfad, auf breiten Bildschirmen eine Karte in der Randspalte.
+ */
+export function PathFilter({ areas, selectedArea, levels, selectedLevel }: PathFilterProps) {
+  const { t } = useTranslation();
+  const text = useContentText();
+  const { colors } = useUiTheme();
+  const wide = useWide();
+  const group = useRef<ViewInstance>(null);
+  const choices = ['all', ...areas.map((area) => area.id)];
+  const selectArea = (id: string) => {
+    selectLearningArea(id === 'all' ? null : id);
+  };
+  useWebChoiceInput(group, { choices, enabled: true, select: selectArea });
+  const shown = LEVELS.filter((level) => levels.includes(level));
+  const chips = (
+    <View
+      ref={group}
+      role="radiogroup"
+      aria-label={t('path.areas')}
+      style={[styles.chips, wide ? styles.chipsWide : null]}
+    >
+      {choices.map((id) => {
+        const area = areas.find((candidate) => candidate.id === id);
+        const checked = selectedArea === (area?.id ?? null);
+        return (
+          <Pressable
+            key={id}
+            testID={`path-area-${id}`}
+            role="radio"
+            aria-label={area ? text(area.titleKey) : t('path.allAreas')}
+            aria-checked={checked}
+            {...(Platform.OS === 'web' ? { tabIndex: checked ? 0 : -1 } : {})}
+            onPress={() => {
+              selectArea(id);
+            }}
+            style={[
+              styles.chip,
+              {
+                backgroundColor: checked ? colors.primary : colors.surface,
+                borderColor: checked ? colors.primary : colors.surfaceEdge,
+              },
+            ]}
+          >
+            <Icon
+              name={area ? areaIcon(area.id) : 'path'}
+              size={20}
+              color={checked ? colors.onPrimary : colors.primary}
+            />
+            <AppText variant="small" style={{ color: checked ? colors.onPrimary : colors.text }}>
+              {area ? text(area.titleKey) : t('path.allAreas')}
+            </AppText>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+  const levelSwitch =
+    shown.length > 1 ? (
+      <Segments
+        label={t('path.levels')}
+        options={([null, ...shown] as const).map((level) => ({
+          value: level === null ? 'all' : (String(level) as `${Level}`),
+          ...(level === null
+            ? { label: t('path.allLevelsShort'), accessibilityLabel: t('path.allLevels') }
+            : { label: t('path.level', { level }) }),
+        }))}
+        selected={selectedLevel === null ? 'all' : String(selectedLevel)}
+        onSelect={(value) => {
+          selectLearningLevel(shown.find((level) => String(level) === value) ?? null);
+        }}
+      />
+    ) : null;
+  return wide ? (
+    <Card style={styles.filter}>
+      <AppText variant="title3">{t('path.areas')}</AppText>
+      {levelSwitch}
+      {chips}
+    </Card>
+  ) : (
+    <View style={styles.filter}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={styles.scroll}
+        contentContainerStyle={styles.scrollContent}
+      >
+        {chips}
+      </ScrollView>
+      {levelSwitch}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  filter: { gap: SPACE.m },
+  // Bis an den Bildschirmrand, damit angeschnittene Chips zeigen: Hier geht es weiter.
+  scroll: { marginHorizontal: -LAYOUT.screenPadding },
+  scrollContent: { paddingHorizontal: LAYOUT.screenPadding },
+  chips: { flexDirection: 'row', gap: SPACE.s },
+  chipsWide: { flexWrap: 'wrap' },
+  chip: {
+    minHeight: TOUCH.min,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACE.s,
+    borderWidth: 2,
+    borderRadius: RADIUS.full,
+    paddingLeft: SPACE.m,
+    paddingRight: SPACE.l,
+    paddingVertical: SPACE.xs,
+  },
+});

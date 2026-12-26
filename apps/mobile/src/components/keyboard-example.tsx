@@ -3,18 +3,23 @@ import { signatureNoteLabel } from '@harmonia/exercises';
 import type { TextLocale } from '@harmonia/i18n';
 import { notationSystem } from '@harmonia/i18n';
 import {
+  MIN_WHITE_KEY,
   keyboardLabel,
   keyboardLayout,
   keyboardExampleTargets,
   keyboardPitch,
 } from '@harmonia/notation';
-import { COLORS, FONT_FAMILIES, SPACE } from '@harmonia/ui';
-import { AppText, useUiTheme } from '@harmonia/ui/native';
+import { FONT_FAMILIES, LAYOUT, SPACE } from '@harmonia/ui';
+import { AppText, MusicText } from '@harmonia/ui/native';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, ScrollView, View } from 'react-native';
-import Svg, { Circle, G, Rect, Text as SvgText } from 'react-native-svg';
+import { Platform, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useMusicLocale } from '@/i18n';
+import { MARKED_KEY, PIANO_COLORS, PianoFrame, keyFace, plainKey } from './piano-key';
+
+/** Breiteste Taste und erlaubte Höhen im Bild (pt); es soll neben den Noten nicht zu wuchtig werden. */
+const MAX_KEY = 72;
+const HEIGHTS = { min: 96, max: 168 } as const;
 
 /** Statische Lernabbildung: dieselben Tonhöhen wie im Notenbild, keine Eingabe oder Wiedergabe. */
 export function KeyboardExample({
@@ -29,25 +34,31 @@ export function KeyboardExample({
   readonly locale?: TextLocale;
 }) {
   const { t } = useTranslation(),
-    currentLocale = useMusicLocale(),
-    { colors } = useUiTheme();
+    currentLocale = useMusicLocale();
   const locale = sourceLocale ?? currentLocale;
-  const [width, setWidth] = useState(0);
-  const layout = useMemo(() => keyboardLayout(range), [range]);
+  const window = useWindowDimensions();
+  const [measured, setMeasured] = useState(0);
+  // Bis zur ersten Messung zählt die Breite einer Karte auf dieser Seite, damit nichts springt.
+  const width =
+    measured ||
+    Math.min(window.width - 2 * LAYOUT.screenPadding, LAYOUT.maxContentWidth) - 2 * SPACE.l;
+  const whites = useMemo(
+    () => keyboardLayout(range).keys.filter((key) => !key.black).length,
+    [range],
+  );
+  // Nur ein sehr breiter Ausschnitt lässt sich schieben; sonst sind alle markierten Tasten zugleich zu sehen.
+  const whiteWidth = Math.min(MAX_KEY, Math.max(MIN_WHITE_KEY, width / whites));
+  const layout = useMemo(() => keyboardLayout(range, whiteWidth), [range, whiteWidth]);
+  const height = Math.min(HEIGHTS.max, Math.max(HEIGHTS.min, whiteWidth * 3));
   const { midi, pitches } = useMemo(() => keyboardExampleTargets(score, range), [score, range]);
   const active = new Set(midi);
   const notes = [...new Set(pitches.map((pitch) => keyboardLabel(pitch, notationSystem(locale))))];
-  const whiteWidth = layout.keys.find((key) => !key.black)?.width ?? SPACE.xxxl;
-  const svgWidth = width
-    ? Math.max(width, showOctaves ? (layout.width * SPACE.xxxl) / whiteWidth : 0)
-    : 0;
-  const height = svgWidth ? layout.height * Math.min(1, svgWidth / layout.width) : 0;
-  const scrollable = width > 0 && svgWidth > width + 1;
+  const scrollable = layout.width > width + 1;
   return (
     <View
-      style={{ gap: SPACE.s }}
+      style={styles.container}
       onLayout={(event) => {
-        setWidth(event.nativeEvent.layout.width);
+        setMeasured(event.nativeEvent.layout.width);
       }}
     >
       <View
@@ -55,71 +66,59 @@ export function KeyboardExample({
         role="img"
         aria-label={t('lesson.keyboardExample', { notes: notes.join(', ') })}
         testID="keyboard-example"
+        style={[styles.picture, { maxWidth: layout.width }]}
       >
-        <ScrollView
-          horizontal
-          testID="keyboard-example-scroll"
-          {...(Platform.OS === 'web' && scrollable ? { tabIndex: 0 } : {})}
-        >
-          <View aria-hidden importantForAccessibility="no-hide-descendants">
-            <Svg
-              width={svgWidth}
-              height={height}
-              viewBox={`0 0 ${String(layout.width)} ${String(layout.height)}`}
-              preserveAspectRatio="xMidYMid meet"
+        <PianoFrame>
+          <ScrollView
+            horizontal
+            testID="keyboard-example-scroll"
+            {...(Platform.OS === 'web' && scrollable ? { tabIndex: 0 } : {})}
+          >
+            <View
+              aria-hidden
+              importantForAccessibility="no-hide-descendants"
+              style={[styles.canvas, { width: layout.width, height }]}
             >
-              {[
-                ...layout.keys.filter((key) => !key.black),
-                ...layout.keys.filter((key) => key.black),
-              ].map((key) => {
-                const marked = active.has(key.midi),
-                  h = key.black ? layout.blackHeight : layout.height;
+              {layout.keys.map((key) => {
+                const marked = active.has(key.midi);
+                const look = marked ? MARKED_KEY : plainKey(key.black);
                 return (
-                  <G key={key.midi}>
-                    <Rect
-                      transform={[{ translateX: key.left }]}
-                      width={key.width}
-                      height={h}
-                      fill={
-                        marked
-                          ? colors.primary
-                          : key.black
-                            ? COLORS.light.text
-                            : COLORS.light.surface
-                      }
-                      stroke={marked ? colors.onPrimary : COLORS.light.borderStrong}
-                      strokeWidth={2}
-                    />
-                    {marked ? (
-                      <Circle
-                        cx={key.left + key.width / 2}
-                        cy={h - (key.black ? SPACE.xl : SPACE.xxxl + SPACE.s)}
-                        r={SPACE.s}
-                        fill={colors.onPrimary}
-                      />
-                    ) : null}
-                    {!key.black ? (
-                      <SvgText
-                        // eslint-disable-next-line @typescript-eslint/no-deprecated
-                        x={key.left + key.width / 2}
-                        // eslint-disable-next-line @typescript-eslint/no-deprecated
-                        y={h - SPACE.m}
-                        textAnchor="middle"
-                        fontFamily={FONT_FAMILIES.bold}
-                        fontSize={SPACE.xxl}
-                        fill={marked ? colors.onPrimary : COLORS.light.text}
-                      >
-                        {showOctaves
-                          ? keyboardLabel(keyboardPitch(key.midi), notationSystem(locale))
-                          : signatureNoteLabel(keyboardPitch(key.midi), locale)}
-                      </SvgText>
-                    ) : null}
-                  </G>
+                  <View
+                    key={key.midi}
+                    style={[
+                      styles.key,
+                      {
+                        left: key.left,
+                        width: key.width,
+                        height: key.black ? height * 0.62 : height,
+                        zIndex: key.black ? 2 : 1,
+                      },
+                    ]}
+                  >
+                    <View style={keyFace(key.black, look)}>
+                      <View style={styles.mark}>
+                        {marked ? (
+                          <View style={[styles.dot, { backgroundColor: look.text }]} />
+                        ) : null}
+                        {key.black ? null : (
+                          <MusicText
+                            variant={whiteWidth < 40 ? 'small' : 'body'}
+                            maxFontSizeMultiplier={1.2}
+                            style={[styles.name, { color: marked ? look.text : PIANO_COLORS.text }]}
+                          >
+                            {showOctaves
+                              ? keyboardLabel(keyboardPitch(key.midi), notationSystem(locale))
+                              : signatureNoteLabel(keyboardPitch(key.midi), locale)}
+                          </MusicText>
+                        )}
+                      </View>
+                    </View>
+                  </View>
                 );
               })}
-            </Svg>
-          </View>
-        </ScrollView>
+            </View>
+          </ScrollView>
+        </PianoFrame>
       </View>
       {scrollable ? (
         <AppText variant="footnote" tone="muted">
@@ -132,3 +131,13 @@ export function KeyboardExample({
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: { gap: SPACE.s },
+  picture: { width: '100%', alignSelf: 'center' },
+  canvas: { backgroundColor: PIANO_COLORS.borderStrong },
+  key: { position: 'absolute', top: 0 },
+  mark: { gap: SPACE.s, alignItems: 'center', paddingBottom: SPACE.s },
+  dot: { width: 14, height: 14, borderRadius: 7 },
+  name: { fontFamily: FONT_FAMILIES.bold, textAlign: 'center' },
+});

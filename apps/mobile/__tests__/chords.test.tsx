@@ -203,11 +203,11 @@ describe('Akkorde schreiben, sehen und hören in der App', () => {
       nativeEvent: { actionName: 'increment' },
     });
     expect(screen.getByText('1 von 2 Antworttönen gesetzt.')).toBeTruthy();
-    await fireEvent.press(screen.getByText('Löschen'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Löschen' }));
     expect(screen.getByText('0 von 2 Antworttönen gesetzt.')).toBeTruthy();
     await enter(item, pitches, 1, required(chordTargets(item)[1]));
     await enter(item, pitches, 2, required(chordTargets(item)[2]));
-    await fireEvent.press(screen.getByText('Löschen'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Löschen' }));
     expect(
       screen.getByRole('radio', { name: `Ton 2, ${pitchInputLabel(required(pitches[1]), 'de')}` }),
     ).toBeTruthy();
@@ -227,7 +227,7 @@ describe('Akkorde schreiben, sehen und hören in der App', () => {
     expect(screen.getByRole('radio', { name: `Ton 3, ${value}, falsch` })).toBeDisabled();
     expect(screen.queryByTestId('score-input')).toBeNull();
     expect(screen.getByText('So sieht die Lösung aus')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Löschen' })).toBeDisabled();
+    expect(screen.queryByRole('button', { name: 'Löschen' })).toBeNull();
   });
 
   it('Hinweis 3 zeigt den Lösungsklang als Noten und zählt Schreiben und ungehörte Erkennung als unterstützt', async () => {

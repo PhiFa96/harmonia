@@ -1,22 +1,24 @@
 import type { AppLocale } from '@harmonia/i18n';
 import { APP_LOCALES, LOCALE_NAMES } from '@harmonia/i18n';
-import { LAYOUT, SPACE } from '@harmonia/ui';
-import { AppText, ListGroup, ListItem } from '@harmonia/ui/native';
+import { ListGroup, ListItem } from '@harmonia/ui/native';
 import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { AccountSection } from '@/components/account-section';
+import { Columns } from '@/components/columns';
+import { LearningProfile } from '@/components/learning-profile';
+import { LicensesSheet } from '@/components/licenses';
+import { MotivationOverview } from '@/components/motivation-card';
 import type { Option } from '@/components/option-sheet';
 import { OptionSheet } from '@/components/option-sheet';
+import { Page } from '@/components/page';
+import { ProfileHero } from '@/components/profile-hero';
+import { ProfilePreferences } from '@/components/profile-preferences';
+import { ReportStatus } from '@/components/report-status';
+import { Section } from '@/components/section';
 import type { Appearance } from '@/state/settings';
 import { useSettings } from '@/state/settings';
-import { MotivationCard } from '@/components/motivation-card';
-import { ReportStatus } from '@/components/report-status';
-import { LearningProfile } from '@/components/learning-profile';
-import { ProfilePreferences } from '@/components/profile-preferences';
-import { refreshOperatorAdmin, useOperatorAdmin } from '@/admin/operator';
-import { useAuthState } from '@/auth';
 
 type LanguageChoice = AppLocale | 'device';
 
@@ -24,12 +26,7 @@ export default function ProfileScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const settings = useSettings();
-  const sessionUser = useAuthState((s) => s.session?.user.id ?? null);
-  const operatorAdmin = useOperatorAdmin((s) => s.admin && s.owner === sessionUser);
-  useEffect(() => {
-    void refreshOperatorAdmin();
-  }, [sessionUser]);
-  const [sheet, setSheet] = useState<'language' | 'appearance' | null>(null);
+  const [sheet, setSheet] = useState<'language' | 'appearance' | 'licenses' | null>(null);
   const close = () => {
     setSheet(null);
   };
@@ -48,122 +45,83 @@ export default function ProfileScreen() {
     options.find((option) => option.value === value)?.label ?? '';
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <View style={styles.content}>
-        <LearningProfile />
-        <MotivationCard />
-        <ReportStatus />
-        <ListGroup>
-          <ListItem
-            icon="sparkle"
-            label={t('billing.title')}
-            onPress={() => {
-              router.push('/subscription');
-            }}
-            last
-          />
-        </ListGroup>
-        <AppText variant="overline" tone="muted">
-          {t('profile.settings')}
-        </AppText>
-        <ListGroup>
-          <ListItem
-            icon="globe"
-            label={t('profile.language')}
-            value={labelOf(languages, language)}
-            onPress={() => {
-              setSheet('language');
-            }}
-          />
-          <ListItem
-            icon="moon"
-            label={t('profile.appearance')}
-            value={labelOf(appearances, settings.appearance)}
-            onPress={() => {
-              setSheet('appearance');
-            }}
-          />
-          <ListItem
-            icon="vibration"
-            label={t('profile.haptics')}
-            toggle={{ value: settings.haptics, onValueChange: settings.setHaptics }}
-          />
-          <ListItem
-            icon="motion"
-            label={t('profile.reduceMotion')}
-            accessibilityHint={t('profile.reduceMotionHint')}
-            toggle={{ value: settings.reduceMotion, onValueChange: settings.setReduceMotion }}
-            last
-          />
-        </ListGroup>
-        <AppText variant="overline" tone="muted">
-          {t('profile.more')}
-        </AppText>
-        <ProfilePreferences />
-        <ListGroup>
-          <ListItem
-            icon="speaker"
-            label={t('profile.audioTest')}
-            onPress={() => {
-              router.push('/audio-test');
-            }}
-            last={!__DEV__}
-          />
-          {__DEV__ ? (
-            <ListItem
-              icon="sparkle"
-              label={t('profile.gallery')}
-              onPress={() => {
-                router.push('/gallery');
-              }}
-              last
-            />
-          ) : null}
-        </ListGroup>
-        <ListGroup>
-          <ListItem
-            label={t('privacy.title')}
-            onPress={() => {
-              router.push('/privacy');
-            }}
-          />
-          <ListItem
-            label={t('legal.title')}
-            onPress={() => {
-              router.push('/legal');
-            }}
-            last={!operatorAdmin}
-          />
-          {operatorAdmin ? (
-            <ListItem
-              label={t('operatorAdmin.entry')}
-              onPress={() => {
-                router.push('/admin-operator');
-              }}
-              last
-            />
-          ) : null}
-        </ListGroup>
-        <AppText variant="title3">{t('profile.licenses')}</AppText>
-        <AppText variant="footnote" tone="muted">
-          {t('profile.bravuraLicense')}
-        </AppText>
-        <AppText variant="footnote" tone="muted">
-          {t('profile.figtreeLicense')}
-        </AppText>
-        <AppText variant="footnote" tone="muted">
-          {t('profile.accidentalsLicense')}
-        </AppText>
-        <AppText variant="footnote" tone="muted">
-          {t('profile.pianoLicense')}
-        </AppText>
-        <AppText variant="footnote" tone="muted">
-          {t('profile.stringsLicense')}
-        </AppText>
-        <AppText variant="footnote" tone="muted">
-          {t('profile.fsrsLicense')}
-        </AppText>
-      </View>
+    <Page spread>
+      <ProfileHero />
+      <Columns
+        first={
+          <>
+            <MotivationOverview />
+            <ReportStatus />
+            <LearningProfile />
+          </>
+        }
+        second={
+          <>
+            <AccountSection />
+            <Section title={t('profile.settings')}>
+              <ListGroup>
+                <ListItem
+                  icon="globe"
+                  label={t('profile.language')}
+                  value={labelOf(languages, language)}
+                  onPress={() => {
+                    setSheet('language');
+                  }}
+                />
+                <ListItem
+                  icon="moon"
+                  label={t('profile.appearance')}
+                  value={labelOf(appearances, settings.appearance)}
+                  onPress={() => {
+                    setSheet('appearance');
+                  }}
+                />
+                <ListItem
+                  icon="vibration"
+                  label={t('profile.haptics')}
+                  toggle={{ value: settings.haptics, onValueChange: settings.setHaptics }}
+                />
+                <ListItem
+                  icon="motion"
+                  label={t('profile.reduceMotion')}
+                  accessibilityHint={t('profile.reduceMotionHint')}
+                  toggle={{ value: settings.reduceMotion, onValueChange: settings.setReduceMotion }}
+                  last
+                />
+              </ListGroup>
+            </Section>
+            <ProfilePreferences />
+            <Section title={t('profile.more')}>
+              <ListGroup>
+                <ListItem
+                  icon="headphones"
+                  label={t('profile.audioTest')}
+                  onPress={() => {
+                    router.push('/audio-test');
+                  }}
+                />
+                {__DEV__ ? (
+                  <ListItem
+                    icon="sparkle"
+                    label={t('profile.gallery')}
+                    onPress={() => {
+                      router.push('/gallery');
+                    }}
+                  />
+                ) : null}
+                <ListItem
+                  icon="book"
+                  label={t('profile.licenses')}
+                  onPress={() => {
+                    setSheet('licenses');
+                  }}
+                  last
+                />
+              </ListGroup>
+            </Section>
+          </>
+        }
+      />
       <OptionSheet
         visible={sheet === 'language'}
         onClose={close}
@@ -182,16 +140,7 @@ export default function ProfileScreen() {
         selected={settings.appearance}
         onSelect={settings.setAppearance}
       />
-    </ScrollView>
+      <LicensesSheet visible={sheet === 'licenses'} onClose={close} />
+    </Page>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flexGrow: 1, padding: LAYOUT.screenPadding },
-  content: {
-    width: '100%',
-    maxWidth: LAYOUT.maxContentWidth,
-    alignSelf: 'center',
-    gap: SPACE.m,
-  },
-});

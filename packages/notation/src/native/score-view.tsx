@@ -4,21 +4,28 @@
 // Eingabe (optional): Antippen bzw. Klicken meldet einen Treffer (Position → Tonhöhe), bearbeitbare Noten
 // lassen sich senkrecht ziehen (relativ zum Startpunkt, damit der Finger die Note nicht verdeckt), mit dem
 // Screenreader als „anpassbares“ Element und im Web mit den Pfeiltasten höher und tiefer stellen.
-// Was daraus wird, entscheidet der Aufrufer.
+// Was daraus wird, entscheidet der Aufrufer. Mit der Maus zeigt eine blasse Note, wo ein Klick sie setzt.
 
-import { useMemo, useRef } from 'react';
-import type { AccessibilityActionEvent, ColorValue, GestureResponderEvent } from 'react-native';
+import { useMemo, useRef, useState } from 'react';
+import type {
+  AccessibilityActionEvent,
+  ColorValue,
+  GestureResponderEvent,
+  PointerEvent,
+  ViewInstance,
+} from 'react-native';
 import { Platform, StyleSheet, View } from 'react-native';
-import Svg, { Line, Path, Polygon, Text as SvgText } from 'react-native-svg';
+import Svg, { G, Line, Path, Polygon, Text as SvgText } from 'react-native-svg';
 
 import type { DescribeOptions } from '../describe.ts';
 import { describeScore } from '../describe.ts';
 import type { Highlight, HighlightKind } from '../highlight.ts';
 import { DEFAULT_HIGHLIGHT_COLORS, MARK_BAND, highlightFor } from '../highlight.ts';
-import type { StaffHit } from '../input.ts';
-import { MAX_STEP, MIN_STEP, hitTest, stepY } from '../input.ts';
+import type { Pitch, StaffHit, StaffStep } from '../input.ts';
+import { MAX_STEP, MIN_STEP, eventAt, hitTest, placePitch, stepY } from '../input.ts';
 import type { EventRef, LayoutOptions } from '../layout.ts';
 import { eventBounds, layoutScore } from '../layout.ts';
+import { editableSlot, previewNote, sameEvent } from '../preview.ts';
 import type { Score } from '../score.ts';
 import type { SvgElement } from '../svg.ts';
 import { svgScene } from '../svg.ts';
@@ -66,6 +73,13 @@ export interface ScoreViewProps {
   readonly onAdjustNote?: (ref: EventRef, steps: 1 | -1) => void;
 }
 
+/** Wohin ein Klick eine Note setzen würde */
+interface Placement {
+  readonly ref: EventRef;
+  readonly step: StaffStep;
+  readonly pitch: Pitch;
+}
+
 interface Gesture {
   readonly startX: number;
   readonly startY: number;
@@ -103,14 +117,7 @@ export function ScoreView({
     [layout, staffSpace, highlights, interactive],
   );
   const regions = useMemo(() => {
-    const id = (staff: number, measure: number, voice: number, event: number) =>
-      `${String(staff)}:${String(measure)}:${String(voice)}:${String(event)}`;
-    const texts = new Map(
-      describeScore(score, describeOptions).map((d) => [
-        id(d.staff, d.measure, d.voice, d.event),
-        d.text,
-      ]),
-    );
+    const texts = new Map(describeScore(score, describeOptions).map((d) => [regionKey(d), d.text]));
     return eventBounds(layout).map((b) => {
       const ref = {
         measure: b.measure,
@@ -120,9 +127,9 @@ export function ScoreView({
       };
       const kind = highlights ? highlightFor(highlights, ref) : undefined;
       const status = kind ? highlightLabels?.[kind] : undefined;
-      const text = texts.get(id(b.staff ?? 0, b.measure, b.voice ?? 0, b.event)) ?? '';
+      const text = texts.get(regionKey(b)) ?? '';
       return {
-        key: id(b.staff ?? 0, b.measure, b.voice ?? 0, b.event),
+        key: regionKey(b),
         text: status ? `${text}, ${status}` : text,
         editable: findEditable(editable, ref),
         left: (b.x1 + PADDING) * staffSpace,
@@ -132,7 +139,23 @@ export function ScoreView({
   }, [score, layout, describeOptions, staffSpace, highlights, highlightLabels, editable]);
 
   const colors = { ...DEFAULT_HIGHLIGHT_COLORS, ...highlightColors };
+  const slotMargin = staffSpace * 0.4;
   const gesture = useRef<Gesture | null>(null);
+  const slots = useRef(new Map<string, ViewInstance>());
+  const [hover, setHover] = useState<Placement | null>(null);
+  const ghost = useMemo(
+    () =>
+      hover && eventAt(score, hover.ref) && !isPlaced(score, hover)
+        ? previewNote(
+            score,
+            hover.ref,
+            hover.pitch,
+            { scale: staffSpace, padding: PADDING, extent: INPUT_EXTENT },
+            layoutOptions,
+          )
+        : [],
+    [hover, score, staffSpace, layoutOptions],
+  );
 
   const hitAt = (px: number, py: number): StaffHit => {
     const point = scene.toLayout(px, py);
@@ -179,11 +202,16 @@ export function ScoreView({
     if (!g) {
       return;
     }
+    const hit = hitAt(g.startX, g.startY);
     if (g.drag && g.moved && onDragNote) {
       onDragNote(g.drag, g.steps, true);
     } else if (!g.moved && onTap) {
-      onTap(hitAt(g.startX, g.startY));
+      onTap(hit);
     }
+    // Danach stellen die Pfeiltasten die Note fein, ohne Umweg über die Tabulatortaste.
+    if (Platform.OS !== 'web') return;
+    const slot = g.moved ? g.drag : editableSlot(hit, editable);
+    if (slot) focusQuietly(slots.current.get(regionKey(slot)));
   };
 
   const onTerminate = () => {
@@ -193,6 +221,19 @@ export function ScoreView({
     if (g?.drag && g.moved && onDragNote) {
       onDragNote(g.drag, 0, true);
     }
+  };
+
+  const onPointer = (e: PointerEvent) => {
+    const { offsetX, offsetY, pointerType, buttons } = e.nativeEvent;
+    const hit = pointerType === 'touch' || buttons !== 0 ? undefined : hitAt(offsetX, offsetY);
+    const ref = hit && editableSlot(hit, editable);
+    setHover((old) =>
+      !hit || !ref
+        ? null
+        : old && sameEvent(old.ref, ref) && old.step === hit.step
+          ? old
+          : { ref, step: hit.step, pitch: hit.pitch },
+    );
   };
 
   return (
@@ -207,6 +248,11 @@ export function ScoreView({
           {scene.elements.map((element, index) =>
             draw(element, index, element.highlight ? colors[element.highlight] : color, fontFamily),
           )}
+          {ghost.length ? (
+            <G opacity={0.5}>
+              {ghost.map((element, index) => draw(element, index, colors.active, fontFamily))}
+            </G>
+          ) : null}
         </Svg>
       </View>
       {regions.map((region) => {
@@ -214,6 +260,10 @@ export function ScoreView({
         return (
           <View
             key={region.key}
+            ref={(node) => {
+              if (node) slots.current.set(region.key, node);
+              else slots.current.delete(region.key);
+            }}
             accessible
             {...(adjustable
               ? {
@@ -229,12 +279,21 @@ export function ScoreView({
                   // Web: mit Tab erreichbar, Pfeil hoch/runter wie bei einem Schieberegler (ARIA „slider“)
                   focusable: true,
                   ...webArrowKeys((steps) => {
+                    setHover(null);
                     onAdjustNote?.(adjustable, steps);
                   }),
                 }
               : { role: 'img' as const })}
             aria-label={region.text}
-            style={[styles.region, { left: region.left, width: region.width }]}
+            style={[
+              styles.region,
+              adjustable
+                ? [
+                    styles.slot,
+                    { left: region.left - slotMargin, width: region.width + 2 * slotMargin },
+                  ]
+                : { left: region.left, width: region.width },
+            ]}
           />
         );
       })}
@@ -251,6 +310,14 @@ export function ScoreView({
           onResponderMove={onMove}
           onResponderRelease={onRelease}
           onResponderTerminate={onTerminate}
+          {...(Platform.OS === 'web' && onTap
+            ? {
+                onPointerMove: onPointer,
+                onPointerLeave: () => {
+                  setHover(null);
+                },
+              }
+            : {})}
         />
       ) : null}
     </View>
@@ -276,13 +343,20 @@ function webArrowKeys(adjust: (steps: 1 | -1) => void): object {
   };
 }
 
-function sameEvent(a: EventRef, b: EventRef): boolean {
-  return (
-    a.measure === b.measure &&
-    a.event === b.event &&
-    (a.staff ?? 0) === (b.staff ?? 0) &&
-    (a.voice ?? 0) === (b.voice ?? 0)
-  );
+function regionKey({ staff = 0, measure, voice = 0, event }: EventRef): string {
+  return [staff, measure, voice, event].join(':');
+}
+
+/** Dort steht schon eine Note; eine zweite darunter wäre nur ein Schatten. */
+function isPlaced(score: Score, { ref, pitch }: Placement): boolean {
+  return placePitch(score, ref, pitch) === score;
+}
+
+/** Fokus ohne Scrollen (Web); nach einem Mausklick zeichnet der Browser dafür keinen Rahmen. */
+function focusQuietly(node: ViewInstance | undefined): void {
+  (node as unknown as { focus: (options: { preventScroll: boolean }) => void } | undefined)?.focus({
+    preventScroll: true,
+  });
 }
 
 /** Bearbeitbarer Ton eines Ereignisses (ohne Tonangabe: der erste). */
@@ -321,8 +395,9 @@ function draggableAt(
     }
   }
   const inEvent = hit.event ? findEditable(editable, hit.event) : undefined;
-  if (inEvent && isNote(inEvent)) {
-    return inEvent;
+  if (inEvent) {
+    // Auf einem noch leeren Platz soll ein Zug nicht die Nachbarnote bewegen.
+    return isNote(inEvent) ? inEvent : undefined;
   }
   const inMeasure = (editable ?? []).filter((e) => e.measure === hit.measure && isNote(e));
   const [only] = inMeasure;
@@ -370,5 +445,7 @@ export function draw(element: SvgElement, index: number, color: ColorValue, font
 
 const styles = StyleSheet.create({
   region: { position: 'absolute', top: 0, bottom: 0 },
+  // Fokusrahmen nach innen: Außen schneidet ihn der schiebbare Ausschnitt ab.
+  slot: { borderRadius: 8, outlineOffset: -3 },
   input: { cursor: 'pointer' },
 });

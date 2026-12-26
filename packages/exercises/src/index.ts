@@ -3,6 +3,7 @@ export * from './types.ts';
 export * from './listening.ts';
 export * from './generate.ts';
 export * from './evaluate.ts';
+export * from './choice-order.ts';
 export * from './feedback.ts';
 export * from './session.ts';
 export * from './lesson.ts';

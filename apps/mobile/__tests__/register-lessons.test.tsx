@@ -77,18 +77,19 @@ async function answer(item: ExerciseItem, value = expectedAnswer(item)) {
   await fireEvent.press(screen.getByRole('button', { name: 'Prüfen' }));
 }
 describe('Oktavlagen und Hilfslinien im Spieler', () => {
-  it('öffnet die neue Einheit; der breite beschriftete Ausschnitt ist still und erhält einen Scrollhinweis', async () => {
+  it('öffnet die neue Einheit; der beschriftete Ausschnitt ist still, passt aufs Handy und erhält nur sonst einen Scrollhinweis', async () => {
     await renderRouter('./src/app', { initialUrl: '/' });
     await fireEvent.press(screen.getByRole('button', { name: 'Oktavlagen unterscheiden öffnen' }));
     expect(screen.getByTestId('keyboard-example')).toHaveAccessibleName(/e¹, e²/);
-    await fireEvent(screen.getByTestId('keyboard-example'), 'layout', {
-      nativeEvent: { layout: { width: 320 } },
-    });
-    expect(
-      screen.getByText(
-        'Verschiebe die Klaviatur seitlich, um alle beschrifteten Oktavlagen zu sehen.',
-      ),
-    ).toBeTruthy();
+    const hint = 'Verschiebe die Klaviatur seitlich, um alle beschrifteten Oktavlagen zu sehen.';
+    const resize = (width: number) =>
+      fireEvent(screen.getByTestId('keyboard-example'), 'layout', {
+        nativeEvent: { layout: { width } },
+      });
+    await resize(320);
+    expect(screen.queryByText(hint)).toBeNull();
+    await resize(180);
+    expect(screen.getByText(hint)).toBeTruthy();
     expect(mockPlay).not.toHaveBeenCalled();
     await waitFor(() => {
       expect(mockLatest).not.toHaveBeenCalled();

@@ -2,6 +2,7 @@
 // (und allen geprüften Textschriften). Sie kommen aus einer Teilmenge von Bravura Text, deren Zeichen
 // für Fließtext gestaltet sind (auf der Grundlinie, so hoch wie Großbuchstaben).
 
+import type { ReactNode } from 'react';
 import { Text } from 'react-native';
 
 import { ACCIDENTAL_FONT, TYPOGRAPHY } from '../tokens.ts';
@@ -32,6 +33,29 @@ export function splitAccidentals(
     .map((part) => ({ text: part, accidental: part in ACCIDENTALS }));
 }
 
+/** Text mit gesetzten Vorzeichen als Inhalt eines `Text`-Elements; ohne Vorzeichen bleibt er unverändert. */
+export function accidentalText(text: string, fontSize: number, lineHeight: number): ReactNode {
+  const parts = splitAccidentals(text);
+  if (!parts.some((part) => part.accidental)) return text;
+  return parts.map((part, index) => {
+    const accidental = ACCIDENTALS[part.text];
+    return accidental ? (
+      <Text
+        key={index}
+        style={{
+          fontFamily: ACCIDENTAL_FONT,
+          fontSize: fontSize * accidental.scale,
+          lineHeight,
+        }}
+      >
+        {accidental.glyph}
+      </Text>
+    ) : (
+      part.text
+    );
+  });
+}
+
 export interface MusicTextProps extends Omit<AppTextProps, 'children'> {
   readonly children: string;
 }
@@ -44,23 +68,7 @@ export function MusicText({ children, variant = 'body', ...rest }: MusicTextProp
   const { fontSize, lineHeight } = TYPOGRAPHY[variant];
   return (
     <AppText variant={variant} aria-label={children} {...rest}>
-      {splitAccidentals(children).map((part, index) => {
-        const accidental = ACCIDENTALS[part.text];
-        return accidental ? (
-          <Text
-            key={index}
-            style={{
-              fontFamily: ACCIDENTAL_FONT,
-              fontSize: fontSize * accidental.scale,
-              lineHeight,
-            }}
-          >
-            {accidental.glyph}
-          </Text>
-        ) : (
-          part.text
-        );
-      })}
+      {accidentalText(children, fontSize, lineHeight)}
     </AppText>
   );
 }

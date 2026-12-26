@@ -13,7 +13,7 @@ import { ACCIDENTAL_FONT, FONT_FAMILIES, COLORS } from '@harmonia/ui';
 import { UiProvider } from '@harmonia/ui/native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
-import { Stack, ThemeProvider, usePathname } from 'expo-router';
+import { Stack, ThemeProvider, usePathname, useSegments } from 'expo-router';
 import type { ErrorBoundaryProps } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useMemo, useState } from 'react';
@@ -25,7 +25,8 @@ import { useTranslation } from 'react-i18next';
 // Übersetzungen vor dem ersten Rendern einrichten
 import '@/i18n';
 import { useSettings } from '@/state/settings';
-import { navigationTheme, useAppColorScheme } from '@/theme';
+import { revealApp } from '@/start-screen';
+import { headerOptions, navigationTheme, useAppColorScheme } from '@/theme';
 import { initializeDeviceState, startTemporarySession, useDeviceState } from '@/state/device';
 import { initializeAuth } from '@/auth';
 import { LeagueLifecycle } from '@/components/league-lifecycle';
@@ -34,16 +35,25 @@ import { ReportLifecycle } from '@/components/report-lifecycle';
 import { LearningLifecycle } from '@/components/learning-lifecycle';
 import { PrivacyLifecycle } from '@/components/privacy-lifecycle';
 import { AnalyticsLifecycle } from '@/components/analytics-lifecycle';
+import { HeaderBack } from '@/components/header-back';
 import { LegalFooter } from '@/components/legal-footer';
 import { AccessLifecycle } from '@/components/access-lifecycle';
 import { BillingLifecycle } from '@/components/billing-lifecycle';
 import { ProfileLifecycle } from '@/components/profile-lifecycle';
+import { useWide } from '@/components/use-wide';
+
+/** Rechtliches und die Anmeldung bleiben auch ohne Gerätespeicher erreichbar. */
+const OPEN_ROUTES = ['/cancel-subscription', '/withdraw', '/legal', '/privacy', '/auth/callback'];
 
 export default function RootLayout() {
   const [queryClient] = useState(() => new QueryClient());
   const { t } = useTranslation();
   const device = useDeviceState();
   const pathname = usePathname();
+  const [section] = useSegments();
+  // Am Desktop stehen die Rechtslinks in der Seitenleiste bzw. neben der Bühne der Einrichtung.
+  const legalPlaced =
+    useWide() && device.phase === 'ready' && (section === '(tabs)' || section === 'onboarding');
   useEffect(() => {
     void initializeDeviceState();
     void initializeAuth();
@@ -52,8 +62,16 @@ export default function RootLayout() {
   const reduceMotion = useSettings((state) => state.reduceMotion);
   const haptics = useSettings((state) => state.haptics);
   const theme = useMemo(() => navigationTheme(scheme), [scheme]);
-  // Notenfont Bravura, Textschrift Figtree und Vorzeichen für Fließtext (alle SIL OFL 1.1). Bis sie geladen sind, nichts zeigen
-  // (sonst erscheinen Ersatzzeichen bzw. springt die Schrift); schlägt das Laden fehl, startet die App trotzdem.
+  const header = useMemo(
+    () => ({
+      headerShown: false,
+      ...headerOptions(scheme),
+      ...(Platform.OS === 'web' ? { headerLeft: () => <HeaderBack /> } : {}),
+    }),
+    [scheme],
+  );
+  // Notenfont Bravura, Textschrift Figtree und Vorzeichen für Fließtext (alle SIL OFL 1.1). Bis sie geladen sind, bleibt
+  // das Startbild (sonst erscheinen Ersatzzeichen bzw. springt die Schrift); schlägt das Laden fehl, startet die App trotzdem.
   const [fontsLoaded, fontError] = useFonts({
     Bravura: bravura,
     [ACCIDENTAL_FONT]: accidentals,
@@ -62,7 +80,13 @@ export default function RootLayout() {
     [FONT_FAMILIES.bold]: Figtree_700Bold,
     [FONT_FAMILIES.extrabold]: Figtree_800ExtraBold,
   });
-  if (!fontsLoaded && !fontError) {
+  const fontsReady = fontsLoaded || fontError !== null;
+  const waiting = device.phase !== 'ready' && !OPEN_ROUTES.includes(pathname);
+  const ready = fontsReady && !(waiting && device.phase === 'loading');
+  useEffect(() => {
+    if (ready) revealApp(scheme);
+  }, [ready, scheme]);
+  if (!fontsReady) {
     return null;
   }
   return (
@@ -86,10 +110,7 @@ export default function RootLayout() {
             style={[bootStyles.application, { backgroundColor: COLORS[scheme].background }]}
             {...(Platform.OS === 'web' ? { role: 'main' as const } : {})}
           >
-            {device.phase !== 'ready' &&
-            !['/cancel-subscription', '/withdraw', '/legal', '/privacy', '/auth/callback'].includes(
-              pathname,
-            ) ? (
+            {waiting ? (
               <View style={bootStyles.container}>
                 <Card>
                   <AppText aria-live="polite">
@@ -113,7 +134,7 @@ export default function RootLayout() {
                 </Card>
               </View>
             ) : (
-              <Stack screenOptions={{ headerShown: false }}>
+              <Stack screenOptions={header}>
                 <Stack.Protected guard={!device.completed} redirectTo="/">
                   <Stack.Screen name="onboarding" />
                 </Stack.Protected>
@@ -150,7 +171,7 @@ export default function RootLayout() {
                 <Stack.Screen name="+not-found" />
               </Stack>
             )}
-            <LegalFooter />
+            {legalPlaced ? null : <LegalFooter />}
           </View>
           <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
         </QueryClientProvider>
@@ -164,6 +185,9 @@ export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
   const scheme = useAppColorScheme();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    revealApp(scheme);
+  }, [scheme]);
   return (
     <UiProvider scheme={scheme}>
       <View

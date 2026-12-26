@@ -28,12 +28,29 @@ export interface ColorTokens {
   readonly accent: string;
   readonly onAccent: string;
   readonly accentText: string;
+  /** Hinterlegung zu accentText (Serie, Belohnung) */
+  readonly accentSoft: string;
   readonly success: string;
   readonly onSuccess: string;
   readonly successSoft: string;
   readonly danger: string;
   readonly onDanger: string;
   readonly dangerSoft: string;
+  /**
+   * Unterkanten: Knöpfe und Antworten sehen aus wie Klaviertasten und sinken beim Antippen ein.
+   * Reiner Schmuck, nie das einzige Merkmal eines Zustands.
+   */
+  readonly primaryEdge: string;
+  readonly accentEdge: string;
+  readonly successEdge: string;
+  readonly dangerEdge: string;
+  /** Unterkante heller Tasten; zugleich die Notenlinien, die noch vor einem liegen */
+  readonly surfaceEdge: string;
+  /** Bühne: violette Fläche mit Notenlinien (Einrichtung, Lernpfad, Premium), Verlauf nach heroDeep */
+  readonly hero: string;
+  readonly heroDeep: string;
+  readonly onHero: string;
+  readonly onHeroMuted: string;
 }
 
 export type ColorRole = keyof ColorTokens;
@@ -54,12 +71,22 @@ export const COLORS: Readonly<Record<ColorScheme, ColorTokens>> = {
     accent: '#F5A524',
     onAccent: '#1A1830',
     accentText: '#8F5300',
+    accentSoft: '#FFF1D6',
     success: '#0B7768',
     onSuccess: '#FFFFFF',
     successSoft: '#E1F3EF',
     danger: '#C43A1E',
     onDanger: '#FFFFFF',
     dangerSoft: '#FCEAE5',
+    primaryEdge: '#3F27A8',
+    accentEdge: '#C27C0E',
+    successEdge: '#075649',
+    dangerEdge: '#8F2510',
+    surfaceEdge: '#CFCAE0',
+    hero: '#5B3FD9',
+    heroDeep: '#3F27A8',
+    onHero: '#FFFFFF',
+    onHeroMuted: '#E3DCFF',
   },
   dark: {
     background: '#0F0E17',
@@ -76,12 +103,22 @@ export const COLORS: Readonly<Record<ColorScheme, ColorTokens>> = {
     accent: '#FFC14D',
     onAccent: '#0F0E17',
     accentText: '#FFC967',
+    accentSoft: '#3A2B0F',
     success: '#34D1AE',
     onSuccess: '#0F0E17',
     successSoft: '#0F2F29',
     danger: '#FF6B57',
     onDanger: '#0F0E17',
     dangerSoft: '#3A1C16',
+    primaryEdge: '#5F4BD0',
+    accentEdge: '#C68E22',
+    successEdge: '#1F8F75',
+    dangerEdge: '#B93F2D',
+    surfaceEdge: '#3A3752',
+    hero: '#4330B0',
+    heroDeep: '#2A1D78',
+    onHero: '#FFFFFF',
+    onHeroMuted: '#D6CEFF',
   },
 };
 
@@ -140,6 +177,22 @@ export const CONTRAST_PAIRS: readonly {
   { fg: 'onDanger', bg: 'danger', min: 4.5 },
   { fg: 'borderStrong', bg: 'background', min: 3 },
   { fg: 'borderStrong', bg: 'surface', min: 3 },
+  { fg: 'text', bg: 'accentSoft', min: 4.5 },
+  { fg: 'textMuted', bg: 'accentSoft', min: 4.5 },
+  { fg: 'accentText', bg: 'accentSoft', min: 4.5 },
+  { fg: 'textMuted', bg: 'primarySoft', min: 4.5 },
+  { fg: 'primary', bg: 'primarySoft', min: 3 },
+  // Bühne: Text und die gelbe Note auf beiden Enden des Verlaufs
+  { fg: 'onHero', bg: 'hero', min: 4.5 },
+  { fg: 'onHero', bg: 'heroDeep', min: 4.5 },
+  { fg: 'onHeroMuted', bg: 'hero', min: 4.5 },
+  { fg: 'onHeroMuted', bg: 'heroDeep', min: 4.5 },
+  { fg: 'accent', bg: 'hero', min: 3 },
+  { fg: 'accent', bg: 'heroDeep', min: 3 },
+  // Weiße Taste auf der Bühne
+  { fg: 'heroDeep', bg: 'onHero', min: 4.5 },
+  // Umriss der Note „hier geht es weiter“ auf dem Lernpfad
+  { fg: 'accentEdge', bg: 'background', min: 3 },
 ];
 
 // ---------------------------------------------------------------------------
@@ -162,7 +215,7 @@ export type FontFamily = (typeof FONT_FAMILIES)[keyof typeof FONT_FAMILIES];
 export const ACCIDENTAL_FONT = 'HarmoniaAccidentals';
 
 export type TextVariant =
-  'display' | 'title1' | 'title2' | 'title3' | 'body' | 'small' | 'footnote' | 'overline';
+  'hero' | 'display' | 'title1' | 'title2' | 'title3' | 'body' | 'small' | 'footnote' | 'overline';
 
 export interface TextStyleToken {
   readonly fontFamily: FontFamily;
@@ -174,6 +227,13 @@ export interface TextStyleToken {
 
 /** Schriftgrößen in pt; Laufweite in pt (aus em umgerechnet). */
 export const TYPOGRAPHY: Readonly<Record<TextVariant, TextStyleToken>> = {
+  /** Aussage auf einer breiten Bühne (Desktop); auf dem Handy reicht display */
+  hero: {
+    fontFamily: FONT_FAMILIES.extrabold,
+    fontSize: 52,
+    lineHeight: 60,
+    letterSpacing: -1.3,
+  },
   display: {
     fontFamily: FONT_FAMILIES.extrabold,
     fontSize: 34,
@@ -200,7 +260,7 @@ export const TYPOGRAPHY: Readonly<Record<TextVariant, TextStyleToken>> = {
   },
 };
 
-/** Überschriften bekommen für den Screenreader die Rolle „heading“. */
+/** Überschriften bekommen für den Screenreader die Rolle „heading“; hero ist Schmuck neben einer Überschrift. */
 export const HEADING_VARIANTS: readonly TextVariant[] = ['display', 'title1', 'title2', 'title3'];
 
 // ---------------------------------------------------------------------------
@@ -209,8 +269,18 @@ export const HEADING_VARIANTS: readonly TextVariant[] = ['display', 'title1', 't
 /** Raster von 4 pt */
 export const SPACE = { xs: 4, s: 8, m: 12, l: 16, xl: 24, xxl: 32, xxxl: 48 } as const;
 
-/** Bildschirmrand und größte Inhaltsbreite (Tablet, Web) */
-export const LAYOUT = { screenPadding: 20, maxContentWidth: 560 } as const;
+/**
+ * Bildschirmrand und größte Inhaltsbreite (Tablet, Web). Ab `wide` gibt es Platz für eine Leiste links
+ * und für zwei Spalten; diese Seiten dürfen bis `maxWideWidth` breit werden.
+ */
+export const LAYOUT = {
+  screenPadding: 20,
+  maxContentWidth: 560,
+  maxWideWidth: 920,
+  /** Randspalte neben langem Inhalt, z. B. neben dem Lernpfad */
+  sideWidth: 344,
+  wide: 900,
+} as const;
 
 export const RADIUS = {
   /** Markierungen */
@@ -230,15 +300,21 @@ export const RADIUS = {
 /** Mindestgröße für Touch-Ziele und Höhe der Knöpfe */
 export const TOUCH = { min: 48, buttonLarge: 56, buttonMedium: 48 } as const;
 
+/**
+ * Tasten (Knöpfe, Antworten, Kacheln) in pt: Höhe der Unterkante, wie weit sie beim Antippen einsinken
+ * und wie weit sie sich unter dem Mauszeiger heben.
+ */
+export const KEY = { edge: 4, travel: 3, lift: 1 } as const;
+
+/** Lichtkante auf gefüllten Flächen (Fortschritt, Abzeichen); reiner Schmuck */
+export const GLOSS = 'rgba(255, 255, 255, 0.28)';
+
 /** Weiche, violett getönte Schatten im Hellmodus (CSS-Syntax); im Dunkelmodus Tiefe durch hellere Flächen. */
-export const ELEVATION: Readonly<
-  Record<ColorScheme, { readonly card: string | undefined; readonly button: string | undefined }>
-> = {
+export const ELEVATION: Readonly<Record<ColorScheme, { readonly card: string | undefined }>> = {
   light: {
     card: '0px 1px 2px rgba(26, 24, 48, 0.06), 0px 6px 20px rgba(60, 40, 160, 0.08)',
-    button: '0px 4px 14px rgba(91, 63, 217, 0.3)',
   },
-  dark: { card: undefined, button: undefined },
+  dark: { card: undefined },
 };
 
 // ---------------------------------------------------------------------------
@@ -254,19 +330,25 @@ export const DURATION = {
   reduced: 150,
 } as const;
 
+/**
+ * Anteil der Startenergie, bei dem eine Feder stehen bleibt: 1 % des Wegs. Die Voreinstellung schwingt
+ * unsichtbar mehr als doppelt so lange nach und hält Knöpfe so lange in Bewegung.
+ */
+const energyThreshold = 1e-4;
+
 /** Federn (Masse 1) */
 export const SPRING = {
   /** allgemein */
-  gentle: { damping: 20, stiffness: 180, mass: 1 },
+  gentle: { damping: 20, stiffness: 180, mass: 1, energyThreshold },
   /** Feedback, Fortschritt */
-  bouncy: { damping: 12, stiffness: 220, mass: 1 },
+  bouncy: { damping: 12, stiffness: 220, mass: 1, energyThreshold },
   /** Antippen, Ziehen */
-  firm: { damping: 28, stiffness: 420, mass: 1 },
+  firm: { damping: 38, stiffness: 700, mass: 1, energyThreshold },
 } as const;
 
 /** Bézier-Kurven (x1, y1, x2, y2) */
 export const EASING = {
-  enter: [0.22, 1, 0.36, 1],
+  enter: [0.33, 1, 0.68, 1],
   exit: [0.55, 0, 1, 0.45],
   inOut: [0.65, 0, 0.35, 1],
 } as const;
@@ -276,6 +358,12 @@ export const MOTION = {
   pressScale: 0.96,
   /** Strecke beim Wechsel zur nächsten Aufgabe (pt) */
   slideDistance: 28,
-  /** Atmen des aktuellen Lernpfad-Knotens (ms, ganzer Zyklus) */
+  /** Atmen der gelben Note (ms, ganzer Zyklus) */
   breathePeriod: 2400,
+  /** So oft atmet sie, dann ruht sie: unter fünf Sekunden (WCAG 2.2.2) und ohne Dauerlast */
+  breaths: 2,
+  /** Nachschwingen der Notenlinien nach einem Anschlag (ms) */
+  stringDecay: 900,
+  /** Ein Durchlauf der schwingenden Notenlinien, solange eine Höraufgabe klingt (ms) */
+  soundingPeriod: 1800,
 } as const;

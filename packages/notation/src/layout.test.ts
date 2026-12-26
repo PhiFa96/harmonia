@@ -1,8 +1,14 @@
-import { parsePitch } from '@harmonia/theory';
+import { parseNoteName, parsePitch } from '@harmonia/theory';
 import { describe, expect, it } from 'vitest';
 
 import type { LayoutItem, ScoreLayout } from './layout.ts';
-import { keySignatureYs, layoutScore, staffY, stemDirection } from './layout.ts';
+import {
+  keySignatureYs,
+  layoutScore,
+  layoutSignatureEntry,
+  staffY,
+  stemDirection,
+} from './layout.ts';
 import { parseScore } from './shorthand.ts';
 
 const layout = (text: string, options = {}): ScoreLayout => layoutScore(parseScore(text), options);
@@ -435,5 +441,37 @@ describe('Leistung', () => {
     }
     const average = (Date.now() - start) / runs;
     expect(average).toBeLessThan(50);
+  });
+});
+
+describe('Eingegebene Vorzeichnung', () => {
+  const entry = (names: string, clef: 'treble' | 'bass' = 'treble') =>
+    layoutSignatureEntry(clef, names.split(' ').filter(Boolean).map(parseNoteName));
+
+  it.each([
+    ['treble', 'key:B', 'F# C# G# D# A#'],
+    ['bass', 'key:B', 'F# C# G# D# A#'],
+    ['treble', 'key:Ab', 'Bb Eb Ab Db'],
+    ['bass', 'key:Ab', 'Bb Eb Ab Db'],
+  ] as const)('%s %s steht wie im fertigen Notenbild', (clef, key, names) => {
+    const place = ({ glyph, y }: Glyph) => ({ glyph, y });
+    const own = glyphs(entry(names, clef), 'keySignature');
+    const engraved = glyphs(layout(`${clef} | ${key} | C4/1`), 'keySignature');
+    expect(own.map(place)).toEqual(engraved.map(place));
+    // Gleicher Abstand von Zeichen zu Zeichen
+    expect(own.map(({ x }) => x)).toEqual(engraved.map(({ x }) => x));
+  });
+
+  it('behält die Reihenfolge der Eingabe, auch wenn sie falsch ist', () => {
+    const [first, second] = glyphs(entry('C# F#'), 'keySignature');
+    expect([first?.y, second?.y]).toEqual([1.5, 0]);
+    expect(first && second && second.x > first.x).toBe(true);
+  });
+
+  it('ist leer und voll gleich breit, damit beim Tippen nichts springt', () => {
+    expect(glyphs(entry(''), 'keySignature')).toEqual([]);
+    const all = entry('F# C# G# D# A# E# B#');
+    expect(entry('').width).toBe(all.width);
+    expect(Math.max(...glyphs(all, 'keySignature').map(({ x }) => x))).toBeLessThan(all.width);
   });
 });

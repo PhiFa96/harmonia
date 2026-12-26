@@ -5,7 +5,7 @@ import type { StyleProp, ViewStyle } from 'react-native';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 
-import { RADIUS } from '../tokens.ts';
+import { GLOSS, RADIUS } from '../tokens.ts';
 import { moveTo } from './motion.ts';
 import { useUiTheme } from './theme.tsx';
 
@@ -16,8 +16,8 @@ export interface ProgressBarProps {
   readonly label: string;
   /** Wert als Text, z. B. „6 von 10“ */
   readonly valueText?: string;
-  /** Standard: primary */
-  readonly tone?: 'primary' | 'accent' | 'success';
+  /** Standard: primary. `hero` steht auf einer violetten Bühne. */
+  readonly tone?: 'primary' | 'accent' | 'success' | 'hero';
   readonly style?: StyleProp<ViewStyle>;
 }
 
@@ -48,14 +48,29 @@ export function ProgressBar({
       aria-valuemax={100}
       aria-valuenow={Math.round(target * 100)}
       {...(valueText === undefined ? {} : { 'aria-valuetext': valueText })}
-      style={[styles.track, { backgroundColor: colors.sunken }, style]}
+      style={[
+        styles.track,
+        { backgroundColor: tone === 'hero' ? colors.heroDeep : colors.sunken },
+        style,
+      ]}
     >
-      <Animated.View style={[styles.fill, { backgroundColor: colors[tone] }, fill]} />
+      <Animated.View
+        style={[styles.fill, { backgroundColor: colors[tone === 'hero' ? 'accent' : tone] }, fill]}
+      >
+        <View style={styles.gloss} />
+      </Animated.View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  track: { height: 12, borderRadius: RADIUS.full, overflow: 'hidden' },
-  fill: { height: '100%', borderRadius: RADIUS.full },
+  track: { height: 14, borderRadius: RADIUS.full, overflow: 'hidden' },
+  fill: { height: '100%', borderRadius: RADIUS.full, overflow: 'hidden' },
+  gloss: {
+    height: 4,
+    marginTop: 3,
+    marginHorizontal: 6,
+    borderRadius: RADIUS.full,
+    backgroundColor: GLOSS,
+  },
 });

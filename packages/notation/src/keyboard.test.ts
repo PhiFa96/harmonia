@@ -2,6 +2,7 @@ import { fromMidi, midi } from '@harmonia/theory';
 import { describe, expect, it } from 'vitest';
 import {
   KEYBOARD_SHORTCUTS,
+  MIN_WHITE_KEY,
   PIANO_RANGE,
   PRACTICE_RANGE,
   keyboardHit,
@@ -24,10 +25,11 @@ describe('Klaviatur', () => {
   });
 
   it('trifft jede Taste korrekt: schwarz oben, weiß im unteren Bereich', () => {
-    for (const width of [80, 96, 112]) {
+    for (const width of [MIN_WHITE_KEY, 44, 47.7, 80, 96, 112]) {
       const layout = keyboardLayout(PIANO_RANGE, width);
       for (const key of layout.keys) {
-        expect(key.width).toBeGreaterThanOrEqual(48);
+        expect(key.width).toBeCloseTo(key.black ? width * 0.6 : width);
+        if (width >= 80) expect(key.width).toBeGreaterThanOrEqual(48);
         const y = key.black ? 30 : 170;
         expect(keyboardHit(layout, key.left + key.width / 2, y)?.midi).toBe(key.midi);
         expect(midi(keyboardPitch(key.midi))).toBe(key.midi);
@@ -63,7 +65,7 @@ describe('Klaviatur', () => {
     }
   });
 
-  it('weist ungültige Bereiche und zu kleine Touch-Ziele zurück', () => {
+  it('weist ungültige Bereiche und zu schmale Tasten zurück', () => {
     for (const range of [
       { first: 20, last: 108 },
       { first: 60, last: 109 },
@@ -72,7 +74,8 @@ describe('Klaviatur', () => {
     ]) {
       expect(() => keyboardLayout(range)).toThrow(RangeError);
     }
-    expect(() => keyboardLayout(PRACTICE_RANGE, 79)).toThrow(RangeError);
+    expect(() => keyboardLayout(PRACTICE_RANGE, MIN_WHITE_KEY - 1)).toThrow(RangeError);
+    expect(() => keyboardLayout(PRACTICE_RANGE, Number.NaN)).toThrow(RangeError);
   });
 
   it('H/B und internationale Namen stimmen, auch ohne sichtbare Beschriftung bleibt die Ansage', () => {

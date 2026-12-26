@@ -14,7 +14,7 @@ import { useSettings } from '@/state/settings';
 import { playRhythm } from '@/exercises/play-rhythm';
 import type { RhythmMetronome, RhythmPlayback } from '@/exercises/play-rhythm';
 
-type Phase = 'idle' | 'preparing' | 'count-in' | 'recording' | 'complete';
+export type RhythmPhase = 'idle' | 'preparing' | 'count-in' | 'recording' | 'complete';
 interface Take {
   readonly engine: AudioEngine;
   readonly playback: RhythmPlayback;
@@ -38,7 +38,7 @@ export function useRhythmRecording(
   options: RhythmTakeOptions,
   onPracticeStart: () => void,
 ) {
-  const [progress, setProgress] = useState<{ phase: Phase; current: number }>({
+  const [progress, setProgress] = useState<{ phase: RhythmPhase; current: number }>({
     phase: 'idle',
     current: 0,
   });
