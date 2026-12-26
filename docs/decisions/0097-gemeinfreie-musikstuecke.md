@@ -1,6 +1,6 @@
 # ADR 0097: Gemeinfreie Musikstücke zum Mitlesen und Hören
 
-- **Status:** umgesetzt als Entwurf, Veröffentlichung offen
+- **Status:** umgesetzt, von Phillip am 26.12.2026 für die veröffentlichte App freigegeben
 - **Datum:** 24.12.2026
 
 ## Ausgangslage
@@ -26,13 +26,17 @@ Alle genannten Komponisten und Textdichter sind seit mehr als 70 Jahren tot (zul
 | Lascia ch'io pianga | T. 27–34, Singstimme, hier in F-Dur und 3/4 | nach Transposition gleich mit demselben Korpus |
 | KV 545, 1. Satz | T. 1–4, beide Hände, Triller ausgeschrieben | gleich mit demselben Korpus |
 | BWV 244/54 | Auftakt bis T. 4, alle vier Stimmen | gleich mit demselben Korpus |
-| Ode an die Freude | Thema, 16 Takte | **nur teilweise belegt:** T. 1–4 und T. 12 in einer C-Dur-Fassung gefunden, der Rest einschließlich der vorgezogenen Note vor T. 13 aus allgemeiner Kenntnis |
+| Ode an die Freude | Thema, 16 Takte | alle Tonhöhen gleich mit der Cellostimme (T. 1–16) der Verlagsvorschau „Ode To Joy“, Bearbeitung Michael Hopkins, Kendor Music 2019, einschließlich des übergebundenen Fis vor T. 13 (25.12.2026) |
 
-Der Korpus diente nur zum Vergleich, es wurde nichts daraus übernommen. Dass Händels Arie im Original im 3/2-Takt steht, ist nicht an einer Ausgabe geprüft. Es ist eine Selbstprüfung durch Claude, ohne Codex und ohne Fachperson. Ein Menuett von Petzold wurde mangels prüfbarer Quelle weggelassen.
+Zur Ode: Die Vorlage bindet Tonwiederholungen in sechs Takten (1, 3, 5, 7, 9, 15) zu Halben zusammen, wie es Instrumente spielen. Unsere Fassung wiederholt die Viertel wie im Gesang; das passt zur Silbenzahl von Schillers Text (8 und 7 Silben im Wechsel). In T. 16 schließt die Vorlage kürzer, weil dort schon die nächste Begleitung beginnt; ihre Violine endet in T. 32 wie bei uns mit einer Halben. Die Vorlage ist eine Bearbeitung und keine Urtextausgabe; IMSLP und Mutopia waren aus der Cloud nicht erreichbar.
 
-## Entwurfsgrenze
+Korpus und Vorschau dienten nur zum Vergleich, es wurde nichts daraus übernommen. Dass Händels Arie im Original im 3/2-Takt steht, ist nicht an einer Ausgabe geprüft. Es ist eine Selbstprüfung durch Claude, ohne Codex und ohne Fachperson. Ein Menuett von Petzold wurde mangels prüfbarer Quelle weggelassen.
 
-Alle fünf Stücke stehen auf `entwurf`. `@harmonia/content/pieces` und `@harmonia/i18n/pieces` liefern in Produktions-Builds die leeren Dateien `pieces-published.ts`; Metro lehnt einen Import der Entwürfe ab, und `check:content:bundle` sucht ihre Noten und Texte im Export. Der Eintrag unter „Üben“ erscheint dort nicht. Zur Freigabe kommen Stück und Texte nach Phillips Entscheidung in die veröffentlichten Dateien.
+## Freigabe und Entwurfsgrenze
+
+Phillip hat alle fünf Stücke am 26.12.2026 freigegeben. Sie stehen auf `freigegeben` und liegen mit ihren Texten in den Dateien `pieces-published.ts`, aus denen Produktions-Builds lesen. Die Freigabe ist eine Produktentscheidung: Eine Prüfung durch eine Fachperson, eine Urtextausgabe der Ode und eine Rechtsberatung gab es nicht. Der Katalog und seine Freigaben sind davon nicht berührt.
+
+Neue Stücke beginnen als Entwurf in den Dateien `pieces-draft.ts`. Metro lehnt deren Import in Produktions-Builds ab, und `check:content:bundle` sucht nicht freigegebene Noten und Texte im Export. Zur Freigabe ziehen Stück und Texte in die veröffentlichten Dateien um.
 
 ## Alternativen
 
@@ -42,4 +46,4 @@ Alle fünf Stücke stehen auf `entwurf`. `@harmonia/content/pieces` und `@harmon
 
 ## Offen
 
-Phillips Hörtest, Safari, iPhone und Android, Abgleich der „Ode an die Freude“ mit einer Ausgabe, Entscheidung über die Veröffentlichung.
+Safari, iPhone und Android, Prüfung von Noten und Hörhinweisen durch eine zweite Person.
