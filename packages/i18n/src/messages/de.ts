@@ -421,6 +421,8 @@ export const de = {
     globalPushTitle: 'Systemmitteilungen erlauben',
     globalPushBody:
       'Diese Erlaubnis gilt für Lern-Erinnerungen und Liga-Ergebnisse. Die Kategorien wählst du einzeln aus. Beim Ausschalten werden beide abgewählt. Änderungen im Konto brauchen eine Serverbestätigung.',
+    globalPushReminders:
+      'Diese Erlaubnis gilt für deine Lernerinnerungen. Änderungen im Konto brauchen eine Serverbestätigung.',
     title: 'Ligen',
     intro:
       'Lerne in deinem Tempo und sammle bestätigte XP in einer wöchentlichen Gruppe. Die Liga zeigt deine Aktivität, nicht dein musikalisches Können.',
@@ -3040,7 +3042,9 @@ export const de = {
     referencePitch: 'Kammerton a¹',
     hz: '{{value}} Hz',
     musicSettingsHint:
-      'Tonnamen und Kammerton wirken auf neue Beispiele und Eingaben. Der Tutor berücksichtigt dein Harmonik-System, soweit die Quellen es unterstützen. Englisch (US/UK) wählst du über die App-Sprache.',
+      'Tonnamen und Kammerton wirken auf neue Beispiele und Eingaben. Englisch (US/UK) wählst du über die App-Sprache.',
+    harmonySystemHint:
+      'Der Tutor berücksichtigt dein Harmonik-System, soweit die Quellen es unterstützen.',
     displayName: 'Anzeigename (optional)',
     saveName: 'Anzeigenamen speichern',
     syncLoading: 'Profileinstellungen werden geladen …',

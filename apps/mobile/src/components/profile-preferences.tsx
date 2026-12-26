@@ -4,12 +4,16 @@ import { useTranslation } from 'react-i18next';
 import { AppText, Button, Card, ListGroup, ListItem, TextField } from '@harmonia/ui/native';
 import { SPACE } from '@harmonia/ui';
 import { previewInstrument } from '@/audio';
+import { enabledInRelease } from '@/content/release-scope';
 import { EXERCISE_INSTRUMENTS, useSettings } from '@/state/settings';
 import { useProfile, changeProfile, initializeProfile, syncProfile } from '@/state/profile';
 import { useAuthState } from '@/auth';
 import { useDeviceState } from '@/state/device';
 import { OptionSheet } from './option-sheet';
 import { Section } from './section';
+
+const tutor = enabledInRelease('tutor');
+
 export function ProfilePreferences() {
   const { t } = useTranslation(),
     settings = useSettings(),
@@ -41,14 +45,17 @@ export function ProfilePreferences() {
             setSheet('names');
           }}
         />
-        <ListItem
-          icon="chord"
-          label={t('profile.harmonySystem')}
-          value={t(`profile.harmony_${settings.harmonySystem}`)}
-          onPress={() => {
-            setSheet('harmony');
-          }}
-        />
+        {/* Die Wahl wirkt nur auf Antworten des Tutors. */}
+        {tutor ? (
+          <ListItem
+            icon="chord"
+            label={t('profile.harmonySystem')}
+            value={t(`profile.harmony_${settings.harmonySystem}`)}
+            onPress={() => {
+              setSheet('harmony');
+            }}
+          />
+        ) : null}
         <ListItem
           icon="speaker"
           label={t('profile.sound')}
@@ -80,6 +87,11 @@ export function ProfilePreferences() {
       <AppText variant="footnote" tone="muted">
         {t('profile.musicSettingsHint')}
       </AppText>
+      {tutor ? (
+        <AppText variant="footnote" tone="muted">
+          {t('profile.harmonySystemHint')}
+        </AppText>
+      ) : null}
       <AppText variant="footnote" tone="muted">
         {t('profile.exerciseInstrumentHint')}
       </AppText>

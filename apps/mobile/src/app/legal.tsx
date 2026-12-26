@@ -9,6 +9,7 @@ import { Columns } from '@/components/columns';
 import { LicenseTexts } from '@/components/licenses';
 import { Section } from '@/components/section';
 import { SubPage } from '@/components/sub-page';
+import { enabledInRelease } from '@/content/release-scope';
 import { useLocale } from '@/i18n';
 import { legalConfig, legalReady } from '@/legal/config';
 import { FSRS_LICENSE } from '@/legal/ts-fsrs-license';
@@ -88,9 +89,11 @@ export default function LegalScreen() {
         }
         second={
           <>
-            <Section title={t('legal.aiTitle')}>
-              <AppText tone="muted">{t('legal.aiBody')}</AppText>
-            </Section>
+            {enabledInRelease('tutor') ? (
+              <Section title={t('legal.aiTitle')}>
+                <AppText tone="muted">{t('legal.aiBody')}</AppText>
+              </Section>
+            ) : null}
             <Section title={t('profile.licenses')}>
               <Card style={styles.licenses}>
                 <LicenseTexts variant="footnote" tone="muted" />

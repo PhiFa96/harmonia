@@ -413,6 +413,8 @@ export const enUS = {
     globalPushTitle: 'Allow system notifications',
     globalPushBody:
       'This permission covers learning reminders and league results. You select each category separately. Turning it off deselects both categories. Account changes need confirmation from the server.',
+    globalPushReminders:
+      'This permission covers your learning reminders. Account changes need confirmation from the server.',
     title: 'Leagues',
     intro:
       'Learn at your own pace and collect confirmed XP in a weekly group. Your league reflects activity, not musical proficiency.',
@@ -2977,7 +2979,8 @@ export const enUS = {
     referencePitch: 'Reference pitch A4',
     hz: '{{value}} Hz',
     musicSettingsHint:
-      'Note names and reference pitch apply to new examples and input. The tutor follows your harmony preference where its sources support it. Choose US/UK terminology through the app language.',
+      'Note names and reference pitch apply to new examples and input. Choose US/UK terminology through the app language.',
+    harmonySystemHint: 'The tutor follows your harmony preference where its sources support it.',
     displayName: 'Display name (optional)',
     saveName: 'Save display name',
     syncLoading: 'Loading profile settings…',
