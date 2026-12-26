@@ -1,5 +1,5 @@
 import { LAYOUT, SPACE } from '@harmonia/ui';
-import { useUiTheme } from '@harmonia/ui/native';
+import { scrollStop, useUiTheme } from '@harmonia/ui/native';
 import { Stack } from 'expo-router';
 import type { ReactNode, Ref } from 'react';
 import { useContext, useMemo, useState } from 'react';
@@ -80,7 +80,7 @@ export function Page({
           ]}
           // Eigene Seiten und Gespräche lassen sich im Web mit den Pfeiltasten scrollen, auch wenn
           // gerade kein Bedienelement darin steht.
-          {...(Platform.OS === 'web' && (standalone || dockFixed) ? { tabIndex: 0 } : {})}
+          {...scrollStop(standalone || dockFixed)}
         >
           <View style={[styles.content, wide && spread ? styles.contentWide : null]}>
             {children}

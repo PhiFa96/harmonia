@@ -3,8 +3,8 @@ import { FREE_LINE_RANGES, keyboardMidi } from '@harmonia/notation';
 import { LAYOUT } from '@harmonia/ui';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ScrollViewInstance } from 'react-native';
-import { StyleSheet, View } from 'react-native';
+import type { ViewInstance } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { FreePlayStage } from '@/components/free-play-stage';
 import { NoteTools } from '@/components/note-tools';
@@ -20,19 +20,21 @@ export default function FreePlayScreen() {
   const play = useFreePlay();
   const enabled = useScreenFocused();
   const finePointer = useFinePointer();
-  const page = useRef<ScrollViewInstance>(null);
+  const stage = useRef<ViewInstance>(null);
   useEffect(() => {
     // Am Rechner spielen die Buchstaben sofort mit; sie gelten nur, solange der Fokus auf der Seite liegt.
     if (!finePointer) return;
-    (page.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+    (stage.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
   }, [finePointer]);
   const { keys } = FREE_LINE_RANGES[play.clef];
   const pitch = play.notes[play.shown];
   const inRange = (value: Pitch) =>
     keyboardMidi(value) >= keys.first && keyboardMidi(value) <= keys.last;
   return (
-    <Page ref={page} title={t('freePlay.title')} spread>
-      <FreePlayStage play={play} />
+    <Page title={t('freePlay.title')} spread>
+      <View ref={stage} {...(Platform.OS === 'web' ? { tabIndex: -1 } : {})}>
+        <FreePlayStage play={play} />
+      </View>
       <PianoKeyboard
         key={play.clef}
         fixedRange={keys}

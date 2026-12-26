@@ -1,6 +1,14 @@
 import { RADIUS, SPACE, TOUCH } from '@harmonia/ui';
 import type { FeedbackKind } from '@harmonia/ui/native';
-import { AppText, Button, FeedbackBanner, Icon, MusicText, useUiTheme } from '@harmonia/ui/native';
+import {
+  AppText,
+  Button,
+  FeedbackBanner,
+  Icon,
+  MusicText,
+  scrollStop,
+  useUiTheme,
+} from '@harmonia/ui/native';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -110,7 +118,7 @@ function HintNote({ title, text }: { readonly title: string | undefined; readonl
           onContentSizeChange={(_, contentHeight) => {
             setTextHeight(contentHeight);
           }}
-          {...(Platform.OS === 'web' && place && textHeight > limit + 1 ? { tabIndex: 0 } : {})}
+          {...scrollStop(place !== null && textHeight > limit + 1)}
         >
           <MusicText aria-live="polite">{text}</MusicText>
         </ScrollView>

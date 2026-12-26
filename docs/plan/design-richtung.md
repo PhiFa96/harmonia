@@ -260,6 +260,7 @@ Neue Seiten setzen sich aus diesen Teilen zusammen. Alles aus `packages/ui` und 
 - **Rückfragen** stehen in einem Blatt. Weitermachen ist die große Taste, der Schritt mit Folgen die flache.
 - **Kürzere Ansicht am Handy:** Nebentasten wie „Rückgängig“ werden zu Symbolen mit demselben Namen für den Screenreader.
 - **Schwarze Tasten** sind beim Spielen mindestens 24 pt breit, auch zwischen schmalen weißen (WCAG 2.5.8).
+- **Tastaturfokus:** Der Rahmen steht im Web außen (`tools/brand/page.mjs`). Er liegt innen, wo ihn eine Kante abschneidet oder der Nachbar verdeckt: bei Zeilen in Karten (`focusInside`), scrollbaren Bereichen (`scrollStop`) und in der Navigation. Klaviertasten haben einen doppelten Rahmen, weil sie weiß, schwarz, violett oder gelb sein können. `quality.spec.mjs` vergleicht an jedem Halt das Bild mit und ohne Rahmen.
 
 ## Website
 

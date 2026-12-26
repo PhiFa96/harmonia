@@ -8,6 +8,7 @@ import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { RADIUS, SPACE } from '../tokens.ts';
 import { Card } from './card.tsx';
+import { focusInside } from './focus.ts';
 import { useHaptics } from './haptics.ts';
 import type { IconName } from './icons.tsx';
 import { Icon } from './icons.tsx';
@@ -161,6 +162,7 @@ export function PressRow({ style, ...rest }: PressRowProps) {
   const [hovered, setHovered] = useState(false);
   return (
     <Pressable
+      {...focusInside()}
       {...rest}
       onHoverIn={() => {
         setHovered(true);

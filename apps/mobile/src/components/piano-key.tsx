@@ -3,7 +3,7 @@ import { COLORS, RADIUS, SPACE } from '@harmonia/ui';
 import { Icon, MusicText, moveTo, useUiTheme } from '@harmonia/ui/native';
 import type { ReactNode } from 'react';
 import { memo, useEffect } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 
 /** `now`: der Ton, um den es gerade geht; gelb wie seine Note */
@@ -106,6 +106,7 @@ export const KeyboardKey = memo(function KeyboardKey(props: Props) {
     <Animated.View style={[styles.key, { left, width, height, zIndex: black ? 2 : 1 }, animation]}>
       <Pressable
         testID={`piano-key-${String(midi)}`}
+        {...(Platform.OS === 'web' ? { dataSet: { focus: 'key' } } : {})}
         role="button"
         aria-label={spoken}
         aria-pressed={held || selected}

@@ -43,6 +43,7 @@ Diese Änderungen berühren den Ablauf:
 - **Tutor:** Ein verdeckter Browser-Tab bricht eine laufende Antwort nicht mehr ab.
 - **Chor:** Die Markierung läuft auch beim Vorhören mit.
 - **Lektionen:** Wer eine gesperrte Lektion direkt öffnet, sieht ihren Namen, den Grund und den Weg zurück. Ohne fällige Wiederholung oder erkannte Schwäche nennt die Seite das; bisher stand dort „Neue Lektionen werden vorbereitet“.
+- **Bedienung mit der Tastatur:** Navigation, Listenzeilen, Klaviertasten und scrollbare Bereiche zeigen jetzt sichtbar, wo der Fokus steht. Bisher war der Rahmen dort abgeschnitten oder verdeckt.
 - **Einführungen und Artikel:** Beispiele mit mehreren Systemen stehen genau untereinander (`alignStaves`), damit die Markierung passt. Das betrifft nur die nicht veröffentlichten Stufen 3 bis 5.
 
 ## Quellen zur alten Notenschrift

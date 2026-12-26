@@ -10,10 +10,10 @@ import {
   keyboardPitch,
 } from '@harmonia/notation';
 import { FONT_FAMILIES, LAYOUT, SPACE } from '@harmonia/ui';
-import { AppText, MusicText, moveTo, useUiTheme } from '@harmonia/ui/native';
+import { AppText, MusicText, moveTo, scrollStop, useUiTheme } from '@harmonia/ui/native';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { useMusicLocale } from '@/i18n';
 import {
@@ -90,11 +90,7 @@ export function KeyboardExample({
         style={[styles.picture, { maxWidth: layout.width }]}
       >
         <PianoFrame>
-          <ScrollView
-            horizontal
-            testID="keyboard-example-scroll"
-            {...(Platform.OS === 'web' && scrollable ? { tabIndex: 0 } : {})}
-          >
+          <ScrollView horizontal testID="keyboard-example-scroll" {...scrollStop(scrollable)}>
             <View
               aria-hidden
               importantForAccessibility="no-hide-descendants"

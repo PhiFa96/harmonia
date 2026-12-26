@@ -2,11 +2,19 @@ import type { Piece, PiecePart } from '@harmonia/content';
 import { followPlan, parseScore, singleVoice } from '@harmonia/notation';
 import { FONT_FAMILIES, LAYOUT, SPACE, TOUCH } from '@harmonia/ui';
 import type { IconName } from '@harmonia/ui/native';
-import { AppText, Button, Card, Icon, MusicText, useUiTheme } from '@harmonia/ui/native';
+import {
+  AppText,
+  Button,
+  Card,
+  Icon,
+  MusicText,
+  scrollStop,
+  useUiTheme,
+} from '@harmonia/ui/native';
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ScrollViewInstance } from 'react-native';
-import { Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { FollowedScore, markerLeft } from './followed-score';
 import { Grid } from './grid';
 import { InputKey } from './input-key';
@@ -89,7 +97,7 @@ export function PiecePlayer({
             }}
             onContentSizeChange={setContent}
             contentContainerStyle={styles.notes}
-            {...(Platform.OS === 'web' && content > viewport + 1 ? { tabIndex: 0 as const } : {})}
+            {...scrollStop(content > viewport + 1)}
           >
             <FollowedScore
               score={score}

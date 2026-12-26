@@ -225,7 +225,7 @@ export function PianoKeyboard({
             ref={canvas}
             testID="piano-canvas"
             aria-label={t('piano.title')}
-            {...(Platform.OS === 'web' ? { tabIndex: 0 } : {})}
+            {...(Platform.OS === 'web' ? { tabIndex: 0, dataSet: { focus: 'piano' } } : {})}
             style={[styles.canvas, { width: layout.width, height: layout.height }, webTouchStyle]}
           >
             {layout.keys.map((key) => {

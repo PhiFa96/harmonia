@@ -217,3 +217,42 @@ test('Interne Routenübersicht /_sitemap wird nicht ausgeliefert', async ({ page
     .waitFor();
   await expect(page.getByText('_sitemap', { exact: false })).toHaveCount(0);
 });
+// axe prüft nicht, ob der Fokus zu sehen ist: Karten schneiden einen äußeren Rahmen ab, Nachbarn verdecken ihn.
+for (const [path, stops] of [
+  ['/profile', 12],
+  ['/note-input', 6],
+])
+  test('Der Tastaturfokus ist an jedem Halt zu sehen ' + path, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await onboard(page, 'de-DE');
+    await page.goto(path);
+    await page.getByRole('heading').last().waitFor();
+    /** Streifen an der oberen und unteren Kante des Elements, das gerade den Fokus hat */
+    const edges = async () => {
+      const { x, y, width, height } = await page.evaluate(() =>
+        document.activeElement.getBoundingClientRect().toJSON(),
+      );
+      const strip = (top) =>
+        page.screenshot({ clip: { x, y: Math.max(0, top - 6), width, height: 12 } });
+      return [await strip(y), await strip(y + height)];
+    };
+    for (let stop = 1; stop <= stops; stop++) {
+      await page.keyboard.press('Tab');
+      const name = await page.evaluate(
+        () => document.activeElement.ariaLabel ?? document.activeElement.textContent.slice(0, 40),
+      );
+      const shown = await edges();
+      const hide = await page.addStyleTag({
+        content:
+          '*:focus { outline: none !important; box-shadow: none !important; } *:focus::after { display: none; }',
+      });
+      const hidden = await edges();
+      await hide.evaluate((node) => {
+        node.remove();
+      });
+      for (const [index, edge] of ['oben', 'unten'].entries())
+        expect
+          .soft(shown[index].equals(hidden[index]), `Halt ${stop}, „${name}“, ${edge}`)
+          .toBe(false);
+    }
+  });

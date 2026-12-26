@@ -11,6 +11,7 @@ import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 
 import { MOTION, RADIUS, SPACE, TOUCH } from '../tokens.ts';
+import { scrollStop } from './focus.ts';
 import { useHaptics } from './haptics.ts';
 import { Icon } from './icons.tsx';
 import { KeySurface } from './key-surface.tsx';
@@ -134,7 +135,7 @@ export function FeedbackBanner({
       onContentSizeChange={(_, height) => {
         setMessageHeight(height);
       }}
-      {...(Platform.OS === 'web' && overflows ? { tabIndex: 0 } : {})}
+      {...scrollStop(overflows)}
     >
       <AppText>{message}</AppText>
     </ScrollView>

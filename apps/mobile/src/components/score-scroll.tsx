@@ -1,7 +1,8 @@
+import { scrollStop } from '@harmonia/ui/native';
 import type { ReactNode } from 'react';
 import { useRef, useState } from 'react';
 import type { ScrollViewInstance, StyleProp, ViewStyle } from 'react-native';
-import { Platform, ScrollView } from 'react-native';
+import { ScrollView } from 'react-native';
 import { useSideFollow } from './use-side-follow';
 
 interface Props {
@@ -34,9 +35,8 @@ export function ScoreScroll({ children, contentContainerStyle, testID, label, fo
         setWidth(event.nativeEvent.layout.width);
       }}
       onContentSizeChange={setContentWidth}
-      {...(Platform.OS === 'web' && overflows
-        ? { tabIndex: 0, ...(label === undefined ? {} : { 'aria-label': label }) }
-        : {})}
+      {...scrollStop(overflows)}
+      {...(overflows && label !== undefined ? { 'aria-label': label } : {})}
     >
       {children}
     </ScrollView>

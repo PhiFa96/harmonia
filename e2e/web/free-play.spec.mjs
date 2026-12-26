@@ -81,3 +81,23 @@ for (const locale of ['de-DE', 'en-US', 'en-GB'])
       await context.close();
     }
   });
+
+test('opened directly: the letter keys play at once and only the keyboard focus shows a frame', async ({
+  page,
+}) => {
+  const { t } = createI18n('de');
+  const focus = () =>
+    page.evaluate(() => {
+      const { outlineStyle, outlineOffset } = getComputedStyle(document.activeElement);
+      return { frame: document.activeElement.dataset.focus, outlineStyle, outlineOffset };
+    });
+  await onboard(page, 'de-DE');
+  await page.goto('/note-input');
+  await expect(page.getByText(t('freePlay.start'), { exact: true })).toBeVisible();
+  expect(await focus()).toMatchObject({ outlineStyle: 'none' });
+  await page.keyboard.press('a');
+  await expect(page.getByTestId('free-play-names').locator('> *')).toHaveText([NOTES.de.c]);
+  // Mit der Tastatur erreichbar bleibt die ganze Seite; ihr Rahmen liegt innen und wird nicht abgeschnitten.
+  await page.keyboard.press('Shift+Tab');
+  expect(await focus()).toEqual({ frame: 'inside', outlineStyle: 'solid', outlineOffset: '-3px' });
+});
