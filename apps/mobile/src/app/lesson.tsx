@@ -45,6 +45,7 @@ import { RoundRecap } from '@/components/task-progress';
 import { RuleLookup } from '@/components/rule-lookup';
 import type { StopStageProps } from '@/components/stop-stage';
 import { StopStage } from '@/components/stop-stage';
+import { WaitNote } from '@/components/wait-note';
 import { useLocale } from '@/i18n';
 import { useLessonFlow } from '@/storage/use-lesson-flow';
 import { useLessonResult } from '@/storage/use-lesson-result';
@@ -432,7 +433,7 @@ function LessonPlayer({
           {t('paywall.accessError')}
         </AppText>
       ) : null}
-      {flow.accessPending ? <AppText aria-live="polite">{t('paywall.loading')}</AppText> : null}
+      {flow.accessPending ? <WaitNote text={t('paywall.loading')} /> : null}
       {waiting && flow.entering ? null : waiting ? (
         <>
           <RestStage

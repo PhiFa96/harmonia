@@ -119,6 +119,47 @@ it('uses the public checkout policy to charge guests and retains that limit offl
   });
 });
 
+it('shows the last saved energy while the check is running', async () => {
+  const policy = { ...DEFAULT_ACCESS_POLICY, checkoutEnabled: true };
+  const remote = () => response(guestAccessStatus(policy, null, Date.now(), 7));
+  mockConfigured = true;
+  fetchSpy.mockResolvedValue(remote());
+  await refreshAccess();
+  const { remaining } = (await authorizeStart('first', source)).status;
+
+  let answer!: (value: Response) => void;
+  fetchSpy.mockReturnValue(
+    new Promise((resolve) => {
+      answer = resolve;
+    }),
+  );
+  useAccess.setState({ status: null });
+  const check = refreshAccess();
+  await new Promise<void>((resolve) => setTimeout(resolve, 0));
+  expect(useAccess.getState()).toMatchObject({ loading: true, status: null, last: { remaining } });
+  answer(remote());
+  await check;
+  expect(useAccess.getState()).toMatchObject({ loading: false, status: { remaining } });
+});
+it('replaces an unreadable saved status instead of failing', async () => {
+  db.prepare("UPDATE access_settings SET value='{}' WHERE id='status:guest'").run();
+  useAccess.setState({ status: null });
+  await refreshAccess();
+  expect(useAccess.getState()).toMatchObject({ error: false, last: null });
+  expect(useAccess.getState().status).not.toBeNull();
+});
+it('never shows the saved status of another account', async () => {
+  mockConfigured = true;
+  fetchSpy.mockResolvedValue(response({ ...status(), tier: 'premium' }));
+  useAuthState.setState({ session: session('account-a') });
+  await refreshAccess();
+  expect(useAccess.getState().status?.tier).toBe('premium');
+  fetchSpy.mockReturnValue(new Promise(() => undefined));
+  useAuthState.setState({ session: session('account-b') });
+  await new Promise<void>((resolve) => setTimeout(resolve, 0));
+  expect(useAccess.getState()).toMatchObject({ owner: 'account-b', status: null, last: null });
+});
+
 it('keeps guests unlimited while legal texts block any purchase', async () => {
   const policy = { ...DEFAULT_ACCESS_POLICY, checkoutEnabled: true };
   mockConfigured = true;

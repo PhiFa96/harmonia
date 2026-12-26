@@ -217,6 +217,44 @@ test('Interne Routenübersicht /_sitemap wird nicht ausgeliefert', async ({ page
     .waitFor();
   await expect(page.getByText('_sitemap', { exact: false })).toHaveCount(0);
 });
+// Karten, die nach dem Startbild noch dazukommen, schöben alles darunter weg.
+test('Lernen, Üben und Profil erscheinen in einem Stück', async ({ page }) => {
+  await page.addInitScript(() => {
+    globalThis.moved = 0;
+    let shown = Infinity;
+    new MutationObserver((_, observer) => {
+      if (document.getElementById('start')?.className !== 'done') return;
+      // Das erste Bild danach liegt noch unter dem deckenden Startbild.
+      shown = performance.now() + 50;
+      observer.disconnect();
+    }).observe(document, { subtree: true, attributeFilter: ['class'] });
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries())
+        if (entry.startTime > shown) globalThis.moved += entry.value;
+    }).observe({ type: 'layout-shift' });
+  });
+  await onboard(page, 'de-DE');
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const path of ['/', '/practice', '/profile']) {
+      await page.goto(path);
+      await expect(page.locator('#start')).toHaveCount(0);
+      await page.waitForTimeout(700);
+      expect
+        .soft(await page.evaluate(() => globalThis.moved), `${path}, ${width} px`)
+        .toBeLessThan(0.01);
+    }
+  }
+  // Der Code aller Seiten ist schon da. Einzeln nachgeladen bliebe jede beim ersten Öffnen kurz leer.
+  const loaded = [];
+  page.on('request', (request) => {
+    if (request.resourceType() === 'script') loaded.push(request.url());
+  });
+  await page.getByRole('button', { name: 'Lernziele anpassen' }).click();
+  await page.waitForURL('/preferences');
+  await page.getByRole('heading').last().waitFor();
+  expect(loaded).toEqual([]);
+});
 // axe prüft nicht, ob der Fokus zu sehen ist: Karten schneiden einen äußeren Rahmen ab, Nachbarn verdecken ihn.
 for (const [path, stops] of [
   ['/profile', 12],

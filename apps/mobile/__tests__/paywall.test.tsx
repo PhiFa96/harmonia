@@ -68,6 +68,7 @@ beforeEach(async () => {
   for (const name of vars) process.env[name] = 'https://example.invalid/legal';
   useAccess.setState({
     owner: 'a',
+    last: null,
     loading: false,
     error: false,
     status: guestAccessStatus(
@@ -186,6 +187,13 @@ it('closed server policy also blocks the purchase despite valid legal links', as
   useAccess.setState({ status: guestAccessStatus(DEFAULT_ACCESS_POLICY, null, Date.now()) });
   await view();
   expect(screen.getByRole('button', { name: 'Premium monatlich abonnieren' })).toBeDisabled();
+});
+it('shows the last known energy instead of a loading text during the check', async () => {
+  const { status } = useAccess.getState();
+  useAccess.setState({ status: null, last: status, loading: true });
+  await view();
+  expect(screen.getByText('30 von 30 Energiepunkten')).toBeTruthy();
+  expect(screen.queryByText(i18n.t('paywall.loading'))).toBeNull();
 });
 it('onboarding can be skipped without purchase or account', async () => {
   mockState = {

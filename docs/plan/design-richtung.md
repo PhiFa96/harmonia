@@ -185,6 +185,8 @@ Alle Texte skalieren mit der Systemschrift. Layouts müssen bei 200 % lesbar ble
 
 **Schleifen** gibt es drei, alle an einen Vorgang gebunden: die Notenlinien einer Höraufgabe, solange sie klingt, die wandernde Note, solange der Tutor schreibt, und das gelbe Licht auf dem Startbildschirm im Web, solange die App lädt. Die gelbe Note auf dem Lernpfad und auf dem ersten Bildschirm atmet zweimal (je 2,4 s) und ruht dann: So bleibt die Bewegung unter den fünf Sekunden aus WCAG 2.2.2 und belastet das Gerät nicht dauerhaft.
 
+**Nichts rutscht nach:** Eine Seite erscheint in einem Stück. Das Startbild bleibt, bis Lernstand und Tagesziel da sind, höchstens zwei Sekunden (`useStartData`). Karten, deren Inhalt vom Server kommt, zeigen bis dahin den letzten Stand. Ein Hinweis auf eine Wartezeit erscheint erst nach 0,4 Sekunden (`WaitNote`), sonst blitzt er nur auf.
+
 **Text nicht einblenden:** Halb durchsichtiger Text verfehlt während der Blende den Kontrast. Blöcke gleiten deshalb höchstens herein.
 
 **Bewegung reduzieren:** folgt der Systemeinstellung (`AccessibilityInfo` von React Native, reagiert auf Änderungen während die App läuft; im Web `prefers-reduced-motion`) und lässt sich in der App zusätzlich einschalten. Dann gibt es keine Bewegung über Strecken, keine Schleifen und kein Konfetti, nur Überblenden bis 150 ms und Farbwechsel.
@@ -255,7 +257,7 @@ Neue Seiten setzen sich aus diesen Teilen zusammen. Alles aus `packages/ui` und 
 | Feste Leiste | `Docked`, `StartDock` (Start), `StepDock` (Blättern), `CheckDock` und `FeedbackDock` (Aufgabe) |
 | Noten | `ScoreFit` (passt sich ein), `ExampleMedia` (Lernbeispiel mit Klang), `FollowedScore` (mitlaufende Markierung), `ColumnStaff` (eine Eingabe je Spalte), `GrandScore` (vier Stimmen), `NoteNames`, `StaffRibbon` |
 | Lauf | `HudRow`, `GameClock`, `TimeBar`, `ScoreCount`, `Lives`, `TaskProgress` |
-| Meldungen | `FeedbackBanner` (richtig, falsch, gezeigt), `ProblemCard`, `ProblemLine`, `BottomSheet` für Rückfragen |
+| Meldungen | `FeedbackBanner` (richtig, falsch, gezeigt), `ProblemCard`, `ProblemLine`, `WaitNote` (es dauert noch), `BottomSheet` für Rückfragen |
 
 - **Rückfragen** stehen in einem Blatt. Weitermachen ist die große Taste, der Schritt mit Folgen die flache.
 - **Kürzere Ansicht am Handy:** Nebentasten wie „Rückgängig“ werden zu Symbolen mit demselben Namen für den Screenreader.

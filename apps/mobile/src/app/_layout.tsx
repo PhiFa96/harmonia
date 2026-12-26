@@ -41,6 +41,7 @@ import { LegalFooter } from '@/components/legal-footer';
 import { AccessLifecycle } from '@/components/access-lifecycle';
 import { BillingLifecycle } from '@/components/billing-lifecycle';
 import { ProfileLifecycle } from '@/components/profile-lifecycle';
+import { useStartData } from '@/components/use-start-data';
 import { useWide } from '@/components/use-wide';
 
 /** Rechtliches und die Anmeldung bleiben auch ohne Gerätespeicher erreichbar. */
@@ -84,7 +85,8 @@ export default function RootLayout() {
   });
   const fontsReady = fontsLoaded || fontError !== null;
   const waiting = device.phase !== 'ready' && !OPEN_ROUTES.includes(pathname);
-  const ready = fontsReady && !(waiting && device.phase === 'loading');
+  const filled = useStartData() || device.phase !== 'ready' || !device.completed;
+  const ready = fontsReady && filled && !(waiting && device.phase === 'loading');
   useEffect(() => {
     if (ready) revealApp(scheme);
   }, [ready, scheme]);

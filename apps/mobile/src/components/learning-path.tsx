@@ -71,12 +71,6 @@ export function LearningPath() {
         />
       </>
     );
-  if (state.phase !== 'ready')
-    return (
-      <AppText tone="muted" aria-live="polite">
-        {t('path.loading')}
-      </AppText>
-    );
 
   const areas = areasOf(state.path);
   if (areas.length === 0)
