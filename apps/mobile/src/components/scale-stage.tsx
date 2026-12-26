@@ -18,7 +18,7 @@ import {
 } from '@harmonia/ui';
 import { AppText, StagePanel, moveTo, useUiTheme } from '@harmonia/ui/native';
 import type { ReactNode } from 'react';
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { GestureResponderEvent, StyleProp, ViewInstance, ViewStyle } from 'react-native';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
@@ -33,10 +33,10 @@ import Animated, {
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
-import Svg, { Circle, Defs, Path, RadialGradient, Stop, Text as SvgText } from 'react-native-svg';
+import Svg, { Path, Text as SvgText } from 'react-native-svg';
 
 import { useLocale } from '@/i18n';
-import { QuarterNote, quarterNoteSize } from './quarter-note';
+import { NoteGlow, QuarterNote, quarterNoteSize } from './quarter-note';
 import { G_CLEF, G_CLEF_POSITION, SCALE, scalePosition, stemUp } from './scale-staff';
 import { usePianoInput } from './use-piano-input';
 import { useWebToolbarInput } from './use-web-toolbar-input';
@@ -267,7 +267,6 @@ function StageNote({
   const { colors, reduceMotion } = useUiTheme();
   const { width, height } = quarterNoteSize(gap);
   const up = stemUp(index);
-  const gradient = `glow${useId().replace(/\W/g, '')}`;
   const appear = useSharedValue(reduceMotion ? 1 : 0);
   const lift = useSharedValue(0);
   const glow = useSharedValue(0);
@@ -342,16 +341,7 @@ function StageNote({
           halo,
         ]}
       >
-        <Svg width="100%" height="100%" viewBox="0 0 2 2">
-          <Defs>
-            <RadialGradient id={gradient} cx="0.5" cy="0.5" r="0.5">
-              <Stop offset="0" stopColor={colors.accent} stopOpacity={1} />
-              <Stop offset="0.45" stopColor={colors.accent} stopOpacity={0.5} />
-              <Stop offset="1" stopColor={colors.accent} stopOpacity={0} />
-            </RadialGradient>
-          </Defs>
-          <Circle cx={1} cy={1} r={1} fill={`url(#${gradient})`} />
-        </Svg>
+        <NoteGlow color={colors.accent} />
       </Animated.View>
       <Animated.View style={note}>
         <QuarterNote

@@ -28,6 +28,12 @@ export const enGB = {
   operatorAdmin: {
     field_operator_representative: 'Authorised representative',
   },
+  tuner: {
+    dockNote: 'Your sound is analysed on this device only.',
+  },
+  friends: {
+    ownMotif: 'Your $t(glossary:motif): {{notes}}. This is how friends recognise you.',
+  },
   billing: {
     ends: 'Cancelled. Access until {{date}}.',
     renewal:
@@ -54,6 +60,7 @@ export const enGB = {
     unavailable: 'New lessons are being prepared. You can already practise freely.',
   },
   exam: {
+    programTitle: 'Programme',
     leaveHint: 'The clock keeps running. A cancelled attempt is not saved and cannot be resumed.',
   },
   path: {
@@ -70,6 +77,8 @@ export const enGB = {
   },
   profile: {
     licenses: 'Licences',
+    fsrsLicense:
+      'Review scheduling: ts-fsrs 6.0.1 © 2026 Open Spaced Repetition, MIT License. Full licence text under Legal & information.',
   },
   piano: {
     settings: 'Customise',
@@ -121,6 +130,11 @@ export const enGB = {
     cadence_authentic: 'Perfect cadence (V–I)',
     cadence_half: 'Imperfect cadence (I–V)',
     cadence_deceptive: 'Interrupted cadence (V–vi)',
+    intro:
+      'Practise note names and intervals. Choose an answer and check it. Hints guide you step by step.',
+    hearingPaused:
+      'Listening questions are skipped in this practice set. You can practise them with headphones in your next set.',
+    rhythmPracticeFinished: 'Practice round complete. Practise again or switch to the test run.',
     rhythmPracticeIntro:
       'Practise the $t(glossary:measure_one) without scoring, slower if you like. Practising counts as help for this question.',
     // Stufe 2: britische Fachwörter in neuen Quellenaufgaben.

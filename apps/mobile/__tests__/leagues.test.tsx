@@ -68,13 +68,18 @@ it('offers guests an account without invented ranks', async () => {
   await renderRouter({ index: FixtureScreen });
   expect(screen.getByRole('button', { name: 'Anmelden oder Konto erstellen' })).toBeTruthy();
   expect(screen.queryByText(/Platz 1/)).toBeNull();
+  expect(screen.queryByRole('listitem')).toBeNull();
 });
 it('shows an own real ranking, provisional movement and an acknowledgeable result', async () => {
   await renderRouter({ index: FixtureScreen });
-  expect(screen.getByText('Platz 1 · Lernperson 2 · 250 XP')).toBeTruthy();
-  expect(screen.getByText('Platz 2 · Du · 140 XP')).toBeTruthy();
-  expect(screen.getByText('Voraussichtlicher Aufstiegsplatz')).toBeTruthy();
-  expect(screen.getByText('Voraussichtlicher Abstiegsplatz')).toBeTruthy();
+  expect(screen.getByText('Platz 2 von 2 mit 140 XP in dieser Woche.')).toBeTruthy();
+  expect(screen.getAllByRole('listitem').map((row) => row.props['aria-label'] as string)).toEqual([
+    'Platz 1 · Lernperson 2 · 250 XP',
+    'Platz 2 · Du · 140 XP',
+  ]);
+  expect(screen.getByText('Voraussichtlicher Aufstieg')).toBeTruthy();
+  expect(screen.getByText('Voraussichtlicher Abstieg')).toBeTruthy();
+  expect(screen.queryByText('Voraussichtlicher Ligaerhalt')).toBeNull();
   expect(screen.getByText('Aufgestiegen in die Liga mf · mezzo forte.')).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', { name: 'Als gelesen markieren' }));
   await waitFor(() => {
@@ -85,12 +90,13 @@ it('hides another account snapshot immediately and labels stale own data', async
   useAuthState.setState({ session: { user: { id: 'other' } } as Session });
   const app = await renderRouter({ index: FixtureScreen });
   expect(screen.queryByText(/140 XP/)).toBeNull();
+  expect(screen.queryByLabelText(/140 XP/)).toBeNull();
   await app.unmount();
   useAuthState.setState({ session: { user: { id: 'own' } } as Session });
   useLeagues.setState({ error: true });
   await renderRouter({ index: FixtureScreen });
   expect(screen.getByText(/Diese Rangliste stammt vom letzten Abruf/)).toBeTruthy();
-  expect(screen.getByText('Platz 2 · Du · 140 XP')).toBeTruthy();
+  expect(screen.getByLabelText('Platz 2 · Du · 140 XP')).toBeTruthy();
 });
 it.each(['de', 'en-US', 'en-GB'])(
   'uses correct Italian dynamics and localized explanations in %s',

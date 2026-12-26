@@ -200,14 +200,17 @@ export function LessonResult({
                   text={t('lesson.reviewSkipped', { count: summary.reviewSkipped })}
                 />
               ) : null}
-              <DetailRow
-                icon="note"
-                text={
-                  summary.unresolved > 0
-                    ? t('lesson.unresolved', { count: summary.unresolved })
-                    : t('lesson.allResolved')
-                }
-              />
+              {/* Ohne Fehler sagt schon der Ring alles. */}
+              {summary.reviewTotal > 0 ? (
+                <DetailRow
+                  icon="note"
+                  text={
+                    summary.unresolved > 0
+                      ? t('lesson.unresolved', { count: summary.unresolved })
+                      : t('lesson.allResolved')
+                  }
+                />
+              ) : null}
               {storage.attempt ? (
                 <DetailRow
                   icon="clock"
@@ -229,9 +232,11 @@ export function LessonResult({
                 </AppText>
               ) : (
                 <>
-                  <AppText variant="footnote" tone="muted">
-                    {t('path.resultHint')}
-                  </AppText>
+                  {summary.reviewTotal > 0 || !progress.passed ? (
+                    <AppText variant="footnote" tone="muted">
+                      {t('path.resultHint')}
+                    </AppText>
+                  ) : null}
                   {reward.confirmed ? null : (
                     <AppText variant="footnote" tone="muted">
                       {t('flow.localReward')}

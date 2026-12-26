@@ -75,13 +75,19 @@ interface Props {
   readonly answer: string | null;
   readonly question: RefObject<ViewInstance | null>;
   readonly scroll: RefObject<ScrollViewInstance | null>;
-  readonly progressText: string;
-  readonly progressLabel: string;
-  readonly progressValue?: number;
+  /** Zähler, z. B. „Aufgabe 3 von 10“; eine einzelne Aufgabe kommt ohne aus. */
+  readonly progressText?: string;
+  readonly progressLabel?: string;
+  /** Eigener Fortschritt (0 bis 1); `null` lässt nur den Zähler stehen. */
+  readonly progressValue?: number | null;
   /** Woher die Aufgabe stammt, z. B. „Bekanntes festigen“; steht neben dem Zähler. */
   readonly progressNote?: string;
+  /** Ersetzt das Notenbild der Frage, z. B. durch eines mit Hörprobe */
+  readonly scoreCard?: ReactNode;
   readonly hearingPausedText: string;
   readonly continueLabel: string;
+  /** Aufschrift der Taste, mit der die Antwort abgegeben wird. Standard: „Prüfen“ */
+  readonly checkLabel?: string;
   /** Hilfe nach einer falschen Antwort, z. B. die passende Wissenskarte. */
   readonly afterMistake?: ReactNode;
   /** Die Hilfe ist aufgeschlagen und braucht den Platz; die Rückmeldung zeigt nur „Weiter“. */
@@ -109,8 +115,10 @@ export function ExerciseTask({
   progressLabel,
   progressValue,
   progressNote,
+  scoreCard,
   hearingPausedText,
   continueLabel,
+  checkLabel,
   afterMistake,
   helpOpen = false,
   onSelect,
@@ -204,14 +212,16 @@ export function ExerciseTask({
     ) : null;
   return (
     <>
-      <TaskProgress
-        session={session}
-        value={progressValue}
-        resultsHidden={resultsHidden}
-        label={progressLabel}
-        text={progressText}
-        note={progressNote}
-      />
+      {progressText === undefined ? null : (
+        <TaskProgress
+          session={session}
+          value={progressValue}
+          resultsHidden={resultsHidden}
+          label={progressLabel ?? progressText}
+          text={progressText}
+          note={progressNote}
+        />
+      )}
       {session.skipAural ? (
         <AppText variant="footnote" tone="muted" aria-live="polite">
           {hearingPausedText}
@@ -254,7 +264,8 @@ export function ExerciseTask({
           </AppText>
           <PromptText>{prompt}</PromptText>
         </View>
-        {item.type === 'CONTEXT_CHOICE' ? (
+        {scoreCard}
+        {scoreCard ? null : item.type === 'CONTEXT_CHOICE' ? (
           <Card>
             <ContextQuestion item={item} />
           </Card>
@@ -393,6 +404,7 @@ export function ExerciseTask({
               answer={answer}
               {...(result ? { result } : {})}
               disabled={interactionDisabled}
+              scroll={scroll}
               onSelect={onSelect}
               {...(hintsAllowed
                 ? {
@@ -622,6 +634,7 @@ export function ExerciseTask({
         />
       ) : (
         <CheckDock
+          label={checkLabel}
           hint={
             session.hintLevel === 0
               ? undefined

@@ -344,6 +344,7 @@ try {
   const listA = await call(endpoint, { token: a.token, method: 'GET' }),
     listB = await call(endpoint, { token: b.token, method: 'GET' });
   expect(listA.data.conversations.length, 1, 'Eigener Verlauf');
+  expect(listA.data.conversations[0].question, first.message, 'Verlauf nennt die erste Frage');
   expect(listB.data.conversations.length, 0, 'Konto-Isolation');
   expect(
     (

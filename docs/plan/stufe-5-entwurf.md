@@ -27,7 +27,7 @@ Die Reihenfolge folgt dem Fähigkeitsgraphen. Neue Katalogdatensätze sind durch
 
 ## Ablauf und Daten
 
-In einer lokalen Preview unter **Üben → Stufe-5-Entwurf öffnen** oder `/level-five`:
+In einer lokalen Preview unter **Üben → Stufe 5: Kontrapunkt und Analyse** oder `/level-five`:
 
 1. Eine der 24 neuen Lektionen wählen, Einführungskarten lesen und eigene Beispiele hören.
 2. Aufgaben mit Notation, semantischen Auswahlantworten und drei Hinweisstufen bearbeiten.

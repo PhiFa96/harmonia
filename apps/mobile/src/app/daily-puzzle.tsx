@@ -1,32 +1,34 @@
-import { releaseRoute } from '@/components/release-route';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { router, Stack, useFocusEffect } from 'expo-router';
-import type { ViewInstance, ScrollViewInstance } from 'react-native';
-import { AppState, Platform, ScrollView, Share, StyleSheet, View } from 'react-native';
-import { useTranslation } from 'react-i18next';
-import { createRng, createSession, generateExercise } from '@harmonia/exercises';
 import { lessonDay, nextPuzzleReset } from '@harmonia/content';
-import { LAYOUT, SPACE } from '@harmonia/ui';
-import { AppText, Button, Card } from '@harmonia/ui/native';
-import { ExerciseTask } from '@/components/exercise-task';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { ScrollViewInstance, ViewInstance } from 'react-native';
+import { AppState } from 'react-native';
+
 import { useAuthState } from '@/auth';
-import { deviceTimeZone } from '@/state/motivation';
+import { focusOn } from '@/components/focus-on';
+import { GameTask, useGameTask } from '@/components/game-task';
+import { Page } from '@/components/page';
+import { ProblemCard } from '@/components/problem-card';
+import { PuzzleGuest, PuzzleLobby } from '@/components/puzzle-lobby';
+import { releaseRoute } from '@/components/release-route';
+import { settled } from '@/social/settled';
 import { answerDailyPuzzle, refreshDailyPuzzle, useDailyPuzzle } from '@/state/daily-puzzle';
+import { deviceTimeZone } from '@/state/motivation';
 
 function DailyPuzzleScreen() {
   const { t } = useTranslation();
   const actor = useAuthState((state) => state.session?.user.id ?? null);
   const state = useDailyPuzzle();
-  const [answer, setAnswer] = useState<string | null>(null);
   const [clock, setClock] = useState(Date.now());
-  const scroll = useRef<ScrollViewInstance>(null),
-    question = useRef<ViewInstance>(null);
+  // Konto und Tag, für die das Rätsel auf dieser Seite geöffnet wurde
+  const [opened, setOpened] = useState<string | null>(null);
+  const scroll = useRef<ScrollViewInstance>(null);
+  const title = useRef<ViewInstance>(null);
   const timeZone = deviceTimeZone() || 'UTC';
   const lastZone = useRef(timeZone);
-  const view =
-    actor && state.owner === actor && state.view?.day === lessonDay(clock, timeZone)
-      ? state.view
-      : null;
+  const day = lessonDay(clock, timeZone);
+  const view = actor && state.owner === actor && state.view?.day === day ? state.view : null;
   const load = useCallback(() => {
     if (actor) void refreshDailyPuzzle(deviceTimeZone() || 'UTC');
   }, [actor]);
@@ -35,9 +37,6 @@ function DailyPuzzleScreen() {
       load();
     }, [load]),
   );
-  useEffect(() => {
-    setAnswer(null);
-  }, [actor, view?.day]);
   useEffect(() => {
     let midnight: ReturnType<typeof setTimeout> | undefined;
     const armMidnight = () => {
@@ -74,129 +73,72 @@ function DailyPuzzleScreen() {
       listener.remove();
     };
   }, [actor, load]);
-  const item = useMemo(
+  const position = useMemo(
     () =>
-      view?.question ? generateExercise(view.question.spec, createRng(view.question.seed)) : null,
-    [view?.question],
+      view && {
+        id: view.day,
+        index: view.completed ? 1 : 0,
+        question: view.question && { ...view.question, difficulty: view.difficulty ?? 1 },
+      },
+    [view],
   );
-  const session = useMemo(() => (item ? createSession([item]) : null), [item]);
-  const shareText = view?.completed
-    ? t('puzzle.shareText', {
-        day: view.day,
-        symbol: view.correct ? '🟩' : '⬜',
-        status: t(view.correct ? 'puzzle.shareSolved' : 'puzzle.shareUnsolved'),
-        streak: view.streak,
-      })
-    : '';
+  const task = useGameTask(position, async (_index, answer) => {
+    // Eine laufende Abfrage würde die Antwort sonst verschlucken.
+    await settled(useDailyPuzzle);
+    await answerDailyPuzzle(day, timeZone, answer);
+    const next = useDailyPuzzle.getState();
+    return next.owner === actor && next.view?.day === day && next.view.completed && !next.error;
+  });
+  const key = `${actor ?? ''}:${day}`;
+  const playing = opened === key && task.task !== null;
+  const done = opened === key && view?.completed === true;
+  useEffect(() => {
+    scroll.current?.scrollTo({ y: 0, animated: false });
+    if (playing || done) focusOn(title.current);
+  }, [done, playing]);
+  if (!actor) return <PuzzleGuest day={day} timeZone={timeZone} />;
+  const problem = state.error ? (
+    <ProblemCard
+      text={t(
+        state.error === 'day'
+          ? 'puzzle.newDay'
+          : state.error === 'zone'
+            ? 'puzzle.zone'
+            : state.error === 'rate'
+              ? 'puzzle.rate'
+              : 'puzzle.error',
+      )}
+      action={{ label: t('puzzle.reload'), disabled: state.loading, onPress: load }}
+    />
+  ) : null;
+  if (!playing)
+    return (
+      <PuzzleLobby
+        scroll={scroll}
+        titleRef={title}
+        day={day}
+        timeZone={timeZone}
+        view={view}
+        justPlayed={done}
+        problem={problem}
+        onStart={() => {
+          setOpened(key);
+        }}
+      />
+    );
   return (
-    <ScrollView ref={scroll} contentContainerStyle={styles.container}>
-      <Stack.Screen options={{ headerShown: true, title: t('puzzle.title') }} />
-      <View style={styles.content}>
-        <AppText variant="title1">{t('puzzle.title')}</AppText>
-        {!actor ? (
-          <Card>
-            <View style={styles.content}>
-              <AppText>{t('puzzle.guest')}</AppText>
-              <Button
-                label={t('rush.account')}
-                onPress={() => {
-                  router.push('/account');
-                }}
-              />
-            </View>
-          </Card>
-        ) : (
-          <>
-            {state.error ? (
-              <AppText role="alert">
-                {t(
-                  state.error === 'day'
-                    ? 'puzzle.newDay'
-                    : state.error === 'zone'
-                      ? 'puzzle.zone'
-                      : state.error === 'rate'
-                        ? 'puzzle.rate'
-                        : 'puzzle.error',
-                )}
-              </AppText>
-            ) : null}
-            {state.loading && !view ? <AppText>{t('puzzle.loading')}</AppText> : null}
-            {view ? (
-              <Card>
-                <View style={styles.content}>
-                  <AppText variant="title2">{t('puzzle.day', { day: view.day })}</AppText>
-                  <AppText>{t('puzzle.streak', { count: view.streak })}</AppText>
-                  <AppText tone="muted">{t('puzzle.reset', { zone: timeZone })}</AppText>
-                  {view.difficulty ? (
-                    <AppText>{t('puzzle.difficulty', { count: view.difficulty })}</AppText>
-                  ) : null}
-                </View>
-              </Card>
-            ) : null}
-            {view && !view.available ? (
-              <Card>
-                <AppText>{t('puzzle.unavailable')}</AppText>
-              </Card>
-            ) : null}
-            {view?.completed ? (
-              <Card>
-                <View style={styles.content}>
-                  <AppText variant="title2">
-                    {t(view.correct ? 'puzzle.correct' : 'puzzle.incorrect')}
-                  </AppText>
-                  <AppText>{t('puzzle.tomorrow')}</AppText>
-                  <AppText selectable>{shareText}</AppText>
-                  <Button
-                    label={t('puzzle.share')}
-                    onPress={() => {
-                      const clipboard: Clipboard | undefined =
-                        Platform.OS === 'web' && typeof navigator !== 'undefined'
-                          ? navigator.clipboard
-                          : undefined;
-                      if (clipboard) void clipboard.writeText(shareText).catch(() => undefined);
-                      else void Share.share({ message: shareText }).catch(() => undefined);
-                    }}
-                  />
-                </View>
-              </Card>
-            ) : null}
-            {view && !view.completed && session && item ? (
-              <ExerciseTask
-                session={session}
-                item={item}
-                answer={answer}
-                question={question}
-                scroll={scroll}
-                hintsAllowed={false}
-                interactionDisabled={state.loading || !!state.error}
-                progressText={t('puzzle.oneAttempt')}
-                progressLabel={t('puzzle.title')}
-                hearingPausedText=""
-                continueLabel={t('exercise.next')}
-                onSelect={setAnswer}
-                onCheck={(value) => {
-                  void answerDailyPuzzle(view.day, timeZone, value);
-                }}
-                onHint={() => undefined}
-                onSkip={() => undefined}
-                onNext={() => undefined}
-              />
-            ) : null}
-            <Button
-              label={t('puzzle.reload')}
-              variant="secondary"
-              disabled={state.loading}
-              onPress={load}
-            />
-          </>
-        )}
-      </View>
-    </ScrollView>
+    <Page ref={scroll} title={t('puzzle.title')} headerSpread>
+      {problem}
+      <GameTask
+        state={task}
+        scroll={scroll}
+        question={title}
+        progress={t('puzzle.oneAttempt')}
+        locked={state.error !== null}
+        continueLabel={t('rush.showResult')}
+      />
+    </Page>
   );
 }
-const styles = StyleSheet.create({
-  container: { flexGrow: 1, padding: SPACE.l, alignItems: 'center' },
-  content: { width: '100%', maxWidth: LAYOUT.maxContentWidth, gap: SPACE.m },
-});
 
 export default releaseRoute('dailyPuzzle', DailyPuzzleScreen);

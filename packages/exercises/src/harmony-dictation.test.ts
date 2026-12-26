@@ -1,4 +1,4 @@
-import { validateScore } from '@harmonia/notation';
+import { layoutScore, validateScore } from '@harmonia/notation';
 import { chord, parseNoteName } from '@harmonia/theory';
 import { describe, expect, it } from 'vitest';
 import {
@@ -10,7 +10,9 @@ import {
   createHarmonySession,
   createRng,
   dictationAnswerId,
+  dictationInputScore,
   dictationInputValues,
+  dictationStatuses,
   evaluateExercise,
   exerciseDescription,
   exerciseFeedback,
@@ -167,6 +169,32 @@ describe('P3.14: Harmonik und Diktat', () => {
         );
         expect(prompt + feedback.message).not.toMatch(/\{\{|exercise\.|glossary:/);
       }
+    }
+  });
+  it('zeigt jede Eingabe des Diktats an ihrem Platz und bewertet sie einzeln', () => {
+    for (const type of ['MELODY_DICTATION', 'RHYTHM_DICTATION'] as const) {
+      const item = generateDictation({ level: 3 }, createRng(5), type);
+      const total = item.pitches.length;
+      const kinds = (answer: string | null) =>
+        dictationInputScore(item, answer).staves[0]?.measures.map(
+          (measure) => measure.voices[0]?.events[0]?.kind,
+        );
+      expect(kinds(null)).toEqual(Array.from({ length: total }, () => 'rest'));
+      const values = dictationInputValues(item, expectedAnswer(item)) ?? [];
+      const half = dictationAnswerId(values.slice(0, 2));
+      expect(kinds(half)?.filter((kind) => kind === 'note')).toHaveLength(2);
+      expect(
+        layoutScore(dictationInputScore(item, half), { columns: { count: total, width: 32 } })
+          .slots,
+      ).toHaveLength(total);
+      expect(dictationStatuses(item, expectedAnswer(item))).toEqual(values.map(() => true));
+      const other = type === 'MELODY_DICTATION' ? 'C#4' : values[1] === 'half' ? 'quarter' : 'half';
+      expect(
+        dictationStatuses(
+          item,
+          dictationAnswerId(values.map((value, index) => (index === 1 ? other : value))),
+        ),
+      ).toEqual(values.map((_, index) => index !== 1));
     }
   });
 });

@@ -301,3 +301,38 @@ it('zeigt bei zurückgestelltem Sync den Hinweis zur Gerätezeit an', async () =
   await renderRouter('./src/app', { initialUrl: '/' });
   expect(await screen.findByText(/Uhrzeit dieses Geräts/)).toHaveProp('aria-live', 'polite');
 });
+
+describe('Seite einer Lektion, die sich gerade nicht öffnen lässt', () => {
+  it('nennt eine gesperrte Lektion beim Namen und führt zurück zum Lernen', async () => {
+    const [, second] = catalogue.lessons.filter((lesson) => lesson.unitId === 'notation.l1.staff');
+    if (!second) throw Error('Missing second staff lesson');
+    await renderRouter('./src/app', { initialUrl: `/lesson?id=${second.id}` });
+    expect(screen.getByRole('heading', { name: title(second.titleKey) })).toBeTruthy();
+    expect(screen.getByRole('alert')).toHaveTextContent(i18n.t('path.lessonLocked'));
+    await fireEvent.press(screen.getByRole('button', { name: i18n.t('lesson.home') }));
+    expect(screen).toHavePathname('/');
+  });
+  it.each([
+    ['gibt-es-nicht', 'lesson.missing', 'learn.unavailable', 'lesson.home', '/'],
+    ['practice.review', 'review.emptyTitle', 'review.empty', 'review.back', '/review'],
+    [
+      'practice.weakness',
+      'adaptive.weaknessTitle',
+      'adaptive.weaknessEmpty',
+      'adaptive.returnPractice',
+      '/practice',
+    ],
+  ] as const)('%s: sagt, woran es liegt und wohin es geht', async (id, heading, text, back, to) => {
+    await renderRouter('./src/app', { initialUrl: `/lesson?id=${id}` });
+    expect(screen.getByRole('heading', { name: i18n.t(heading) })).toBeTruthy();
+    expect(screen.getByText(i18n.t(text))).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: i18n.t(back) }));
+    expect(screen).toHavePathname(to);
+  });
+  it('zeigt beim Laden keinen falschen Hinweis', async () => {
+    useLearningState.setState({ phase: 'loading' });
+    await renderRouter('./src/app', { initialUrl: '/lesson?id=practice.review' });
+    expect(screen.getByText(i18n.t('path.loading'))).toBeTruthy();
+    expect(screen.queryByText(i18n.t('review.empty'))).toBeNull();
+  });
+});

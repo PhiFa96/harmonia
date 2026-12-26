@@ -12,6 +12,7 @@ import { roundedRect } from '../shape.ts';
 export const ICON_NAMES = [
   'check',
   'close',
+  'alert',
   'minus',
   'plus',
   'chevronRight',
@@ -22,6 +23,7 @@ export const ICON_NAMES = [
   'play',
   'stop',
   'headphones',
+  'microphone',
   'sparkle',
   'lock',
   'flame',
@@ -57,8 +59,11 @@ export const ICON_NAMES = [
   'calendar',
   'clock',
   'refresh',
+  'undo',
+  'redo',
   'pencil',
   'eraser',
+  'trash',
   'sliders',
   'mail',
   'document',
@@ -110,6 +115,13 @@ function shape(name: IconName, line: Line, color: ColorValue, filled: boolean) {
       return <Path d="M5 12.5l4.5 4.5L19 7.5" {...line} />;
     case 'close':
       return <Path d="M6 6l12 12M18 6L6 18" {...line} />;
+    case 'alert':
+      return (
+        <>
+          <Path d="M12 4.2l8.6 15.1H3.4z" {...line} />
+          <Path d="M12 10v4.2M12 16.7v.1" {...line} />
+        </>
+      );
     case 'minus':
       return <Path d="M6 12h12" {...line} />;
     case 'plus':
@@ -156,6 +168,13 @@ function shape(name: IconName, line: Line, color: ColorValue, filled: boolean) {
             d="M4 15h3v6H5.5A1.5 1.5 0 0 1 4 19.5zM20 15h-3v6h1.5a1.5 1.5 0 0 0 1.5-1.5z"
             {...line}
           />
+        </>
+      );
+    case 'microphone':
+      return (
+        <>
+          <Path d={roundedRect(8.5, 3, 7, 11.5, 3.5)} {...line} />
+          <Path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V21M9 21h6" {...line} />
         </>
       );
     case 'sparkle':
@@ -407,12 +426,24 @@ function shape(name: IconName, line: Line, color: ColorValue, filled: boolean) {
       );
     case 'refresh':
       return <Path d="M19.7 13a7.8 7.8 0 1 1-1.9-6.2L20 9M20 4.2V9h-4.8" {...line} />;
+    case 'undo':
+      return <Path d="M4.5 9h10a5.25 5.25 0 0 1 0 10.5H9M8.5 5l-4 4 4 4" {...line} />;
+    case 'redo':
+      return <Path d="M19.5 9h-10a5.25 5.25 0 0 0 0 10.5H15M15.5 5l4 4-4 4" {...line} />;
     case 'pencil':
       return (
         <Path
           d="M4 20l1-4.3L16.3 4.4a2 2 0 0 1 2.8 0l.5.5a2 2 0 0 1 0 2.8L8.3 19zM14 6.7l3.3 3.3"
           {...line}
         />
+      );
+    case 'trash':
+      return (
+        <>
+          <Path d="M4.5 7h15M9 7V5.2A1.2 1.2 0 0 1 10.2 4h3.6A1.2 1.2 0 0 1 15 5.2V7" {...line} />
+          <Path d="M6.5 7l.8 11.1A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.9L17.5 7" {...line} />
+          <Path d="M10.3 11v5M13.7 11v5" {...line} />
+        </>
       );
     case 'eraser':
       return (

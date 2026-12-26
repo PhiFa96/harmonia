@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Wave } from './ribbon.ts';
-import { STAFF_LINES, ribbonPoint, staffOffset, staffPath, stringWave } from './ribbon.ts';
+import {
+  STAFF_LINES,
+  ribbonPoint,
+  staffOffset,
+  staffPath,
+  stringWave,
+  swellGap,
+} from './ribbon.ts';
 
 const HERO: Wave = { axis: 'x', center: 200, amplitude: 26, length: 480, phase: 0.6 };
 const PATH: Wave = { axis: 'y', center: 60, amplitude: 28, length: 208, phase: -Math.PI / 2 };
@@ -68,6 +75,20 @@ describe('Notenband', () => {
         expect(distance(point, lower)).toBeLessThan(gap * 1.05);
       }
     }
+  });
+
+  it('Crescendo: der Linienabstand wächst gleichmäßig und bleibt außerhalb stehen', () => {
+    expect([-1, 0, 0.5, 1, 2].map((share) => swellGap(10, [0.5, 1.5], share))).toEqual([
+      5, 5, 10, 15, 15,
+    ]);
+    const flat: Wave = { ...HERO, amplitude: 0 };
+    const lines = segments(
+      staffPath(flat, 0, 100, 10, (along, line) => {
+        return line * (swellGap(10, [0.5, 1.5], along / 100) - 10);
+      }),
+    );
+    expect(lines.map((line) => line[0]?.[1])).toEqual([210, 205, 200, 195, 190]);
+    expect(lines.map((line) => line.at(-1)?.[1])).toEqual([230, 215, 200, 185, 170]);
   });
 
   it.each([

@@ -31,7 +31,13 @@ jest.mock('expo-crypto', () => ({
 }));
 const mockPlay = jest.fn(() => Promise.resolve());
 jest.mock('@/components/use-exercise-playback', () => ({
-  useExercisePlayback: () => ({ playing: false, error: false, play: mockPlay, stop: jest.fn() }),
+  useExercisePlayback: () => ({
+    playing: false,
+    startedAt: null,
+    error: false,
+    play: mockPlay,
+    stop: jest.fn(),
+  }),
 }));
 beforeEach(() => {
   useSettings.setState({ locale: null });
@@ -83,6 +89,8 @@ it('öffnet die genaue freigegebene Quelle und zeigt ursprüngliche Beispiele', 
   // ADR 0090: Stufe 1 ist freigegeben und zeigt keinen Vorschauhinweis mehr.
   expect(screen.queryByText(/Dieser Artikel wartet noch auf die fachliche Freigabe/)).toBeNull();
   expect(screen.getByText('Artikelversion 53')).toBeTruthy();
+  // Die Sprache der Quelle steht nur da, wenn sie von der App abweicht.
+  expect(screen.queryByText(/Sprache der zitierten Quelle/)).toBeNull();
   expect(mockPlay).not.toHaveBeenCalled();
   if (source.article.sections[0]?.examples.length) {
     const button = screen.getAllByText('Klangbeispiel')[0];
@@ -95,6 +103,33 @@ it('öffnet die genaue freigegebene Quelle und zeigt ursprüngliche Beispiele', 
   await fireEvent.press(screen.getByText(source.text(other.headingKey)));
   expect(screen.getByText(source.text(other.bodyKey))).toBeTruthy();
   expect(screen.queryByText('Zitierter Abschnitt')).toBeNull();
+});
+it('blättert Abschnitt für Abschnitt und findet am Ende zurück', async () => {
+  const source = target();
+  const { sections } = source.article;
+  const heading = (index: number) => {
+    const section = sections[index];
+    if (!section) throw new Error('Section fixture');
+    return source.text(section.headingKey);
+  };
+  await open(source.href);
+  expect(await screen.findByText(`Abschnitt 1 von ${String(sections.length)}`)).toBeTruthy();
+  // Das Inhaltsverzeichnis nennt den offenen Abschnitt; dorthin führt keine Taste.
+  expect(
+    screen.getByRole('button', { name: `${heading(0)}, gerade geöffnet`, disabled: true }),
+  ).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Voriger Abschnitt' })).toBeNull();
+  for (let index = 1; index < sections.length; index++) {
+    await fireEvent.press(screen.getByRole('button', { name: 'Nächster Abschnitt' }));
+    expect(screen.getByRole('heading', { name: heading(index) })).toBeTruthy();
+  }
+  await fireEvent.press(screen.getByRole('button', { name: 'Voriger Abschnitt' }));
+  expect(screen.getByRole('heading', { name: heading(sections.length - 2) })).toBeTruthy();
+  await fireEvent.press(screen.getByRole('button', { name: 'Nächster Abschnitt' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Fertig' }));
+  await waitFor(() => {
+    expect(screen).toHavePathname('/');
+  });
 });
 it('markiert einen noch nicht freigegebenen Artikel als Vorschau', async () => {
   const source = target('scales.l3.modes.article');

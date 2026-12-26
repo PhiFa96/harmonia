@@ -1,14 +1,24 @@
 # P2.24 – Store-Auftritt und Website
 
-Stand 15.10.2026. Website und Store-Vorbereitung auf eigenem Arbeitsbranch. **Keine Veröffentlichung, keine Store-Einreichung und keine Freigabe durch Phillip.** [ADR 0024](../decisions/0024-statischer-storeauftritt.md).
+Stand 15.10.2026, Website neu gestaltet am 25.12.2026. Website und Store-Vorbereitung auf eigenem Arbeitsbranch. **Keine Veröffentlichung, keine Store-Einreichung und keine Freigabe durch Phillip.** [ADR 0024](../decisions/0024-statischer-storeauftritt.md).
 
 ## Website
 
 - `/about/de.html`, `/about/en-us.html`, `/about/en-gb.html`: eigene Startseiten mit Marke, Web-App-Einstieg, Lernprinzip, Funktionen, FAQ und Links zu Recht/Impressum, Datenschutz, Datenschutzeinstellungen, Support und Kündigung.
 - `/about/support-de.html`, `/about/support-en-us.html`, `/about/support-en-gb.html`: Supportablauf mit hilfreichen Angaben für eine Anfrage. Ohne tatsächliche Supportadresse kein erfundenes Mailziel; der fehlende Kontakt bleibt als Vorbereitung sichtbar.
-- Figtree und das eigene Logo aus P0.07 lokal, Farben und Größen aus den UI-Tokens. Responsives Layout, Hell/Dunkel, reduzierte Bewegung, Tastatur und native FAQ-Elemente. Kein JavaScript für die Website erforderlich; keine Tracking-/Cookie-/Drittanbieterintegration.
+- Figtree und das App-Symbol lokal, Farben und Größen aus den UI-Tokens. Responsives Layout, Hell/Dunkel, reduzierte Bewegung, Tastatur und native FAQ-Elemente. Kein JavaScript für die Website erforderlich; keine Tracking-/Cookie-/Drittanbieterintegration.
 - Die Web-App unter `/` wird beim Ergänzen nicht überschrieben. Rechts-/Kündigungsrouten bleiben dieselben. Die Website verwendet vorhandene geprüfte Impressums-/Datenschutz-URL-Bindungen; ungebunden führen die Links in den vorbereiteten Rechtsbereich `/legal`. `/privacy` bezeichnet ausdrücklich die Datenschutzeinstellungen der App.
 - Titel, Beschreibung, Sprachattribute und Social-Metadaten je Seite; canonical/hreflang erst bei echter `publicOrigin`. Vorbereitung bleibt `noindex,nofollow`. Kein erfundener Host oder Store-Badge. Ein Webhost muss diese Dateien tatsächlich neben dem SPA-Fallback ausliefern; nicht jeden `/about/*.html`-Aufruf auf den App-Einstieg umschreiben.
+
+### Startseite im Erscheinungsbild der App (25.12.2026)
+
+Die Startseite folgt [ADR 0095](../decisions/0095-erscheinungsbild-notenband-und-tasten.md): Der zweite Satz der Überschrift steigt wie eine Tonleiter, darunter läuft das Notenband mit c¹ bis c² hinter ein Handy mit der echten App. Die fünf Funktionen sind Stationen eines Lernpfads, der beim Scrollen mitläuft. Die drei Schritte stehen in drei Takten mit c¹, e¹ und g¹. Support, Rechtstexte und Beta-Anleitung verwenden dieselbe Datei `website/styles.css`.
+
+- **Bilder:** `pnpm website:shots` nimmt sechs Ansichten der Fassung `kern-v1` auf, je Sprache hell und dunkel, dazu `share.jpg` (1.200 × 630) als Vorschaubild für geteilte Links. Sie zeigen nur freigegebene Lektionen und Musikstücke und liegen eingecheckt unter `website/shots`. Nach sichtbaren Änderungen an der App neu ausführen, vorher `RELEASE_SCOPE=kern-v1 pnpm qa:build --production`. Die Store-Referenzbilder mit Entwurfsinhalten bleiben davon getrennt und privat.
+- **Zeichnungen:** `tools/storefront/art.mjs` baut Notenband, Tonleiter, Lernpfad und Takte aus denselben Funktionen wie die App (`packages/ui/src/ribbon.ts`).
+- **Bewegung nur mit CSS:** kein JavaScript, höchstens 900 ms beim Laden. Browser ohne scrollgesteuerte Animationen und Geräte mit „Bewegung reduzieren“ zeigen den fertigen Pfad.
+- **Vor der Freigabe** stehen „In Vorbereitung“ und die Frage nach der Veröffentlichung auf der Seite, danach nicht mehr. Store-Knöpfe erscheinen, sobald `availability` und Link in `website/readiness.json` gesetzt sind. Das Vorschaubild braucht `publicOrigin`.
+- **Geprüft in Chromium** bei 320 bis 1.440 px, hell und dunkel, in drei Sprachen, mit 200 % Text, ohne JavaScript, mit reduzierter Bewegung und Axe. Safari und echte Handys stehen aus.
 
 ## Store-Texte und Medien
 

@@ -1,35 +1,17 @@
 import { PASS_PERCENT } from '@harmonia/content';
 import type { LessonContent } from '@harmonia/content';
-import { engineLanguage } from '@harmonia/i18n';
-import { layoutGrandStaff, layoutScore, parseScore, usesGrandStaffImage } from '@harmonia/notation';
-import { pulseExample } from '@harmonia/exercises';
-import { ScoreView, GrandStaffView } from '@harmonia/notation/native';
-import { RADIUS, SPACE, TOUCH } from '@harmonia/ui';
-import {
-  AppText,
-  Button,
-  Card,
-  Icon,
-  KeySurface,
-  MusicText,
-  useUiTheme,
-} from '@harmonia/ui/native';
-import type { RefObject } from 'react';
-import { useMemo, useRef, useState } from 'react';
+import { RADIUS, SPACE } from '@harmonia/ui';
+import { AppText, Button, Card, MusicText, useUiTheme } from '@harmonia/ui/native';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
 import type { ViewInstance } from 'react-native';
-import { useMusicLocale } from '@/i18n';
 import { useContentText } from '@/content/use-content-text';
-import { DockBar, Docked, dockAction, useDockAcross } from './action-dock';
 import { Arrive } from './arrive';
-import { useExercisePlayback } from './use-exercise-playback';
-import { EXAMPLE_BPM } from '@/exercises/play-example';
-import { KeyboardExample } from './keyboard-example';
-import { PulseExample } from './pulse-example';
-import { ScoreFit } from './score-fit';
-
-const SCORE_LAYOUT = { endBarline: 'final' } as const;
+import { ExampleMedia } from './example-media';
+import { focusOn } from './focus-on';
+import { StepDock } from './step-dock';
+import { useExample } from './use-example';
 
 export function LessonIntroduction({
   lesson,
@@ -54,8 +36,6 @@ export function LessonIntroduction({
 }) {
   const { t } = useTranslation();
   const contentText = useContentText();
-  const locale = useMusicLocale();
-  const { colors } = useUiTheme();
   const [index, setIndex] = useState(initialCard);
   const [exampleIndex, setExampleIndex] = useState(0);
   const forward = useRef<ViewInstance>(null);
@@ -63,93 +43,23 @@ export function LessonIntroduction({
   if (!card) throw new Error('Einführungskarte fehlt');
   const example = card.examples[exampleIndex];
   if (!example) throw new Error('Einführungsbeispiel fehlt');
-  const score = useMemo(() => parseScore(example.score), [example.score]);
-  const pulse = useMemo(
-    () => (example.pulse ? pulseExample(score, example.pulse.bpm) : undefined),
-    [score, example.pulse],
-  );
-  const audio = useExercisePlayback(pulse ?? score);
-  const grand = usesGrandStaffImage(score, example.staffPresentation, Boolean(example.keyboard));
+  const player = useExample(example);
   const last = index === lesson.introduction.length - 1;
   const turnTo = (next: number) => {
-    audio.stop();
+    player.audio.stop();
     setIndex(next);
     onCardSave?.(next);
     setExampleIndex(0);
     onCardChange();
     // Der Fokus bleibt auf der Taste, damit Enter weiterblättert. Zurück auf der ersten Karte
     // verschwindet die Pfeiltaste, dann übernimmt die Taste daneben.
-    if (Platform.OS === 'web' && next === 0)
-      (forward.current as unknown as HTMLElement | null)?.focus({ preventScroll: true });
+    if (next === 0) focusOn(forward.current);
     const title = lesson.introduction[next]?.titleKey;
     // iOS kennt keine Live-Bereiche; Web und Android lesen die Überschrift von selbst vor.
     if (Platform.OS === 'ios' && title)
       AccessibilityInfo.announceForAccessibility(contentText(title));
   };
-  const media = (
-    <>
-      {example.keyboard ? (
-        <KeyboardExample
-          key={`keyboard:${example.score}`}
-          score={score}
-          range={example.keyboard}
-          showOctaves={example.keyboard.showOctaves ?? false}
-        />
-      ) : null}
-      {pulse ? (
-        <PulseExample item={pulse} />
-      ) : (
-        <ScoreFit
-          key={`score:${example.score}`}
-          testID="lesson-example-scroll"
-          width={(grand ? layoutGrandStaff(score) : layoutScore(score, SCORE_LAYOUT)).width + 2}
-          min={9}
-          hint={t('lesson.scrollExample')}
-        >
-          {(staffSpace) =>
-            grand ? (
-              <View accessible role="img" aria-label={contentText(example.captionKey)}>
-                <GrandStaffView score={score} staffSpace={staffSpace} color={colors.text} />
-              </View>
-            ) : (
-              <ScoreView
-                score={score}
-                staffSpace={staffSpace}
-                color={colors.text}
-                describeOptions={engineLanguage(locale)}
-                layoutOptions={SCORE_LAYOUT}
-              />
-            )
-          }
-        </ScoreFit>
-      )}
-      <View style={styles.listen}>
-        <Button
-          variant="secondary"
-          size="medium"
-          icon={audio.playing ? 'stop' : 'speaker'}
-          label={audio.playing ? t('exercise.stop') : t('lesson.example')}
-          onPress={
-            audio.playing
-              ? audio.stop
-              : () => {
-                  void audio.play();
-                }
-          }
-        />
-        <AppText variant="footnote" tone="muted" style={styles.tempo}>
-          {t(pulse ? 'lesson.pulseExampleTempo' : 'lesson.exampleTempo', {
-            bpm: pulse?.bpm ?? EXAMPLE_BPM,
-          })}
-        </AppText>
-      </View>
-      {audio.error ? (
-        <AppText tone="danger" aria-live="polite">
-          {t('exercise.audioError')}
-        </AppText>
-      ) : null}
-    </>
-  );
+  const media = <ExampleMedia example={player} caption={contentText(example.captionKey)} />;
   const caption =
     card.examples.length > 1 ? (
       <View aria-label={t('lesson.chooseExample')} role="group" style={styles.examples}>
@@ -161,7 +71,7 @@ export function LessonIntroduction({
             selected={choiceIndex === exampleIndex}
             label={contentText(choice.captionKey)}
             onPress={() => {
-              audio.stop();
+              player.audio.stop();
               setExampleIndex(choiceIndex);
             }}
           />
@@ -206,76 +116,29 @@ export function LessonIntroduction({
         </Card>
         {text}
       </Arrive>
-      <Docked>
-        <IntroDock
-          forward={forward}
-          label={
-            last ? t('lesson.start', { count: lesson.exercises.length }) : t('lesson.introNext')
-          }
-          disabled={disabled}
-          onNext={() => {
-            if (last) {
-              audio.stop();
-              onStart();
-            } else turnTo(index + 1);
-          }}
-          {...(index > 0
-            ? {
-                onBack: () => {
+      <StepDock
+        ref={forward}
+        label={last ? t('lesson.start', { count: lesson.exercises.length }) : t('lesson.introNext')}
+        disabled={disabled}
+        onNext={() => {
+          if (last) {
+            player.audio.stop();
+            onStart();
+          } else turnTo(index + 1);
+        }}
+        {...(index > 0
+          ? {
+              back: {
+                label: t('lesson.introBack'),
+                disabled,
+                onPress: () => {
                   turnTo(index - 1);
                 },
-              }
-            : {})}
-        />
-      </Docked>
+              },
+            }
+          : {})}
+      />
     </>
-  );
-}
-
-function IntroDock({
-  forward,
-  label,
-  disabled,
-  onNext,
-  onBack,
-}: {
-  readonly forward: RefObject<ViewInstance | null>;
-  readonly label: string;
-  readonly disabled: boolean;
-  readonly onNext: () => void;
-  /** Fehlt auf der ersten Karte. */
-  readonly onBack?: () => void;
-}) {
-  const { t } = useTranslation();
-  const { colors } = useUiTheme();
-  const across = useDockAcross();
-  return (
-    <DockBar across={across}>
-      <View style={styles.actions}>
-        {onBack ? (
-          <KeySurface
-            role="button"
-            aria-label={t('lesson.introBack')}
-            aria-disabled={disabled}
-            disabled={disabled}
-            onPress={onBack}
-            face={colors.surface}
-            border={colors.surfaceEdge}
-            edge={colors.surfaceEdge}
-            style={styles.back}
-          >
-            <Icon name="chevronLeft" color={colors.primaryText} strokeWidth={2.6} />
-          </KeySurface>
-        ) : null}
-        <Button
-          ref={forward}
-          disabled={disabled}
-          label={label}
-          onPress={onNext}
-          style={across ? [styles.forward, dockAction] : styles.next}
-        />
-      </View>
-    </DockBar>
   );
 }
 
@@ -307,18 +170,7 @@ const styles = StyleSheet.create({
   page: { gap: SPACE.l },
   card: { gap: SPACE.m },
   examples: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.s },
-  listen: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: SPACE.m },
-  tempo: { flexShrink: 1 },
   progress: { gap: SPACE.s },
   parts: { flexDirection: 'row', gap: SPACE.xs },
   part: { flex: 1, height: 6, borderRadius: RADIUS.full },
-  actions: { flexDirection: 'row', flexGrow: 1, gap: SPACE.m },
-  back: {
-    width: TOUCH.buttonLarge,
-    minHeight: TOUCH.buttonLarge,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  next: { flex: 1 },
-  forward: { marginLeft: 'auto' },
 });

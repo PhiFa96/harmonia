@@ -1,27 +1,26 @@
-import type { PracticeSet } from '@harmonia/exercises';
+import { availableExamTemplates } from '@harmonia/content';
+import { catalogue, examTemplates } from '@harmonia/content/catalogue';
 import { historyStops } from '@harmonia/content/history-journey';
+import { pieces } from '@harmonia/content/pieces';
+import type { PracticeSet } from '@harmonia/exercises';
 import type { Wave } from '@harmonia/ui';
 import { LAYOUT, RADIUS, SPACE } from '@harmonia/ui';
 import type { IconName } from '@harmonia/ui/native';
-import { AppText, Button, Chip, Icon, KeyCard, StagePanel, useUiTheme } from '@harmonia/ui/native';
+import { AppText, Button, Chip, StagePanel, useUiTheme } from '@harmonia/ui/native';
+import type { Href } from 'expo-router';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
+import {
+  choirDraftLessons,
+  levelFiveDraftLessons,
+  partWritingDraftLessons,
+} from '@/content/draft-lessons';
 import { enabledInRelease } from '@/content/release-scope';
-import { ChoirEntry } from './choir-entry';
-import { DailyPuzzleEntry } from './daily-puzzle-entry';
-import { DuelEntry } from './duel-entry';
-import { IconTile } from './entry-card';
-import { ExamEntry } from './exam-entry';
-import { FriendsEntry } from './friends-entry';
 import { Grid } from './grid';
-import { LevelFiveEntry } from './level-five-entry';
-import { PartWritingEntry } from './part-writing-entry';
-import { PiecesEntry } from './pieces-entry';
 import { ReviewEntry, useDueReviews } from './review-entry';
-import { RushEntry } from './rush-entry';
-import { TunerEntry } from './tuner-entry';
+import { TopicTile } from './topic-tile';
 import { useWide } from './use-wide';
 import { WeaknessEntry } from './weakness-entry';
 
@@ -46,47 +45,6 @@ const READING_TYPES = [
   { type: 'INTERVAL_IDENTIFY_VISUAL', icon: 'eye' },
   { type: 'INTERVAL_IDENTIFY_AURAL', icon: 'ear' },
 ] as const satisfies readonly { readonly type: string; readonly icon: IconName }[];
-
-/** Kachel eines Übungssatzes: Symbol, Titel, Inhalt. Die ganze Kachel ist die Taste. */
-function TopicTile({
-  icon,
-  title,
-  text,
-  disabled = false,
-  onPress,
-}: {
-  readonly icon: IconName;
-  readonly title: string;
-  readonly text?: string;
-  readonly disabled?: boolean;
-  readonly onPress: () => void;
-}) {
-  const { colors } = useUiTheme();
-  return (
-    <KeyCard
-      label={title}
-      face={colors.surface}
-      edge={colors.surfaceEdge}
-      border={colors.surfaceEdge}
-      disabled={disabled}
-      onPress={onPress}
-      style={styles.tile}
-    >
-      <IconTile icon={icon} />
-      <View style={styles.texts}>
-        <AppText variant="title3">{title}</AppText>
-        {text === undefined ? null : (
-          <AppText variant="footnote" tone="muted">
-            {text}
-          </AppText>
-        )}
-      </View>
-      <View aria-hidden style={styles.chevron}>
-        <Icon name="chevronRight" size={20} strokeWidth={2.4} color={colors.borderStrong} />
-      </View>
-    </KeyCard>
-  );
-}
 
 /** Notenzeile hinter dem Einstieg: Sie läuft unter dem Text hindurch, die Noten stehen rechts im Freien. */
 const RIBBONS = {
@@ -168,31 +126,134 @@ function ReadingStage({
   );
 }
 
-/** Bereiche außerhalb des ersten Release-Umfangs; jeder prüft seine Freigabe selbst. */
-function MoreEntries() {
+interface Area {
+  readonly feature: string;
+  readonly icon: IconName;
+  readonly title: string;
+  readonly text: string;
+  readonly path: Href;
+  /** Gibt es dafür Inhalte in diesem Build? */
+  readonly filled?: boolean;
+}
+
+/** Bereiche außerhalb des ersten Release-Umfangs, nach Freigabe des Builds gefiltert */
+function AreaGroup({ title, areas }: { readonly title: string; readonly areas: readonly Area[] }) {
+  const columns = useWide() ? 2 : 1;
+  const open = areas.filter(({ feature, filled = true }) => filled && enabledInRelease(feature));
+  if (!open.length) return null;
+  return (
+    <>
+      <AppText variant="title2" style={styles.heading}>
+        {title}
+      </AppText>
+      <Grid columns={columns}>
+        {open.map(({ title: name, icon, text, path }) => (
+          <TopicTile
+            key={name}
+            icon={icon}
+            title={name}
+            text={text}
+            onPress={() => {
+              router.push(path);
+            }}
+          />
+        ))}
+      </Grid>
+    </>
+  );
+}
+
+function MoreAreas() {
   const { t } = useTranslation();
-  const entries = [
-    enabledInRelease('rush') ? <RushEntry key="rush" /> : null,
-    enabledInRelease('exam') ? <ExamEntry key="exam" /> : null,
-    enabledInRelease('duel') ? <DuelEntry key="duel" /> : null,
-    enabledInRelease('dailyPuzzle') ? <DailyPuzzleEntry key="puzzle" /> : null,
-    enabledInRelease('friends') ? <FriendsEntry key="friends" /> : null,
-    enabledInRelease('phaseFour') ? <LevelFiveEntry key="five" /> : null,
-    enabledInRelease('microphone') ? <TunerEntry key="tuner" /> : null,
-    enabledInRelease('phaseFour') ? <PartWritingEntry key="writing" /> : null,
-    enabledInRelease('phaseFour') ? <ChoirEntry key="choir" /> : null,
-    enabledInRelease('phaseFour') && historyStops.length ? (
-      <TopicTile
-        key="history"
-        icon="globe"
-        title={t('historyJourney.title')}
-        onPress={() => {
-          router.push('/history-journey');
-        }}
+  return (
+    <>
+      <AreaGroup
+        title={t('exercise.together')}
+        areas={[
+          {
+            feature: 'rush',
+            icon: 'bolt',
+            title: t('rush.title'),
+            text: t('rush.entry'),
+            path: '/rush',
+          },
+          {
+            feature: 'duel',
+            icon: 'trophy',
+            title: t('duel.title'),
+            text: t('duel.entry'),
+            path: '/duel',
+          },
+          {
+            feature: 'dailyPuzzle',
+            icon: 'calendar',
+            title: t('puzzle.title'),
+            text: t('puzzle.entry'),
+            path: '/daily-puzzle',
+          },
+          {
+            feature: 'friends',
+            icon: 'people',
+            title: t('friends.title'),
+            text: t('friends.entry'),
+            path: '/friends',
+          },
+        ]}
       />
-    ) : null,
-  ].filter((entry) => entry !== null);
-  return entries.length ? <View style={styles.more}>{entries}</View> : null;
+      <AreaGroup
+        title={t('exercise.deepen')}
+        areas={[
+          {
+            feature: 'exam',
+            icon: 'school',
+            title: t('exam.title'),
+            text: t('exam.entry'),
+            path: '/exam',
+            filled: availableExamTemplates(catalogue, examTemplates).length > 0,
+          },
+          {
+            feature: 'microphone',
+            icon: 'tuningFork',
+            title: t('tuner.title'),
+            text: t('tuner.entry'),
+            path: '/tuner',
+          },
+          {
+            feature: 'phaseFour',
+            icon: 'microphone',
+            title: t('exercise.type_CHOIR_PART'),
+            text: t('exercise.choirEntry'),
+            path: '/choir',
+            filled: choirDraftLessons().length > 0,
+          },
+          {
+            feature: 'phaseFour',
+            icon: 'document',
+            title: t('exercise.type_VOICE_LEADING'),
+            text: t('exercise.satbEntry'),
+            path: '/part-writing',
+            filled: partWritingDraftLessons().length > 0,
+          },
+          {
+            feature: 'phaseFour',
+            icon: 'star',
+            title: t('exercise.levelFiveTitle'),
+            text: t('exercise.levelFiveEntry'),
+            path: '/level-five',
+            filled: levelFiveDraftLessons().length > 0,
+          },
+          {
+            feature: 'phaseFour',
+            icon: 'globe',
+            title: t('historyJourney.title'),
+            text: t('historyJourney.entry'),
+            path: '/history-journey',
+            filled: historyStops.length > 0,
+          },
+        ]}
+      />
+    </>
+  );
 }
 
 /** Startseite des Tabs „Üben“: Wiederholen, gezielt üben oder ein Thema frei wählen. */
@@ -241,12 +302,22 @@ export function PracticeMenu({
         ))}
         <TopicTile
           icon="keyboard"
-          title={t('exercise.noteInput')}
-          text={t('exercise.noteInputIntro')}
+          title={t('freePlay.title')}
+          text={t('freePlay.entry')}
           onPress={() => {
             router.push('/note-input');
           }}
         />
+        {pieces.length ? (
+          <TopicTile
+            icon="headphones"
+            title={t('pieces.title')}
+            text={t('pieces.entry')}
+            onPress={() => {
+              router.push('/pieces');
+            }}
+          />
+        ) : null}
       </Grid>
       {learned ? null : (
         <>
@@ -256,8 +327,7 @@ export function PracticeMenu({
           {own}
         </>
       )}
-      <PiecesEntry />
-      <MoreEntries />
+      <MoreAreas />
     </>
   );
 }
@@ -268,8 +338,4 @@ const styles = StyleSheet.create({
   stageTexts: { gap: SPACE.xs, maxWidth: LAYOUT.maxContentWidth },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.s },
   stageAction: { alignSelf: 'flex-start' },
-  tile: { flexGrow: 1, flexDirection: 'row', gap: SPACE.m, padding: SPACE.l },
-  texts: { flex: 1, gap: SPACE.xs },
-  chevron: { justifyContent: 'center' },
-  more: { gap: SPACE.m },
 });

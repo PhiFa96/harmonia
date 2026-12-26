@@ -1,0 +1,80 @@
+{
+  "de-DE": {
+    "sound": {
+      "width": 390,
+      "height": 312
+    },
+    "answer": {
+      "width": 390,
+      "height": 816
+    },
+    "mistake": {
+      "width": 390,
+      "height": 296
+    },
+    "path": {
+      "width": 390,
+      "height": 538
+    },
+    "keys": {
+      "width": 390,
+      "height": 618
+    },
+    "pieces": {
+      "width": 390,
+      "height": 523
+    }
+  },
+  "en-US": {
+    "sound": {
+      "width": 390,
+      "height": 336
+    },
+    "answer": {
+      "width": 390,
+      "height": 816
+    },
+    "mistake": {
+      "width": 390,
+      "height": 272
+    },
+    "path": {
+      "width": 390,
+      "height": 534
+    },
+    "keys": {
+      "width": 390,
+      "height": 618
+    },
+    "pieces": {
+      "width": 390,
+      "height": 523
+    }
+  },
+  "en-GB": {
+    "sound": {
+      "width": 390,
+      "height": 336
+    },
+    "answer": {
+      "width": 390,
+      "height": 816
+    },
+    "mistake": {
+      "width": 390,
+      "height": 272
+    },
+    "path": {
+      "width": 390,
+      "height": 534
+    },
+    "keys": {
+      "width": 390,
+      "height": 618
+    },
+    "pieces": {
+      "width": 390,
+      "height": 523
+    }
+  }
+}

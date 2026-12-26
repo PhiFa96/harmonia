@@ -5,8 +5,8 @@ import type { ColorValue, StyleProp, ViewStyle } from 'react-native';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Defs, Ellipse, G, LinearGradient, Path, Stop } from 'react-native-svg';
 
-import type { Wave } from '../ribbon.ts';
-import { ribbonPoint, staffOffset, staffPath } from '../ribbon.ts';
+import type { Swell, Wave } from '../ribbon.ts';
+import { ribbonPoint, staffOffset, staffPath, swellGap } from '../ribbon.ts';
 import { useUiTheme } from './theme.tsx';
 
 /** Notenkopf mit Hals auf dem Band; reiner Schmuck ohne Tonhöhe zum Lesen */
@@ -19,6 +19,8 @@ export interface RibbonNote {
   readonly accent?: boolean;
   /** Tritt zurück, z. B. für das, was noch kommt */
   readonly faint?: boolean;
+  /** Richtung des Halses, z. B. bei zwei Stimmen. Standard: nach der Lage der Note */
+  readonly stem?: 'up' | 'down';
 }
 
 export interface StaffRibbonProps {
@@ -34,6 +36,8 @@ export interface StaffRibbonProps {
   readonly wave?: (width: number, height: number) => Wave;
   /** Zwischen diesen Stellen (0 bis 1) blenden die Linien ein; davor bleibt Platz für Text. */
   readonly fade?: readonly [from: number, to: number];
+  /** Fächert das sichtbare Band auf wie ein Crescendo; die Noten wachsen mit. */
+  readonly swell?: Swell;
   readonly notes?: readonly RibbonNote[];
   readonly style?: StyleProp<ViewStyle>;
 }
@@ -54,6 +58,7 @@ export function StaffRibbon({
   opacity = 0.3,
   wave = gentleWave,
   fade,
+  swell,
   notes = [],
   style,
 }: StaffRibbonProps) {
@@ -62,7 +67,10 @@ export function StaffRibbon({
   if (width <= 0 || height <= 0) return null;
   const curve = wave(width, height);
   const end = curve.axis === 'x' ? width : height;
+  const start = fade ? fade[0] * end : 0;
   const lines = color ?? colors.onHero;
+  const gapAt = (along: number) =>
+    swell ? swellGap(gap, swell, (along - start) / (end - start)) : gap;
   return (
     <View aria-hidden pointerEvents="none" style={[StyleSheet.absoluteFill, style]}>
       <Svg width={width} height={height}>
@@ -82,27 +90,34 @@ export function StaffRibbon({
           </Defs>
         ) : null}
         <Path
-          d={staffPath(curve, fade ? fade[0] * end : -3 * gap, end + 3 * gap, gap)}
+          d={staffPath(
+            curve,
+            fade ? start : -3 * gap,
+            end + 3 * gap,
+            gap,
+            (along, line) => line * (gapAt(along) - gap),
+          )}
           stroke={fade ? `url(#${gradient})` : lines}
           strokeOpacity={opacity}
           strokeWidth={Math.max(1.2, gap / 8)}
           fill="none"
         />
-        {notes.map((note) => {
+        {notes.map((note, index) => {
+          const scale = gapAt(note.at * end);
           const { x, y, angle } = ribbonPoint(
             curve,
             note.at * end,
-            staffOffset(note.position, gap),
+            staffOffset(note.position, scale),
           );
           const tone = note.accent ? colors.accent : lines;
           // Hals nach Notenregel: unterhalb der Mittellinie rechts nach oben, sonst links nach unten
-          const up = note.position < 4;
+          const up = note.stem === undefined ? note.position < 4 : note.stem === 'up';
           const side = up ? 1 : -1;
           return (
             <G
-              key={note.at}
+              key={index}
               opacity={note.faint ? 0.4 : 1}
-              transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle.toFixed(1)}) scale(${gap.toFixed(2)})`}
+              transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle.toFixed(1)}) scale(${scale.toFixed(2)})`}
             >
               <Ellipse rx={0.66} ry={0.46} transform="rotate(-20)" fill={tone} />
               <Path

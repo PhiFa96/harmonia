@@ -8,6 +8,7 @@ import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { RADIUS, SPACE } from '../tokens.ts';
 import { Card } from './card.tsx';
+import { focusInside } from './focus.ts';
 import { useHaptics } from './haptics.ts';
 import type { IconName } from './icons.tsx';
 import { Icon } from './icons.tsx';
@@ -33,6 +34,7 @@ export interface ListItemProps {
   readonly accessibilityHint?: string;
   /** Letzte Zeile einer Gruppe: ohne Trennlinie */
   readonly last?: boolean;
+  readonly testID?: string;
 }
 
 export function ListItem({
@@ -46,6 +48,7 @@ export function ListItem({
   accessibilityLabel,
   accessibilityHint,
   last = false,
+  testID,
 }: ListItemProps) {
   const { colors } = useUiTheme();
   const haptics = useHaptics();
@@ -96,6 +99,7 @@ export function ListItem({
   ];
   // Die Erklärung gehört nicht zum Namen der Zeile; der Screenreader liest sie danach.
   const explained = accessibilityHint ?? description;
+  const test = testID === undefined ? {} : { testID };
   const hint =
     explained === undefined
       ? {}
@@ -107,6 +111,7 @@ export function ListItem({
     return (
       <PressRow
         ref={switchControl}
+        {...test}
         role="switch"
         aria-label={accessibilityLabel ?? label}
         aria-checked={toggle.value}
@@ -126,6 +131,7 @@ export function ListItem({
   if (onPress) {
     return (
       <PressRow
+        {...test}
         role="button"
         aria-label={accessibilityLabel ?? (value === undefined ? label : `${label}, ${value}`)}
         aria-disabled={disabled}
@@ -138,7 +144,11 @@ export function ListItem({
       </PressRow>
     );
   }
-  return <View style={rowStyle}>{content}</View>;
+  return (
+    <View {...test} style={rowStyle}>
+      {content}
+    </View>
+  );
 }
 
 export interface PressRowProps extends Omit<PressableProps, 'style'> {
@@ -152,6 +162,7 @@ export function PressRow({ style, ...rest }: PressRowProps) {
   const [hovered, setHovered] = useState(false);
   return (
     <Pressable
+      {...focusInside()}
       {...rest}
       onHoverIn={() => {
         setHovered(true);

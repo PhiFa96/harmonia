@@ -83,6 +83,7 @@ export function createHistoryJourneyText(locale: AppLocale, messages: HistoryJou
       title: text('title'),
       scene: text('scene'),
       modelCaption: text('modelCaption'),
+      notationCaption: text('notationCaption'),
       personaName: text('personaName'),
       personaPrompts: entries('personaPrompts'),
       personaReplies: entries('personaReplies'),

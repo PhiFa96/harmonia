@@ -2,6 +2,7 @@ import type { RefObject } from 'react';
 import { useEffect, useRef } from 'react';
 import type { ViewInstance } from 'react-native';
 import { Platform } from 'react-native';
+import { focusOn } from './focus-on';
 
 /** RN Web aktiviert role=radio nicht mit Leertaste. Eine fokussierte Gruppe folgt daher der Radio-Bedienung. */
 export function useWebChoiceInput(
@@ -27,8 +28,11 @@ export function useWebChoiceInput(
       if (!current.current.enabled || event.altKey || event.ctrlKey || event.metaKey) return;
       const target = (event.target as HTMLElement).closest<HTMLElement>('[role="radio"]');
       if (!target || !element.contains(target)) return;
-      const radios = Array.from(element.querySelectorAll<HTMLElement>('[role="radio"]'));
+      const all = Array.from(element.querySelectorAll<HTMLElement>('[role="radio"]'));
+      // Schon versuchte Antworten sind gesperrt; die Pfeiltasten springen darüber hinweg.
+      const radios = all.filter((radio) => radio.getAttribute('aria-disabled') !== 'true');
       const index = radios.indexOf(target);
+      if (index < 0) return;
       let next = index;
       switch (event.key) {
         case ' ':
@@ -54,18 +58,19 @@ export function useWebChoiceInput(
       event.preventDefault();
       event.stopPropagation();
       if (event.repeat && (event.key === ' ' || event.key === 'Enter')) return;
-      const value = current.current.choices[next];
+      const radio = radios[next];
+      const value = radio && current.current.choices[all.indexOf(radio)];
       if (event.key === 'Enter' && current.current.submit && value === current.current.selected) {
         current.current.submit();
         return;
       }
       if (current.current.focusOnly && event.key !== ' ' && event.key !== 'Enter') {
-        radios[next]?.focus({ preventScroll: true });
+        focusOn(radio);
         return;
       }
       if (value !== undefined) {
         current.current.select(value);
-        radios[next]?.focus({ preventScroll: true });
+        focusOn(radio);
       }
     };
     // Vor PressResponder abfangen, damit Enter nicht zusätzlich dessen onPress auslöst.

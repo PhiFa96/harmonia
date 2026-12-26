@@ -74,6 +74,13 @@ const GLYPHS = [
   'timeSig8',
   'timeSig9',
   'timeSigPlus',
+  'dynamicPP',
+  'dynamicPiano',
+  'dynamicMP',
+  'dynamicMF',
+  'dynamicForte',
+  'dynamicFF',
+  'dynamicFFF',
 ];
 
 const DEFAULTS = [

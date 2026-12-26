@@ -4,6 +4,7 @@
       "title": "Mittelalter: eine Quelle lesen",
       "scene": "Ein fiktives Lehrdossier nennt das Werkjahr 1250. In der europäischen Übersicht gehört es zum Mittelalter. Einstimmiger liturgischer Gesang ist ein mögliches Merkmal, nicht die einzige Musik dieser Zeit: Es gab auch weltliche Traditionen und mehrstimmige Praktiken. Der Klang allein beweist weder das Jahr noch den Aufführungsort. Das Klangmodell veranschaulicht $t(glossary:monophony).",
       "modelCaption": "Eigenes einstimmiges Klangmodell; keine historische Aufnahme oder Rekonstruktion",
+      "notationCaption": "Quadratische Noten auf vier Linien, wie sie im 13. Jahrhundert üblich waren. Das Zeichen vorn zeigt, auf welcher Linie das C liegt.",
       "personaName": "Fiktive Schreiberin",
       "knowledgePrompt": "Du ordnest drei erfundene Dossiers in die europäische Übersicht ein. Welche Angabe passt zum Mittelalter, wenn du Werkjahr und Ausgabenjahr auseinanderhältst?",
       "knowledgeOptions": [
@@ -42,6 +43,7 @@
       "title": "Renaissance: $t(glossary:voice_other) im Zusammenhang",
       "scene": "Ein zweites fiktives Lehrdossier nennt 1550 als Werkjahr. Die Quelle führt vokale $t(glossary:polyphony) mit $t(glossary:imitation) als verbreitetes Merkmal an. Unser eigenes Klangmodell zeigt zwei $t(glossary:voice_other), von denen die zweite den Anfang der ersten nachahmt; es ist keine Übertragung eines Renaissancewerks.",
       "modelCaption": "Eigenes zweistimmiges Klangmodell; kein historisches Werk",
+      "notationCaption": "Hohle Rauten auf fünf Linien, wie im 15. und 16. Jahrhundert üblich. Jede $t(glossary:voice_one) steht für sich, so wie in einem Stimmbuch. Das offene C vorn ist ein Vorläufer unserer $t(glossary:timeSignature_one).",
       "personaName": "Fiktiver Sänger",
       "knowledgePrompt": "Du entwirfst eine Übung zu $t(glossary:imitation). Welcher Ablauf setzt diesen Gedanken um?",
       "knowledgeOptions": [
@@ -80,6 +82,7 @@
       "title": "Barock: Bass und Ausführung",
       "scene": "Das fiktive Lehrdossier nennt das Werkjahr 1720. Sein Abschnitt erklärt den $t(glossary:continuo) als Bassgrundlage mit akkordischer Ausführung. Unser eigens komponiertes Modell setzt jeweils einen tiefen und einen höheren Ton gleichzeitig.",
       "modelCaption": "Eigenes Bass-und-Oberstimmen-Modell; kein $t(glossary:continuo) aus einer historischen Quelle",
+      "notationCaption": "Aufgeschrieben ist nur der Bass, hier im $t(glossary:tenorClef_one). Die 6 darüber bedeutet: Spiele zu jedem Basston auch die $t(glossary:third_one) und die $t(glossary:sixth_one) darüber. Unser Klangmodell spielt davon nur die $t(glossary:sixth_one).",
       "personaName": "Fiktive Musikerin am $t(glossary:continuo)",
       "knowledgePrompt": "Die Rolle bereitet eine $t(glossary:continuo)-Begleitung vor. Welcher Arbeitsschritt passt zur Beschreibung im Quellenabschnitt?",
       "knowledgeOptions": [
@@ -118,6 +121,7 @@
       "title": "Klassik: kurze $t(glossary:motif_other) vergleichen",
       "scene": "Das fiktive Lehrdossier nennt 1780 als Werkjahr. Es beschreibt regelmäßige $t(glossary:phrase_other) und Periodenbildung als verbreitete Lehrmerkmale: Sie kommen nicht in allen Werken der Klassik vor und sind auch in anderen Epochen zu finden. Unser eigenes Klangmodell zeigt zwei kurze $t(glossary:motif_other) mit je vier Tönen und einer trennenden Pause; keine ausgearbeitete Periode.",
       "modelCaption": "Eigenes Modell mit zwei kurzen $t(glossary:motif_other); kein Werk der Klassik",
+      "notationCaption": "So schreiben wir noch heute: ovale $t(glossary:notehead_other) auf fünf Linien, dazu $t(glossary:beam_other), $t(glossary:rest_other) und $t(glossary:barline_other).",
       "personaName": "Fiktiver Musiklehrer",
       "knowledgePrompt": "Du beschriftest unser kurzes Szenenmodell. Welche Beschreibung passt zum gezeigten Material, ohne eine größere Form zu behaupten?",
       "knowledgeOptions": [
@@ -158,6 +162,7 @@
       "title": "Medieval music: reading a source",
       "scene": "A fictional teaching dossier gives 1250 as the year of composition. In this European overview, that places it in the medieval period. Monophonic liturgical singing is one possible feature, not the only music of the time: there were also secular traditions and polyphonic practices. Sound alone proves neither the year nor the place of performance. The sound model illustrates $t(glossary:monophony).",
       "modelCaption": "Original monophonic teaching model; not a historical recording or reconstruction",
+      "notationCaption": "Square notes on four lines, as was common in the 13th century. The sign at the front shows which line is C.",
       "personaName": "Fictional scribe",
       "knowledgePrompt": "You are placing three invented dossiers in the European overview. Which entry fits the medieval period when you distinguish the composition year from the edition year?",
       "knowledgeOptions": [
@@ -196,6 +201,7 @@
       "title": "Renaissance: $t(glossary:voice_other) in context",
       "scene": "A second fictional teaching dossier gives 1550 as the year of composition. Its source names vocal $t(glossary:polyphony) with $t(glossary:imitation) as a common feature. Our original sound model has two $t(glossary:voice_other), the second imitating the opening of the first; it is not a transcription of a Renaissance work.",
       "modelCaption": "Original two-part teaching model; not a historical work",
+      "notationCaption": "Hollow diamonds on five lines, as was common in the 15th and 16th centuries. Each $t(glossary:voice_one) stands on its own, as in a partbook. The open C at the front is an ancestor of our $t(glossary:timeSignature_one).",
       "personaName": "Fictional singer",
       "knowledgePrompt": "You are designing an exercise in $t(glossary:imitation). Which plan puts that idea into practice?",
       "knowledgeOptions": [
@@ -234,6 +240,7 @@
       "title": "Baroque: bass and realization",
       "scene": "The fictional teaching dossier gives 1720 as the year of composition. Its section describes $t(glossary:continuo) as a bass foundation with chordal realization. Our original model sounds a lower and a higher note together at each onset.",
       "modelCaption": "Original bass-and-upper-note model; not $t(glossary:continuo) from a historical source",
+      "notationCaption": "Only the bass is written down, here in the $t(glossary:tenorClef_one). The 6 above it means: with every bass note, also play the $t(glossary:third_one) and the $t(glossary:sixth_one) above it. Our sound model plays only the $t(glossary:sixth_one).",
       "personaName": "Fictional continuo player",
       "knowledgePrompt": "The role is preparing a $t(glossary:continuo) accompaniment. Which step matches the description in the source section?",
       "knowledgeOptions": [
@@ -272,6 +279,7 @@
       "title": "Classical period: comparing short $t(glossary:motif_other)",
       "scene": "The fictional teaching dossier gives 1780 as the composition year. It describes regular $t(glossary:phrase_other) and periodic construction as common teaching features: they do not occur in every Classical work, and they also occur in other periods. Our original sound model presents two short $t(glossary:motif_other) of four notes each with a rest between them, rather than a developed period.",
       "modelCaption": "Original model with two short $t(glossary:motif_other); not a Classical-period work",
+      "notationCaption": "This is how we still write music today: oval $t(glossary:notehead_other) on five lines, with $t(glossary:beam_other), $t(glossary:rest_other), and $t(glossary:barline_other).",
       "personaName": "Fictional music teacher",
       "knowledgePrompt": "You are labeling our short scene model. Which description fits the material shown without claiming a larger form?",
       "knowledgeOptions": [

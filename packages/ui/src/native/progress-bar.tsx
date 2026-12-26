@@ -17,7 +17,7 @@ export interface ProgressBarProps {
   /** Wert als Text, z. B. „6 von 10“ */
   readonly valueText?: string;
   /** Standard: primary. `hero` steht auf einer violetten Bühne. */
-  readonly tone?: 'primary' | 'accent' | 'success' | 'hero';
+  readonly tone?: 'primary' | 'accent' | 'success' | 'danger' | 'hero';
   readonly style?: StyleProp<ViewStyle>;
 }
 

@@ -18,8 +18,6 @@
     "apple": "Im App Store ansehen",
     "google": "Bei Google Play ansehen",
     "visualTitle": "Sehen. Hören. Verstehen.",
-    "visualBody": "Verbinde das Notenbild mit dem Klang und deiner eigenen Antwort.",
-    "visualTags": ["Noten lesen", "Genau hinhören", "Selbst ausprobieren"],
     "featuresTitle": "Wissen, das du selbst ausprobierst.",
     "featuresIntro": "Lesen allein reicht nicht. Harmonia verbindet Erklärungen mit Aufgaben, in denen du Musik erkennst, hörst und eingibst.",
     "features": [
@@ -29,8 +27,8 @@
         "icon": "notes"
       },
       {
-        "title": "Antworten statt nur weiterlesen",
-        "body": "Erkenne Intervalle, setze Töne auf der Klaviatur und beschäftige dich mit Tonleitern und Akkorden.",
+        "title": "Spiel, und die Noten erscheinen",
+        "body": "Jede Taste wird sofort zur Note, mit Namen und Abstand zum vorigen Ton. In den Aufgaben erkennst du Intervalle, Tonleitern und Akkorde.",
         "icon": "keys"
       },
       {
@@ -42,6 +40,11 @@
         "title": "Fehler dürfen helfen",
         "body": "Nutze Hinweise und Erklärungen. Wiederhole schwierige Aufgaben mit einer neuen Variante.",
         "icon": "hint"
+      },
+      {
+        "title": "Echte Stücke mitlesen",
+        "body": "Höre fünf Ausschnitte von Beethoven, Schubert, Händel, Mozart und Bach. Eine gelbe Markierung zeigt dir in den Noten, wo die Musik gerade ist.",
+        "icon": "pieces"
       }
     ],
     "howTitle": "Dein nächster Schritt ist überschaubar.",
@@ -59,6 +62,7 @@
         "body": "Nimm deinen Stand wieder auf, plane lokale Erinnerungen und wiederhole fällige Aufgaben."
       }
     ],
+    "triad": "Nebenbei gelesen: c¹, e¹ und g¹ bilden zusammen einen C-Dur-Dreiklang.",
     "faqTitle": "Noch eine Frage?",
     "faq": [
       {
@@ -72,14 +76,22 @@
       {
         "question": "Welche Sprachen gibt es?",
         "answer": "Deutsch sowie amerikanisches und britisches Englisch. Die musikalischen Begriffe passen zur gewählten Sprache."
-      },
-      {
-        "question": "Ist Harmonia schon veröffentlicht?",
-        "answer": "Harmonia wird noch für die Veröffentlichung vorbereitet. Store-Links folgen nach Freigabe. Inhalte und Plattformen werden vor dem Start weiter geprüft."
       }
     ],
+    "faqStatus": {
+      "question": "Ist Harmonia schon veröffentlicht?",
+      "answer": "Harmonia wird noch für die Veröffentlichung vorbereitet. Store-Links folgen nach Freigabe. Inhalte und Plattformen werden vor dem Start weiter geprüft."
+    },
     "closingTitle": "Eine Note ist ein Anfang.",
     "closingBody": "Schau dir an, wie aus kleinen Schritten musikalisches Verständnis wachsen kann.",
+    "shots": {
+      "answer": "Aufgabe in der App: Eine Note im Violinschlüssel ist richtig als F benannt, darunter steht die Erklärung.",
+      "sound": "Einführungskarte mit der Note g¹ im Violinschlüssel und einer Taste zum Anhören.",
+      "keys": "Frei spielen in der App: c¹, e¹ und g¹ sind auf der Klaviatur gespielt und stehen darüber als Noten.",
+      "path": "Lernpfad mit zwei bestandenen Lektionen und der gelb markierten nächsten Lektion.",
+      "mistake": "Rückmeldung nach einer falschen Antwort: C ist gewählt, H ist richtig, der Unterschied ist erklärt.",
+      "pieces": "Ode an die Freude in der App: Das Stück klingt, und eine gelbe Markierung steht auf der Note, die gerade zu hören ist."
+    },
     "legal": "Rechtliches und Impressum",
     "terms": "AGB",
     "privacy": "Datenschutz",
@@ -152,8 +164,6 @@
     "apple": "View on the App Store",
     "google": "View on Google Play",
     "visualTitle": "See. Hear. Understand.",
-    "visualBody": "Connect the music on the staff with its sound and your own answer.",
-    "visualTags": ["Read music", "Listen closely", "Try it yourself"],
     "featuresTitle": "Knowledge you put into practice.",
     "featuresIntro": "Reading is only the beginning. Harmonia combines explanations with exercises in recognizing, hearing and entering music.",
     "features": [
@@ -163,8 +173,8 @@
         "icon": "notes"
       },
       {
-        "title": "Do more than keep reading",
-        "body": "Recognize intervals, enter notes on a keyboard and explore scales and chords.",
+        "title": "Play, and watch the notes appear",
+        "body": "Every key turns into a note right away, with its name and its distance from the note before. Exercises cover intervals, scales and chords.",
         "icon": "keys"
       },
       {
@@ -176,6 +186,11 @@
         "title": "Learn from mistakes",
         "body": "Use hints and explanations. Revisit challenging exercises with a new variation.",
         "icon": "hint"
+      },
+      {
+        "title": "Read along with real music",
+        "body": "Hear five excerpts by Beethoven, Schubert, Handel, Mozart and Bach. A yellow marker shows you where the music is in the notes.",
+        "icon": "pieces"
       }
     ],
     "howTitle": "A next step you can manage.",
@@ -193,6 +208,7 @@
         "body": "Pick up where you left off, set reminders on your device and review material when it is due."
       }
     ],
+    "triad": "You just read a chord: C4, E4 and G4 together form a C major triad.",
     "faqTitle": "One more question?",
     "faq": [
       {
@@ -206,14 +222,22 @@
       {
         "question": "Which languages are available?",
         "answer": "German, American English and British English. Musical terms match your selected language."
-      },
-      {
-        "question": "Has Harmonia launched yet?",
-        "answer": "Harmonia is still being prepared for release. Store links will follow approval. Content and platforms are being checked before launch."
       }
     ],
+    "faqStatus": {
+      "question": "Has Harmonia launched yet?",
+      "answer": "Harmonia is still being prepared for release. Store links will follow approval. Content and platforms are being checked before launch."
+    },
     "closingTitle": "One note is a beginning.",
     "closingBody": "Discover how small steps can build your understanding of music.",
+    "shots": {
+      "answer": "An exercise in the app: a note in the treble clef is correctly named F, with the explanation below.",
+      "sound": "Introduction card with the note G4 in the treble clef and a button to hear it.",
+      "keys": "Free play in the app: C4, E4 and G4 were played on the keyboard and appear as notes on the staff above.",
+      "path": "Learning path with two lessons passed and the next lesson marked in yellow.",
+      "mistake": "Feedback after a wrong answer: C is selected, B is correct, and the difference is explained.",
+      "pieces": "Ode to Joy in the app: the piece is playing, and a yellow marker sits on the note you can hear."
+    },
     "legal": "Legal information and imprint",
     "terms": "Terms",
     "privacy": "Privacy",
@@ -286,8 +310,6 @@
     "apple": "View on the App Store",
     "google": "View on Google Play",
     "visualTitle": "See. Hear. Understand.",
-    "visualBody": "Connect the music on the staff with its sound and your own answer.",
-    "visualTags": ["Read music", "Listen closely", "Try it yourself"],
     "featuresTitle": "Knowledge you put into practice.",
     "featuresIntro": "Reading is only the beginning. Harmonia combines explanations with exercises in recognising, hearing and entering music.",
     "features": [
@@ -297,8 +319,8 @@
         "icon": "notes"
       },
       {
-        "title": "Do more than keep reading",
-        "body": "Recognise intervals, enter notes on a keyboard and explore scales and chords.",
+        "title": "Play, and watch the notes appear",
+        "body": "Every key turns into a note right away, with its name and its distance from the note before. Exercises cover intervals, scales and chords.",
         "icon": "keys"
       },
       {
@@ -310,6 +332,11 @@
         "title": "Learn from mistakes",
         "body": "Use hints and explanations. Revisit challenging exercises with a new variation.",
         "icon": "hint"
+      },
+      {
+        "title": "Read along with real music",
+        "body": "Hear five excerpts by Beethoven, Schubert, Handel, Mozart and Bach. A yellow marker shows you where the music is in the notes.",
+        "icon": "pieces"
       }
     ],
     "howTitle": "A next step you can manage.",
@@ -327,6 +354,7 @@
         "body": "Pick up where you left off, set reminders on your device and review material when it is due."
       }
     ],
+    "triad": "You just read a chord: C4, E4 and G4 together form a C major triad.",
     "faqTitle": "One more question?",
     "faq": [
       {
@@ -340,14 +368,22 @@
       {
         "question": "Which languages are available?",
         "answer": "German, American English and British English. Musical terms match your selected language."
-      },
-      {
-        "question": "Has Harmonia launched yet?",
-        "answer": "Harmonia is still being prepared for release. Store links will follow approval. Content and platforms are being checked before launch."
       }
     ],
+    "faqStatus": {
+      "question": "Has Harmonia launched yet?",
+      "answer": "Harmonia is still being prepared for release. Store links will follow approval. Content and platforms are being checked before launch."
+    },
     "closingTitle": "One note is a beginning.",
     "closingBody": "Discover how small steps can build your understanding of music.",
+    "shots": {
+      "answer": "An exercise in the app: a note in the treble clef is correctly named F, with the explanation below.",
+      "sound": "Introduction card with the note G4 in the treble clef and a button to hear it.",
+      "keys": "Free play in the app: C4, E4 and G4 were played on the keyboard and appear as notes on the stave above.",
+      "path": "Learning path with two lessons passed and the next lesson marked in yellow.",
+      "mistake": "Feedback after a wrong answer: C is selected, B is correct, and the difference is explained.",
+      "pieces": "Ode to Joy in the app: the piece is playing, and a yellow marker sits on the note you can hear."
+    },
     "legal": "Legal information and imprint",
     "terms": "Terms",
     "privacy": "Privacy",

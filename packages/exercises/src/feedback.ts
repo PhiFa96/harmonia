@@ -36,6 +36,7 @@ import { cadenceAnswer, functionAnswer, functionChoiceLabel } from './harmony-ex
 import { dictationDurationId, dictationInputValues, isDictationItem } from './dictation.ts';
 import {
   diatonicIndex,
+  equals,
   intervalBetween,
   intervalName,
   parseInterval,
@@ -129,6 +130,7 @@ import {
 const translations = new Map<string, ReturnType<typeof createI18n>>();
 type TextKey =
   | `exercise.${keyof Messages['exercise']}`
+  | `freePlay.${keyof Messages['freePlay']}`
   | 'exercise.staffOffset'
   | 'exercise.noteSteps'
   | 'exercise.halfSteps'
@@ -138,6 +140,8 @@ type TextKey =
   | 'exercise.knowledgePositions'
   | 'practice.correctTitle'
   | 'practice.wrongTitle'
+  | 'glossary:semitone_one'
+  | 'glossary:wholeTone_one'
   | 'glossary:trebleClef_one'
   | 'glossary:bassClef_one'
   | 'glossary:major'
@@ -176,8 +180,37 @@ export function signatureNoteLabel(note: NoteName, locale: TextLocale): string {
 export function pitchInputLabel(pitch: Pitch, locale: TextLocale): string {
   return noteName(pitch, locale);
 }
-export function pitchInputMidiLabel(value: number, locale: TextLocale): string {
-  return pitchInputLabel(fromMidi(value), locale);
+/** Name einer Taste; `prefer` wählt für schwarze Tasten zwischen Kreuz (cis) und Be (des). */
+export function pitchInputMidiLabel(
+  value: number,
+  locale: TextLocale,
+  prefer: 'sharp' | 'flat' = 'sharp',
+): string {
+  return pitchInputLabel(fromMidi(value, prefer), locale);
+}
+/** Weg von einem Ton zum nächsten beim freien Spielen, z. B. „Große Terz nach oben“ */
+export function noteMoveText(from: Pitch, to: Pitch, locale: TextLocale): string {
+  const distance = midi(to) - midi(from);
+  if (distance === 0)
+    return translate(locale, equals(from, to) ? 'freePlay.repeated' : 'freePlay.renamed');
+  // Halb- und Ganzton zählt man an den Tasten ab, unabhängig von der Schreibweise.
+  if (Math.abs(distance) <= 2)
+    return translate(locale, distance > 0 ? 'freePlay.stepUp' : 'freePlay.stepDown', {
+      step: translate(
+        locale,
+        Math.abs(distance) === 1 ? 'glossary:semitone_one' : 'glossary:wholeTone_one',
+      ),
+    });
+  let name: string;
+  try {
+    name = intervalPhrase(intervalBetween(from, to), engineLanguage(locale));
+  } catch {
+    // Für mehr als doppelt übermäßige oder verminderte Intervalle gibt es keinen gebräuchlichen Namen.
+    return '';
+  }
+  return capitalizeFirst(
+    translate(locale, distance > 0 ? 'freePlay.up' : 'freePlay.down', { interval: name }),
+  );
 }
 export function choiceLabel(item: ExerciseItem, answer: string, locale: TextLocale): string {
   if (item.type === 'CHOIR_PART') return translate(locale, 'exercise.choirAnswer');

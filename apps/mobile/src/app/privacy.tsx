@@ -20,6 +20,7 @@ import { ReminderControls } from '@/components/reminder-controls';
 import { EmailSignIn } from '@/components/email-sign-in';
 import { Section } from '@/components/section';
 import { SubPage } from '@/components/sub-page';
+import { enabledInRelease } from '@/content/release-scope';
 import { useDeviceState, initializeDeviceState } from '@/state/device';
 import { downloadPrivateFile } from '@/privacy/download';
 
@@ -74,7 +75,9 @@ export default function PrivacyScreen() {
           />
         </ListGroup>
         <AppText variant="footnote" tone="muted">
-          {t('leagues.globalPushBody')}
+          {t(
+            enabledInRelease('leagues') ? 'leagues.globalPushBody' : 'leagues.globalPushReminders',
+          )}
         </AppText>
         <AppText variant="footnote" tone="muted">
           {t('privacy.optionalLater')}

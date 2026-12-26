@@ -9,6 +9,7 @@ import { i18n } from '@/i18n';
 import { useSettings } from '@/state/settings';
 import { TutorScreen } from '@/components/tutor-screen';
 import { tutorTransport } from '@/tutor/client';
+import { tutorExchanges } from '@/tutor/exchanges';
 import { TutorError } from '@/tutor/transport';
 import {
   newTutorConversation,
@@ -18,7 +19,13 @@ import {
   sendTutor,
   stopTutor,
 } from '@/tutor/state';
-import { createFreePracticeSession, expectedAnswer, PRACTICE_SETS } from '@harmonia/exercises';
+import {
+  answerLabel,
+  createFreePracticeSession,
+  exercisePrompt,
+  expectedAnswer,
+  PRACTICE_SETS,
+} from '@harmonia/exercises';
 
 jest.mock('expo-localization', () => ({
   getLocales: () => [{ languageCode: 'de', regionCode: 'DE' }],
@@ -28,7 +35,13 @@ jest.mock('expo-crypto', () => ({
 }));
 const mockPlay = jest.fn(() => Promise.resolve());
 jest.mock('@/components/use-exercise-playback', () => ({
-  useExercisePlayback: () => ({ playing: false, error: false, play: mockPlay, stop: jest.fn() }),
+  useExercisePlayback: () => ({
+    playing: false,
+    startedAt: null,
+    error: false,
+    play: mockPlay,
+    stop: jest.fn(),
+  }),
 }));
 const actorA = 'aaaaaaaa-0000-4000-8000-aaaaaaaaaaaa',
   actorB = 'bbbbbbbb-0000-4000-8000-bbbbbbbbbbbb';
@@ -179,7 +192,7 @@ it('zeigt eine abgeschlossene Antwort ohne Quellen mit dem vorhandenen Hinweis',
     expect(screen.getByText('Heute noch 30 von 30 Fragen')).toBeTruthy();
   });
   await fireEvent.changeText(screen.getByTestId('tutor-question'), question);
-  await fireEvent.press(screen.getByText('Frage senden'));
+  await fireEvent.press(screen.getByRole('button', { name: 'Frage senden' }));
   await waitFor(() => {
     expect(useTutor.getState().messages).toHaveLength(2);
     expect(screen.getByText(i18n.t('tutor.noSource'))).toBeTruthy();
@@ -221,11 +234,11 @@ it('zeigt Teiltext während des Streams und ruft nach Abbruch dieselbe Anfrage e
     expect(screen.getByText('Heute noch 30 von 30 Fragen')).toBeTruthy();
   });
   await fireEvent.changeText(screen.getByTestId('tutor-question'), 'Meine Frage');
-  await fireEvent.press(screen.getByText('Frage senden'));
+  await fireEvent.press(screen.getByRole('button', { name: 'Frage senden' }));
   await waitFor(() => {
     expect(screen.getByText('Empfangener Teil')).toBeTruthy();
   });
-  expect(screen.getByText('Antwort stoppen')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Antwort stoppen' })).toBeTruthy();
   await act(() => {
     if (!release) throw new Error('Stream fixture');
     release();
@@ -260,7 +273,7 @@ it('löscht Antworten und Eingabe sofort beim Kontowechsel und verwirft verspät
     expect(screen.getByText('Heute noch 30 von 30 Fragen')).toBeTruthy();
   });
   await fireEvent.changeText(screen.getByTestId('tutor-question'), 'Private Frage A');
-  await fireEvent.press(screen.getByText('Frage senden'));
+  await fireEvent.press(screen.getByRole('button', { name: 'Frage senden' }));
   await waitFor(() => {
     expect(screen.getByText('Privat für A')).toBeTruthy();
   });
@@ -279,7 +292,13 @@ it('öffnet gespeicherte Antworten mit Beispiel, meldet sie und löscht das Gesp
   const conversationId = '33333333-0000-4000-8000-333333333333';
   const source = 'treble | 4/4 | C4/1',
     score = parseScore(source);
-  const conversation = { id: conversationId, context: scope, created_at: date, updated_at: date };
+  const conversation = {
+    id: conversationId,
+    context: scope,
+    question: 'Wie heißt dieser Ton?',
+    created_at: date,
+    updated_at: date,
+  };
   json.mockImplementation((path: string, method?: string, body?: unknown) => {
     if (path === '?view=status') return Promise.resolve(account);
     if (method === 'DELETE') return Promise.resolve(null);
@@ -319,11 +338,11 @@ it('öffnet gespeicherte Antworten mit Beispiel, meldet sie und löscht das Gesp
     screen.getByTestId('tutor-question'),
     'Ungesendeter Text aus anderem Gespräch',
   );
-  await fireEvent.press(screen.getByText('Gespräche ansehen'));
+  await fireEvent.press(screen.getByRole('button', { name: 'Gespräche ansehen' }));
   await waitFor(() => {
-    expect(screen.getByText(/^Gespräch vom/)).toBeTruthy();
+    expect(screen.getByText('Wie heißt dieser Ton?')).toBeTruthy();
   });
-  await fireEvent.press(screen.getByText(/^Gespräch vom/));
+  await fireEvent.press(screen.getByText('Wie heißt dieser Ton?'));
   await waitFor(() => {
     expect(screen.getByText('Gespeicherte Erklärung')).toBeTruthy();
   });
@@ -348,18 +367,126 @@ it('öffnet gespeicherte Antworten mit Beispiel, meldet sie und löscht das Gesp
   );
   await fireEvent.press(screen.getByText('Abbrechen'));
   await waitFor(() => {
-    expect(screen.getByText('Gespräche ansehen')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Gespräche ansehen' })).toBeTruthy();
   });
-  await fireEvent.press(screen.getByText('Gespräche ansehen'));
+  await fireEvent.press(screen.getByRole('button', { name: 'Gespräche ansehen' }));
+  const remove = { name: /^Gespräch löschen: Wie heißt dieser Ton\?, 14\. Oktober/ };
   await waitFor(() => {
-    expect(screen.getByText('Gespräch löschen')).toBeTruthy();
+    expect(screen.getByRole('button', remove)).toBeTruthy();
   });
-  await fireEvent.press(screen.getByText('Gespräch löschen'));
+  await fireEvent.press(screen.getByRole('button', remove));
   expect(json.mock.calls.filter((call: unknown[]) => call[1] === 'DELETE')).toHaveLength(0);
   await fireEvent.press(screen.getByText('Dauerhaft löschen'));
   await waitFor(() => {
     expect(screen.queryByText('Gespeicherte Erklärung')).toBeNull();
   });
+  // Danach beginnt gleich ein neues Gespräch, das Feld bleibt benutzbar.
+  expect(useTutor.getState().scope).toMatchObject({ mode: 'chat', context: null });
+  expect(useTutor.getState().conversations).toHaveLength(0);
+  expect(screen.getByText('Was möchtest du wissen?')).toBeTruthy();
+});
+it('zeigt Gästen ein vorbereitetes, hörbares Beispiel ohne Anfrage an die KI', async () => {
+  await view();
+  expect(screen.getByText(/Dieses Gespräch haben wir vorbereitet/)).toBeTruthy();
+  expect(screen.getByText('Geprüftes Notenbeispiel')).toBeTruthy();
+  expect(screen.queryByText('KI-Antwort melden')).toBeNull();
+  await fireEvent.press(screen.getByText('Klangbeispiel'));
+  expect(mockPlay).toHaveBeenCalledTimes(1);
+  expect(json).not.toHaveBeenCalled();
+  expect(stream).not.toHaveBeenCalled();
+});
+it('übernimmt einen Vorschlag in das Feld, ohne ihn zu senden', async () => {
+  signIn();
+  await view();
+  await waitFor(() => {
+    expect(screen.getByTestId('tutor-question')).toBeTruthy();
+  });
+  await fireEvent.press(screen.getByRole('button', { name: 'Wie bestimme ich ein Intervall?' }));
+  expect(screen.getByTestId('tutor-question').props['value']).toBe(
+    'Wie bestimme ich ein Intervall?',
+  );
+  expect(stream).not.toHaveBeenCalled();
+});
+it('lässt beim Scheitern der Gesprächsliste weiter fragen und lädt sie auf Wunsch neu', async () => {
+  signIn();
+  const usual = json.getMockImplementation() as (path: string) => Promise<unknown>;
+  let lists = 0;
+  json.mockImplementation((path: string) =>
+    path === '' && ++lists === 1 ? Promise.reject(new TutorError('network')) : usual(path),
+  );
+  await view();
+  await waitFor(() => {
+    expect(screen.getByTestId('tutor-question')).toBeTruthy();
+  });
+  await fireEvent.changeText(screen.getByTestId('tutor-question'), 'Eine Frage');
+  await fireEvent.press(screen.getByRole('button', { name: 'Gespräche ansehen' }));
+  await waitFor(() => {
+    expect(screen.getByText('Deine Gespräche konnten nicht geladen werden.')).toBeTruthy();
+  });
+  expect(screen.getByTestId('tutor-question').props['value']).toBe('Eine Frage');
+  await fireEvent.press(screen.getByText('Erneut versuchen'));
+  await waitFor(() => {
+    expect(screen.getByText('Noch keine gespeicherten Gespräche.')).toBeTruthy();
+  });
+  await fireEvent.press(screen.getByRole('button', { name: 'Schließen' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Frage senden' }));
+  await waitFor(() => {
+    expect(stream).toHaveBeenCalledTimes(1);
+  });
+});
+it('lässt ohne Abo alte Gespräche lesen, aber keine neuen Fragen stellen', async () => {
+  signIn();
+  const id = '44444444-0000-4000-8000-444444444444';
+  const conversation = { id, context: scope, created_at: date, updated_at: date };
+  json.mockImplementation((path: string) =>
+    Promise.resolve(
+      path === '?view=status'
+        ? {
+            ...account,
+            tier: 'free',
+            requestsLimit: 0,
+            requestsRemaining: 0,
+            availability: 'subscription',
+          }
+        : path === ''
+          ? { conversations: [conversation], next: null }
+          : {
+              conversation,
+              messages: [
+                { id: 1, role: 'user', content: { text: 'Alte Frage' }, created_at: date },
+              ],
+              next: null,
+              older: null,
+            },
+    ),
+  );
+  await view();
+  await waitFor(() => {
+    expect(screen.getByText('Frag nach, bis es klar ist')).toBeTruthy();
+  });
+  await fireEvent.press(screen.getByRole('button', { name: 'Gespräche ansehen' }));
+  await waitFor(() => {
+    expect(screen.getByText('Freie Frage')).toBeTruthy();
+  });
+  await fireEvent.press(screen.getByText('Freie Frage'));
+  await waitFor(() => {
+    expect(screen.getByText('Alte Frage')).toBeTruthy();
+  });
+  expect(screen.getByText(/Deine bisherigen Gespräche bleiben lesbar/)).toBeTruthy();
+  expect(screen.getByText('Abos vergleichen')).toBeTruthy();
+  expect(screen.queryByTestId('tutor-question')).toBeNull();
+});
+it('ordnet Antworten ihrer Frage zu, auch wenn die Frage auf einer älteren Seite steht', () => {
+  const answer = { text: 'Antwort', examples: [], errors: [], status: 'complete' as const };
+  const ask = (id: number, text: string) =>
+    ({ id, role: 'user', content: { text }, created_at: date }) as const;
+  const reply = (id: number) =>
+    ({ id, role: 'assistant', content: answer, created_at: date }) as const;
+  expect(tutorExchanges([reply(2), ask(3, 'A'), reply(4), ask(5, 'B')])).toEqual([
+    { question: null, answer, answerId: 2 },
+    { question: 'A', answer, answerId: 4 },
+    { question: 'B', answer: null, answerId: null },
+  ]);
 });
 it('behält den kanonischen Aufgabenkontext samt Hinweisstufe bei Rückfragen', async () => {
   signIn();
@@ -433,8 +560,9 @@ for (const mode of ['hint', 'chat'] as const) {
     await waitFor(() => {
       expect(screen.getByText('Heute noch 30 von 30 Fragen')).toBeTruthy();
     });
-    expect(screen.getByText('Aufgabenfrage')).toBeTruthy();
+    expect(screen.getByText(exercisePrompt(item, 'de'))).toBeTruthy();
     expect(screen.queryByTestId('tutor-original-score')).toBeNull();
+    expect(screen.queryByText(/^Deine Antwort:/)).toBeNull();
   });
 }
 
@@ -451,6 +579,7 @@ it('holt vor der Erklärung einen Servernachweis, unabhängig vom checked-Flag',
     expect(screen.getByText('Heute noch 30 von 30 Fragen')).toBeTruthy();
   });
   expect(screen.getByTestId('tutor-original-score')).toBeTruthy();
+  expect(screen.getByText(`Deine Antwort: ${answerLabel(item, answer, 'de')}`)).toBeTruthy();
   await fireEvent.press(screen.getByText(i18n.t('tutor.taskSend_explain')));
   await waitFor(() => {
     expect(stream).toHaveBeenCalled();

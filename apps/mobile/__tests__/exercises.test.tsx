@@ -334,11 +334,10 @@ describe('Aufgaben-Screen', () => {
     expect(mockPlay).not.toHaveBeenCalled();
   });
 
-  it('Klaviatur-Demo bleibt über die Einführung erreichbar', async () => {
+  it('„Frei spielen“ ist über die Einführung erreichbar', async () => {
     const router = await renderRouter('./src/app', { initialUrl: '/practice' });
-    await fireEvent.press(screen.getByRole('button', { name: 'Noten und Klaviatur ausprobieren' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Frei spielen' }));
     expect(router.getPathname()).toBe('/note-input');
-    await fireEvent.press(screen.getByText('Klaviatur'));
     expect(screen.getByTestId('piano-canvas')).toBeTruthy();
   });
 

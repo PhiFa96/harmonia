@@ -1,7 +1,6 @@
 {
   "de": {
     "type_CHOIR_PART": "Chor-Trainer",
-    "choirOpen": "Chor-Trainer öffnen",
     "choirDraft": "Entwurf: Musik und Bewertung sind noch nicht unabhängig fachlich geprüft. Die Erprobung mit echten Stimmen, Geräten und Kopfhörern steht noch aus.",
     "choirIntro": "Wähle deine Stimme. Drei andere Stimmen begleiten dich auf einem synthetischen „Ah“. Nach vier Zählschlägen singst du acht halbe Noten. Du darfst das ganze Stück in einer anderen Oktave singen.",
     "choirPrompt": "Singe {{voice}} in {{key}} zu den drei anderen Stimmen.",
@@ -64,7 +63,6 @@
   },
   "en-US": {
     "type_CHOIR_PART": "Choir trainer",
-    "choirOpen": "Open choir trainer",
     "choirDraft": "Draft: the music and assessment have not yet had independent subject review. Trials with real singers, devices and headphones are still pending.",
     "choirIntro": "Choose your part. Three other parts accompany you with a synthetic “Ah”. After four count-in beats, sing eight notes, each lasting two beats. You may sing the entire piece in another octave.",
     "choirPrompt": "Sing {{voice}} in {{key}} with the other three voices.",
@@ -127,7 +125,6 @@
   },
   "en-GB": {
     "type_CHOIR_PART": "Choir trainer",
-    "choirOpen": "Open choir trainer",
     "choirDraft": "Draft: the music and assessment have not yet had independent subject review. Trials with real singers, devices and headphones are still pending.",
     "choirIntro": "Choose your part. Three other parts accompany you with a synthetic “Ah”. After four count-in beats, sing eight notes, each lasting two beats. You may sing the entire piece in another octave.",
     "choirPrompt": "Sing {{voice}} in {{key}} with the other three voices.",

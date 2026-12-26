@@ -7,3 +7,5 @@ dist/
 
 # Dokumentation wird von Hand formatiert (Tabellen, Diagramme)
 *.md
+# Erzeugt mit pnpm brand:build, siehe tools/brand/build.mjs
+supabase/templates/email-code.html

@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, StyleSheet } from 'react-native';
 
+import { useAccess } from '@/access/state';
 import { refreshBilling, restoreBilling, useBilling } from '@/billing/state';
 import { BannerStage, BannerTitle } from '@/components/banner-stage';
 import { SubPage } from '@/components/sub-page';
@@ -25,6 +26,7 @@ export default function SubscriptionScreen() {
   const locale = useLocale();
   const router = useRouter();
   const state = useBilling();
+  const access = useAccess((current) => current.status);
   const [linkError, setLinkError] = useState(false);
   useEffect(() => {
     setLinkError(false);
@@ -32,11 +34,15 @@ export default function SubscriptionScreen() {
   const active =
     state.status?.entitlements.filter((e) => e.active && Date.parse(e.expires_at) > Date.now()) ??
     [];
+  // Ist der Kauf auf diesem Gerät nicht eingerichtet, kennt nur der Server den Zugang, z. B. aus einem
+  // Abo, das auf dem Handy abgeschlossen wurde.
   const tier = active.some((e) => e.entitlement === 'max')
     ? 'max'
     : active.length
       ? 'premium'
-      : 'free';
+      : state.status
+        ? 'free'
+        : (access?.tier ?? 'free');
   const guest = state.phase === 'guest';
   const locked = state.busy || state.phase === 'loading';
   const unconfigured = state.phase === 'unconfigured' || state.status?.configured === false;
@@ -69,7 +75,7 @@ export default function SubscriptionScreen() {
   return (
     <SubPage title={t('billing.title')} intro={t('billing.accountBound')}>
       <BannerStage notes={NOTES} wide={false} action={action}>
-        {guest || state.status ? (
+        {guest || state.status || access ? (
           <BannerTitle>{t('billing.status', { tier: t(`billing.tier_${tier}`) })}</BannerTitle>
         ) : null}
         {guest ? <AppText tone="onHeroMuted">{t('billing.signInBody')}</AppText> : null}

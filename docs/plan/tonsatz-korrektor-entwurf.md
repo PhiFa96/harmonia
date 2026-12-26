@@ -1,5 +1,7 @@
 # P4.10 – Tonsatz-Korrektor als interner Entwurf
 
+**Oberfläche vom 25.12.2026** ([ADR 0098](../decisions/0098-erscheinungsbild-in-allen-bereichen.md)): Die Startseite zeigt je Lektion, was vorgegeben ist. Im Satz steht die Partitur mit Funktionen oben, die Tasten für Takt und Ton gehören zur gewählten Stimme. Gleiche Befunde in denselben Stimmen stehen zusammen und nennen alle Takte, ein Tipp führt zur Stelle. Regeln und Stimmumfänge liegen in einem Blatt. Für fehlende Töne zeichnet das Notenbild keine Pausen mehr (`LayoutOptions.hideRests`), sie lagen über den Noten der anderen Stimme. Ein Zug mit der Maus ist ein Schritt für „Rückgängig“. Regelprofil, Wertung, Antwortformat und Tutor-Werkzeug sind unverändert.
+
 Stand: 21.10.2026. Arbeitsbranch: `codex/p4-10-part-writing-draft`.
 
 ## Auftrag und Freigabegrenze
@@ -15,7 +17,7 @@ Auf ausdrücklichen Nutzerauftrag findet **technische P4-Vorarbeit vor der forma
 - Gesamt- und Solo-Wiedergabe der Eingabe; eine mögliche Lösung wird erst nach Wertung oder angeforderter Lösung sichtbar und abspielbar. Der vorhandene Audio-Lebenszyklus stoppt bei Verlassen/Hintergrund und verhindert verspäteten Start.
 - Die Vorprüfung markiert aktuelle und bei Bewegungsregeln vorherige Noten. Textliche Befunde nennen Takt, Stimmen, Schweregrad und Grund. Befunde lassen sich auswählen; Bearbeiten entfernt die veraltete Anzeige. Vorprüfung zählt im Lektionenablauf als Hilfe und wird bei deaktivierten Hilfen nicht angeboten.
 - `check_voice_leading` hat keine frei wählbaren Score- oder Regelargumente. Es liefert ausschließlich den serverseitig aus Lektion, Version und Seed rekonstruierten Befund zur geprüften Antwort. Nur Erklärungs-/Lösungsmodus; Hinweise und Chat erhalten weder das Werkzeug noch die Musterlösung. Ein Tutor-Modell darf diese Ergebnisse erklären, aber nicht die Bewertung ändern.
-- Ein zusätzlicher interner Einstieg unter **Üben → Satzaufgaben öffnen**, Route `/part-writing`, ermöglicht die Erprobung ohne abgeschlossene Vorgängerlektionen. Er erzeugt keine Lernnachweise oder Belohnungen und speichert keine Eingaben über das Verlassen hinaus. Im regulären Lernpfad gelten die Voraussetzungen weiter.
+- Ein zusätzlicher interner Einstieg unter **Üben → Vierstimmiger Satz**, Route `/part-writing`, ermöglicht die Erprobung ohne abgeschlossene Vorgängerlektionen. Er erzeugt keine Lernnachweise oder Belohnungen und speichert keine Eingaben über das Verlassen hinaus. Im regulären Lernpfad gelten die Voraussetzungen weiter.
 - Produktionsbuilds verwenden weiterhin den gefilterten öffentlichen Katalog; Einstieg und Aufgaben sind darin nicht verfügbar. Der öffentliche Katalog hat weiterhin **0 Lektionen**.
 
 ## Expliziter Aufgabenrahmen

@@ -196,8 +196,9 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     ...(microphone ? { locales: { de: './locales/de.json', en: './locales/en.json' } } : {}),
     web: { output: 'single', bundler: 'metro', favicon: './assets/brand/favicon.png' },
     plugins: [
-      // Die automatische Routenübersicht /_sitemap gehört nicht in die ausgelieferte App.
-      ['expo-router', { sitemap: false }],
+      // Die automatische Routenübersicht /_sitemap gehört nicht in die ausgelieferte App. Alle Seiten laden
+      // mit dem Start: Einzeln nachgeladen blieb jede beim ersten Öffnen mindestens 0,3 s leer.
+      ['expo-router', { sitemap: false, asyncRoutes: false }],
       [
         'expo-splash-screen',
         {

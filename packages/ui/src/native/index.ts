@@ -5,6 +5,7 @@ export type { UiProviderProps, UiTheme } from './theme.tsx';
 export { UiProvider, useUiTheme } from './theme.tsx';
 export type { HapticsApi } from './haptics.ts';
 export { useHaptics } from './haptics.ts';
+export { focusInside, scrollStop } from './focus.ts';
 export type { SpringName } from './motion.ts';
 export { fadeTo, glideTo, moveTo } from './motion.ts';
 export type { IconName, IconProps } from './icons.tsx';

@@ -1,6 +1,6 @@
 // Klaviatur-Geometrie und Benennung (P1.18). Die Schreibweise kommt aus der Theorie-Engine.
 import type { Pitch } from '@harmonia/theory';
-import { fromMidi, midi, pitchName, spokenPitchName } from '@harmonia/theory';
+import { fromMidi, intervalBetween, midi, pitchName, spokenPitchName } from '@harmonia/theory';
 
 import type { Score } from './score.ts';
 import { scoreTimeline } from './timeline.ts';
@@ -40,8 +40,15 @@ export function keyboardExampleTargets(score: Score, range: KeyboardRange) {
  */
 export const MIN_WHITE_KEY = 26;
 
-/** Alle 88 Tasten; eine schwarze Taste ist 0,6-mal so breit wie eine weiße. */
-export function keyboardLayout(range: KeyboardRange, whiteWidth = 80): KeyboardLayout {
+/**
+ * Alle 88 Tasten; eine schwarze Taste ist 0,6-mal so breit wie eine weiße, aber mindestens `minBlack` pt:
+ * Beim Spielen muss sie auch zwischen schmalen weißen Tasten gut zu treffen sein.
+ */
+export function keyboardLayout(
+  range: KeyboardRange,
+  whiteWidth = 80,
+  minBlack = 0,
+): KeyboardLayout {
   if (
     !Number.isInteger(range.first) ||
     !Number.isInteger(range.last) ||
@@ -54,16 +61,17 @@ export function keyboardLayout(range: KeyboardRange, whiteWidth = 80): KeyboardL
     throw new RangeError('Ungültiger Klaviatur-Ausschnitt oder zu schmale Tasten');
   }
   const keys: PianoKey[] = [];
+  const blackShare = Math.max(0.6, minBlack / whiteWidth);
   let whites = 0;
   for (let number = range.first; number <= range.last; number++) {
     const black = fromMidi(number).alter !== 0;
     // Auch Ausschnitte, die mit einer schwarzen Taste beginnen, bekommen eine volle Trefferfläche.
-    if (black && keys.length === 0) whites = 0.3;
+    if (black && keys.length === 0) whites = blackShare / 2;
     keys.push({
       midi: number,
       black,
-      left: black ? (whites - 0.3) * whiteWidth : whites * whiteWidth,
-      width: black ? whiteWidth * 0.6 : whiteWidth,
+      left: black ? (whites - blackShare / 2) * whiteWidth : whites * whiteWidth,
+      width: black ? whiteWidth * blackShare : whiteWidth,
     });
     if (!black) whites++;
   }
@@ -84,6 +92,31 @@ export function keyboardHit(layout: KeyboardLayout, x: number, y: number): Piano
 /** Die Übung kann auch enharmonische Schreibweisen vorgeben (z. B. Des statt Cis). */
 export function keyboardPitch(number: number, spelling?: Pitch): Pitch {
   return spelling && midi(spelling) === number ? spelling : fromMidi(number);
+}
+
+/**
+ * Schreibweise einer schwarzen Taste, wenn nur der vorige Ton bekannt ist: einen Halbton aufwärts mit
+ * Kreuz, abwärts mit b; sonst so, dass ein reines, großes oder kleines Intervall entsteht (nach c also es,
+ * nicht dis). Beim Tritonus entscheidet wieder die Richtung.
+ */
+export function keyboardSpelling(number: number, previous?: Pitch): Pitch {
+  const sharp = fromMidi(number);
+  if (sharp.alter === 0 || !previous) return sharp;
+  const flat = fromMidi(number, 'flat');
+  const distance = number - midi(previous);
+  if (distance === 0) return previous;
+  const plain = [sharp, flat].filter((pitch) => isPlainInterval(previous, pitch));
+  const [only] = plain;
+  return only && plain.length === 1 && Math.abs(distance) > 1 ? only : distance > 0 ? sharp : flat;
+}
+
+function isPlainInterval(from: Pitch, to: Pitch): boolean {
+  try {
+    return ['P', 'M', 'm'].includes(intervalBetween(from, to).quality);
+  } catch {
+    // Mehr als doppelt übermäßig oder vermindert, etwa nach einem Doppelkreuz
+    return false;
+  }
 }
 
 export function keyboardLabel(pitch: Pitch, labels: KeyboardLabels): string {
