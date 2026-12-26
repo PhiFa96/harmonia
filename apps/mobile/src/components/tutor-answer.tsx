@@ -207,7 +207,12 @@ function TutorExampleView({
           {t('tutor.example')}
         </AppText>
       </View>
-      <TutorScore score={score} locale={locale} />
+      <TutorScore
+        score={score}
+        locale={locale}
+        bpm={example.example.bpm}
+        startedAt={audio.startedAt}
+      />
       <View style={styles.listen}>
         <Button
           variant="secondary"

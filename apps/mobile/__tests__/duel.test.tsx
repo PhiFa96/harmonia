@@ -100,7 +100,7 @@ it('zeigt nach drei eigenen Fehlern den Stand statt weiterer Aufgaben', async ()
       view: { ...active, own: { index: 4, correct: 1, mistakes: 3, score: 10 } },
     });
   });
-  expect(screen.getByText('Drei Fehler. Deine Punkte stehen.')).toBeTruthy();
+  expect(screen.getByText('Drei Fehler. Deine Punkte stehen fest.')).toBeTruthy();
   expect(screen.getByTestId('duel-clock')).toBeTruthy();
   expect(screen.queryByTestId('exercise-question')).toBeNull();
   expect(screen.queryByRole('alert')).toBeNull();

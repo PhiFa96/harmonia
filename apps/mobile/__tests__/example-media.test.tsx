@@ -1,4 +1,5 @@
 import { act, render, renderHook, screen, userEvent } from '@testing-library/react-native';
+import { parseScore, scoreTimeline } from '@harmonia/notation';
 import { COLORS } from '@harmonia/ui';
 import { UiProvider } from '@harmonia/ui/native';
 import type { ReactElement } from 'react';
@@ -7,6 +8,7 @@ import { StyleSheet } from 'react-native';
 
 import { ExampleMedia } from '@/components/example-media';
 import { SOUNDING_KEY } from '@/components/piano-key';
+import { TutorAnswerCard } from '@/components/tutor-answer';
 import type { ExampleSource } from '@/components/use-example';
 import { useExample } from '@/components/use-example';
 import { useSideFollow } from '@/components/use-side-follow';
@@ -121,6 +123,36 @@ describe('Lernbeispiel beim Abspielen', () => {
     expect(colorOf('3')).toBe(COLORS.light.onAccent);
     await listenUntil(0);
     expect(colorOf('1')).toBe(COLORS.light.onAccent);
+  });
+});
+
+describe('Beispiel des Tutors beim Abspielen', () => {
+  it('führt dieselbe Markierung im Tempo des Beispiels durch die Noten', async () => {
+    const source = 'treble | 4/4 | C4/2 E4/2 | (C4 E4)/1';
+    const score = parseScore(source);
+    const example = { source, bpm: 120, score, timeline: scoreTimeline(score, { bpm: 120 }) };
+    await render(
+      <UiProvider scheme="light">
+        <TutorAnswerCard
+          answer={{
+            text: '',
+            examples: [{ id: 'example_1', example }],
+            errors: [],
+            status: 'complete',
+          }}
+          locale="de"
+        />
+      </UiProvider>,
+    );
+    expect(marker()).toBeNull();
+    await user().press(screen.getByText('Klangbeispiel'));
+    await listenUntil(0.9);
+    const first = markerLeft();
+    await listenUntil(1.1);
+    const second = markerLeft();
+    expect(second).toBeGreaterThan(first);
+    await listenUntil(2.1);
+    expect(markerLeft()).toBeGreaterThan(second);
   });
 });
 

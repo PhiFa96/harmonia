@@ -258,7 +258,7 @@ export const de = {
     starting: 'Beide Seiten starten gleichzeitig.',
     scores: 'Du: {{own}} Punkte · Gegenüber: {{rival}} Punkte',
     mistakes: 'Fehler: {{mistakes}} von {{limit}}',
-    outTitle: 'Drei Fehler. Deine Punkte stehen.',
+    outTitle: 'Drei Fehler. Deine Punkte stehen fest.',
     outText:
       'Das Duell läuft weiter, bis die drei Minuten um sind. Du kannst die Seite verlassen, das Ergebnis steht danach hier.',
     lastResult: 'Dein letztes Duell',

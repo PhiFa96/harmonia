@@ -35,7 +35,13 @@ jest.mock('expo-crypto', () => ({
 }));
 const mockPlay = jest.fn(() => Promise.resolve());
 jest.mock('@/components/use-exercise-playback', () => ({
-  useExercisePlayback: () => ({ playing: false, error: false, play: mockPlay, stop: jest.fn() }),
+  useExercisePlayback: () => ({
+    playing: false,
+    startedAt: null,
+    error: false,
+    play: mockPlay,
+    stop: jest.fn(),
+  }),
 }));
 const actorA = 'aaaaaaaa-0000-4000-8000-aaaaaaaaaaaa',
   actorB = 'bbbbbbbb-0000-4000-8000-bbbbbbbbbbbb';
