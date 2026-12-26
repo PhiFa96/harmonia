@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { pieces } from '../packages/content/src/pieces-draft.ts';
 import { pieces as published } from '../packages/content/src/pieces-published.ts';
 import { pieceMessages } from '../packages/i18n/src/pieces-draft.ts';
+import { pieceMessages as publishedMessages } from '../packages/i18n/src/pieces-published.ts';
 import {
   followPlan,
   formatScore,
@@ -30,11 +31,17 @@ const names = (...range) => section(...range).map((tone) => formatPitch(tone.pit
 const heights = (...range) => section(...range).map((tone) => midi(tone.pitch));
 const stepwise = (line) => line.slice(1).every((height, i) => Math.abs(height - line[i]) <= 2);
 
-test('pieces stay drafts outside the public entry and have texts for every listening spot', () => {
+test('only released pieces are public, and all have texts for every listening spot', () => {
   assert.deepEqual(
     published,
     pieces.filter((entry) => entry.status === 'freigegeben'),
   );
+  for (const messages of Object.values(publishedMessages))
+    for (const id of Object.keys(messages.pieces))
+      assert.ok(
+        published.some((entry) => entry.id === id),
+        `${id} ist nicht freigegeben`,
+      );
   assert.equal(new Set(pieces.map(({ id }) => id)).size, pieces.length);
   for (const locale of ['de', 'en-US'])
     for (const { id, spots } of pieces)

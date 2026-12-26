@@ -1,6 +1,6 @@
 # ADR 0097: Gemeinfreie Musikstücke zum Mitlesen und Hören
 
-- **Status:** umgesetzt als Entwurf, Veröffentlichung offen
+- **Status:** umgesetzt, von Phillip am 26.12.2026 für die veröffentlichte App freigegeben
 - **Datum:** 24.12.2026
 
 ## Ausgangslage
@@ -32,9 +32,11 @@ Zur Ode: Die Vorlage bindet Tonwiederholungen in sechs Takten (1, 3, 5, 7, 9, 15
 
 Korpus und Vorschau dienten nur zum Vergleich, es wurde nichts daraus übernommen. Dass Händels Arie im Original im 3/2-Takt steht, ist nicht an einer Ausgabe geprüft. Es ist eine Selbstprüfung durch Claude, ohne Codex und ohne Fachperson. Ein Menuett von Petzold wurde mangels prüfbarer Quelle weggelassen.
 
-## Entwurfsgrenze
+## Freigabe und Entwurfsgrenze
 
-Alle fünf Stücke stehen auf `entwurf`. `@harmonia/content/pieces` und `@harmonia/i18n/pieces` liefern in Produktions-Builds die leeren Dateien `pieces-published.ts`; Metro lehnt einen Import der Entwürfe ab, und `check:content:bundle` sucht ihre Noten und Texte im Export. Der Eintrag unter „Üben“ erscheint dort nicht. Zur Freigabe kommen Stück und Texte nach Phillips Entscheidung in die veröffentlichten Dateien.
+Phillip hat alle fünf Stücke am 26.12.2026 freigegeben. Sie stehen auf `freigegeben` und liegen mit ihren Texten in den Dateien `pieces-published.ts`, aus denen Produktions-Builds lesen. Die Freigabe ist eine Produktentscheidung: Eine Prüfung durch eine Fachperson, eine Urtextausgabe der Ode und eine Rechtsberatung gab es nicht. Der Katalog und seine Freigaben sind davon nicht berührt.
+
+Neue Stücke beginnen als Entwurf in den Dateien `pieces-draft.ts`. Metro lehnt deren Import in Produktions-Builds ab, und `check:content:bundle` sucht nicht freigegebene Noten und Texte im Export. Zur Freigabe ziehen Stück und Texte in die veröffentlichten Dateien um.
 
 ## Alternativen
 
@@ -44,4 +46,4 @@ Alle fünf Stücke stehen auf `entwurf`. `@harmonia/content/pieces` und `@harmon
 
 ## Offen
 
-Phillips Hörtest, Safari, iPhone und Android, Entscheidung über die Veröffentlichung.
+Safari, iPhone und Android, Prüfung von Noten und Hörhinweisen durch eine zweite Person.
