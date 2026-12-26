@@ -11,11 +11,19 @@
 2. Beim Anhören eines Beispiels stand das Notenbild still. Wer noch keine Noten liest, wusste nicht, welche Note gerade klingt.
 3. Eingaben zeigten Tonnamen als Text („c¹, d¹“) statt Noten. Gerade beim Diktat und beim Ausprobieren der Klaviatur fehlte damit das, was man lernen soll.
 
+![Vorher und nachher auf dem Handy](../plan/bilder/design-2-vorher-nachher-handy.jpg)
+
+![Vorher und nachher auf dem Laptop](../plan/bilder/design-2-vorher-nachher-laptop.jpg)
+
+Die neue Website:
+
+![Website auf Laptop und Handy](../plan/bilder/design-2-website.jpg)
+
 ## Entscheidung
 
 Alle Bereiche verwenden Notenband, Tasten und eine Bühne je Seite. Dazu kommen drei Regeln:
 
-- **Was klingt, leuchtet.** In Einführungen, Artikeln, Stücken, Satz und Chor läuft eine gelbe Markierung durch das Notenbild. Auf Klaviaturbildern drückt sich die klingende Taste, bei Pulsbildern springt die Zählzeit hoch. Die Stelle kommt aus der Audio-Uhr, nicht aus einem Zeitgeber.
+- **Was klingt, leuchtet.** In Einführungen, Artikeln, Stücken, Satz, Chor und den Beispielen des Tutors läuft eine gelbe Markierung durch das Notenbild. Auf Klaviaturbildern drückt sich die klingende Taste, bei Pulsbildern springt die Zählzeit hoch. Die Stelle kommt aus der Audio-Uhr, nicht aus einem Zeitgeber.
 - **Was du spielst, steht sofort als Note da.** „Frei spielen“, Diktat, Satz und Stimmgerät zeigen jede Eingabe auf den Notenlinien. Der Name steht darunter.
 - **Startseite, Lauf, Ergebnis.** Jeder Bereich hat dieselben drei Ansichten: eine Bühne mit dem, worum es geht, einen Lauf ohne Ablenkung und ein Ergebnis mit dem nächsten Schritt. Uhr, Punkte und Zeitbalken stehen im Lauf fest oben (`Page pinned`), Hauptaktionen fest unten (`Docked`).
 
@@ -61,7 +69,7 @@ Die Zeichen stammen aus Bravura (SMuFL). Alle Klangmodelle bleiben eigene Lehrbe
 
 ## Prüfung
 
-Selbstprüfung durch Claude, ohne Codex (nicht angemeldet) und ohne Testpersonen. Die Testzahlen stehen im Pull Request. Safari, echte Geräte, Mikrofone, Stimmen und ein echter Tutor-Aufruf stehen aus.
+Selbstprüfung durch Claude, ohne Codex (nicht angemeldet) und ohne Testpersonen. Die Testzahlen stehen im Pull Request. Geprüft ist in Chromium, Darstellung und Bedienung der wichtigsten Seiten auch in WebKit unter Linux, dort ohne Ton und Speichern. Safari selbst, echte Geräte, Mikrofone, Stimmen und ein echter Tutor-Aufruf stehen aus.
 
 Die Mikrofoneingabe für einzelne Töne ist mitgezogen, aber in der App derzeit nicht erreichbar: Keine Lektion verwendet diese Aufgaben mehr ([ADR 0088](0088-stufen-1-2-ohne-mikrofonaufgaben.md), [ADR 0089](0089-stufen-3-4-ohne-mikrofonaufgaben.md)). Geprüft ist sie nur mit Tests.
 
