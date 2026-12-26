@@ -137,7 +137,7 @@ Alle Texte skalieren mit der Systemschrift. Layouts müssen bei 200 % lesbar ble
 ## Formen, Abstände, Ebenen
 
 - **Abstände:** Raster von 4 pt: 4, 8, 12, 16, 24, 32, 48. Bildschirmrand 20 pt.
-- **Breiten:** Bis 900 pt ist der Inhalt höchstens 560 pt breit und zentriert. Ab 900 pt steht die Navigation links, der Inhalt wird bis 920 pt breit und bekommt zwei Spalten oder eine Randspalte von 344 pt. Lektionen und Einrichtung behalten eine schmale Lesespalte, nur ihre Leiste nutzt die Breite.
+- **Breiten:** Bis 900 pt ist der Inhalt höchstens 560 pt breit und zentriert. Ab 900 pt steht die Navigation links, der Inhalt wird bis 920 pt breit und bekommt zwei Spalten oder eine Randspalte von 344 pt. Lektionen und Einrichtung behalten eine schmale Lesespalte. Die Leiste einer Lektion nutzt die Breite, die der Einrichtung bleibt so schmal wie die Spalte.
 - **Radien:** 8 Markierungen, 12 Eingaben, 16 Knöpfe und Antworten, 20 Karten, 28 Bühnen und Blätter von unten, rund für Chips und Schalter.
 - **Tasten:** 4 pt Unterkante, 3 pt Weg beim Antippen, 1 pt Anheben unter dem Mauszeiger (`KEY`).
 - **Ebenen:** Im Hellmodus weiche, leicht violett getönte Schatten unter ruhigen Karten. Im Dunkelmodus keine Schatten, höhere Ebenen sind heller. Was sich antippen lässt, hat eine Unterkante statt eines Schattens.
@@ -213,13 +213,13 @@ Alle Texte skalieren mit der Systemschrift. Layouts müssen bei 200 % lesbar ble
 
 | Screen | Entscheidungen |
 |---|---|
-| **Einrichtung** | Eine Frage pro Screen, große Antwortkarten. Auf der Bühne liegt eine Tonleiter, die man anspielen kann; ihre gelbe Note zeigt den Schritt. Auf breiten Fenstern steht links die Bühne mit einem Satz zur App, rechts die Frage. |
+| **Einrichtung** | Eine Frage pro Screen, große Antwortkarten. Auf der Bühne liegt eine Tonleiter, die man anspielen kann; ihre gelbe Note zeigt den Schritt. Auf breiten Fenstern steht links die Bühne mit einem Satz zur App, rechts die Frage. Die erste Aufgabe hat dieselbe feste Leiste wie jede andere; Frage, Notenbild, Hörtaste, Antworten und „Prüfen“ passen zusammen in ein Fenster von 1440 × 720. |
 | **Lernen** | Oben die Bühne „Heute lernen“ mit genau einem Knopf für die nächste Lektion, darunter der Lernpfad als Notensystem mit Titel und Stand je Einheit. Tagesziel, Einstufung und Filter stehen auf breiten Fenstern in der Randspalte. |
-| **Aufgabe** | Fortschritt als Melodie, Frage, Notenbild, Antworten. „Hinweis“ und „Prüfen“ stehen fest unten; ein Hinweis erscheint in dieser Leiste, und die Antworten bleiben darüber sichtbar. Notennamen sind Klaviertasten, kurze Antworten stehen nebeneinander, lange untereinander. Auf dem Laptop zeigen Ziffern an den Antworten die passende Zifferntaste. |
+| **Aufgabe** | Fortschritt als Melodie, Frage, Notenbild, Antworten. „Hinweis“ und „Prüfen“ stehen fest unten; ein Hinweis erscheint in dieser Leiste, und die Antworten bleiben darüber sichtbar. Notennamen sind Klaviertasten, kurze Antworten stehen nebeneinander, auf breiten Fenstern drei oder vier in einer Zeile, lange untereinander. Auf dem Laptop zeigen Ziffern an den Antworten die passende Zifferntaste. |
 | **Höraufgabe** | Violette Bühne mit großem Abspielknopf, dahinter die schwingenden Notenlinien. „Gerade nicht hören“ bleibt sichtbar (F12, [ADR 0006](../decisions/0006-audio-grundlage.md)). |
 | **Eingabe** | Das Notenbild zeigt jede Eingabe sofort. Vorzeichen, Oktave und Löschen liegen als Tasten nebeneinander, die Klaviatur passt in die Breite. Schwarze Tasten tragen für den Screenreader beide Namen (cis¹ oder des¹). |
 | **Rückmeldung** | Leiste in Richtig- bzw. Falsch-Farbe mit Symbol, Überschrift, Begründung und „Weiter“ an derselben Stelle wie „Prüfen“. Notenbild, Antworten und der Unterschied zur eigenen Antwort bleiben auf dem Laptop zusammen sichtbar. Wer die Regel nachliest, sieht sie sofort: Die Seite rückt sie über die Leiste, und die Begründung macht ihr so lange Platz. |
-| **Ergebnis** | Bühne mit Ring, Satz und Belohnungen, darunter Können je Fähigkeit und Zahlen. Die nächste Lektion steht als Knopf in der Leiste. |
+| **Ergebnis** | Bühne mit Ring, Satz und Belohnungen, darunter Können je Fähigkeit und Zahlen. Sätze zur Wiederholung stehen nur da, wenn es eine gab. Die nächste Lektion steht als Knopf in der Leiste. |
 | **Üben** | Eine Bühne für den gemischten Übungssatz, darunter die Themen als gleich große Karten, dann „Gemeinsam und im Wettbewerb“ und „Vertiefen und ausprobieren“. Es erscheinen nur Bereiche, die im Build enthalten sind. |
 | **Profil** | Bühne mit Name, Ziel und Anmeldung, darunter Kennzahlen als Kacheln und Einstellungen als Listen. |
 | **Kaufseite** | Leistungen, Laufzeit, Preis und Verlängerung stehen klar da, „Käufe wiederherstellen“ ist sichtbar. Beide Laufzeiten liegen als Tasten nebeneinander, der volle Preis ist die größte Zahl. Umgerechneter Monatspreis und Ersparnis erscheinen nur, wenn der Anbieter Betrag und Währung liefert; der Monatspreis wird auf-, die Ersparnis abgerundet. Vorausgewählt ist das kürzere Abo. Gekauft wird nur in der festen Leiste, daneben steht immer ein ruhiger Rückweg. Kein Countdown, keine vorausgewählten Tricks ([monetarisierung.md](monetarisierung.md)). |
@@ -255,10 +255,11 @@ Neue Seiten setzen sich aus diesen Teilen zusammen. Alles aus `packages/ui` und 
 | Bühne | `StagePanel`, `BannerStage` (Notenband mit eigenen Noten), `RestStage` (unterbrochen), `ResultStage` (Ergebnis), `ListenStage` (Höraufgabe), `AccountStage` (braucht ein Konto) |
 | Tasten | `Button`, `KeyCard`, `ChoiceKeys` (Antworten), `TimeKeys` (Dauer), `TopicTile` (Bereich öffnen), `StageKey` (ruhige Taste auf der Bühne), `SettingKey` (Symbol), `Segments` |
 | Feste Leiste | `Docked`, `StartDock` (Start), `StepDock` (Blättern), `CheckDock` und `FeedbackDock` (Aufgabe) |
-| Noten | `ScoreFit` (passt sich ein), `ExampleMedia` (Lernbeispiel mit Klang), `FollowedScore` (mitlaufende Markierung), `ColumnStaff` (eine Eingabe je Spalte), `GrandScore` (vier Stimmen), `NoteNames`, `StaffRibbon` |
+| Noten | `ScoreFit` (passt sich ein), `ExampleMedia` (Lernbeispiel mit Klang), `ListenScore` (Notenbild mit Hörtaste daneben), `FollowedScore` (mitlaufende Markierung), `ColumnStaff` (eine Eingabe je Spalte), `GrandScore` (vier Stimmen), `NoteNames`, `StaffRibbon` |
 | Lauf | `HudRow`, `GameClock`, `TimeBar`, `ScoreCount`, `Lives`, `TaskProgress` |
 | Meldungen | `FeedbackBanner` (richtig, falsch, gezeigt), `ProblemCard`, `ProblemLine`, `WaitNote` (es dauert noch), `BottomSheet` für Rückfragen |
 
+- **Texte nennen nur, was die Fassung enthält.** Was zu Tutor, Ligen und anderen abschaltbaren Bereichen gehört, steht hinter `enabledInRelease`.
 - **Rückfragen** stehen in einem Blatt. Weitermachen ist die große Taste, der Schritt mit Folgen die flache.
 - **Kürzere Ansicht am Handy:** Nebentasten wie „Rückgängig“ werden zu Symbolen mit demselben Namen für den Screenreader.
 - **Schwarze Tasten** sind beim Spielen mindestens 24 pt breit, auch zwischen schmalen weißen (WCAG 2.5.8).

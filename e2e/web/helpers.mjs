@@ -81,9 +81,8 @@ export async function uncovered(locator) {
     )
     .toEqual([true, true]);
 }
-export async function onboard(page, locale = 'de-DE', { navigate = true } = {}) {
-  const text = copy(locale);
-  if (navigate) await page.goto('/');
+// Setup up to the very first exercise.
+export async function openFirstTask(page) {
   await page.getByTestId('setup-next').waitFor();
   const next = () => page.getByTestId('setup-next').click();
   const choice = (id) => page.getByTestId('setup-choice-' + id).click();
@@ -97,6 +96,11 @@ export async function onboard(page, locale = 'de-DE', { navigate = true } = {}) 
   await next();
   await next();
   await page.getByTestId('exercise-question').waitFor();
+}
+export async function onboard(page, locale = 'de-DE', { navigate = true } = {}) {
+  const text = copy(locale);
+  if (navigate) await page.goto('/');
+  await openFirstTask(page);
   // Use the visible note positions, not a hidden answer or application state hook.
   const direction = await page.locator('svg text').evaluateAll((nodes) => {
     const notes = nodes.filter((n) => n.textContent === '\uE0A3');
@@ -108,7 +112,7 @@ export async function onboard(page, locale = 'de-DE', { navigate = true } = {}) 
   await page.getByRole('button', { name: text.check, exact: true }).click();
   await page.getByTestId('exercise-next').click();
   await page.getByRole('switch', { name: text.age, exact: true }).click();
-  await next();
+  await page.getByTestId('setup-next').click();
   await page.getByRole('button', { name: text.skip, exact: true }).click();
   await page
     .getByRole('heading', {

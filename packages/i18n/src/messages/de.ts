@@ -1264,13 +1264,10 @@ export const de = {
     timeOption: '{{time}} Uhr',
     miniTitle: 'Deine erste kleine Aufgabe',
     miniBody:
-      'Lies die zwei $t(glossary:notehead_other) von links nach rechts. Höher im Bild bedeutet höherer Ton, tiefer bedeutet tieferer Ton. Du brauchst noch keine Tonnamen.',
-    miniProgress: 'Eine Aufgabe zum Ausprobieren',
-    miniProgressLabel: 'Fortschritt der Mini-Aufgabe',
+      'Lies die zwei $t(glossary:notehead_other) von links nach rechts. Je höher sie stehen, desto höher klingen sie. Tonnamen brauchst du noch nicht.',
     miniNext: 'Mein Startprofil wählen',
-    audioStart: 'Klang starten',
-    audioStop: 'Wiedergabe stoppen',
-    audioHint: 'Tippe, um die beiden Töne zu hören. Die Aufgabe lässt sich auch ohne Ton lösen.',
+    audioStart: 'Töne anhören',
+    audioStop: 'Stopp',
     audioError:
       'Der Klang konnte nicht gestartet werden. Versuche es erneut oder löse die Aufgabe am Notenbild.',
     accountTitle: 'Dein Lernen bleibt deins.',

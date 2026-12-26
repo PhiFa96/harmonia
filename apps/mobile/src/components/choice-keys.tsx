@@ -14,11 +14,13 @@ import { useWide } from './use-wide';
 /**
  * Anordnung nach der Länge der Antworten: Tonnamen wie Klaviertasten nebeneinander, andere kurze Antworten
  * in einer Reihe, mittlere paarweise, lange untereinander, damit sie sich in Ruhe lesen lassen. Auf breiten
- * Fenstern stehen auch vier mittlere in einer Reihe; so bleiben Aufgabe und Erklärung zusammen sichtbar.
+ * Fenstern stehen auch drei oder vier mittlere in einer Reihe; so bleiben Aufgabe und Erklärung zusammen
+ * sichtbar.
  */
 type Arrangement = 'keys' | 'row' | 'strip' | 'pairs' | 'list';
 const KEY_LABEL = 4;
-const STRIP_LABEL = 14;
+/** Zeichen je Aufschrift, die in einer Reihe aus drei oder vier Tasten Platz haben */
+const STRIP_LABEL: Readonly<Record<number, number>> = { 3: 18, 4: 14 };
 const PAIR_LABEL = 22;
 
 function arrange(
@@ -32,7 +34,7 @@ function arrange(
     const keys = keyboardOrder(choices);
     return keys ? { arrangement: 'keys', ordered: keys } : { arrangement: 'row', ordered: choices };
   }
-  if (wide && choices.length === 4 && longest <= STRIP_LABEL)
+  if (wide && longest <= (STRIP_LABEL[choices.length] ?? 0))
     return { arrangement: 'strip', ordered: choices };
   return {
     arrangement: choices.length % 2 === 0 && longest <= PAIR_LABEL ? 'pairs' : 'list',

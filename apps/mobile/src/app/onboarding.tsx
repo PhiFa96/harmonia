@@ -24,8 +24,10 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
+import type { Edge } from 'react-native-safe-area-context';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
+import { DockFrame } from '@/components/action-dock';
 import { Arrive } from '@/components/arrive';
 import { DeviceStatus } from '@/components/device-status';
 import { EmailSignIn } from '@/components/email-sign-in';
@@ -93,7 +95,12 @@ export default function OnboardingScreen() {
   if (!data) return null;
   const disabled = state.completing,
     first = step === 'language',
+    // Die Aufgabe hat unten ihre feste Leiste mit „Prüfen“ wie in jeder Lektion; sie reicht bis zum Rand.
+    docked = step === 'mini',
     language = settings.locale ?? 'device';
+  const edges: Edge[] = ['left', 'right'];
+  if (!first || wide) edges.push('top');
+  if (!docked) edges.push('bottom');
   const finish = async () => {
     setFinishError(false);
     try {
@@ -166,208 +173,220 @@ export default function OnboardingScreen() {
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       {wide ? stage : null}
-      <SafeAreaView
-        edges={first && !wide ? ['left', 'right', 'bottom'] : ['top', 'left', 'right', 'bottom']}
-        style={styles.safe}
-      >
-        <ScrollView
-          ref={scroll}
-          keyboardShouldPersistTaps="handled"
-          contentContainerStyle={[
-            styles.container,
-            wide ? { paddingTop: Math.min(140, height * 0.12) } : null,
-          ]}
-        >
-          {first && !wide ? stage : null}
-          <View style={styles.content}>
-            {first && !wide ? null : (
-              <View style={styles.header}>
-                {first ? null : (
-                  <IconButton
-                    icon="chevronLeft"
-                    label={t('onboarding.back')}
-                    disabled={disabled}
-                    onPress={() => {
-                      updateOnboarding((d) => previousOnboarding(d));
-                    }}
-                    style={styles.back}
-                  />
-                )}
-                {wide ? null : (
-                  <ScaleProgress
-                    width={
-                      Math.min(LAYOUT.maxContentWidth, width - 2 * LAYOUT.screenPadding) -
-                      BACK_WIDTH
-                    }
-                    current={index}
-                    total={ONBOARDING_STEPS.length}
-                    label={t('onboarding.progressLabel')}
-                    valueText={progress}
-                  />
-                )}
-              </View>
-            )}
-            <Arrive
-              key={step}
-              // Der erste Schritt steht beim Start schon da; danach gleiten die Fragen herein.
-              from={shown.current === index && first ? null : forward ? 'right' : 'left'}
-              style={styles.step}
-            >
-              <View
-                ref={heading}
-                aria-label={title}
-                {...(Platform.OS === 'web' ? { tabIndex: -1 } : {})}
-                style={styles.heading}
-              >
-                <AppText variant={first ? 'display' : 'title1'}>{title}</AppText>
-              </View>
-              <AppText tone="muted" style={styles.lead}>
-                {t(`onboarding.${step}Body`)}
-              </AppText>
-              {step === 'language' ? (
-                <>
-                  <OnboardingChoices
-                    label={title}
-                    columns={2}
-                    selected={language}
-                    disabled={disabled}
-                    options={[
-                      { value: 'device', label: t('onboarding.languageDevice') },
-                      ...APP_LOCALES.map((locale) => ({
-                        value: locale,
-                        label: LOCALE_NAMES[locale],
-                      })),
-                    ]}
-                    onSelect={(locale) => {
-                      settings.setLocale(locale === 'device' ? null : locale);
-                    }}
-                  />
-                  <AppText variant="footnote" tone="muted" aria-live="polite">
-                    {t(LANGUAGE_BODY[language])}
-                  </AppText>
-                </>
-              ) : null}
-              {step === 'goal' ? (
-                <OnboardingChoices
-                  label={title}
-                  selected={data.goal}
-                  disabled={disabled}
-                  options={options.goal}
-                  onSelect={(goal) => {
-                    updateOnboarding((d) => ({ ...d, goal }));
-                  }}
-                />
-              ) : null}
-              {step === 'experience' ? (
-                <OnboardingChoices
-                  label={title}
-                  selected={data.experience}
-                  disabled={disabled}
-                  options={options.experience}
-                  onSelect={(experience) => {
-                    updateOnboarding((d) => ({ ...d, experience }));
-                  }}
-                />
-              ) : null}
-              {step === 'placement' ? (
-                <>
-                  <OnboardingChoices
-                    label={title}
-                    selected={data.placement}
-                    disabled={disabled}
-                    options={options.placement}
-                    onSelect={(placement) => {
-                      updateOnboarding((d) => ({ ...d, placement }));
-                    }}
-                  />
-                  <AppText variant="footnote" tone="muted">
-                    {t('onboarding.placementHint')}
-                  </AppText>
-                </>
-              ) : null}
-              {step === 'daily' ? (
-                <>
-                  <OnboardingChoices
-                    label={title}
-                    selected={data.dailyGoal}
-                    disabled={disabled}
-                    options={options.dailyGoal}
-                    onSelect={(dailyGoal) => {
-                      updateOnboarding((d) => ({ ...d, dailyGoal }));
-                    }}
-                  />
-                  <AppText variant="footnote" tone="muted">
-                    {t('onboarding.dailyHint')}
-                  </AppText>
-                </>
-              ) : null}
-              {step === 'reminders' ? <ReminderControls /> : null}
-              {step === 'mini' ? <OnboardingMini data={data} scroll={scroll} /> : null}
-              {step === 'account' ? (
-                <>
-                  <OnboardingChoices
-                    label={title}
-                    selected={data.account}
-                    disabled={disabled}
-                    options={(
-                      [
-                        ['guest', 'person'],
-                        ['email', 'mail'],
-                      ] as const
-                    ).map(([value, icon]) => ({
-                      value,
-                      label: t(`onboarding.account_${value}`),
-                      description: t(`onboarding.account_${value}Body`),
-                      visual: { icon },
-                    }))}
-                    onSelect={(account) => {
-                      updateOnboarding((d) => ({
-                        ...d,
-                        account,
-                        accountId: account === 'guest' ? null : d.accountId,
-                      }));
-                    }}
-                  />
-                  <ListGroup>
-                    <ListItem
-                      label={t('onboarding.ageConfirmed')}
-                      toggle={{
-                        value: data.ageConfirmed,
-                        onValueChange: (ageConfirmed) => {
-                          updateOnboarding((d) => ({ ...d, ageConfirmed }));
-                        },
+      <SafeAreaView edges={edges} style={styles.safe}>
+        <DockFrame column inset={wide ? 0 : insets.bottom}>
+          <ScrollView
+            ref={scroll}
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={[
+              styles.container,
+              // Luft nach oben nur, wo das Fenster sie hergibt: Auf dem Laptop soll die Frage samt Antworten
+              // ohne Scrollen zu sehen sein.
+              wide ? { paddingTop: Math.max(0, Math.min(140, (height - 760) / 2)) } : null,
+            ]}
+          >
+            {first && !wide ? stage : null}
+            <View style={styles.content}>
+              {first && !wide ? null : (
+                <View style={styles.header}>
+                  {first ? null : (
+                    <IconButton
+                      icon="chevronLeft"
+                      label={t('onboarding.back')}
+                      disabled={disabled}
+                      onPress={() => {
+                        updateOnboarding((d) => previousOnboarding(d));
                       }}
-                      last
+                      style={styles.back}
                     />
-                  </ListGroup>
-                  {data.account === 'email' ? (
-                    <Card>
-                      <EmailSignIn
-                        ageConfirmed={data.ageConfirmed}
-                        onVerified={(accountId) => {
-                          updateOnboarding((d) => ({ ...d, account: 'email', accountId }));
+                  )}
+                  {wide ? null : (
+                    <ScaleProgress
+                      width={
+                        Math.min(LAYOUT.maxContentWidth, width - 2 * LAYOUT.screenPadding) -
+                        BACK_WIDTH
+                      }
+                      current={index}
+                      total={ONBOARDING_STEPS.length}
+                      label={t('onboarding.progressLabel')}
+                      valueText={progress}
+                    />
+                  )}
+                </View>
+              )}
+              <Arrive
+                key={step}
+                // Der erste Schritt steht beim Start schon da; danach gleiten die Fragen herein.
+                from={shown.current === index && first ? null : forward ? 'right' : 'left'}
+                style={styles.step}
+              >
+                <View
+                  ref={heading}
+                  aria-label={title}
+                  {...(Platform.OS === 'web' ? { tabIndex: -1 } : {})}
+                  style={styles.heading}
+                >
+                  <AppText variant={first ? 'display' : 'title1'}>{title}</AppText>
+                </View>
+                <AppText tone="muted" style={styles.lead}>
+                  {t(`onboarding.${step}Body`)}
+                </AppText>
+                {step === 'language' ? (
+                  <>
+                    <OnboardingChoices
+                      label={title}
+                      columns={2}
+                      selected={language}
+                      disabled={disabled}
+                      options={[
+                        { value: 'device', label: t('onboarding.languageDevice') },
+                        ...APP_LOCALES.map((locale) => ({
+                          value: locale,
+                          label: LOCALE_NAMES[locale],
+                        })),
+                      ]}
+                      onSelect={(locale) => {
+                        settings.setLocale(locale === 'device' ? null : locale);
+                      }}
+                    />
+                    <AppText variant="footnote" tone="muted" aria-live="polite">
+                      {t(LANGUAGE_BODY[language])}
+                    </AppText>
+                  </>
+                ) : null}
+                {step === 'goal' ? (
+                  <OnboardingChoices
+                    label={title}
+                    selected={data.goal}
+                    disabled={disabled}
+                    options={options.goal}
+                    onSelect={(goal) => {
+                      updateOnboarding((d) => ({ ...d, goal }));
+                    }}
+                  />
+                ) : null}
+                {step === 'experience' ? (
+                  <OnboardingChoices
+                    label={title}
+                    selected={data.experience}
+                    disabled={disabled}
+                    options={options.experience}
+                    onSelect={(experience) => {
+                      updateOnboarding((d) => ({ ...d, experience }));
+                    }}
+                  />
+                ) : null}
+                {step === 'placement' ? (
+                  <>
+                    <OnboardingChoices
+                      label={title}
+                      selected={data.placement}
+                      disabled={disabled}
+                      options={options.placement}
+                      onSelect={(placement) => {
+                        updateOnboarding((d) => ({ ...d, placement }));
+                      }}
+                    />
+                    <AppText variant="footnote" tone="muted">
+                      {t('onboarding.placementHint')}
+                    </AppText>
+                  </>
+                ) : null}
+                {step === 'daily' ? (
+                  <>
+                    <OnboardingChoices
+                      label={title}
+                      selected={data.dailyGoal}
+                      disabled={disabled}
+                      options={options.dailyGoal}
+                      onSelect={(dailyGoal) => {
+                        updateOnboarding((d) => ({ ...d, dailyGoal }));
+                      }}
+                    />
+                    <AppText variant="footnote" tone="muted">
+                      {t('onboarding.dailyHint')}
+                    </AppText>
+                  </>
+                ) : null}
+                {step === 'reminders' ? <ReminderControls /> : null}
+                {step === 'mini' ? <OnboardingMini data={data} scroll={scroll} /> : null}
+                {step === 'account' ? (
+                  <>
+                    <OnboardingChoices
+                      label={title}
+                      selected={data.account}
+                      disabled={disabled}
+                      options={(
+                        [
+                          ['guest', 'person'],
+                          ['email', 'mail'],
+                        ] as const
+                      ).map(([value, icon]) => ({
+                        value,
+                        label: t(`onboarding.account_${value}`),
+                        description: t(`onboarding.account_${value}Body`),
+                        visual: { icon },
+                      }))}
+                      onSelect={(account) => {
+                        updateOnboarding((d) => ({
+                          ...d,
+                          account,
+                          accountId: account === 'guest' ? null : d.accountId,
+                        }));
+                      }}
+                    />
+                    <ListGroup>
+                      <ListItem
+                        label={t('onboarding.ageConfirmed')}
+                        toggle={{
+                          value: data.ageConfirmed,
+                          onValueChange: (ageConfirmed) => {
+                            updateOnboarding((d) => ({ ...d, ageConfirmed }));
+                          },
                         }}
+                        last
                       />
-                    </Card>
-                  ) : null}
-                  <AppText variant="footnote" tone="muted">
-                    {t('onboarding.localProgress')}
-                  </AppText>
-                </>
+                    </ListGroup>
+                    {data.account === 'email' ? (
+                      <Card>
+                        <EmailSignIn
+                          ageConfirmed={data.ageConfirmed}
+                          onVerified={(accountId) => {
+                            updateOnboarding((d) => ({ ...d, account: 'email', accountId }));
+                          }}
+                        />
+                      </Card>
+                    ) : null}
+                    <AppText variant="footnote" tone="muted">
+                      {t('onboarding.localProgress')}
+                    </AppText>
+                  </>
+                ) : null}
+              </Arrive>
+              <DeviceStatus />
+              {finishError ? (
+                <AppText role="alert" tone="danger">
+                  {t('onboarding.finishError')}
+                </AppText>
               ) : null}
-            </Arrive>
-            <DeviceStatus />
-            {finishError ? (
-              <AppText role="alert" tone="danger">
-                {t('onboarding.finishError')}
-              </AppText>
-            ) : null}
-            {wide ? action : null}
-          </View>
-        </ScrollView>
+              {wide ? action : null}
+            </View>
+          </ScrollView>
+        </DockFrame>
         {wide ? (
-          <View style={styles.legal}>
-            <LegalFooter inline />
+          <View
+            style={
+              docked
+                ? {
+                    backgroundColor: colors.surface,
+                    paddingBottom: insets.bottom,
+                  }
+                : null
+            }
+          >
+            <View style={styles.legal}>
+              <LegalFooter inline />
+            </View>
           </View>
         ) : action ? (
           <View style={styles.actions}>{action}</View>

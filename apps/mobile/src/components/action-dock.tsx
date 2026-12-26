@@ -103,16 +103,18 @@ export interface DockFrameProps {
    * Bildschirmtastatur macht das Fenster niedrig, und beim Umzug in den Text verlöre es den Fokus.
    */
   readonly fixed?: boolean;
+  /** Der Inhalt steht auch auf breiten Fenstern in einer schmalen Spalte, die Leiste richtet sich danach. */
+  readonly column?: boolean;
   readonly children: ReactNode;
 }
 
 /** Rahmen einer Seite: oben der Scrollbereich, darunter die Leiste. */
-export function DockFrame({ inset, fixed = false, children }: DockFrameProps) {
+export function DockFrame({ inset, fixed = false, column = false, children }: DockFrameProps) {
   const window = useWindowDimensions();
   // Neben der Navigation am Rand ist die Seite schmaler als das Fenster.
   const [width, setWidth] = useState<number>();
   const roomy = fixed || window.height / window.fontScale >= MIN_HEIGHT;
-  const across = (width ?? window.width) / window.fontScale >= LAYOUT.wide;
+  const across = !column && (width ?? window.width) / window.fontScale >= LAYOUT.wide;
   const [dock] = useState(createDock);
   const root = useRef<ViewInstance>(null);
   const frame = useMemo(() => ({ dock: roomy ? dock : null, root }), [dock, roomy]);

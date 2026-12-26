@@ -6,6 +6,7 @@ import {
   expandFirstLesson,
   noOverflow,
   onboard,
+  openFirstTask,
   settled,
   startLesson,
 } from './helpers.mjs';
@@ -217,6 +218,30 @@ test('Interne Routenübersicht /_sitemap wird nicht ausgeliefert', async ({ page
     .last()
     .waitFor();
   await expect(page.getByText('_sitemap', { exact: false })).toHaveCount(0);
+});
+test('Die erste Aufgabe passt in ein Laptopfenster und leuchtet beim Anhören', async ({ page }) => {
+  // So niedrig ist das Fenster auf einem kleinen MacBook mit Leisten und Dock.
+  await page.setViewportSize({ width: 1440, height: 720 });
+  await page.goto('/');
+  await openFirstTask(page);
+  await audit(page);
+  const listen = page.getByRole('button', { name: 'Töne anhören', exact: true });
+  for (const part of [
+    page.getByRole('heading', { name: 'Deine erste kleine Aufgabe' }),
+    listen,
+    ...['up', 'same', 'down'].map((way) => page.getByTestId('answer-interval-direction:' + way)),
+    page.getByRole('button', { name: 'Prüfen', exact: true }),
+  ])
+    await expect(part).toBeInViewport({ ratio: 1 });
+  await expect(page.getByTestId('piece-marker')).toHaveCount(0);
+  await listen.click();
+  await expect(page.getByTestId('piece-marker')).toBeVisible();
+  // Eine Antwort unterbricht den Klang nicht, erst „Prüfen“ hält ihn an.
+  await page.getByTestId('answer-interval-direction:up').click();
+  await expect(page.getByRole('button', { name: 'Stopp', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Prüfen', exact: true }).click();
+  await expect(listen).toBeVisible();
+  await expect(page.getByTestId('piece-marker')).toHaveCount(0);
 });
 // Karten, die nach dem Startbild noch dazukommen, schöben alles darunter weg.
 test('Lernen, Üben und Profil erscheinen in einem Stück', async ({ page }) => {

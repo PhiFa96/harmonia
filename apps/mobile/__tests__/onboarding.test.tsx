@@ -1,5 +1,7 @@
 import type * as MotivationModule from '@/state/motivation';
 import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
+import type { ViewStyle } from 'react-native';
+import { StyleSheet } from 'react-native';
 import type { create } from 'zustand';
 import type { Session } from '@supabase/supabase-js';
 import { expectedAnswer } from '@harmonia/exercises';
@@ -42,13 +44,15 @@ jest.mock('@/auth', () => ({
   verifyEmailCode: jest.fn(() => Promise.resolve(mockSession)),
   signOutDevice: () => Promise.resolve(),
 }));
+const mockClock = { currentTime: 10 };
 const mockResume = jest.fn(() => Promise.resolve()),
   mockStop = jest.fn(),
   mockPlay = jest.fn();
 jest.mock('@/audio', () => ({
   usePianoStatus: () => 'ready',
   getAudioEngine: () => ({
-    context: { currentTime: 10 },
+    context: mockClock,
+    latency: () => ({}),
     resume: mockResume,
     playPitch: (pitch: unknown, options: { when: number; duration: number }) => {
       mockPlay(pitch, options);
@@ -57,6 +61,7 @@ jest.mock('@/audio', () => ({
   }),
 }));
 beforeEach(() => {
+  mockClock.currentTime = 10;
   useDeviceState.setState({
     phase: 'ready',
     completed: false,
@@ -143,7 +148,7 @@ describe('Onboarding auf echten App-Routen', () => {
   it('Audio braucht eine ausdrückliche Aktion, spielt dieselben zwei Quelltöne und stoppt beim Weitergehen', async () => {
     await renderRouter('./src/app', { initialUrl: '/onboarding' });
     await toMini();
-    await fireEvent.press(screen.getByRole('button', { name: 'Klang starten' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Töne anhören' }));
     await waitFor(() => {
       expect(mockPlay).toHaveBeenCalledTimes(2);
     });
@@ -151,11 +156,32 @@ describe('Onboarding auf echten App-Routen', () => {
     await solve();
     expect(mockStop).toHaveBeenCalled();
   });
+  it('die klingende Note leuchtet, und eine Antwort unterbricht den Klang nicht', async () => {
+    const markers = () => screen.queryAllByTestId('piece-marker', { includeHiddenElements: true });
+    const left = () =>
+      Number(StyleSheet.flatten(markers()[0]?.props['style'] as ViewStyle | undefined)?.left);
+    await renderRouter('./src/app', { initialUrl: '/onboarding' });
+    await toMini();
+    expect(markers()).toHaveLength(0);
+    await fireEvent.press(screen.getByRole('button', { name: 'Töne anhören' }));
+    mockClock.currentTime = 10.2;
+    await waitFor(() => {
+      expect(markers()).toHaveLength(1);
+    });
+    const first = left();
+    await fireEvent.press(screen.getByTestId('answer-interval-direction:same'));
+    expect(mockStop).not.toHaveBeenCalled();
+    // Bei Viertel = 90 beginnt die zweite Halbe nach 1,33 s.
+    mockClock.currentTime = 11.6;
+    await waitFor(() => {
+      expect(left()).toBeGreaterThan(first);
+    });
+  });
   it('Audiofehler lässt die visuelle erste Aufgabe lösbar', async () => {
     mockResume.mockRejectedValueOnce(new Error('blocked'));
     await renderRouter('./src/app', { initialUrl: '/onboarding' });
     await toMini();
-    await fireEvent.press(screen.getByRole('button', { name: 'Klang starten' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Töne anhören' }));
     await screen.findByText(/Der Klang konnte nicht gestartet werden/);
     await solve();
     expect(screen.getByText('Dein Lernen bleibt deins.')).toBeTruthy();
@@ -168,7 +194,7 @@ describe('Onboarding auf echten App-Routen', () => {
     mockResume.mockReturnValueOnce(pending);
     await renderRouter('./src/app', { initialUrl: '/onboarding' });
     await toMini();
-    await fireEvent.press(screen.getByRole('button', { name: 'Klang starten' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Töne anhören' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Zurück' }));
     await act(async () => {
       if (!release) throw new Error('Resume fehlt');
