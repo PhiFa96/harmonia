@@ -26,3 +26,17 @@ export function fadeTo(target: number, reduced: boolean): number {
     reduceMotion: ReduceMotion.Never,
   });
 }
+
+/** Hereingleiten ohne Überschwingen, z. B. eine Leiste am Bildschirmrand; reduziert ohne Bewegung. */
+export function glideTo(
+  target: number,
+  reduced: boolean,
+  duration: number = DURATION.state,
+): number {
+  const [x1, y1, x2, y2] = EASING.enter;
+  return withTiming(target, {
+    duration: reduced ? 0 : duration,
+    easing: Easing.bezier(x1, y1, x2, y2),
+    reduceMotion: ReduceMotion.Never,
+  });
+}

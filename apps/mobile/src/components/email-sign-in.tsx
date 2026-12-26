@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { TextInputInstance } from 'react-native';
-import { Platform, StyleSheet, TextInput, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { RADIUS, SPACE, TOUCH, TYPOGRAPHY } from '@harmonia/ui';
-import { AppText, Button, Card, useUiTheme } from '@harmonia/ui/native';
+import { SPACE, TYPOGRAPHY } from '@harmonia/ui';
+import { AppText, Button, TextField } from '@harmonia/ui/native';
 import { useLocale } from '@/i18n';
 import { OAuthSignIn } from './oauth-sign-in';
 import { captureGuestProfile } from '@/state/profile';
@@ -17,6 +17,7 @@ import {
   signOutDevice,
 } from '@/auth';
 
+/** Anmeldung per E-Mail-Code, ohne eigene Fläche: Seiten setzen sie auf eine Karte, der Dialog direkt. */
 export function EmailSignIn({
   ageConfirmed,
   onVerified,
@@ -28,7 +29,6 @@ export function EmailSignIn({
 }) {
   const { t } = useTranslation(),
     locale = useLocale(),
-    { colors } = useUiTheme(),
     auth = useAuthState();
   const [email, setEmail] = useState(reauthenticate ? (auth.session?.user.email ?? '') : ''),
     [code, setCode] = useState(''),
@@ -68,15 +68,10 @@ export function EmailSignIn({
   } catch {
     /* Ungültige Konfiguration wird ohne Geheimnisse als nicht verfügbar angezeigt. */
   }
-  if (!configured)
-    return (
-      <Card>
-        <AppText>{t('auth.unavailable')}</AppText>
-      </Card>
-    );
+  if (!configured) return <AppText>{t('auth.unavailable')}</AppText>;
   if (auth.error)
     return (
-      <Card>
+      <View style={styles.form}>
         <AppText tone="danger">{t('auth.sessionError')}</AppText>
         <Button
           label={t('onboarding.retry')}
@@ -84,12 +79,12 @@ export function EmailSignIn({
             void initializeAuth();
           }}
         />
-      </Card>
+      </View>
     );
   if (!auth.ready) return <AppText aria-live="polite">{t('onboarding.loading')}</AppText>;
   if (auth.session && !reauthenticate)
     return (
-      <Card>
+      <View style={styles.form}>
         <AppText>{t('auth.signedIn', { email: auth.session.user.email ?? '' })}</AppText>
         <Button
           label={t('onboarding.continue')}
@@ -98,7 +93,7 @@ export function EmailSignIn({
             if (ageConfirmed && auth.session) onVerified(auth.session.user.id);
           }}
         />
-      </Card>
+      </View>
     );
   const send = async () => {
     if (request.current || !ageConfirmed || remaining > 0) return;
@@ -152,18 +147,25 @@ export function EmailSignIn({
       if (mounted.current) setBusy(false);
     }
   };
+  // Steht direkt unter dem Feld, um das es geht.
+  const problem = error ? (
+    <AppText role="alert" tone="danger">
+      {t(`auth.${error}`)}
+    </AppText>
+  ) : null;
   return (
     <View style={styles.form}>
       {reauthenticate ? null : <OAuthSignIn ageConfirmed={ageConfirmed} onVerified={onVerified} />}
       {sentTo ? (
         <>
-          <AppText aria-live="polite">{t('auth.sent')}</AppText>
-          <AppText variant="small">{sentTo}</AppText>
-          <AppText>{t('auth.code')}</AppText>
-          <TextInput
+          <View style={styles.sent}>
+            <AppText aria-live="polite">{t('auth.sent')}</AppText>
+            <AppText variant="small">{sentTo}</AppText>
+          </View>
+          <TextField
             ref={input}
             testID="email-code"
-            accessibilityLabel={t('auth.code')}
+            label={t('auth.code')}
             value={code}
             onChangeText={setCode}
             editable={!busy}
@@ -171,18 +173,12 @@ export function EmailSignIn({
             autoComplete="one-time-code"
             textContentType="oneTimeCode"
             maxLength={6}
-            style={[
-              styles.input,
-              {
-                color: colors.text,
-                backgroundColor: colors.surface,
-                borderColor: colors.borderStrong,
-              },
-            ]}
+            inputStyle={styles.code}
             onSubmitEditing={() => {
               void verify();
             }}
           />
+          {problem}
           <Button
             label={t(busy ? 'auth.verifying' : 'auth.verify')}
             disabled={busy || !ageConfirmed}
@@ -213,12 +209,10 @@ export function EmailSignIn({
         </>
       ) : (
         <>
-          <AppText>{t('auth.email')}</AppText>
-          <TextInput
+          <TextField
             testID="email-address"
-            accessibilityLabel={t('auth.email')}
+            label={t('auth.email')}
             placeholder={t('auth.emailPlaceholder')}
-            placeholderTextColor={colors.textMuted}
             value={email}
             onChangeText={setEmail}
             editable={!busy && !reauthenticate}
@@ -229,18 +223,11 @@ export function EmailSignIn({
             autoCorrect={false}
             maxLength={254}
             {...(Platform.OS === 'web' ? { inputMode: 'email' as const } : {})}
-            style={[
-              styles.input,
-              {
-                color: colors.text,
-                backgroundColor: colors.surface,
-                borderColor: colors.borderStrong,
-              },
-            ]}
             onSubmitEditing={() => {
               void send();
             }}
           />
+          {problem}
           <AppText variant="footnote" tone="muted">
             {t('auth.privacy')}
           </AppText>
@@ -258,21 +245,12 @@ export function EmailSignIn({
           {t('auth.ageHint')}
         </AppText>
       ) : null}
-      {error ? (
-        <AppText role="alert" tone="danger">
-          {t(`auth.${error}`)}
-        </AppText>
-      ) : null}
     </View>
   );
 }
 const styles = StyleSheet.create({
   form: { gap: SPACE.m },
-  input: {
-    ...TYPOGRAPHY.body,
-    minHeight: TOUCH.buttonLarge,
-    padding: SPACE.m,
-    borderRadius: RADIUS.input,
-    borderWidth: 2,
-  },
+  sent: { gap: SPACE.xs },
+  // Sechs Ziffern stehen groß und weit wie auf einem Beleg, damit man sie leicht vergleicht.
+  code: { ...TYPOGRAPHY.title1, letterSpacing: 8, textAlign: 'center' },
 });

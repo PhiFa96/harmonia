@@ -5,3 +5,4 @@ export { INPUT_EXTENT, ScoreView } from './score-view.tsx';
 
 export { DurationSymbol, BarlineSymbol } from './duration-symbol.tsx';
 export { GrandStaffView } from './grand-staff-view.tsx';
+export { SignatureEntry } from './signature-entry.tsx';

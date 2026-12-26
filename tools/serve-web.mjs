@@ -21,6 +21,7 @@ const mime = {
   '.jpeg': 'image/jpeg',
   '.ico': 'image/x-icon',
   '.svg': 'image/svg+xml',
+  '.webmanifest': 'application/manifest+json',
 };
 export function createPreviewServer(root, { authorize, allowFile, privateMode = false } = {}) {
   return createServer(async (request, response) => {

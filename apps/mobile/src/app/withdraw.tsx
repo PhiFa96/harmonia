@@ -1,14 +1,16 @@
 import Constants from 'expo-constants';
 import { useRef, useState } from 'react';
-import { Linking, Platform, ScrollView, Share, StyleSheet, TextInput, View } from 'react-native';
-import { Stack } from 'expo-router';
+import { Linking, Platform, Share, StyleSheet } from 'react-native';
 import { randomUUID } from 'expo-crypto';
 import { useTranslation } from 'react-i18next';
-import { LAYOUT, RADIUS, SPACE } from '@harmonia/ui';
-import { AppText, Button, Card, useUiTheme } from '@harmonia/ui/native';
+import { SPACE } from '@harmonia/ui';
+import { AppText, Button, Card, Segments, TextField } from '@harmonia/ui/native';
 import { cancellationBodySchema, cancellationReceiptSchema } from '@harmonia/content';
 import type { CancellationBody } from '@harmonia/content';
 import { configuredAuth } from '@/auth/config';
+import { Section } from '@/components/section';
+import { SubPage } from '@/components/sub-page';
+import { SummaryRows } from '@/components/summary-rows';
 import { legalConfig } from '@/legal/config';
 import { useLocale } from '@/i18n';
 
@@ -21,8 +23,7 @@ type Receipt = ReturnType<typeof cancellationReceiptSchema.parse>;
  */
 export default function WithdrawalScreen() {
   const { t } = useTranslation(),
-    locale = useLocale(),
-    { colors } = useUiTheme();
+    locale = useLocale();
   const core = Constants.expoConfig?.extra?.['releaseScope'] === 'kern-v1';
   const tiers = core ? (['premium'] as const) : (['premium', 'max'] as const);
   const [form, setForm] = useState<CancellationBody>({
@@ -117,120 +118,110 @@ export default function WithdrawalScreen() {
       });
   };
   const input = (key: 'name' | 'email' | 'contract') => (
-    <View style={styles.field} key={key}>
-      <AppText>{t(`withdrawal.${key}`)}</AppText>
-      {key === 'contract' ? (
-        <AppText variant="footnote" tone="muted">
-          {t('withdrawal.contractHint')}
-        </AppText>
-      ) : null}
-      <TextInput
-        accessibilityLabel={t(`withdrawal.${key}`)}
-        value={form[key]}
-        onChangeText={(value) => {
-          change(key, value);
-        }}
-        maxLength={key === 'name' ? 200 : 256}
-        keyboardType={key === 'email' ? 'email-address' : 'default'}
-        autoCapitalize={key === 'email' ? 'none' : 'sentences'}
-        autoComplete={key === 'email' ? 'email' : key === 'name' ? 'name' : 'off'}
-        style={[
-          styles.input,
-          { borderColor: colors.borderStrong, color: colors.text, backgroundColor: colors.surface },
+    <TextField
+      key={key}
+      label={t(`withdrawal.${key}`)}
+      {...(key === 'contract' ? { hint: t('withdrawal.contractHint') } : {})}
+      value={form[key]}
+      onChangeText={(value) => {
+        change(key, value);
+      }}
+      maxLength={key === 'name' ? 200 : 256}
+      keyboardType={key === 'email' ? 'email-address' : 'default'}
+      autoCapitalize={key === 'email' ? 'none' : 'sentences'}
+      autoComplete={key === 'email' ? 'email' : key === 'name' ? 'name' : 'off'}
+    />
+  );
+  const details = (
+    <>
+      <AppText>{t('withdrawal.declaration')}</AppText>
+      <SummaryRows
+        rows={[
+          [t('withdrawal.name'), form.name],
+          [t('withdrawal.email'), form.email],
+          [t('withdrawal.contract'), form.contract],
+          [t('withdrawal.product'), t(`billing.tier_${form.tier}`)],
         ]}
       />
-    </View>
-  );
-  const privacy = legalConfig();
-  return (
-    <>
-      <Stack.Screen options={{ headerShown: true, title: t('withdrawal.title') }} />
-      <ScrollView contentContainerStyle={styles.container}>
-        <View style={styles.content}>
-          <AppText variant="title1">{t('withdrawal.title')}</AppText>
-          <AppText>{t('withdrawal.body')}</AppText>
-          {receipt ? (
-            <Card>
-              <AppText variant="title2">{t('withdrawal.received')}</AppText>
-              <AppText>
-                {t('withdrawal.receipt', {
-                  id: receipt.id,
-                  time: new Date(receipt.receivedAt).toLocaleString(locale),
-                })}
-              </AppText>
-              <AppText>{summary()}</AppText>
-              <AppText>{t('withdrawal.receivedBody')}</AppText>
-              <Button label={t('withdrawal.download')} onPress={download} />
-            </Card>
-          ) : review ? (
-            <>
-              <Card>
-                <AppText variant="title2">{t('withdrawal.review')}</AppText>
-                <AppText>{summary()}</AppText>
-                <AppText>{t('withdrawal.reviewBody')}</AppText>
-              </Card>
-              <Button
-                label={t('withdrawal.submit')}
-                disabled={busy}
-                onPress={() => void submit()}
-              />
-              <Button
-                variant="ghost"
-                label={t('withdrawal.edit')}
-                disabled={busy}
-                onPress={() => {
-                  setReview(false);
-                }}
-              />
-            </>
-          ) : (
-            <>
-              {input('name')}
-              {input('email')}
-              {input('contract')}
-              {tiers.length > 1 ? (
-                <>
-                  <AppText>{t('withdrawal.product')}</AppText>
-                  <View style={styles.buttons}>
-                    {tiers.map((tier) => (
-                      <Button
-                        key={tier}
-                        variant={form.tier === tier ? 'primary' : 'secondary'}
-                        label={t(`billing.tier_${tier}`)}
-                        onPress={() => {
-                          change('tier', tier);
-                        }}
-                      />
-                    ))}
-                  </View>
-                </>
-              ) : null}
-              <Button label={t('withdrawal.continue')} onPress={check} />
-            </>
-          )}
-          {error ? <AppText role="alert">{t(`withdrawal.error_${error}`)}</AppText> : null}
-          {busy ? <AppText aria-live="polite">{t('withdrawal.sending')}</AppText> : null}
-          <Button
-            variant="ghost"
-            label={t('paywall.privacy')}
-            disabled={!(locale === 'de' ? privacy.privacyDe : privacy.privacyEn)}
-            onPress={() => {
-              const url = locale === 'de' ? privacy.privacyDe : privacy.privacyEn;
-              if (url)
-                void Linking.openURL(url).catch(() => {
-                  setError('send');
-                });
-            }}
-          />
-        </View>
-      </ScrollView>
     </>
   );
+  const config = legalConfig();
+  const privacyUrl = locale === 'de' ? config.privacyDe : config.privacyEn;
+  return (
+    <SubPage title={t('withdrawal.title')} intro={t('withdrawal.body')}>
+      {receipt ? (
+        <Card style={styles.card}>
+          <AppText variant="title2">{t('withdrawal.received')}</AppText>
+          <AppText>
+            {t('withdrawal.receipt', {
+              id: receipt.id,
+              time: new Date(receipt.receivedAt).toLocaleString(locale),
+            })}
+          </AppText>
+          {details}
+          <AppText>{t('withdrawal.receivedBody')}</AppText>
+          <Button label={t('withdrawal.download')} onPress={download} />
+        </Card>
+      ) : review ? (
+        <>
+          <Card style={styles.card}>
+            <AppText variant="title2">{t('withdrawal.review')}</AppText>
+            {details}
+            <AppText>{t('withdrawal.reviewBody')}</AppText>
+          </Card>
+          <Button label={t('withdrawal.submit')} disabled={busy} onPress={() => void submit()} />
+          <Button
+            variant="ghost"
+            label={t('withdrawal.edit')}
+            disabled={busy}
+            onPress={() => {
+              setReview(false);
+            }}
+          />
+        </>
+      ) : (
+        <>
+          <Card style={styles.card}>
+            {input('name')}
+            {input('email')}
+            {input('contract')}
+            {tiers.length > 1 ? (
+              <Section title={t('withdrawal.product')}>
+                <Segments
+                  label={t('withdrawal.product')}
+                  options={tiers.map((tier) => ({
+                    value: tier,
+                    label: t(`billing.tier_${tier}`),
+                  }))}
+                  selected={form.tier}
+                  onSelect={(tier) => {
+                    change('tier', tier);
+                  }}
+                />
+              </Section>
+            ) : null}
+          </Card>
+          <Button label={t('withdrawal.continue')} onPress={check} />
+        </>
+      )}
+      {error ? (
+        <AppText role="alert" tone="danger">
+          {t(`withdrawal.error_${error}`)}
+        </AppText>
+      ) : null}
+      {busy ? <AppText aria-live="polite">{t('withdrawal.sending')}</AppText> : null}
+      {privacyUrl ? (
+        <Button
+          variant="ghost"
+          label={t('paywall.privacy')}
+          onPress={() => {
+            void Linking.openURL(privacyUrl).catch(() => {
+              setError('send');
+            });
+          }}
+        />
+      ) : null}
+    </SubPage>
+  );
 }
-const styles = StyleSheet.create({
-  container: { flexGrow: 1, padding: LAYOUT.screenPadding },
-  content: { width: '100%', maxWidth: LAYOUT.maxContentWidth, alignSelf: 'center', gap: SPACE.m },
-  field: { gap: SPACE.s },
-  input: { borderWidth: 1, borderRadius: RADIUS.input, padding: SPACE.m },
-  buttons: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.s },
-});
+const styles = StyleSheet.create({ card: { gap: SPACE.l } });

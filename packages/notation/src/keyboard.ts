@@ -34,7 +34,13 @@ export function keyboardExampleTargets(score: Score, range: KeyboardRange) {
   return { pitches, midi, outside: midi.filter((key) => key < range.first || key > range.last) };
 }
 
-/** Alle 88 Tasten; schwarze Tasten mindestens 48 pt breit bei whiteWidth >= 80. */
+/**
+ * Schmalste weiße Taste, auf der ein Tonname noch lesbar ist. Das genügt nur für Bilder; zum Spielen setzt
+ * die App je nach Zeigegerät breitere Tasten voraus (ab 80 pt ist auch die schwarze mindestens 48 pt breit).
+ */
+export const MIN_WHITE_KEY = 26;
+
+/** Alle 88 Tasten; eine schwarze Taste ist 0,6-mal so breit wie eine weiße. */
 export function keyboardLayout(range: KeyboardRange, whiteWidth = 80): KeyboardLayout {
   if (
     !Number.isInteger(range.first) ||
@@ -43,7 +49,7 @@ export function keyboardLayout(range: KeyboardRange, whiteWidth = 80): KeyboardL
     range.last > PIANO_RANGE.last ||
     range.first > range.last ||
     !Number.isFinite(whiteWidth) ||
-    whiteWidth < 80
+    whiteWidth < MIN_WHITE_KEY
   ) {
     throw new RangeError('Ungültiger Klaviatur-Ausschnitt oder zu schmale Tasten');
   }

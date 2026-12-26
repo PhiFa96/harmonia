@@ -1,16 +1,30 @@
-import { LAYOUT, SPACE } from '@harmonia/ui';
-import { AppText, Button, Card } from '@harmonia/ui/native';
-import { Stack, useRouter } from 'expo-router';
-import { Linking, ScrollView, StyleSheet, View } from 'react-native';
+import { SPACE } from '@harmonia/ui';
+import type { RibbonNote } from '@harmonia/ui/native';
+import { AppText, Button, Card, ListGroup, ListItem } from '@harmonia/ui/native';
+import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Linking, StyleSheet } from 'react-native';
+
 import { refreshBilling, restoreBilling, useBilling } from '@/billing/state';
+import { BannerStage, BannerTitle } from '@/components/banner-stage';
+import { SubPage } from '@/components/sub-page';
 import { useLocale } from '@/i18n';
+
+/** Aufsteigende Töne bis zur gelben Note */
+const NOTES: readonly Omit<RibbonNote, 'at'>[] = [
+  { position: 0 },
+  { position: 2 },
+  { position: 4 },
+  { position: 6, accent: true },
+];
+
+/** Abonnement: oben der eigene Zugang und der nächste Schritt, darunter die selteneren Aktionen. */
 export default function SubscriptionScreen() {
-  const { t } = useTranslation(),
-    locale = useLocale(),
-    router = useRouter(),
-    state = useBilling();
+  const { t } = useTranslation();
+  const locale = useLocale();
+  const router = useRouter();
+  const state = useBilling();
   const [linkError, setLinkError] = useState(false);
   useEffect(() => {
     setLinkError(false);
@@ -23,123 +37,125 @@ export default function SubscriptionScreen() {
     : active.length
       ? 'premium'
       : 'free';
+  const guest = state.phase === 'guest';
+  const locked = state.busy || state.phase === 'loading';
+  const unconfigured = state.phase === 'unconfigured' || state.status?.configured === false;
+  const managementUrl = state.customer?.managementUrl ?? null;
+  const manage = () => {
+    if (managementUrl)
+      void Linking.openURL(managementUrl).catch(() => {
+        setLinkError(true);
+      });
+  };
+  const action = guest ? (
+    <Button
+      variant="hero"
+      label={t('billing.signIn')}
+      onPress={() => {
+        router.push('/account');
+      }}
+    />
+  ) : !active.length ? (
+    <Button
+      variant="hero"
+      label={t('paywall.title')}
+      onPress={() => {
+        router.push({ pathname: '/paywall', params: { reason: 'settings' } });
+      }}
+    />
+  ) : managementUrl ? (
+    <Button variant="hero" label={t('billing.manage')} disabled={state.busy} onPress={manage} />
+  ) : undefined;
   return (
-    <>
-      <Stack.Screen options={{ headerShown: true, title: t('billing.title') }} />
-      <ScrollView contentContainerStyle={styles.container}>
-        <View style={styles.content}>
-          <AppText variant="title1">{t('billing.title')}</AppText>
-          <AppText tone="muted">{t('billing.accountBound')}</AppText>
-          {state.phase === 'guest' ? (
-            <Card>
-              <AppText>{t('billing.signInBody')}</AppText>
-              <Button
-                label={t('billing.signIn')}
-                onPress={() => {
-                  router.push('/account');
-                }}
-              />
-            </Card>
-          ) : (
+    <SubPage title={t('billing.title')} intro={t('billing.accountBound')}>
+      <BannerStage notes={NOTES} wide={false} action={action}>
+        {guest || state.status ? (
+          <BannerTitle>{t('billing.status', { tier: t(`billing.tier_${tier}`) })}</BannerTitle>
+        ) : null}
+        {guest ? <AppText tone="onHeroMuted">{t('billing.signInBody')}</AppText> : null}
+        {active.map((e) => (
+          <AppText key={e.entitlement} tone="onHeroMuted">
+            {t(e.will_renew === false && !e.billing_issue ? 'billing.ends' : 'billing.validUntil', {
+              date: new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(
+                new Date(e.expires_at),
+              ),
+            })}
+          </AppText>
+        ))}
+        {state.phase === 'loading' ? (
+          <AppText tone="onHeroMuted" aria-live="polite">
+            {t('billing.loading')}
+          </AppText>
+        ) : null}
+        {!guest && unconfigured ? (
+          <AppText tone="onHeroMuted">{t('billing.unconfigured')}</AppText>
+        ) : null}
+        {state.phase === 'error' ? (
+          <AppText tone="onHeroMuted" aria-live="polite">
+            {t('billing.error')}
+          </AppText>
+        ) : null}
+        {state.customer?.active || active.length ? (
+          <AppText tone="onHeroMuted">{t('billing.manageExisting')}</AppText>
+        ) : null}
+      </BannerStage>
+      {active.some((e) => e.billing_issue) ? (
+        <Card style={styles.notes}>
+          <AppText role="alert">{t('billing.billingIssue')}</AppText>
+        </Card>
+      ) : null}
+      {state.notice || linkError ? (
+        <Card style={styles.notes}>
+          {state.notice ? (
+            <AppText aria-live="polite">{t(`billing.${state.notice}`)}</AppText>
+          ) : null}
+          {linkError ? <AppText role="alert">{t('billing.linkError')}</AppText> : null}
+        </Card>
+      ) : null}
+      {guest ? null : (
+        <ListGroup>
+          {managementUrl && !active.length ? (
+            <ListItem
+              icon="sliders"
+              label={t('billing.manage')}
+              disabled={state.busy}
+              onPress={manage}
+            />
+          ) : null}
+          {state.phase === 'unconfigured' ? null : (
             <>
-              {state.status ? (
-                <Card>
-                  <AppText variant="title3">
-                    {t('billing.status', { tier: t(`billing.tier_${tier}`) })}
-                  </AppText>
-                  {active.map((e) => (
-                    <View key={e.entitlement} style={styles.details}>
-                      <AppText>
-                        {t(
-                          e.will_renew === false && !e.billing_issue
-                            ? 'billing.ends'
-                            : 'billing.validUntil',
-                          {
-                            date: new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(
-                              new Date(e.expires_at),
-                            ),
-                          },
-                        )}
-                      </AppText>
-                      {e.billing_issue ? <AppText>{t('billing.billingIssue')}</AppText> : null}
-                    </View>
-                  ))}
-                  {state.status.simulation ? <AppText>{t('billing.simulation')}</AppText> : null}
-                </Card>
-              ) : null}
-              {state.phase === 'loading' ? (
-                <AppText aria-live="polite">{t('billing.loading')}</AppText>
-              ) : null}
-              {state.phase === 'unconfigured' || state.status?.configured === false ? (
-                <AppText>{t('billing.unconfigured')}</AppText>
-              ) : null}
-              {state.phase === 'error' ? (
-                <AppText aria-live="polite">{t('billing.error')}</AppText>
-              ) : null}
-              {!active.length ? (
-                <Button
-                  label={t('paywall.title')}
-                  onPress={() => {
-                    router.push({ pathname: '/paywall', params: { reason: 'settings' } });
-                  }}
-                />
-              ) : null}
-              {state.customer?.active || active.length ? (
-                <AppText>{t('billing.manageExisting')}</AppText>
-              ) : null}
-              {state.notice ? (
-                <AppText aria-live="polite">{t(`billing.${state.notice}`)}</AppText>
-              ) : null}
-              {state.phase !== 'unconfigured' ? (
-                <>
-                  <Button
-                    variant="secondary"
-                    label={t('billing.restore')}
-                    disabled={state.busy || state.phase === 'loading'}
-                    onPress={() => void restoreBilling()}
-                  />
-                  <AppText variant="footnote" tone="muted">
-                    {t('billing.restoreBody')}
-                  </AppText>
-                  <Button
-                    variant="ghost"
-                    label={t('billing.refresh')}
-                    disabled={state.busy || state.phase === 'loading'}
-                    onPress={() => void refreshBilling()}
-                  />
-                </>
-              ) : null}
-              {state.customer?.managementUrl ? (
-                <Button
-                  variant="secondary"
-                  label={t('billing.manage')}
-                  disabled={state.busy}
-                  onPress={() => {
-                    const url = state.customer?.managementUrl;
-                    if (url)
-                      void Linking.openURL(url).catch(() => {
-                        setLinkError(true);
-                      });
-                  }}
-                />
-              ) : null}
-              <Button
-                variant="ghost"
-                label={t('withdrawal.title')}
-                onPress={() => {
-                  router.push('/withdraw');
-                }}
+              <ListItem
+                icon="crown"
+                label={t('billing.restore')}
+                description={t('billing.restoreBody')}
+                disabled={locked}
+                onPress={() => void restoreBilling()}
               />
-              {linkError ? <AppText aria-live="polite">{t('billing.linkError')}</AppText> : null}
+              <ListItem
+                icon="refresh"
+                label={t('billing.refresh')}
+                disabled={locked}
+                onPress={() => void refreshBilling()}
+              />
             </>
           )}
-        </View>
-      </ScrollView>
-    </>
+          <ListItem
+            icon="document"
+            label={t('withdrawal.title')}
+            onPress={() => {
+              router.push('/withdraw');
+            }}
+            last
+          />
+        </ListGroup>
+      )}
+      {state.status?.simulation ? (
+        <AppText variant="footnote" tone="muted">
+          {t('billing.simulation')}
+        </AppText>
+      ) : null}
+    </SubPage>
   );
 }
-const styles = StyleSheet.create({
-  container: { flexGrow: 1, padding: LAYOUT.screenPadding },
-  content: { width: '100%', maxWidth: LAYOUT.maxContentWidth, alignSelf: 'center', gap: SPACE.m },
-  details: { gap: SPACE.s },
-});
+
+const styles = StyleSheet.create({ notes: { gap: SPACE.s } });

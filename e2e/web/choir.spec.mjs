@@ -19,15 +19,15 @@ for (const locale of ['de-DE', 'en-US', 'en-GB']) {
         .getByRole('button', { name: labels.t('path.level', { level: 4 }), exact: true })
         .click();
       const unit = page.getByTestId('lesson-group-aural.l4.choir');
-      await expect(
-        unit.getByText(labels.t('path.independentLessons'), { exact: true }),
-      ).toBeVisible();
       await unit
         .getByRole('button', {
           name: labels.t('path.showNamed', { title: text.t('content.choir.title') }),
           exact: true,
         })
         .click();
+      await expect(
+        unit.getByText(labels.t('path.independentLessons'), { exact: true }),
+      ).toBeVisible();
       for (const [voice, reading] of [
         ['soprano', 'notation.l1.staff'],
         ['alto', 'notation.l1.staff'],

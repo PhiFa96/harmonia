@@ -12,6 +12,7 @@ import {
   naturalAtStep,
   pitchAt,
   pitchAtStep,
+  placePitch,
   prevailingAlter,
   removePitch,
   setAlter,
@@ -175,6 +176,21 @@ describe('Treffer', () => {
     expect(far.event).toBeUndefined();
   });
 
+  it('zwischen zwei Viertelnoten zählt an jeder Stelle die nähere', () => {
+    const scale = parseScore('treble | 4/4 | C4/4 D4/4 E4/4 F4/4');
+    const scaleLayout = layoutScore(scale);
+    const bounds = eventBounds(scaleLayout);
+    for (const [index, current] of bounds.slice(0, -1).entries()) {
+      const next = bounds[index + 1];
+      if (!next) throw new Error('Nächste Note fehlt');
+      const gap = next.x1 - current.x2;
+      for (const share of [0.1, 0.3, 0.45, 0.55, 0.7, 0.9]) {
+        const hit = hitTest(scaleLayout, scale, current.x2 + gap * share, 2);
+        expect(hit.event).toEqual({ measure: 0, event: share < 0.5 ? index : index + 1 });
+      }
+    }
+  });
+
   it('Tonhöhe beim Tippen berücksichtigt Vorzeichen davor im Takt', () => {
     const s = parseScore('treble | 4/4 | F#4/2 r/2');
     const l = layoutScore(s);
@@ -246,5 +262,23 @@ describe('Bearbeiten', () => {
     expect(() =>
       setPitch(parseScore('treble | 4/4 | C4/1'), { measure: 3, event: 0 }, p('E4')),
     ).toThrow(RangeError);
+  });
+});
+
+describe('Setzen durch Antippen', () => {
+  const ref = { measure: 0, event: 0 };
+
+  it('ersetzt eine Pause oder eine Note an anderer Stelle', () => {
+    const empty = parseScore('treble | r/1');
+    const placed = placePitch(empty, ref, p('G4'));
+    expect(pitchAt(placed, ref)).toEqual(p('G4'));
+    expect(pitchAt(placePitch(placed, ref, p('A4')), ref)).toEqual(p('A4'));
+    expect(pitchAt(placePitch(placed, ref, p('G5')), ref)).toEqual(p('G5'));
+  });
+
+  it('behält das Vorzeichen, wenn dieselbe Stelle noch einmal angetippt wird', () => {
+    const sharp = setAlter(setPitch(parseScore('treble | r/1'), ref, p('G4')), ref, 1);
+    expect(placePitch(sharp, ref, p('G4'))).toBe(sharp);
+    expect(pitchAt(placePitch(sharp, ref, p('G4')), ref)).toEqual(p('G#4'));
   });
 });

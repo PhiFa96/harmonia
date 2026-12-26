@@ -17,7 +17,9 @@ export type TextTone =
   | 'onPrimary'
   | 'onAccent'
   | 'onSuccess'
-  | 'onDanger';
+  | 'onDanger'
+  | 'onHero'
+  | 'onHeroMuted';
 
 const TONE_ROLE: Readonly<Record<TextTone, ColorRole>> = {
   default: 'text',
@@ -30,6 +32,8 @@ const TONE_ROLE: Readonly<Record<TextTone, ColorRole>> = {
   onAccent: 'onAccent',
   onSuccess: 'onSuccess',
   onDanger: 'onDanger',
+  onHero: 'onHero',
+  onHeroMuted: 'onHeroMuted',
 };
 
 export interface AppTextProps extends TextProps {

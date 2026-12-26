@@ -1,22 +1,23 @@
-// Knopf: fünf Varianten, zwei Größen. Antippen federt auf 96 % (reduziert: kurz abdunkeln) mit leichter Haptik.
+// Knopf: sechs Varianten, zwei Größen. Alle außer „ghost“ sind Tasten mit Unterkante (key-surface.tsx).
 
-import type { StyleProp, ViewStyle } from 'react-native';
-import { Platform, Pressable, StyleSheet, Text } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import type { Ref } from 'react';
+import type { StyleProp, ViewInstance, ViewStyle } from 'react-native';
+import { Platform, StyleSheet, Text } from 'react-native';
 
 import type { ColorTokens } from '../tokens.ts';
-import { ELEVATION, FONT_FAMILIES, MOTION, RADIUS, SPACE, TOUCH } from '../tokens.ts';
-import { useHaptics } from './haptics.ts';
+import { FONT_FAMILIES, SPACE, TOUCH } from '../tokens.ts';
 import type { IconName } from './icons.tsx';
 import { Icon } from './icons.tsx';
-import { fadeTo, moveTo } from './motion.ts';
+import { KeySurface } from './key-surface.tsx';
+import { accidentalText } from './music-text.tsx';
 import { useUiTheme } from './theme.tsx';
 
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
-
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'success' | 'danger';
+/** `hero` ist die weiße Taste auf einer violetten Bühne (stage.tsx). */
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'success' | 'danger' | 'hero';
 
 export interface ButtonProps {
+  /** Ziel für den Fokus, z. B. „Weiter“ nach dem Prüfen */
+  readonly ref?: Ref<ViewInstance>;
   readonly label: string;
   /** Vollständige Beschriftung für assistive Eingaben; Standard: sichtbares label. */
   readonly accessibilityLabel?: string;
@@ -26,7 +27,7 @@ export interface ButtonProps {
   /** large: 56 pt (Hauptaktion), medium: 48 pt. Standard: large */
   readonly size?: 'large' | 'medium';
   readonly disabled?: boolean;
-  /** Auswahlzustand bei Knöpfen für eine feste Auswahl. */
+  /** Auswahlzustand bei Knöpfen für eine feste Auswahl: Die gewählte Taste bleibt gedrückt. */
   readonly selected?: boolean;
   /** Symbol vor der Beschriftung */
   readonly icon?: IconName;
@@ -36,30 +37,45 @@ export interface ButtonProps {
 }
 
 interface Look {
-  readonly background: string;
+  readonly face: string;
   readonly foreground: string;
-  readonly border: string | undefined;
+  readonly border?: string;
+  readonly edge?: string;
 }
 
-function look(variant: ButtonVariant, c: ColorTokens, disabled: boolean): Look {
+function look(variant: ButtonVariant, c: ColorTokens, disabled: boolean, chosen: boolean): Look {
   if (disabled) {
-    return { background: c.sunken, foreground: c.textMuted, border: undefined };
+    // Die Kante bleibt unsichtbar stehen: Sonst rückt der Knopf beim Umschalten um ihre Höhe.
+    return variant === 'ghost'
+      ? { face: 'transparent', foreground: c.textMuted }
+      : { face: c.sunken, foreground: c.textMuted, edge: 'transparent' };
+  }
+  if (chosen) {
+    return { face: c.primarySoft, foreground: c.primaryText, border: c.primary, edge: c.primary };
   }
   switch (variant) {
     case 'primary':
-      return { background: c.primary, foreground: c.onPrimary, border: undefined };
+      return { face: c.primary, foreground: c.onPrimary, edge: c.primaryEdge };
     case 'secondary':
-      return { background: c.surface, foreground: c.primaryText, border: c.border };
+      return {
+        face: c.surface,
+        foreground: c.primaryText,
+        border: c.surfaceEdge,
+        edge: c.surfaceEdge,
+      };
     case 'ghost':
-      return { background: 'transparent', foreground: c.primaryText, border: undefined };
+      return { face: 'transparent', foreground: c.primaryText };
     case 'success':
-      return { background: c.success, foreground: c.onSuccess, border: undefined };
+      return { face: c.success, foreground: c.onSuccess, edge: c.successEdge };
     case 'danger':
-      return { background: c.danger, foreground: c.onDanger, border: undefined };
+      return { face: c.danger, foreground: c.onDanger, edge: c.dangerEdge };
+    case 'hero':
+      return { face: c.onHero, foreground: c.heroDeep, edge: c.onHeroMuted };
   }
 }
 
 export function Button({
+  ref,
   label,
   accessibilityLabel = label,
   onPress,
@@ -72,32 +88,11 @@ export function Button({
   style,
   testID,
 }: ButtonProps) {
-  const theme = useUiTheme();
-  const haptics = useHaptics();
-  const scale = useSharedValue(1);
-  const opacity = useSharedValue(1);
-  const animated = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-    opacity: opacity.value,
-  }));
-  const { background, foreground, border } = look(variant, theme.colors, disabled);
-  const shadow = variant === 'primary' && !disabled ? ELEVATION[theme.scheme].button : undefined;
-
-  const pressIn = () => {
-    haptics.tap();
-    if (theme.reduceMotion) {
-      opacity.value = fadeTo(0.8, true);
-    } else {
-      scale.value = moveTo(MOTION.pressScale, 'firm', false);
-    }
-  };
-  const pressOut = () => {
-    scale.value = moveTo(1, 'firm', theme.reduceMotion);
-    opacity.value = fadeTo(1, true);
-  };
-
+  const { colors } = useUiTheme();
+  const { face, foreground, border, edge } = look(variant, colors, disabled, selected === true);
   return (
-    <AnimatedPressable
+    <KeySurface
+      ref={ref}
       role="button"
       aria-label={accessibilityLabel}
       aria-disabled={disabled}
@@ -109,39 +104,41 @@ export function Button({
       {...(accessibilityHint === undefined ? {} : { accessibilityHint })}
       {...(testID === undefined ? {} : { testID })}
       disabled={disabled}
-      onPress={onPress}
-      onPressIn={pressIn}
-      onPressOut={pressOut}
+      {...(onPress === undefined ? {} : { onPress })}
+      face={face}
+      edge={edge}
+      border={border}
+      held={selected === true && !disabled}
       style={[
         styles.base,
         { minHeight: size === 'large' ? TOUCH.buttonLarge : TOUCH.buttonMedium },
-        { backgroundColor: background },
-        border ? { borderWidth: 2, borderColor: border } : null,
-        shadow ? { boxShadow: shadow } : null,
-        animated,
         style,
       ]}
     >
       {icon ? <Icon name={icon} color={foreground} size={22} /> : null}
-      <Text style={[styles.label, { color: foreground }]}>{label}</Text>
-    </AnimatedPressable>
+      <Text style={[styles.label, { color: foreground }]}>
+        {accidentalText(label, LABEL.fontSize, LABEL.lineHeight)}
+      </Text>
+    </KeySurface>
   );
 }
 
+const LABEL = { fontSize: 17, lineHeight: 22 } as const;
+
 const styles = StyleSheet.create({
   base: {
+    // In einer umbrechenden Reihe bricht eine lange Beschriftung um, statt über den Rand zu laufen.
+    maxWidth: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: SPACE.s,
     paddingHorizontal: SPACE.xl,
     paddingVertical: SPACE.s,
-    borderRadius: RADIUS.control,
   },
   label: {
+    ...LABEL,
     fontFamily: FONT_FAMILIES.bold,
-    fontSize: 17,
-    lineHeight: 22,
     textAlign: 'center',
     flexShrink: 1,
   },

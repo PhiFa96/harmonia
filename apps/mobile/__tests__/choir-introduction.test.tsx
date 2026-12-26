@@ -88,7 +88,7 @@ it('leaves the introduction without opening a microphone task and resets the sel
   expect(
     screen.getByRole('button', { name: /„Heimweg“:/ }).props['accessibilityState'],
   ).toMatchObject({
-    disabled: true,
+    selected: true,
   });
   expect(screen.getAllByRole('img')).toHaveLength(8);
   expect(mockTask).not.toHaveBeenCalled();

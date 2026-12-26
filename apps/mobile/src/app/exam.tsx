@@ -292,6 +292,7 @@ function ExamScreen() {
             <ExerciseTask
               key={run.session.index}
               hintsAllowed={false}
+              resultsHidden
               scrollAfterCheck={false}
               session={run.session}
               item={item}

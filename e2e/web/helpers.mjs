@@ -50,6 +50,34 @@ export async function noOverflow(page) {
     true,
   );
 }
+// Every font file already carries its weight. A further CSS weight makes Safari draw it artificially bolder.
+export async function deliveredFonts(page) {
+  expect(
+    await page.evaluate(() => {
+      const names = new Set([...document.fonts].map((font) => font.family.replaceAll('"', '')));
+      return [...document.querySelectorAll('body *')]
+        .filter((node) => [...node.childNodes].some((n) => n.nodeType === 3 && n.data.trim()))
+        .map((node) => ({ text: node.textContent.trim(), style: getComputedStyle(node) }))
+        .filter(({ style }) => names.has(style.fontFamily.split(',')[0].replaceAll('"', '')))
+        .filter(({ style }) => Number(style.fontWeight) >= 600)
+        .map(({ text, style }) => `${text}: ${style.fontFamily} ${style.fontWeight}`);
+    }),
+  ).toEqual([]);
+}
+// Nothing lies above the element, e.g. the fixed bar at the bottom of a task.
+export async function uncovered(locator) {
+  await expect
+    .poll(() =>
+      locator.evaluate((node) => {
+        const { left, top, bottom, width } = node.getBoundingClientRect();
+        return [top + 4, bottom - 4].map((y) => {
+          const hit = document.elementFromPoint(left + width / 2, y);
+          return hit !== null && node.contains(hit);
+        });
+      }),
+    )
+    .toEqual([true, true]);
+}
 export async function onboard(page, locale = 'de-DE', { navigate = true } = {}) {
   const text = copy(locale);
   if (navigate) await page.goto('/');

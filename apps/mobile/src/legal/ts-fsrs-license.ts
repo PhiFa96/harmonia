@@ -1,4 +1,4 @@
-// Verbatim MIT notice distributed with ts-fsrs 5.4.2.
+// Verbatim MIT notice distributed with ts-fsrs 6.0.1.
 export const FSRS_LICENSE = `MIT License
 
 Copyright (c) 2026 Open Spaced Repetition

@@ -1,43 +1,40 @@
-import { Stack, useRouter } from 'expo-router';
+import type { RibbonNote } from '@harmonia/ui/native';
+import { AppText, Button } from '@harmonia/ui/native';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
-import { LAYOUT, SPACE } from '@harmonia/ui';
-import { AppText, Button, Card } from '@harmonia/ui/native';
+
+import { BannerStage, BannerTitle } from '@/components/banner-stage';
+import { Page } from '@/components/page';
+
+/** Die Melodie bricht ab; die gelbe Note führt zurück. */
+const NOTES: readonly Omit<RibbonNote, 'at'>[] = [
+  { position: 2, accent: true },
+  { position: 4, faint: true },
+  { position: 3, faint: true },
+  { position: 5, faint: true },
+];
+
 export default function NotFoundScreen() {
   const { t } = useTranslation();
+  const router = useRouter();
   return (
-    <>
-      <Stack.Screen options={{ title: t('quality.notFound'), headerShown: true }} />
-      <NotFoundContent />
-    </>
+    <Page title={t('quality.notFound')} titleHidden>
+      <BannerStage
+        notes={NOTES}
+        wide={false}
+        action={
+          <Button
+            variant="hero"
+            label={t('quality.home')}
+            onPress={() => {
+              router.replace('/');
+            }}
+          />
+        }
+      >
+        <BannerTitle>{t('quality.notFound')}</BannerTitle>
+        <AppText tone="onHeroMuted">{t('quality.notFoundBody')}</AppText>
+      </BannerStage>
+    </Page>
   );
 }
-export function NotFoundContent() {
-  const { t } = useTranslation(),
-    router = useRouter();
-  return (
-    <View style={styles.container}>
-      <Card>
-        <AppText variant="title1">{t('quality.notFound')}</AppText>
-        <AppText>{t('quality.notFoundBody')}</AppText>
-        <Button
-          label={t('quality.home')}
-          onPress={() => {
-            router.replace('/');
-          }}
-        />
-      </Card>
-    </View>
-  );
-}
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: LAYOUT.screenPadding,
-    gap: SPACE.m,
-    maxWidth: LAYOUT.maxContentWidth,
-    width: '100%',
-    alignSelf: 'center',
-    justifyContent: 'center',
-  },
-});

@@ -128,8 +128,9 @@ jobs:
   web:
     name: Web-Build der App
     runs-on: ubuntu-latest
-    # Chromium installation took ten minutes in run 210; retain time for the complete suite.
-    timeout-minutes: 30
+    # Chromium installation took ten minutes in run 210, and the browser suite alone takes up to 20 minutes
+    # on a slow runner; retain time for the complete job.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
 

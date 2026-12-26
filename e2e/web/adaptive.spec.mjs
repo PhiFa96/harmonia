@@ -41,7 +41,7 @@ for (const scenario of [
         for (let i = 0; i < 8; i++) await answerVisibleNaturalNote(page, scenario.locale);
         await expect(
           page.getByRole('heading', {
-            name: de ? 'Lektion beendet' : 'Lesson finished',
+            name: de ? 'Lektion geschafft!' : 'Lesson complete!',
             exact: true,
           }),
         ).toBeVisible();

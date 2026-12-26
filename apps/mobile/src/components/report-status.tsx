@@ -8,6 +8,7 @@ export function ReportStatus() {
     auth = useAuthState();
   const owner = auth.session?.user.id ?? 'guest';
   if (state.scope !== owner || state.phase === 'loading') return null;
+  if (state.phase === 'ready' && !state.rows.length) return null;
   return (
     <Card>
       <AppText variant="title3">{t('report.queueTitle')}</AppText>

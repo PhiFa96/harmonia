@@ -1,8 +1,8 @@
-import { SPACE } from '@harmonia/ui';
-import { AppText, BottomSheet, Icon, useHaptics, useUiTheme } from '@harmonia/ui/native';
+import { RADIUS, SPACE, TOUCH } from '@harmonia/ui';
+import { AppText, BottomSheet, Icon, PressRow, useHaptics, useUiTheme } from '@harmonia/ui/native';
 import { useTranslation } from 'react-i18next';
 import type { ViewInstance } from 'react-native';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { useRef } from 'react';
 import { useWebChoiceInput } from './use-web-choice-input';
 
@@ -20,7 +20,7 @@ interface OptionSheetProps<T extends string> {
   readonly onSelect: (value: T) => void;
 }
 
-/** Auswahl aus wenigen Möglichkeiten in einem Blatt von unten (Optionsfelder); Auswahl schließt das Blatt. */
+/** Auswahl aus wenigen Möglichkeiten (Optionsfelder) in einem Dialog; die Auswahl schließt ihn. */
 export function OptionSheet<T extends string>({
   visible,
   onClose,
@@ -68,11 +68,11 @@ function OptionRows<T extends string>({
     focusOnly: true,
   });
   return (
-    <View ref={group} role="radiogroup" aria-label={title}>
+    <View ref={group} role="radiogroup" aria-label={title} style={styles.rows}>
       {options.map((option, index) => {
         const checked = option.value === selected;
         return (
-          <Pressable
+          <PressRow
             key={option.value}
             role="radio"
             aria-label={option.label}
@@ -88,13 +88,13 @@ function OptionRows<T extends string>({
             onPress={() => {
               select(option.value);
             }}
-            style={[styles.row, { borderBottomColor: colors.border }]}
+            style={[styles.row, checked ? { backgroundColor: colors.primarySoft } : null]}
           >
             <AppText style={styles.label} tone={checked ? 'primary' : 'default'}>
               {option.label}
             </AppText>
             {checked ? <Icon name="check" color={colors.primaryText} strokeWidth={2.6} /> : null}
-          </Pressable>
+          </PressRow>
         );
       })}
     </View>
@@ -102,12 +102,15 @@ function OptionRows<T extends string>({
 }
 
 const styles = StyleSheet.create({
+  // Die Zeilen ragen über den Rand hinaus, damit ihr Text unter der Überschrift beginnt.
+  rows: { gap: SPACE.xs, marginHorizontal: -SPACE.m },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 56,
+    minHeight: TOUCH.buttonLarge,
     gap: SPACE.m,
-    borderBottomWidth: 1,
+    paddingHorizontal: SPACE.m,
+    borderRadius: RADIUS.control,
   },
   label: { flex: 1 },
 });

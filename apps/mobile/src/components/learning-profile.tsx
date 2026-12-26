@@ -1,59 +1,36 @@
-import { useMotivation } from '@/state/motivation';
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { ListGroup, ListItem } from '@harmonia/ui/native';
 import { useRouter } from 'expo-router';
-import { AppText, Button, Card, ListGroup, ListItem } from '@harmonia/ui/native';
-import { useDeviceState, updateOnboarding } from '@/state/device';
-import { signOutDevice, useAuthState } from '@/auth';
-import { DeviceStatus } from './device-status';
-import { PlacementEntry } from './placement-entry';
+import { useTranslation } from 'react-i18next';
 
+import { useAuthState } from '@/auth';
+import { useDeviceState } from '@/state/device';
+import { useLearningState } from '@/state/learning';
+import { useMotivation } from '@/state/motivation';
+import { usePlacementState } from '@/state/placement';
+import { DeviceStatus } from './device-status';
+import { Section } from './section';
+
+/** Lernziele im Profil: Tagesziel, Erinnerung und Einstufung */
 export function LearningProfile() {
-  const motivation = useMotivation();
-  const { t } = useTranslation(),
-    router = useRouter(),
-    data = useDeviceState((s) => s.data),
-    auth = useAuthState();
-  const [busy, setBusy] = useState(false),
-    [error, setError] = useState(false);
+  const { t } = useTranslation();
+  const router = useRouter();
+  const data = useDeviceState((s) => s.data);
+  const owner = useAuthState((s) => s.session?.user.id ?? 'guest');
+  const preferences = useMotivation((s) => (s.scope === owner ? s.data?.preferences : null));
+  const learningReady = useLearningState((s) => s.phase === 'ready' && s.scope === owner);
+  const placement = usePlacementState((s) => (learningReady ? s.data : null));
   if (!data) return null;
-  const preferences =
-    motivation.scope === (auth.session?.user.id ?? 'guest') ? motivation.data?.preferences : null;
-  const logout = async () => {
-    setBusy(true);
-    setError(false);
-    try {
-      await signOutDevice();
-      updateOnboarding((d) => ({ ...d, account: 'guest', accountId: null }));
-    } catch {
-      setError(true);
-    } finally {
-      setBusy(false);
-    }
+  const openPreferences = () => {
+    router.push('/preferences');
   };
   return (
-    <>
-      <AppText variant="overline" tone="muted">
-        {t('onboarding.profileTitle')}
-      </AppText>
-      <Card>
-        <AppText variant="title3">
-          {t('onboarding.profileSummary', {
-            goal: data.goal ? t(`onboarding.goal_${data.goal}`) : '',
-            experience: data.experience ? t(`onboarding.experience_${data.experience}`) : '',
-          })}
-        </AppText>
-      </Card>
+    <Section title={t('profile.learning')}>
       <ListGroup>
         <ListItem
           icon="target"
           label={t('onboarding.profileDaily')}
-          value={t('onboarding.dailyOption', {
-            count: preferences?.dailyGoal ?? 20,
-          })}
-          onPress={() => {
-            router.push('/preferences');
-          }}
+          value={t('onboarding.dailyOption', { count: preferences?.dailyGoal ?? 20 })}
+          onPress={openPreferences}
         />
         <ListItem
           icon="bell"
@@ -63,61 +40,32 @@ export function LearningProfile() {
               ? t('onboarding.reminderOn', { time: preferences.reminderTime })
               : t('onboarding.reminderOff')
           }
-          onPress={() => {
-            router.push('/preferences');
-          }}
+          onPress={openPreferences}
         />
         <ListItem
           icon="path"
           label={t('onboarding.profilePlacement')}
           value={t(
-            data.placement === 'requested'
-              ? 'onboarding.placementRequested'
-              : 'onboarding.placementLater',
+            placement?.active
+              ? 'placement.resume'
+              : placement?.last
+                ? 'placement.viewResult'
+                : data.placement === 'requested'
+                  ? 'onboarding.placementRequested'
+                  : 'onboarding.placementLater',
           )}
           onPress={() => {
             router.push('/placement');
           }}
         />
         <ListItem
-          icon="person"
-          label={t('onboarding.profileAccount')}
-          value={
-            auth.session
-              ? t('onboarding.signedIn', { email: auth.session.user.email ?? '' })
-              : t(data.account === 'email' ? 'onboarding.signedOut' : 'onboarding.guestLabel')
-          }
-          onPress={() => {
-            router.push('/account');
-          }}
+          icon="sliders"
+          label={t('onboarding.profileEdit')}
+          onPress={openPreferences}
           last
         />
       </ListGroup>
-      <PlacementEntry />
-      <Button
-        variant="secondary"
-        label={t('onboarding.profileEdit')}
-        onPress={() => {
-          router.push('/preferences');
-        }}
-      />
-      {auth.session ? (
-        <Button
-          variant="ghost"
-          size="medium"
-          label={t('auth.signOut')}
-          disabled={busy}
-          onPress={() => {
-            void logout();
-          }}
-        />
-      ) : null}
-      {error ? (
-        <AppText role="alert" tone="danger">
-          {t('auth.signOutError')}
-        </AppText>
-      ) : null}
       <DeviceStatus />
-    </>
+    </Section>
   );
 }

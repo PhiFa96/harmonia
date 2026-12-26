@@ -415,18 +415,26 @@ export const enUS = {
   review: {
     title: 'Review',
     intro: 'Refresh what you have learned. Your answers determine when it comes up again.',
+    emptyTitle: 'All caught up',
     empty: 'Nothing is due right now. Keep learning or check back later.',
+    newTitle: 'Nothing to review yet',
     new: 'After your first lessons, learned skills and knowledge cards will appear here.',
     due: '$t(review.dueSkills, {"count": {{skills}}}) and $t(review.dueCards, {"count": {{cards}}}) are due.',
     dueSkills_one: '{{count}} skill',
     dueSkills_other: '{{count}} skills',
     dueCards_one: '{{count}} knowledge card',
     dueCards_other: '{{count}} knowledge cards',
+    onlySkills_one: '{{count}} skill is due.',
+    onlySkills_other: '{{count}} skills are due.',
+    onlyCards_one: '{{count}} knowledge card is due.',
+    onlyCards_other: '{{count}} knowledge cards are due.',
     open: 'See reviews',
     skillsTitle: 'Due skills',
     skillsStart: 'Review skills',
     cardsTitle: 'Due knowledge cards',
+    cardsStart: 'Review knowledge cards',
     cardOpen: 'Open card: {{title}}',
+    nextCard: 'Next card',
     recall:
       'What do you remember about this? Try recalling it yourself first. Then reveal the explanation and example.',
     reveal: 'Reveal explanation',
@@ -512,8 +520,10 @@ export const enUS = {
   },
   legal: {
     title: 'Legal information',
+    footer: 'Legal & imprint',
     preparation:
       'Harmonia is still in preparation. Reviewed legal documents and operator details must be ready before publication.',
+    pending: 'Not available yet',
     withdrawal: 'Withdrawal information',
     aiTitle: 'About the AI tutor',
     aiBody:
@@ -522,6 +532,11 @@ export const enUS = {
 
   paywall: {
     title: 'Compare subscriptions',
+    headline: 'Learn as much as you like',
+    ready: 'You are all set',
+    readyTitle: 'All set',
+    readyBody: 'Your first lesson is waiting. All lessons in levels 1 and 2 are free.',
+    period: 'Billing period',
     energy: 'Learning energy',
     unlimited: 'Unlimited learning energy',
     remaining: '{{count}} of {{total}} energy points',
@@ -541,7 +556,7 @@ export const enUS = {
     reason_tutor: 'The AI tutor is included in Premium and Max and has its own allowance.',
     skip: 'Continue for free',
     close: 'Back to learning',
-    course_free: 'Published foundations through level 2',
+    course_free: 'Published foundations through level\u00A02',
     course_premium: 'All published course levels',
     course_max: 'All published course levels',
     energyLimited: 'Learning energy refills over time',
@@ -568,6 +583,7 @@ export const enUS = {
     email: 'Contract email address',
     contract: 'Contract identifier (optional)',
     product: 'Which web subscription?',
+    kind: 'Type of cancellation',
     ordinary: 'Ordinary cancellation',
     extraordinary: 'Extraordinary cancellation',
     withdrawal: 'Withdrawal',
@@ -862,13 +878,18 @@ export const enUS = {
     goalRemaining: '{{xp}} XP left to reach your daily goal.',
     series_one: '{{count}} learning day in a row',
     series_other: '{{count}} learning days in a row',
-    longest_one: 'Longest streak: {{count}} learning day',
-    longest_other: 'Longest streak: {{count}} learning days',
-    stock: 'Streak protection: {{available}} of 2 in reserve',
+    stock: '{{available}} of 2 in reserve',
     nextFreeze_one: '{{count}} successful learning day until your next free protection.',
     nextFreeze_other: '{{count}} successful learning days until your next free protection.',
     coins_one: '{{count}} coin',
     coins_other: '{{count}} coins',
+    protection: 'Streak protection',
+    stat_series_one: 'day in a row',
+    stat_series_other: 'days in a row',
+    stat_longest: 'Longest streak',
+    stat_xp: 'Total XP',
+    stat_coins_one: 'coin',
+    stat_coins_other: 'coins',
     buyFreeze: 'Buy streak protection for {{cost}} coins',
     buyError: 'The protection could not be purchased. Check your balance and available reserve.',
     estimated: 'Calculated on this device. Your account confirms XP and coins after syncing.',
@@ -940,7 +961,10 @@ export const enUS = {
   },
   content: contentMessages['en-US'],
   flow: {
-    mix: '{{newCount}} questions on the current material and {{repeatCount}} review questions.',
+    mixNew_one: '{{count}} question on the current material',
+    mixNew_other: '{{count}} questions on the current material',
+    mixRepeat_one: '{{count}} review question',
+    mixRepeat_other: '{{count}} review questions',
     newMaterial: 'Current material',
     repetition: 'Reinforce what you know',
     errorPractice: 'Practice mistakes with a new variation',
@@ -968,20 +992,21 @@ export const enUS = {
   placement: {
     title: 'Placement test',
     open: 'View placement',
-    offer: 'Find a suitable starting point. Take or repeat the test whenever you like.',
+    offer: 'Already know some music theory? Find your starting point.',
     requested: 'Your test is ready. Find your starting point now.',
     unavailable:
       'The placement test needs reviewed course exercises. None are available in this app version yet. You can practice freely meanwhile.',
     intro:
       '15–25 tasks sample the key skills in levels 1–2. Difficulty adapts to your answers in each subject area.',
-    rules:
-      'No time limit. Pause or finish early whenever you like. Hints help you but do not count as independent answers. Skip listening tasks without a penalty. The test awards no XP.',
+    ruleTime: 'No time limit. Pause or finish early whenever you like.',
+    ruleHints: 'Hints help you but do not count as independent answers.',
+    ruleHearing: 'Skip listening tasks without a penalty.',
+    ruleXp: 'The test awards no XP.',
     start: 'Start test',
     restart: 'Start again with the current tasks',
     retake: 'Repeat placement test',
     resume: 'Continue test',
     paused: 'Your unfinished test is saved. Continue where you left off.',
-    savedResult: 'Your last placement is saved. View the results or take another test.',
     viewResult: 'View result',
     progress: 'Task {{current}} · at most {{max}}',
     progressLabel: 'Placement test progress',
@@ -1004,22 +1029,22 @@ export const enUS = {
     partialBody:
       'You finished the test early. This sample is too small to skip units. Recommendations start with the basics.',
     summary:
-      '{{answered}} answered · {{correct}} independently correct · {{assisted}} with help · {{skipped}} skipped',
+      '{{answered}}\u00a0answered · {{correct}}\u00a0independently\u00a0correct · {{assisted}}\u00a0with\u00a0help · {{skipped}}\u00a0skipped',
     estimateHint:
       'An estimate from a few tasks, not a qualification or proof of every skill. Level 2 is the ceiling of this test.',
     notRated: 'Not enough evidence to estimate a level',
     foundation: 'Basic skills not yet reliably demonstrated',
     level: 'Estimated level: {{level}}',
     areaEvidence:
-      '{{independent}} independently answered · {{correct}} correct · {{assisted}} with help · {{skipped}} skipped',
+      '{{independent}}\u00a0independently\u00a0answered · {{correct}}\u00a0correct · {{assisted}}\u00a0with\u00a0help · {{skipped}}\u00a0skipped',
     uncertain: 'The sample is small or inconsistent. Reviewing the basics is recommended here.',
     startPoint: 'Starting point: {{title}}',
     startLearning: 'Continue learning here',
     startNamed: 'Continue learning: {{title}}',
     testedHint:
       'Units estimated as tested remain available for optional practice. They do not count as completed lessons.',
-    testedUnit: 'Tested · {{title}} · optional review',
-    prerequisite: 'Helpful foundation first: {{title}}',
+    testedUnit: 'Tested',
+    prerequisite: 'First',
     overallStart: 'Recommended first step',
   },
   onboarding: {
@@ -1041,6 +1066,10 @@ export const enUS = {
     saveError:
       'Your latest preferences have not been saved yet. Try again; they remain visible here.',
     saving: 'Saving your preferences …',
+    claim: 'Music theory you\u00a0can\u00a0hear.',
+    stageLabel: 'Scale to try out',
+    stageHint: 'Tap a note',
+    stageNote: 'Play {{note}}',
     languageTitle: 'Music starts with you.',
     languageBody: 'Choose your language. You will try your first question in a moment.',
     languageDevice: 'Same as device',
@@ -1075,7 +1104,7 @@ export const enUS = {
       'Find the test in Learn and Profile whenever you like. Only the test changes your estimated level.',
     dailyTitle: 'A small daily habit',
     dailyBody:
-      'Choose your daily goal. Experience points (XP) will be awarded for solved questions later.',
+      'Choose your daily goal. You earn experience points (XP) for the questions you solve.',
     dailyOption: '{{count}} XP a day',
     dailyHint: 'You can adjust your goal to fit your day at any time.',
     remindersTitle: 'Learn in your own rhythm',
@@ -1104,9 +1133,8 @@ export const enUS = {
     account_emailBody: 'A code confirms your address; a new account is created automatically.',
     ageConfirmed: 'I am at least 16 years old',
     localProgress:
-      'Your learning progress is currently saved on this device. An account does not yet sync it to other devices.',
-    profileTitle: 'Your learning setup',
-    profileSummary: '{{goal}} · {{experience}}',
+      'As a guest, your learning progress stays on this device. With an account, you will find it on your other devices too.',
+    profileSummary: '{{goal}}\u00a0· {{experience}}',
     profileEdit: 'Adjust learning goals',
     profileRestart: 'Review setup again',
     profileDaily: 'Daily goal',
@@ -1121,8 +1149,6 @@ export const enUS = {
     signedIn: 'Signed in: {{email}}',
     signedOut: 'Currently signed out',
     accountOpen: 'Sign in by email',
-    learnWelcome: 'Your learning setup is ready.',
-    learnPreference: 'Your goal: {{goal}} · {{count}} XP a day',
     learnPlacement: 'Your placement preference is saved. Start the test from your learning area.',
     editTitle: 'Your learning goals',
     editBody: 'Changes take effect immediately and are saved on this device.',
@@ -1959,9 +1985,6 @@ export const enUS = {
     type_KNOWLEDGE_MC: 'Knowledge question',
     type_MATCH: 'Match concepts',
     type_ORDER: 'Build a sequence',
-    orderMoveUp: 'Move up',
-    orderMoveDown: 'Move down',
-    orderRemoveItem: 'Remove',
     question_KNOWLEDGE_MC: 'Which concept matches this explanation? {{definition}}',
     question_MATCH:
       'Match each concept with its explanation. Each explanation belongs to exactly one concept.',
@@ -2038,11 +2061,10 @@ export const enUS = {
     pulseSolution:
       '{{pattern}} Tap every click once. The accented 1 is no longer than other beats.',
     pulsePattern: 'Beats after recording starts: {{times}} ms.',
-    pulseTapHint:
-      'Tap every click. With a keyboard, press Space or Enter on this button. Holding a key counts once.',
-    pulseWindow:
-      'Timing window: ±{{tolerance}} ms. Tap onsets are measured, not how long you hold the button.',
-    pulseTarget: 'Beat {{index}}: {{time}} ms',
+    pulseTapHint: 'Tap the key on every click. Holding it counts once.',
+    pulseTapKeysHint: 'Tap the key on every click, or press the space bar. Holding it counts once.',
+    pulseWindow: 'A tap within {{tolerance}} ms of the click is a match.',
+    pulseTarget: 'Beat {{index}}',
     knowledgeRaises: 'Raises a natural note by {{distance}}.',
     knowledgeLowers: 'Lowers a natural note by {{distance}}.',
     knowledgeNatural: 'Cancels an existing alteration and restores the natural pitch of the note.',
@@ -2089,24 +2111,29 @@ export const enUS = {
     matchUnset: 'not matched yet',
     matchFilled: '{{count}} of {{total}} concepts matched.',
     matchClear: 'Clear match',
-    matchInstruction:
-      'Choose a concept, then an explanation. Choosing an explanation that is already used clears its previous match.',
+    orderEnd_noteValues_low: 'shortest value',
+    orderEnd_noteValues_high: 'longest value',
+    orderEnd_pitches_low: 'lowest note',
+    orderEnd_pitches_high: 'highest note',
+    orderEnd_periods_low: 'earliest period',
+    orderEnd_periods_high: 'latest period',
     orderChoices: 'Available items',
     orderAnswer: 'Your sequence',
-    orderEmpty: 'Choose the first item from the options.',
     orderFilled: '{{count}} of {{total}} items ordered.',
     orderPosition: 'Position {{index}}: {{value}}',
     orderUp: 'Move {{value}} up',
     orderDown: 'Move {{value}} down',
     orderRemove: 'Remove {{value}}',
-    orderInputHint:
-      'Choose the items in your preferred order. Use the buttons to move or remove them.',
     title: 'Read and hear music',
     intro:
       'Practice note names and intervals. Choose an answer and check it. Hints guide you step by step.',
     start: 'Start practice set',
     restart: 'Start a new practice set',
     noteInput: 'Try notation and piano input',
+    noteInputIntro: 'Place a note on the $t(glossary:staff_one) or play the on-screen keyboard.',
+    menuIntro: 'Refresh what you have learned or pick a topic.',
+    topics: 'Choose a topic',
+    later: 'After your first lessons',
     constructionStart: 'Enter notes and build intervals',
     chooseSet: 'Choose practice set',
     rhythmStart: 'Practice rhythm and meter',
@@ -2159,7 +2186,7 @@ export const enUS = {
     rhythmMode_practice: 'Practice',
     rhythmMode_test: 'Test run',
     rhythmPracticeIntro:
-      'Practice the same $t(glossary:measure_one) without being graded. The test run then starts at the original tempo. Practice counts as help for this question. At a slower tempo the timing window can be wider than in the test run.',
+      'Practice the $t(glossary:measure_one) without scoring, slower if you like. Practicing counts as help for this question.',
     rhythmPracticeTempo: '{{bpm}} BPM ({{percent}}%)',
     rhythmSlower: 'Slower −5',
     rhythmFaster: 'Faster +5',
@@ -2185,17 +2212,24 @@ export const enUS = {
     rhythmRetry: 'Record again',
     rhythmCancel: 'Cancel recording',
     rhythmTap: 'Tap now',
-    rhythmTapHint:
-      'Tap at each note onset. With a keyboard, press Space or Enter on this button. Holding a key counts once.',
+    rhythmTapHint: 'Tap the key at the start of every note. Holding it counts once.',
+    rhythmTapKeysHint:
+      'Tap the key at the start of every note, or press the space bar. Holding it counts once.',
     rhythmTapCount_one: '{{count}} tap recorded.',
     rhythmTapCount_other: '{{count}} taps recorded.',
-    rhythmWindow:
-      'Timing window: ±{{tolerance}} ms. Note onsets are measured, not how long you hold the button.',
+    rhythmTaps_one: '{{count}} tap',
+    rhythmTaps_other: '{{count}} taps',
+    rhythmWindow: 'A tap within {{tolerance}} ms of the note onset is a match.',
     rhythmPreview: 'Listen to the rhythm example',
-    rhythmTarget: 'Note onset {{index}}: {{time}} ms',
-    rhythmHit: 'matched, offset {{offset}} ms',
-    rhythmMiss: 'missing or outside the timing window',
+    rhythmTarget: 'Note onset {{index}}',
+    rhythmExact: 'exactly on time',
+    rhythmEarly: 'matched, {{offset}} ms early',
+    rhythmLate: 'matched, {{offset}} ms late',
+    rhythmMiss: 'missed',
     rhythmExtras: 'Extra taps: {{times}} ms.',
+    rhythmLaneNotes: 'Notes',
+    rhythmLaneClicks: 'Clicks',
+    rhythmLaneTaps: 'You',
     rhythmLatency:
       'Reported audio delay: {{latency}} ms; taken into account when measuring your taps.',
     chordStart: 'Recognize and write chords',
@@ -2284,10 +2318,7 @@ export const enUS = {
     chordToneEmpty: 'not placed yet',
     chordFilled: '{{count}} of 2 answer notes placed.',
     chordFilledSeventh: '{{count}} of 3 answer notes placed.',
-    chordInputHint:
-      'Choose note 2 or 3 and place it in the right $t(glossary:measure_one). The $t(glossary:bassNote_one) stays fixed on the left. The combined notation shows your $t(glossary:chord_one). You may enter the upper notes in either order.',
-    chordInputHintSeventh:
-      'Choose note 2, 3 or 4 and place it in the right $t(glossary:measure_one). The $t(glossary:bassNote_one) stays fixed. You may enter the remaining notes in any order.',
+    chordInputHint: 'Place the selected note in the right $t(glossary:measure_one).',
     tonalityStart: 'Practice scales and key signatures',
     tonalityIntro:
       'Twelve questions: identify and write major and minor scales, recognize key signatures and build them yourself.',
@@ -2329,8 +2360,7 @@ export const enUS = {
       'The required signature has {{signature}}. Read or write these notes at the beginning of the appropriate accidental sequence.',
     scaleDegree: 'Note {{index}}',
     scaleSelectDegree: 'Choose the note to edit',
-    scaleInputHint:
-      'Choose note 2 to 8. Tap and drag on the staff or use the arrow keys to set its pitch. The accidental controls change the selected note.',
+    scaleInputHint: 'Place notes 2 to 8 on the $t(glossary:staff_one).',
     scaleFilled: '{{count}} of 7 answer notes placed.',
     signatureInput: 'Choose accidentals',
     signatureSharp: '$t(glossary:sharp_one)',
@@ -2376,8 +2406,10 @@ export const enUS = {
     buildHint2:
       'The pitch distance is {{distance}}. First count the letter names in the requested direction, including the starting note. Then adjust the target note’s accidental if needed.',
     inputSolution: 'This is the solution',
-    staffInputHint:
-      'Tap the empty measure or adjust the rest with your screen reader. Drag to move your note. Choose its accidental with the controls below.',
+    staffInputHint: 'Place the note in the empty $t(glossary:measure_one).',
+    staffMoveHint: 'Drag it to move it.',
+    staffMoveKeysHint: 'Drag it or use the arrow keys to move it.',
+    notePlaced: 'Note placed.',
     back: 'Back to exercises',
     question_NOTE_NAME: 'What is this note called? Choose the name without its octave.',
     question_NOTE_NAME_octave:
@@ -2645,6 +2677,7 @@ export const enUS = {
     weaknessReason: 'Ten questions on what you still find difficult.',
     weaknessAction: 'Practice now',
     done: 'You have completed every unlocked lesson. Keep going with refreshers and free practice.',
+    doneTitle: 'All done',
   },
   lesson: {
     overview:
@@ -2667,6 +2700,7 @@ export const enUS = {
     home: 'Back to learning',
     introProgress: 'Introduction {{current}} of {{total}}',
     introNext: 'Next introduction card',
+    introBack: 'Previous introduction card',
     example: 'Sound example',
     chooseExample: 'Choose an example',
     progressLabel: 'Lesson progress',
@@ -2682,6 +2716,7 @@ export const enUS = {
     reviewProgressLabel: 'Review progress',
     roundEnd: 'Finish round',
     complete: 'Lesson finished',
+    passed: 'Lesson complete!',
     initialResult: 'First attempt: {{correct}} of {{answered}} correct.',
     accuracy: 'First-attempt accuracy: {{value}}%.',
     reviewResult_one: 'Review: {{correct}} of {{count}} question correct.',
@@ -2772,8 +2807,15 @@ export const enUS = {
   },
   common: {
     close: 'Close',
+    back: 'Back to the previous page',
   },
   profile: {
+    yours: 'Your profile',
+    guestHint:
+      'Your progress is stored on this device only. A free account keeps it safe and lets you continue on other devices.',
+    guestAction: 'Save your progress',
+    learning: 'Learning goals',
+    account: 'Account and data',
     musicSettings: 'Music and profile',
     noteNaming: 'Note names',
     names_auto: 'Follow app language',
@@ -2820,7 +2862,7 @@ export const enUS = {
     licenses: 'Licenses',
     audioTest: 'Audio test (measurements)',
     fsrsLicense:
-      'Review scheduling: ts-fsrs 5.4.2 © 2026 Open Spaced Repetition, MIT License. Full license text under Legal & information.',
+      'Review scheduling: ts-fsrs 6.0.1 © 2026 Open Spaced Repetition, MIT License. Full license text under Legal & information.',
     bravuraLicense:
       'Music font Bravura © Steinberg Media Technologies GmbH, SIL Open Font License 1.1',
     figtreeLicense:
@@ -2835,6 +2877,8 @@ export const enUS = {
   path: {
     title: 'Your learning path',
     overview: '{{completed}} of {{total}} units passed · {{tested}} estimated by placement',
+    overviewUnits: '{{completed}} of {{total}} units passed',
+    progress: 'Course progress',
     rule: 'To pass: at least {{percent}}% correct first-attempt answers. Hints 1–2 are allowed; revealed solutions and skipped tasks do not count as correct.',
     loading: 'Loading your learning path…',
     loadError:
@@ -2851,14 +2895,17 @@ export const enUS = {
     areas: 'Learning area',
     allAreas: 'All areas',
     areaHint: 'You can switch areas at any time. Prerequisites may come from other areas.',
+    levels: 'Choose a level',
     allLevels: 'All levels',
+    allLevelsShort: 'All',
     level: 'Level {{level}}',
-    unitPosition: 'Unit {{count}} · Level {{level}}',
     status_locked: 'Locked',
     status_open: 'Open',
     status_completed: 'Passed',
     status_tested: 'Estimated by placement',
     unitProgress: 'Passed lessons',
+    lessonCount_one: '{{count}} lesson',
+    lessonCount_other: '{{count}} lessons',
     lessonProgress: '{{completed}} of {{total}} lessons passed',
     testedHint:
       'Available through your placement estimate. You can practice these lessons at any time; they count as passed only after a passing attempt.',
@@ -2872,8 +2919,6 @@ export const enUS = {
       'Choose an unlocked lesson. You do not need to pass the other lessons in this unit first. Any missing prerequisites are listed with each lesson.',
     independentLessonLocked:
       'This lesson is still locked. First pass its prerequisites in your learning path. You do not need to pass the other lessons in this unit.',
-    showLessons: 'Show lessons',
-    hideLessons: 'Hide lessons',
     showNamed: 'Show lessons in {{title}}',
     hideNamed: 'Hide lessons in {{title}}',
     lessonLocked:
@@ -2922,6 +2967,15 @@ export const enUS = {
     sheetTitle: 'Appearance',
     sheetText:
       'Choices or details go here. Close with the button, by tapping outside or with Back.',
+    brand: 'Brand',
+    symbols: 'Icons',
+    stages: 'Violet stages',
+    inputs: 'Inputs',
+    tiles: 'Stats and chips',
+    sampleStreak: 'day streak',
+    sampleGoal: 'Daily goal',
+    sampleXp: 'total XP',
+    celebrate: 'Celebrate',
   },
   analytics: {
     choiceTitle: 'Optional usage statistics',
@@ -2931,6 +2985,10 @@ export const enUS = {
     unavailable: 'Collection is switched off until legal approval.',
     accountOnly:
       'Guests are not tracked. The optional choice becomes available after sign-in and legal approval.',
+  },
+  startScreen: {
+    slow: 'Loading is taking longer than usual. Check your internet connection and reload the page.',
+    script: 'This app needs JavaScript. Turn it on in your browser settings.',
   },
   quality: {
     failureTitle: 'Something went wrong.',

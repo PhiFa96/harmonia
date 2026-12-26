@@ -3,7 +3,7 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { recordPage } from '../../tools/storefront/record.mjs';
 import { locales } from '../../tools/storefront/model.mjs';
-import { onboard, expandFirstLesson, startLesson } from '../web/helpers.mjs';
+import { copy, onboard, expandFirstLesson, startLesson } from '../web/helpers.mjs';
 for (const locale of locales)
   test(locale + ' genuine guest app reference media', async ({ browser }) => {
     const output = process.env.HARMONIA_STORE_CAPTURE_DIR;
@@ -36,6 +36,8 @@ for (const locale of locales)
       };
       await shot('learning-path');
       await expandFirstLesson(page, locale);
+      // The lesson page loads on demand; an immediate picture would be blank.
+      await page.getByRole('button', { name: copy(locale).intro, exact: true }).waitFor();
       await shot('introduction');
       await startLesson(page, locale);
       await shot('exercise');

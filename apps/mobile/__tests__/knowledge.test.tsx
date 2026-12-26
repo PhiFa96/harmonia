@@ -113,7 +113,7 @@ describe('Wissensfragen in der App', () => {
     expect(screen.getByText('1 von 3 Begriffen zugeordnet.')).toBeTruthy();
     expect(screen.getByTestId('match-term-0')).toHaveAccessibleName(/noch nicht zugeordnet/);
     expect(screen.getByRole('button', { name: 'Prüfen' })).toBeDisabled();
-    await fireEvent.press(screen.getByText('Zuordnung löschen'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Zuordnung löschen' }));
     expect(screen.getByText('0 von 3 Begriffen zugeordnet.')).toBeTruthy();
     await fill(item);
     expect(screen.getByRole('button', { name: 'Prüfen' })).not.toBeDisabled();
@@ -131,7 +131,7 @@ describe('Wissensfragen in der App', () => {
     expect(screen.getByTestId('match-term-2')).toHaveAccessibleName(/, richtig$/);
     for (let index = 0; index < 3; index++)
       expect(screen.getByTestId(`match-term-${String(index)}`)).toBeDisabled();
-    expect(screen.queryByText('Zuordnung löschen')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Zuordnung löschen' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Prüfen' })).toBeNull();
   });
   it('Reihenfolge verlangt alle Angaben; Verschieben und Entfernen ändern nur den ungewerteten Entwurf', async () => {
@@ -139,7 +139,6 @@ describe('Wissensfragen in der App', () => {
       sorted = orderedValues(item).map(orderValueId);
     await fireEvent.press(screen.getByTestId(`order-option-${required(sorted[0])}`));
     expect(screen.getByTestId(`order-option-${required(sorted[0])}`)).toBeDisabled();
-    expect(screen.getByTestId('order-up-0')).toHaveTextContent('Nach oben');
     expect(screen.getByTestId('order-up-0')).toHaveAccessibleName(
       `${choiceLabel(item, required(sorted[0]), 'de')} nach oben`,
     );
@@ -147,11 +146,11 @@ describe('Wissensfragen in der App', () => {
     await fireEvent.press(screen.getByTestId(`order-option-${required(sorted[1])}`));
     await fireEvent.press(screen.getByTestId('order-down-0'));
     expect(
-      screen.getByText(`Position 1: ${choiceLabel(item, required(sorted[1]), 'de')}`),
+      screen.getByLabelText(`Position 1: ${choiceLabel(item, required(sorted[1]), 'de')}`),
     ).toBeTruthy();
     await fireEvent.press(screen.getByTestId('order-up-1'));
     expect(
-      screen.getByText(`Position 1: ${choiceLabel(item, required(sorted[0]), 'de')}`),
+      screen.getByLabelText(`Position 1: ${choiceLabel(item, required(sorted[0]), 'de')}`),
     ).toBeTruthy();
     await fireEvent.press(screen.getByTestId('order-remove-1'));
     expect(screen.getByTestId(`order-option-${required(sorted[1])}`)).not.toBeDisabled();
@@ -171,8 +170,8 @@ describe('Wissensfragen in der App', () => {
     expect(screen.getAllByText('falsch')).toHaveLength(4);
     for (let index = 0; index < 4; index++)
       for (const action of ['up', 'down', 'remove'])
-        expect(screen.getByTestId(`order-${action}-${String(index)}`)).toBeDisabled();
-    await fireEvent.press(screen.getByTestId('order-up-1'));
+        expect(screen.queryByTestId(`order-${action}-${String(index)}`)).toBeNull();
+    for (const id of sorted) expect(screen.queryByTestId(`order-option-${id}`)).toBeNull();
     expect(screen.queryByText('Prüfen')).toBeNull();
   });
   it('Hinweise 1 und 2 grenzen ein; erst Hinweis 3 erklärt alle Lösungen und bleibt als Hilfe gezählt', async () => {

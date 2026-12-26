@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Platform, ScrollView, View } from 'react-native';
+import { Platform } from 'react-native';
 import { useRouter } from 'expo-router';
 import * as Linking from 'expo-linking';
 import { useTranslation } from 'react-i18next';
 import { AppText, Button } from '@harmonia/ui/native';
-import { LAYOUT, SPACE } from '@harmonia/ui';
+import { SubPage } from '@/components/sub-page';
 import { finishOAuth } from '@/auth/oauth';
 import { updateOnboarding, useDeviceState } from '@/state/device';
 export default function AuthCallback() {
@@ -40,30 +40,16 @@ export default function AuthCallback() {
     if (error && Platform.OS === 'web' && window.location.search) router.replace('/auth/callback');
   }, [error, router]);
   return (
-    <ScrollView
-      contentContainerStyle={{ padding: LAYOUT.screenPadding, paddingBottom: SPACE.xxxl }}
-    >
-      <View
-        style={{
-          width: '100%',
-          maxWidth: LAYOUT.maxContentWidth,
-          alignSelf: 'center',
-          gap: SPACE.m,
-        }}
-      >
-        <AppText role="heading" aria-level={1} variant="title1">
-          {t('auth.title')}
-        </AppText>
-        <AppText aria-live="polite">{t(error ? 'auth.oauthError' : 'auth.oauthWorking')}</AppText>
-        {error ? (
-          <Button
-            label={t('auth.back')}
-            onPress={() => {
-              router.replace(device.completed ? '/account' : '/onboarding');
-            }}
-          />
-        ) : null}
-      </View>
-    </ScrollView>
+    <SubPage title={t('auth.title')}>
+      <AppText aria-live="polite">{t(error ? 'auth.oauthError' : 'auth.oauthWorking')}</AppText>
+      {error ? (
+        <Button
+          label={t('auth.back')}
+          onPress={() => {
+            router.replace(device.completed ? '/account' : '/onboarding');
+          }}
+        />
+      ) : null}
+    </SubPage>
   );
 }

@@ -1,30 +1,30 @@
 import type { GlyphName } from '@harmonia/notation';
 import { glyphMetrics } from '@harmonia/notation';
-import { RADIUS, SPACE, TOUCH } from '@harmonia/ui';
-import { useHaptics, useUiTheme } from '@harmonia/ui/native';
+import { SPACE, TOUCH } from '@harmonia/ui';
+import { useHaptics } from '@harmonia/ui/native';
 import { useTranslation } from 'react-i18next';
 import { useRef } from 'react';
+import { InputKey } from './input-key';
 import { useWebChoiceInput } from './use-web-choice-input';
 import type { ViewInstance } from 'react-native';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import Svg, { Text as SvgText } from 'react-native-svg';
 
-const SIZE = TOUCH.buttonLarge;
 /** Zeichenfläche innerhalb des 2-pt-Rands */
-const INNER = SIZE - 4;
-const FONT_SIZE = 36;
+const INNER = TOUCH.buttonMedium - 4;
+const FONT_SIZE = 34;
 
 /**
  * Zeichen und senkrechte Lage: Bravura setzt Versetzungszeichen auf die Grundlinie wie im Notensystem.
- * Damit sie im Knopf mittig stehen, wird die Grundlinie um die Mitte der SMuFL-Box verschoben
+ * Damit sie auf der Taste mittig stehen, wird die Grundlinie um die Mitte der SMuFL-Box verschoben
  * (1 Notenlinienabstand = ein Viertel der Schriftgröße).
  */
-function glyph(name: GlyphName): { readonly text: string; readonly baseline: number } {
+function glyph(name: GlyphName) {
   const { codepoint, bBoxNE, bBoxSW } = glyphMetrics(name);
-  const center = (bBoxNE[1] + bBoxSW[1]) / 2;
   return {
     text: String.fromCodePoint(codepoint),
-    baseline: INNER / 2 + (center * FONT_SIZE) / 4,
+    center: (bBoxNE[1] + bBoxSW[1]) / 8,
+    width: bBoxNE[0] / 4,
   };
 }
 
@@ -37,6 +37,45 @@ const ACCIDENTALS = [
   { alter: 2, ...glyph('accidentalDoubleSharp'), term: 'glossary:doubleSharp' },
 ] as const;
 
+/** Ein Versetzungszeichen aus der Notenschrift, auf einer Taste genau mittig. */
+export function AccidentalGlyph({
+  alter,
+  color,
+  size = FONT_SIZE,
+  width,
+}: {
+  readonly alter: number;
+  readonly color: string;
+  /** Schriftgröße; ein Notenlinienabstand ist ein Viertel davon. */
+  readonly size?: number;
+  /** Breite der Zeichenfläche; Standard: so breit wie das Zeichen */
+  readonly width?: number;
+}) {
+  const sign = ACCIDENTALS.find((entry) => entry.alter === alter);
+  if (!sign) return null;
+  const box = width ?? Math.ceil(sign.width * size) + 2;
+  return (
+    <View aria-hidden>
+      <Svg width={box} height={INNER}>
+        <SvgText
+          // x/y sind bei Text die Position der Grundlinie (keine Verschiebung); die Typen
+          // von react-native-svg markieren sie fälschlich als veraltet (wie in score-view.tsx)
+          // eslint-disable-next-line @typescript-eslint/no-deprecated
+          x={box / 2}
+          // eslint-disable-next-line @typescript-eslint/no-deprecated
+          y={INNER / 2 + sign.center * size}
+          textAnchor="middle"
+          fontFamily="Bravura"
+          fontSize={size}
+          fill={color}
+        >
+          {sign.text}
+        </SvgText>
+      </Svg>
+    </View>
+  );
+}
+
 interface AccidentalBarProps {
   /** Alteration der gewählten Note; undefined = keine Note gewählt (Leiste gesperrt). */
   readonly value: number | undefined;
@@ -44,32 +83,29 @@ interface AccidentalBarProps {
   readonly onChange: (alter: number) => void;
 }
 
-/** Vorzeichen-Leiste: setzt das Versetzungszeichen der gewählten Note. */
+/** Fünf Tasten von Doppel-b bis Doppelkreuz: setzen das Versetzungszeichen der gewählten Note. */
 export function AccidentalBar({ value, onChange, disabled: locked = false }: AccidentalBarProps) {
   // Beschriftung der Zeichen aus dem Glossar (Kreuz/sharp …)
   const { t } = useTranslation(['translation', 'glossary']);
-  const { colors } = useUiTheme();
   const haptics = useHaptics();
   const disabled = value === undefined || locked;
   const group = useRef<ViewInstance>(null);
-  const choose = (alter: number) => {
-    haptics.tap();
-    onChange(alter);
-  };
   useWebChoiceInput(group, {
     choices: ACCIDENTALS.map((a) => String(a.alter)),
     enabled: !disabled,
     select: (next) => {
-      choose(Number(next));
+      haptics.tap();
+      onChange(Number(next));
     },
   });
   return (
     <View ref={group} role="radiogroup" aria-label={t('practice.accidentals')} style={styles.bar}>
-      {ACCIDENTALS.map(({ alter, text, baseline, term }) => {
+      {ACCIDENTALS.map(({ alter, term }) => {
         const selected = value === alter;
         return (
-          <Pressable
+          <InputKey
             key={alter}
+            state={disabled ? 'rest' : selected ? 'selected' : 'open'}
             role="radio"
             aria-checked={selected}
             aria-disabled={disabled}
@@ -77,34 +113,12 @@ export function AccidentalBar({ value, onChange, disabled: locked = false }: Acc
             disabled={disabled}
             {...(Platform.OS === 'web' ? { tabIndex: !disabled && selected ? 0 : -1 } : {})}
             onPress={() => {
-              choose(alter);
+              onChange(alter);
             }}
-            style={[
-              styles.button,
-              {
-                borderColor: selected ? colors.primary : colors.border,
-                backgroundColor: selected ? colors.primarySoft : colors.surface,
-              },
-              disabled && styles.disabled,
-            ]}
+            style={styles.key}
           >
-            <Svg width={INNER} height={INNER}>
-              <SvgText
-                // x/y sind bei Text die Position der Grundlinie (keine Verschiebung); die Typen
-                // von react-native-svg markieren sie fälschlich als veraltet (wie in score-view.tsx)
-                // eslint-disable-next-line @typescript-eslint/no-deprecated
-                x={INNER / 2}
-                // eslint-disable-next-line @typescript-eslint/no-deprecated
-                y={baseline}
-                textAnchor="middle"
-                fontFamily="Bravura"
-                fontSize={FONT_SIZE}
-                fill={colors.text}
-              >
-                {text}
-              </SvgText>
-            </Svg>
-          </Pressable>
+            {(look) => <AccidentalGlyph alter={alter} color={look.text} width={INNER} />}
+          </InputKey>
         );
       })}
     </View>
@@ -112,14 +126,6 @@ export function AccidentalBar({ value, onChange, disabled: locked = false }: Acc
 }
 
 const styles = StyleSheet.create({
-  bar: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: SPACE.s + 2 },
-  button: {
-    width: SIZE,
-    height: SIZE,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: RADIUS.control,
-    borderWidth: 2,
-  },
-  disabled: { opacity: 0.5 },
+  bar: { flexDirection: 'row', gap: SPACE.s },
+  key: { flex: 1, minWidth: TOUCH.min, minHeight: TOUCH.buttonMedium },
 });

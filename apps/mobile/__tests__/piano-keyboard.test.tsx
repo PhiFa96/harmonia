@@ -235,6 +235,24 @@ describe('Bildschirm-Klaviatur', () => {
     expect(onPitch).toHaveBeenLastCalledWith(des);
   });
 
+  it('passt der Ausschnitt ganz in die Breite, entfallen die Knöpfe zum Verschieben', async () => {
+    const onPitch = jest.fn();
+    await render(ui({ onPitch, fixedRange: { first: 60, last: 71 } }));
+    expect(screen.getByText('Verschieben')).toBeTruthy();
+    let scroller = screen.getByTestId('piano-canvas').parent;
+    while (scroller && !scroller.props['onLayout']) scroller = scroller.parent;
+    if (!scroller) throw new Error('Scrollbereich der Klaviatur fehlt');
+    await fireEvent(scroller, 'layout', {
+      nativeEvent: { layout: { x: 0, y: 0, width: 350, height: 200 } },
+    });
+    expect(screen.queryByText('Verschieben')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Tiefer' })).toBeNull();
+    expect(screen.getByText('Anpassen')).toBeTruthy();
+    // Sieben weiße Tasten auf 350 Punkten: Jede ist 50 breit, die dritte beginnt bei 100.
+    await touches('responderGrant', [{ id: '1', x: 105, y: 150 }]);
+    expect(onPitch).toHaveBeenLastCalledWith(E4);
+  });
+
   it('Verschieben beendet Töne und überlässt die Geste dem ScrollView', async () => {
     await render(ui());
     await touches('responderGrant', [{ id: '1', x: 20, y: 170 }]);

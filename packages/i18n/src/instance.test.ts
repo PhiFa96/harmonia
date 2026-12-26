@@ -70,12 +70,14 @@ describe('i18next-Instanz', () => {
     }
     expect(createI18n('en-US').t('piano.settings')).toBe('Customize');
     expect(createI18n('en-GB').t('piano.settings')).toBe('Customise');
-    expect(createI18n('de').t('exercise.rhythmPracticeIntro')).toContain('denselben Takt');
-    expect(createI18n('en-US').t('exercise.rhythmPracticeIntro')).toMatch(
-      /^Practice the same measure without being graded\./,
+    expect(createI18n('de').t('exercise.rhythmPracticeIntro')).toBe(
+      'Übe den Takt ohne Wertung, gern langsamer. Üben zählt als Hilfe für diese Aufgabe.',
+    );
+    expect(createI18n('en-US').t('exercise.rhythmPracticeIntro')).toBe(
+      'Practice the measure without scoring, slower if you like. Practicing counts as help for this question.',
     );
     expect(createI18n('en-GB').t('exercise.rhythmPracticeIntro')).toBe(
-      'Practise the same bar without being graded. The test run then starts at the original tempo. Practice counts as help for this question. At a slower tempo the timing window can be wider than in the test run.',
+      'Practise the bar without scoring, slower if you like. Practising counts as help for this question.',
     );
   });
 
@@ -106,10 +108,10 @@ describe('i18next-Instanz', () => {
     }
   });
 
-  it('Septakkord-Eingabehinweis verwendet Glossarbegriffe (measure/bar)', () => {
-    expect(createI18n('en-US').t('exercise.chordInputHintSeventh')).toContain('right measure');
-    expect(createI18n('en-GB').t('exercise.chordInputHintSeventh')).toContain('right bar');
-    expect(createI18n('de').t('exercise.chordInputHintSeventh')).toContain('rechten Takt');
+  it('Akkord-Eingabehinweis verwendet Glossarbegriffe (measure/bar)', () => {
+    expect(createI18n('en-US').t('exercise.chordInputHint')).toContain('right measure');
+    expect(createI18n('en-GB').t('exercise.chordInputHint')).toContain('right bar');
+    expect(createI18n('de').t('exercise.chordInputHint')).toContain('rechten Takt');
   });
 
   it('en-US verwendet amerikanische, en-GB britische Schreibung (practice/practise)', () => {

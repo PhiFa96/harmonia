@@ -25,6 +25,7 @@ import type {
 import type { LessonAttempt } from '../storage/lesson-repository.ts';
 import type { StoredLearningEvent } from '../storage/learning-repository.ts';
 import { GUEST_SCOPE } from '../storage/learning-repository.ts';
+import { currentStep, lastLessonId } from './current-step.ts';
 import { getLearningRepository } from '../storage/learning.ts';
 import { getLessonRepository } from '../storage/lessons.ts';
 import { useDeviceState } from './device.ts';
@@ -110,13 +111,28 @@ function derive(rows: readonly StoredLearningEvent[]) {
   );
   return { path: learningPath(catalogue, progress, placements.at(-1)?.tested ?? []), outdated };
 }
+/** Neuer Lernstand. Geht es in einer anderen Einheit weiter, klappt sie auf und die geschafften zu. */
+function present(rows: readonly StoredLearningEvent[]) {
+  const derived = derive(rows);
+  const { path: before, rows: earlier, expanded } = useLearningState.getState();
+  const next = currentStep(derived.path, lastLessonId(rows))?.unitId;
+  if (next === undefined || next === currentStep(before, lastLessonId(earlier))?.unitId)
+    return derived;
+  const completed = new Set(
+    derived.path.filter((unit) => unit.status === 'completed').map((unit) => unit.id),
+  );
+  return {
+    ...derived,
+    expanded: [...new Set([...expanded.filter((id) => !completed.has(id)), next])],
+  };
+}
 async function refresh(expected = scope()) {
   const state = useLearningState.getState();
   const repo = state.memory ? null : await getLearningRepository();
   const rows = repo ? await repo.list(expected) : state.rows;
   const reviews = repo ? await repo.reviews(expected) : state.reviews;
   if (expected !== scope()) return;
-  useLearningState.setState({ ...derive(rows), rows, reviews, scope: expected, phase: 'ready' });
+  useLearningState.setState({ ...present(rows), rows, reviews, scope: expected, phase: 'ready' });
 }
 function serialize<T>(fn: () => Promise<T>): Promise<T> {
   const work = queue.catch(() => undefined).then(fn);
@@ -241,7 +257,7 @@ export async function recordLearningEvent(
           pending: false,
         },
       ];
-      useLearningState.setState({ rows, ...derive(rows) });
+      useLearningState.setState({ rows, ...present(rows) });
     } else {
       await (await getLearningRepository()).save(owner, event);
       await refresh(owner);
@@ -278,7 +294,7 @@ export function startTemporaryLearning() {
     drafts: {},
     reviews: null,
     ratings: null,
-    ...derive([]),
+    ...present([]),
     sync: 'guest',
   });
   subscribe();

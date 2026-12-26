@@ -46,7 +46,8 @@ export const enGB = {
   },
   content: contentMessages['en-GB'],
   flow: {
-    mix: '{{newCount}} questions on the current material and {{repeatCount}} revision questions.',
+    mixRepeat_one: '{{count}} revision question',
+    mixRepeat_other: '{{count}} revision questions',
     errorPractice: 'Practise mistakes with a new variation',
   },
   learn: {
@@ -121,7 +122,7 @@ export const enGB = {
     cadence_half: 'Imperfect cadence (I–V)',
     cadence_deceptive: 'Interrupted cadence (V–vi)',
     rhythmPracticeIntro:
-      'Practise the same $t(glossary:measure_one) without being graded. The test run then starts at the original tempo. Practice counts as help for this question. At a slower tempo the timing window can be wider than in the test run.',
+      'Practise the $t(glossary:measure_one) without scoring, slower if you like. Practising counts as help for this question.',
     // Stufe 2: britische Fachwörter in neuen Quellenaufgaben.
     'contextQuestion_crossbar-duration':
       'How many crotchet values does the first pitch last across the bar line?',
@@ -229,8 +230,6 @@ export const enGB = {
     type_CHORD_IDENTIFY: 'Recognise $t(glossary:chord_other)',
     question_INTERVAL_BUILD:
       'Write the second note: {{interval}} from {{from}}. Place it in the empty second bar.',
-    staffInputHint:
-      'Tap the empty bar or adjust the rest with your screen reader. Drag to move your note. Choose its accidental with the controls below.',
   },
   lesson: {
     scrollKeyboardExample:

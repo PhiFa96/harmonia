@@ -1,19 +1,26 @@
 import { useRef, useState } from 'react';
-import { Linking, Platform, ScrollView, Share, StyleSheet, TextInput, View } from 'react-native';
-import { Stack } from 'expo-router';
+import { Linking, Platform, Share, StyleSheet } from 'react-native';
 import { randomUUID } from 'expo-crypto';
 import { useTranslation } from 'react-i18next';
-import { LAYOUT, RADIUS, SPACE } from '@harmonia/ui';
-import { AppText, Button, Card, useUiTheme } from '@harmonia/ui/native';
+import { SPACE } from '@harmonia/ui';
+import { AppText, Button, Card, Segments, TextField } from '@harmonia/ui/native';
 import { cancellationBodySchema, cancellationReceiptSchema } from '@harmonia/content';
 import type { CancellationBody } from '@harmonia/content';
 import { configuredAuth } from '@/auth/config';
+import { OnboardingChoices } from '@/components/onboarding-choices';
+import { Section } from '@/components/section';
+import { SubPage } from '@/components/sub-page';
+import { SummaryRows } from '@/components/summary-rows';
 import { legalConfig } from '@/legal/config';
 import { useLocale } from '@/i18n';
+
+const TIERS = ['premium', 'max'] as const;
+const KINDS = ['ordinary', 'extraordinary'] as const;
+
+/** Kündigung nach § 312k BGB ohne Anmeldung: Angaben, Übersicht, „Jetzt kündigen“, Eingangsbeleg */
 export default function CancellationScreen() {
   const { t } = useTranslation(),
-    locale = useLocale(),
-    { colors } = useUiTheme();
+    locale = useLocale();
   const [form, setForm] = useState<CancellationBody>({
     name: '',
     email: '',
@@ -109,134 +116,129 @@ export default function CancellationScreen() {
       });
   };
   const input = (key: 'name' | 'email' | 'contract' | 'reason' | 'date') => (
-    <View style={styles.field} key={key}>
-      <AppText>{t(`cancellation.${key}`)}</AppText>
-      <TextInput
-        accessibilityLabel={t(`cancellation.${key}`)}
-        value={key === 'date' && form.date === 'earliest' ? '' : form[key]}
-        placeholder={key === 'date' ? t('cancellation.earliest') : undefined}
-        onChangeText={(value) => {
-          change(key, value);
-        }}
-        maxLength={key === 'reason' ? 2000 : key === 'name' ? 200 : 256}
-        keyboardType={key === 'email' ? 'email-address' : 'default'}
-        autoCapitalize={key === 'email' ? 'none' : 'sentences'}
-        multiline={key === 'reason'}
-        style={[
-          styles.input,
-          { borderColor: colors.borderStrong, color: colors.text, backgroundColor: colors.surface },
-        ]}
-      />
-    </View>
+    <TextField
+      key={key}
+      label={t(`cancellation.${key}`)}
+      value={key === 'date' && form.date === 'earliest' ? '' : form[key]}
+      {...(key === 'date'
+        ? { hint: t('cancellation.dateBody'), placeholder: t('cancellation.earliest') }
+        : {})}
+      onChangeText={(value) => {
+        change(key, value);
+      }}
+      maxLength={key === 'reason' ? 2000 : key === 'name' ? 200 : 256}
+      keyboardType={key === 'email' ? 'email-address' : 'default'}
+      autoCapitalize={key === 'email' ? 'none' : 'sentences'}
+      autoComplete={key === 'email' ? 'email' : key === 'name' ? 'name' : 'off'}
+      multiline={key === 'reason'}
+    />
   );
-  const privacy = legalConfig();
+  const details = (
+    <SummaryRows
+      rows={[
+        [t('cancellation.name'), form.name],
+        [t('cancellation.email'), form.email],
+        [t('cancellation.contract'), form.contract],
+        [t('cancellation.product'), t(`billing.tier_${form.tier}`)],
+        [t('cancellation.kind'), t(`cancellation.${form.kind}`)],
+        [t('cancellation.reason'), form.reason],
+        [t('cancellation.date'), form.date === 'earliest' ? t('cancellation.earliest') : form.date],
+      ]}
+    />
+  );
+  const config = legalConfig();
+  const privacyUrl = locale === 'de' ? config.privacyDe : config.privacyEn;
   return (
-    <>
-      <Stack.Screen options={{ headerShown: true, title: t('cancellation.title') }} />
-      <ScrollView contentContainerStyle={styles.container}>
-        <View style={styles.content}>
-          <AppText variant="title1">{t('cancellation.title')}</AppText>
-          <AppText>{t('cancellation.body')}</AppText>
-          {receipt ? (
-            <Card>
-              <AppText variant="title2">{t('cancellation.received')}</AppText>
-              <AppText>
-                {t('cancellation.receipt', {
-                  id: receipt.id,
-                  time: new Date(receipt.receivedAt).toLocaleString(locale),
-                })}
-              </AppText>
-              <AppText>{t('cancellation.receivedBody')}</AppText>
-              <AppText>{summary()}</AppText>
-              <Button label={t('cancellation.download')} onPress={download} />
-            </Card>
-          ) : review ? (
-            <>
-              <Card>
-                <AppText variant="title2">{t('cancellation.review')}</AppText>
-                <AppText>{summary()}</AppText>
-                <AppText>{t('cancellation.reviewBody')}</AppText>
-              </Card>
-              <Button
-                label={t('cancellation.submit')}
-                disabled={busy}
-                onPress={() => void submit()}
-              />
-              <Button
-                variant="ghost"
-                label={t('cancellation.edit')}
-                disabled={busy}
-                onPress={() => {
-                  setReview(false);
-                }}
-              />
-            </>
-          ) : (
-            <>
-              {input('name')}
-              {input('email')}
-              {input('contract')}
-              <AppText>{t('cancellation.product')}</AppText>
-              <View style={styles.buttons}>
-                {(['premium', 'max'] as const).map((tier) => (
-                  <Button
-                    key={tier}
-                    variant={form.tier === tier ? 'primary' : 'secondary'}
-                    label={t(`billing.tier_${tier}`)}
-                    onPress={() => {
-                      change('tier', tier);
-                    }}
-                  />
-                ))}
-              </View>
-              <View style={styles.buttons}>
-                {(['ordinary', 'extraordinary'] as const).map((kind) => (
-                  <Button
-                    key={kind}
-                    variant={form.kind === kind ? 'primary' : 'secondary'}
-                    label={t(`cancellation.${kind}`)}
-                    onPress={() => {
-                      change('kind', kind);
-                    }}
-                  />
-                ))}
-              </View>
-              {form.kind === 'extraordinary' ? input('reason') : null}
-              <AppText>{t('cancellation.dateBody')}</AppText>
-              <Button
-                variant="secondary"
-                label={t('cancellation.earliest')}
-                onPress={() => {
-                  change('date', 'earliest');
-                }}
-              />
-              {input('date')}
-              <Button label={t('cancellation.continue')} onPress={check} />
-            </>
-          )}
-          {error ? <AppText role="alert">{t(`cancellation.error_${error}`)}</AppText> : null}
-          {busy ? <AppText aria-live="polite">{t('cancellation.sending')}</AppText> : null}
+    <SubPage title={t('cancellation.title')} intro={t('cancellation.body')}>
+      {receipt ? (
+        <Card style={styles.card}>
+          <AppText variant="title2">{t('cancellation.received')}</AppText>
+          <AppText>
+            {t('cancellation.receipt', {
+              id: receipt.id,
+              time: new Date(receipt.receivedAt).toLocaleString(locale),
+            })}
+          </AppText>
+          <AppText>{t('cancellation.receivedBody')}</AppText>
+          {details}
+          <Button label={t('cancellation.download')} onPress={download} />
+        </Card>
+      ) : review ? (
+        <>
+          <Card style={styles.card}>
+            <AppText variant="title2">{t('cancellation.review')}</AppText>
+            {details}
+            <AppText>{t('cancellation.reviewBody')}</AppText>
+          </Card>
+          <Button label={t('cancellation.submit')} disabled={busy} onPress={() => void submit()} />
           <Button
             variant="ghost"
-            label={t('paywall.privacy')}
-            disabled={!(locale === 'de' ? privacy.privacyDe : privacy.privacyEn)}
+            label={t('cancellation.edit')}
+            disabled={busy}
             onPress={() => {
-              const url = locale === 'de' ? privacy.privacyDe : privacy.privacyEn;
-              if (url)
-                void Linking.openURL(url).catch(() => {
-                  setError('send');
-                });
+              setReview(false);
             }}
           />
-        </View>
-      </ScrollView>
-    </>
+        </>
+      ) : (
+        <>
+          <Card style={styles.card}>
+            {input('name')}
+            {input('email')}
+            {input('contract')}
+            <Section title={t('cancellation.product')}>
+              <Segments
+                label={t('cancellation.product')}
+                options={TIERS.map((tier) => ({ value: tier, label: t(`billing.tier_${tier}`) }))}
+                selected={form.tier}
+                onSelect={(tier) => {
+                  change('tier', tier);
+                }}
+              />
+            </Section>
+            <Section title={t('cancellation.kind')}>
+              <OnboardingChoices
+                label={t('cancellation.kind')}
+                options={KINDS.map((kind) => ({ value: kind, label: t(`cancellation.${kind}`) }))}
+                selected={form.kind === 'extraordinary' ? 'extraordinary' : 'ordinary'}
+                onSelect={(kind) => {
+                  change('kind', kind);
+                }}
+              />
+            </Section>
+            {form.kind === 'extraordinary' ? input('reason') : null}
+            {input('date')}
+            <Button
+              variant="secondary"
+              size="medium"
+              label={t('cancellation.earliest')}
+              selected={form.date === 'earliest'}
+              onPress={() => {
+                change('date', 'earliest');
+              }}
+            />
+          </Card>
+          <Button label={t('cancellation.continue')} onPress={check} />
+        </>
+      )}
+      {error ? (
+        <AppText role="alert" tone="danger">
+          {t(`cancellation.error_${error}`)}
+        </AppText>
+      ) : null}
+      {busy ? <AppText aria-live="polite">{t('cancellation.sending')}</AppText> : null}
+      {privacyUrl ? (
+        <Button
+          variant="ghost"
+          label={t('paywall.privacy')}
+          onPress={() => {
+            void Linking.openURL(privacyUrl).catch(() => {
+              setError('send');
+            });
+          }}
+        />
+      ) : null}
+    </SubPage>
   );
 }
-const styles = StyleSheet.create({
-  container: { flexGrow: 1, padding: LAYOUT.screenPadding },
-  content: { width: '100%', maxWidth: LAYOUT.maxContentWidth, alignSelf: 'center', gap: SPACE.m },
-  field: { gap: SPACE.s },
-  input: { borderWidth: 1, borderRadius: RADIUS.input, padding: SPACE.m },
-  buttons: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.s },
-});
+const styles = StyleSheet.create({ card: { gap: SPACE.l } });

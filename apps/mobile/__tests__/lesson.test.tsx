@@ -7,6 +7,7 @@ import {
   answerLesson,
   createLessonSession,
   currentItem,
+  exerciseFeedback,
   expectedAnswer,
   nextLessonExercise,
   skipLessonAural,
@@ -111,7 +112,7 @@ async function finish(state: LessonSession, wrong: readonly number[] = []) {
 describe('Vollständige Lektion', () => {
   it('öffnet aus Lernen die Einführung; Klang startet nur ausdrücklich und stoppt beim Kartenwechsel', async () => {
     const router = await renderRouter('./src/app', { initialUrl: '/' });
-    await fireEvent.press(screen.getByText('Lektion ansehen'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Lektion ansehen' }));
     expect(router.getPathname()).toBe('/lesson');
     expect(screen.getByText('Einführung 1 von 3')).toBeTruthy();
     expect(mockPlay).not.toHaveBeenCalled();
@@ -228,10 +229,16 @@ describe('Vollständige Lektion', () => {
     // Der zweite Klang hält den ersten an.
     expect(mockStop).toHaveBeenCalled();
     expect(item).toMatchObject({ from: correct?.[0], to: correct?.[1] });
+    // Zum Lesen der Regel macht die Begründung in der Leiste Platz.
+    const result = required(activeLessonSession(state)?.result);
+    const reason = exerciseFeedback(item, result, { locale: 'de', noteNaming: 'de' }).message;
+    expect(screen.getByText(reason)).toBeTruthy();
     await fireEvent.press(screen.getByText('Regel dazu nachlesen'));
     expect(screen.getByText('Klangbeispiel')).toBeTruthy();
+    expect(screen.queryByText(reason)).toBeNull();
     await fireEvent.press(screen.getByText('Regel schließen'));
     expect(screen.queryByText('Klangbeispiel')).toBeNull();
+    expect(screen.getByText(reason)).toBeTruthy();
     await next(state);
     expect(screen.queryByTestId('answer-diagnosis')).toBeNull();
   });
@@ -272,6 +279,7 @@ describe('Vollständige Lektion', () => {
     await start();
     expect(screen.getByText('Aufgabe 1 von 10')).toBeTruthy();
     await finish(createLessonSession(plannedLesson, SEED));
+    expect(screen.getByRole('heading', { name: 'Lektion geschafft!' })).toBeTruthy();
     expect(screen.getByText('Im Erstversuch: 10 von 10 richtig.')).toBeTruthy();
     expect(screen.queryByText('Wiederholung starten')).toBeNull();
     await waitFor(() => {
@@ -311,6 +319,8 @@ describe('Vollständige Lektion', () => {
     await fireEvent.press(screen.getByText('Gerade nicht hören'));
     state = skipLessonAural(state);
     await finish(state);
+    // Übersprungene Hörfragen zählen nicht als gelöst: beendet, aber noch nicht geschafft
+    expect(screen.getByRole('heading', { name: 'Lektion beendet' })).toBeTruthy();
     expect(screen.getByText('Im Erstversuch: 7 von 7 richtig.')).toBeTruthy();
     expect(screen.getByText('3 Hörfragen übersprungen; sie zählen nicht als Fehler.')).toBeTruthy();
     await waitFor(() => {

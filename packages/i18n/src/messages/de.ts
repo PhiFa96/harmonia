@@ -420,18 +420,26 @@ export const de = {
   review: {
     title: 'Wiederholen',
     intro: 'Frische Gelerntes auf. Deine Antworten bestimmen, wann es wieder dran ist.',
+    emptyTitle: 'Alles aufgefrischt',
     empty: 'Gerade ist nichts fällig. Lerne weiter oder schau später wieder vorbei.',
+    newTitle: 'Noch nichts zu wiederholen',
     new: 'Nach deinen ersten Lektionen findest du hier gelernte Fähigkeiten und Wissenskarten.',
     due: '$t(review.dueSkills, {"count": {{skills}}}) und $t(review.dueCards, {"count": {{cards}}}) sind fällig.',
     dueSkills_one: '{{count}} Fähigkeit',
     dueSkills_other: '{{count}} Fähigkeiten',
     dueCards_one: '{{count}} Wissenskarte',
     dueCards_other: '{{count}} Wissenskarten',
+    onlySkills_one: '{{count}} Fähigkeit ist fällig.',
+    onlySkills_other: '{{count}} Fähigkeiten sind fällig.',
+    onlyCards_one: '{{count}} Wissenskarte ist fällig.',
+    onlyCards_other: '{{count}} Wissenskarten sind fällig.',
     open: 'Wiederholungen ansehen',
     skillsTitle: 'Fällige Fähigkeiten',
     skillsStart: 'Fähigkeiten wiederholen',
     cardsTitle: 'Fällige Wissenskarten',
+    cardsStart: 'Wissenskarten wiederholen',
     cardOpen: 'Karte öffnen: {{title}}',
+    nextCard: 'Nächste Karte',
     recall:
       'Was weißt du noch darüber? Erinnere dich zuerst selbst. Decke dann die Erklärung und das Beispiel auf.',
     reveal: 'Erklärung aufdecken',
@@ -519,8 +527,10 @@ export const de = {
   },
   legal: {
     title: 'Rechtliche Informationen',
+    footer: 'Impressum & Recht',
     preparation:
       'Harmonia ist noch in Vorbereitung. Geprüfte Rechtstexte und Betreiberangaben müssen vor Veröffentlichung bereitstehen.',
+    pending: 'Noch nicht verfügbar',
     withdrawal: 'Widerrufsinformationen',
     aiTitle: 'Über den KI-Tutor',
     aiBody:
@@ -529,6 +539,11 @@ export const de = {
 
   paywall: {
     title: 'Abos vergleichen',
+    headline: 'Lerne, so viel du willst',
+    ready: 'Du bist startklar',
+    readyTitle: 'Alles bereit',
+    readyBody: 'Deine erste Lektion wartet. Alle Lektionen der Stufen 1 und 2 sind gratis.',
+    period: 'Zahlungsweise',
     energy: 'Lernenergie',
     unlimited: 'Unbegrenzte Lernenergie',
     remaining: '{{count}} von {{total}} Energiepunkten',
@@ -549,7 +564,7 @@ export const de = {
     reason_tutor: 'Der KI-Tutor gehört zu Premium und Max und hat ein eigenes Kontingent.',
     skip: 'Gratis weiterlernen',
     close: 'Zurück zum Lernen',
-    course_free: 'Veröffentlichte Grundlagen bis Stufe 2',
+    course_free: 'Veröffentlichte Grundlagen bis Stufe\u00A02',
     course_premium: 'Alle veröffentlichten Kursstufen',
     course_max: 'Alle veröffentlichten Kursstufen',
     energyLimited: 'Lernenergie füllt sich wieder auf',
@@ -576,6 +591,7 @@ export const de = {
     email: 'E-Mail-Adresse des Vertrags',
     contract: 'Vertragskennung (optional)',
     product: 'Welches Web-Abo?',
+    kind: 'Art der Kündigung',
     ordinary: 'Ordentliche Kündigung',
     extraordinary: 'Außerordentliche Kündigung',
     withdrawal: 'Widerruf',
@@ -874,13 +890,18 @@ export const de = {
     goalRemaining: 'Noch {{xp}} XP bis zum Tagesziel.',
     series_one: '{{count}} Lerntag in Folge',
     series_other: '{{count}} Lerntage in Folge',
-    longest_one: 'Längste Serie: {{count}} Lerntag',
-    longest_other: 'Längste Serie: {{count}} Lerntage',
-    stock: 'Streak-Schutz: {{available}} von 2 auf Vorrat',
+    stock: '{{available}} von 2 auf Vorrat',
     nextFreeze_one: 'Noch {{count}} erfolgreicher Lerntag bis zum nächsten kostenlosen Schutz.',
     nextFreeze_other: 'Noch {{count}} erfolgreiche Lerntage bis zum nächsten kostenlosen Schutz.',
     coins_one: '{{count}} Münze',
     coins_other: '{{count}} Münzen',
+    protection: 'Streak-Schutz',
+    stat_series_one: 'Lerntag in Folge',
+    stat_series_other: 'Lerntage in Folge',
+    stat_longest: 'Längste Serie',
+    stat_xp: 'XP gesamt',
+    stat_coins_one: 'Münze',
+    stat_coins_other: 'Münzen',
     buyFreeze: 'Streak-Schutz für {{cost}} Münzen kaufen',
     buyError:
       'Der Schutz konnte nicht gekauft werden. Prüfe dein Guthaben und den verfügbaren Vorrat.',
@@ -959,7 +980,10 @@ export const de = {
   },
   content: contentMessages.de,
   flow: {
-    mix: '{{newCount}} Aufgaben zum aktuellen Stoff und {{repeatCount}} Wiederholungsaufgaben.',
+    mixNew_one: '{{count}} Aufgabe zum aktuellen Stoff',
+    mixNew_other: '{{count}} Aufgaben zum aktuellen Stoff',
+    mixRepeat_one: '{{count}} Wiederholungsaufgabe',
+    mixRepeat_other: '{{count}} Wiederholungsaufgaben',
     newMaterial: 'Aktueller Stoff',
     repetition: 'Bekanntes festigen',
     errorPractice: 'Fehler in neuer Variante üben',
@@ -990,20 +1014,21 @@ export const de = {
   placement: {
     title: 'Einstufungstest',
     open: 'Einstufung ansehen',
-    offer: 'Finde einen passenden Einstieg. Du kannst den Test jederzeit machen oder wiederholen.',
+    offer: 'Du bringst schon etwas mit? Finde deinen Startpunkt.',
     requested: 'Dein Test ist bereit. Finde jetzt deinen Startpunkt.',
     unavailable:
       'Der Einstufungstest braucht fachlich freigegebene Kursaufgaben. Für diese App-Version sind noch keine verfügbar. Du kannst inzwischen frei üben.',
     intro:
       '15–25 Aufgaben prüfen die wichtigsten Fähigkeiten aus Stufe 1–2. Die Schwierigkeit passt sich in jedem Bereich an deine Antworten an.',
-    rules:
-      'Keine Zeitbegrenzung. Du kannst pausieren oder früher beenden. Hinweise helfen dir, zählen aber nicht als selbstständig gelöste Aufgaben. Hörfragen kannst du ohne Nachteil auslassen. Der Test vergibt keine XP.',
+    ruleTime: 'Keine Zeitbegrenzung. Du kannst pausieren oder früher beenden.',
+    ruleHints: 'Hinweise helfen dir, zählen aber nicht als selbstständig gelöste Aufgaben.',
+    ruleHearing: 'Hörfragen kannst du ohne Nachteil auslassen.',
+    ruleXp: 'Der Test vergibt keine XP.',
     start: 'Test beginnen',
     restart: 'Mit den aktuellen Aufgaben neu starten',
     retake: 'Einstufungstest wiederholen',
     resume: 'Test fortsetzen',
     paused: 'Dein begonnener Test ist gespeichert. Setze ihn an derselben Stelle fort.',
-    savedResult: 'Deine letzte Einstufung ist gespeichert. Ergebnisse ansehen oder erneut testen.',
     viewResult: 'Ergebnis ansehen',
     progress: 'Aufgabe {{current}} · höchstens {{max}}',
     progressLabel: 'Fortschritt des Einstufungstests',
@@ -1029,22 +1054,22 @@ export const de = {
     partialBody:
       'Du hast den Test früher beendet. Diese Stichprobe reicht nicht für das Überspringen von Einheiten. Die Empfehlungen beginnen bei den Grundlagen.',
     summary:
-      '{{answered}} beantwortet · {{correct}} selbstständig richtig · {{assisted}} mit Hilfe · {{skipped}} ausgelassen',
+      '{{answered}}\u00a0beantwortet · {{correct}}\u00a0selbstständig\u00a0richtig · {{assisted}}\u00a0mit\u00a0Hilfe · {{skipped}}\u00a0ausgelassen',
     estimateHint:
       'Eine Schätzung aus wenigen Aufgaben, kein Zeugnis und kein Nachweis aller Fähigkeiten. Stufe 2 ist die obere Grenze dieses Tests.',
     notRated: 'Niveau noch nicht einschätzbar',
     foundation: 'Grundlagen noch nicht sicher nachgewiesen',
     level: 'Geschätztes Niveau: Stufe {{level}}',
     areaEvidence:
-      '{{independent}} selbstständig beantwortet · {{correct}} richtig · {{assisted}} mit Hilfe · {{skipped}} ausgelassen',
+      '{{independent}}\u00a0selbstständig\u00a0beantwortet · {{correct}}\u00a0richtig · {{assisted}}\u00a0mit\u00a0Hilfe · {{skipped}}\u00a0ausgelassen',
     uncertain: 'Die Stichprobe ist klein oder uneinheitlich. Prüfe hier lieber die Grundlagen.',
     startPoint: 'Startpunkt: {{title}}',
     startLearning: 'Hier weiterlernen',
     startNamed: 'Weiterlernen: {{title}}',
     testedHint:
       'Als getestet eingeschätzte Einheiten bleiben freiwillig zugänglich. Sie zählen nicht als abgeschlossene Lektionen.',
-    testedUnit: 'Getestet · {{title}} · freiwillig wiederholen',
-    prerequisite: 'Hilfreiche Grundlage zuerst: {{title}}',
+    testedUnit: 'Getestet',
+    prerequisite: 'Zuerst',
     overallStart: 'Empfohlener erster Schritt',
   },
   onboarding: {
@@ -1066,6 +1091,10 @@ export const de = {
     saveError:
       'Deine letzten Angaben sind noch nicht gespeichert. Versuche es erneut; sie bleiben hier sichtbar.',
     saving: 'Deine Angaben werden gespeichert …',
+    claim: 'Musiktheorie, die\u00a0klingt.',
+    stageLabel: 'Tonleiter zum Ausprobieren',
+    stageHint: 'Tippe eine Note an',
+    stageNote: '{{note}} spielen',
     languageTitle: 'Musik beginnt mit dir.',
     languageBody: 'Wähle deine Sprache. Gleich probierst du deine erste Aufgabe aus.',
     languageDevice: 'Wie das Gerät',
@@ -1099,8 +1128,7 @@ export const de = {
     placementHint:
       'Du erreichst den Test jederzeit über Lernen und Profil. Dein Niveau ändert sich erst durch den Test.',
     dailyTitle: 'Eine kleine Gewohnheit',
-    dailyBody:
-      'Wähle dein Tagesziel. Erfahrungspunkte (XP) werden später für gelöste Aufgaben vergeben.',
+    dailyBody: 'Wähle dein Tagesziel. Für gelöste Aufgaben bekommst du Erfahrungspunkte (XP).',
     dailyOption: '{{count}} XP am Tag',
     dailyHint: 'Das Ziel kannst du jederzeit an deinen Alltag anpassen.',
     remindersTitle: 'Lernen in deinem Rhythmus',
@@ -1131,9 +1159,9 @@ export const de = {
     account_emailBody: 'Ein Code bestätigt deine Adresse; ein neues Konto entsteht automatisch.',
     ageConfirmed: 'Ich bin mindestens 16 Jahre alt',
     localProgress:
-      'Dein Lernfortschritt wird derzeit auf diesem Gerät gespeichert. Das Konto synchronisiert ihn noch nicht auf andere Geräte.',
-    profileTitle: 'Dein Lernstart',
-    profileSummary: '{{goal}} · {{experience}}',
+      'Als Gast bleibt dein Lernfortschritt auf diesem Gerät. Mit einem Konto findest du ihn auch auf deinen anderen Geräten.',
+    // Geschütztes Leerzeichen: Der Punkt bleibt am Zeilenende stehen.
+    profileSummary: '{{goal}}\u00a0· {{experience}}',
     profileEdit: 'Lernziele anpassen',
     profileRestart: 'Einrichtung erneut ansehen',
     profileDaily: 'Tagesziel',
@@ -1148,8 +1176,6 @@ export const de = {
     signedIn: 'Angemeldet: {{email}}',
     signedOut: 'Konto derzeit abgemeldet',
     accountOpen: 'Per E-Mail anmelden',
-    learnWelcome: 'Dein Einstieg ist eingerichtet.',
-    learnPreference: 'Dein Ziel: {{goal}} · {{count}} XP am Tag',
     learnPlacement:
       'Dein Einstufungswunsch ist gespeichert. Starte den Test über deinen Lernbereich.',
     editTitle: 'Deine Lernziele',
@@ -2001,9 +2027,6 @@ export const de = {
     type_KNOWLEDGE_MC: 'Wissensfrage',
     type_MATCH: 'Begriffe zuordnen',
     type_ORDER: 'Reihenfolge bilden',
-    orderMoveUp: 'Nach oben',
-    orderMoveDown: 'Nach unten',
-    orderRemoveItem: 'Entfernen',
     question_KNOWLEDGE_MC: 'Welcher Begriff passt zu dieser Erklärung? {{definition}}',
     question_MATCH:
       'Ordne jedem Begriff die passende Erklärung zu. Jede Erklärung gehört genau zu einem Begriff.',
@@ -2080,11 +2103,11 @@ export const de = {
     pulseSolution:
       '{{pattern}} Tippe jeden Klick einmal. Die betonte 1 ist nicht länger als die anderen Schläge.',
     pulsePattern: 'Schläge nach Aufnahmebeginn: {{times}} ms.',
-    pulseTapHint:
-      'Tippe auf jeden Klick. Mit der Tastatur: Leertaste oder Enter auf diesem Knopf. Gedrückthalten zählt einmal.',
-    pulseWindow:
-      'Toleranz: ±{{tolerance}} ms. Bewertet wird der Anschlagbeginn, nicht die Dauer des Gedrückthaltens.',
-    pulseTarget: 'Schlag {{index}}: {{time}} ms',
+    pulseTapHint: 'Tippe bei jedem Klick auf die Taste. Gedrückthalten zählt einmal.',
+    pulseTapKeysHint:
+      'Tippe bei jedem Klick auf die Taste oder drücke die Leertaste. Gedrückthalten zählt einmal.',
+    pulseWindow: 'Getroffen ist, was höchstens {{tolerance}} ms neben dem Klick liegt.',
+    pulseTarget: 'Schlag {{index}}',
     knowledgeRaises: 'Erhöht einen Stammton um {{distance}}.',
     knowledgeLowers: 'Erniedrigt einen Stammton um {{distance}}.',
     knowledgeNatural:
@@ -2133,24 +2156,29 @@ export const de = {
     matchUnset: 'noch nicht zugeordnet',
     matchFilled: '{{count}} von {{total}} Begriffen zugeordnet.',
     matchClear: 'Zuordnung löschen',
-    matchInstruction:
-      'Wähle einen Begriff und danach eine Erklärung. Wird eine bereits verwendete Erklärung neu zugeordnet, wird ihre bisherige Zuordnung gelöst.',
+    orderEnd_noteValues_low: 'kürzeste Dauer',
+    orderEnd_noteValues_high: 'längste Dauer',
+    orderEnd_pitches_low: 'tiefster Ton',
+    orderEnd_pitches_high: 'höchster Ton',
+    orderEnd_periods_low: 'früheste Epoche',
+    orderEnd_periods_high: 'späteste Epoche',
     orderChoices: 'Verfügbare Angaben',
     orderAnswer: 'Deine Reihenfolge',
-    orderEmpty: 'Wähle die erste Angabe aus der Auswahl.',
     orderFilled: '{{count}} von {{total}} Angaben eingeordnet.',
     orderPosition: 'Position {{index}}: {{value}}',
     orderUp: '{{value}} nach oben',
     orderDown: '{{value}} nach unten',
     orderRemove: '{{value}} entfernen',
-    orderInputHint:
-      'Wähle die Angaben in der gewünschten Reihenfolge. Mit den Knöpfen kannst du sie verschieben oder entfernen.',
     title: 'Musik lesen und hören',
     intro:
       'Übe Notennamen und Intervalle. Wähle eine Antwort und prüfe sie. Hinweise helfen dir Schritt für Schritt.',
     start: 'Übungssatz starten',
     restart: 'Neuen Übungssatz starten',
     noteInput: 'Noten und Klaviatur ausprobieren',
+    noteInputIntro: 'Setze eine Note ins $t(glossary:staff_one) oder spiele auf der Klaviatur.',
+    menuIntro: 'Frische Gelerntes auf oder wähle ein Thema.',
+    topics: 'Thema frei wählen',
+    later: 'Nach deinen ersten Lektionen',
     constructionStart: 'Noten und Intervalle selbst eingeben',
     chooseSet: 'Übungssatz auswählen',
     rhythmStart: 'Rhythmus und Taktgliederung üben',
@@ -2204,7 +2232,7 @@ export const de = {
     rhythmMode_practice: 'Üben',
     rhythmMode_test: 'Prüfungsdurchlauf',
     rhythmPracticeIntro:
-      'Übe denselben $t(glossary:measure_one) ohne Wertung. Danach beginnt die Prüfung im Originaltempo. Üben zählt als Hilfe für diese Aufgabe. Bei langsamerem Tempo kann das Zeitfenster größer sein als in der Prüfung.',
+      'Übe den $t(glossary:measure_one) ohne Wertung, gern langsamer. Üben zählt als Hilfe für diese Aufgabe.',
     rhythmPracticeTempo: '{{bpm}} BPM ({{percent}} %)',
     rhythmSlower: 'Langsamer −5',
     rhythmFaster: 'Schneller +5',
@@ -2230,17 +2258,24 @@ export const de = {
     rhythmRetry: 'Neu aufnehmen',
     rhythmCancel: 'Aufnahme abbrechen',
     rhythmTap: 'Jetzt tippen',
-    rhythmTapHint:
-      'Tippe beim Notenanfang. Mit der Tastatur: Leertaste oder Enter auf diesem Knopf. Gedrückthalten zählt einmal.',
+    rhythmTapHint: 'Tippe bei jedem Notenanfang auf die Taste. Gedrückthalten zählt einmal.',
+    rhythmTapKeysHint:
+      'Tippe bei jedem Notenanfang auf die Taste oder drücke die Leertaste. Gedrückthalten zählt einmal.',
     rhythmTapCount_one: '{{count}} Anschlag aufgenommen.',
     rhythmTapCount_other: '{{count}} Anschläge aufgenommen.',
-    rhythmWindow:
-      'Toleranz: ±{{tolerance}} ms. Gemessen werden Notenanfänge, nicht die Dauer des Gedrückthaltens.',
+    rhythmTaps_one: '{{count}} Anschlag',
+    rhythmTaps_other: '{{count}} Anschläge',
+    rhythmWindow: 'Getroffen ist, was höchstens {{tolerance}} ms neben dem Notenanfang liegt.',
     rhythmPreview: 'Rhythmus als Beispiel anhören',
-    rhythmTarget: 'Notenanfang {{index}}: {{time}} ms',
-    rhythmHit: 'getroffen, Abweichung {{offset}} ms',
-    rhythmMiss: 'fehlt oder außerhalb der Toleranz',
+    rhythmTarget: 'Notenanfang {{index}}',
+    rhythmExact: 'genau getroffen',
+    rhythmEarly: 'getroffen, {{offset}} ms früher',
+    rhythmLate: 'getroffen, {{offset}} ms später',
+    rhythmMiss: 'nicht getroffen',
     rhythmExtras: 'Zusätzliche Anschläge: {{times}} ms.',
+    rhythmLaneNotes: 'Noten',
+    rhythmLaneClicks: 'Klicks',
+    rhythmLaneTaps: 'Du',
     rhythmLatency:
       'Gemeldete Audio-Verzögerung: {{latency}} ms; beim Messen deiner Anschläge berücksichtigt.',
     chordStart: 'Akkorde erkennen und schreiben',
@@ -2329,10 +2364,7 @@ export const de = {
     chordToneEmpty: 'noch nicht gesetzt',
     chordFilled: '{{count}} von 2 Antworttönen gesetzt.',
     chordFilledSeventh: '{{count}} von 3 Antworttönen gesetzt.',
-    chordInputHint:
-      'Wähle Ton 2 oder 3 und setze ihn im rechten $t(glossary:measure_one). Links bleibt der $t(glossary:bassNote_one) fest. Das gemeinsame Notenbild zeigt deinen $t(glossary:chord_one). Die oberen Töne kannst du in beliebiger Reihenfolge eingeben.',
-    chordInputHintSeventh:
-      'Wähle Ton 2, 3 oder 4 und setze ihn im rechten $t(glossary:measure_one). Der $t(glossary:bassNote_one) bleibt fest. Die übrigen Töne kannst du in beliebiger Reihenfolge eingeben.',
+    chordInputHint: 'Setze den gewählten Ton in den rechten $t(glossary:measure_one).',
     tonalityStart: 'Tonleitern und Tonarten üben',
     tonalityIntro:
       'Zwölf Aufgaben: Dur- und Molltonleitern erkennen und schreiben, Tonartvorzeichnungen bestimmen und selbst aufbauen.',
@@ -2374,8 +2406,7 @@ export const de = {
       'Die gesuchte Vorzeichnung hat {{signature}}. Lies beziehungsweise schreibe diese Töne am Anfang der passenden Vorzeichenreihe.',
     scaleDegree: 'Ton {{index}}',
     scaleSelectDegree: 'Ton zum Bearbeiten auswählen',
-    scaleInputHint:
-      'Wähle Ton 2 bis 8. Tippen und Ziehen im Notensystem oder die Pfeiltasten setzen die Tonhöhe. Die Vorzeichenleiste ändert den ausgewählten Ton.',
+    scaleInputHint: 'Setze die Töne 2 bis 8 ins $t(glossary:staff_one).',
     scaleFilled: '{{count}} von 7 Antworttönen gesetzt.',
     signatureInput: 'Vorzeichen wählen',
     signatureSharp: '$t(glossary:sharp_one)',
@@ -2422,8 +2453,10 @@ export const de = {
     buildHint2:
       'Der Klangabstand ist {{distance}}. Zähle zuerst die Stammtöne in der gefragten Richtung, einschließlich des Anfangstons. Passe dann, falls nötig, das Vorzeichen des Zieltons an.',
     inputSolution: 'So sieht die Lösung aus',
-    staffInputHint:
-      'Tippe in den leeren Takt oder verstelle die Pause mit dem Screenreader. Ziehen verschiebt deine Note. Wähle das Vorzeichen mit der Leiste darunter.',
+    staffInputHint: 'Setze die Note in den leeren $t(glossary:measure_one).',
+    staffMoveHint: 'Zum Verschieben ziehen.',
+    staffMoveKeysHint: 'Zum Verschieben ziehen oder die Pfeiltasten benutzen.',
+    notePlaced: 'Note gesetzt.',
     back: 'Zurück zu den Übungen',
     question_NOTE_NAME: 'Wie heißt diese Note? Wähle den Namen ohne Oktavlage.',
     question_NOTE_NAME_octave:
@@ -2699,6 +2732,7 @@ export const de = {
     weaknessReason: 'Zehn Aufgaben zu dem, was dir noch schwerfällt.',
     weaknessAction: 'Nachüben',
     done: 'Du hast alle freigeschalteten Lektionen geschafft. Bleib mit Auffrischen und freiem Üben dran.',
+    doneTitle: 'Alles geschafft',
   },
   lesson: {
     overview:
@@ -2721,6 +2755,7 @@ export const de = {
     home: 'Zurück zum Lernen',
     introProgress: 'Einführung {{current}} von {{total}}',
     introNext: 'Nächste Einführungskarte',
+    introBack: 'Vorherige Einführungskarte',
     example: 'Klangbeispiel',
     chooseExample: 'Beispiel auswählen',
     progressLabel: 'Fortschritt der Lektion',
@@ -2736,6 +2771,7 @@ export const de = {
     reviewProgressLabel: 'Fortschritt der Wiederholung',
     roundEnd: 'Runde abschließen',
     complete: 'Lektion beendet',
+    passed: 'Lektion geschafft!',
     initialResult: 'Im Erstversuch: {{correct}} von {{answered}} richtig.',
     accuracy: 'Genauigkeit im Erstversuch: {{value}} %.',
     reviewResult_one: 'In der Wiederholung: {{correct}} von {{count}} Aufgabe richtig.',
@@ -2830,8 +2866,15 @@ export const de = {
   },
   common: {
     close: 'Schließen',
+    back: 'Zurück zur vorigen Seite',
   },
   profile: {
+    yours: 'Dein Profil',
+    guestHint:
+      'Dein Fortschritt liegt nur auf diesem Gerät. Mit einem kostenlosen Konto sicherst du ihn und lernst auf anderen Geräten weiter.',
+    guestAction: 'Fortschritt sichern',
+    learning: 'Lernziele',
+    account: 'Konto und Daten',
     musicSettings: 'Musik und Profil',
     noteNaming: 'Tonnamen',
     names_auto: 'Wie die App-Sprache',
@@ -2879,7 +2922,7 @@ export const de = {
     licenses: 'Lizenzen',
     audioTest: 'Audio-Test (Messungen)',
     fsrsLicense:
-      'Wiederholungsplanung: ts-fsrs 5.4.2 © 2026 Open Spaced Repetition, MIT-Lizenz. Vollständiger Lizenztext unter Recht & Informationen.',
+      'Wiederholungsplanung: ts-fsrs 6.0.1 © 2026 Open Spaced Repetition, MIT-Lizenz. Vollständiger Lizenztext unter Recht & Informationen.',
     bravuraLicense:
       'Notenfont Bravura © Steinberg Media Technologies GmbH, SIL Open Font License 1.1',
     figtreeLicense: 'Schrift Figtree © 2022 The Figtree Project Authors, SIL Open Font License 1.1',
@@ -2894,6 +2937,8 @@ export const de = {
     title: 'Dein Lernpfad',
     overview:
       '{{completed}} von {{total}} Einheiten bestanden · {{tested}} durch Einstufung getestet',
+    overviewUnits: '{{completed}} von {{total}} Einheiten bestanden',
+    progress: 'Fortschritt im Kurs',
     rule: 'Bestehen: mindestens {{percent}} % richtige Erstversuchsantworten. Hinweise 1–2 sind erlaubt; Lösungen und ausgelassene Aufgaben zählen nicht als richtig.',
     loading: 'Lernpfad wird geladen …',
     loadError:
@@ -2913,14 +2958,17 @@ export const de = {
     allAreas: 'Alle Bereiche',
     areaHint:
       'Du kannst den Bereich jederzeit wechseln. Voraussetzungen können auch aus anderen Bereichen stammen.',
+    levels: 'Stufe wählen',
     allLevels: 'Alle Stufen',
+    allLevelsShort: 'Alle',
     level: 'Stufe {{level}}',
-    unitPosition: 'Einheit {{count}} · Stufe {{level}}',
     status_locked: 'Gesperrt',
     status_open: 'Offen',
     status_completed: 'Bestanden',
     status_tested: 'Durch Einstufung getestet',
     unitProgress: 'Bestandene Lektionen',
+    lessonCount_one: '{{count}} Lektion',
+    lessonCount_other: '{{count}} Lektionen',
     lessonProgress: '{{completed}} von {{total}} Lektionen bestanden',
     testedHint:
       'Durch deine Einstufung zugänglich. Die Lektionen kannst du jederzeit üben; sie zählen erst nach einem bestandenen Versuch als bestanden.',
@@ -2934,8 +2982,6 @@ export const de = {
       'Wähle eine freigeschaltete Lektion. Du musst die anderen Lektionen dieser Einheit dafür nicht bestehen. Die noch fehlenden Voraussetzungen stehen bei der jeweiligen Lektion.',
     independentLessonLocked:
       'Diese Lektion ist noch gesperrt. Bestehe zuerst ihre Voraussetzungen im Lernpfad. Die anderen Lektionen dieser Einheit musst du dafür nicht bestehen.',
-    showLessons: 'Lektionen anzeigen',
-    hideLessons: 'Lektionen ausblenden',
     showNamed: 'Lektionen in {{title}} anzeigen',
     hideNamed: 'Lektionen in {{title}} ausblenden',
     lessonLocked:
@@ -2983,6 +3029,15 @@ export const de = {
     openSheet: 'Blatt öffnen',
     sheetTitle: 'Erscheinungsbild',
     sheetText: 'Hier stehen Auswahl oder Details. Schließen per Knopf, Tippen daneben oder Zurück.',
+    brand: 'Marke',
+    symbols: 'Symbole',
+    stages: 'Violette Bühnen',
+    inputs: 'Eingaben',
+    tiles: 'Kennzahlen und Chips',
+    sampleStreak: 'Tage Serie',
+    sampleGoal: 'Tagesziel',
+    sampleXp: 'XP gesamt',
+    celebrate: 'Feiern',
   },
   analytics: {
     choiceTitle: 'Freiwillige Nutzungsstatistik',
@@ -2992,6 +3047,10 @@ export const de = {
     unavailable: 'Die Erfassung ist bis zur rechtlichen Freigabe ausgeschaltet.',
     accountOnly:
       'Gäste werden nicht erfasst. Die freiwillige Wahl ist nach der Anmeldung und rechtlichen Freigabe verfügbar.',
+  },
+  startScreen: {
+    slow: 'Das Laden dauert länger als üblich. Prüfe deine Internetverbindung und lade die Seite neu.',
+    script: 'Diese App braucht JavaScript. Schalte es in den Einstellungen deines Browsers ein.',
   },
   quality: {
     failureTitle: 'Hier ist etwas schiefgelaufen.',
