@@ -24,16 +24,19 @@ export const copy = (locale) =>
         appearance: 'Appearance',
         close: 'Close',
       };
-// Judge the resting view: while the feedback slides in, its controls briefly pass over others.
-async function settled(page) {
-  await page.waitForFunction(() =>
-    document
-      .getAnimations()
-      .every(
-        (animation) =>
-          animation.playState !== 'running' ||
-          !Number.isFinite(animation.effect?.getComputedTiming().endTime),
-      ),
+// Judge the resting view: the start screen covers a finished page until its data has arrived, and while the
+// feedback slides in, its controls briefly pass over others.
+export async function settled(page) {
+  await page.waitForFunction(
+    () =>
+      !document.getElementById('start') &&
+      document
+        .getAnimations()
+        .every(
+          (animation) =>
+            animation.playState !== 'running' ||
+            !Number.isFinite(animation.effect?.getComputedTiming().endTime),
+        ),
   );
 }
 export async function audit(page) {

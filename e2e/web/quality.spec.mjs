@@ -6,6 +6,7 @@ import {
   expandFirstLesson,
   noOverflow,
   onboard,
+  settled,
   startLesson,
 } from './helpers.mjs';
 for (const scenario of [
@@ -265,6 +266,7 @@ for (const [path, stops] of [
     await onboard(page, 'de-DE');
     await page.goto(path);
     await page.getByRole('heading').last().waitFor();
+    await settled(page);
     /** Streifen an der oberen und unteren Kante des Elements, das gerade den Fokus hat */
     const edges = async () => {
       const { x, y, width, height } = await page.evaluate(() =>

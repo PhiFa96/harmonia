@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { onboard, audit, noOverflow } from './helpers.mjs';
+import { onboard, audit, noOverflow, settled } from './helpers.mjs';
 import { createI18n } from '../../packages/i18n/src/instance.ts';
 
 const NOTES = {
@@ -108,6 +108,7 @@ test('first note in a narrow window: nothing moves under the pointer', async ({ 
   await onboard(page, 'de-DE');
   await page.goto('/note-input');
   await expect(page.getByText(t('freePlay.start'), { exact: true })).toBeVisible();
+  await settled(page);
   const canvas = page.getByTestId('piano-canvas');
   const place = await canvas.boundingBox();
   // Der Schein steht vom ersten Bild an bei seiner Note.
@@ -138,6 +139,7 @@ test('first note in a narrow window: nothing moves under the pointer', async ({ 
   expect(await frame()).not.toBe('none');
   // Dasselbe gilt für eine Note, die ein Klick in die Notenlinien setzt.
   await page.reload();
+  await settled(page);
   const slot = await page
     .getByRole('slider', { name: t('freePlay.free'), exact: true })
     .boundingBox();
